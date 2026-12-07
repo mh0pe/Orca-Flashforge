@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "suite": "flashforge_homepage_characterization",
+  "status": "executed_passed_pending_independent_review",
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "content_reference": "70931e5321fa66966a5bfb251efca0e82307d427",
+  "report": {
+    "path": "build/homepage-characterization/RESULT.json",
+    "sha256": "bc75b412035fb4ff24d48204abdd6ad6ebe37020f18e8588d90f26f1990fb5d5"
+  },
+  "positive_execution": {
+    "cases": 50,
+    "operations": 177,
+    "phase_observations": 131,
+    "assertions": 1992,
+    "assertion_failures": 0,
+    "report": "runs/fork.json",
+    "report_sha256": "0ece5e9f2f7a2a30d2e335281324cb40c4e658cf5ea94517ce82a062f3581b6c",
+    "known_defect_cases": 18
+  },
+  "assertion_categories": {
+    "behavior": 1511,
+    "integrity": 481
+  },
+  "coverage": {
+    "schema_version": 1,
+    "metric": "observed_V8_ranges_joined_to_exact_original_AST_definitions",
+    "offset_unit": "UTF-16 code units",
+    "custom_function_bodies_executed": 34,
+    "observed_ranges": 117,
+    "positive_observed_ranges": 116,
+    "is_CFG_branch_line_or_statement_coverage": false,
+    "whole_source_100_percent_claimed": false
+  },
+  "zero_observed_ranges": [
+    {
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "function": "setup/window.postMessage",
+      "start_utf16": 7311,
+      "end_utf16": 7315,
+      "count": 0,
+      "source_suffix": "?? 0",
+      "explanation": "The unchanged native Number returns a numeric primitive, including NaN, rather than a nullish value; no Number override was used and no formal infeasibility proof is claimed."
+    }
+  ],
+  "mutation_controls": {
+    "meaningful_mutants_rejected": 13,
+    "all_rejected_by_assertions": true,
+    "report": "mutation-controls.json",
+    "assertion_failures_across_rejected_mutants": 28
+  },
+  "restoration_controls": {
+    "controls_passed": 3,
+    "finite_comparisons": 6,
+    "report": "restoration-controls.json",
+    "comparisons": "finite-comparisons.json",
+    "finite_phase_comparisons": 6,
+    "top_level_semantic_field_comparisons": 54,
+    "same_concrete_host_inputs_in_every_comparison": true,
+    "repairs_are_not_fault_mutants": true
+  },
+  "expected_error_diagnostics": [
+    {
+      "case_id": "helper-native-failure",
+      "phase_id": "reject",
+      "entries": [
+        {
+          "type": "error",
+          "values": [
+            "Request failed:",
+            {
+              "name": "Error",
+              "message": "homepage native boundary failed: send_network_request_get"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "missing-query-mounted-login",
+      "phase_id": "login",
+      "entries": [
+        {
+          "type": "error",
+          "values": [
+            {
+              "name": "Error",
+              "message": "23"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "expected_unhandled_rejections": [
+    {
+      "case_id": "history-send-failure",
+      "phase": "failure",
+      "name": "Error",
+      "message": "homepage native boundary failed: send_network_request_get"
+    }
+  ],
+  "runtime": {
+    "node": "v24.22.3",
+    "v8": "13.6.233.17-node.63",
+    "versions": {
+      "node": "24.22.3",
+      "acorn": "8.18.0",
+      "ada": "4.0.0",
+      "amaro": "1.1.11",
+      "ares": "1.34.9",
+      "brotli": "1.2.1",
+      "cldr": "48.0",
+      "icu": "78.3",
+      "llhttp": "9.4.4",
+      "merve": "1.2.2",
+      "modules": "137",
+      "napi": "10",
+      "nbytes": "0.1.4",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.70.0",
+      "nghttp3": "",
+      "ngtcp2": "",
+      "openssl": "3.5.9",
+      "simdjson": "4.6.11",
+      "simdutf": "6.4.0",
+      "sqlite": "3.54.1",
+      "tz": "2026e",
+      "undici": "7.30.2",
+      "unicode": "17.0",
+      "uv": "1.52.1",
+      "uvwasi": "0.0.23",
+      "v8": "13.6.233.17-node.63",
+      "zlib": "1.3.2.1-motley-285e94b",
+      "zstd": "1.5.7"
+    },
+    "platform": "linux",
+    "arch": "x64",
+    "executable_sha256": "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa",
+    "flags": [
+      "--expose-gc"
+    ],
+    "timezone": "UTC"
+  },
+  "parser": {
+    "name": "Acorn",
+    "version": "8.18.0",
+    "source_sha256": "fc3ed7b81e58464715d0291402892f22c3d86ea75302645a330390f85d8015c9",
+    "source": "parser-source.cjs",
+    "exposure": "process.binding('natives')['internal/deps/acorn/acorn/dist/acorn']",
+    "undocumented_runtime_exposure": true
+  },
+  "DOM_dependencies": {
+    "name": "jsdom",
+    "version": "26.1.0",
+    "package_count": 39,
+    "locked_archive_members_verified": 1233,
+    "provenance": "dependency-provenance.json",
+    "renders_layout": false
+  },
+  "source_bindings": {
+    "resources/web/homepage/index.html": {
+      "bytes": 33803,
+      "sha256": "d7f6192f78ed1bade9e87bf60d6c1f9e993530ccb5e9e47780822bd0c67ab1da",
+      "blob": "a347524b8718f4a380c7ac117f859760eefc15ff",
+      "snapshot": "source/resources/web/homepage/index.html"
+    },
+    "resources/web/homepage/css/elemenPlus.css": {
+      "bytes": 335914,
+      "sha256": "a948e8d539017fa5932e3d6a90bde49cba6cafd49fa516557308182dd01eaec7",
+      "blob": "613a7c98e77b0fb4be37bae301b0d2a00a3c8ad5",
+      "snapshot": "source/resources/web/homepage/css/elemenPlus.css"
+    },
+    "resources/web/homepage/css/home.css": {
+      "bytes": 16418,
+      "sha256": "caf29f68fc0721d296f3b768b655b87a392ebb2fcad5007993b76d10b8917c7e",
+      "blob": "6201d37aba95390c6b8d9e76312123a4a73da81b",
+      "snapshot": "source/resources/web/homepage/css/home.css"
+    },
+    "resources/web/homepage/css/dark.css": {
+      "bytes": 1725,
+      "sha256": "99f42f9fea5316bf4378896a1971629908edf5e4feb9f27db25526720cfecf81",
+      "blob": "cffe327a1be004d0c369ba3cf50b08ac7189c5af",
+      "snapshot": "source/resources/web/homepage/css/dark.css"
+    },
+    "resources/web/homepage/css/point.css": {
+      "bytes": 27,
+      "sha256": "5faf6e52db7fb2b2dd7dcdf8df96b3175e9e171b7558bb065af7bf8cac9fc3ac",
+      "blob": "dd4f54f9e0efa2629d080361a8daa6d6106dbc47",
+      "snapshot": "source/resources/web/homepage/css/point.css"
+    },
+    "resources/web/homepage/js/vue@3.js": {
+      "bytes": 159001,
+      "sha256": "4cfa2ce319ba2fc9c4f49a2790ceb68919c7590a14829c0dd2cf2239d344eaf3",
+      "blob": "21fdcbef2c9ff9946b4fb8ed037a63ad2f6fab68",
+      "snapshot": "source/resources/web/homepage/js/vue@3.js"
+    },
+    "resources/web/homepage/js/vue-i18n.js": {
+      "bytes": 58167,
+      "sha256": "597f6307191d01ba69efb9bc88e2c2913432ddf35c8a47fee37f7e6ae9228588",
+      "blob": "5b3c29b12edebf26ea56211ea44b664f817d7c3b",
+      "snapshot": "source/resources/web/homepage/js/vue-i18n.js"
+    },
+    "resources/web/homepage/js/elementPlus.js": {
+      "bytes": 2203568,
+      "sha256": "4840b86085a67456c82effca7cae25838d5503a8df1764e8690075fba986567d",
+      "blob": "96b37340922ee71b740cd29a185607c7f2bf3849",
+      "snapshot": "source/resources/web/homepage/js/elementPlus.js"
+    },
+    "resources/web/include/jquery-2.1.1.min.js": {
+      "bytes": 84248,
+      "sha256": "9451ed8fd4c4fd0d216a5f3e80409c0f8759a404fb1dda1f9b8b27aa39d74a6f",
+      "blob": "e150866a71593469bd7d0d480f0d9d8a8b48ea79",
+      "snapshot": "source/resources/web/include/jquery-2.1.1.min.js"
+    },
+    "resources/web/include/json2.js": {
+      "bytes": 6669,
+      "sha256": "a007665847c56ceb60d3484735fcfad6979331d4b10740803ae1f31c4fa55df4",
+      "blob": "70064f382581fafeff4d1d685246e26e8f3bc0bf",
+      "snapshot": "source/resources/web/include/json2.js"
+    },
+    "resources/web/include/globalapi.js": {
+      "bytes": 8558,
+      "sha256": "72356a398d3d1dc59bb8b1e3a1beeff69d3a0e265affe67f231d781a6391a0b5",
+      "blob": "00f8b587925be80d854d1e609a3115fca4795d46",
+      "snapshot": "source/resources/web/include/globalapi.js"
+    },
+    "resources/web/include/swiper/swiper-bundle.min.css": {
+      "bytes": 15562,
+      "sha256": "5297ba46897d0955bf211bd3d4239fc52a7add3a8830e7dec65523c022a75a9c",
+      "blob": "531c09affcf160e921acc28c25dc29d8a8cc1b45",
+      "snapshot": "source/resources/web/include/swiper/swiper-bundle.min.css"
+    },
+    "resources/web/include/swiper/swiper-bundle.min.js": {
+      "bytes": 135574,
+      "sha256": "330fe5965859f5757348be82340b21f1d473cc9b3fb8c3b1fcd4e082aaf4c0a9",
+      "blob": "3a0b446768cb9e6097e5c3e86ec28401f291b891",
+      "snapshot": "source/resources/web/include/swiper/swiper-bundle.min.js"
+    },
+    "resources/web/data/text.js": {
+      "bytes": 74329,
+      "sha256": "c13fbba3fe3ff29417067577bef39a2239f576bcb484671a4527a2a65e5cfd6f",
+      "blob": "95ca49162b7e86ee1c77e8476ba813e5912e1f60",
+      "snapshot": "source/resources/web/data/text.js"
+    },
+    "resources/web/homepage/js/text.js": {
+      "bytes": 17621,
+      "sha256": "6bfc8c0a57696780809c6a1c379fdcc6fa03499651716a969757390832986196",
+      "blob": "a68e901c3f5fa916a92fb780f8e48061bebddb4a",
+      "snapshot": "source/resources/web/homepage/js/text.js"
+    },
+    "resources/web/homepage/js/home.js": {
+      "bytes": 13998,
+      "sha256": "ed225b67b92a164245bb5a75697576e038c9eb4ad22da91fc18fb8f41aa0f6e7",
+      "blob": "079de8561ec64abfbdc9ea961779daf44b16908e",
+      "snapshot": "source/resources/web/homepage/js/home.js"
+    },
+    "resources/web/homepage/js/elementLang/zh_CN.js": {
+      "bytes": 6460,
+      "sha256": "18b54ccc8564e5f62b1849e0ffc70c6cf00cd378122bc0e8db2df4365428d8e7",
+      "blob": "d2a13d1d5228cb52aacea954bc3317e8194acd4e",
+      "snapshot": "source/resources/web/homepage/js/elementLang/zh_CN.js"
+    },
+    "resources/web/homepage/js/elementLang/en.js": {
+      "bytes": 5111,
+      "sha256": "7432b04c661c813b279547d8764ec218ddae9c100fa40fd5b15a639c1cd8eb8a",
+      "blob": "f831ec427676eb2891a6c53876b31586c9205090",
+      "snapshot": "source/resources/web/homepage/js/elementLang/en.js"
+    },
+    "resources/web/homepage/js/elementLang/ko_KR.js": {
+      "bytes": 6542,
+      "sha256": "ee1b906c43243ef050f333d11c182dd174d66d6656602ec6b2283aaa07ccaa0b",
+      "blob": "ebedfdbbc13bf1de4d8b0a423f7c7a30169a9ede",
+      "snapshot": "source/resources/web/homepage/js/elementLang/ko_KR.js"
+    },
+    "resources/web/homepage/js/elementLang/de_DE.js": {
+      "bytes": 4028,
+      "sha256": "cbc4cc6ea2e8046bea1db22f31c55a9fe189db65bf1f1da1edfdebeb62c4e2e3",
+      "blob": "148c747cc5814308daa1ae95e4dfb601fa5082a5",
+      "snapshot": "source/resources/web/homepage/js/elementLang/de_DE.js"
+    },
+    "resources/web/homepage/js/elementLang/fr_FR.js": {
+      "bytes": 5591,
+      "sha256": "6b1d677ad58f27998eb2e8e91810e02d1520ffebb1c0aabf851ae33e0630cbb8",
+      "blob": "437af5234fe36020c6b629c99ffd83682fba8dd4",
+      "snapshot": "source/resources/web/homepage/js/elementLang/fr_FR.js"
+    },
+    "resources/web/homepage/js/elementLang/lt_LT.js": {
+      "bytes": 4156,
+      "sha256": "0b5fe59b5fef9b7f2cbfdda4e73a1fa647f12c9bd726512232dce0166efa2a2f",
+      "blob": "9a9513824e84472c3059c41b1bca3b3289347cc4",
+      "snapshot": "source/resources/web/homepage/js/elementLang/lt_LT.js"
+    },
+    "resources/web/homepage/js/elementLang/es_ES.js": {
+      "bytes": 3856,
+      "sha256": "70630015a80554105d5bbb995d5edb4cc079f258e3759ede3c74e19f3b72296b",
+      "blob": "83b03fbcd419be6361d516bd3696f02a7ce79eb1",
+      "snapshot": "source/resources/web/homepage/js/elementLang/es_ES.js"
+    },
+    "resources/web/homepage/js/elementLang/ru_RU.js": {
+      "bytes": 8141,
+      "sha256": "353264fb2f27ec9cd8b63ec29d6e918eabdba2ffbf29d4f0b505cb0f747e7a79",
+      "blob": "e33cb2f2491c180c8500f742303db297fcb5cb4d",
+      "snapshot": "source/resources/web/homepage/js/elementLang/ru_RU.js"
+    }
+  },
+  "fixture_files_sha256": {
+    "tests/flashforge/homepage/run.py": "9d5154f56e6fa5483e5f885b09dc772e355daba3fccca33c62c8d9c1733f4a69",
+    "tests/flashforge/homepage/runtime.cjs": "e28556fa16bf25389ee457cec184373bc715cc03bff71019e85636207bc30ee7",
+    "tests/flashforge/homepage/harness.cjs": "16850364f6543eb42ae391a43d33cc7e3bfe1473ec8451fe293f3aabcd0c05f2",
+    "tests/flashforge/homepage/inventory.cjs": "225bb5a1bdff75b6d64c37e108758d263cc108d608460262bb818b862a8ff034",
+    "tests/flashforge/homepage/fixtures/sources.json": "270aba009418fff101822bc7a11d590c87d6b68687a91abfc66656a207e64c9d",
+    "tests/flashforge/homepage/fixtures/vendor-provenance.json": "f499777abb223572dc1681c0d9756b9c20550d3f9d1ed495715ac86444a8d73b",
+    "tests/flashforge/homepage/fixtures/cases.json": "431de4c9c19c4528c00b075c3a046808e15132adadec49e365d4561b876cb7a7",
+    "tests/flashforge/homepage/fixtures/build_cases.py": "b9acd1f7d673e1762cd60a43ae8080d55c2db4a69be5644dc53d8d29f7a98d1b",
+    "tests/flashforge/homepage/fixtures/variants.json": "ccf7a826a15f1e4f3e9ab1456b07fb4cbb8d73d1cbb758003710fe6d2f4cb238",
+    "tests/flashforge/homepage/fixtures/dom-package.json": "90bd52193b7e34a25f62ce0eb962c69d57dc694cd622f36246bad82ed5e61f37",
+    "tests/flashforge/homepage/fixtures/dom-package-lock.json": "eff37dc7028a4820fb6260e581a2dde4b50469b1d53d15269e40cf728356dfdb",
+    "tests/flashforge/homepage/fixtures/jsdom-metadata.json": "61414078b5d23ff41ba115da4cc02d3fab00ec9aef843bde70823fdaa83b9ce3",
+    "tests/flashforge/homepage/fixtures/legacy-panels.html": "4a061e1eb767dba199d05ac05bb1a9622648838d7a2097a4ce3d149cc126d8bb",
+    "tests/flashforge/homepage/fixtures/translation-probes.html": "1ce7ff5be7941ed40802a7f2d86b3057845463926bdfbde5acd2ebf61ba5903c"
+  },
+  "artifact_count": 1428,
+  "process_count": 19,
+  "process_stream_count": 38,
+  "evidence_files_sha256": {
+    "RESULT.json": "bc75b412035fb4ff24d48204abdd6ad6ebe37020f18e8588d90f26f1990fb5d5",
+    "runs/fork.json": "0ece5e9f2f7a2a30d2e335281324cb40c4e658cf5ea94517ce82a062f3581b6c",
+    "v8-precise-raw.json.gz": "74673715ff91878ed8ff220aa301ba1a5649e2ac09f030d7b302efac9ce0a06e",
+    "inventory.json": "08ac3935c51beaa39d9766798976df2ea05d1349ea6876ecda217a4c92309cf8",
+    "parser-source.cjs": "fc3ed7b81e58464715d0291402892f22c3d86ea75302645a330390f85d8015c9",
+    "coverage-observations.json": "08a7832cd0e2102722cef0e2cada9328f52e76f761f42025b7e2687dde529fec",
+    "mutation-controls.json": "b11f977c52999cc22745cac362aa371fc4ca1edd57fd07fe44f1d7646bc122b6",
+    "restoration-controls.json": "90527b69f249d8abb20c528090c21fb7bb989c9efb46e57d365ceef13d4ec8be",
+    "finite-comparisons.json": "464b0fbc8ee3abd0533be89bfaf73336d734312eade7b0e8dca9c82162012dcb",
+    "vendor-verification.json": "383bd60ed07a91e7c1af1bf1a74f7b20e6e8b3a2c36953dd7c1112d01889dfe0",
+    "dependency-provenance.json": "e4a4cb1e344ee514eb7867dba789f6e64c7e1c629195ff61d3129dc56e07197f"
+  },
+  "independent_review": {
+    "status": "pending",
+    "intended_execution_reviewer": "/root",
+    "source_oracle_reviewer": "/root/web_provenance/guide_oracle",
+    "receipt": null,
+    "receipt_sha256": null
+  },
+  "expectation_provenance": {
+    "main_corpus": "Declarative source-derived expectations and a separate read-only source oracle",
+    "missing_query_case": "A retained failing exploratory run, exact original vendor-source inspection, explicit named diagnostic and DOM oracle, and a minimal locale restoration control",
+    "generator_reads_application_results": false
+  },
+  "limits": {
+    "whole_custom_source_100_percent_coverage": false,
+    "CFG_line_or_statement_percentage_claimed": false,
+    "browser_layout_or_native_integration_claimed": false,
+    "TurboLean_refinement_proof_claimed": false,
+    "universal_equivalence_proved": false,
+    "production_source_modified": false,
+    "Colab_execution_claimed": false,
+    "eligible_for_rebase": false,
+    "locale_values_and_generated_handlers_completely_verified": false,
+    "passing_assertions_establish_application_correctness": false
+  },
+  "uncredited_attempts": {
+    "development_runs_credited": false,
+    "failed_boundary_attempt": {
+      "path": "build/homepage-characterization/development/final-attempt-001/RESULT.json",
+      "sha256": "92e84b9d45b471f2bbdf6ce8bf5cfba6e62a70b9e65dc10f4a079a3e647a7249"
+    },
+    "preserved_49_case_passing_attempt": {
+      "path": "build/homepage-characterization/development/passing-attempt-049/RESULT.json",
+      "sha256": "6ccfd23f9d95bb4769ffdc9f58991e8c610f8e228c84aa986b7f2af3a8d8ceb3"
+    },
+    "missing_query_exploratory_failure": {
+      "path": "build/homepage-characterization/development/no-query-probe/result.json",
+      "sha256": "3caf213e0267d1a6c98b3f20f1bc121e7fc185d50b71efe9a51d3cc749136d48"
+    }
+  }
+}

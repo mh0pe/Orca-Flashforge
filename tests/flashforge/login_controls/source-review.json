@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "reviewer": "root independent of native GUI fixture author",
+  "native_execution_performed": false,
+  "coverage_credit": false,
+  "archive_sha256": "6e2589e666585d2dcaf8b874cbfa8421c92a141c5ff4d1d02f161ac5e89c93a5",
+  "manifest_sha256": "75b2097b24a749316d6ca27a791f3c1da8cf6f32e22789fde71a7a82ac367f21",
+  "portable_input_files_verified": 11,
+  "original_Git_dependencies_verified": 13,
+  "independent_active_AST_body_census": {
+    "src/slic3r/GUI/FlashForge/UserNameCtrl.cpp": 6,
+    "src/slic3r/GUI/FlashForge/UserNameCtrl.hpp": 2,
+    "src/slic3r/GUI/FlashForge/PasswordCtrl.cpp": 11,
+    "src/slic3r/GUI/FlashForge/PasswordCtrl.hpp": 0,
+    "src/slic3r/GUI/FlashForge/VerifyCodeCtrl.cpp": 5,
+    "src/slic3r/GUI/FlashForge/VerifyCodeCtrl.hpp": 2
+  },
+  "original_parse_diagnostics_retained": [
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/UserNameCtrl.cpp:61:7: warning: extra tokens at end of #else directive [-Wextra-tokens]",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/PasswordCtrl.cpp:74:7: warning: extra tokens at end of #else directive [-Wextra-tokens]"
+  ],
+  "source_inventory_sha256": "ff799547edab9220161aea0f4af5a6ba7fd5bba08f3e13f48ec2f28f18835b38",
+  "scenario_count": 9,
+  "controls": [
+    {
+      "name": "restore_username_constructor_value",
+      "classification": "policy_restoration",
+      "expected_assertion": "username.GetValue().empty()",
+      "completed_cases": 0
+    },
+    {
+      "name": "username_email_hint_changed",
+      "classification": "injected_fault",
+      "expected_assertion": "username_parts.text->GetHint()==wxGetTranslation(\"Email\")",
+      "completed_cases": 2
+    },
+    {
+      "name": "verify_icon_resource_changed",
+      "classification": "injected_fault",
+      "expected_assertion": "icon_calls[4].name==\"login-verify\" && icon_calls[4].window==&verify && icon_calls[4].pixels==18",
+      "completed_cases": 0
+    },
+    {
+      "name": "verify_paint_skips_render",
+      "classification": "injected_fault",
+      "expected_assertion": "verify_parts.page->GetPosition()==wxPoint(10,(verify.GetSize().y-18)/2)",
+      "completed_cases": 1
+    },
+    {
+      "name": "password_reveal_drops_text",
+      "classification": "injected_fault",
+      "expected_assertion": "password_parts.plain->GetValue()==masked_value && password.GetValue()==masked_value",
+      "completed_cases": 4
+    },
+    {
+      "name": "password_remask_drops_text",
+      "classification": "injected_fault",
+      "expected_assertion": "password_parts.text->GetValue()==plain_value && password.GetValue()==plain_value",
+      "completed_cases": 5
+    },
+    {
+      "name": "password_plain_getter_uses_stale_masked_value",
+      "classification": "injected_fault",
+      "expected_assertion": "password.GetValue()==plain_value",
+      "completed_cases": 5
+    },
+    {
+      "name": "show_encrypt_preserves_masked_text",
+      "classification": "policy_change",
+      "expected_assertion": "password.GetValue().empty()",
+      "completed_cases": 6
+    },
+    {
+      "name": "clear_txt_leaves_plain_text",
+      "classification": "injected_fault",
+      "expected_assertion": "password_parts.text->GetValue().empty() && password_parts.plain->GetValue().empty()",
+      "completed_cases": 7
+    },
+    {
+      "name": "reveal_uses_wrong_eye_bitmap",
+      "classification": "injected_fault",
+      "expected_assertion": "bitmap_color(*password_parts.eye)==icon_color(\"login-eye-on\")",
+      "completed_cases": 4
+    },
+    {
+      "name": "explicit_eye_repair_disabled",
+      "classification": "injected_fault",
+      "expected_assertion": "password_parts.eye->GetPosition()==original_eye_position && password_parts.eye->IsShown()",
+      "completed_cases": 5
+    },
+    {
+      "name": "paint_eye_repair_disabled",
+      "classification": "injected_fault",
+      "expected_assertion": "password_parts.eye->GetPosition()==original_eye_position && password_parts.eye->IsShown()",
+      "completed_cases": 5
+    }
+  ],
+  "source_review": [
+    "The complete original control sources and headers are compiled. Only icon resource loading is replaced at its existing declaration, returning real wxBitmap instances.",
+    "The constructor, public child inspection, actual shown-frame paint/event handling and destruction expectations agree with the original source.",
+    "Plain/masked password copies, hidden plaintext retained by ShowEncrypt, repeated clearing and unsupported hint mode behavior remain explicit characterization oracles.",
+    "The eye-position controls exercise the real layout path; unexpected native framework diagnostics cannot count as mutation success.",
+    "Fixture-only declarations supply standard precompiled-header includes; original class access and inline translation helpers are unchanged."
+  ],
+  "limits": [
+    "No native execution or pixel correctness is established by this input review.",
+    "Windows, macOS, full application icon loading, physical input/IME, fonts, catalogs and complete SDK reconstruction remain outside this Linux component run.",
+    "All raw branches and the declaration-only PasswordCtrl.hpp obligation must remain visible in the eventual assessment."
+  ],
+  "review_script_sha256": "28009ab9b01fe1083697e82920848cf59f4d208eb019afb12acbdcf0aea1f2e7"
+}

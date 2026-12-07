@@ -1,0 +1,871 @@
+{
+  "status": "passed",
+  "method": "Independent inert HTML tokenization, fresh Acorn parses, structural upstream comparison and exact raw V8 extents; no application or harness execution",
+  "node": "v24.22.3",
+  "v8": "13.6.233.17-node.63",
+  "parser_sha256": "fc3ed7b81e58464715d0291402892f22c3d86ea75302645a330390f85d8015c9",
+  "parser_version": "8.18.0",
+  "external_script_count": 18,
+  "inline_script_count": 2,
+  "parsed_scripts": [
+    {
+      "resource": "resources/web/homepage/js/vue@3.js",
+      "sha256": "4cfa2ce319ba2fc9c4f49a2790ceb68919c7590a14829c0dd2cf2239d344eaf3",
+      "utf16_code_units": 159001,
+      "top_level_statements": 1,
+      "explicit_functions": 1164,
+      "kind": "external"
+    },
+    {
+      "resource": "resources/web/homepage/js/vue-i18n.js",
+      "sha256": "597f6307191d01ba69efb9bc88e2c2913432ddf35c8a47fee37f7e6ae9228588",
+      "utf16_code_units": 58163,
+      "top_level_statements": 1,
+      "explicit_functions": 526,
+      "kind": "external"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementPlus.js",
+      "sha256": "4840b86085a67456c82effca7cae25838d5503a8df1764e8690075fba986567d",
+      "utf16_code_units": 2203564,
+      "top_level_statements": 1,
+      "explicit_functions": 7100,
+      "kind": "external"
+    },
+    {
+      "resource": "resources/web/include/jquery-2.1.1.min.js",
+      "sha256": "9451ed8fd4c4fd0d216a5f3e80409c0f8759a404fb1dda1f9b8b27aa39d74a6f",
+      "utf16_code_units": 84246,
+      "top_level_statements": 1,
+      "explicit_functions": 561,
+      "kind": "external"
+    },
+    {
+      "resource": "resources/web/include/json2.js",
+      "sha256": "a007665847c56ceb60d3484735fcfad6979331d4b10740803ae1f31c4fa55df4",
+      "utf16_code_units": 6669,
+      "top_level_statements": 3,
+      "explicit_functions": 11,
+      "kind": "external"
+    },
+    {
+      "resource": "resources/web/include/globalapi.js",
+      "sha256": "72356a398d3d1dc59bb8b1e3a1beeff69d3a0e265affe67f231d781a6391a0b5",
+      "utf16_code_units": 8222,
+      "top_level_statements": 30,
+      "explicit_functions": 29,
+      "kind": "external"
+    },
+    {
+      "resource": "resources/web/include/swiper/swiper-bundle.min.js",
+      "sha256": "330fe5965859f5757348be82340b21f1d473cc9b3fb8c3b1fcd4e082aaf4c0a9",
+      "utf16_code_units": 135574,
+      "top_level_statements": 1,
+      "explicit_functions": 574,
+      "kind": "external"
+    },
+    {
+      "resource": "resources/web/data/text.js",
+      "sha256": "c13fbba3fe3ff29417067577bef39a2239f576bcb484671a4527a2a65e5cfd6f",
+      "utf16_code_units": 63330,
+      "top_level_statements": 4,
+      "explicit_functions": 1,
+      "kind": "external"
+    },
+    {
+      "resource": "resources/web/homepage/js/text.js",
+      "sha256": "6bfc8c0a57696780809c6a1c379fdcc6fa03499651716a969757390832986196",
+      "utf16_code_units": 16755,
+      "top_level_statements": 4,
+      "explicit_functions": 1,
+      "kind": "external"
+    },
+    {
+      "resource": "resources/web/homepage/js/home.js",
+      "sha256": "ed225b67b92a164245bb5a75697576e038c9eb4ad22da91fc18fb8f41aa0f6e7",
+      "utf16_code_units": 13818,
+      "top_level_statements": 40,
+      "explicit_functions": 37,
+      "kind": "external"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementLang/zh_CN.js",
+      "sha256": "18b54ccc8564e5f62b1849e0ffc70c6cf00cd378122bc0e8db2df4365428d8e7",
+      "utf16_code_units": 6460,
+      "top_level_statements": 1,
+      "explicit_functions": 2,
+      "kind": "external"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementLang/en.js",
+      "sha256": "7432b04c661c813b279547d8764ec218ddae9c100fa40fd5b15a639c1cd8eb8a",
+      "utf16_code_units": 5111,
+      "top_level_statements": 1,
+      "explicit_functions": 2,
+      "kind": "external"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementLang/ko_KR.js",
+      "sha256": "ee1b906c43243ef050f333d11c182dd174d66d6656602ec6b2283aaa07ccaa0b",
+      "utf16_code_units": 6542,
+      "top_level_statements": 1,
+      "explicit_functions": 2,
+      "kind": "external"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementLang/de_DE.js",
+      "sha256": "cbc4cc6ea2e8046bea1db22f31c55a9fe189db65bf1f1da1edfdebeb62c4e2e3",
+      "utf16_code_units": 4028,
+      "top_level_statements": 1,
+      "explicit_functions": 2,
+      "kind": "external"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementLang/fr_FR.js",
+      "sha256": "6b1d677ad58f27998eb2e8e91810e02d1520ffebb1c0aabf851ae33e0630cbb8",
+      "utf16_code_units": 5591,
+      "top_level_statements": 1,
+      "explicit_functions": 2,
+      "kind": "external"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementLang/lt_LT.js",
+      "sha256": "0b5fe59b5fef9b7f2cbfdda4e73a1fa647f12c9bd726512232dce0166efa2a2f",
+      "utf16_code_units": 4156,
+      "top_level_statements": 1,
+      "explicit_functions": 2,
+      "kind": "external"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementLang/es_ES.js",
+      "sha256": "70630015a80554105d5bbb995d5edb4cc079f258e3759ede3c74e19f3b72296b",
+      "utf16_code_units": 3856,
+      "top_level_statements": 1,
+      "explicit_functions": 2,
+      "kind": "external"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementLang/ru_RU.js",
+      "sha256": "353264fb2f27ec9cd8b63ec29d6e918eabdba2ffbf29d4f0b505cb0f747e7a79",
+      "utf16_code_units": 8141,
+      "top_level_statements": 1,
+      "explicit_functions": 2,
+      "kind": "external"
+    },
+    {
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+      "utf16_code_units": 11677,
+      "top_level_statements": 12,
+      "explicit_functions": 23,
+      "kind": "inline"
+    },
+    {
+      "resource": "resources/web/homepage/index.html#inline-19",
+      "sha256": "a992ba12719fc33d600a718625a84569b7d5b13b788ed7f3234f3856072681d1",
+      "utf16_code_units": 859,
+      "top_level_statements": 2,
+      "explicit_functions": 2,
+      "kind": "inline"
+    }
+  ],
+  "home_delta": [
+    {
+      "name": "OnInit",
+      "classification": "changed"
+    },
+    {
+      "name": "Set_RecentFile_MouseRightBtn_Event",
+      "classification": "structurally_identical"
+    },
+    {
+      "name": "HandleStudio",
+      "classification": "changed"
+    },
+    {
+      "name": "GotoMenu",
+      "classification": "changed"
+    },
+    {
+      "name": "SetLoginInfo",
+      "classification": "changed"
+    },
+    {
+      "name": "SetUserOffline",
+      "classification": "structurally_identical"
+    },
+    {
+      "name": "SetMallUrl",
+      "classification": "structurally_identical"
+    },
+    {
+      "name": "ShowRecentFileList",
+      "classification": "structurally_identical"
+    },
+    {
+      "name": "ShowRecnetFileContextMenu",
+      "classification": "structurally_identical"
+    },
+    {
+      "name": "SendMsg_GetLoginInfo",
+      "classification": "structurally_identical"
+    },
+    {
+      "name": "SendMsg_GetRecentFile",
+      "classification": "structurally_identical"
+    },
+    {
+      "name": "OnLoginOrRegister",
+      "classification": "structurally_identical"
+    },
+    {
+      "name": "OnClickModelDepot",
+      "classification": "structurally_identical"
+    },
+    {
+      "name": "OnClickNewProject",
+      "classification": "structurally_identical"
+    },
+    {
+      "name": "OnClickOpenProject",
+      "classification": "structurally_identical"
+    },
+    {
+      "name": "OnOpenRecentFile",
+      "classification": "structurally_identical"
+    },
+    {
+      "name": "OnDeleteRecentFile",
+      "classification": "structurally_identical"
+    },
+    {
+      "name": "OnDeleteAllRecentFiles",
+      "classification": "structurally_identical"
+    },
+    {
+      "name": "UpdateRecentClearBtnDisplay",
+      "classification": "structurally_identical"
+    },
+    {
+      "name": "OnExploreRecentFile",
+      "classification": "structurally_identical"
+    },
+    {
+      "name": "OnLogOut",
+      "classification": "structurally_identical"
+    },
+    {
+      "name": "BeginDownloadNetworkPlugin",
+      "classification": "structurally_identical"
+    },
+    {
+      "name": "OutputKey",
+      "classification": "structurally_identical"
+    },
+    {
+      "name": "OpenWikiUrl",
+      "classification": "structurally_identical"
+    },
+    {
+      "name": "InitStaffPick",
+      "classification": "structurally_identical"
+    },
+    {
+      "name": "SendMsg_GetStaffPick",
+      "classification": "structurally_identical"
+    },
+    {
+      "name": "ShowStaffPick",
+      "classification": "changed"
+    },
+    {
+      "name": "OpenOneStaffPickModel",
+      "classification": "structurally_identical"
+    },
+    {
+      "name": "OnClickOpenImageGenerate3D",
+      "classification": "added"
+    },
+    {
+      "name": "OpenUrl",
+      "classification": "added"
+    },
+    {
+      "name": "SendNetworkRequestGet",
+      "classification": "added"
+    },
+    {
+      "name": "SendShowPromoShare",
+      "classification": "added"
+    },
+    {
+      "name": "SendTrackShopifyClick",
+      "classification": "added"
+    },
+    {
+      "name": "SetLoginPanelVisibility",
+      "classification": "deleted"
+    }
+  ],
+  "keyboard_mousewheel_ast_matches_upstream": true,
+  "custom_bodies": 34,
+  "exact_raw_joins": [
+    {
+      "id": "resources/web/homepage/js/home.js#891:1080",
+      "resource": "resources/web/homepage/js/home.js",
+      "classification": "changed",
+      "start_utf16": 891,
+      "end_utf16": 1080,
+      "definition_sha256": "7c484e269521450967f0c2c3707d8b50789ba9c89d43fc787a5ccb39ec1e08cd",
+      "executions": 50,
+      "observed_ranges": 1,
+      "positive_ranges": 1,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 891,
+        "end_offset": 1080
+      }
+    },
+    {
+      "id": "resources/web/homepage/js/home.js#2461:3490",
+      "resource": "resources/web/homepage/js/home.js",
+      "classification": "changed",
+      "start_utf16": 2461,
+      "end_utf16": 3490,
+      "definition_sha256": "ebf3da5f4bf07d4a3f0761f3ac531c4201abcf63caff141d658cf7609e1ba416",
+      "executions": 75,
+      "observed_ranges": 18,
+      "positive_ranges": 18,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 2461,
+        "end_offset": 3490
+      }
+    },
+    {
+      "id": "resources/web/homepage/js/home.js#3492:3959",
+      "resource": "resources/web/homepage/js/home.js",
+      "classification": "changed",
+      "start_utf16": 3492,
+      "end_utf16": 3959,
+      "definition_sha256": "8e3e0aec61080d160bef9eb827e724c6cd5a957964806abdc78066b204d0546c",
+      "executions": 71,
+      "observed_ranges": 4,
+      "positive_ranges": 4,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 3492,
+        "end_offset": 3959
+      }
+    },
+    {
+      "id": "resources/web/homepage/js/home.js#3961:4429",
+      "resource": "resources/web/homepage/js/home.js",
+      "classification": "changed",
+      "start_utf16": 3961,
+      "end_utf16": 4429,
+      "definition_sha256": "8b790798a51ebdf5f80779a336925abd705081bd9dd232fe0b8910e4122b41fc",
+      "executions": 14,
+      "observed_ranges": 4,
+      "positive_ranges": 4,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 3961,
+        "end_offset": 4429
+      }
+    },
+    {
+      "id": "resources/web/homepage/js/home.js#11128:12267",
+      "resource": "resources/web/homepage/js/home.js",
+      "classification": "changed",
+      "start_utf16": 11128,
+      "end_utf16": 12267,
+      "definition_sha256": "11442d2f2e2431378c9c56db5b56af62ce96b0b0b60f5787138a22bff102aaf1",
+      "executions": 5,
+      "observed_ranges": 4,
+      "positive_ranges": 4,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 11128,
+        "end_offset": 12267
+      }
+    },
+    {
+      "id": "resources/web/homepage/js/home.js#12539:12785",
+      "resource": "resources/web/homepage/js/home.js",
+      "classification": "added",
+      "start_utf16": 12539,
+      "end_utf16": 12785,
+      "definition_sha256": "e36fe8b07990b6f44ed5c4dc344c7926c7891011cdaf2dd4b536730e60760f07",
+      "executions": 3,
+      "observed_ranges": 1,
+      "positive_ranges": 1,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 12539,
+        "end_offset": 12785
+      }
+    },
+    {
+      "id": "resources/web/homepage/js/home.js#12787:12980",
+      "resource": "resources/web/homepage/js/home.js",
+      "classification": "added",
+      "start_utf16": 12787,
+      "end_utf16": 12980,
+      "definition_sha256": "0aae010de6c756e1635f3bd916886426fc0aae583cbc914c35bd726eb085c7e8",
+      "executions": 13,
+      "observed_ranges": 1,
+      "positive_ranges": 1,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 12787,
+        "end_offset": 12980
+      }
+    },
+    {
+      "id": "resources/web/homepage/js/home.js#12982:13282",
+      "resource": "resources/web/homepage/js/home.js",
+      "classification": "added",
+      "start_utf16": 12982,
+      "end_utf16": 13282,
+      "definition_sha256": "00d01176ba92b8ebe4d545a54ca2bf6ffefaebc3c5b84e7fbe0dc159724cead5",
+      "executions": 140,
+      "observed_ranges": 1,
+      "positive_ranges": 1,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 12982,
+        "end_offset": 13282
+      }
+    },
+    {
+      "id": "resources/web/homepage/js/home.js#13325:13531",
+      "resource": "resources/web/homepage/js/home.js",
+      "classification": "added",
+      "start_utf16": 13325,
+      "end_utf16": 13531,
+      "definition_sha256": "57b532305335dab2adad70d2ef835d225db7eba679b15a0337662ecd467f1c35",
+      "executions": 6,
+      "observed_ranges": 1,
+      "positive_ranges": 1,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 13325,
+        "end_offset": 13531
+      }
+    },
+    {
+      "id": "resources/web/homepage/js/home.js#13550:13737",
+      "resource": "resources/web/homepage/js/home.js",
+      "classification": "added",
+      "start_utf16": 13550,
+      "end_utf16": 13737,
+      "definition_sha256": "50118ad1beaf59a23cd68d0b099f91845edf1b354432846f9eba0053cca5262e",
+      "executions": 11,
+      "observed_ranges": 1,
+      "positive_ranges": 1,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 13550,
+        "end_offset": 13737
+      }
+    },
+    {
+      "id": "resources/web/homepage/js/text.js#16043:16754",
+      "resource": "resources/web/homepage/js/text.js",
+      "classification": "added_translation",
+      "start_utf16": 16043,
+      "end_utf16": 16754,
+      "definition_sha256": "7f94620b0f4b8f3c792c0057f9fc15ab3781be3578ddd8dc53292fe0f72aea4e",
+      "executions": 55,
+      "observed_ranges": 6,
+      "positive_ranges": 6,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 16043,
+        "end_offset": 16754
+      }
+    },
+    {
+      "id": "resources/web/homepage/index.html#inline-18#331:1607",
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "classification": "added_inline",
+      "start_utf16": 331,
+      "end_utf16": 1607,
+      "definition_sha256": "85adad4ff6139265dd9011d55e48fe8817dcf360cf888e60fc26e1ce3cb7b8a3",
+      "executions": 64,
+      "observed_ranges": 1,
+      "positive_ranges": 1,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 331,
+        "end_offset": 1607
+      }
+    },
+    {
+      "id": "resources/web/homepage/index.html#inline-18#352:1601",
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "classification": "added_inline",
+      "start_utf16": 352,
+      "end_utf16": 1601,
+      "definition_sha256": "0af366f734025e3ec9e789f018ad3afbca020bb9d7c24bc85301ea018a568ec6",
+      "executions": 14,
+      "observed_ranges": 3,
+      "positive_ranges": 3,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 352,
+        "end_offset": 1601
+      }
+    },
+    {
+      "id": "resources/web/homepage/index.html#inline-18#644:1405",
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "classification": "added_inline",
+      "start_utf16": 644,
+      "end_utf16": 1405,
+      "definition_sha256": "6c632f5b20422608ef13b5b885a1281dfe0d6e46d3efd962934f104c246ae082",
+      "executions": 13,
+      "observed_ranges": 1,
+      "positive_ranges": 1,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 644,
+        "end_offset": 1405
+      }
+    },
+    {
+      "id": "resources/web/homepage/index.html#inline-18#833:1393",
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "classification": "added_inline",
+      "start_utf16": 833,
+      "end_utf16": 1393,
+      "definition_sha256": "08efb09a38b2dcd1dd9338be1bf3ca9311ad16f3fe2abadbc6a8fb2aa8029da5",
+      "executions": 14,
+      "observed_ranges": 7,
+      "positive_ranges": 7,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 833,
+        "end_offset": 1393
+      }
+    },
+    {
+      "id": "resources/web/homepage/index.html#inline-18#1637:11082",
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "classification": "added_inline",
+      "start_utf16": 1637,
+      "end_utf16": 11082,
+      "definition_sha256": "2582ef624b2c4a39fc01843df6f0d628e782fea55541ae6e0a82ebd356e77e25",
+      "executions": 50,
+      "observed_ranges": 1,
+      "positive_ranges": 1,
+      "matched_extent": {
+        "kind": "Acorn_method_property",
+        "start_offset": 1632,
+        "end_offset": 11082
+      }
+    },
+    {
+      "id": "resources/web/homepage/index.html#inline-18#2416:2653",
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "classification": "added_inline",
+      "start_utf16": 2416,
+      "end_utf16": 2653,
+      "definition_sha256": "f489e3764d954479ea803a77db563abd14ab7517b53320c90a50886eee85ef3a",
+      "executions": 25,
+      "observed_ranges": 1,
+      "positive_ranges": 1,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 2416,
+        "end_offset": 2653
+      }
+    },
+    {
+      "id": "resources/web/homepage/index.html#inline-18#2797:3062",
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "classification": "added_inline",
+      "start_utf16": 2797,
+      "end_utf16": 3062,
+      "definition_sha256": "d2c3c01ad96d60268b3babfc93444125414c80c203317b42d712a7374f33289a",
+      "executions": 21,
+      "observed_ranges": 1,
+      "positive_ranges": 1,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 2797,
+        "end_offset": 3062
+      }
+    },
+    {
+      "id": "resources/web/homepage/index.html#inline-18#3193:3554",
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "classification": "added_inline",
+      "start_utf16": 3193,
+      "end_utf16": 3554,
+      "definition_sha256": "6e457371cc696d797830ecc1357f6a06a6686488c8efb65902e9090680c6513f",
+      "executions": 31,
+      "observed_ranges": 1,
+      "positive_ranges": 1,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 3193,
+        "end_offset": 3554
+      }
+    },
+    {
+      "id": "resources/web/homepage/index.html#inline-18#3695:3963",
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "classification": "added_inline",
+      "start_utf16": 3695,
+      "end_utf16": 3963,
+      "definition_sha256": "9334deac79c48d43da8dd514d7325e441479b3fc524e06cc6c41fc56133791b1",
+      "executions": 21,
+      "observed_ranges": 1,
+      "positive_ranges": 1,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 3695,
+        "end_offset": 3963
+      }
+    },
+    {
+      "id": "resources/web/homepage/index.html#inline-18#4226:4617",
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "classification": "added_inline",
+      "start_utf16": 4226,
+      "end_utf16": 4617,
+      "definition_sha256": "3d3c224a742c17d23e51d5bf6c1a8cbd45847a5911569f969b0d3a14cf7e8dc6",
+      "executions": 25,
+      "observed_ranges": 1,
+      "positive_ranges": 1,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 4226,
+        "end_offset": 4617
+      }
+    },
+    {
+      "id": "resources/web/homepage/index.html#inline-18#4652:4729",
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "classification": "added_inline",
+      "start_utf16": 4652,
+      "end_utf16": 4729,
+      "definition_sha256": "968242f62536958748e1dd8a0b974c9263d119c52d4738e0291ba22896e0a546",
+      "executions": 1,
+      "observed_ranges": 1,
+      "positive_ranges": 1,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 4652,
+        "end_offset": 4729
+      }
+    },
+    {
+      "id": "resources/web/homepage/index.html#inline-18#4766:4839",
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "classification": "added_inline",
+      "start_utf16": 4766,
+      "end_utf16": 4839,
+      "definition_sha256": "0376ac5dc80ff9d4deeaddaa5b9cb59286b6b5e5680884c5f36d3f59dd326d72",
+      "executions": 1,
+      "observed_ranges": 1,
+      "positive_ranges": 1,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 4766,
+        "end_offset": 4839
+      }
+    },
+    {
+      "id": "resources/web/homepage/index.html#inline-18#4926:7393",
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "classification": "added_inline",
+      "start_utf16": 4926,
+      "end_utf16": 7393,
+      "definition_sha256": "e5e8bb2e6a429a3bd992c7adbc6603dfb4980fe7fc536271f9426de8b4629460",
+      "executions": 72,
+      "observed_ranges": 29,
+      "positive_ranges": 28,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 4926,
+        "end_offset": 7393
+      }
+    },
+    {
+      "id": "resources/web/homepage/index.html#inline-18#5650:5704",
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "classification": "added_inline",
+      "start_utf16": 5650,
+      "end_utf16": 5704,
+      "definition_sha256": "688e5003c4a6b7106ceafecf50acf002cac5c1e0e40963b4a6ec8a1fdaa22091",
+      "executions": 11,
+      "observed_ranges": 1,
+      "positive_ranges": 1,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 5650,
+        "end_offset": 5704
+      }
+    },
+    {
+      "id": "resources/web/homepage/index.html#inline-18#7414:8228",
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "classification": "added_inline",
+      "start_utf16": 7414,
+      "end_utf16": 8228,
+      "definition_sha256": "fa0f6c128b64b69e89df025c3e55923ec99cff8c1de4a736a668266c6a0039cc",
+      "executions": 50,
+      "observed_ranges": 1,
+      "positive_ranges": 1,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 7414,
+        "end_offset": 8228
+      }
+    },
+    {
+      "id": "resources/web/homepage/index.html#inline-18#7480:8217",
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "classification": "added_inline",
+      "start_utf16": 7480,
+      "end_utf16": 8217,
+      "definition_sha256": "8ff1b124581490bd054a8bf12fa20bf399410c0c7a998d33d4b76bb3594188c0",
+      "executions": 21,
+      "observed_ranges": 1,
+      "positive_ranges": 1,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 7480,
+        "end_offset": 8217
+      }
+    },
+    {
+      "id": "resources/web/homepage/index.html#inline-18#7509:8204",
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "classification": "added_inline",
+      "start_utf16": 7509,
+      "end_utf16": 8204,
+      "definition_sha256": "0d8aa778a63ea6a24b1c97ba0a601c8e1bf6c7e325a6f06b0822e0f8eeb697a0",
+      "executions": 21,
+      "observed_ranges": 2,
+      "positive_ranges": 2,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 7509,
+        "end_offset": 8204
+      }
+    },
+    {
+      "id": "resources/web/homepage/index.html#inline-18#8251:8319",
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "classification": "added_inline",
+      "start_utf16": 8251,
+      "end_utf16": 8319,
+      "definition_sha256": "ab7de77dc416371f3fd386681f1d1b1c1bbd941a65d98c0685189c09dbf27dc4",
+      "executions": 50,
+      "observed_ranges": 1,
+      "positive_ranges": 1,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 8251,
+        "end_offset": 8319
+      }
+    },
+    {
+      "id": "resources/web/homepage/index.html#inline-18#8352:8756",
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "classification": "added_inline",
+      "start_utf16": 8352,
+      "end_utf16": 8756,
+      "definition_sha256": "ac2ff7a400aeb35f3d85b2c47c8171f3e272a45e827a13a4f480aeede5d70fb7",
+      "executions": 5,
+      "observed_ranges": 6,
+      "positive_ranges": 6,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 8352,
+        "end_offset": 8756
+      }
+    },
+    {
+      "id": "resources/web/homepage/index.html#inline-18#8787:9111",
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "classification": "added_inline",
+      "start_utf16": 8787,
+      "end_utf16": 9111,
+      "definition_sha256": "5c074be7e1b620d9a3b0164bb5b1f4a1913170c935ae3ba60693db5e3246de75",
+      "executions": 10,
+      "observed_ranges": 4,
+      "positive_ranges": 4,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 8787,
+        "end_offset": 9111
+      }
+    },
+    {
+      "id": "resources/web/homepage/index.html#inline-18#9139:9257",
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "classification": "added_inline",
+      "start_utf16": 9139,
+      "end_utf16": 9257,
+      "definition_sha256": "126de42f8fed60c1443018d4cecb21ff4db7d53b3e918ff749cbb846d9e28685",
+      "executions": 2,
+      "observed_ranges": 1,
+      "positive_ranges": 1,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 9139,
+        "end_offset": 9257
+      }
+    },
+    {
+      "id": "resources/web/homepage/index.html#inline-18#9287:9552",
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "classification": "added_inline",
+      "start_utf16": 9287,
+      "end_utf16": 9552,
+      "definition_sha256": "5da5b3c6426c2e5b7621a9c8cc1d15a59cd26ebb0d7f3729739514b75b9a3887",
+      "executions": 14,
+      "observed_ranges": 6,
+      "positive_ranges": 6,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 9287,
+        "end_offset": 9552
+      }
+    },
+    {
+      "id": "resources/web/homepage/index.html#inline-18#9586:10025",
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "classification": "added_inline",
+      "start_utf16": 9586,
+      "end_utf16": 10025,
+      "definition_sha256": "a8dcf210c4cdad7cfee4ac296e67bf26db044cbe79d57359aef1a46178768c20",
+      "executions": 7,
+      "observed_ranges": 3,
+      "positive_ranges": 3,
+      "matched_extent": {
+        "kind": "Acorn_function_value",
+        "start_offset": 9586,
+        "end_offset": 10025
+      }
+    }
+  ],
+  "observed_ranges": 117,
+  "positive_ranges": 116,
+  "zero_ranges": [
+    {
+      "id": "resources/web/homepage/index.html#inline-18#4926:7393",
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "startOffset": 7311,
+      "endOffset": 7315,
+      "count": 0,
+      "source": "?? 0"
+    }
+  ],
+  "CFG_branch_line_statement_coverage_claimed": false
+}

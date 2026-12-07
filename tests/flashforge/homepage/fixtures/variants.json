@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "production_edits": false,
+  "original_coverage_credit_for_variants": false,
+  "variants": [
+    {
+      "name": "wrong_image_command",
+      "kind": "defect_injecting_mutation",
+      "resource": "resources/web/homepage/js/home.js",
+      "old_utf8": "tSend['command']=\"image_generate_3d\";",
+      "new_utf8": "tSend['command']=\"image_generate_wrong\";",
+      "cases": ["initial-and-wrappers"],
+      "required_assertion_fragment": "commands/native-events"
+    },
+    {
+      "name": "nested_open_url",
+      "kind": "defect_injecting_mutation",
+      "resource": "resources/web/homepage/js/home.js",
+      "old_utf8": "tSend['url']=url;",
+      "new_utf8": "tSend['data']={url:url};",
+      "cases": ["initial-and-wrappers"],
+      "required_assertion_fragment": "commands/native-events"
+    },
+    {
+      "name": "missing_login_refresh_event",
+      "kind": "defect_injecting_mutation",
+      "resource": "resources/web/homepage/js/home.js",
+      "old_utf8": "$(\"#Login2\").css(\"display\",\"flex\");\n\twindow.dispatchEvent(new CustomEvent(\"szOrcaMyPonitMounted\"))",
+      "new_utf8": "$(\"#Login2\").css(\"display\",\"flex\");",
+      "cases": ["avatar-and-text"],
+      "required_assertion_fragment": "new/point-events"
+    },
+    {
+      "name": "missing_menu_refresh_event",
+      "kind": "defect_injecting_mutation",
+      "resource": "resources/web/homepage/js/home.js",
+      "old_utf8": "if (strMenu == 'my_point')",
+      "new_utf8": "if (strMenu == '__disabled_points__')",
+      "cases": ["hidden-points-refresh"],
+      "required_assertion_fragment": "missing-menu-event/native-events"
+    },
+    {
+      "name": "default_avatar_overwrite",
+      "kind": "defect_injecting_mutation",
+      "resource": "resources/web/homepage/js/home.js",
+      "old_utf8": "if(strAvatar != \"default.jpg\")",
+      "new_utf8": "if(true)",
+      "cases": ["avatar-and-text"],
+      "required_assertion_fragment": "sentinel/dom/0/attribute"
+    },
+    {
+      "name": "reintroduced_staff_title",
+      "kind": "defect_injecting_mutation",
+      "resource": "resources/web/homepage/js/home.js",
+      "old_utf8": "'\t<div  class=\"HotModel_NameText TextS1\">'",
+      "new_utf8": "'\t<div title=\"'+ModelName+'\" class=\"HotModel_NameText TextS1\">'",
+      "cases": ["legacy-staff-rendering"],
+      "required_assertion_fragment": "model/dom/1/attribute"
+    },
+    {
+      "name": "duplicate_staff_reinitialized",
+      "kind": "defect_injecting_mutation",
+      "resource": "resources/web/homepage/js/home.js",
+      "old_utf8": "if( SS1==SS2 )",
+      "new_utf8": "if(false)",
+      "cases": ["legacy-staff-rendering"],
+      "required_assertion_fragment": "same/state/reference_identity/staff"
+    },
+    {
+      "name": "inverted_total_response_match",
+      "kind": "defect_injecting_mutation",
+      "resource": "resources/web/homepage/index.html",
+      "old_utf8": "request_type == request_type_total_point.value",
+      "new_utf8": "request_type != request_type_total_point.value",
+      "cases": ["stale-and-duplicate-response"],
+      "required_assertion_fragment": "stale/state/app/user_points"
+    },
+    {
+      "name": "history_loading_not_cleared",
+      "kind": "defect_injecting_mutation",
+      "resource": "resources/web/homepage/index.html",
+      "old_utf8": "table_loading.value = false",
+      "new_utf8": "void table_loading.value",
+      "cases": ["mounted-response-success"],
+      "required_assertion_fragment": "responses/state/app/table_loading"
+    },
+    {
+      "name": "helper_handler_not_restored",
+      "kind": "defect_injecting_mutation",
+      "resource": "resources/web/homepage/index.html",
+      "old_utf8": "window.postMessage = originalPostMessage",
+      "new_utf8": "void originalPostMessage",
+      "expected_occurrences": 2,
+      "occurrence": 0,
+      "cases": ["helper-success"],
+      "required_assertion_fragment": "success/state/helpers/a/handler_restored"
+    },
+    {
+      "name": "invalid_benefit_enabled",
+      "kind": "defect_injecting_mutation",
+      "resource": "resources/web/homepage/index.html",
+      "old_utf8": "if (item.invalid) {",
+      "new_utf8": "if (false) {",
+      "cases": ["benefits-dom-actions"],
+      "required_assertion_fragment": "invalid/native-events"
+    },
+    {
+      "name": "navigation_before_tracking",
+      "kind": "defect_injecting_mutation",
+      "resource": "resources/web/homepage/index.html",
+      "old_utf8": "SendTrackShopifyClick()\n                OpenUrl(url)",
+      "new_utf8": "OpenUrl(url)\n                SendTrackShopifyClick()",
+      "cases": ["queue-error-token"],
+      "required_assertion_fragment": "token/native-events"
+    },
+    {
+      "name": "wrong_translation_fallback",
+      "kind": "defect_injecting_mutation",
+      "resource": "resources/web/homepage/js/text.js",
+      "old_utf8": "if (!LangTextMyPoint.hasOwnProperty(strLang)) strLang = \"en\";",
+      "new_utf8": "if (!LangTextMyPoint.hasOwnProperty(strLang)) strLang = \"zh_CN\";",
+      "cases": ["translation-unsupported"],
+      "required_assertion_fragment": "translate/dom/0/text"
+    },
+    {
+      "name": "stable_site_id",
+      "kind": "restoration_control",
+      "resource": "resources/web/homepage/index.html",
+      "old_utf8": "SendNetworkRequestGet(url, `get_site_url_${Date.now()}`)",
+      "new_utf8": "SendNetworkRequestGet(url, request_type_site_url.value[request_type_site_url.value.length - 1])",
+      "cases": ["site-clock-mismatch"],
+      "expected_different_fields": {"advance": ["native_events"]},
+      "purpose": "Reuses the actual recorded ID so the emitted request matches it under an advancing clock. The same T+1 reply remains unmatched; the later T reply removes the ID and opens the queued URL. That final ID was actually emitted by the control but was never emitted by the original."
+    },
+    {
+      "name": "finite_total",
+      "kind": "restoration_control",
+      "resource": "resources/web/homepage/index.html",
+      "old_utf8": "total.value = Number(data?.total) ?? 0",
+      "new_utf8": "total.value = Number.isFinite(Number(data?.total)) ? Number(data?.total) : 0",
+      "cases": ["response-errors"],
+      "expected_different_fields": {"failed-responses": ["state"]},
+      "purpose": "Finite-value guard changes the independently expected missing-total result from typed NaN to zero."
+    },
+    {
+      "name": "default_i18n_locale",
+      "kind": "restoration_control",
+      "resource": "resources/web/homepage/index.html",
+      "old_utf8": "i18n.global.locale.value = page_local",
+      "new_utf8": "i18n.global.locale.value = page_local || 'en'",
+      "cases": ["missing-query-mounted-login"],
+      "expected_different_fields": {"login": ["state", "dom", "diagnostics", "expressions"]},
+      "purpose": "The same real login/event and native inputs use a valid default I18n locale. Error 23 disappears and the actual Vue-rendered menu/points DOM recovers while the five API requests retain their original English fallback."
+    }
+  ]
+}

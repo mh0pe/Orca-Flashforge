@@ -1,0 +1,863 @@
+{
+  "schema_version": 1,
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "platform": "linux",
+  "configuration": "C++17; real wx GTK Unicode; original application Unicode/I18N defines; no include overlay",
+  "generator_sha256": "3b0c29a58e83f8ef80ffcfd8b3bef9a3d4dd890dbfd3203bd3edbea19a49ea58",
+  "libclang_package_version": "18.1.1",
+  "resource_directory": "/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/llvm-18/lib/clang/18",
+  "arguments": [
+    "-x",
+    "c++",
+    "-resource-dir=/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/llvm-18/lib/clang/18",
+    "-std=c++17",
+    "-O0",
+    "-g0",
+    "-pthread",
+    "-DwxUSE_UNICODE",
+    "-D_UNICODE",
+    "-DUNICODE",
+    "-DWXINTL_NO_GETTEXT_MACRO",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/login_controls",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+    "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+    "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+    "-D__WXGTK__",
+    "-include",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/login_controls/prelude.hpp",
+    "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+    "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/eigen3"
+  ],
+  "complete_source_inventory": false,
+  "eligible_for_rebase": false,
+  "limitations": [
+    "Only active explicit bodies in this Linux/C++17 configuration are inventoried.",
+    "The password click lambda is an independent explicit body. Generated or uninstantiated methods are not credited from declarations.",
+    "Source-span ABI matches are execution observations, not equivalence proofs. Inactive platform code and all template instantiations are not established."
+  ],
+  "original_dependencies_sha256": {
+    "src/libslic3r/Color.hpp": "2e17e94e73b23736ea23c38d49701bea41dd58e1cc069928a8501b77f6242e2b",
+    "src/slic3r/GUI/BitmapCache.hpp": "bfa6131507d3ea74ba1035bd1df6608a59a0596d2279d6aa21fdd84fbd7e34c8",
+    "src/slic3r/GUI/FlashForge/PasswordCtrl.cpp": "55cba6d6f88d2a7a5df586f5344d66003bbde12337165499565067715831799a",
+    "src/slic3r/GUI/FlashForge/PasswordCtrl.hpp": "af9cb75b6ee561d5ec360cf40094e0e9f024d5b6d5974ecdf160271013437620",
+    "src/slic3r/GUI/FlashForge/UserNameCtrl.cpp": "368b69d57ce4433d593186e79cb1962ac7315c2f5851e6aef67088a613cb4b14",
+    "src/slic3r/GUI/FlashForge/UserNameCtrl.hpp": "99f2435bd61f6550f76f077d33e635b1ecb0067f77305211872df761938ddb7c",
+    "src/slic3r/GUI/FlashForge/VerifyCodeCtrl.cpp": "5f85ef146bb332294ec3a8c9d5ae758010d59436c6e02183df88cfa14b7512a8",
+    "src/slic3r/GUI/FlashForge/VerifyCodeCtrl.hpp": "2c923c15b67b1ff0a8643c51dba524ad1f30e8454c1dde5d1f2a58b3d01e9b01",
+    "src/slic3r/GUI/I18N.hpp": "7c8c715bff97a607b9005e2c293ff5c711d2a3527e3ef697c0629deffa6dc269",
+    "src/slic3r/GUI/Widgets/Label.hpp": "fb56302dd6166126e90c51ea1a935b6b9b86e0c723b1bf1bfbb50b5ca619f44b",
+    "src/slic3r/GUI/Widgets/PopupWindow.hpp": "d08b691a6801a485f5fb5009b38786d040b80a996f77b395834a1296795468fa",
+    "src/slic3r/GUI/Widgets/TextCtrl.h": "5204f07f42681e9249b0af08fe3968596d7c789d1c8359be5c6917549bb01cf6",
+    "src/slic3r/GUI/wxExtensions.hpp": "54e17d3ab1584b9d6fec5db3100f10bf8593e326f8a62035621fe648d02afc3d"
+  },
+  "files": [
+    {
+      "path": "src/slic3r/GUI/FlashForge/UserNameCtrl.cpp",
+      "source_sha256": "368b69d57ce4433d593186e79cb1962ac7315c2f5851e6aef67088a613cb4b14",
+      "parse_valid": true,
+      "diagnostics": [
+        {
+          "severity": 2,
+          "message": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/UserNameCtrl.cpp:61:7: warning: extra tokens at end of #else directive [-Wextra-tokens]"
+        }
+      ],
+      "explicit_bodies": 6,
+      "obligations": [
+        {
+          "name": "Slic3r::GUI::UserNameCtrl::UserNameCtrl(wxWindow *, wxWindowID, const wxString &, const wxPoint &, const wxSize &, long, const wxValidator &, const wxString &)",
+          "kind": "CONSTRUCTOR",
+          "usr": "c:@N@Slic3r@N@GUI@S@UserNameCtrl@F@UserNameCtrl#*$@S@wxWindow#I#&1$@S@wxString#&1$@S@wxPoint#&1$@S@wxSize#L#&1$@S@wxValidator#S2_#",
+          "mangled_name": "_ZN6Slic3r3GUI12UserNameCtrlC1EP8wxWindowiRK8wxStringRK7wxPointRK6wxSizelRK11wxValidatorS6_",
+          "definition_extent": {
+            "start": {
+              "line": 12,
+              "column": 1
+            },
+            "end": {
+              "line": 34,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 15,
+                "column": 1
+              },
+              "end": {
+                "line": 34,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::UserNameCtrl::~UserNameCtrl()",
+          "kind": "DESTRUCTOR",
+          "usr": "c:@N@Slic3r@N@GUI@S@UserNameCtrl@F@~UserNameCtrl#",
+          "mangled_name": "_ZN6Slic3r3GUI12UserNameCtrlD1Ev",
+          "definition_extent": {
+            "start": {
+              "line": 36,
+              "column": 1
+            },
+            "end": {
+              "line": 46,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 37,
+                "column": 1
+              },
+              "end": {
+                "line": 46,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::UserNameCtrl::OnPaint(wxPaintEvent &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@UserNameCtrl@F@OnPaint#&$@S@wxPaintEvent#",
+          "mangled_name": "_ZN6Slic3r3GUI12UserNameCtrl7OnPaintER12wxPaintEvent",
+          "definition_extent": {
+            "start": {
+              "line": 48,
+              "column": 1
+            },
+            "end": {
+              "line": 52,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 49,
+                "column": 1
+              },
+              "end": {
+                "line": 52,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::UserNameCtrl::render(wxDC &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@UserNameCtrl@F@render#&$@S@wxDC#",
+          "mangled_name": "_ZN6Slic3r3GUI12UserNameCtrl6renderER4wxDC",
+          "definition_extent": {
+            "start": {
+              "line": 54,
+              "column": 1
+            },
+            "end": {
+              "line": 77,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 55,
+                "column": 1
+              },
+              "end": {
+                "line": 77,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::UserNameCtrl::SetRadius(int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@UserNameCtrl@F@SetRadius#I#",
+          "mangled_name": "_ZN6Slic3r3GUI12UserNameCtrl9SetRadiusEi",
+          "definition_extent": {
+            "start": {
+              "line": 79,
+              "column": 1
+            },
+            "end": {
+              "line": 83,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 80,
+                "column": 1
+              },
+              "end": {
+                "line": 83,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::UserNameCtrl::SetTextHint(int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@UserNameCtrl@F@SetTextHint#I#",
+          "mangled_name": "_ZN6Slic3r3GUI12UserNameCtrl11SetTextHintEi",
+          "definition_extent": {
+            "start": {
+              "line": 85,
+              "column": 1
+            },
+            "end": {
+              "line": 94,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 86,
+                "column": 1
+              },
+              "end": {
+                "line": 94,
+                "column": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/slic3r/GUI/FlashForge/UserNameCtrl.hpp",
+      "source_sha256": "99f2435bd61f6550f76f077d33e635b1ecb0067f77305211872df761938ddb7c",
+      "parse_valid": true,
+      "diagnostics": [],
+      "explicit_bodies": 2,
+      "obligations": [
+        {
+          "name": "Slic3r::GUI::UserNameCtrl::GetValue()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@UserNameCtrl@F@GetValue#",
+          "mangled_name": "_ZN6Slic3r3GUI12UserNameCtrl8GetValueEv",
+          "definition_extent": {
+            "start": {
+              "line": 21,
+              "column": 5
+            },
+            "end": {
+              "line": 21,
+              "column": 58
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 21,
+                "column": 25
+              },
+              "end": {
+                "line": 21,
+                "column": 58
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::UserNameCtrl::ClearTxt()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@UserNameCtrl@F@ClearTxt#",
+          "mangled_name": "_ZN6Slic3r3GUI12UserNameCtrl8ClearTxtEv",
+          "definition_extent": {
+            "start": {
+              "line": 23,
+              "column": 5
+            },
+            "end": {
+              "line": 23,
+              "column": 47
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 23,
+                "column": 22
+              },
+              "end": {
+                "line": 23,
+                "column": 47
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/slic3r/GUI/FlashForge/PasswordCtrl.cpp",
+      "source_sha256": "55cba6d6f88d2a7a5df586f5344d66003bbde12337165499565067715831799a",
+      "parse_valid": true,
+      "diagnostics": [
+        {
+          "severity": 2,
+          "message": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/PasswordCtrl.cpp:74:7: warning: extra tokens at end of #else directive [-Wextra-tokens]"
+        }
+      ],
+      "explicit_bodies": 11,
+      "obligations": [
+        {
+          "name": "Slic3r::GUI::PasswordCtrl::PasswordCtrl(wxWindow *, wxWindowID, const wxString &, const wxPoint &, const wxSize &, long, const wxValidator &, const wxString &)",
+          "kind": "CONSTRUCTOR",
+          "usr": "c:@N@Slic3r@N@GUI@S@PasswordCtrl@F@PasswordCtrl#*$@S@wxWindow#I#&1$@S@wxString#&1$@S@wxPoint#&1$@S@wxSize#L#&1$@S@wxValidator#S2_#",
+          "mangled_name": "_ZN6Slic3r3GUI12PasswordCtrlC1EP8wxWindowiRK8wxStringRK7wxPointRK6wxSizelRK11wxValidatorS6_",
+          "definition_extent": {
+            "start": {
+              "line": 12,
+              "column": 1
+            },
+            "end": {
+              "line": 45,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 15,
+                "column": 1
+              },
+              "end": {
+                "line": 45,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::PasswordCtrl::PasswordCtrl(wxWindow *, wxWindowID, const wxString &, const wxPoint &, const wxSize &, long, const wxValidator &, const wxString &)::<lambda@33:42>",
+          "kind": "LAMBDA_EXPR",
+          "usr": "",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 33,
+              "column": 42
+            },
+            "end": {
+              "line": 33,
+              "column": 98
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 33,
+                "column": 65
+              },
+              "end": {
+                "line": 33,
+                "column": 98
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::PasswordCtrl::~PasswordCtrl()",
+          "kind": "DESTRUCTOR",
+          "usr": "c:@N@Slic3r@N@GUI@S@PasswordCtrl@F@~PasswordCtrl#",
+          "mangled_name": "_ZN6Slic3r3GUI12PasswordCtrlD1Ev",
+          "definition_extent": {
+            "start": {
+              "line": 47,
+              "column": 1
+            },
+            "end": {
+              "line": 57,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 48,
+                "column": 1
+              },
+              "end": {
+                "line": 57,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::PasswordCtrl::OnPaint(wxPaintEvent &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@PasswordCtrl@F@OnPaint#&$@S@wxPaintEvent#",
+          "mangled_name": "_ZN6Slic3r3GUI12PasswordCtrl7OnPaintER12wxPaintEvent",
+          "definition_extent": {
+            "start": {
+              "line": 59,
+              "column": 1
+            },
+            "end": {
+              "line": 63,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 60,
+                "column": 1
+              },
+              "end": {
+                "line": 63,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::PasswordCtrl::render(wxDC &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@PasswordCtrl@F@render#&$@S@wxDC#",
+          "mangled_name": "_ZN6Slic3r3GUI12PasswordCtrl6renderER4wxDC",
+          "definition_extent": {
+            "start": {
+              "line": 65,
+              "column": 1
+            },
+            "end": {
+              "line": 94,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 66,
+                "column": 1
+              },
+              "end": {
+                "line": 94,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::PasswordCtrl::SetRadius(int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@PasswordCtrl@F@SetRadius#I#",
+          "mangled_name": "_ZN6Slic3r3GUI12PasswordCtrl9SetRadiusEi",
+          "definition_extent": {
+            "start": {
+              "line": 96,
+              "column": 1
+            },
+            "end": {
+              "line": 100,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 97,
+                "column": 1
+              },
+              "end": {
+                "line": 100,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::PasswordCtrl::GetValue()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@PasswordCtrl@F@GetValue#",
+          "mangled_name": "_ZN6Slic3r3GUI12PasswordCtrl8GetValueEv",
+          "definition_extent": {
+            "start": {
+              "line": 102,
+              "column": 1
+            },
+            "end": {
+              "line": 109,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 103,
+                "column": 1
+              },
+              "end": {
+                "line": 109,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::PasswordCtrl::RefreshEyePicPosition()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@PasswordCtrl@F@RefreshEyePicPosition#",
+          "mangled_name": "_ZN6Slic3r3GUI12PasswordCtrl21RefreshEyePicPositionEv",
+          "definition_extent": {
+            "start": {
+              "line": 111,
+              "column": 1
+            },
+            "end": {
+              "line": 120,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 112,
+                "column": 1
+              },
+              "end": {
+                "line": 120,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::PasswordCtrl::ShowEncrypt()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@PasswordCtrl@F@ShowEncrypt#",
+          "mangled_name": "_ZN6Slic3r3GUI12PasswordCtrl11ShowEncryptEv",
+          "definition_extent": {
+            "start": {
+              "line": 122,
+              "column": 1
+            },
+            "end": {
+              "line": 129,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 123,
+                "column": 1
+              },
+              "end": {
+                "line": 129,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::PasswordCtrl::OnShowPasswordButtonClicked(wxMouseEvent &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@PasswordCtrl@F@OnShowPasswordButtonClicked#&$@S@wxMouseEvent#",
+          "mangled_name": "_ZN6Slic3r3GUI12PasswordCtrl27OnShowPasswordButtonClickedER12wxMouseEvent",
+          "definition_extent": {
+            "start": {
+              "line": 131,
+              "column": 1
+            },
+            "end": {
+              "line": 160,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 132,
+                "column": 1
+              },
+              "end": {
+                "line": 160,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::PasswordCtrl::ClearTxt()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@PasswordCtrl@F@ClearTxt#",
+          "mangled_name": "_ZN6Slic3r3GUI12PasswordCtrl8ClearTxtEv",
+          "definition_extent": {
+            "start": {
+              "line": 162,
+              "column": 1
+            },
+            "end": {
+              "line": 166,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 163,
+                "column": 1
+              },
+              "end": {
+                "line": 166,
+                "column": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/slic3r/GUI/FlashForge/PasswordCtrl.hpp",
+      "source_sha256": "af9cb75b6ee561d5ec360cf40094e0e9f024d5b6d5974ecdf160271013437620",
+      "parse_valid": true,
+      "diagnostics": [],
+      "explicit_bodies": 0,
+      "obligations": []
+    },
+    {
+      "path": "src/slic3r/GUI/FlashForge/VerifyCodeCtrl.cpp",
+      "source_sha256": "5f85ef146bb332294ec3a8c9d5ae758010d59436c6e02183df88cfa14b7512a8",
+      "parse_valid": true,
+      "diagnostics": [],
+      "explicit_bodies": 5,
+      "obligations": [
+        {
+          "name": "Slic3r::GUI::VerifyCodeCtrl::VerifyCodeCtrl(wxWindow *, wxWindowID, const wxString &, const wxPoint &, const wxSize &, long, const wxValidator &, const wxString &)",
+          "kind": "CONSTRUCTOR",
+          "usr": "c:@N@Slic3r@N@GUI@S@VerifyCodeCtrl@F@VerifyCodeCtrl#*$@S@wxWindow#I#&1$@S@wxString#&1$@S@wxPoint#&1$@S@wxSize#L#&1$@S@wxValidator#S2_#",
+          "mangled_name": "_ZN6Slic3r3GUI14VerifyCodeCtrlC1EP8wxWindowiRK8wxStringRK7wxPointRK6wxSizelRK11wxValidatorS6_",
+          "definition_extent": {
+            "start": {
+              "line": 12,
+              "column": 1
+            },
+            "end": {
+              "line": 34,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 15,
+                "column": 1
+              },
+              "end": {
+                "line": 34,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::VerifyCodeCtrl::~VerifyCodeCtrl()",
+          "kind": "DESTRUCTOR",
+          "usr": "c:@N@Slic3r@N@GUI@S@VerifyCodeCtrl@F@~VerifyCodeCtrl#",
+          "mangled_name": "_ZN6Slic3r3GUI14VerifyCodeCtrlD1Ev",
+          "definition_extent": {
+            "start": {
+              "line": 36,
+              "column": 1
+            },
+            "end": {
+              "line": 46,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 37,
+                "column": 1
+              },
+              "end": {
+                "line": 46,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::VerifyCodeCtrl::OnPaint(wxPaintEvent &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@VerifyCodeCtrl@F@OnPaint#&$@S@wxPaintEvent#",
+          "mangled_name": "_ZN6Slic3r3GUI14VerifyCodeCtrl7OnPaintER12wxPaintEvent",
+          "definition_extent": {
+            "start": {
+              "line": 48,
+              "column": 1
+            },
+            "end": {
+              "line": 52,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 49,
+                "column": 1
+              },
+              "end": {
+                "line": 52,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::VerifyCodeCtrl::render(wxDC &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@VerifyCodeCtrl@F@render#&$@S@wxDC#",
+          "mangled_name": "_ZN6Slic3r3GUI14VerifyCodeCtrl6renderER4wxDC",
+          "definition_extent": {
+            "start": {
+              "line": 54,
+              "column": 1
+            },
+            "end": {
+              "line": 77,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 55,
+                "column": 1
+              },
+              "end": {
+                "line": 77,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::VerifyCodeCtrl::SetRadius(int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@VerifyCodeCtrl@F@SetRadius#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14VerifyCodeCtrl9SetRadiusEi",
+          "definition_extent": {
+            "start": {
+              "line": 79,
+              "column": 1
+            },
+            "end": {
+              "line": 83,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 80,
+                "column": 1
+              },
+              "end": {
+                "line": 83,
+                "column": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/slic3r/GUI/FlashForge/VerifyCodeCtrl.hpp",
+      "source_sha256": "2c923c15b67b1ff0a8643c51dba524ad1f30e8454c1dde5d1f2a58b3d01e9b01",
+      "parse_valid": true,
+      "diagnostics": [],
+      "explicit_bodies": 2,
+      "obligations": [
+        {
+          "name": "Slic3r::GUI::VerifyCodeCtrl::GetValue()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@VerifyCodeCtrl@F@GetValue#",
+          "mangled_name": "_ZN6Slic3r3GUI14VerifyCodeCtrl8GetValueEv",
+          "definition_extent": {
+            "start": {
+              "line": 21,
+              "column": 5
+            },
+            "end": {
+              "line": 21,
+              "column": 58
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 21,
+                "column": 25
+              },
+              "end": {
+                "line": 21,
+                "column": 58
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::VerifyCodeCtrl::ClearTxt()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@VerifyCodeCtrl@F@ClearTxt#",
+          "mangled_name": "_ZN6Slic3r3GUI14VerifyCodeCtrl8ClearTxtEv",
+          "definition_extent": {
+            "start": {
+              "line": 22,
+              "column": 5
+            },
+            "end": {
+              "line": 22,
+              "column": 49
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 22,
+                "column": 25
+              },
+              "end": {
+                "line": 22,
+                "column": 49
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fixture_syntax_preflight": [
+    {
+      "path": "tests/flashforge/login_controls/test_login_controls.cpp",
+      "source_sha256": "b4cdf68bb343aad29a68d893dca457e95f9d520d42f20cc94efb3df4cf78fa93",
+      "status": "syntax_parsed_only",
+      "diagnostics": [],
+      "native_execution": false
+    },
+    {
+      "path": "tests/flashforge/login_controls/icons.cpp",
+      "source_sha256": "fdbac8050ddcdb7f23423238348a88ddac43ee0940efda0aea4e07e916fd2c8f",
+      "status": "syntax_parsed_only",
+      "diagnostics": [],
+      "native_execution": false
+    }
+  ]
+}

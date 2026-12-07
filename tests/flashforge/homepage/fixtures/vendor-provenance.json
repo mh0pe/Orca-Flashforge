@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "source_report_sha256": "9431c5a96d261ed30ad5669d95d3dd119c5256a5bfd8ef9a3205713d5476a6e9",
+  "files": [
+    {
+      "path": "resources/web/homepage/js/elementLang/de_DE.js",
+      "blob": "148c747cc5814308daa1ae95e4dfb601fa5082a5",
+      "sha256": "cbc4cc6ea2e8046bea1db22f31c55a9fe189db65bf1f1da1edfdebeb62c4e2e3",
+      "bytes": 4028,
+      "integration_obligation_retained": true,
+      "coverage_credit": false,
+      "classification": "vendor_payload_with_one_final_lf_removed",
+      "package": "element-plus",
+      "version": "2.10.4",
+      "source_url": "https://registry.npmjs.org/element-plus/-/element-plus-2.10.4.tgz",
+      "package_member": "package/dist/locale/de.js",
+      "canonical_sha256": "6a2c582779852f2e02c63fecaee64024a0d4994626c7d7d720c29c3fae97bdad",
+      "normalization": {
+        "operation": "delete_one_final_byte",
+        "deleted_hex": "0a",
+        "all_other_bytes_equal": true
+      },
+      "metadata_path": "packages/element-plus-2.10.4/metadata.json"
+    },
+    {
+      "path": "resources/web/homepage/js/elementLang/en.js",
+      "blob": "f831ec427676eb2891a6c53876b31586c9205090",
+      "sha256": "7432b04c661c813b279547d8764ec218ddae9c100fa40fd5b15a639c1cd8eb8a",
+      "bytes": 5111,
+      "integration_obligation_retained": true,
+      "coverage_credit": false,
+      "classification": "vendor_payload_with_one_final_lf_removed",
+      "package": "element-plus",
+      "version": "2.10.4",
+      "source_url": "https://registry.npmjs.org/element-plus/-/element-plus-2.10.4.tgz",
+      "package_member": "package/dist/locale/en.js",
+      "canonical_sha256": "347744f62601f716305d625474593cc3a1a58d71a146e4ac8d591b56cb8e48ad",
+      "normalization": {
+        "operation": "delete_one_final_byte",
+        "deleted_hex": "0a",
+        "all_other_bytes_equal": true
+      },
+      "metadata_path": "packages/element-plus-2.10.4/metadata.json"
+    },
+    {
+      "path": "resources/web/homepage/js/elementLang/es_ES.js",
+      "blob": "83b03fbcd419be6361d516bd3696f02a7ce79eb1",
+      "sha256": "70630015a80554105d5bbb995d5edb4cc079f258e3759ede3c74e19f3b72296b",
+      "bytes": 3856,
+      "integration_obligation_retained": true,
+      "coverage_credit": false,
+      "classification": "vendor_payload_with_one_final_lf_removed",
+      "package": "element-plus",
+      "version": "2.10.4",
+      "source_url": "https://registry.npmjs.org/element-plus/-/element-plus-2.10.4.tgz",
+      "package_member": "package/dist/locale/es.js",
+      "canonical_sha256": "b2a2b975d2bc48f97e5dcd200f8bc4572655fc421cbcbcaf662b88fc2868c74d",
+      "normalization": {
+        "operation": "delete_one_final_byte",
+        "deleted_hex": "0a",
+        "all_other_bytes_equal": true
+      },
+      "metadata_path": "packages/element-plus-2.10.4/metadata.json"
+    },
+    {
+      "path": "resources/web/homepage/js/elementLang/fr_FR.js",
+      "blob": "437af5234fe36020c6b629c99ffd83682fba8dd4",
+      "sha256": "6b1d677ad58f27998eb2e8e91810e02d1520ffebb1c0aabf851ae33e0630cbb8",
+      "bytes": 5591,
+      "integration_obligation_retained": true,
+      "coverage_credit": false,
+      "classification": "vendor_payload_with_one_final_lf_removed",
+      "package": "element-plus",
+      "version": "2.10.4",
+      "source_url": "https://registry.npmjs.org/element-plus/-/element-plus-2.10.4.tgz",
+      "package_member": "package/dist/locale/fr.js",
+      "canonical_sha256": "908188dc9d2d2c369a89713594005d15beea3ed7d6787157f543a46a489923d2",
+      "normalization": {
+        "operation": "delete_one_final_byte",
+        "deleted_hex": "0a",
+        "all_other_bytes_equal": true
+      },
+      "metadata_path": "packages/element-plus-2.10.4/metadata.json"
+    },
+    {
+      "path": "resources/web/homepage/js/elementLang/ko_KR.js",
+      "blob": "ebedfdbbc13bf1de4d8b0a423f7c7a30169a9ede",
+      "sha256": "ee1b906c43243ef050f333d11c182dd174d66d6656602ec6b2283aaa07ccaa0b",
+      "bytes": 6542,
+      "integration_obligation_retained": true,
+      "coverage_credit": false,
+      "classification": "vendor_payload_with_one_final_lf_removed",
+      "package": "element-plus",
+      "version": "2.10.4",
+      "source_url": "https://registry.npmjs.org/element-plus/-/element-plus-2.10.4.tgz",
+      "package_member": "package/dist/locale/ko.js",
+      "canonical_sha256": "ea239ab8c47720a903e53783874dcccbeea40d697937fab3f348d5417d2c15ec",
+      "normalization": {
+        "operation": "delete_one_final_byte",
+        "deleted_hex": "0a",
+        "all_other_bytes_equal": true
+      },
+      "metadata_path": "packages/element-plus-2.10.4/metadata.json"
+    },
+    {
+      "path": "resources/web/homepage/js/elementLang/lt_LT.js",
+      "blob": "9a9513824e84472c3059c41b1bca3b3289347cc4",
+      "sha256": "0b5fe59b5fef9b7f2cbfdda4e73a1fa647f12c9bd726512232dce0166efa2a2f",
+      "bytes": 4156,
+      "integration_obligation_retained": true,
+      "coverage_credit": false,
+      "classification": "vendor_payload_with_one_final_lf_removed",
+      "package": "element-plus",
+      "version": "2.10.4",
+      "source_url": "https://registry.npmjs.org/element-plus/-/element-plus-2.10.4.tgz",
+      "package_member": "package/dist/locale/lt.js",
+      "canonical_sha256": "a8ec1db1d7cbac57c34675cd7f045cbda3490b90092cec8b2cce2043b45be571",
+      "normalization": {
+        "operation": "delete_one_final_byte",
+        "deleted_hex": "0a",
+        "all_other_bytes_equal": true
+      },
+      "metadata_path": "packages/element-plus-2.10.4/metadata.json"
+    },
+    {
+      "path": "resources/web/homepage/js/elementLang/ru_RU.js",
+      "blob": "e33cb2f2491c180c8500f742303db297fcb5cb4d",
+      "sha256": "353264fb2f27ec9cd8b63ec29d6e918eabdba2ffbf29d4f0b505cb0f747e7a79",
+      "bytes": 8141,
+      "integration_obligation_retained": true,
+      "coverage_credit": false,
+      "classification": "vendor_payload_with_one_final_lf_removed",
+      "package": "element-plus",
+      "version": "2.10.4",
+      "source_url": "https://registry.npmjs.org/element-plus/-/element-plus-2.10.4.tgz",
+      "package_member": "package/dist/locale/ru.js",
+      "canonical_sha256": "4f8de8785249773d40bdd44e9473395c161d7e79662b9ec26779893e3c5e7d9f",
+      "normalization": {
+        "operation": "delete_one_final_byte",
+        "deleted_hex": "0a",
+        "all_other_bytes_equal": true
+      },
+      "metadata_path": "packages/element-plus-2.10.4/metadata.json"
+    },
+    {
+      "path": "resources/web/homepage/js/elementLang/zh_CN.js",
+      "blob": "d2a13d1d5228cb52aacea954bc3317e8194acd4e",
+      "sha256": "18b54ccc8564e5f62b1849e0ffc70c6cf00cd378122bc0e8db2df4365428d8e7",
+      "bytes": 6460,
+      "integration_obligation_retained": true,
+      "coverage_credit": false,
+      "classification": "vendor_payload_with_one_final_lf_removed",
+      "package": "element-plus",
+      "version": "2.10.4",
+      "source_url": "https://registry.npmjs.org/element-plus/-/element-plus-2.10.4.tgz",
+      "package_member": "package/dist/locale/zh-cn.js",
+      "canonical_sha256": "e445db3c431a2f7b17560604ef41adb3d81f86e173f6522364137dee220ccaec",
+      "normalization": {
+        "operation": "delete_one_final_byte",
+        "deleted_hex": "0a",
+        "all_other_bytes_equal": true
+      },
+      "metadata_path": "packages/element-plus-2.10.4/metadata.json"
+    },
+    {
+      "path": "resources/web/homepage/js/elementPlus.js",
+      "blob": "96b37340922ee71b740cd29a185607c7f2bf3849",
+      "sha256": "4840b86085a67456c82effca7cae25838d5503a8df1764e8690075fba986567d",
+      "bytes": 2203568,
+      "integration_obligation_retained": true,
+      "coverage_credit": false,
+      "classification": "vendor_payload_with_one_final_lf_removed",
+      "package": "element-plus",
+      "version": "2.10.2",
+      "source_url": "https://registry.npmjs.org/element-plus/-/element-plus-2.10.2.tgz",
+      "package_member": "package/dist/index.full.js",
+      "canonical_sha256": "f2381697571e064e322bd69331a59deef2a1615b76dfd45795dfbef25029ade8",
+      "normalization": {
+        "operation": "delete_one_final_byte",
+        "deleted_hex": "0a",
+        "all_other_bytes_equal": true
+      },
+      "metadata_path": "packages/element-plus-2.10.2/metadata.json"
+    },
+    {
+      "path": "resources/web/homepage/js/vue-i18n.js",
+      "blob": "5b3c29b12edebf26ea56211ea44b664f817d7c3b",
+      "sha256": "597f6307191d01ba69efb9bc88e2c2913432ddf35c8a47fee37f7e6ae9228588",
+      "bytes": 58167,
+      "integration_obligation_retained": true,
+      "coverage_credit": false,
+      "classification": "vendor_payload_with_one_final_lf_removed",
+      "package": "vue-i18n",
+      "version": "9.14.5",
+      "source_url": "https://registry.npmjs.org/vue-i18n/-/vue-i18n-9.14.5.tgz",
+      "package_member": "package/dist/vue-i18n.global.prod.js",
+      "canonical_sha256": "112ed7006f9f5f84ad17d775b6e32d3ca8d6b32abf427030521eee71d855321a",
+      "normalization": {
+        "operation": "delete_one_final_byte",
+        "deleted_hex": "0a",
+        "all_other_bytes_equal": true
+      },
+      "metadata_path": "packages/vue-i18n-9.14.5/metadata.json"
+    },
+    {
+      "path": "resources/web/homepage/js/vue@3.js",
+      "blob": "21fdcbef2c9ff9946b4fb8ed037a63ad2f6fab68",
+      "sha256": "4cfa2ce319ba2fc9c4f49a2790ceb68919c7590a14829c0dd2cf2239d344eaf3",
+      "bytes": 159001,
+      "integration_obligation_retained": true,
+      "coverage_credit": false,
+      "classification": "vendor_payload_with_one_final_lf_removed",
+      "package": "vue",
+      "version": "3.5.17",
+      "source_url": "https://registry.npmjs.org/vue/-/vue-3.5.17.tgz",
+      "package_member": "package/dist/vue.global.prod.js",
+      "canonical_sha256": "d648e7acd318f2a31f5d65eaf1d09f4987fc9cec0a3b8bb15750ab673761004b",
+      "normalization": {
+        "operation": "delete_one_final_byte",
+        "deleted_hex": "0a",
+        "all_other_bytes_equal": true
+      },
+      "metadata_path": "packages/vue-3.5.17/metadata.json"
+    },
+    {
+      "path": "resources/web/include/jquery-2.1.1.min.js",
+      "blob": "e150866a71593469bd7d0d480f0d9d8a8b48ea79",
+      "sha256": "9451ed8fd4c4fd0d216a5f3e80409c0f8759a404fb1dda1f9b8b27aa39d74a6f",
+      "bytes": 84248,
+      "integration_obligation_retained": true,
+      "coverage_credit": false,
+      "classification": "exact_upstream_blob_reuse",
+      "proof": {
+        "fork_path": "resources/web/include/jquery-2.1.1.min.js",
+        "blob": "e150866a71593469bd7d0d480f0d9d8a8b48ea79",
+        "upstream_paths": [
+          "resources/web/guide/js/jquery-2.1.1.min.js"
+        ]
+      },
+      "upstream_commit": "70931e5321fa66966a5bfb251efca0e82307d427"
+    },
+    {
+      "path": "resources/web/include/json2.js",
+      "blob": "70064f382581fafeff4d1d685246e26e8f3bc0bf",
+      "sha256": "a007665847c56ceb60d3484735fcfad6979331d4b10740803ae1f31c4fa55df4",
+      "bytes": 6669,
+      "integration_obligation_retained": true,
+      "coverage_credit": false,
+      "classification": "exact_upstream_blob_reuse",
+      "proof": {
+        "fork_path": "resources/web/include/json2.js",
+        "blob": "70064f382581fafeff4d1d685246e26e8f3bc0bf",
+        "upstream_paths": [
+          "resources/web/guide/js/json2.js",
+          "resources/web/login/js/json2.js"
+        ]
+      },
+      "upstream_commit": "70931e5321fa66966a5bfb251efca0e82307d427"
+    }
+  ],
+  "jquery2_transform": {
+    "schema_version": 1,
+    "vendor_version": "2.1.1",
+    "canonical_sha256": "c0d4098bc8b34c6f87a3d7723988ae81214a53a0bb4a1d4d36a67640f98ed079",
+    "fork_sha256": "9451ed8fd4c4fd0d216a5f3e80409c0f8759a404fb1dda1f9b8b27aa39d74a6f",
+    "exact_transform_match": true,
+    "transform": [
+      {
+        "operation": "delete_suffix",
+        "ascii": "//# sourceMappingURL=jquery.min.map"
+      },
+      {
+        "operation": "prepend",
+        "hex": "efbbbf"
+      }
+    ],
+    "upstream_base_exact_reuse": true,
+    "coverage_credit": false
+  },
+  "packages": [
+    "vue-3.5.17",
+    "vue-i18n-9.14.5",
+    "element-plus-2.10.2",
+    "element-plus-2.10.4",
+    "jquery-2.1.1"
+  ],
+  "coverage_credit_from_provenance": false,
+  "whole_vendor_coverage_claimed": false
+}

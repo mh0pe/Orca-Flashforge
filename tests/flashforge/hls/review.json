@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/colab_disk_recovery",
+  "status": "passed",
+  "blocking_findings": [],
+  "generated_utc": "2026-12-05T05:52:25.944563+00:00",
+  "review_method": "Independent read-only artifact hash verification, exact Git and npm package-byte reconstruction, separate AST scope reparse, exact V8 joins, strict typed record recomparison and mutation-failure inspection.",
+  "production_program_reexecuted": false,
+  "broad_test_suite_rerun": false,
+  "credentials_accessed": false,
+  "colab_operations_performed": false,
+  "executed_fixture_or_report_modified": false,
+  "report": {
+    "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/hls-characterization/RESULT.json",
+    "sha256": "5e3e6eadf985781ce1d5bbe61880b6cf399ae77fc7add33d11fea2b703e1a32e"
+  },
+  "frozen_source": {
+    "commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+    "path": "resources/web/orca/js/hls.js",
+    "git_blob": "774b96e42da11c632cf3b5c9359915f98838aa93",
+    "sha256": "dabbd1c4fdd9b69d5792ead3e96375360bd3226d420ab0e84f14520ba904dca3",
+    "bytes": 412277,
+    "utf16_code_units": 412274,
+    "whole_bundle_matches_git": true
+  },
+  "reviewed_fixture_sha256": {
+    "tests/flashforge/hls/run.py": "b321e754b22fa18addbfe062ad5c4c2f98677b3c49a84ecf163d2af4f56e4f82",
+    "tests/flashforge/hls/harness.cjs": "13fd87587c9fa5ee28c9ace46818c26c7b02e1beac5aab0feea0794d9aa71fdf",
+    "tests/flashforge/hls/inventory.cjs": "0d9f9b919c4b25845f295acb8fa64be450938228fca5d3f698d0dd837162288c",
+    "tests/flashforge/hls/fixtures/cases.json": "3280dc8f82a4154b305515738ab1989049631cea879c141d4861973a0f30cf5e",
+    "tests/flashforge/hls/fixtures/provenance.json": "2ae9246e567385afdc6debde10f23ba65d60705515d43289ce8f1b08cf3e1077",
+    "tests/flashforge/hls/fixtures/hls-1.5.6.min.js": "5f51a62cccd57130518868c46aefa0c46a6344af7a6ad35ccdc2c1839c3a84a0",
+    "tests/flashforge/hls/fixtures/LICENSE.hls.js": "ca8773cf798c7ed997d4dd7c8e23c348699f8d5b7462636694cc14de6cda12db"
+  },
+  "reviewed_artifact_sha256": {
+    "canonical.json": "991226473fa318efe8b65138a4f1b3c93775908b15b6d24ecc02fec17f1535c8",
+    "coverage-observations.json": "ff4ca5683d3777cfb95c60338dbb998a0b6ead9593259b8fb2617600437f3373",
+    "execute-canonical.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "execute-canonical.stdout": "094f05787457e003bbd3007eac9f1902c903342f20525668e544ea630b8beb7c",
+    "execute-fork.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "execute-fork.stdout": "7e21debb7a1b568837218f58e1f0408f80b84dacf18e749e3873a30e8fc60bdd",
+    "execute-restore_both.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "execute-restore_both.stdout": "a5226feff32b24a21cd31a6173fd24a76ff1ec5a03c03c0cac2b547cf17165ab",
+    "execute-restore_e.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "execute-restore_e.stdout": "851e9ca29e9449f58889f54b3d15f4e52b61bea36037150e62a04b129b8760b3",
+    "execute-restore_n.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "execute-restore_n.stdout": "ac8e95803592a51b41e7b4fe45075eedb7c545470a649a44a9e61789022a1513",
+    "fixture-snapshot/fixtures/LICENSE.hls.js": "ca8773cf798c7ed997d4dd7c8e23c348699f8d5b7462636694cc14de6cda12db",
+    "fixture-snapshot/fixtures/cases.json": "3280dc8f82a4154b305515738ab1989049631cea879c141d4861973a0f30cf5e",
+    "fixture-snapshot/fixtures/hls-1.5.6.min.js": "5f51a62cccd57130518868c46aefa0c46a6344af7a6ad35ccdc2c1839c3a84a0",
+    "fixture-snapshot/fixtures/provenance.json": "2ae9246e567385afdc6debde10f23ba65d60705515d43289ce8f1b08cf3e1077",
+    "fixture-snapshot/harness.cjs": "13fd87587c9fa5ee28c9ace46818c26c7b02e1beac5aab0feea0794d9aa71fdf",
+    "fixture-snapshot/inventory.cjs": "0d9f9b919c4b25845f295acb8fa64be450938228fca5d3f698d0dd837162288c",
+    "fixture-snapshot/run.py": "b321e754b22fa18addbfe062ad5c4c2f98677b3c49a84ecf163d2af4f56e4f82",
+    "fork.json": "aa0ce4b9679f78e0d43f362af2a64903684f2a9e0d19d03076da1c9065b6c77f",
+    "inventory.json": "58beb4402efa0d66616e5cd2db9eec9bf0b415f505790bd72c6aae24276110e8",
+    "inventory.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "inventory.stdout": "2343f3ea8cb379e57973f422a277a3f7c442da581bc62bcf1d670eae04bfa446",
+    "mutant-byte_delimiter.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mutant-byte_delimiter.stdout": "aa2edc7162466511d23ab60b3e90281b6ad48ed48770b2318e79660a928c018f",
+    "mutant-byte_guard_inverted.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mutant-byte_guard_inverted.stdout": "6759d19012d9238b8cdff3699144209e8d3786652fca06a17bfda78cd5ed5561",
+    "mutant-error_class_changed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mutant-error_class_changed.stdout": "7f17a9c1f722bc1b0a1f83ed198071dfd89460e6615cdd9001c812d4ab9d1042",
+    "mutants/byte_delimiter.js": "2a8811003c96d6e41aa3dfda8e64c37c0735d87c095868a39d353a274e772058",
+    "mutants/byte_delimiter.json": "acde91ffe77d51e8a832080ae52fada70a2650a6d7062657fe99a6799015bb60",
+    "mutants/byte_guard_inverted.js": "89d0152e14847ccb5cc3a7dc6b162d30e74e28e27841f3c279f25a5c575cbb91",
+    "mutants/byte_guard_inverted.json": "7758f8c1b25254681f5d0007659e28c0ac40983998182090dac82aedc621757b",
+    "mutants/error_class_changed.js": "6306d79f70d5d6d9bde27d75fbb6915ccbb3eb4243d2a016bb5e493863bffc68",
+    "mutants/error_class_changed.json": "4a9cc921ef9b3a938c9a2ed08c60fa6f605e3c7970f60458d3a928af3b5b67f3",
+    "node-runtime": "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa",
+    "parser-source.cjs": "fc3ed7b81e58464715d0291402892f22c3d86ea75302645a330390f85d8015c9",
+    "restore_both.json": "35ee9289082db5f25ebf2c4f77a58aa0ed92ec9ab0a2fb8e398005d9a0949eff",
+    "restore_e.json": "57ebdad8333d0d6c7d8dcd65db1c4ffe63f3d00715d2e3e3c2c02f1239a1a7af",
+    "restore_n.json": "fcada14f31ff46f24ec9fd8eb6a23db22c0abcc4a245ac34a9f7737781443daa",
+    "runtime.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime.stdout": "8a3f2386701ff35f0ae8cbad3d395f98484073f84a4ee9cf4d15815240104fb2",
+    "source/hls.js": "dabbd1c4fdd9b69d5792ead3e96375360bd3226d420ab0e84f14520ba904dca3",
+    "v8-precise-raw.json.gz": "c3ff7b7959bfdd1f16522f8c26f80cb7ead27adb74be57c1e225f91772431dc6",
+    "variants/canonical.js": "5f51a62cccd57130518868c46aefa0c46a6344af7a6ad35ccdc2c1839c3a84a0",
+    "variants/restore_both.js": "403adca42ea4d28f52f0a8d073787a335df299625d12aabb71725d771c077d05",
+    "variants/restore_e.js": "8b9fa54bad2b1786a30eaa8e1b301166db5119154fa86c560ba351da531943f0",
+    "variants/restore_n.js": "963da433751629bde5fecdb2e6f53d252209df4d02f70908a014e54f0ff3d621"
+  },
+  "reviewed_artifact_count": 48,
+  "reviewed_process_streams": [
+    {
+      "step": "runtime",
+      "kind": "stdout",
+      "path": "runtime.stdout",
+      "sha256": "8a3f2386701ff35f0ae8cbad3d395f98484073f84a4ee9cf4d15815240104fb2"
+    },
+    {
+      "step": "runtime",
+      "kind": "stderr",
+      "path": "runtime.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "inventory",
+      "kind": "stdout",
+      "path": "inventory.stdout",
+      "sha256": "2343f3ea8cb379e57973f422a277a3f7c442da581bc62bcf1d670eae04bfa446"
+    },
+    {
+      "step": "inventory",
+      "kind": "stderr",
+      "path": "inventory.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "execute-fork",
+      "kind": "stdout",
+      "path": "execute-fork.stdout",
+      "sha256": "7e21debb7a1b568837218f58e1f0408f80b84dacf18e749e3873a30e8fc60bdd"
+    },
+    {
+      "step": "execute-fork",
+      "kind": "stderr",
+      "path": "execute-fork.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "execute-canonical",
+      "kind": "stdout",
+      "path": "execute-canonical.stdout",
+      "sha256": "094f05787457e003bbd3007eac9f1902c903342f20525668e544ea630b8beb7c"
+    },
+    {
+      "step": "execute-canonical",
+      "kind": "stderr",
+      "path": "execute-canonical.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "execute-restore_n",
+      "kind": "stdout",
+      "path": "execute-restore_n.stdout",
+      "sha256": "ac8e95803592a51b41e7b4fe45075eedb7c545470a649a44a9e61789022a1513"
+    },
+    {
+      "step": "execute-restore_n",
+      "kind": "stderr",
+      "path": "execute-restore_n.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "execute-restore_e",
+      "kind": "stdout",
+      "path": "execute-restore_e.stdout",
+      "sha256": "851e9ca29e9449f58889f54b3d15f4e52b61bea36037150e62a04b129b8760b3"
+    },
+    {
+      "step": "execute-restore_e",
+      "kind": "stderr",
+      "path": "execute-restore_e.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "execute-restore_both",
+      "kind": "stdout",
+      "path": "execute-restore_both.stdout",
+      "sha256": "a5226feff32b24a21cd31a6173fd24a76ff1ec5a03c03c0cac2b547cf17165ab"
+    },
+    {
+      "step": "execute-restore_both",
+      "kind": "stderr",
+      "path": "execute-restore_both.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "mutant-byte_delimiter",
+      "kind": "stdout",
+      "path": "mutant-byte_delimiter.stdout",
+      "sha256": "aa2edc7162466511d23ab60b3e90281b6ad48ed48770b2318e79660a928c018f"
+    },
+    {
+      "step": "mutant-byte_delimiter",
+      "kind": "stderr",
+      "path": "mutant-byte_delimiter.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "mutant-byte_guard_inverted",
+      "kind": "stdout",
+      "path": "mutant-byte_guard_inverted.stdout",
+      "sha256": "6759d19012d9238b8cdff3699144209e8d3786652fca06a17bfda78cd5ed5561"
+    },
+    {
+      "step": "mutant-byte_guard_inverted",
+      "kind": "stderr",
+      "path": "mutant-byte_guard_inverted.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "mutant-error_class_changed",
+      "kind": "stdout",
+      "path": "mutant-error_class_changed.stdout",
+      "sha256": "7f17a9c1f722bc1b0a1f83ed198071dfd89460e6615cdd9001c812d4ab9d1042"
+    },
+    {
+      "step": "mutant-error_class_changed",
+      "kind": "stderr",
+      "path": "mutant-error_class_changed.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "reviewed_process_stream_count": 20,
+  "primary_npm_evidence": {
+    "version": "1.5.6",
+    "metadata": {
+      "path": "/workspace/scratch/2643395b34b0/checkpoints/web-provenance/packages/hls.js-1.5.6/metadata.json",
+      "url": "https://registry.npmjs.org/hls.js/1.5.6",
+      "sha256": "279c00138efbcb332476e2c0bab05761f7251a6a69e27e1258c3669b0f6d11db"
+    },
+    "tarball": {
+      "path": "/workspace/scratch/2643395b34b0/checkpoints/web-provenance/packages/hls.js-1.5.6/package.tgz",
+      "url": "https://registry.npmjs.org/hls.js/-/hls.js-1.5.6.tgz",
+      "bytes": 4785045,
+      "sha256": "36ab0fb06ad7e52ed983e503ba1d8bfae3a8b9b79fb1681337b1963dcfe078db",
+      "sha1_verified_against_metadata": "af342933b70bf1938cacf7961a1308406fb7b774",
+      "integrity_verified_against_metadata": "sha512-rmlaIEfLuSwqRtYLeTk30ebYli5qNK2urdkEcqYoBezRpV+MFHhZnMX77lHWW+EMjNlwr2sx2apfqq54E3yXnA=="
+    },
+    "git_head": "4cd4e1c6e40648256cf45d404e3a3d2b66a54ef5",
+    "package_member": "package/dist/hls.min.js",
+    "canonical_sha256": "5f51a62cccd57130518868c46aefa0c46a6344af7a6ad35ccdc2c1839c3a84a0",
+    "canonical_member_exact_match": true,
+    "license_member": "package/LICENSE",
+    "license_sha256": "ca8773cf798c7ed997d4dd7c8e23c348699f8d5b7462636694cc14de6cda12db",
+    "license_member_exact_match": true,
+    "exact_delta": [
+      {
+        "start_byte": 333335,
+        "end_byte": 333340,
+        "deleted_ascii": "var n",
+        "inserted_ascii": "",
+        "role": "throwError/format: remove local binding n"
+      },
+      {
+        "start_byte": 333630,
+        "end_byte": 333635,
+        "deleted_ascii": "var e",
+        "inserted_ascii": "",
+        "role": "serializeByteSequence/base64encode: remove local binding e"
+      },
+      {
+        "start_byte": 412287,
+        "end_byte": 412288,
+        "deleted_ascii": "\n",
+        "inserted_ascii": "",
+        "role": "remove final LF"
+      }
+    ],
+    "canonical_minus_exact_delta_equals_every_fork_byte": true,
+    "combined_restoration_plus_final_lf_equals_canonical": true,
+    "packaging_note": "The raw npm metadata and tarball are external provenance inputs, separately hash-bound here; they are not claimed to belong to the positive report artifact inventory."
+  },
+  "independent_ast_reparse": {
+    "parser": "Acorn8.18.0",
+    "parser_sha256": "fc3ed7b81e58464715d0291402892f22c3d86ea75302645a330390f85d8015c9",
+    "runtime_sha256": "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa",
+    "parser_equals_actual_node_bundled_source": true,
+    "whole_vendor_explicit_function_count": 1968,
+    "targets": [
+      {
+        "name": "os",
+        "canonical_binding": "local hoisted var n",
+        "fork_binding": "nearest enclosing factory function n",
+        "definition_start_utf16": 333113,
+        "definition_end_utf16": 333333,
+        "original_v8_entry_count": 78
+      },
+      {
+        "name": "ps",
+        "canonical_binding": "local hoisted var e",
+        "fork_binding": "nearest enclosing outer-IIFE parameter e",
+        "definition_start_utf16": 333500,
+        "definition_end_utf16": 333623,
+        "original_v8_entry_count": 36
+      }
+    ],
+    "function_scope_bindings_independently_recomputed": true,
+    "exact_original_ast_to_v8_joins": 2,
+    "source_v8_function_records": 1478,
+    "observed_ranges": 12,
+    "positive_observed_ranges": 12,
+    "cfg_branch_coverage_established": false,
+    "line_or_statement_coverage_established": false
+  },
+  "case_and_assertion_review": {
+    "cases": 56,
+    "unique_case_ids": 56,
+    "recorded_observations": 112,
+    "assertions_independently_recounted": 1428,
+    "known_defect_case_fixtures": 26,
+    "failed_positive_assertions": 0,
+    "note": "Known-defect fixtures pass by characterizing existing shared-state corruption. They do not establish that the behavior is correct."
+  },
+  "finite_comparison_review": {
+    "total": 448,
+    "strict_typed_result_comparison": true,
+    "comparisons_per_variant": 112,
+    "expected_subsequent_behavior_difference_counts": {
+      "canonical": 52,
+      "restore_n": 52,
+      "restore_e": 0,
+      "restore_both": 52
+    },
+    "other_result_fields_differ": false,
+    "unexpected_differences": 0,
+    "universal_equivalence_established": false
+  },
+  "mutation_review": [
+    {
+      "name": "byte_delimiter",
+      "single_source_replacement_verified": true,
+      "exit_code": 1,
+      "execution_failure": null,
+      "failed_assertions": 3,
+      "meaningful_failure": "Incorrect CMCD request URL delimiter in first/repeated wrapped request and direct serialization"
+    },
+    {
+      "name": "byte_guard_inverted",
+      "single_source_replacement_verified": true,
+      "exit_code": 1,
+      "execution_failure": null,
+      "failed_assertions": 10,
+      "meaningful_failure": "Valid bytes rejected, CMCD omitted, and subsequent shared-helper/getter behavior changed"
+    },
+    {
+      "name": "error_class_changed",
+      "single_source_replacement_verified": true,
+      "exit_code": 1,
+      "execution_failure": null,
+      "failed_assertions": 1,
+      "meaningful_failure": "Direct error class changed from Error to TypeError"
+    }
+  ],
+  "application_scope_review": {
+    "home_source": "resources/web/orca/js/home.js",
+    "home_git_blob": "644c28d7dd345c24cd35ceb1e2d1c57f3fe6cf5a",
+    "home_sha256": "aedf5a5b9c5a6efd9f195daf1b4fc35b16787acee8443209839bf000ae0659be",
+    "constructor": "new Hls()",
+    "cmcd_occurrences_in_home_source": 0,
+    "normal_application_trigger_established": false,
+    "known_defect": "Removing local var n from os makes serialization errors overwrite the shared property-key helper, causing later controller construction to throw or lose getters.",
+    "ps_observable_regression_demonstrated": false
+  },
+  "scope_limits": [
+    "12/12 positive V8 ranges are observed ranges only, not CFG branch, line, statement or whole-bundle100% coverage.",
+    "The two modified explicit function bodies are characterized; the full vendor feature set is not executed.",
+    "The original full bundle was loaded unchanged; boundary collaborators are explicit in the positive report.",
+    "Browser DOM/media, real transport, native WX, worker/transmux execution and Windows/macOS profiles remain unexercised.",
+    "The ordinary frozen Orca home.js camera construction does not enable CMCD; this review does not establish a normal application trigger.",
+    "Canonical/restoration comparisons are finite and are not TurboLean proofs or universal JavaScript equivalence."
+  ],
+  "whole_custom_source_100_percent_coverage": false,
+  "eligible_for_rebase": false
+}

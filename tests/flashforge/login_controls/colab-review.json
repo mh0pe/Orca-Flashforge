@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "status": "passed_recovered_execution_review",
+  "report_sha256": "f30c2566b9284c25ef6f53374a4ad0453ef2e1a2402ec230ad323aa4b399b96f",
+  "archive_sha256": "d7ab07c53f484f279953eed169a3786113606282fbae349c09e9130bf7ae4d63",
+  "export_payloads_verified": 406,
+  "export_report_bindings_verified": 163,
+  "component_artifacts_verified": 139,
+  "original_git_dependencies_verified": 13,
+  "frozen_inputs_verified": 11,
+  "cases": 9,
+  "assertions": 152,
+  "controls": [
+    {
+      "name": "restore_username_constructor_value",
+      "classification": "policy_restoration",
+      "failure": "FAIL login_controls: 136: username.GetValue().empty()",
+      "completed_case_count": 0,
+      "log_sha256": "36e94b2332344b8e070fed5e7354ea60df84792baeeb98fbf21123ff35863395"
+    },
+    {
+      "name": "username_email_hint_changed",
+      "classification": "injected_fault",
+      "failure": "FAIL login_controls: 180: username_parts.text->GetHint()==wxGetTranslation(\"Email\")",
+      "completed_case_count": 2,
+      "log_sha256": "96bcd1e47f6cc58f00e619d52f5025425ce250cd41709d0b784eb56df8017f8d"
+    },
+    {
+      "name": "verify_icon_resource_changed",
+      "classification": "injected_fault",
+      "failure": "FAIL login_controls: 157: icon_calls[4].name==\"login-verify\" && icon_calls[4].window==&verify && icon_calls[4].pixels==18",
+      "completed_case_count": 0,
+      "log_sha256": "416a8180ffc1cc12c1fd232330d9e786548fc66d0f38f8ae9d6f92e8ed420bf2"
+    },
+    {
+      "name": "verify_paint_skips_render",
+      "classification": "injected_fault",
+      "failure": "FAIL login_controls: 170: verify_parts.page->GetPosition()==wxPoint(10,(verify.GetSize().y-18)/2)",
+      "completed_case_count": 1,
+      "log_sha256": "4125131bbf2841340777a1c832459ff51af4eb6226250156f2f2889d0b69501c"
+    },
+    {
+      "name": "password_reveal_drops_text",
+      "classification": "injected_fault",
+      "failure": "FAIL login_controls: 217: password_parts.plain->GetValue()==masked_value && password.GetValue()==masked_value",
+      "completed_case_count": 4,
+      "log_sha256": "5cd42e3123b7a0defc35f5e0dc88ae4b915dbaa76a1a06538516e73dc1e5dede"
+    },
+    {
+      "name": "password_remask_drops_text",
+      "classification": "injected_fault",
+      "failure": "FAIL login_controls: 236: password_parts.text->GetValue()==plain_value && password.GetValue()==plain_value",
+      "completed_case_count": 5,
+      "log_sha256": "528fb28ffc49ba6650ed086723db6d42314affd8361e995dd31e3e9841ae2413"
+    },
+    {
+      "name": "password_plain_getter_uses_stale_masked_value",
+      "classification": "injected_fault",
+      "failure": "FAIL login_controls: 233: password.GetValue()==plain_value",
+      "completed_case_count": 5,
+      "log_sha256": "9ee9aa792fccecf742febe1c01ff9b2020f2533715e3a2d2630ba0da72f22e50"
+    },
+    {
+      "name": "show_encrypt_preserves_masked_text",
+      "classification": "policy_change",
+      "failure": "FAIL login_controls: 245: password.GetValue().empty()",
+      "completed_case_count": 6,
+      "log_sha256": "b567cf386b9630609eae471d7dcd01b7cdd711b9d20ecc1750b261ed63590f7f"
+    },
+    {
+      "name": "clear_txt_leaves_plain_text",
+      "classification": "injected_fault",
+      "failure": "FAIL login_controls: 257: password_parts.text->GetValue().empty() && password_parts.plain->GetValue().empty()",
+      "completed_case_count": 7,
+      "log_sha256": "64e7673c3aa6cc6c77c067d32055ef7ed63dd81b48193ff2d8951b5ea23e5726"
+    },
+    {
+      "name": "reveal_uses_wrong_eye_bitmap",
+      "classification": "injected_fault",
+      "failure": "FAIL login_controls: 218: bitmap_color(*password_parts.eye)==icon_color(\"login-eye-on\")",
+      "completed_case_count": 4,
+      "log_sha256": "13c1fc42e6728aaed0d889c64a7c4072edc8b51d402a9a4ed59cb189057b1b12"
+    },
+    {
+      "name": "explicit_eye_repair_disabled",
+      "classification": "injected_fault",
+      "failure": "FAIL login_controls: 226: password_parts.eye->GetPosition()==original_eye_position && password_parts.eye->IsShown()",
+      "completed_case_count": 5,
+      "log_sha256": "0b372724f63ba8d5cdc8ac566323f6d2cfdd7d54616f1a4afd783965b2c1ca65"
+    },
+    {
+      "name": "paint_eye_repair_disabled",
+      "classification": "injected_fault",
+      "failure": "FAIL login_controls: 226: password_parts.eye->GetPosition()==original_eye_position && password_parts.eye->IsShown()",
+      "completed_case_count": 5,
+      "log_sha256": "3519287d1b1604e6a2ca5527e4e1ffe6a0b72aa0bb45b166f29cd9ef04ac72ca"
+    }
+  ],
+  "raw_profile_triples": 4,
+  "coverage": {
+    "src/slic3r/GUI/FlashForge/UserNameCtrl.cpp": {
+      "physical_lines": 53,
+      "covered_physical_lines": 53,
+      "raw_branches": 120,
+      "covered_raw_branches": 59,
+      "emitted_functions": 7,
+      "executed_functions": 7,
+      "explicit_bodies_observed": 6,
+      "measurement_available": true
+    },
+    "src/slic3r/GUI/FlashForge/UserNameCtrl.hpp": {
+      "physical_lines": 2,
+      "covered_physical_lines": 2,
+      "raw_branches": 0,
+      "covered_raw_branches": 0,
+      "emitted_functions": 2,
+      "executed_functions": 2,
+      "explicit_bodies_observed": 2,
+      "measurement_available": true
+    },
+    "src/slic3r/GUI/FlashForge/PasswordCtrl.cpp": {
+      "physical_lines": 102,
+      "covered_physical_lines": 102,
+      "raw_branches": 208,
+      "covered_raw_branches": 102,
+      "emitted_functions": 12,
+      "executed_functions": 12,
+      "explicit_bodies_observed": 11,
+      "measurement_available": true
+    },
+    "src/slic3r/GUI/FlashForge/VerifyCodeCtrl.cpp": {
+      "physical_lines": 45,
+      "covered_physical_lines": 45,
+      "raw_branches": 102,
+      "covered_raw_branches": 47,
+      "emitted_functions": 6,
+      "executed_functions": 6,
+      "explicit_bodies_observed": 5,
+      "measurement_available": true
+    },
+    "src/slic3r/GUI/FlashForge/VerifyCodeCtrl.hpp": {
+      "physical_lines": 2,
+      "covered_physical_lines": 2,
+      "raw_branches": 0,
+      "covered_raw_branches": 0,
+      "emitted_functions": 2,
+      "executed_functions": 2,
+      "explicit_bodies_observed": 2,
+      "measurement_available": true
+    },
+    "src/slic3r/GUI/FlashForge/PasswordCtrl.hpp": {
+      "physical_lines": 0,
+      "covered_physical_lines": 0,
+      "raw_branches": 0,
+      "covered_raw_branches": 0,
+      "emitted_functions": 0,
+      "executed_functions": 0,
+      "explicit_bodies_observed": 0,
+      "measurement_available": false
+    }
+  },
+  "source_body_statuses": {
+    "executed_source_span_candidate": 7,
+    "executed_exact_symbol": 19
+  },
+  "uncovered_throw_edges": 182,
+  "uncovered_other_edges": 40,
+  "retained_source_inventory_joined_to_raw_counters": true,
+  "new_AST_parse_performed": false,
+  "prior_independent_source_review_sha256": "4d2d6c7efc123592cbb361a8a773be0bc387b046ebb2a6d83c012fe478da89b8",
+  "external_environment_references_verified": 350,
+  "environment_bytes_rechecked_locally": false,
+  "new_native_execution_performed": false,
+  "whole_custom_scope_coverage_claimed": false,
+  "eligible_for_rebase": false
+}

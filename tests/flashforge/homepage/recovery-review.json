@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "reviewer": "/root/homepage_recovery; separate verification implementation, same agent that invoked the unchanged runner",
+  "reviewed_utc": "2026-12-06T17:48:56.878897+00:00",
+  "report": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/homepage-recovery-001/RESULT.json",
+  "report_sha256": "eb8d60c782e3ecb3e44b77d1e15517d7ea3af7bd558702bdb8965d136092ac0a",
+  "positive_report_sha256": "1ca65ac5ae69d1302b0344bf3c6543329fc33237074b8cf09cf4938b54e187b2",
+  "historical_semantic_review": "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/homepage/semantic-review.json",
+  "historical_semantic_review_sha256": "e7baaa334052f42d78d817ffcaddf7407162dc59ae3b4290dd9d064448149b79",
+  "historical_artifact_review_sha256": "a1adab3ebb3730802c15a304048aec9a5a095613d6fd55fd74a40750e954cf7a",
+  "unchanged_static_inputs_matched_to_historical_semantic_review": 54,
+  "historical_artifact_count": 1428,
+  "current_preparation_vendor_files": 10,
+  "current_required_artifact_tree_fully_bound": true,
+  "artifact_bindings_verified": 1423,
+  "artifact_bytes_hashed": 166122493,
+  "fixture_bindings_verified": 14,
+  "source_git_bindings_verified": 24,
+  "subprocesses_verified": 19,
+  "process_streams_verified": 38,
+  "cases": 50,
+  "phases": 131,
+  "actions": 177,
+  "assertions": 1992,
+  "assertion_categories": {
+    "behavior": 1511,
+    "integrity": 481
+  },
+  "assertion_failures": 0,
+  "native_message_envelopes_verified": 314,
+  "mutants_rejected": 13,
+  "restorations_passed": 3,
+  "finite_comparisons": 6,
+  "variant_reviews": [
+    {
+      "name": "wrong_image_command",
+      "restoration": false,
+      "cases": 1,
+      "assertions": 45,
+      "failed_assertions": 1,
+      "source_sha256": "d4523d4391817941dddecc8279416fb6f50c0fddf1ece548f1bf98b595e5108b",
+      "report_sha256": "d159cd08f49dca94c03a20218e28c2b01398b9df77c66e4008c4abf189d627d6"
+    },
+    {
+      "name": "nested_open_url",
+      "restoration": false,
+      "cases": 1,
+      "assertions": 45,
+      "failed_assertions": 1,
+      "source_sha256": "f1f4f6884cd60f890d9ab33548ee955bf6b678b7a857db2efc034e78842713c2",
+      "report_sha256": "fea3b184eab544c0d7616ad699eb8ef33a4819f4f9915f54cd886301974e32d3"
+    },
+    {
+      "name": "missing_login_refresh_event",
+      "restoration": false,
+      "cases": 1,
+      "assertions": 46,
+      "failed_assertions": 6,
+      "source_sha256": "e896e951e1628839b37525edbd638ec4b654f4f8d6a646fd7a4d9ecf51f9cbf6",
+      "report_sha256": "9ed6924a842f17462b73d371caa32d39650ab743e1f5a80e8abeddb413509a0f"
+    },
+    {
+      "name": "missing_menu_refresh_event",
+      "restoration": false,
+      "cases": 1,
+      "assertions": 49,
+      "failed_assertions": 2,
+      "source_sha256": "01d7b8953f867684feae155216de264aab1b9c5e6d852d46f1b63d5bb2818b9e",
+      "report_sha256": "1b065f5843342f9675c846546dc8dd6322f56e2310ce6a445a5f65f254a4f91b"
+    },
+    {
+      "name": "default_avatar_overwrite",
+      "restoration": false,
+      "cases": 1,
+      "assertions": 46,
+      "failed_assertions": 1,
+      "source_sha256": "fa4cd3a5e56b549a1bd8a0abb3e061098e5dabcbd030efcb22bcc68a2fc4fc34",
+      "report_sha256": "889c1c9dc529f2e0df367c6803384ad2a45d9e0c5415caee6b72603b4a6916fe"
+    },
+    {
+      "name": "reintroduced_staff_title",
+      "restoration": false,
+      "cases": 1,
+      "assertions": 90,
+      "failed_assertions": 2,
+      "source_sha256": "d7a3335df3f762461be1865f5653115dfb616f05bfbcc56b6b28915a6579c727",
+      "report_sha256": "05833888fa9657c717e87e42956a51c9176d1e3a3ba42f74bc429ebf776fd543"
+    },
+    {
+      "name": "duplicate_staff_reinitialized",
+      "restoration": false,
+      "cases": 1,
+      "assertions": 90,
+      "failed_assertions": 1,
+      "source_sha256": "c61f5bd041c02c4e640828d6ed63935b8fe544bfb45e627fb5cb1a6ee56aace8",
+      "report_sha256": "2f5a163d3fbe9d1f4bc52b0139bd222230f89ad52c28a232ca47cbd638615fe6"
+    },
+    {
+      "name": "inverted_total_response_match",
+      "restoration": false,
+      "cases": 1,
+      "assertions": 55,
+      "failed_assertions": 3,
+      "source_sha256": "858ba6abd6ee7f8bd11f1ebe42197c8bcca46b3955cc7d7ece7d66c417275c47",
+      "report_sha256": "cd7c8b4b6e1cd44a7c1844e42f6800c516bf3a3b5499709413aca17722949f73"
+    },
+    {
+      "name": "history_loading_not_cleared",
+      "restoration": false,
+      "cases": 1,
+      "assertions": 58,
+      "failed_assertions": 1,
+      "source_sha256": "2db1211ff8273b03e32cbeb8a570e635e5a60144d7162001ebfce2c9673d8904",
+      "report_sha256": "643919ae9d074bba2fb83cdeca0cba0eca2ae5f1e40c15bfea894f9c386504db"
+    },
+    {
+      "name": "helper_handler_not_restored",
+      "restoration": false,
+      "cases": 1,
+      "assertions": 50,
+      "failed_assertions": 2,
+      "source_sha256": "22f4ccf24d17258cb14dd4d74d6b352ab99f7a320b172a56e516d9bbcbd33fce",
+      "report_sha256": "5dfbd0ff9d614a7d51e04e97dcba19636179ecfd04f0f3fb3d2a612c697a31cd"
+    },
+    {
+      "name": "invalid_benefit_enabled",
+      "restoration": false,
+      "cases": 1,
+      "assertions": 74,
+      "failed_assertions": 5,
+      "source_sha256": "1425de8bded97b2e37c2976513a7ea3104f90af304a087ac9f72b30fa4ba8af7",
+      "report_sha256": "ed0d15d2440f16cc174927bfbe2a076689873209a01ce5dddd324c69dfa7bdf9"
+    },
+    {
+      "name": "navigation_before_tracking",
+      "restoration": false,
+      "cases": 1,
+      "assertions": 31,
+      "failed_assertions": 1,
+      "source_sha256": "34a679fceacadb4ea90457ad510d2570873b4ac0385ce484c0d593589db6586f",
+      "report_sha256": "f86217770c12c66fa809f457ba560eebfd1ecd18b6f9be54345f598f50d16e8f"
+    },
+    {
+      "name": "wrong_translation_fallback",
+      "restoration": false,
+      "cases": 1,
+      "assertions": 23,
+      "failed_assertions": 2,
+      "source_sha256": "aedfcae4ba4eac4f3b894895543d98e9e7f738deba8b2c430f7c869e3bc93420",
+      "report_sha256": "f75b50f282268aa53fcfa2518313dfbf2a8f675e6414b2b0b0d8db5f7664ad0a"
+    },
+    {
+      "name": "stable_site_id",
+      "restoration": true,
+      "cases": 1,
+      "assertions": 40,
+      "failed_assertions": 0,
+      "source_sha256": "2bfff9770ec96c64ecd7f0b42b33f5970f146c883c1de6df185305d9fbfdfece",
+      "report_sha256": "f02a5845758d18cfbdd89be11a0e0e50873e1b422de5f3f844ec91aaff79c5fc"
+    },
+    {
+      "name": "finite_total",
+      "restoration": true,
+      "cases": 1,
+      "assertions": 50,
+      "failed_assertions": 0,
+      "source_sha256": "37b4739d157ea8e928281f638bc9d363d852f7f60fcc4c7040b0a4b66557220a",
+      "report_sha256": "6968b00cd126f789ddc2ddd53c245b57938b53a420cf2c3472eccf23ec09f8b2"
+    },
+    {
+      "name": "default_i18n_locale",
+      "restoration": true,
+      "cases": 1,
+      "assertions": 39,
+      "failed_assertions": 0,
+      "source_sha256": "d4bdd659a4d186379cf5a1f704fef475e638c708da57ba13cef0f45b63691695",
+      "report_sha256": "8a4d3dddf9bcdd63bbea93bcd5dface3513bf629db2a89e0ecaeb498bf286cbd"
+    }
+  ],
+  "dependency_packages_verified": 39,
+  "dependency_archive_member_occurrences_verified": 1233,
+  "unique_installed_package_paths": 1230,
+  "vendor_packages_verified": 5,
+  "vendor_comparisons_verified": 13,
+  "fresh_AST_review": "/workspace/scratch/2643395b34b0/homepage-recovery/audit-002/ast-review.json",
+  "fresh_AST_review_sha256": "eccd6033cc4c726065b7b78fdb07005d27d946fd2e7160ff68f1defec6ad8225",
+  "custom_function_bodies": 34,
+  "observed_ranges": 117,
+  "positive_observed_ranges": 116,
+  "guide_input_artifacts_unchanged": true,
+  "production_sources_unchanged": true,
+  "source_oracle_changes": false,
+  "native_execution": false,
+  "remote_execution": false,
+  "whole_custom_source_100_percent_coverage": false,
+  "eligible_for_rebase": false,
+  "review_sources_sha256": {
+    "/workspace/scratch/2643395b34b0/homepage-recovery/review.py": "8be39bf451fac425b7126611bb768f7c56357c9a98384eb63364c69315a0b361",
+    "/workspace/scratch/2643395b34b0/homepage-recovery/review_ast.cjs": "2e7c707de30d48efac6e44a403431c084652e8aa2ea985529efd7082454e7e3e"
+  },
+  "limits": [
+    "The previous raw Homepage execution was not recovered; this is a new execution with its own identities.",
+    "The prior independent source oracle is reused only after matching all54retained static input hashes.",
+    "This review executes the pinned parser only. It does not reexecute the application or claim browser layout, native WX integration, CFG branch coverage or TurboLean refinement."
+  ]
+}

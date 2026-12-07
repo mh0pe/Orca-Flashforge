@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "status": "source_review_only",
+  "reviewed_checkpoint": "77f60fc50cb2f80ef106e681602a94d21898b484",
+  "production_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "assessment_snapshot": {
+    "path": "tests/flashforge/coverage-assessment.json",
+    "sha256": "2cb0df754885793e18b5af8b9cd217e6b645873204c7bcf935f8691549fda83d",
+    "eligible_for_rebase": false
+  },
+  "coverage_effect": {
+    "accepted_execution_reports_added": 0,
+    "covered_lines_added": 0,
+    "covered_branches_added": 0,
+    "scope_exclusions_added": 0,
+    "gate_policy_changed": false
+  },
+  "unreachable_obligations": [
+    {
+      "id": "GLB-SAMPLER-GUARD-001",
+      "classification": "unreachable_under_defined_vector_access",
+      "sources": [
+        {
+          "path": "src/slic3r/GUI/ConvertModel/CMLoadGlb.cpp",
+          "sha256": "9e437d47c5dc408dd9adf3c967b664b1a4034e3487009b69c210019f43551956",
+          "line_ranges": [
+            [
+              257,
+              277
+            ]
+          ]
+        }
+      ],
+      "assumptions": [
+        "Unchanged production function and ordinary std::vector semantics.",
+        "textureIdx identifies an existing texture; the referenced model and output objects are alive and not concurrently modified.",
+        "Execution has defined C++ behavior; out-of-range vector indexing is not an admissible witness."
+      ],
+      "derivation": [
+        "samperIdx < 0 returns at line 274.",
+        "For any nonnegative sampler index smaller than model.samplers.size(), the second disjunct returns at line 274.",
+        "Reaching line 276 therefore requires a nonnegative index at least model.samplers.size().",
+        "Line 276 then evaluates model.samplers[samperIdx].wrapS outside the vector before entering setWrap. No defined execution through this caller reaches the lambda body."
+      ],
+      "recorded_raw_gaps": {
+        "kind": "native_changed_emitted_lines",
+        "lines": [
+          259,
+          260,
+          261,
+          262,
+          263,
+          264,
+          265,
+          267,
+          268,
+          270,
+          276,
+          277
+        ],
+        "note": "Line 259 is a compiler source attribution at the lambda declaration. This register does not claim that evaluating the textual closure declaration itself is impossible. The separate missing line 249 is not classified here."
+      },
+      "not_established": [
+        "No formal C++ refinement proof.",
+        "No classification of the other missing branches or line 249 in this file."
+      ],
+      "disallowed_coverage_witnesses": [
+        "Out-of-bounds vector indexing.",
+        "Calling an extracted or rewritten lambda and crediting the original caller path."
+      ],
+      "next_action": "Retain the source defect and raw gaps. Review a separate behavior fix before any source or completion-policy change."
+    },
+    {
+      "id": "PY-MSGID-NONE-001",
+      "classification": "unreachable_under_original_helper",
+      "sources": [
+        {
+          "path": "localization/tools/convertXlsxToMultiPo.py",
+          "sha256": "bd5de6daf1cc2404e4e79593832d5acdc56719b6442737d180a2fb17e6a39306",
+          "line_ranges": [
+            [
+              8,
+              12
+            ],
+            [
+              14,
+              23
+            ]
+          ]
+        }
+      ],
+      "assumptions": [
+        "Original _getSrcMsgid and normal Python builtins are not replaced or modified.",
+        "No debugger, trace hook or concurrent intervention rewrites function locals or globals."
+      ],
+      "derivation": [
+        "toStr starts as the empty str at line 9.",
+        "Each successful bytes(...).decode(...) at line 11 produces str; concatenation preserves str.",
+        "Every normal return at line 12 therefore produces str, including an empty str. Invalid inputs or decoding failures raise before a normal return.",
+        "At line 17, msgid is consequently str or the call raises. It cannot be None at line 19."
+      ],
+      "recorded_raw_gaps": {
+        "kind": "python_coverage",
+        "missing_lines": [
+          20
+        ],
+        "missing_branches": [
+          [
+            19,
+            20
+          ]
+        ]
+      },
+      "disallowed_coverage_witnesses": [
+        "Replacing _getSrcMsgid with a stub returning None.",
+        "Rewriting msgid through a trace or debugger."
+      ],
+      "next_action": "Retain the ineffective null guard and its missing arc. Any intended blank-cell policy needs a separate source fix."
+    },
+    {
+      "id": "PY-WRAP-EXHAUSTION-001",
+      "classification": "unreachable_normal_iterator_exhaustion",
+      "sources": [
+        {
+          "path": "localization/tools/AutoMergeXlsx.py",
+          "sha256": "17d8f596d57080e774f2e4a792b3d87ae54810f5a41438202d78705cc4e68673",
+          "line_ranges": [
+            [
+              33,
+              60
+            ]
+          ]
+        }
+      ],
+      "assumptions": [
+        "Original function and normal Python range are unchanged.",
+        "maxLineLen remains the local integer 79 established at line 34.",
+        "No debugger, trace hook or concurrent intervention rewrites function locals or globals."
+      ],
+      "derivation": [
+        "The loop at line 50 iterates 79, 78, ..., 0.",
+        "Any earlier split condition takes the break at line 57.",
+        "Otherwise iteration i == 0 takes the unconditional break at line 53, or an exception leaves the function before that break.",
+        "No normal execution reaches exhaustion of this range iterator. Returning to the outer while through a break does not traverse the normal-exhaustion arc."
+      ],
+      "recorded_raw_gaps": {
+        "kind": "python_coverage",
+        "missing_lines": [],
+        "missing_branches": [
+          [
+            50,
+            39
+          ]
+        ]
+      },
+      "not_established": [
+        "This does not claim termination of the outer while. The no-progress long-word behavior is a separate existing defect."
+      ],
+      "disallowed_coverage_witnesses": [
+        "Replacing range with a sequence that omits zero.",
+        "Editing away a break and crediting the changed program as original execution."
+      ],
+      "next_action": "Keep the normal-exhaustion arc visible. Preserve the separate timed no-progress characterization."
+    }
+  ],
+  "backend_observations": [
+    {
+      "id": "WXGTK-FFTEXTCTRL-001",
+      "classification": "observed_backend_constructor_blocker_not_universal_unreachability",
+      "sources": [
+        {
+          "path": "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp",
+          "sha256": "22f138c41e74f62e7bc8d6722127b83faa3d15f571b7c87d51fc08632c765bc0",
+          "line_ranges": [
+            [
+              6,
+              23
+            ]
+          ]
+        },
+        {
+          "path": "src/slic3r/GUI/Widgets/Label.cpp",
+          "sha256": "31a6878dae440f170e24b0b5b6046d94ce8f4a380dfab8bca51ed1cc503e0d4d",
+          "line_ranges": [
+            [
+              257,
+              260
+            ]
+          ]
+        }
+      ],
+      "result_reference": {
+        "path": "tests/flashforge/diagnostics/fftextctrl_constructor/COLAB_RESULTS.md",
+        "sha256": "eec64bb4a9187efe24cb39e4fe76df15d67824dbd894d3f3d3d99024cf3c6896",
+        "native_result_sha256": "b9267cdc6365d3b4d40cabe2d28beb78d248d2dbced8a9f9fd541fbc9db7a907",
+        "complete_archive_sha256": "b0f39a366ece413af67386e675f7603f62e01a63bde9820fb8003cd205a22692"
+      },
+      "profile": {
+        "wx": "3.2.4",
+        "port": "wxGTK",
+        "wx_package": "3.2.4+dfsg-4build1",
+        "gtk": "3.24.41",
+        "wxDEBUG_LEVEL": 1,
+        "NDEBUG": 1
+      },
+      "observation": "Paired panel_label process exited 0. The fftextctrl process reached AddChildGTK, condition m_wxwindow, during original construction and the diagnostic handler exited 86.",
+      "coverage_credit": false,
+      "not_established": [
+        "Constructor unreachability on all supported backends.",
+        "Historical unpinned GTK2/debug0 SDK identity or behavior.",
+        "A subsequent null dereference, SIGSEGV, constructor return, editing or hint rendering."
+      ],
+      "next_action": "Keep this bounded diagnostic distinct from the three source-derived unreachable obligations. Investigate a genuine compatible backend separately."
+    }
+  ],
+  "retained_limits": [
+    "No record in this register excludes a source file, body, line, branch, platform or integration obligation.",
+    "The 2,553 missing throw:true branch records in the assessment snapshot are not classified as unreachable.",
+    "The native function-body denominator, Windows/macOS execution and whole-application evidence remain incomplete.",
+    "No native or Python production execution was performed to create this source review."
+  ]
+}

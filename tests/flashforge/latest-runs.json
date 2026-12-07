@@ -1,0 +1,2536 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-07T05:44:52.876962+00:00",
+  "status": "incomplete",
+  "eligible_for_rebase": false,
+  "baseline": {
+    "schema_version": 1,
+    "fork_repository": "https://github.com/FlashForge/Orca-Flashforge",
+    "fork_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+    "common_ancestor": "a187356b931ce3218cfd84d5bf46797bda6f8660",
+    "content_reference": "70931e5321fa66966a5bfb251efca0e82307d427",
+    "upstream_repository": "https://github.com/OrcaSlicer/OrcaSlicer",
+    "upstream_branch": "main",
+    "upstream_commit": "cb660ecfa5cd3913dcda7a73f892801bf3359d31",
+    "required_changed_line_percent": 100,
+    "required_changed_branch_percent": 100,
+    "required_platforms": [
+      "linux",
+      "windows",
+      "macos"
+    ],
+    "scope_policy": "Every original contribution remains a behavior or integration obligation. Source absent from instrumentation is unknown, not covered. The coherent upstream content reference identifies custom hunks; exact dependency payloads retain caller and integration obligations.",
+    "proof_policy": "TurboLean evidence supplements execution coverage. A checked Lean model or finite differential comparison does not establish arbitrary C++ equivalence."
+  },
+  "execution_reports": [
+    {
+      "name": "network",
+      "report": "build/flashforge-network/results.json",
+      "sha256": "676b0381b55ca8ada876fcb37b27c4a00753156192f7b6334a0efba996cc5102",
+      "cases": 120,
+      "assertions": 7609,
+      "mutants_rejected": 4
+    },
+    {
+      "name": "native",
+      "report": "build/flashforge-native/results.json",
+      "sha256": "bc7990aadc6b33dc71bbee388e4be887ec22d5d3d04faf9bec8b6a989fcf0f4d",
+      "cases": 26,
+      "assertions": 179,
+      "mutants_rejected": 4
+    },
+    {
+      "name": "multicom",
+      "report": "build/flashforge-multicom/results.json",
+      "sha256": "4dc8d26f906cd95672b4212bdbdd146ce0c194a9025f3fd1339b940514917025",
+      "cases": 85,
+      "assertions": 494,
+      "mutants_rejected": 5
+    },
+    {
+      "name": "commands",
+      "report": "build/commands-final/results.json",
+      "sha256": "1873e1317e971234f09e5c09d6548e1d8bd54d0c0863fe0e32935f687df913e0",
+      "cases": 1063,
+      "assertions": 8219,
+      "mutants_rejected": 4
+    },
+    {
+      "name": "connection",
+      "report": "build/connection-final/results.json",
+      "sha256": "4cc000f555852d9eac1dd846717e6363da39110b33408620c07b2fb453dcc2a1",
+      "cases": 54,
+      "assertions": 1030,
+      "mutants_rejected": 3
+    },
+    {
+      "name": "wan_connection",
+      "report": "build/wan-connection-final/results.json",
+      "sha256": "db7a4b63d02aa831ee28268fc3e72f87836ec110026d6be735cecd03360df1a3",
+      "cases": 37,
+      "assertions": 545,
+      "mutants_rejected": 4
+    },
+    {
+      "name": "communication_helper",
+      "report": "build/communication-helper-final/results.json",
+      "sha256": "d6235795a7a8629167c9256e28e65e3d4dfeb306b689453026b019d0fff4f0c8",
+      "cases": 184,
+      "assertions": 1654,
+      "mutants_rejected": 4
+    },
+    {
+      "name": "token_manager",
+      "report": "build/token-manager-recovered/results.json",
+      "sha256": "64fce3f25162f99c385f81e453e84925a3a3d4cfdefd69dfb3aadd2d559d62d5",
+      "cases": 25,
+      "assertions": 179,
+      "mutants_rejected": 4
+    },
+    {
+      "name": "wan_workers",
+      "report": "build/token-workers-recovered/results.json",
+      "sha256": "b2aaf0c2df855bb092b0d4f700497c87a59488a487a80cc52cf267c5a5621d27",
+      "cases": 36,
+      "assertions": 521,
+      "mutants_rejected": 4
+    },
+    {
+      "name": "download_tool",
+      "report": "build/download-tool-final/results.json",
+      "sha256": "7e0575f3578ab5e14b9c046fcf16a4a63446cb9f751f1d6027abdca688087f3f",
+      "cases": 13,
+      "assertions": 230,
+      "mutants_rejected": 4
+    },
+    {
+      "name": "conversion",
+      "report": "build/conversion-final/results.json",
+      "sha256": "8f6efb4772c5621499dc06e493fb2afa0b5117d1f23e8d4f870821263d71fd42",
+      "cases": 772,
+      "assertions": 547147,
+      "mutants_rejected": 4
+    },
+    {
+      "name": "nanosvg",
+      "report": "build/nanosvg-final/results.json",
+      "sha256": "0ae3c64efcfd50127fda28f5d35eca114792fa43b7d725c1c226e84cf126faca",
+      "cases": 12,
+      "assertions": 61,
+      "mutants_rejected": 2
+    },
+    {
+      "name": "localization",
+      "report": "build/token-localization-recovered/results.json",
+      "sha256": "42d962fff55b700db469ec84cd20c70469b9689046d566e6db1f72206c7d1904",
+      "cases": 34,
+      "assertions": null,
+      "mutants_rejected": 4
+    },
+    {
+      "name": "translation_conversion",
+      "report": "build/translation-conversion-final/results.json",
+      "sha256": "a4c61006cea32692f2d22eb389dfa66f989662c06296a5d17cec9efba7fc992c",
+      "cases": 10,
+      "assertions": null,
+      "mutants_rejected": 4
+    },
+    {
+      "name": "protocol",
+      "report": "build/flashforge-protocol-platform-final/RESULT.json",
+      "sha256": "dfbb21914ca7f8c5e878211411266a13f055680afe8bfe52b18a4077aaa9dd2d",
+      "cases": 12293,
+      "assertions": null,
+      "mutants_rejected": 1
+    },
+    {
+      "name": "device_data",
+      "report": "build/device-data-colab-final/results.json",
+      "sha256": "5dc511a2cd7e3a7360ff01d83b6e93022ae390d7c4ac222eae88f2fb7ed86e55",
+      "cases": 17,
+      "assertions": 554,
+      "mutants_rejected": 6,
+      "execution_service": "Google Colab CPU via official CLI",
+      "independent_review": "tests/flashforge/device_data/colab-review.json",
+      "independent_review_sha256": "91f98423d3a343a4ad24e9622950e896b76aaf52ce785de4be5a2f070968e2db"
+    },
+    {
+      "name": "login_controls",
+      "report": "build/login-controls-colab-final/results.json",
+      "sha256": "f30c2566b9284c25ef6f53374a4ad0453ef2e1a2402ec230ad323aa4b399b96f",
+      "cases": 9,
+      "assertions": 152,
+      "mutants_rejected": 12,
+      "semantic_control_classifications": {
+        "injected_fault": 10,
+        "policy_restoration": 1,
+        "policy_change": 1
+      },
+      "execution_service": "Google Colab CPU via official CLI",
+      "execution_review": "tests/flashforge/login_controls/colab-review.json",
+      "execution_review_sha256": "7f276bd1ed380a78a0e1c9786cc8187c46ecb2cca2d8062640fcf86a3c9b409e",
+      "prior_independent_source_review": "tests/flashforge/login_controls/source-review.json",
+      "prior_independent_source_review_sha256": "4d2d6c7efc123592cbb361a8a773be0bc387b046ebb2a6d83c012fe478da89b8",
+      "new_native_execution_during_recovery": false,
+      "new_AST_parse_during_recovery": false
+    },
+    {
+      "name": "toggle_controls",
+      "report": "build/toggle-controls-colab-final/results.json",
+      "sha256": "8f2e4241529dfe56e2b6657e6cd432818273bd16e9959b6e06391031f20e7857",
+      "cases": 10,
+      "assertions": 218,
+      "mutants_rejected": 22,
+      "semantic_control_classifications": {
+        "injected_fault": 21,
+        "policy_change": 1
+      },
+      "execution_service": "Google Colab CPU via official CLI",
+      "execution_review": "tests/flashforge/toggle_controls/colab-review.json",
+      "execution_review_sha256": "e02b327bb72dff8f722ba74b065b44b5a3949207cb5c502d4994af0a02f63153",
+      "prior_independent_source_review": "tests/flashforge/toggle_controls/independent-review.json",
+      "prior_independent_source_review_sha256": "022600bb841ba9adb8cba9cf78a9f553a7963bf27366e36768ebf3f5d54717a9",
+      "new_native_execution_during_recovery": true,
+      "new_AST_parse_during_execution_review": false,
+      "uncovered_exception_branches": 38,
+      "uncovered_null_parent_branches": 2
+    },
+    {
+      "name": "core",
+      "report": "/orca-coverage-evidence/core003/Orca-Flashforge/build/colab-core/RESULT.json",
+      "sha256": "193f7489e560ed915a60314bf7861b45fcb2aae567cf1557a33750bba96a145f",
+      "cases": 40,
+      "assertions": 1338,
+      "mutants_rejected": 0,
+      "execution_service": "Google Colab CPU via official CLI",
+      "execution_review": "tests/flashforge/core/colab-native-review.json",
+      "execution_review_sha256": "ae7bbaed3ca90e9ade2d5da48be8d61d9a2d2b3077245cf2fa9eafb8c15b7626",
+      "raw_review": "tests/flashforge/core/colab-raw-review.json",
+      "raw_review_sha256": "5585ba49372b126ff47256b1b646d76298dcc5ab7fb51777ea4424798e4ad407",
+      "supporting_review": "tests/flashforge/core/colab-supporting-review.json",
+      "supporting_review_sha256": "563adf34c59d1fbfb1253bcb7d68d853c4e3928405c62a18d4c7a9ae25edd1ea",
+      "archive_review": "tests/flashforge/core/colab-archive-review.json",
+      "archive_review_sha256": "f0a1b8f79228b26a0845994e9ff1955f99eece7f20394d560d33c6e7a77e4de2",
+      "new_native_execution_during_recovery": true,
+      "native_execution_during_adoption": false,
+      "new_AST_parse_during_execution_review": false,
+      "accepted_original_source_cohort_only": true,
+      "changed_emitted_lines": {
+        "covered": 162,
+        "total": 162
+      },
+      "changed_raw_branches": {
+        "covered": 265,
+        "total": 402
+      },
+      "emitted_functions": {
+        "executed": 41,
+        "total": 46
+      },
+      "measured_native_candidate_files": 19,
+      "execution_profile_required": {
+        "ndebug": true,
+        "orca_check_gcode_placeholders": 0,
+        "tbb_max_allowed_parallelism": 1,
+        "tbb_task_arena_max_concurrency": 1
+      },
+      "observed_profile_snapshots": 80,
+      "separate_semantic_and_pressure_controls": "core_control_evidence",
+      "whole_component_coverage_complete": false
+    },
+    {
+      "name": "button_controls",
+      "report": "build/button-controls-colab-final/results.json",
+      "sha256": "07effff68de8ec0c45de9c274ab5ad624e7c8bdfcbb63c4bade545f19bb58ad8",
+      "cases": 10,
+      "assertions": 272,
+      "mutants_rejected": 29,
+      "semantic_control_classifications": {
+        "injected_fault": 28,
+        "policy_change": 1
+      },
+      "execution_service": "Google Colab CPU via official CLI",
+      "execution_profile": "linux-text-subset",
+      "execution_review": "tests/flashforge/button_controls/colab-review.json",
+      "execution_review_sha256": "997c4db65c8e7b1a7b6f703b31be0e8c9bd1082c9efb8ba62a0327517f49f4ec",
+      "strict_single_run_assessor_sha256": "bb601d94390cba894ff66cd482a3dd6e528bd19d978f45916b88c713cbb8829a",
+      "strict_single_run_validation_sha256": "5af4bf0d2cc5fd34e6ab38aa41b5e082a887a940bb5ec4214491b2c79acda78c",
+      "new_native_execution_during_recovery": true,
+      "new_AST_parse_during_execution_review": false,
+      "selected_profile_complete": true,
+      "full_fixture_complete": false,
+      "pending_scenarios": 2,
+      "pending_controls": 4,
+      "original_body_obligations": 43,
+      "body_observations": {
+        "executed_exact_symbol": 26,
+        "executed_source_span_candidate": 11,
+        "emitted_without_execution": 6
+      },
+      "uncovered_exception_branches": 123,
+      "uncovered_other_branches": 25,
+      "positive_pngs_independently_checked": 20,
+      "exact_color_observations": 38,
+      "text_ink_oracles": 16,
+      "native_execution_during_adoption": false,
+      "changed_emitted_lines": {
+        "covered": 233,
+        "total": 272
+      },
+      "changed_raw_branches": {
+        "covered": 152,
+        "total": 300
+      },
+      "emitted_functions": {
+        "executed": 39,
+        "total": 45
+      },
+      "measured_native_candidate_files": 2
+    },
+    {
+      "name": "choice_controls",
+      "report": "build/choice-controls-colab-final/results.json",
+      "sha256": "8ac241857fa966509e146e2fea1312516fea6a2f8dda611f9773bd39285e011a",
+      "cases": 9,
+      "assertions": 234,
+      "mutants_rejected": 19,
+      "semantic_control_classifications": {
+        "injected_fault": 17,
+        "policy_change": 2
+      },
+      "execution_service": "Google Colab CPU via official CLI",
+      "execution_review": "tests/flashforge/choice_controls/colab-review.json",
+      "execution_review_sha256": "3b5308e6987cb175e04fccf7afb2b21495d6ef6a966a86b2413cbd01fe35a666",
+      "prior_independent_source_review": "/workspace/scratch/2643395b34b0/choice-review/gtk-subset/independent-review.json",
+      "prior_independent_source_review_sha256": "4d4d4fafc1ec11689082bc58c463da631415617cbda81660cfe2b1b1a31d7bcb",
+      "new_native_execution_during_recovery": true,
+      "native_execution_during_adoption": false,
+      "new_AST_parse_during_execution_review": false,
+      "test_profile": "linux-native-bitmap-subset",
+      "verification_scope": "selected_test_profile",
+      "full_fixture_complete": false,
+      "retained_full_cases": 12,
+      "retained_full_controls": 27,
+      "unexecuted_cases": 3,
+      "unexecuted_controls": 8,
+      "all_emitted_lines": {
+        "covered": 78,
+        "total": 107
+      },
+      "all_raw_branches": {
+        "covered": 86,
+        "total": 181
+      },
+      "changed_emitted_lines": {
+        "covered": 54,
+        "total": 82
+      },
+      "changed_raw_branches": {
+        "covered": 64,
+        "total": 139
+      },
+      "emitted_functions": {
+        "executed": 10,
+        "total": 16
+      },
+      "active_explicit_bodies": 22,
+      "inactive_platform_definitions": 4,
+      "uncovered_throw_branches": 79,
+      "uncovered_nonthrow_branches": 16,
+      "whole_component_coverage_complete": false,
+      "whole_custom_scope_coverage_claimed": false,
+      "evidence_archive_sha256": "5578b9eb04f06802ba9ea4f51260a2ad1c924cdfb0db991417093d605e9c2224",
+      "evidence_archive_bytes": 5950086,
+      "all_emitted_functions": {
+        "executed": 17,
+        "total": 23
+      },
+      "measured_native_candidate_files": 3,
+      "no_emission_candidate_files": [
+        "src/slic3r/GUI/Widgets/FFCheckBox.hpp"
+      ],
+      "selected_profile_complete": true
+    },
+    {
+      "name": "progress_controls",
+      "report": "build/progress-controls-colab-final/results.json",
+      "sha256": "b2a5f739907be46f18cc56fcba33864e4576382a75c2529bad08b29467965bad",
+      "cases": 12,
+      "assertions": 194,
+      "mutants_rejected": 30,
+      "semantic_control_classifications": {
+        "injected_fault": 27,
+        "policy_change": 3
+      },
+      "execution_service": "Google Colab CPU via official CLI",
+      "execution_profile": "linux_gtk",
+      "verification_scope": "selected_execution_profile_only",
+      "execution_review": "tests/flashforge/progress_controls/colab-review.json",
+      "execution_review_sha256": "385278a81b606d25b5918405140bba5bc71d76c3d042dbba09dce8bafdc87ef0",
+      "strict_single_run_assessor_sha256": "9c2a7566e967d3dcecde9abf5822bee9217d810737f314b17da10c7ee46704b4",
+      "strict_single_run_validation": "/workspace/scratch/2643395b34b0/progress-review/collected-002/relocated-assessor-receipt.json",
+      "strict_single_run_validation_sha256": "158311015878aafec2dedc2dc0a35b5e40355575914c3de2906b2b44b254e7a8",
+      "prior_independent_source_review": "/workspace/scratch/2643395b34b0/progress-review/constructor-review/root-independent-review.json",
+      "prior_independent_source_review_sha256": "351a549b361c19a82d9408325b81bf9f350e05a26980527d988b7f7497feb7f1",
+      "new_native_execution_during_recovery": true,
+      "native_execution_during_adoption": false,
+      "new_AST_parse_during_execution_review": false,
+      "selected_profile_complete": true,
+      "all_positive_cases_passed": true,
+      "full_fixture_complete": false,
+      "all_original_controls_executed": false,
+      "retained_full_cases": 12,
+      "retained_full_controls": 31,
+      "selected_controls": 30,
+      "unexecuted_cases": 0,
+      "unexecuted_controls": 1,
+      "pending_semantic_controls": [
+        {
+          "name": "minimum_size_changes_current_geometry_instead_of_constraint",
+          "status": "UNEXECUTED",
+          "reason": "wxWindowGTK::Create invokes CreateBase before allocating m_widget. CreateBase dispatches virtual ProgressBar::SetMinSize. This original control replaces the constraint setter with SetSize and reaches GTK DoSetSize while m_widget is absent, violating its wxCHECK_RET native precondition. A framework failure cannot stand in for the declared later semantic assertion.",
+          "expected_assertion": "bar.GetMinSize()==wxSize(80,24) && bar.m_miniHeight==24 && close_to(bar.m_radius,10.0)",
+          "completed_cases_before_rejection": 3,
+          "coverage_credit": false,
+          "excluded_from_raw_coverage": false
+        }
+      ],
+      "all_emitted_lines": {
+        "covered": 130,
+        "total": 130
+      },
+      "all_raw_branches": {
+        "covered": 89,
+        "total": 142
+      },
+      "all_emitted_functions": {
+        "executed": 20,
+        "total": 22
+      },
+      "changed_emitted_lines": {
+        "covered": 35,
+        "total": 35
+      },
+      "changed_raw_branches": {
+        "covered": 32,
+        "total": 56
+      },
+      "emitted_functions": {
+        "executed": 3,
+        "total": 3
+      },
+      "emitted_functions_scope": "functions intersecting exact changed source ranges",
+      "changed_header_emission": {
+        "emitted_lines": 0,
+        "emitted_functions": 0,
+        "emitted_branches": 0,
+        "interpretation": "SetHeight is executed, but no raw record intersects the changed field/declaration lines 29 and 54. No changed-header percentage is inferred."
+      },
+      "measured_native_candidate_files": 2,
+      "handwritten_body_obligations": 19,
+      "macro_generated_body_obligations": 2,
+      "handwritten_body_observations": {
+        "exact_symbol": 17,
+        "source_span_candidate": 2
+      },
+      "unexecuted_compiler_function_symbols": [
+        "_ZNK11ProgressBar13GetEventTableEv",
+        "_ZN11ProgressBarD0Ev"
+      ],
+      "inactive_windows_branches": 1,
+      "unforced_input_obligations": 3,
+      "undefined_default_constructor_declarations": 1,
+      "complete_source_inventory": false,
+      "uncovered_exception_branches": 53,
+      "uncovered_changed_exception_branches": 24,
+      "uncovered_other_branches": 0,
+      "source_exclusions": [],
+      "branch_exclusions": [],
+      "whole_component_coverage_complete": false,
+      "whole_custom_scope_coverage_claimed": false,
+      "evidence_archive_sha256": "5a5315cf95056f9960e2b358d5195d57a136a1bbf887d36e1e59e52f0b08079c",
+      "evidence_archive_bytes": 6785663,
+      "evidence_payloads": 773,
+      "positive_profiles_unchanged_after_controls": true,
+      "failed_attempts_rewritten_or_credited": false,
+      "formal_theorems_added": 0,
+      "formal_native_comparisons_added": 0
+    },
+    {
+      "name": "ffutils",
+      "report": "build/ffutils-colab-final/results.json",
+      "sha256": "65d9a8cc2ee9fd3b399ccf3135dfea07e028f6753b932ae51a294c993107268d",
+      "cases": 27,
+      "assertions": 262365,
+      "mutants_rejected": 10,
+      "execution_service": "Google Colab CPU via official CLI",
+      "execution_profile": "original_FFUtils_linux_business_text_loopback_http_with_section_gc",
+      "runner_revision": 4,
+      "execution_review": "tests/flashforge/ffutils/colab-review.json",
+      "execution_review_sha256": "9c0ce36e4e152d0d3820637c1d80fc2bd7c1925e823f9a7a0934c7e2772d8b50",
+      "strict_single_run_assessor_sha256": "9c2a7566e967d3dcecde9abf5822bee9217d810737f314b17da10c7ee46704b4",
+      "strict_single_run_validation_sha256": "7b87310f42f335faf455016643db9c2252399faa8f1b43112f036d204f5bdbbb",
+      "runner_self_granted_coverage_credit": false,
+      "verification_complete": true,
+      "complete_source_inventory": false,
+      "whole_component_coverage_complete": false,
+      "original_body_obligations": 35,
+      "executed_source_span_candidates": 28,
+      "zero_execution_methods": 7,
+      "exhaustive_PID_values_in_one_case": 65536,
+      "PID_predicate_assertions": 262144,
+      "positive_HTTP_connections_with_transcripts": 8,
+      "HTTP_refused_port_cases": 1,
+      "complete_HTTP_transcript_payloads_including_controls": 36
+    },
+    {
+      "FFButton_destructor_block_summary_is_not_aggregate_block_coverage": true,
+      "aggregate_increment_not_calculated": false,
+      "all_original_emitted_functions": {
+        "executed": 24,
+        "total": 54
+      },
+      "all_original_emitted_lines": {
+        "covered": 170,
+        "total": 339
+      },
+      "all_original_raw_branches": {
+        "covered": 121,
+        "total": 384
+      },
+      "all_planned_controls_executed": true,
+      "all_positive_cases_passed": true,
+      "assertions": 406,
+      "base_button_records_overlap_other_suites": true,
+      "branch_exclusions": [],
+      "cases": 10,
+      "complete_source_inventory": false,
+      "constructor_state_before_public_SetLabel": {
+        "coverage_credit": false,
+        "excluded_from_source_or_branch_denominator": false,
+        "reason": "Original m_should_scroll is not initialized until CheckIfScrollNeeded; the fixture immediately calls public SetLabel before pumping.",
+        "status": "UNEXECUTED"
+      },
+      "empty_scroll_header_denominator_is_success": false,
+      "evidence_archive_bytes": 9255480,
+      "evidence_archive_sha256": "b12103958737d03aaaceec10ff2aea838b2a34f80346df5645f74ca9f0bb2a9e",
+      "evidence_payloads": 939,
+      "exact_pattern_pixels_compared": 194628,
+      "executed_body_candidates": 23,
+      "execution_profile": "linux-native-timer",
+      "execution_review": "tests/flashforge/scroll_controls/colab-review.json",
+      "execution_review_sha256": "2e7101cc5a8fc2d01643bdf535d3f527304c40d43ff4fb8ae7321c576f4fd9f7",
+      "execution_service": "Google Colab CPU via official CLI",
+      "explicit_active_bodies": 51,
+      "external_reference_only_occurrences": 355,
+      "failed_attempts_rewritten_or_credited": false,
+      "formal_native_comparisons_added": 0,
+      "formal_theorems_added": 0,
+      "full_source_state_coverage_complete": false,
+      "mutants_rejected": 32,
+      "name": "scroll_controls",
+      "native_execution_during_adoption": false,
+      "native_font_reference_captures": 3,
+      "new_native_execution_during_recovery": true,
+      "original_raw_profiles_unchanged_after_controls": true,
+      "positive_capture_count": 31,
+      "positive_mismatching_pattern_pixels": 0,
+      "positive_native_timer_deliveries": 119,
+      "report": "build/scroll-controls-colab-final/results.json",
+      "required_platforms_missing": [
+        "windows",
+        "macos"
+      ],
+      "retained_binding_occurrences": 843,
+      "retained_unique_bindings": 612,
+      "scroll_cpp_emitted_functions": {
+        "executed": 9,
+        "total": 9
+      },
+      "scroll_cpp_emitted_lines": {
+        "covered": 67,
+        "total": 67
+      },
+      "scroll_cpp_explicit_bodies": 8,
+      "scroll_cpp_raw_branches": {
+        "covered": 51,
+        "total": 84
+      },
+      "scroll_header_line_denominator_available": false,
+      "selected_profile_complete": true,
+      "semantic_control_classifications": {
+        "injected_fault": 32
+      },
+      "sha256": "d7d5fd5f1e7680d06b78684003ccfa045c67de5eddde5f4f0a7835a63037b172",
+      "source_exclusions": [],
+      "source_files_recorded": 4,
+      "source_files_with_nonempty_raw_records": 3,
+      "strict_single_run_assessor_commit": "b2977292048cbe0f1d792cd6305343c95085edb7",
+      "strict_single_run_assessor_sha256": "da8417d78bba48ea07ab82b690a564a1f7887c40e4011dd8bf9a17d63b1f060c",
+      "strict_single_run_validation": "/workspace/scratch/2643395b34b0/scroll-review/collected-003/independent/strict-single-run-validation.json",
+      "strict_single_run_validation_sha256": "1d64636b059f06dcc8737b56715bcde76300c4211bb1a2b5ed884287513a3fba",
+      "unexecuted_body_obligations": 28,
+      "unforced_paths": [
+        "null timer alternative in destruction",
+        "failed graphics-context allocation",
+        "null-parent base constructor"
+      ],
+      "verification_complete": true,
+      "verification_scope": "recorded_initialized_Linux_native_timer_profile_only",
+      "whole_component_coverage_complete": false,
+      "whole_custom_scope_coverage_claimed": false,
+      "aggregate_overlap_review_ref": "scroll24_overlap_assessment",
+      "first_accepted_assessment_sha256": "6b7bd5cf6869e2262cc658f181d057a83328048407cebebef593510972f3eea5"
+    },
+    {
+      "assertions": 16,
+      "cases": 3,
+      "complete_source_inventory": false,
+      "execution_profile": "original_FFUtils_linux_curl_allocation_failure_supplement_with_section_gc",
+      "execution_service": "Google Colab CPU via connected app",
+      "launcher_child_exit_code": 0,
+      "launcher_error": "KeyboardInterrupt: ",
+      "launcher_status": "finished",
+      "mutants_rejected": 3,
+      "name": "ffutils_alloc",
+      "native_lane_execution_verified": true,
+      "original_body_obligations": 35,
+      "positive_HTTP_connections_with_transcripts": 1,
+      "report": "build/ffutils-alloc-colab-final/results.json",
+      "runner_revision": 1,
+      "runner_self_granted_coverage_credit": false,
+      "sha256": "d83c6b96ab4be6a2a6048982954d3afac4de32584a81f55504dd5e2cea304fa2",
+      "successful_orchestration_claimed": false,
+      "verification_complete": true,
+      "whole_component_coverage_complete": false,
+      "worker_status": "passed",
+      "execution_review": "tests/flashforge/ffutils_alloc/colab-review.json",
+      "execution_review_sha256": "8ab9acb1c4af7edc097eb1272821c20614ff1448cbbb39938f9905b802f28682",
+      "evidence_archive_bytes": 8233964,
+      "evidence_archive_sha256": "f86952caac447eda9bcc18d7d70c902f7ddd21df8050feb9f81c853ffe26421d",
+      "evidence_payloads": 826,
+      "retained_binding_occurrences": 530,
+      "external_reference_occurrences": 3761,
+      "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+      "all_positive_cases_passed": true,
+      "all_planned_controls_executed": true,
+      "semantic_control_classifications": {
+        "injected_fault": 3
+      },
+      "successful_restoration_observations_within_positive_cases": 3,
+      "aggregate_measurement_accepted": true,
+      "first_accepted_assessment_sha256": "2cb0df754885793e18b5af8b9cd217e6b645873204c7bcf935f8691549fda83d",
+      "aggregate_overlap_review_ref": "ffutils_alloc25_actual_delta",
+      "newly_covered_changed_lines": [
+        479,
+        485,
+        520
+      ],
+      "newly_covered_changed_branch_outcomes": 5,
+      "newly_measured_candidate_files": 0,
+      "newly_executed_aggregate_functions": 0,
+      "full_source_state_coverage_complete": false,
+      "source_exclusions": [],
+      "branch_exclusions": [],
+      "required_platforms_missing": [
+        "windows",
+        "macos"
+      ],
+      "native_execution_during_adoption": false,
+      "formal_theorems_added": 0,
+      "formal_native_comparisons_added": 0
+    }
+  ],
+  "formal_reports": [
+    {
+      "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-protocol-platform-final/RESULT.json",
+      "report_sha256": "dfbb21914ca7f8c5e878211411266a13f055680afe8bfe52b18a4077aaa9dd2d",
+      "theorems": 5,
+      "native_comparisons": 12293,
+      "kernel": "standard",
+      "checked_process_outputs": 46,
+      "corpus_sha256": "441d72740683cdbab024c48751fc8a606a579f4f7ef8abe32c622f7724d4bf81",
+      "native_output_sha256": "52ca23ab3c20bfed0ca213f3006d2b466e9216d5472a2ba8a30e07f542ec65c2",
+      "native_report_sha256": null,
+      "current_fixture_changes": [],
+      "whole_cpp_refinement_proved": false
+    },
+    {
+      "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-formal-final/RESULT.json",
+      "report_sha256": "1888da03f814d31b709661f76d88a8b36420b1025392c361cab1066e93cd1f4e",
+      "theorems": 9,
+      "native_comparisons": 3855,
+      "kernel": "standard",
+      "checked_process_outputs": 30,
+      "corpus_sha256": "304e3ddd3cfca893c9f65c768d9f694a6d19a657fe91c2ae085f2c631dbffc48",
+      "native_output_sha256": "eacc28160506b77243fbda84756de7572e7570aa701384b3993c7e82b3b352cf",
+      "native_report_sha256": "8f6efb4772c5621499dc06e493fb2afa0b5117d1f23e8d4f870821263d71fd42",
+      "current_fixture_changes": [],
+      "whole_cpp_refinement_proved": false
+    },
+    {
+      "path": "/orca-coverage-evidence/core003/Orca-Flashforge/build/colab-core-contracts/RESULT.json",
+      "report_sha256": "360903603de3044259b3d1671778c7c6d7b7912fac12e854ee283b50d9ab86ee",
+      "theorems": 7,
+      "native_comparisons": 440,
+      "kernel": "standard",
+      "checked_process_outputs": 24,
+      "comparison_kind": "native-file-corpus-v1",
+      "lean_output_sha256": "5bde0b57069e1d8c6d26be45e3ace30460454b77c8e83c099595b50e91dbd496",
+      "cache_file_comparisons": 8,
+      "binding_row_comparisons": 432,
+      "validated_native_files": [
+        {
+          "path": "cache_plain_and_newlines/plain.gcode",
+          "native_artifact": "data/cache_plain_and_newlines/plain.gcode",
+          "actual_sha256": "621fda268ceb981ddfbeec8bd0d0d8b182b00a9f359eb0b20bb1650137d377a7",
+          "expected_sha256": "621fda268ceb981ddfbeec8bd0d0d8b182b00a9f359eb0b20bb1650137d377a7",
+          "comparison": "bytes"
+        },
+        {
+          "path": "cache_reordering/ordered.gcode",
+          "native_artifact": "data/cache_reordering/ordered.gcode",
+          "actual_sha256": "3a5cad86eafa7feb114b074277d8c7a008c06e492d1201b96fe0da1eeb47b653",
+          "expected_sha256": "3a5cad86eafa7feb114b074277d8c7a008c06e492d1201b96fe0da1eeb47b653",
+          "comparison": "bytes"
+        },
+        {
+          "path": "cache_marker_boundaries/markers-0",
+          "native_artifact": "data/cache_marker_boundaries/markers-0",
+          "actual_sha256": "9fcdfdf9ac4c9e7a1d717e9bf13f8fec583b8a47215c47f0c46eea8d95501c38",
+          "expected_sha256": "9fcdfdf9ac4c9e7a1d717e9bf13f8fec583b8a47215c47f0c46eea8d95501c38",
+          "comparison": "bytes"
+        },
+        {
+          "path": "cache_marker_boundaries/markers-1",
+          "native_artifact": "data/cache_marker_boundaries/markers-1",
+          "actual_sha256": "9fcdfdf9ac4c9e7a1d717e9bf13f8fec583b8a47215c47f0c46eea8d95501c38",
+          "expected_sha256": "9fcdfdf9ac4c9e7a1d717e9bf13f8fec583b8a47215c47f0c46eea8d95501c38",
+          "comparison": "bytes"
+        },
+        {
+          "path": "cache_marker_boundaries/markers-2",
+          "native_artifact": "data/cache_marker_boundaries/markers-2",
+          "actual_sha256": "9fcdfdf9ac4c9e7a1d717e9bf13f8fec583b8a47215c47f0c46eea8d95501c38",
+          "expected_sha256": "9fcdfdf9ac4c9e7a1d717e9bf13f8fec583b8a47215c47f0c46eea8d95501c38",
+          "comparison": "bytes"
+        },
+        {
+          "path": "cache_marker_boundaries/markers-3",
+          "native_artifact": "data/cache_marker_boundaries/markers-3",
+          "actual_sha256": "9fcdfdf9ac4c9e7a1d717e9bf13f8fec583b8a47215c47f0c46eea8d95501c38",
+          "expected_sha256": "9fcdfdf9ac4c9e7a1d717e9bf13f8fec583b8a47215c47f0c46eea8d95501c38",
+          "comparison": "bytes"
+        },
+        {
+          "path": "cache_marker_boundaries/end-markers",
+          "native_artifact": "data/cache_marker_boundaries/end-markers",
+          "actual_sha256": "722cdd399249d70c5dac1ff2b103a0b271d8fb9816fa52af6ce6b88eda1d389a",
+          "expected_sha256": "722cdd399249d70c5dac1ff2b103a0b271d8fb9816fa52af6ce6b88eda1d389a",
+          "comparison": "bytes"
+        },
+        {
+          "path": "cache_format_error/format-error.gcode",
+          "native_artifact": "data/cache_format_error/format-error.gcode",
+          "actual_sha256": "3329f4e28be31323f4e00eb6d9182299e27637bb2f71eccf01af479eeecbaa6b",
+          "expected_sha256": "3329f4e28be31323f4e00eb6d9182299e27637bb2f71eccf01af479eeecbaa6b",
+          "comparison": "bytes"
+        },
+        {
+          "path": "binding_oracle_corpus/bindings.json",
+          "native_artifact": "data/binding_oracle_corpus/bindings.json",
+          "actual_sha256": "fc73153b262f93aae4c9d2cce05bd6978b2690436da1b4dcb5ccf22bdcfbfb5a",
+          "expected_sha256": "fc6834d2da57f8a1aa4c08362f809fc5b0e71fd464300cdd0bbc7257e22bdeed",
+          "comparison": "json"
+        }
+      ],
+      "native_report_sha256": "193f7489e560ed915a60314bf7861b45fcb2aae567cf1557a33750bba96a145f",
+      "current_fixture_changes": [],
+      "whole_cpp_refinement_proved": false
+    }
+  ],
+  "assessment": "tests/flashforge/coverage-assessment.json",
+  "assessment_sha256": "2cb0df754885793e18b5af8b9cd217e6b645873204c7bcf935f8691549fda83d",
+  "native_regression_cases_excluding_protocol_vectors": 2574,
+  "python_regression_cases": 44,
+  "native_assertions": 833617,
+  "semantic_mutants_rejected": 253,
+  "whole_source_percent": null,
+  "colab_runtime_created_for_job": true,
+  "colab_access_status": "The 25-report cutoff adds independently reviewed FFUtils allocation001 native evidence. Its worker and final guard passed and the complete export is preserved; its launcher retains KeyboardInterrupt with child exit 0, so successful orchestration is not claimed. The unchanged strict aggregate completed on connected Colab with exit 2. Earlier accepted CLI runs retain their recorded stopped-runtime observations. No current runtime inventory or cleanup action is inferred by this metadata adoption.",
+  "core_native_status": "Core003 passed forty cases and 1,338 assertions, with all eighty exact release/global/arena profile observations. Its complete saved export, fourteen raw profile groups, separate semantic and pressure controls, seven standard-kernel laws and 440 native/model comparisons passed independent acceptance. Only the original positive release cohort is adopted. Both failed attempts remain uncredited, and the interrupted historical continuation remains unknown.",
+  "javascript_reports": [
+    {
+      "name": "web_bridge",
+      "report": "build/web-bridge-final/RESULT.json",
+      "sha256": "c649e010aefbe766072811b286a606ce7853f4485f78a7a3b0ddd460f3918914",
+      "review": "tests/flashforge/web_bridge/review.json",
+      "review_sha256": "bbed158d47f7cc5e7ff2d8ec81ea63dc0fe1b0c62d5ae9b2d273103f7a22abb6",
+      "coverage_kind": "v8_precise",
+      "cases": 75,
+      "assertions": 151,
+      "explicit_function_bodies": 22,
+      "explicit_bodies_executed": 22,
+      "observed_ranges": 58,
+      "positive_observed_ranges": 58,
+      "mutants_rejected": 11,
+      "merged_into_native_or_python_denominator": false
+    },
+    {
+      "name": "hls",
+      "report": "build/hls-characterization/RESULT.json",
+      "sha256": "5e3e6eadf985781ce1d5bbe61880b6cf399ae77fc7add33d11fea2b703e1a32e",
+      "review": "tests/flashforge/hls/review.json",
+      "review_sha256": "6ed8b6ef500039d2ff4107f9206554e89435d52e64b721b60c00cb10de64ca84",
+      "coverage_kind": "v8_precise",
+      "cases": 56,
+      "assertions": 1428,
+      "known_defect_characterization_cases": 26,
+      "affected_function_bodies": 2,
+      "affected_bodies_executed": 2,
+      "whole_vendor_function_inventory": 1968,
+      "observed_ranges": 12,
+      "positive_observed_ranges": 12,
+      "range_counts_are_cfg_branch_coverage": false,
+      "mutants_rejected": 3,
+      "finite_differential_comparisons": 448,
+      "universal_javascript_equivalence_proved": false,
+      "application_trigger_established": false,
+      "merged_into_native_or_python_denominator": false
+    },
+    {
+      "name": "guide",
+      "report": "build/guide-characterization/RESULT.json",
+      "sha256": "f13511159407bdcca856bff2defd42cd080ab0c9c02a0a7c15e4ff2a048c9401",
+      "review": "tests/flashforge/guide/review.json",
+      "review_sha256": "861408103f039611a9fdf9bcf05a5fc6fa4c9f26622959466c640313a1285b04",
+      "coverage_kind": "original_complete_scripts_in_jsdom_with_V8_function_range_observations",
+      "logical_scenarios": 29,
+      "cases": 56,
+      "operations": 112,
+      "phase_observations": 124,
+      "assertions": 2516,
+      "behavior_and_state_assertions": 1060,
+      "setup_and_source_integrity_assertions": 1456,
+      "changed_function_bodies": 2,
+      "changed_bodies_executed": 2,
+      "required_dependency_bodies_executed": 4,
+      "observed_ranges": 26,
+      "positive_observed_ranges": 26,
+      "range_counts_are_cfg_branch_coverage": false,
+      "mutants_rejected": 8,
+      "finite_differential_comparisons": 248,
+      "universal_javascript_equivalence_proved": false,
+      "native_WX_persistence_claimed": false,
+      "merged_into_native_or_python_denominator": false
+    },
+    {
+      "name": "homepage",
+      "report": "build/homepage-recovery-001/RESULT.json",
+      "sha256": "eb8d60c782e3ecb3e44b77d1e15517d7ea3af7bd558702bdb8965d136092ac0a",
+      "review": "tests/flashforge/homepage/recovery-review.json",
+      "review_sha256": "767d01103237030c901d36198d7da59abe31357690a3a21fc977c8bd8977f737",
+      "reviewer_relationship": "Separate verification implementation, same agent as runner; retained independent semantic review bound to unchanged static inputs.",
+      "independent_semantic_review": "tests/flashforge/homepage/semantic-review.json",
+      "independent_semantic_review_sha256": "e7baaa334052f42d78d817ffcaddf7407162dc59ae3b4290dd9d064448149b79",
+      "fresh_AST_review": "tests/flashforge/homepage/recovery-ast-review.json",
+      "fresh_AST_review_sha256": "eccd6033cc4c726065b7b78fdb07005d27d946fd2e7160ff68f1defec6ad8225",
+      "artifact_census_review": "tests/flashforge/homepage/recovery-census-review.json",
+      "artifact_census_review_sha256": "bb986649737f70491765b183eb3706c3d23d1062c3d11fa336279038ade7495f",
+      "coverage_kind": "original_complete_scripts_in_jsdom_with_V8_function_range_observations",
+      "cases": 50,
+      "operations": 177,
+      "phase_observations": 131,
+      "assertions": 1992,
+      "behavior_and_state_assertions": 1511,
+      "setup_and_source_integrity_assertions": 481,
+      "custom_function_bodies": 34,
+      "custom_bodies_executed": 34,
+      "observed_ranges": 117,
+      "positive_observed_ranges": 116,
+      "range_counts_are_cfg_branch_coverage": false,
+      "mutants_rejected": 13,
+      "restoration_controls_passed": 3,
+      "finite_differential_comparisons": 6,
+      "artifact_bindings_verified": 1423,
+      "unchanged_static_inputs_matched_to_historical_semantic_review": 54,
+      "universal_javascript_equivalence_proved": false,
+      "native_WX_persistence_claimed": false,
+      "browser_layout_claimed": false,
+      "merged_into_native_or_python_denominator": false,
+      "root_readback_review": "tests/flashforge/homepage/root-readback-review.json",
+      "root_readback_review_sha256": "e389ab7b81e6167b968f22776a935e4fd024a3ec47ee9a1b5823cd7e3768d140"
+    }
+  ],
+  "javascript_regression_cases": 237,
+  "javascript_assertions": 6087,
+  "native_and_python_semantic_mutants_rejected": 218,
+  "javascript_semantic_mutants_rejected": 35,
+  "total_regression_cases_excluding_protocol_vectors": 2855,
+  "colab_transport_checks_passed": 68,
+  "colab_transport_review": "tests/flashforge/colab/toggle-profile-review.json",
+  "colab_installed_parser_checks_passed": 12,
+  "javascript_finite_differential_comparisons": 702,
+  "colab_transport_review_sha256": "62176c23239bf0f1ebd937f7691961dbbe5e08a44f3c653b42eb4a4d12afacf9",
+  "coverage_gate_checks_passed": 98,
+  "coverage_gate_review": "tests/flashforge/colab/toggle-profile-review.json",
+  "semantic_control_count_note": "Legacy mutants_rejected fields count rejected semantic source variants. Login, toggle, button, choice and progress include explicit policy controls as classified in each execution entry. Progress adds 27 injected faults and three policy changes, with its 31st full-fixture control retained UNEXECUTED; FFUtils adds ten rejected source variants. Scroll adds 32 injected-fault controls from its selected initialized Linux timer profile. Policy rejection characterizes existing behavior without labeling an alternative defective. Successful restoration controls are separate. Core003 remains separate: its positive report records zero standardized mutants_rejected, while supporting reports establish two distinct source mutations with four intended failures and one pressure assertion restoration. These supporting results add nothing to the current standardized totals, and no supporting profiles are merged into positive release coverage. FFUtils allocation001 adds three exact injected fallback-return faults. Its three successful restoration observations occur inside the three named positive cases and are not extra cases or rejected controls. The standardized totals are 218 native/Python plus 35 JavaScript controls; core supporting results remain separately counted.",
+  "coverage_gate_review_sha256": "62176c23239bf0f1ebd937f7691961dbbe5e08a44f3c653b42eb4a4d12afacf9",
+  "historical_colab_core_run": {
+    "directory": "build/colab-job-cli-run-002",
+    "session": "orca-coverage-0119b11a507b4650a06d84f0e5f947ca",
+    "hardware": "CPU",
+    "compiler_jobs": 1,
+    "status": "unknown_after_workspace_interruption",
+    "phase": "not_currently_observed",
+    "native_core_pass_claimed": false,
+    "input_sha256": "d13142308dd57ccbdde19ab1401d12bc0db235425348c5668755012a23612363",
+    "current_runtime_availability_verified": false,
+    "last_continuation_final_result_recovered": false
+  },
+  "completed_colab_component_runs": [
+    {
+      "directory": "build/colab-job-device-data-002",
+      "session": "orca-coverage-b4e80e93539c4104a86a7aadeaf985ff",
+      "hardware": "CPU",
+      "component": "device_data",
+      "status": "passed_collected_verified",
+      "phase": "complete",
+      "verification_complete": true,
+      "native_suite_pass_claimed": true,
+      "input_sha256": "f9a4142ec8492adb49a4dbe3c9d0bae2fb1dc0fb7f21521332ff0948140c1f3b",
+      "source_review": "tests/flashforge/device_data/source-review.json",
+      "transport_review": "tests/flashforge/colab/component-independent-review.json",
+      "runtime_stopped_after_verified_export": true,
+      "report": "build/device-data-colab-final/results.json",
+      "report_sha256": "5dc511a2cd7e3a7360ff01d83b6e93022ae390d7c4ac222eae88f2fb7ed86e55",
+      "evidence_archive_sha256": "6f5c5c6f49bb0696d1dad9b8e5667e4198f582abd8afde2dff2e19e76fdb64e4"
+    },
+    {
+      "session": "orca-coverage-53d47de0e8e445e490e250c062c1eaa0",
+      "hardware": "CPU",
+      "component": "login_controls",
+      "status": "passed_collected_verified_recovered",
+      "phase": "complete",
+      "verification_complete": true,
+      "native_suite_pass_claimed": true,
+      "input_sha256": "920dba9b6a0ba36688db69d176a8aa3e8f839d24360a7a374b575863d67b2b78",
+      "source_review": "tests/flashforge/login_controls/source-review.json",
+      "execution_review": "tests/flashforge/login_controls/colab-review.json",
+      "runtime_stopped_after_verified_export": true,
+      "report": "build/login-controls-colab-final/results.json",
+      "report_sha256": "f30c2566b9284c25ef6f53374a4ad0453ef2e1a2402ec230ad323aa4b399b96f",
+      "evidence_archive_sha256": "d7ab07c53f484f279953eed169a3786113606282fbae349c09e9130bf7ae4d63",
+      "new_native_execution_during_recovery": false
+    },
+    {
+      "directory": "build/colab-toggle-job-001",
+      "session": "orca-coverage-6e3ee90c294f44b3909131780eb76791",
+      "hardware": "CPU",
+      "component": "toggle_controls",
+      "status": "passed_collected_verified",
+      "phase": "complete",
+      "verification_complete": true,
+      "native_suite_pass_claimed": true,
+      "input_sha256": "933221b7a36304e2445cff8b28f4df22b5b257a419a1f347d7c00bfae5fd0a52",
+      "source_review": "tests/flashforge/toggle_controls/independent-review.json",
+      "execution_review": "tests/flashforge/toggle_controls/colab-review.json",
+      "runtime_stopped_after_verified_export": true,
+      "report": "build/toggle-controls-colab-final/results.json",
+      "report_sha256": "8f2e4241529dfe56e2b6657e6cd432818273bd16e9959b6e06391031f20e7857",
+      "evidence_archive_sha256": "335f9799f77693e50c00afc5b13b9267a26c1212e76e44c9c8f8e110624c38d6",
+      "evidence_archive_bytes": 4762849,
+      "new_native_execution_during_recovery": true
+    },
+    {
+      "directory": "build/colab-button-job-004",
+      "session": "orca-coverage-d54889e3485e4dc0a2322bc9347ff09e",
+      "hardware": "CPU",
+      "component": "button_controls",
+      "status": "passed_collected_verified_saved_adopted_selected_profile",
+      "phase": "complete",
+      "verification_complete": true,
+      "native_suite_pass_claimed": true,
+      "accepted_coverage_credit": true,
+      "full_fixture_complete": false,
+      "execution_review": "tests/flashforge/button_controls/colab-review.json",
+      "runtime_stopped_after_verified_export": true,
+      "runtime_stop_observation": "Reported by the owning CLI coordinator after verified collection and save; no new runtime access during adoption.",
+      "report": "build/button-controls-colab-final/results.json",
+      "report_sha256": "07effff68de8ec0c45de9c274ab5ad624e7c8bdfcbb63c4bade545f19bb58ad8",
+      "evidence_archive_sha256": "239a5eb3c580e398422537709c0b83f6c4e66dd2873f63363a9d46748f158e18",
+      "evidence_archive_bytes": 8215364,
+      "evidence_payloads": 806,
+      "remote_started_utc": "2026-12-06T23:27:38.437005+00:00",
+      "remote_finished_utc": "2026-12-06T23:32:02.914012+00:00",
+      "native_execution_during_adoption": false
+    },
+    {
+      "directory": "build/colab-choice-job-002",
+      "session": "orca-coverage-9fe19c107f8c469ea0c4c081d581b294",
+      "hardware": "CPU",
+      "component": "choice_controls",
+      "status": "passed_collected_verified_saved_adopted_selected_profile",
+      "phase": "complete",
+      "verification_complete": true,
+      "native_suite_pass_claimed": true,
+      "accepted_coverage_credit": true,
+      "full_fixture_complete": false,
+      "execution_review": "tests/flashforge/choice_controls/colab-review.json",
+      "runtime_stopped_after_verified_export": true,
+      "runtime_stop_observation": "Reported by the owning CLI coordinator after verified collection and save; no new runtime access during adoption.",
+      "report": "build/choice-controls-colab-final/results.json",
+      "report_sha256": "8ac241857fa966509e146e2fea1312516fea6a2f8dda611f9773bd39285e011a",
+      "evidence_archive_sha256": "5578b9eb04f06802ba9ea4f51260a2ad1c924cdfb0db991417093d605e9c2224",
+      "evidence_archive_bytes": 5950086,
+      "evidence_payloads": 485,
+      "remote_started_utc": "2026-12-06T23:45:45.964702+00:00",
+      "remote_finished_utc": "2026-12-06T23:49:05.962261+00:00",
+      "native_execution_during_adoption": false
+    },
+    {
+      "directory": "build/colab-progress-job-002",
+      "session": "orca-coverage-01a6ef0cdd9d40279dac190b105bb2f3",
+      "hardware": "CPU",
+      "component": "progress_controls",
+      "status": "passed_collected_verified_saved_adopted_selected_profile",
+      "phase": "complete",
+      "verification_complete": true,
+      "native_suite_pass_claimed": true,
+      "accepted_coverage_credit": true,
+      "whole_component_coverage_complete": false,
+      "execution_review": "tests/flashforge/progress_controls/colab-review.json",
+      "runtime_stopped_after_verified_export": true,
+      "runtime_stop_observation": "Verified from the retained owning CLI job after complete collection; no new runtime access during adoption.",
+      "report": "build/progress-controls-colab-final/results.json",
+      "report_sha256": "b2a5f739907be46f18cc56fcba33864e4576382a75c2529bad08b29467965bad",
+      "evidence_archive_sha256": "5a5315cf95056f9960e2b358d5195d57a136a1bbf887d36e1e59e52f0b08079c",
+      "evidence_archive_bytes": 6785663,
+      "native_execution_during_adoption": false,
+      "remote_started_utc": "2026-12-07T00:04:46.951918+00:00",
+      "remote_finished_utc": "2026-12-07T00:08:40.221266+00:00",
+      "full_fixture_complete": false,
+      "evidence_payloads": 773
+    },
+    {
+      "directory": "build/colab-ffutils-job-002",
+      "session": "orca-coverage-47ba1695f6ac4fbbbe10059fb80e4ff6",
+      "hardware": "CPU",
+      "component": "ffutils",
+      "status": "passed_collected_verified_saved_adopted_selected_profile",
+      "phase": "complete",
+      "verification_complete": true,
+      "native_suite_pass_claimed": true,
+      "accepted_coverage_credit": true,
+      "whole_component_coverage_complete": false,
+      "execution_review": "tests/flashforge/ffutils/colab-review.json",
+      "runtime_stopped_after_verified_export": true,
+      "runtime_stop_observation": "Verified from the retained owning CLI job after complete collection; no new runtime access during adoption.",
+      "report": "build/ffutils-colab-final/results.json",
+      "report_sha256": "65d9a8cc2ee9fd3b399ccf3135dfea07e028f6753b932ae51a294c993107268d",
+      "evidence_archive_sha256": "c1b20dd03af2ade55ce05b057b859bf2d5def6520eba689f5bc1bc6899f82a1a",
+      "evidence_archive_bytes": 7964687,
+      "native_execution_during_adoption": false,
+      "remote_started_utc": "2026-12-07T00:10:48.800097+00:00",
+      "remote_finished_utc": "2026-12-07T00:20:40.094009+00:00",
+      "complete_source_inventory": false,
+      "evidence_payloads": 871
+    },
+    {
+      "directory": "build/colab-scroll-job-003",
+      "session": "orca-coverage-ad707a7e925343c895c649af0bb8ad59",
+      "hardware": "CPU",
+      "component": "scroll_controls",
+      "status": "passed_collected_verified_saved_adopted_selected_profile",
+      "phase": "complete",
+      "verification_complete": true,
+      "selected_profile_complete": true,
+      "native_suite_pass_claimed": true,
+      "accepted_coverage_credit": true,
+      "execution_profile": "linux-native-timer",
+      "verification_scope": "recorded_initialized_Linux_native_timer_profile_only",
+      "execution_review": "tests/flashforge/scroll_controls/colab-review.json",
+      "execution_review_sha256": "2e7101cc5a8fc2d01643bdf535d3f527304c40d43ff4fb8ae7321c576f4fd9f7",
+      "report": "build/scroll-controls-colab-final/results.json",
+      "report_sha256": "d7d5fd5f1e7680d06b78684003ccfa045c67de5eddde5f4f0a7835a63037b172",
+      "evidence_archive_sha256": "b12103958737d03aaaceec10ff2aea838b2a34f80346df5645f74ca9f0bb2a9e",
+      "evidence_archive_bytes": 9255480,
+      "evidence_payloads": 939,
+      "retained_report_artifacts": 612,
+      "cases": 10,
+      "assertions": 406,
+      "rejected_controls": 32,
+      "first_accepted_assessment_sha256": "6b7bd5cf6869e2262cc658f181d057a83328048407cebebef593510972f3eea5",
+      "runtime_stopped_after_verified_export": true,
+      "runtime_stop_observation": "Verified from the retained owning CLI job; no runtime access during adoption.",
+      "remote_started_utc": "2026-12-07T01:16:57.922636+00:00",
+      "remote_finished_utc": "2026-12-07T01:22:01.103728+00:00",
+      "native_execution_during_adoption": false,
+      "complete_source_inventory": false,
+      "whole_component_coverage_complete": false,
+      "full_source_state_coverage_complete": false,
+      "original_body_obligations": 51,
+      "unexecuted_body_obligations_in_this_run": 28,
+      "newly_measured_candidate_files": 1,
+      "shared_FFButton_metrics_changed": false,
+      "scroll_header_denominator_available": false,
+      "aggregate_overlap_ref": "scroll24_overlap_assessment"
+    },
+    {
+      "component": "ffutils_alloc",
+      "hardware": "CPU",
+      "execution_service": "Google Colab connected app",
+      "status": "native_passed_collected_verified_saved_adopted_wrapper_interrupted",
+      "worker_status": "passed",
+      "worker_final_production_guard_exit_code": 0,
+      "launcher_status": "finished",
+      "launcher_child_exit_code": 0,
+      "launcher_error": "KeyboardInterrupt: ",
+      "successful_orchestration_claimed": false,
+      "native_suite_pass_claimed": true,
+      "verification_complete": true,
+      "accepted_coverage_credit": true,
+      "whole_component_coverage_complete": false,
+      "report": "build/ffutils-alloc-colab-final/results.json",
+      "report_sha256": "d83c6b96ab4be6a2a6048982954d3afac4de32584a81f55504dd5e2cea304fa2",
+      "execution_review": "tests/flashforge/ffutils_alloc/colab-review.json",
+      "execution_review_sha256": "8ab9acb1c4af7edc097eb1272821c20614ff1448cbbb39938f9905b802f28682",
+      "evidence_archive_sha256": "f86952caac447eda9bcc18d7d70c902f7ddd21df8050feb9f81c853ffe26421d",
+      "evidence_archive_bytes": 8233964,
+      "evidence_payloads": 826,
+      "cases": 3,
+      "assertions": 16,
+      "rejected_controls": 3,
+      "first_accepted_assessment_sha256": "2cb0df754885793e18b5af8b9cd217e6b645873204c7bcf935f8691549fda83d",
+      "remote_started_utc": "2026-12-07T04:47:08.369692+00:00",
+      "remote_finished_utc": "2026-12-07T04:52:06.976083+00:00",
+      "runtime_cleanup_claimed": false,
+      "native_execution_during_adoption": false
+    }
+  ],
+  "new_colab_run_started_since_recovery": true,
+  "prepared_unexecuted_components": [],
+  "colab_authentication_status": "authenticated",
+  "colab_authentication_verified_utc": "2026-12-06T21:10Z",
+  "colab_runtime_inspection_status": "saved_evidence_only_no_runtime_access_during_25_report_adoption",
+  "active_colab_run": null,
+  "new_native_suite_executed_since_recovery": true,
+  "unaccepted_executed_components": [],
+  "accepted_measurement_summary": {
+    "native_python_execution_reports": 25,
+    "separately_reviewed_javascript_reports": 4,
+    "native_candidate_files_measured": 72,
+    "native_candidate_files_total": 264,
+    "changed_by_operational_update": false,
+    "assessment_sha256": "2cb0df754885793e18b5af8b9cd217e6b645873204c7bcf935f8691549fda83d",
+    "whole_source_percent": null,
+    "eligible_for_rebase": false,
+    "updated_by_core003_adoption": true,
+    "emitted_changed_native_lines": {
+      "covered": 5944,
+      "total": 6101,
+      "missing": 157
+    },
+    "emitted_changed_native_branches": {
+      "covered": 5320,
+      "total": 8373,
+      "missing": 3053
+    },
+    "emitted_native_functions": {
+      "executed": 722,
+      "total": 748
+    },
+    "nonempty_unmeasured_native_candidate_files": 191,
+    "empty_translation_unit_integration_obligations": 1,
+    "invalid_evidence_reports": 0,
+    "current_fixture_drift": 0,
+    "current_proof_fixture_drift": 0,
+    "updated_by_gui004_002_adoption": true,
+    "updated_by_progress002_ffutils002_adoption": true,
+    "updated_by_scroll003_adoption": true,
+    "updated_by_ffutils_allocation001_adoption": true
+  },
+  "operational_evidence_references": {
+    "core001_failure_review": {
+      "path": "core-recovery/native-review-001/failure-archive-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "935244df9026735032a6106e5f71468688f4fa4841fcaee2e02a8cd35886e6d5",
+      "bytes": 2631
+    },
+    "core001_failure_diagnosis": {
+      "path": "core-recovery/native-review-001/failed-attempt-diagnosis.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "d37df5046b77423b6ed04f62782693c811068cd6748ff4e7a1c14dc137215dd2",
+      "bytes": 4233
+    },
+    "core001_raw_counter_review": {
+      "path": "core-recovery/native-review-001/raw-counter-diagnostic-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "36727b6fe1e53a74ab4118b3bf3c1428594f5f10e1b0408338cee03fb4365c2a",
+      "bytes": 2385
+    },
+    "core001_preservation_receipt": {
+      "path": "core-recovery/colab-recovery-001/library-receipt.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "45455b26ae55facb1c0c6d993164c26df9e7d50ff0cf439c4b7ac571f9eb138f",
+      "bytes": 2764
+    },
+    "core002_failure_review": {
+      "path": "core-recovery/native-review-001/retry002-failure-archive-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "eeda03c389ff31066bdbdbfefdce4c6414c56c2df1d10dfd7bcec3194672a621",
+      "bytes": 3861
+    },
+    "core002_timeout_diagnosis": {
+      "path": "core-recovery/native-review-001/retry002-timeout-source-diagnosis.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "51d11287673020e4fe09970f08f3cae16ead1b205d2bfd8b998fa6f4affc081a",
+      "bytes": 2502
+    },
+    "core002_preservation_receipt": {
+      "path": "core-recovery/retry-002/failure-library-receipt.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "7ce6777c1bd41b4e466901848a72cddc9a3bce817de1b7a3a6f0dedebaf3bb91",
+      "bytes": 3531
+    },
+    "core003_fixture_review": {
+      "path": "core-recovery/native-review-001/retry003-fixture-independent-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "3d0669261667f2e5b5ab895da48996fc45555589d4e393f1bd66094195857e82",
+      "bytes": 3862
+    },
+    "core003_driver_review": {
+      "path": "core-recovery/native-review-001/retry003-driver-independent-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "4d07b874c5eff79c43b679cc862346fe6da1c81fb5df6936ee5f265f5830122f",
+      "bytes": 7177
+    },
+    "core003_running_snapshot": {
+      "path": "core-recovery/retry-003/status-snapshot-001.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "c5fcfbf3d6bf6c7af13e6a09dfc5dbea2a1ada5aab228e68cf406ffce82d55c4",
+      "bytes": 4517
+    },
+    "button_capture_diagnostic_review": {
+      "path": "core-recovery/native-review-001/button-capture-dirty-result-and-platform-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "596d4fc0ac43d39fbc1270bf73c0846b773bc684307f025688f581da6ce35e0a",
+      "bytes": 11695
+    },
+    "button_subset_preparation_review": {
+      "path": "core-recovery/native-review-001/button-gtk-subset-independent-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "ae811a3dc0e558fd876257ec76ea592069d23ed8f8704756d2bc8c11c94ef695",
+      "bytes": 10639
+    },
+    "button_subset_manifest": {
+      "path": "button-review/gtk-subset/button-controls-gtk-subset-input-manifest.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "2f7623057d1ed827c67405368b3bf9389110a5bed57c25ba286549aad8709f01",
+      "bytes": 50549
+    },
+    "button_job003_launch_observation": {
+      "path": "button-review/gtk-subset/button-job003-launch-observation-001.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "9a8fa27d36ff87ef6148ea5ad4be7fdcf1cca91fc2f6c0d2f7bf0647166ba57f",
+      "bytes": 996
+    },
+    "button_job003_launch_log": {
+      "path": "button-review/gtk-subset/button-job003-launch-observation-001.log",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "9ea5d833aea168b5bfb71ec4cfec3fe6172b5946b631cfb87b419b27c24b4789",
+      "bytes": 1590
+    },
+    "choice_subset_preparation_review": {
+      "path": "choice-review/gtk-subset/independent-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "4d4d4fafc1ec11689082bc58c463da631415617cbda81660cfe2b1b1a31d7bcb",
+      "bytes": 10487
+    },
+    "choice_native_gtk_review": {
+      "path": "core-recovery/native-review-001/choice-native-gtk-platform-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "27709c012e1ce470a26ed17a6e650f0fa28d39349758df2936ddbfe5e22996f3",
+      "bytes": 5219
+    },
+    "choice_subset_preflight": {
+      "path": "choice-review/gtk-subset/preflight.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "a6c9d58dc08140f0be707324a65d04db4afbdd0216934d87106bf7ce6cff90f4",
+      "bytes": 1768
+    },
+    "progress_corrected_preparation_review": {
+      "path": "core-recovery/native-review-001/progress-inventory-correction-independent-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "1c18a72657a2a3538af5df5a8da39bab644cfec8900e200521b238253b1b8663",
+      "bytes": 6614
+    },
+    "progress_corrected_manifest": {
+      "path": "progress-review/inventory-correction-001/progress-controls-input-v2-manifest.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "37442738c843bee3cfc8aecab58ef2dc7c342f1227ce6e3a64a8285a8278bddb",
+      "bytes": 50836
+    },
+    "shared_progress_cairo_integration_review": {
+      "path": "progress-review/integration/independent-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "7794868d94d11f7ce6b4a12f68575346ed22167e7fff438eb30545e380605ebe",
+      "bytes": 8051
+    },
+    "core003_final_job": {
+      "path": "core-recovery/retry-003/collection-003/final-job.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "eac493740c619d4ec11cca035bd610ba05c837fea5ee7013984d091a3953b40e",
+      "bytes": 12736
+    },
+    "core003_runtime_stop": {
+      "path": "core-recovery/retry-003/runtime-stop-redacted.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "dfe3531f8a21334c6645474259d7d994f47966723773246e38be293b548951e8",
+      "bytes": 662
+    },
+    "button_job004_complete_save": {
+      "path": "button-review/complete004-library-receipt.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "6c305e1c5191d9c9b27d20b9580e449caaa90a127f63b2c6ad6b4e6cf26bde03",
+      "bytes": 1911
+    },
+    "core003_launch_final": {
+      "path": "core-recovery/retry-003/collection-003/core-launch.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "07c235b6af01fba53437436a0aa090c82f2fd3185296ed0564bc60e1c2aae8be",
+      "bytes": 1884
+    },
+    "core003_archive_review": {
+      "path": "tests/flashforge/core/colab-archive-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0/Orca-Flashforge",
+      "sha256": "f0a1b8f79228b26a0845994e9ff1955f99eece7f20394d560d33c6e7a77e4de2",
+      "bytes": 48179
+    },
+    "core003_native_review": {
+      "path": "tests/flashforge/core/colab-native-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0/Orca-Flashforge",
+      "sha256": "ae7bbaed3ca90e9ade2d5da48be8d61d9a2d2b3077245cf2fa9eafb8c15b7626",
+      "bytes": 39183
+    },
+    "core003_raw_review": {
+      "path": "tests/flashforge/core/colab-raw-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0/Orca-Flashforge",
+      "sha256": "5585ba49372b126ff47256b1b646d76298dcc5ab7fb51777ea4424798e4ad407",
+      "bytes": 79834
+    },
+    "core003_supporting_review": {
+      "path": "tests/flashforge/core/colab-supporting-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0/Orca-Flashforge",
+      "sha256": "563adf34c59d1fbfb1253bcb7d68d853c4e3928405c62a18d4c7a9ae25edd1ea",
+      "bytes": 70610
+    },
+    "core003_assessment_closure": {
+      "path": "tests/flashforge/core/colab-assessment-closure.json",
+      "path_base": "/workspace/scratch/2643395b34b0/Orca-Flashforge",
+      "sha256": "a545b1968fa3c88d4cecfacd26cf0d4c542cafb366e5d7c4b7c3669dc399529e",
+      "bytes": 96391
+    },
+    "core003_extraction_review": {
+      "path": "tests/flashforge/core/colab-extraction-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0/Orca-Flashforge",
+      "sha256": "77e507ec72fcc2be27d5c3be1e40aacd580dfd03daddd06350a1258b1d194b9d",
+      "bytes": 457
+    },
+    "core003_assessment_run": {
+      "path": "tests/flashforge/core/colab-assessment-run.json",
+      "path_base": "/workspace/scratch/2643395b34b0/Orca-Flashforge",
+      "sha256": "140e04bbb2bd53301e3fb840f588e54148b8c20a192b7e4e6213714ecf7505cd",
+      "bytes": 2433
+    },
+    "core003_complete_preservation_receipt": {
+      "path": "core-recovery/retry-003/complete-library-receipt.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "58804acb6b451c84f0727622b6b706d6645d253fcd13c9727b0de96c9c470659",
+      "bytes": 1864
+    },
+    "button_job003_failure_review": {
+      "path": "core-recovery/native-review-001/button-job003-failure-independent-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "sha256": "2e17b2cfe60a0bcc73aec5a8f15b062ff6dd88261e8d57d468377b13b680df04",
+      "bytes": 196168
+    },
+    "button_job004_remote_final": {
+      "path": "build/colab-button-job-004/collection-a42ff12edb57/remote-job.json",
+      "path_base": "/workspace/scratch/2643395b34b0/Orca-Flashforge",
+      "sha256": "70a017b23f0a91222b2abf4ef9a67ad0522737074f91faf3eb7b69ee76730276",
+      "bytes": 8661
+    },
+    "button_job004_collection_attempt": {
+      "path": "build/colab-button-job-004/collect-redacted-20261206T233939454253Z.json",
+      "path_base": "/workspace/scratch/2643395b34b0/Orca-Flashforge",
+      "sha256": "7cc53a8754b4edce2bc8fde8ab3ffe1db3fe164980fe3e74170a97ad82cdfa6e",
+      "bytes": 712
+    },
+    "colab_choice_job_002_launch_snapshot": {
+      "path": "core-recovery/native-review-001/adoption-003/operational-snapshots/colab-choice-job-002-job.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 3216,
+      "sha256": "40286e0540ac5f58161070db0e170afccb16e392ffd797d4f3e335da279bb151"
+    },
+    "colab_progress_job_001_launch_snapshot": {
+      "path": "core-recovery/native-review-001/adoption-003/operational-snapshots/colab-progress-job-001-job.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 4102,
+      "sha256": "c76c49009e6a3864c76f32e06ee4db16a9c91a5cc5412dacf39f59c16f85b037"
+    },
+    "button004_execution_review": {
+      "path": "Orca-Flashforge/tests/flashforge/button_controls/colab-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 125526,
+      "sha256": "997c4db65c8e7b1a7b6f703b31be0e8c9bd1082c9efb8ba62a0327517f49f4ec"
+    },
+    "button004_relocation": {
+      "path": "core-recovery/native-review-001/button004-acceptance/relocation.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 204865,
+      "sha256": "a936fb9ba83ac88a1d2465576f16ec1ab6cf186259d48ba2f30d7bd1ecf926a8"
+    },
+    "choice002_execution_review": {
+      "path": "choice-review/collected-002/review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 11764,
+      "sha256": "3b5308e6987cb175e04fccf7afb2b21495d6ef6a966a86b2413cbd01fe35a666"
+    },
+    "choice002_relocation": {
+      "path": "choice-review/collected-002/relocation.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 67360,
+      "sha256": "680a9fae4b6c1a7ecebb71f20b516e8c640b7430937ceba49dd8a7fc5a8c2b63"
+    },
+    "choice002_complete_save": {
+      "path": "choice-review/complete002-library-receipt.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 1911,
+      "sha256": "285d64599334c59fbde1382cd5f7aece88c714fb9c8eaef560d8774b4e86f356"
+    },
+    "choice002_remote_final": {
+      "path": "Orca-Flashforge/build/colab-choice-job-002/collection-a754e2f8cec2/remote-job.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 8635,
+      "sha256": "9922ffcce60ab04f596fa7fec5fc74a84814f0c9e869b686270bca6d859c9ef2"
+    },
+    "empty_source_guard_review": {
+      "path": "assessment-review/empty-source-records-001/independent-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 4287,
+      "sha256": "fdd062fe5bc21b2fe668420ef6ac511c52f70fc4a078e0854a6b25e2f0a0eddf"
+    },
+    "prior19_empty_source_record_audit": {
+      "path": "choice-review/collected-002/existing19-empty-record-audit.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 52014,
+      "sha256": "294dc8418ba49d74af5e0c78c2d21b0c84e43da1cec61cc359251d11d08c9101"
+    },
+    "gui21_adoption_recipe": {
+      "path": "choice-review/collected-002/gui-adoption/adoption-recipe.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 11875,
+      "sha256": "c81c21b3aba510417a3d16ceec3c5338732fd6d49022957ded17e60543c6fd27"
+    },
+    "gui21_assessment_execution": {
+      "path": "choice-review/collected-002/gui-adoption/assessment-run.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 2679,
+      "sha256": "7241b6d3080d0000d5be654da36813d0ab8824b8aec2c8f3892df3d43fb68b91"
+    },
+    "progress001_complete_failed_save": {
+      "path": "progress-review/failure001-library-receipt.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 1933,
+      "sha256": "942c5d244096a503d6c82b623732d93d3d72d4030e84d93cb3dade4e823bb23e"
+    },
+    "progress002_complete_save": {
+      "path": "progress-review/complete002-library-receipt.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 1923,
+      "sha256": "d039efe64648540bfefb146342bb67cd339c14e791439d1681765b3cafac760a"
+    },
+    "progress002_remote_final": {
+      "path": "Orca-Flashforge/build/colab-progress-job-002/collection-c44184a607a3/remote-job.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 8645,
+      "sha256": "896b3f0d19c45a97b5d828ce3661a39a5befd9ffb5e6f76136d795e85dafa4fd"
+    },
+    "ffutils001_complete_failed_save": {
+      "path": "ffutils-review/failure001-library-receipt.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 1937,
+      "sha256": "b2018b4c1045df1c7c13b938eff013c0476e9c71030e38d6c05cc8e9b77efcac"
+    },
+    "ffutils001_remote_final": {
+      "path": "Orca-Flashforge/build/colab-ffutils-job-001/collection-d7cc137ab0c8/remote-job.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 8472,
+      "sha256": "89d971732b4415002a84433947d72aa1a02db403202383f2cf49f3094c2bac3b"
+    },
+    "ffutils002_complete_save": {
+      "path": "ffutils-review/complete002-library-receipt.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 1872,
+      "sha256": "ff1242f1a2f913859763061782048e8554aa10d93d571fa0ee0177565b054fa9"
+    },
+    "ffutils002_remote_final": {
+      "path": "Orca-Flashforge/build/colab-ffutils-job-002/collection-20978d3dc008/remote-job.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 8848,
+      "sha256": "81cfa8c8899f6d5a56707a8a76558cae302bc342cd3ece394e0c2e90a2969ac7"
+    },
+    "progress002_execution_review": {
+      "path": "progress-review/collected-002/review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 12770,
+      "sha256": "385278a81b606d25b5918405140bba5bc71d76c3d042dbba09dce8bafdc87ef0"
+    },
+    "progress002_relocation": {
+      "path": "progress-review/collected-002/relocation-receipt.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 2158,
+      "sha256": "21dc4271ffcac0dc2a0feeaaebc8fed8090386224c153f8c72601e5a69d0585f"
+    },
+    "progress002_strict_validation": {
+      "path": "progress-review/collected-002/relocated-assessor-receipt.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 1317,
+      "sha256": "158311015878aafec2dedc2dc0a35b5e40355575914c3de2906b2b44b254e7a8"
+    },
+    "ffutils002_execution_review": {
+      "path": "ffutils-review/collected-002/review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 296811,
+      "sha256": "ccb4c0efa2bbd7813fa5a5a0b6e1b4e9285576e3ae5ce094960f41500f336553"
+    },
+    "ffutils002_relocation": {
+      "path": "ffutils-review/collected-002/relocation.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 198258,
+      "sha256": "6ce31e5bd9930d0cd19599f2c5e9de002734c49dae649b2d300c70619ef53b76"
+    },
+    "ffutils002_strict_validation": {
+      "path": "ffutils-review/collected-002/validate-run.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 63796,
+      "sha256": "7b87310f42f335faf455016643db9c2252399faa8f1b43112f036d204f5bdbbb"
+    },
+    "progress_ffutils23_assessment_execution": {
+      "path": "assessment-review/progress-ffutils-adoption-001/assessment-execution.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 3485,
+      "sha256": "1acb98eb3fa0e5fa3d3d2d08899b5905ba556628a55f8a97e1e7f8d624cae2fa"
+    },
+    "progress_ffutils23_aggregate_summary": {
+      "path": "assessment-review/progress-ffutils-adoption-001/aggregate-summary.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 699,
+      "sha256": "d00417920a1ca033f329338b2c7f6dea6d1c7b1065c85771f930bac90003cd9c"
+    },
+    "prior21_checkpoint_save": {
+      "path": "checkpoints/recovery-v9-library-receipt.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 4475,
+      "sha256": "667d05cb74a139846cf51322846983cc8aa474efc91ccdd00c2c61d8e6168b4e"
+    },
+    "prior21_checkpoint_serialized_review": {
+      "path": "checkpoints/v9-serialized-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 1769,
+      "sha256": "e1e6198b00951951e0a26a83527ec75264fa6c789e8ca6fc99caf8d4e9cc31c6"
+    },
+    "scroll003_complete_save_outside_cutoff": {
+      "path": "scroll-review/complete003-library-receipt.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 1911,
+      "sha256": "09a0324b12fbbb320401ca6a25d4794d1270478d2c01aab5537e024953d53610"
+    },
+    "scroll003_execution_review": {
+      "path": "scroll-review/collected-003/independent/colab-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 17417,
+      "sha256": "2e7101cc5a8fc2d01643bdf535d3f527304c40d43ff4fb8ae7321c576f4fd9f7"
+    },
+    "scroll003_relocation": {
+      "path": "scroll-review/collected-003/independent/relocation.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 224844,
+      "sha256": "5ea764d6dc864d94990e8c718e09f617f6ea33b537c63f5ac2e1d1181e791cb7"
+    },
+    "scroll003_strict_validation": {
+      "path": "scroll-review/collected-003/independent/strict-single-run-validation.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 2883,
+      "sha256": "1d64636b059f06dcc8737b56715bcde76300c4211bb1a2b5ed884287513a3fba"
+    },
+    "scroll003_complete_export": {
+      "path": "scroll-review/Orca-Flashforge-Scroll-Controls-Colab-003.zip",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 9255480,
+      "sha256": "b12103958737d03aaaceec10ff2aea838b2a34f80346df5645f74ca9f0bb2a9e"
+    },
+    "scroll003_complete_save": {
+      "path": "scroll-review/complete003-library-receipt.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 1911,
+      "sha256": "09a0324b12fbbb320401ca6a25d4794d1270478d2c01aab5537e024953d53610"
+    },
+    "scroll003_remote_final": {
+      "path": "Orca-Flashforge/build/colab-scroll-job-003/collection-de485dd40a2b/remote-job.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 8689,
+      "sha256": "7842c68ba85d3a5daddefb84c352e1bf4879dd578aedee8a82095d06a792368b"
+    },
+    "scroll003_launcher_final": {
+      "path": "Orca-Flashforge/build/colab-scroll-job-003/collection-de485dd40a2b/launch.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 696,
+      "sha256": "66e05a04f61cd66ee229fc9af9eb6e381ffd4ce571a1f5c1b3b54579725100a0"
+    },
+    "scroll003_stopped_local_job": {
+      "path": "Orca-Flashforge/build/colab-scroll-job-003/job.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 3995,
+      "sha256": "655f36d8a940722ebe739b741b991bd215c0e447c60b12ad9bb10061c3bb4902"
+    },
+    "scroll24_assessment_execution": {
+      "path": "assessment-review/scroll-adoption-001/assessment-execution.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 3618,
+      "sha256": "01cc0abf7e8a7833b44d89b3bf9681163f4fbf23863619470dcb10d590dea9aa"
+    },
+    "scroll24_aggregate_summary": {
+      "path": "assessment-review/scroll-adoption-001/aggregate-summary.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 6362,
+      "sha256": "5a2e5245ee901196e0672283193baec8aa3c3806bd1432c758a0a3148036c339"
+    },
+    "scroll24_overlap_assessment": {
+      "path": "assessment-review/scroll-adoption-001/overlap-assessment.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 4154,
+      "sha256": "07d413aad46a35b601e4591ce93abcca8b319271ed544324ee2e0619bb97078f"
+    },
+    "scroll24_retained_obligations": {
+      "path": "assessment-review/scroll-adoption-001/retained-obligations.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 5854,
+      "sha256": "59b293ada93dfb17bfddcfe889bd61828087413b7af987ba9bd19bd954779f7e"
+    },
+    "scroll24_failed_attempt_history": {
+      "path": "assessment-review/scroll-adoption-001/failure-history.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 3292,
+      "sha256": "eb58b12866b625dcb94a5c97cd063f23dcd02fcb2984d832c228f8d8bc9ffe7a"
+    },
+    "scroll001_complete_failed_export": {
+      "path": "scroll-review/Orca-Flashforge-Scroll-Controls-Failure-001.zip",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 2618144,
+      "sha256": "8ee8daff83161f88f3dc8775bba928a901027b7bcb04233699d2b8e992b966e6"
+    },
+    "scroll001_complete_failed_save": {
+      "path": "scroll-review/failure001-library-receipt.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 1921,
+      "sha256": "3909d5240a6242d9f775b5d0182dfff92d6cbe0d708418c7c5cb1b95117dcac5"
+    },
+    "scroll001_author_analysis": {
+      "path": "scroll-review/failure001-author-analysis/review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 11843,
+      "sha256": "ae8858d2238cc19df776ddbe89b5e8205f386b7ceda229706572b22fdeb94189"
+    },
+    "scroll002_complete_failed_export": {
+      "path": "scroll-review/Orca-Flashforge-Scroll-Controls-Failure-002.zip",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 2647672,
+      "sha256": "f8e4ada1d04f15fb489ec008598a994538aa16c22ad9d8963fde76fe2fc9cf6f"
+    },
+    "scroll002_complete_failed_save": {
+      "path": "scroll-review/failure002-library-receipt.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 1921,
+      "sha256": "547bf881d14f578133a75085430ead220532b2ac7e0d99c29830698a5ffe5826"
+    },
+    "scroll002_author_analysis": {
+      "path": "scroll-review/failure002-author-analysis/review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 12418,
+      "sha256": "df4aebc447e96b39676b6db6db9ec31b8cd610b1692903da292b0d3fa5a8ef01"
+    },
+    "progress_ffutils23_commit": {
+      "path": "assessment-review/progress-ffutils-adoption-001/commit-receipt.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 1107,
+      "sha256": "f6fa9a581cbec0c280095bef877f33c477fd0af6d6448b9555e22727990b3b6e"
+    },
+    "fftextctrl_constructor001_report": {
+      "path": "text-controls-preparation/collected-001/evidence/Orca-Flashforge/build/constructor-diagnostic/results.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 1026775,
+      "sha256": "b9267cdc6365d3b4d40cabe2d28beb78d248d2dbced8a9f9fd541fbc9db7a907"
+    },
+    "fftextctrl_constructor001_complete_export": {
+      "path": "text-controls-preparation/Orca-Flashforge-Text-Constructor-Colab-001.zip",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 2194573,
+      "sha256": "b0f39a366ece413af67386e675f7603f62e01a63bde9820fb8003cd205a22692"
+    },
+    "fftextctrl_constructor001_collection_review": {
+      "path": "text-controls-preparation/collected-001/collection-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 1386,
+      "sha256": "aa152ebc82244b95b083b1e8c41a4f84a092d079dc466a1bc220a57853ca2147"
+    },
+    "fftextctrl_constructor001_independent_native_review": {
+      "path": "text-controls-preparation/collected-001/root-native-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 2194,
+      "sha256": "17b0423ddd34ef4084fafe7b05316b794ec06dadef5a29959b0d38305e72d931"
+    },
+    "fftextctrl_constructor001_author_evidence_review": {
+      "path": "text-controls-preparation/collected-001/author-evidence-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 12613,
+      "sha256": "f8299fa6e36365c91790e94b56a3f0db3f328b41ca66a25794dea6c95223dae7"
+    },
+    "fftextctrl_constructor001_complete_save": {
+      "path": "text-controls-preparation/complete001-library-receipt.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 2259,
+      "sha256": "e2c9e2633451ec85fafb45a0cf8d94eb7caefd8752b3c8ba08cee3a9e7693461"
+    },
+    "fftextctrl_constructor001_connector_execution": {
+      "path": "text-controls-preparation/collected-001/launch-001-result.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 1036,
+      "sha256": "036bf465bbee22b86601a1a843dc494fe2127e356d306df2e94b2b3ae703c1da"
+    },
+    "fftextctrl_constructor001_connector_session_close": {
+      "path": "text-controls-preparation/connector-001/session-close-response.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 404,
+      "sha256": "365d897f78ac5cba2f222b7a5668c23c1f9ec3d679ed7e4423af61b70d26e2f7"
+    },
+    "ffutils_alloc001_complete_export": {
+      "path": "colab-extensions-preparation/ffutils-alloc-001/collected/Orca-Flashforge-FFUtils-Allocation-Colab-001.zip",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 8233964,
+      "sha256": "f86952caac447eda9bcc18d7d70c902f7ddd21df8050feb9f81c853ffe26421d"
+    },
+    "ffutils_alloc001_complete_save": {
+      "path": "colab-extensions-preparation/ffutils-alloc-001/collected/library-save-receipt.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 873,
+      "sha256": "dbb99523682b7d42616df0d4f4454bc78d4428c02d37bde6ceceeb2b511ce6a1"
+    },
+    "ffutils_alloc001_worker_final": {
+      "path": "colab-extensions-preparation/ffutils-alloc-001/collected/job.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 9863,
+      "sha256": "936e58bb22b40f67c93c4c7de6d16cbb0b638670e1c34a7f0c6acf63b1ee011a"
+    },
+    "ffutils_alloc001_launcher_final": {
+      "path": "colab-extensions-preparation/ffutils-alloc-001/collected/launch.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 812,
+      "sha256": "b80ec8be98cf16989b98ab351b522dd7f9f9dd0e724261203c4cd674ba18611e"
+    },
+    "ffutils_alloc001_execution_review": {
+      "path": "ffutils-alloc-preparation/independent-review/colab001/native-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 81686,
+      "sha256": "8ab9acb1c4af7edc097eb1272821c20614ff1448cbbb39938f9905b802f28682"
+    },
+    "ffutils_alloc001_closure_review": {
+      "path": "ffutils-alloc-preparation/independent-review/colab001/closure-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 5156,
+      "sha256": "061bc6d44fd4e66a6adb24a097583c444560f548a519ed27c5189c1eb5c2db97"
+    },
+    "ffutils_alloc001_author_handoff": {
+      "path": "ffutils-alloc-preparation/native-001/author-evidence.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 17484,
+      "sha256": "dfb75af8677e365249ec3e92b3ac835d722abca86281b4db0e56c3309a283dd0"
+    },
+    "ffutils_alloc001_adoption_recipe": {
+      "path": "ffutils-alloc-preparation/native-001/adoption-recipe.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 162969,
+      "sha256": "a3b30dbceae51998dd1e04322ea362063be7923f7ce66ba55cc9b014d4b6091e"
+    },
+    "ffutils_alloc001_relocation": {
+      "path": "assessment-review/ffutils-alloc-adoption-001/relocation-receipt.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 698,
+      "sha256": "550c85a785cf8ee00d495a3ef9b1c3655fb0453a79c11dc839b76cec9cbf4660"
+    },
+    "ffutils_alloc25_assessment_execution": {
+      "path": "assessment-review/ffutils-alloc-adoption-001/colab-003/evidence/results/assessment-run.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 7927,
+      "sha256": "96eee456d4d384487e14eaa09c73f229374f9dcb514605d632b3730ce0a1d41d"
+    },
+    "ffutils_alloc25_restoration": {
+      "path": "assessment-review/ffutils-alloc-adoption-001/colab-003/evidence/results/restoration-receipt.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 972,
+      "sha256": "2cf67ed859bd180c37ba00baef95182fbb067f68fc72a047257d2bd7254dccad"
+    },
+    "ffutils_alloc25_independent_review": {
+      "path": "assessment-review/ffutils-alloc-adoption-001/colab-003/independent-assessment-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 5178,
+      "sha256": "91b5f30eb3371858cc8be6864b601f7a27ad8186dde12f574165dd99737a7325"
+    },
+    "ffutils_alloc25_actual_delta": {
+      "path": "assessment-review/ffutils-alloc-adoption-001/colab-003/aggregate-delta.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 4801,
+      "sha256": "88f650a49104ed58ebad2c94bb1615c0e643d88ee5e8230d83772fa5cba79604"
+    },
+    "ffutils_alloc25_complete_export": {
+      "path": "assessment-review/ffutils-alloc-adoption-001/colab-003/Orca-Flashforge-Coverage-Assessment-025.zip",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 263662,
+      "sha256": "9f5ef208b20b58ed56c7a38af73dcc0f93ff23651dbf8b3351fe27ff590cc6ea"
+    },
+    "ffutils_alloc25_complete_save": {
+      "path": "assessment-review/ffutils-alloc-adoption-001/colab-003/library-save-receipt.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 862,
+      "sha256": "dc424ae9a2c5c497e1cd01ddf74489d76b672f495a09f9b10aad66e8637828b7"
+    },
+    "ffutils_alloc25_input_capsule_save": {
+      "path": "assessment-review/ffutils-alloc-adoption-001/colab-002/input-library-save-receipt.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 879,
+      "sha256": "43873f1bd429b29524d97e3da8879d7701340dcdd90625f6dda97a4e4d130ea2"
+    },
+    "ffutils_alloc25_worker_source_review": {
+      "path": "assessment-review/ffutils-alloc-adoption-001/colab-003/independent-source-review.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 4886,
+      "sha256": "f93c56680499ee2e2d5359148c40ae87ac4c29675365f7d1662283e6d54a5e2f"
+    },
+    "ffutils_alloc25_collection_response": {
+      "path": "assessment-review/ffutils-alloc-adoption-001/colab-003/collection-response.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 3791,
+      "sha256": "5408da4391f97123bb6b41d6c80c2a93aafee5c3f7db2eafd932392381d5b331"
+    },
+    "ffutils_alloc25_failed_local_assessment": {
+      "path": "assessment-review/ffutils-alloc-adoption-001/assessment-run.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 4135,
+      "sha256": "58890bee48c1157cc9931e2f0871aeb4190ea54b22405e66b43fd8471f10fb1c"
+    },
+    "ffutils_alloc25_failed_colab002_restore": {
+      "path": "assessment-review/ffutils-alloc-adoption-001/colab-002/restore.log",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 835,
+      "sha256": "d9cfca7d0fd94433accadee90b51dc975845749f32d92312ac25cbf4b2a925f9"
+    },
+    "ffutils_alloc25_failed_colab002_execution": {
+      "path": "assessment-review/ffutils-alloc-adoption-001/colab-002/execution-response.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 5194,
+      "sha256": "47d6f0ab39c724d622eac9fa8429113cfd97806e9a1efadbed98de54d1b4fa93"
+    }
+  },
+  "operational_observation_policy": "Only independently accepted reports enter these totals. This 25-report cutoff adds FFUtils allocation001 after complete export review, exact relocation and the actual unchanged strict Colab assessment. The historical V9 cutoff remains 21; Progress002 and FFUtils002 first entered 23 and Scroll003 first entered 24. Preserved failures, uncredited diagnostics and newer component work add no accepted coverage. These cutoff records do not assert a live runtime inventory.",
+  "prepared_gui_profiles": [
+    {
+      "suite": "button_controls",
+      "profile": "linux-text-subset",
+      "preparation_status": "independently_reviewed",
+      "planned_cases": 10,
+      "planned_exact_controls": 29,
+      "original_cases_retained": 12,
+      "original_controls_retained": 33,
+      "source_body_obligations_retained": 43,
+      "pending_scenarios": [
+        {
+          "name": "icon_handlers_select_real_bitmaps_and_retain_press_on_leave",
+          "status": "UNEXECUTED",
+          "coverage_credit": false,
+          "excluded_from_source_or_branch_denominator": false,
+          "reason": "The recorded wxGTK native wxButton backend does not dispatch an ordinary wxEVT_PAINT to FFPushButton. Its icon bitmap scenarios remain unexecuted; no direct OnPaint call or synthetic paint event substitutes for them."
+        },
+        {
+          "name": "icon_native_disable_and_focus_handlers_keep_expected_bitmap",
+          "status": "UNEXECUTED",
+          "coverage_credit": false,
+          "excluded_from_source_or_branch_denominator": false,
+          "reason": "The recorded wxGTK native wxButton backend does not dispatch an ordinary wxEVT_PAINT to FFPushButton. Its icon bitmap scenarios remain unexecuted; no direct OnPaint call or synthetic paint event substitutes for them."
+        }
+      ],
+      "pending_controls": [
+        {
+          "name": "icon_press_paints_hover_bitmap",
+          "status": "UNEXECUTED",
+          "coverage_credit": false,
+          "classification": "injected_fault",
+          "expected_assertion": "pixel(image,2,2)==expected && pixel(image,12,12)==expected",
+          "full_fixture_completed_cases_before_rejection": 9,
+          "excluded_from_source_or_branch_denominator": false,
+          "reason": "The recorded wxGTK native wxButton backend does not dispatch an ordinary wxEVT_PAINT to FFPushButton. Its icon bitmap scenarios remain unexecuted; no direct OnPaint call or synthetic paint event substitutes for them."
+        },
+        {
+          "name": "clear_icon_press_on_leave",
+          "status": "UNEXECUTED",
+          "coverage_credit": false,
+          "classification": "policy_change",
+          "expected_assertion": "pixel(image,2,2)==expected && pixel(image,12,12)==expected",
+          "full_fixture_completed_cases_before_rejection": 9,
+          "excluded_from_source_or_branch_denominator": false,
+          "reason": "The recorded wxGTK native wxButton backend does not dispatch an ordinary wxEVT_PAINT to FFPushButton. Its icon bitmap scenarios remain unexecuted; no direct OnPaint call or synthetic paint event substitutes for them."
+        },
+        {
+          "name": "icon_disabled_paints_normal_bitmap",
+          "status": "UNEXECUTED",
+          "coverage_credit": false,
+          "classification": "injected_fault",
+          "expected_assertion": "pixel(image,2,2)==expected && pixel(image,12,12)==expected",
+          "full_fixture_completed_cases_before_rejection": 10,
+          "excluded_from_source_or_branch_denominator": false,
+          "reason": "The recorded wxGTK native wxButton backend does not dispatch an ordinary wxEVT_PAINT to FFPushButton. Its icon bitmap scenarios remain unexecuted; no direct OnPaint call or synthetic paint event substitutes for them."
+        },
+        {
+          "name": "icon_focus_stops_parent_propagation",
+          "status": "UNEXECUTED",
+          "coverage_credit": false,
+          "classification": "injected_fault",
+          "expected_assertion": "probe.focus_count==before+1 && probe.object==&control && probe.type==type && probe.id==control.GetId()",
+          "full_fixture_completed_cases_before_rejection": 10,
+          "excluded_from_source_or_branch_denominator": false,
+          "reason": "The recorded wxGTK native wxButton backend does not dispatch an ordinary wxEVT_PAINT to FFPushButton. Its icon bitmap scenarios remain unexecuted; no direct OnPaint call or synthetic paint event substitutes for them."
+        }
+      ],
+      "full_fixture_complete": false,
+      "native_subset_pass_claimed": true,
+      "accepted_coverage_credit": true,
+      "source_exclusions": [],
+      "branch_exclusions": [],
+      "additional_uncovered_obligations": [
+        "FFPushButton::OnPaint",
+        "FFButton::updateState"
+      ],
+      "preparation_review_ref": "button_subset_preparation_review",
+      "manifest_ref": "button_subset_manifest",
+      "latest_launch_observation_ref": "button_job004_remote_final",
+      "native_subset_pass_observed": true,
+      "latest_execution_status": "passed_collected_verified_saved_adopted_selected_profile",
+      "selected_profile_complete": true,
+      "execution_review_ref": "button004_execution_review"
+    },
+    {
+      "suite": "choice_controls",
+      "profile": "linux-native-bitmap-subset",
+      "preparation_status": "independently_reviewed",
+      "planned_cases": 9,
+      "planned_exact_controls": 19,
+      "original_cases_retained": 12,
+      "original_controls_retained": 27,
+      "active_body_obligations_retained": 22,
+      "inactive_platform_obligations_retained": 4,
+      "unforced_paths_retained": 3,
+      "pending_scenarios": [
+        {
+          "name": "shown_native_radiobutton_paints_false_normal_and_consumes_leave",
+          "status": "UNEXECUTED",
+          "coverage_credit": false,
+          "excluded_from_source_or_branch_denominator": false
+        },
+        {
+          "name": "radiobutton_paints_all_value_hover_states_and_consumes_mouse_events",
+          "status": "UNEXECUTED",
+          "coverage_credit": false,
+          "excluded_from_source_or_branch_denominator": false
+        },
+        {
+          "name": "radiobutton_inline_enable_wrappers_preserve_value_and_selected_paint",
+          "status": "UNEXECUTED",
+          "coverage_credit": false,
+          "excluded_from_source_or_branch_denominator": false
+        }
+      ],
+      "pending_controls": [
+        {
+          "name": "radiobutton_setvalue_omits_native_update",
+          "status": "UNEXECUTED",
+          "coverage_credit": false,
+          "excluded_from_source_or_branch_denominator": false
+        },
+        {
+          "name": "radiobutton_enter_retains_normal_mode",
+          "status": "UNEXECUTED",
+          "coverage_credit": false,
+          "excluded_from_source_or_branch_denominator": false
+        },
+        {
+          "name": "radiobutton_leave_retains_hover_mode",
+          "status": "UNEXECUTED",
+          "coverage_credit": false,
+          "excluded_from_source_or_branch_denominator": false
+        },
+        {
+          "name": "radiobutton_normal_false_uses_hover_asset",
+          "status": "UNEXECUTED",
+          "coverage_credit": false,
+          "excluded_from_source_or_branch_denominator": false
+        },
+        {
+          "name": "radiobutton_hover_true_uses_false_asset",
+          "status": "UNEXECUTED",
+          "coverage_credit": false,
+          "excluded_from_source_or_branch_denominator": false
+        },
+        {
+          "name": "radiobutton_hover_false_uses_true_asset",
+          "status": "UNEXECUTED",
+          "coverage_credit": false,
+          "excluded_from_source_or_branch_denominator": false
+        },
+        {
+          "name": "radiobutton_enter_propagates_to_parent",
+          "status": "UNEXECUTED",
+          "coverage_credit": false,
+          "excluded_from_source_or_branch_denominator": false
+        },
+        {
+          "name": "radiobutton_enter_binding_omitted",
+          "status": "UNEXECUTED",
+          "coverage_credit": false,
+          "excluded_from_source_or_branch_denominator": false
+        }
+      ],
+      "pending_reason": "The recorded native GTK toggle-button backend lacks an ordinary wxPaintEvent bridge for the original RadioButton visual scenarios.",
+      "full_fixture_complete": false,
+      "native_subset_pass_claimed": true,
+      "accepted_coverage_credit": true,
+      "source_exclusions": [],
+      "branch_exclusions": [],
+      "preparation_review_ref": "choice_subset_preparation_review",
+      "preflight_ref": "choice_subset_preflight",
+      "platform_review_ref": "choice_native_gtk_review",
+      "native_subset_pass_observed": true,
+      "selected_profile_complete": true,
+      "latest_execution_status": "passed_collected_verified_saved_adopted_selected_profile",
+      "execution_review_ref": "choice002_execution_review"
+    },
+    {
+      "suite": "progress_controls",
+      "platform": "linux",
+      "scope": "Complete original ProgressBar.cpp and ProgressBar.hpp",
+      "preparation_status": "independently_reviewed_after_inventory_correction",
+      "planned_cases": 12,
+      "planned_exact_controls": 31,
+      "native_execution_status": "retry002_passed_collected_verified_saved_adopted_selected_profile",
+      "native_suite_pass_claimed": true,
+      "handwritten_body_obligations_retained": 19,
+      "macro_generated_body_obligations_retained": 2,
+      "generated_methods": [
+        "ProgressBar::GetEventTable()",
+        "ProgressBar::GetEventHashTable()"
+      ],
+      "pending_scope_obligations": [
+        "All 19 handwritten bodies, two generated event-table bodies and all 31 full-fixture controls are retained. One pre-widget SetSize mutation remains UNEXECUTED, and raw GetEventTable and deleting-destructor function emissions remain at zero.",
+        "The inactive Windows renderer, three unforced input paths, undefined default-constructor declaration and 53 raw exception branches remain uncredited and unexcluded."
+      ],
+      "accepted_coverage_credit": true,
+      "source_exclusions": [],
+      "branch_exclusions": [],
+      "preparation_review_ref": "progress_corrected_preparation_review",
+      "manifest_ref": "progress_corrected_manifest",
+      "selected_profile_complete": true,
+      "full_fixture_complete": false,
+      "selected_exact_controls": 30,
+      "unexecuted_controls": 1,
+      "execution_review_ref": "progress002_execution_review"
+    },
+    {
+      "suite": "scroll_controls",
+      "profile": "linux-native-timer",
+      "platform": "linux",
+      "scope": "Complete unchanged FFScrollButton.cpp and FFButton.cpp plus both original headers",
+      "preparation_status": "independently_reviewed",
+      "native_execution_status": "retry003_passed_collected_verified_saved_adopted_selected_profile",
+      "planned_cases": 10,
+      "planned_exact_controls": 32,
+      "selected_exact_controls": 32,
+      "all_planned_controls_executed": true,
+      "native_suite_pass_claimed": true,
+      "accepted_coverage_credit": true,
+      "selected_profile_complete": true,
+      "verification_scope": "recorded_initialized_Linux_native_timer_profile_only",
+      "original_body_obligations_retained": 51,
+      "executed_body_candidates_in_this_run": 23,
+      "unexecuted_body_obligations_in_this_run": 28,
+      "body_observation_scope": "Scroll003 per-run observations; other accepted runs can cover shared base-button bodies.",
+      "constructor_state_before_public_SetLabel": {
+        "coverage_credit": false,
+        "excluded_from_source_or_branch_denominator": false,
+        "reason": "Original m_should_scroll is not initialized until CheckIfScrollNeeded; the fixture immediately calls public SetLabel before pumping.",
+        "status": "UNEXECUTED"
+      },
+      "unforced_paths": [
+        "null timer alternative in destruction",
+        "failed graphics-context allocation",
+        "null-parent base constructor"
+      ],
+      "required_platforms_missing": [
+        "windows",
+        "macos"
+      ],
+      "complete_source_inventory": false,
+      "full_source_state_coverage_complete": false,
+      "whole_component_coverage_complete": false,
+      "scroll_header_line_denominator_available": false,
+      "source_exclusions": [],
+      "branch_exclusions": [],
+      "pending_scope_obligations": [
+        "All 51 source bodies remain; 28 have no execution in Scroll003. These are per-run observations, not a claim that earlier base-button execution is absent.",
+        "The constructor state before public SetLabel, null-timer destruction, failed graphics-context allocation and null-parent base construction remain unforced and uncredited.",
+        "FFScrollButton.cpp retains 33 uncovered raw outcomes, including 29 throw outcomes. Windows/macOS remain unexecuted, and FFScrollButton.hpp has no raw denominator.",
+        "The raw destructor instances support execution, but the captured merged block fields are not aggregate block coverage."
+      ],
+      "execution_review_ref": "scroll003_execution_review",
+      "retained_obligations_ref": "scroll24_retained_obligations",
+      "aggregate_overlap_ref": "scroll24_overlap_assessment"
+    }
+  ],
+  "prepared_unexecuted_components_scope": "The recorded button, choice, progress and scroll selected profiles are accepted with every retained unexecuted scenario, control and source obligation explicit. Later text-control work requires separate execution review and adoption.",
+  "unaccepted_diagnostic_observations": [
+    {
+      "suite": "button_controls",
+      "diagnostic": "capture-dirty-004",
+      "status": "verified_failed_diagnostic_with_source_supported_native_icon_limit",
+      "completed_original_scenarios": 9,
+      "retained_screenshots": 20,
+      "first_uncompleted_scenario": "icon_handlers_select_real_bitmaps_and_retain_press_on_leave",
+      "icon_screenshots": 0,
+      "capture_change": "Reviewed native Cairo target flush and dirty notification before the genuine screen-to-memory blit; original text pixel assertions remain exact.",
+      "native_icon_limit": "The recorded wxGTK native wxButton has no ordinary draw-to-wxPaintEvent bridge for FFPushButton::OnPaint.",
+      "complete_native_pass_claimed": false,
+      "controls_credit_granted": false,
+      "accepted_coverage_credit": false,
+      "review_ref": "button_capture_diagnostic_review",
+      "archive_sha256": "92ec83f3e3c4835232ce3daf3f2b93a4165dec4846acfb79252834066872d400"
+    },
+    {
+      "suite": "fftextctrl_constructor_diagnostic",
+      "diagnostic": "constructor-colab-001",
+      "observed_utc": "2026-12-07T02:35:45.800356+00:00",
+      "operational_recorded_utc": "2026-12-07T02:48:21.620802+00:00",
+      "status": "observed_framework_assertion_collected_verified_saved_owned_session_closed",
+      "execution_interface": "user_selected_connected_Colab_app",
+      "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+      "ordinary_control_exit": 0,
+      "ordinary_control_native_panel_paints": 1,
+      "target_exit": 86,
+      "target_observation": "predicted_framework_assertion_observed_with_diagnostic_exit_86",
+      "target_assertion": "WX_ASSERT mode=fftextctrl stage=fftextctrl_construct file=./src/gtk/window.cpp line=2611 function=AddChildGTK condition=m_wxwindow message=Cannot add a child to a window without a client area",
+      "actual_profile": "Linux x86_64, stock wxGTK3.2.4, genuine wxDEBUG_LEVEL1, NDEBUG1, C.UTF-8, native Sans fallback",
+      "original_translation_units_compiled": 5,
+      "separate_witness_translation_units_compiled": 1,
+      "constructor_return_observed": false,
+      "signal_crash_observed": false,
+      "diagnostic_review_complete": true,
+      "complete_native_suite_pass_claimed": false,
+      "coverage_credit": false,
+      "accepted_coverage_credit": false,
+      "profiles_enter_aggregate": false,
+      "credited_cases": 0,
+      "credited_assertions": 0,
+      "credited_mutations": 0,
+      "report_ref": "fftextctrl_constructor001_report",
+      "complete_export_ref": "fftextctrl_constructor001_complete_export",
+      "collection_review_ref": "fftextctrl_constructor001_collection_review",
+      "independent_review_ref": "fftextctrl_constructor001_independent_native_review",
+      "author_review_ref": "fftextctrl_constructor001_author_evidence_review",
+      "save_receipt_ref": "fftextctrl_constructor001_complete_save",
+      "connector_execution_ref": "fftextctrl_constructor001_connector_execution",
+      "session_close_ref": "fftextctrl_constructor001_connector_session_close",
+      "saved_library_file_id": "libfile_fde3_f-fe58841363d08191837e67eba4bc8c23_c44702440d7481919f3597ef8fe106b6",
+      "saved_archive_version": 0,
+      "owned_connector_session": "runtimes/orca-fftext-cpu-b72e5eb5b5a0/sessions/orca-fftext-constructor-b72e5eb5b5a0",
+      "owned_session_closed_after_verified_save": true,
+      "runtime_deleted": false,
+      "other_runtimes_modified": false,
+      "runtime_lifecycle": "Owned session closed; runtime retained under the selected connector policy.",
+      "limits": [
+        "One stock wxGTK3.2.4 constructor observation; historical GTK2/debug0 production SDK identity remains unknown.",
+        "The diagnostic handler exits86 on the actual assertion; no downstream null dereference or SIGSEGV was observed.",
+        "No edit, clipboard, rollback, caret, hint, Windows/macOS or complete application behavior is established.",
+        "Whole original translation units compile, but link section garbage collection discards unused bodies; no coverage denominator follows.",
+        "System dependencies are recorded identities, not a complete retained SDK/font/theme image."
+      ],
+      "source_and_branch_obligations_unchanged": true,
+      "historical_aggregate_generated_utc_unchanged": "2026-12-07T02:23:40.664557+00:00"
+    }
+  ],
+  "unaccepted_core_attempts": [
+    {
+      "directory": "core-recovery/colab-recovery-001",
+      "session": "orca-coverage-943c0513a3ef4b9e8f2d6157a67dcc5b",
+      "backend": "m-s-usc1b0-2pjifrdo72qz2",
+      "hardware": "CPU",
+      "status": "failed_collected_verified_saved",
+      "native_core_pass_claimed": false,
+      "recovery_runner_sha256": "ffd7982c252f88a0292b65afd2b3240d49cc3b671671a2909cfaba5fc50417d1",
+      "cache_sha256": "01b07790ab284c0f6497a3c1bf250985fc5a1c51c8f2c33c7c78b67d3d766751",
+      "phase": "recover-001-core-tests",
+      "job_running": false,
+      "finished_utc": "2026-12-06T21:37:20.079075+00:00",
+      "launcher_exit_code": 1,
+      "accepted_coverage_credit": false,
+      "failure": "export_default_template_rejection; coverage collection failed",
+      "observed_case_logs_passed": 39,
+      "observed_case_logs_total": 40,
+      "status_snapshot": "core-recovery/colab-recovery-001/job-status-006.json",
+      "status_snapshot_sha256": "f573a45c866ca31708053b71f26cb489e6aa53fd71a9b235b198d4c2cb7fb906",
+      "launcher_receipt": "core-recovery/colab-recovery-001/core-launch-final-001.json",
+      "launcher_receipt_sha256": "912f545729e5c1d73c9e013ef797c4ad339640ae5b9fb1baff199d05db28ce75",
+      "failed_export": {
+        "bytes": 343943572,
+        "sha256": "223e7b11030a3e40bfbacb9c421ae29cec35d7aa727157bf8055a0ad5b37ad6f",
+        "reported_payloads": 1459,
+        "reported_integrity_errors": [],
+        "collection_and_independent_review_status": "complete_failed_export_verified_and_saved",
+        "accepted_native_coverage_credit": false,
+        "verified_payloads": 1459,
+        "independently_verified_manifest_bindings": 1033
+      },
+      "attempt": "core001",
+      "collection_and_independent_review_status": "complete_failed_export_verified_and_saved",
+      "failure_review_ref": "core001_failure_review",
+      "diagnosis_ref": "core001_failure_diagnosis",
+      "raw_counter_review_ref": "core001_raw_counter_review",
+      "preservation_receipt_ref": "core001_preservation_receipt",
+      "confirmed_raw_negative_branch_counts": 2,
+      "raw_counter_root_cause_proven": false
+    },
+    {
+      "attempt": "core002",
+      "directory": "core-recovery/retry-002",
+      "status": "failed_collected_verified_saved",
+      "job_running": false,
+      "native_core_pass_claimed": false,
+      "accepted_coverage_credit": false,
+      "observed_case_logs_passed": 18,
+      "observed_assertions_in_completed_cases": 1010,
+      "failure": "export_bbl_vendor timed out",
+      "case_timeout_seconds": 90,
+      "raw_coverage_collection_reached": false,
+      "controls_pressure_and_formal_executed": false,
+      "failed_export": {
+        "sha256": "bb83010862da9ab0a1344492375f069624626a51a1aca24f481a0169d0e8ab8c",
+        "bytes": 325937290,
+        "verified_payloads": 1440,
+        "manifest_bindings": 990,
+        "integrity_errors": []
+      },
+      "timeout_diagnosis": "Source supports a possible mismatch between global parallelism limited to one and a larger task arena, causing the original arrival barrier to wait indefinitely. No blocked stack or actual arena value was captured.",
+      "timeout_root_cause_proven": false,
+      "original_negative_counter_issue_resolved": false,
+      "failure_review_ref": "core002_failure_review",
+      "diagnosis_ref": "core002_timeout_diagnosis",
+      "preservation_receipt_ref": "core002_preservation_receipt"
+    }
+  ],
+  "active_colab_component_runs": [],
+  "shared_gui_integration_checks": {
+    "review_ref": "shared_progress_cairo_integration_review",
+    "transport_checks_passed": 68,
+    "focused_progress_exact_assessor_checks_passed": 7,
+    "full_assessor_suite_rerun_for_this_delta": false,
+    "application_coverage_credit": false,
+    "scope": "Progress strict-suite and fixed GUI registration plus button libcairo2-dev. Earlier 98 assessor checks retain their original historical receipt."
+  },
+  "formal_theorems_verified": 21,
+  "formal_native_comparisons": 16588,
+  "formal_process_output_streams_checked": 100,
+  "core_control_evidence": {
+    "status": "independently_verified_separate_from_standardized_mutant_total",
+    "semantic_report": "/orca-coverage-evidence/core003/Orca-Flashforge/build/colab-core-controls/RESULT.json",
+    "semantic_report_sha256": "05340c75169e8a6c0e22fda91d484c1fa21c49f82247284d04101bbd2ebf66a7",
+    "distinct_complete_TU_source_mutations": 2,
+    "intended_semantic_failure_executions": 4,
+    "pressure_report": "/orca-coverage-evidence/core003/Orca-Flashforge/build/colab-core-pressure/RESULT.json",
+    "pressure_report_sha256": "1088bd371e0006f66ac05bea0f78e59c13ffbf8b49a98557dd4030df8283661d",
+    "pressure_original_assertions": 7,
+    "pressure_assertion_restorations": 1,
+    "positive_report_mutants_rejected": 0,
+    "added_to_standardized_semantic_mutant_total": 0,
+    "semantic_variant_binaries_retired": 2,
+    "pressure_variant_binaries_retired": 2,
+    "pressure_retirements_not_listed_by_exporter": true,
+    "profiles_merged_into_positive_release_cohort": false,
+    "review": "tests/flashforge/core/colab-supporting-review.json",
+    "review_sha256": "563adf34c59d1fbfb1253bcb7d68d853c4e3928405c62a18d4c7a9ae25edd1ea"
+  },
+  "completed_colab_core_runs": [
+    {
+      "attempt": "core003",
+      "directory": "core-recovery/retry-003",
+      "attempt_id": "retry003-0771be6e64ca",
+      "session": "orca-coverage-943c0513a3ef4b9e8f2d6157a67dcc5b",
+      "backend": "m-s-usc1b0-2pjifrdo72qz2",
+      "hardware": "CPU",
+      "status": "passed_collected_verified_saved_adopted",
+      "phase": "retry003-0771be6e64ca-final-production-guard",
+      "started_utc": "2026-12-06T22:59:18.146928+00:00",
+      "job_running_at_snapshot": false,
+      "status_snapshot_ref": "core003_final_job",
+      "bundle_sha256": "a8c2fb6d58a3f5b233a06cd3851a9afe013e92aecb74e4a0e35d4351ca38dffd",
+      "runner_sha256": "ea3c260eb641f1bee02d66ab4f2b9a6eaa8e36b4fed78b0bcb828a7c243c270b",
+      "execution_profile_required": {
+        "ndebug": true,
+        "orca_check_gcode_placeholders": 0,
+        "tbb_max_allowed_parallelism": 1,
+        "tbb_task_arena_max_concurrency": 1
+      },
+      "execution_profile_observations_required": [
+        "execution_profile_before",
+        "execution_profile"
+      ],
+      "fixture_review_ref": "core003_fixture_review",
+      "driver_review_ref": "core003_driver_review",
+      "change": "Retain global_control(1), execute the complete unchanged case body in task_arena(1), and require actual global and arena concurrency observations before and after each case.",
+      "case_count_preserved": 40,
+      "case_timeout_seconds_preserved": 90,
+      "production_source_modified": false,
+      "native_core_pass_claimed": true,
+      "accepted_coverage_credit": true,
+      "final_result_available_in_this_snapshot": true,
+      "finished_utc": "2026-12-06T23:11:15.153188+00:00",
+      "launcher_exit_code": 0,
+      "positive_report": "/orca-coverage-evidence/core003/Orca-Flashforge/build/colab-core/RESULT.json",
+      "positive_report_sha256": "193f7489e560ed915a60314bf7861b45fcb2aae567cf1557a33750bba96a145f",
+      "formal_report": "/orca-coverage-evidence/core003/Orca-Flashforge/build/colab-core-contracts/RESULT.json",
+      "formal_report_sha256": "360903603de3044259b3d1671778c7c6d7b7912fac12e854ee283b50d9ab86ee",
+      "evidence_archive_sha256": "03fe584f5d725e5f38ec9bd6c9ac4fff530011342ee1d994e4617b15c2297b4e",
+      "evidence_archive_bytes": 378987728,
+      "evidence_payloads": 2017,
+      "original_positive_release_cohort_only": true,
+      "whole_custom_scope_coverage_claimed": false,
+      "original_negative_counter_root_cause_proven": false,
+      "timeout002_root_cause_proven": false,
+      "runtime_stop_status": "official_cli_stop_exit_zero",
+      "runtime_stop_ref": "core003_runtime_stop",
+      "runtime_stopped_utc": "2026-12-06T23:41:30.090545+00:00"
+    }
+  ],
+  "unaccepted_component_attempts": [
+    {
+      "component": "button_controls",
+      "job": "colab-button-job-003",
+      "status": "native_pass_export_failed_collected_verified_saved",
+      "failure": "Unsupported cairo_dependency_configuration environment-reference role",
+      "accepted_coverage_credit": false,
+      "failure_review_ref": "button_job003_failure_review",
+      "complete_failed_export_sha256": "ae1845473cd10e05be32c557a86c34b2794531935a381875aaeeedc0f9b6e3b7"
+    },
+    {
+      "component": "progress_controls",
+      "job": "colab-progress-job-001",
+      "status": "failed_collected_saved_stopped",
+      "failure": "First native constructor expectation failed",
+      "accepted_coverage_credit": false,
+      "complete_failed_export_sha256": "1639a1f3368214dc51d4b87d9f3539f001b0561a411a26daefea336a099d830e",
+      "save_receipt_ref": "progress001_complete_failed_save"
+    },
+    {
+      "component": "ffutils",
+      "job": "colab-ffutils-job-001",
+      "status": "compile_link_passed_runner_link_log_parse_failed_before_native_execution_collected_saved_stopped",
+      "accepted_coverage_credit": false,
+      "complete_failed_export_sha256": "c27ad81eda618bba316ecb4abd43bcd30df76e0ae838d4bb9810d7268ab0455b",
+      "save_receipt_ref": "ffutils001_complete_failed_save",
+      "remote_result_ref": "ffutils001_remote_final"
+    },
+    {
+      "accepted_coverage_credit": false,
+      "author_analysis": {
+        "bytes": 11843,
+        "path": "/workspace/scratch/2643395b34b0/scroll-review/failure001-author-analysis/review.json",
+        "sha256": "ae8858d2238cc19df776ddbe89b5e8205f386b7ceda229706572b22fdeb94189"
+      },
+      "author_analysis_role": "source_and_recorded_failure_analysis_not_fresh_native_execution",
+      "complete_failed_export": {
+        "bytes": 2618144,
+        "path": "/workspace/scratch/2643395b34b0/scroll-review/Orca-Flashforge-Scroll-Controls-Failure-001.zip",
+        "sha256": "8ee8daff83161f88f3dc8775bba928a901027b7bcb04233699d2b8e992b966e6"
+      },
+      "completed_case_assertions_observed": 18,
+      "completed_cases_observed": 1,
+      "component": "scroll_controls",
+      "failed_result_sha256": "e4b3793c4b807be0750ed8d8ac81fe31eb57e473fffac765f817a22e5e0a3ec4",
+      "failure": "The first resize-fit scenario failed its exact native client-size assertion; the retained author review supports the wxFrame single-child layout mechanism.",
+      "job": "colab-scroll-job-001",
+      "mutation_controls_executed": false,
+      "native_suite_pass_claimed": false,
+      "profiles_enter_aggregate": false,
+      "saved_receipt": {
+        "bytes": 1921,
+        "path": "/workspace/scratch/2643395b34b0/scroll-review/failure001-library-receipt.json",
+        "sha256": "3909d5240a6242d9f775b5d0182dfff92d6cbe0d708418c7c5cb1b95117dcac5"
+      },
+      "status": "failed_collected_saved_stopped",
+      "save_receipt_ref": "scroll001_complete_failed_save",
+      "failure_review_ref": "scroll001_author_analysis",
+      "historical_observation_ref": "scroll24_failed_attempt_history"
+    },
+    {
+      "accepted_coverage_credit": false,
+      "author_analysis": {
+        "bytes": 12418,
+        "path": "/workspace/scratch/2643395b34b0/scroll-review/failure002-author-analysis/review.json",
+        "sha256": "df4aebc447e96b39676b6db6db9ec31b8cd610b1692903da292b0d3fa5a8ef01"
+      },
+      "author_analysis_role": "source_and_recorded_failure_analysis_not_fresh_native_execution",
+      "complete_failed_export": {
+        "bytes": 2647672,
+        "path": "/workspace/scratch/2643395b34b0/scroll-review/Orca-Flashforge-Scroll-Controls-Failure-002.zip",
+        "sha256": "f8e4ada1d04f15fb489ec008598a994538aa16c22ad9d8963fde76fe2fc9cf6f"
+      },
+      "completed_case_assertions_observed": 44,
+      "completed_cases_observed": 2,
+      "component": "scroll_controls",
+      "failed_result_sha256": "a3ec2d7ff8cd3f0b02416d0763a486b3b87928f6a0eaf562a4e4910feaebc174",
+      "failure": "The first moving-text image failed an exact pixel comparison; the retained author review identified the clipped native reference boundary, and Scroll003 later observed the missing edge ink with a padded native reference.",
+      "job": "colab-scroll-job-002",
+      "mutation_controls_executed": false,
+      "native_suite_pass_claimed": false,
+      "profiles_enter_aggregate": false,
+      "saved_receipt": {
+        "bytes": 1921,
+        "path": "/workspace/scratch/2643395b34b0/scroll-review/failure002-library-receipt.json",
+        "sha256": "547bf881d14f578133a75085430ead220532b2ac7e0d99c29830698a5ffe5826"
+      },
+      "status": "failed_collected_saved_stopped",
+      "save_receipt_ref": "scroll002_complete_failed_save",
+      "failure_review_ref": "scroll002_author_analysis",
+      "historical_observation_ref": "scroll24_failed_attempt_history"
+    }
+  ],
+  "measured_file_accounting_correction": {
+    "prior_reported_measured_files": 77,
+    "prior_physically_empty_records_removed_from_measured_file_count": 15,
+    "prior_measured_files_after_correction": 62,
+    "new_GUI_measured_files": 5,
+    "current_measured_files": 72,
+    "prior_changed_line_branch_function_totals_unchanged": true,
+    "raw_source_records_preserved": true,
+    "empty_record_guard": "No measured candidate is created for a raw source record with neither line nor function records. Zero-hit emitted and function-only records still count as measurements.",
+    "audit_ref": "prior19_empty_source_record_audit",
+    "independent_guard_review_ref": "empty_source_guard_review",
+    "historical_corrected_21_report_measured_files": 67,
+    "subsequent_progress_ffutils_measured_files_added": 4,
+    "historical_23_report_measured_files": 71,
+    "subsequent_scroll_measured_files_added": 1,
+    "scroll_shared_FFButton_line_branch_function_totals_unchanged": true
+  },
+  "historical_component_observations_before_adoption": [
+    {
+      "component": "progress_controls",
+      "job": "colab-progress-job-002",
+      "status": "passed_collected_saved_stopped_pending_independent_acceptance",
+      "accepted_coverage_credit": false,
+      "outside_this_acceptance_cutoff": true,
+      "complete_export_sha256": "5a5315cf95056f9960e2b358d5195d57a136a1bbf887d36e1e59e52f0b08079c",
+      "save_receipt_ref": "progress002_complete_save",
+      "remote_result_ref": "progress002_remote_final"
+    },
+    {
+      "component": "ffutils",
+      "job": "colab-ffutils-job-002",
+      "status": "passed_collected_saved_stopped_pending_independent_acceptance",
+      "accepted_coverage_credit": false,
+      "outside_this_acceptance_cutoff": true,
+      "reported_cases": 27,
+      "reported_assertions": 262365,
+      "reported_controls": 10,
+      "complete_export_sha256": "c1b20dd03af2ade55ce05b057b859bf2d5def6520eba689f5bc1bc6899f82a1a",
+      "complete_export_bytes": 7964687,
+      "reported_payloads": 871,
+      "save_receipt_ref": "ffutils002_complete_save",
+      "remote_result_ref": "ffutils002_remote_final",
+      "runtime_stop_observation": "Reported by the owning CLI coordinator after verified collection and save at 00:20 UTC on 2026-12-07."
+    }
+  ],
+  "historical_scroll_observation_before_adoption": {
+    "accepted_native_python_reports": 23,
+    "assessment_sha256": "fa5ae4336794a9b27989fce01f8b0ef599ff675a151d9f60edda793298edef9b",
+    "metadata_sha256": "04d935b7a51232fa9703d336f0004f468c760be5e0dca06a2e72d555d02b5958",
+    "unaccepted_executed_components": [
+      "scroll_controls"
+    ],
+    "colab_access_status": "Core003, button004, choice002, Progress002 and FFUtils002 complete exports are verified, saved and accepted for their recorded original-source profiles. Their owned runtimes were stopped after collection. Scroll003 is separately passed, collected and saved but outside this 23-report cutoff. Failed prior attempts receive no accepted coverage.",
+    "operational_observation_policy": "Only independently accepted reports enter the aggregate. Operational snapshots retain their own recorded outcomes. This 23-report cutoff adds Progress002 and FFUtils002; Scroll003 and newer preparation remain outside the accepted totals.",
+    "saved_export_reference": {
+      "path": "scroll-review/complete003-library-receipt.json",
+      "path_base": "/workspace/scratch/2643395b34b0",
+      "bytes": 1911,
+      "sha256": "09a0324b12fbbb320401ca6a25d4794d1270478d2c01aab5537e024953d53610"
+    },
+    "scroll_coverage_credited_in_that_cutoff": false
+  },
+  "coverage_acceptance_history": [
+    {
+      "milestone": "Historical saved V9 cutoff",
+      "accepted_native_python_reports": 21,
+      "assessment_sha256": "e7cefee9d50ad114f14b66d060ea10b862fffe05a6ebda4da5d96008e8e2fdfa",
+      "source_commit": "da02dc9a1ea4d913da7b805506235427b8c7f649",
+      "checkpoint_save_ref": "prior21_checkpoint_save",
+      "serialized_review_ref": "prior21_checkpoint_serialized_review"
+    },
+    {
+      "milestone": "Progress002 and FFUtils002 first adoption",
+      "accepted_native_python_reports": 23,
+      "assessment_sha256": "fa5ae4336794a9b27989fce01f8b0ef599ff675a151d9f60edda793298edef9b",
+      "source_commit": "8e24e9842e930dff4ff6a8956201c98256355c48",
+      "commit_receipt_ref": "progress_ffutils23_commit"
+    },
+    {
+      "milestone": "Scroll003 first adoption",
+      "accepted_native_python_reports": 24,
+      "assessment_sha256": "6b7bd5cf6869e2262cc658f181d057a83328048407cebebef593510972f3eea5",
+      "aggregate_execution_ref": "scroll24_assessment_execution"
+    },
+    {
+      "milestone": "FFUtils allocation001 supplemental first adoption",
+      "accepted_native_python_reports": 25,
+      "assessment_sha256": "2cb0df754885793e18b5af8b9cd217e6b645873204c7bcf935f8691549fda83d",
+      "source_preparation_commit": "b1a251e7215225c2ea205c1c696bf377d2e63350",
+      "aggregate_execution_ref": "ffutils_alloc25_assessment_execution",
+      "independent_assessment_review_ref": "ffutils_alloc25_independent_review",
+      "recorded_execution_exit_code": 2,
+      "eligible_for_rebase": false
+    }
+  ],
+  "historical_allocation_adoption_overview": {
+    "accepted_native_python_reports": 24,
+    "assessment_sha256": "6b7bd5cf6869e2262cc658f181d057a83328048407cebebef593510972f3eea5",
+    "colab_access_status": "Core003, button004, choice002, Progress002, FFUtils002 and Scroll003 complete exports are verified, saved and accepted for their recorded original-source profiles. Their owned runtimes were stopped after collection. Failed attempts and later preparation receive no accepted coverage in this 24-report cutoff.",
+    "colab_runtime_inspection_status": "accepted_runs_collected_saved_and_stopped_no_runtime_access_during_adoption",
+    "operational_observation_policy": "Only independently accepted reports enter the aggregate. This 24-report cutoff adds Scroll003 after its complete export review and strict aggregate validation. V9 retains its historical 21-report cutoff; Progress002 and FFUtils002 first entered the 23-report assessment. Earlier observations remain unchanged, and later text-control work is outside these accepted totals.",
+    "semantic_control_count_note": "Legacy mutants_rejected fields count rejected semantic source variants. Login, toggle, button, choice and progress include explicit policy controls as classified in each execution entry. Progress adds 27 injected faults and three policy changes, with its 31st full-fixture control retained UNEXECUTED; FFUtils adds ten rejected source variants. Scroll adds 32 injected-fault controls from its selected initialized Linux timer profile. Policy rejection characterizes existing behavior without labeling an alternative defective. Successful restoration controls are separate. Core003 remains separate: its positive report records zero standardized mutants_rejected, while supporting reports establish two distinct source mutations with four intended failures and one pressure assertion restoration. These supporting results add nothing to the current standardized totals, and no supporting profiles are merged into positive release coverage."
+  },
+  "case_count_interpretation": {
+    "collection_response_ref": "ffutils_alloc25_collection_response",
+    "captured_native_cases_field": 14867,
+    "named_native_cases_excluding_protocol_vectors": 2574,
+    "protocol_vector_records_in_captured_field": 12293,
+    "python_cases": 44,
+    "javascript_cases": 237,
+    "total_named_regression_cases_excluding_protocol_vectors": 2855,
+    "captured_response_rewritten": false,
+    "note": "The collection helper summed raw cases fields, including the protocol corpus. These vectors remain formal comparisons, not named regression cases."
+  }
+}

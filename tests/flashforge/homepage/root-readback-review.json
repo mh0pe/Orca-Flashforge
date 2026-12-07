@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root",
+  "reviewed_utc": "2026-12-06T21:06:51.560651+00:00",
+  "status": "passed",
+  "archive_sha256": "e99f43214ba179467166bbfc3434266b350235c09abefd14705d5d3601ffa72a",
+  "archive_bytes": 68233080,
+  "archive_members_verified": 1451,
+  "live_report_artifact_bindings_verified": 1423,
+  "report_sha256": "eb8d60c782e3ecb3e44b77d1e15517d7ea3af7bd558702bdb8965d136092ac0a",
+  "review_implementation_read": "homepage-recovery/review.py",
+  "review_implementation_sha256": "8be39bf451fac425b7126611bb768f7c56357c9a98384eb63364c69315a0b361",
+  "run_review_sha256": "767d01103237030c901d36198d7da59abe31357690a3a21fc977c8bd8977f737",
+  "root_readback_scope": "Archive member identities, safe internal symlink, live artifact bindings, positive census and retained review consistency. The retained semantic and AST reviews supply the detailed source/oracle analysis.",
+  "new_application_execution_performed": false,
+  "whole_source_coverage_percent": null,
+  "eligible_for_rebase": false
+}

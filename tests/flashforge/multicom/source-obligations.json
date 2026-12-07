@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "complete_source_inventory": false,
+  "scope": "All twelve original MultiComUtils.cpp definitions; hardware/proprietary protocol and other source remain separate obligations.",
+  "source": "src/slic3r/GUI/FlashForge/MultiComUtils.cpp",
+  "source_sha256": "7b9235905ba14dea7637a4b2c586ba5dafe8e0cf203473dd869061561c7e441e",
+  "explicit_bodies": [
+    {
+      "signature": "ComErrno MultiComUtils::getLanDevList(std::vector<fnet_lan_dev_info> &devInfos)",
+      "start_line": 7,
+      "body_line": 8,
+      "end_line": 25
+    },
+    {
+      "signature": "ComErrno MultiComUtils::getTokenByPassword(const std::string &userName, const std::string &password,\n    const std::string &language, com_token_data_t &tokenData, std::string &message, int msTimeout)",
+      "start_line": 27,
+      "body_line": 29,
+      "end_line": 52
+    },
+    {
+      "signature": "ComErrno MultiComUtils::refreshToken(const std::string &refreshToken, com_token_data_t &tokenData, int msTimeout)",
+      "start_line": 54,
+      "body_line": 55,
+      "end_line": 72
+    },
+    {
+      "signature": "ComErrno MultiComUtils::sendSMSCode(const std::string &phoneNumber, const std::string &language,\n    std::string &message, int msTimeout)",
+      "start_line": 74,
+      "body_line": 76,
+      "end_line": 91
+    },
+    {
+      "signature": "ComErrno MultiComUtils::getTokenBySMSCode(const std::string &userName, const std::string &SMSCode,\n    const std::string &language, com_token_data_t &tokenData, std::string &message, int msTimeout)",
+      "start_line": 93,
+      "body_line": 95,
+      "end_line": 118
+    },
+    {
+      "signature": "ComErrno MultiComUtils::getUserProfile(const std::string &accessToken, com_user_profile_t &userProfile,\n    int msTimeout)",
+      "start_line": 120,
+      "body_line": 122,
+      "end_line": 138
+    },
+    {
+      "signature": "ComErrno MultiComUtils::bindAccountRelp(const std::string &clientId, const std::string &accessToken,\n    const std::string &email, bool &showUserPoints, int msTimeout)",
+      "start_line": 140,
+      "body_line": 142,
+      "end_line": 156
+    },
+    {
+      "signature": "ComErrno MultiComUtils::getMqttConfig(const std::string &clientId, const std::string &accessToken,\n    com_mqtt_config_t &mqttConfig, int msTimeout)",
+      "start_line": 158,
+      "body_line": 160,
+      "end_line": 176
+    },
+    {
+      "signature": "ComErrno MultiComUtils::downloadFileMem(const std::string &url, std::vector<char> &bytes,\n    fnet_progress_callback_t callback, void *callbackData, int msConnectTimeout, int msTimeout)",
+      "start_line": 178,
+      "body_line": 180,
+      "end_line": 194
+    },
+    {
+      "signature": "ComErrno MultiComUtils::downloadFileDisk(const std::string &url, const wxString &saveName,\n    fnet_progress_callback_t callback, void *callbackData, int msConnectTimeout, int msTimeout)",
+      "start_line": 196,
+      "body_line": 198,
+      "end_line": 209
+    },
+    {
+      "signature": "ComErrno MultiComUtils::fnetRet2ComErrno(int networkRet)",
+      "start_line": 211,
+      "body_line": 212,
+      "end_line": 245
+    },
+    {
+      "signature": "std::vector<fnet_material_mapping_t> MultiComUtils::comMaterialMappings2Fnet(\n    const std::vector<com_material_mapping_t> &comMaterialMappings)",
+      "start_line": 247,
+      "body_line": 249,
+      "end_line": 260
+    }
+  ]
+}

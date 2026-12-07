@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "schema_version": 1,
+    "fork_repository": "https://github.com/FlashForge/Orca-Flashforge",
+    "fork_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+    "common_ancestor": "a187356b931ce3218cfd84d5bf46797bda6f8660",
+    "content_reference": "70931e5321fa66966a5bfb251efca0e82307d427",
+    "upstream_repository": "https://github.com/OrcaSlicer/OrcaSlicer",
+    "upstream_branch": "main",
+    "upstream_commit": "cb660ecfa5cd3913dcda7a73f892801bf3359d31",
+    "required_changed_line_percent": 100,
+    "required_changed_branch_percent": 100,
+    "required_platforms": [
+      "linux",
+      "windows",
+      "macos"
+    ],
+    "scope_policy": "Every original contribution remains a behavior or integration obligation. Source absent from instrumentation is unknown, not covered. The coherent upstream content reference identifies custom hunks; exact dependency payloads retain caller and integration obligations.",
+    "proof_policy": "TurboLean evidence supplements execution coverage. A checked Lean model or finite differential comparison does not establish arbitrary C++ equivalence."
+  },
+  "method": "Exact bytes after CRLF-to-LF normalization only; no other whitespace normalization",
+  "files": [
+    {
+      "path": "resources/web/homepage/js/globalapi.js",
+      "category": "script_or_web",
+      "before_blob": "80bbaa01d5fa95671dbc504e73ce581698713aae",
+      "after_blob": "ab7d5e6a20a91855e48314ae89ae07f859417fd8",
+      "normalized_sha256": "7dea3b954d02cdfe6bd0424116c8895b56fa1bbdf7a3d6c124ea479a338b187a",
+      "execution_coverage_credit": false,
+      "integration_obligation": true
+    },
+    {
+      "path": "resources/web/homepage/js/json2.js",
+      "category": "script_or_web",
+      "before_blob": "94abd29c3b7474acc9c6dbbcd4a4dcddd686b7b7",
+      "after_blob": "70064f382581fafeff4d1d685246e26e8f3bc0bf",
+      "normalized_sha256": "a007665847c56ceb60d3484735fcfad6979331d4b10740803ae1f31c4fa55df4",
+      "execution_coverage_credit": false,
+      "integration_obligation": true
+    },
+    {
+      "path": "resources/web/include/globalapi.js",
+      "category": "script_or_web",
+      "before_blob": "0553483e1aa33ca45575831290244d25766d024e",
+      "after_blob": "00f8b587925be80d854d1e609a3115fca4795d46",
+      "normalized_sha256": "72356a398d3d1dc59bb8b1e3a1beeff69d3a0e265affe67f231d781a6391a0b5",
+      "execution_coverage_credit": false,
+      "integration_obligation": true
+    },
+    {
+      "path": "resources/web/include/jquery-2.1.1.min.js",
+      "category": "script_or_web",
+      "before_blob": "e3bf4d1b61511cc2bd483e6c3cb46372257adb7c",
+      "after_blob": "e150866a71593469bd7d0d480f0d9d8a8b48ea79",
+      "normalized_sha256": "9451ed8fd4c4fd0d216a5f3e80409c0f8759a404fb1dda1f9b8b27aa39d74a6f",
+      "execution_coverage_credit": false,
+      "integration_obligation": true
+    },
+    {
+      "path": "resources/web/include/json2.js",
+      "category": "script_or_web",
+      "before_blob": "94abd29c3b7474acc9c6dbbcd4a4dcddd686b7b7",
+      "after_blob": "70064f382581fafeff4d1d685246e26e8f3bc0bf",
+      "normalized_sha256": "a007665847c56ceb60d3484735fcfad6979331d4b10740803ae1f31c4fa55df4",
+      "execution_coverage_credit": false,
+      "integration_obligation": true
+    },
+    {
+      "path": "resources/web/model/model.js",
+      "category": "script_or_web",
+      "before_blob": "b401bea75b6f30166acfa8633743a6cfb7c19cca",
+      "after_blob": "68be59deb8e36274573beceaad637c10e37e846f",
+      "normalized_sha256": "218bca6ad829181594efc6793aacc31a21a44f9932c900686aa412a580e258a2",
+      "execution_coverage_credit": false,
+      "integration_obligation": true
+    },
+    {
+      "path": "resources/web/model/test.js",
+      "category": "script_or_web",
+      "before_blob": "46a83940731a038f6606601596c96fc794124085",
+      "after_blob": "0fe9146ea38bbea4f3e5baf5107c2dcdc8b3a87f",
+      "normalized_sha256": "d960310f0726eb550c871e78c7f69af60b063783ad77112328c8e216d05761f6",
+      "execution_coverage_credit": false,
+      "integration_obligation": true
+    }
+  ],
+  "full_scope_coverage_claimed": false
+}

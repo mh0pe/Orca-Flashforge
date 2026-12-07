@@ -1,0 +1,5628 @@
+{
+  "schema_version": 1,
+  "expectation_origin": "Declarative expectations authored from frozen source and a separate read-only source oracle; never copied from application results",
+  "finite_corpus_only": true,
+  "cases": [
+    {
+      "id": "initial-and-wrappers",
+      "purpose": "Actual onload plus five added native-command wrappers",
+      "phases": [
+        {
+          "id": "idle",
+          "actions": [],
+          "expect": {
+            "state": {
+              "app": {
+                "user_name": "",
+                "user_email": "",
+                "show_user_points": false,
+                "user_points": 0,
+                "pointsList": [],
+                "channel_list": [],
+                "benefits_list": [],
+                "page": 1,
+                "pageSize": 10,
+                "total": 0,
+                "table_loading": false,
+                "loading_total_point": false,
+                "loading_channel_list": false,
+                "loading_site_url": false,
+                "loading_benefits_list": false,
+                "loading_points_list": false
+              },
+              "selected_menus": [
+                "recent"
+              ],
+              "point_event_count": 0,
+              "mounted": true
+            }
+          }
+        },
+        {
+          "id": "commands",
+          "actions": [
+            {
+              "op": "global",
+              "name": "OnClickOpenImageGenerate3D",
+              "args": []
+            },
+            {
+              "op": "global",
+              "name": "OpenUrl",
+              "args": [
+                "https://shop.example.test/p?q=one&lang=zh"
+              ]
+            },
+            {
+              "op": "global",
+              "name": "SendNetworkRequestGet",
+              "args": [
+                "/api/example?x=1",
+                "fixture_request"
+              ]
+            },
+            {
+              "op": "global",
+              "name": "SendShowPromoShare",
+              "args": [
+                {
+                  "name": "referral",
+                  "redirect": "https://example.test/邀请",
+                  "points": 3
+                }
+              ]
+            },
+            {
+              "op": "global",
+              "name": "SendTrackShopifyClick",
+              "args": []
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "image_generate_3d"
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "common_openurl",
+                "url": "https://shop.example.test/p?q=one&lang=zh"
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/example?x=1",
+                  "request_type": "fixture_request"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "show_promo_share",
+                "data": {
+                  "name": "referral",
+                  "redirect": "https://example.test/邀请",
+                  "points": 3
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "track_shopify_click"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "wrapper-rounding",
+      "purpose": "Sequence IDs round milliseconds and preserve Unicode payloads",
+      "phases": [
+        {
+          "id": "rounded",
+          "actions": [
+            {
+              "op": "clock",
+              "ms": 1700000000500
+            },
+            {
+              "op": "global",
+              "name": "OpenUrl",
+              "args": [
+                "https://example.test/打印"
+              ]
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000001,
+                "command": "common_openurl",
+                "url": "https://example.test/打印"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "outside-slicer",
+      "purpose": "Actual native helper gates on the real user-agent string",
+      "phases": [
+        {
+          "id": "commands-dropped",
+          "actions": [
+            {
+              "op": "global",
+              "name": "OnClickOpenImageGenerate3D",
+              "args": []
+            },
+            {
+              "op": "global",
+              "name": "OpenUrl",
+              "args": [
+                "https://example.test/"
+              ]
+            },
+            {
+              "op": "global",
+              "name": "SendNetworkRequestGet",
+              "args": [
+                "/path",
+                "r"
+              ]
+            },
+            {
+              "op": "global",
+              "name": "SendShowPromoShare",
+              "args": [
+                {
+                  "name": "referral"
+                }
+              ]
+            },
+            {
+              "op": "global",
+              "name": "SendTrackShopifyClick",
+              "args": []
+            }
+          ],
+          "expect": {}
+        }
+      ],
+      "user_agent": "OrdinaryBrowser/1.0",
+      "native_disabled": true
+    },
+    {
+      "id": "wrapper-native-failure",
+      "purpose": "Throwing native receiver is an explicit boundary and recovery is observable",
+      "phases": [
+        {
+          "id": "throw",
+          "actions": [
+            {
+              "op": "native_fault",
+              "command": "common_openurl"
+            },
+            {
+              "op": "global",
+              "name": "OpenUrl",
+              "args": [
+                "https://example.test/"
+              ]
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "message": {
+                  "sequence_id": 1700000000,
+                  "command": "common_openurl",
+                  "url": "https://example.test/"
+                },
+                "outcome": "threw"
+              }
+            ],
+            "error": {
+              "name": "Error",
+              "includes": "homepage native boundary failed: common_openurl"
+            }
+          }
+        },
+        {
+          "id": "restore",
+          "actions": [
+            {
+              "op": "native_fault",
+              "command": null
+            },
+            {
+              "op": "global",
+              "name": "OpenUrl",
+              "args": [
+                "https://example.test/retry"
+              ]
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "common_openurl",
+                "url": "https://example.test/retry"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-native",
+      "purpose": "Missing WX receiver propagates through unchanged wrapper code",
+      "phases": [
+        {
+          "id": "missing",
+          "actions": [
+            {
+              "op": "missing_native"
+            },
+            {
+              "op": "global",
+              "name": "SendTrackShopifyClick",
+              "args": []
+            }
+          ],
+          "expect": {
+            "error": {
+              "name": "TypeError",
+              "includes": "postMessage"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wrapper-serialization",
+      "purpose": "Original JSON serialization omits undefined payloads and rejects cycles",
+      "phases": [
+        {
+          "id": "undefined",
+          "actions": [
+            {
+              "op": "global",
+              "name": "OpenUrl",
+              "args": [
+                {
+                  "$undefined": true
+                }
+              ]
+            },
+            {
+              "op": "global",
+              "name": "SendNetworkRequestGet",
+              "args": [
+                {
+                  "$undefined": true
+                },
+                {
+                  "$undefined": true
+                }
+              ]
+            },
+            {
+              "op": "global",
+              "name": "SendShowPromoShare",
+              "args": [
+                {
+                  "$undefined": true
+                }
+              ]
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "common_openurl"
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {}
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "show_promo_share"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cyclic",
+          "actions": [
+            {
+              "op": "global",
+              "name": "SendShowPromoShare",
+              "args": [
+                {
+                  "$circular": true
+                }
+              ]
+            }
+          ],
+          "expect": {
+            "error": {
+              "name": "TypeError",
+              "includes": "circular"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "login-and-menus",
+      "purpose": "Real login and points-menu events refresh actual Vue state",
+      "phases": [
+        {
+          "id": "login",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "studio_userlogin",
+                "data": {
+                  "name": "Alice",
+                  "avatar": "default.jpg",
+                  "email": "alice@example.test",
+                  "show_user_points": true
+                }
+              }
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/channels?language=en",
+                  "request_type": "get_channel_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=alice@example.test",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/benefits?language=en",
+                  "request_type": "get_benefits_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/points_details?language=en&types=all&currentPage=1&pageSize=10",
+                  "request_type": "get_points_list_1700000000000"
+                }
+              }
+            ],
+            "point_events": 1,
+            "state": {
+              "app": {
+                "user_name": "Alice",
+                "user_email": "alice@example.test",
+                "show_user_points": true,
+                "page_lang": "en",
+                "table_loading": true,
+                "loading_total_point": false,
+                "loading_channel_list": false,
+                "loading_site_url": false,
+                "loading_benefits_list": false,
+                "loading_points_list": false
+              }
+            }
+          }
+        },
+        {
+          "id": "login-dom",
+          "actions": [],
+          "expect": {
+            "state": {
+              "selected_menus": [
+                "recent"
+              ]
+            },
+            "dom": [
+              {
+                "selector": "#UserName",
+                "text": "Alice"
+              },
+              {
+                "selector": "#my_point",
+                "count": 1
+              },
+              {
+                "selector": ".total_point_num",
+                "text": "0"
+              },
+              {
+                "selector": "#Login1",
+                "style": {
+                  "name": "display",
+                  "value": "none"
+                }
+              },
+              {
+                "selector": "#Login2",
+                "style": {
+                  "name": "display",
+                  "value": "flex"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "unknown",
+          "actions": [
+            {
+              "op": "global",
+              "name": "GotoMenu",
+              "args": [
+                "unknown-menu"
+              ]
+            }
+          ],
+          "expect": {
+            "point_events": 0,
+            "state": {
+              "selected_menus": [
+                "recent"
+              ]
+            }
+          }
+        },
+        {
+          "id": "points",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "jump_to_user_points"
+              }
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/channels?language=en",
+                  "request_type": "get_channel_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=alice@example.test",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/benefits?language=en",
+                  "request_type": "get_benefits_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/points_details?language=en&types=all&currentPage=1&pageSize=10",
+                  "request_type": "get_points_list_1700000000000"
+                }
+              }
+            ],
+            "point_events": 1,
+            "state": {
+              "selected_menus": [
+                "my_point"
+              ]
+            }
+          }
+        },
+        {
+          "id": "repeat-points",
+          "actions": [
+            {
+              "op": "global",
+              "name": "GotoMenu",
+              "args": [
+                "my_point"
+              ]
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/channels?language=en",
+                  "request_type": "get_channel_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=alice@example.test",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/benefits?language=en",
+                  "request_type": "get_benefits_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/points_details?language=en&types=all&currentPage=1&pageSize=10",
+                  "request_type": "get_points_list_1700000000000"
+                }
+              }
+            ],
+            "point_events": 1,
+            "state": {
+              "selected_menus": [
+                "my_point"
+              ]
+            }
+          }
+        },
+        {
+          "id": "recent",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "studio_clickmenu",
+                "data": {
+                  "menu": "recent"
+                }
+              }
+            }
+          ],
+          "expect": {
+            "point_events": 0,
+            "state": {
+              "selected_menus": [
+                "recent"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "avatar-and-text",
+      "purpose": "Legacy login setter retains exact default/same avatar and inserts text",
+      "phases": [
+        {
+          "id": "new",
+          "actions": [
+            {
+              "op": "global",
+              "name": "SetLoginInfo",
+              "args": [
+                "https://example.test/alice.png",
+                "<b>Alice</b>"
+              ]
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/channels?language=en",
+                  "request_type": "get_channel_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/benefits?language=en",
+                  "request_type": "get_benefits_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/points_details?language=en&types=all&currentPage=1&pageSize=10",
+                  "request_type": "get_points_list_1700000000000"
+                }
+              }
+            ],
+            "point_events": 1,
+            "state": {
+              "app": {
+                "user_name": "",
+                "user_email": "",
+                "show_user_points": false
+              }
+            },
+            "dom": [
+              {
+                "selector": "#UserName",
+                "text": "<b>Alice</b>"
+              },
+              {
+                "selector": "#UserName b",
+                "count": 0
+              },
+              {
+                "selector": "#UserAvatarIcon",
+                "attribute": {
+                  "name": "src",
+                  "value": "https://example.test/alice.png"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "same",
+          "actions": [
+            {
+              "op": "global",
+              "name": "SetLoginInfo",
+              "args": [
+                "https://example.test/alice.png",
+                "Same"
+              ]
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/channels?language=en",
+                  "request_type": "get_channel_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/benefits?language=en",
+                  "request_type": "get_benefits_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/points_details?language=en&types=all&currentPage=1&pageSize=10",
+                  "request_type": "get_points_list_1700000000000"
+                }
+              }
+            ],
+            "point_events": 1,
+            "dom": [
+              {
+                "selector": "#UserAvatarIcon",
+                "attribute": {
+                  "name": "src",
+                  "value": "https://example.test/alice.png"
+                }
+              },
+              {
+                "selector": "#UserName",
+                "text": "Same"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sentinel",
+          "actions": [
+            {
+              "op": "global",
+              "name": "SetLoginInfo",
+              "args": [
+                "default.jpg",
+                "Default"
+              ]
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/channels?language=en",
+                  "request_type": "get_channel_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/benefits?language=en",
+                  "request_type": "get_benefits_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/points_details?language=en&types=all&currentPage=1&pageSize=10",
+                  "request_type": "get_points_list_1700000000000"
+                }
+              }
+            ],
+            "point_events": 1,
+            "dom": [
+              {
+                "selector": "#UserAvatarIcon",
+                "attribute": {
+                  "name": "src",
+                  "value": "https://example.test/alice.png"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hidden-points-refresh",
+      "purpose": "Hidden points feature does not suppress the login-triggered network requests",
+      "phases": [
+        {
+          "id": "login",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "studio_userlogin",
+                "data": {
+                  "name": "Alice",
+                  "avatar": "default.jpg",
+                  "email": "alice@example.test",
+                  "show_user_points": false
+                }
+              }
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/channels?language=en",
+                  "request_type": "get_channel_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=alice@example.test",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/benefits?language=en",
+                  "request_type": "get_benefits_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/points_details?language=en&types=all&currentPage=1&pageSize=10",
+                  "request_type": "get_points_list_1700000000000"
+                }
+              }
+            ],
+            "point_events": 1,
+            "state": {
+              "app": {
+                "user_name": "Alice",
+                "user_email": "alice@example.test",
+                "show_user_points": false,
+                "page_lang": "en",
+                "table_loading": true,
+                "loading_total_point": false,
+                "loading_channel_list": false,
+                "loading_site_url": false,
+                "loading_benefits_list": false,
+                "loading_points_list": false
+              }
+            }
+          }
+        },
+        {
+          "id": "still-hidden",
+          "actions": [],
+          "expect": {
+            "dom": [
+              {
+                "selector": "#my_point",
+                "count": 0
+              },
+              {
+                "selector": "[menu=\"my_point\"]",
+                "count": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "missing-menu-event",
+          "actions": [
+            {
+              "op": "global",
+              "name": "GotoMenu",
+              "args": [
+                "my_point"
+              ]
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/channels?language=en",
+                  "request_type": "get_channel_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=alice@example.test",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/benefits?language=en",
+                  "request_type": "get_benefits_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/points_details?language=en&types=all&currentPage=1&pageSize=10",
+                  "request_type": "get_points_list_1700000000000"
+                }
+              }
+            ],
+            "point_events": 1,
+            "state": {
+              "selected_menus": [
+                "recent"
+              ]
+            }
+          }
+        }
+      ],
+      "behavior_note": "Refresh occurs while points UI is absent; intended product policy is not asserted"
+    },
+    {
+      "id": "malformed-host",
+      "purpose": "Original legacy handler runs before and can prevent Vue dispatch",
+      "phases": [
+        {
+          "id": "unknown",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "not_a_command"
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "app": {
+                "user_name": "",
+                "show_user_points": false
+              },
+              "point_event_count": 0
+            }
+          }
+        },
+        {
+          "id": "missing-login-data",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "studio_userlogin"
+              }
+            }
+          ],
+          "expect": {
+            "error": {
+              "name": "TypeError",
+              "includes": "avatar"
+            },
+            "state": {
+              "app": {
+                "user_name": "",
+                "show_user_points": false
+              },
+              "point_event_count": 0
+            }
+          }
+        },
+        {
+          "id": "null",
+          "actions": [
+            {
+              "op": "host",
+              "message": null
+            }
+          ],
+          "expect": {
+            "error": {
+              "name": "TypeError",
+              "includes": "command"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mounted-response-success",
+      "purpose": "Actual response handler updates real Vue DOM, cards and table",
+      "phases": [
+        {
+          "id": "login",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "studio_userlogin",
+                "data": {
+                  "name": "Alice",
+                  "avatar": "default.jpg",
+                  "email": "alice@example.test",
+                  "show_user_points": true
+                }
+              }
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/channels?language=en",
+                  "request_type": "get_channel_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=alice@example.test",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/benefits?language=en",
+                  "request_type": "get_benefits_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/points_details?language=en&types=all&currentPage=1&pageSize=10",
+                  "request_type": "get_points_list_1700000000000"
+                }
+              }
+            ],
+            "point_events": 1,
+            "state": {
+              "app": {
+                "user_name": "Alice",
+                "user_email": "alice@example.test",
+                "show_user_points": true,
+                "page_lang": "en",
+                "table_loading": true,
+                "loading_total_point": false,
+                "loading_channel_list": false,
+                "loading_site_url": false,
+                "loading_benefits_list": false,
+                "loading_points_list": false
+              }
+            }
+          }
+        },
+        {
+          "id": "responses",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_total_point_1700000000000",
+                "error_code": 0,
+                "data": "{\"total\":17}"
+              }
+            },
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_channel_list_1700000000000",
+                "error_code": 0,
+                "data": "[{\"name\":\"orca_list_mypoints_earn_refer\",\"description\":\"Refer a person\",\"points\":0,\"redirect\":\"https://refer.example.test\"},{\"name\":\"orca_list_mypoints_earn_refershop\",\"description\":\"Refer a shop\",\"points\":7,\"redirect\":\"https://refer-shop.example.test\"},{\"name\":\"orca_list_mypoints_earn_birthday\",\"description\":\"Birthday\",\"points\":9,\"invalid\":true,\"redirect\":\"https://birthday.example.test\"}]"
+              }
+            },
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_benefits_list_1700000000000",
+                "error_code": 0,
+                "data": "[{\"name\":\"orca_list_mypoints_benefits_product\",\"description\":\"Product benefit\",\"redirect\":\"https://shop.example.test\",\"invalid\":false,\"data\":{\"valid_url\":\"https://images.example.test/product.png\"}},{\"name\":\"orca_list_mypoints_benefits_image3d\",\"description\":\"AI benefit\",\"invalid\":false,\"data\":{\"valid_url\":\"https://images.example.test/ai.png\"}},{\"name\":\"orca_list_mypoints_benefits_product\",\"description\":\"Unavailable benefit\",\"redirect\":\"https://invalid.example.test\",\"invalid\":true,\"data\":{\"invalid_url\":\"https://images.example.test/invalid.png\"}},{\"name\":\"unknown-benefit\",\"description\":\"Unknown benefit\",\"invalid\":false,\"data\":{}}]"
+              }
+            },
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_points_list_1700000000000",
+                "error_code": 0,
+                "data": "{\"result\":[{\"create_at\":\"2024-01-02T03:04:05Z\",\"description\":\"Fixture purchase\",\"history_type\":0,\"amount\":5},{\"create_at\":\"2024-01-03T03:04:05Z\",\"description\":\"Fixture redemption\",\"history_type\":1,\"amount\":2}],\"total_acquire\":5,\"total_spend\":2,\"total\":\"1000\"}"
+              }
+            },
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_site_url_1700000000000",
+                "error_code": 0,
+                "data": "{\"multipass_token\":\"background-token\"}"
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "app": {
+                "user_points": 17,
+                "channel_list": [
+                  {
+                    "name": "orca_list_mypoints_earn_refer",
+                    "description": "Refer a person",
+                    "points": 0,
+                    "redirect": "https://refer.example.test"
+                  },
+                  {
+                    "name": "orca_list_mypoints_earn_refershop",
+                    "description": "Refer a shop",
+                    "points": 7,
+                    "redirect": "https://refer-shop.example.test"
+                  },
+                  {
+                    "name": "orca_list_mypoints_earn_birthday",
+                    "description": "Birthday",
+                    "points": 9,
+                    "invalid": true,
+                    "redirect": "https://birthday.example.test"
+                  }
+                ],
+                "benefits_list": [
+                  {
+                    "name": "orca_list_mypoints_benefits_product",
+                    "description": "Product benefit",
+                    "redirect": "https://shop.example.test",
+                    "invalid": false,
+                    "data": {
+                      "valid_url": "https://images.example.test/product.png"
+                    }
+                  },
+                  {
+                    "name": "orca_list_mypoints_benefits_image3d",
+                    "description": "AI benefit",
+                    "invalid": false,
+                    "data": {
+                      "valid_url": "https://images.example.test/ai.png"
+                    }
+                  },
+                  {
+                    "name": "orca_list_mypoints_benefits_product",
+                    "description": "Unavailable benefit",
+                    "redirect": "https://invalid.example.test",
+                    "invalid": true,
+                    "data": {
+                      "invalid_url": "https://images.example.test/invalid.png"
+                    }
+                  },
+                  {
+                    "name": "unknown-benefit",
+                    "description": "Unknown benefit",
+                    "invalid": false,
+                    "data": {}
+                  }
+                ],
+                "pointsList": [
+                  {
+                    "create_at": "2024-01-02T03:04:05Z",
+                    "description": "Fixture purchase",
+                    "history_type": 0,
+                    "amount": 5
+                  },
+                  {
+                    "create_at": "2024-01-03T03:04:05Z",
+                    "description": "Fixture redemption",
+                    "history_type": 1,
+                    "amount": 2
+                  }
+                ],
+                "total_income": 5,
+                "total_expenditure": 2,
+                "total": 1000,
+                "table_loading": false,
+                "request_type_site_url": [],
+                "site_url": "",
+                "loading_total_point": false,
+                "loading_channel_list": false,
+                "loading_site_url": false,
+                "loading_benefits_list": false,
+                "loading_points_list": false
+              }
+            },
+            "dom": [
+              {
+                "selector": ".total_point_num",
+                "text": "17"
+              },
+              {
+                "selector": ".benefits_card_list_item",
+                "count": 4
+              },
+              {
+                "selector": ".channel_item",
+                "count": 3
+              },
+              {
+                "selector": ".el-table__body tbody tr",
+                "count": 2
+              },
+              {
+                "selector": ".total_income_num",
+                "index": 0,
+                "text": "5"
+              },
+              {
+                "selector": ".total_income_num",
+                "index": 1,
+                "text": "2"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "response-errors",
+      "purpose": "Error payloads are not parsed and missing total remains NaN",
+      "phases": [
+        {
+          "id": "login",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "studio_userlogin",
+                "data": {
+                  "name": "Alice",
+                  "avatar": "default.jpg",
+                  "email": "alice@example.test",
+                  "show_user_points": false
+                }
+              }
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/channels?language=en",
+                  "request_type": "get_channel_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=alice@example.test",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/benefits?language=en",
+                  "request_type": "get_benefits_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/points_details?language=en&types=all&currentPage=1&pageSize=10",
+                  "request_type": "get_points_list_1700000000000"
+                }
+              }
+            ],
+            "point_events": 1,
+            "state": {
+              "app": {
+                "user_name": "Alice",
+                "user_email": "alice@example.test",
+                "show_user_points": false,
+                "page_lang": "en",
+                "table_loading": true,
+                "loading_total_point": false,
+                "loading_channel_list": false,
+                "loading_site_url": false,
+                "loading_benefits_list": false,
+                "loading_points_list": false
+              }
+            }
+          }
+        },
+        {
+          "id": "failed-responses",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_total_point_1700000000000",
+                "error_code": 7,
+                "data": "ignored"
+              }
+            },
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_channel_list_1700000000000",
+                "error_code": 7,
+                "data": "ignored"
+              }
+            },
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_benefits_list_1700000000000",
+                "error_code": 7,
+                "data": "ignored"
+              }
+            },
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_points_list_1700000000000",
+                "error_code": 7,
+                "data": "ignored"
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "app": {
+                "user_points": {
+                  "$undefined": true
+                },
+                "channel_list": {},
+                "benefits_list": {},
+                "pointsList": [],
+                "total_income": 0,
+                "total_expenditure": 0,
+                "total": {
+                  "$number": "NaN"
+                },
+                "table_loading": false,
+                "loading_total_point": false,
+                "loading_channel_list": false,
+                "loading_site_url": false,
+                "loading_benefits_list": false,
+                "loading_points_list": false
+              }
+            }
+          },
+          "controls": {
+            "finite_total": {
+              "state": {
+                "app": {
+                  "user_points": {
+                    "$undefined": true
+                  },
+                  "channel_list": {},
+                  "benefits_list": {},
+                  "pointsList": [],
+                  "total_income": 0,
+                  "total_expenditure": 0,
+                  "total": 0,
+                  "table_loading": false,
+                  "loading_total_point": false,
+                  "loading_channel_list": false,
+                  "loading_site_url": false,
+                  "loading_benefits_list": false,
+                  "loading_points_list": false
+                }
+              }
+            }
+          }
+        }
+      ],
+      "known_defect": "Truthy empty error objects and Number(undefined) semantics"
+    },
+    {
+      "id": "null-responses",
+      "purpose": "Null successful data takes explicit array/default paths",
+      "phases": [
+        {
+          "id": "login",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "studio_userlogin",
+                "data": {
+                  "name": "Alice",
+                  "avatar": "default.jpg",
+                  "email": "alice@example.test",
+                  "show_user_points": false
+                }
+              }
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/channels?language=en",
+                  "request_type": "get_channel_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=alice@example.test",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/benefits?language=en",
+                  "request_type": "get_benefits_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/points_details?language=en&types=all&currentPage=1&pageSize=10",
+                  "request_type": "get_points_list_1700000000000"
+                }
+              }
+            ],
+            "point_events": 1,
+            "state": {
+              "app": {
+                "user_name": "Alice",
+                "user_email": "alice@example.test",
+                "show_user_points": false,
+                "page_lang": "en",
+                "table_loading": true,
+                "loading_total_point": false,
+                "loading_channel_list": false,
+                "loading_site_url": false,
+                "loading_benefits_list": false,
+                "loading_points_list": false
+              }
+            }
+          }
+        },
+        {
+          "id": "null",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_total_point_1700000000000",
+                "error_code": 0,
+                "data": "null"
+              }
+            },
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_channel_list_1700000000000",
+                "error_code": 0,
+                "data": "null"
+              }
+            },
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_benefits_list_1700000000000",
+                "error_code": 0,
+                "data": "null"
+              }
+            },
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_points_list_1700000000000",
+                "error_code": 0,
+                "data": "{\"total\":null,\"result\":null,\"total_acquire\":null,\"total_spend\":null}"
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "app": {
+                "user_points": {
+                  "$undefined": true
+                },
+                "channel_list": [],
+                "benefits_list": [],
+                "pointsList": [],
+                "total_income": 0,
+                "total_expenditure": 0,
+                "total": 0,
+                "table_loading": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "unmatched-malformed-response",
+      "purpose": "JSON parses before request matching and string error-code zero is not success",
+      "phases": [
+        {
+          "id": "valid-unmatched",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "unrelated",
+                "error_code": 0,
+                "data": "{\"total\":99}"
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "app": {
+                "user_points": 0
+              }
+            }
+          }
+        },
+        {
+          "id": "malformed-unmatched",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "unrelated",
+                "error_code": 0,
+                "data": "not-json"
+              }
+            }
+          ],
+          "expect": {
+            "error": {
+              "name": "SyntaxError"
+            },
+            "state": {
+              "app": {
+                "user_points": 0,
+                "table_loading": false
+              }
+            }
+          }
+        },
+        {
+          "id": "request",
+          "actions": [
+            {
+              "op": "component",
+              "name": "getTotalPoint",
+              "args": []
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000000000"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "string-zero",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_total_point_1700000000000",
+                "error_code": "0",
+                "data": "{\"total\":99}"
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "app": {
+                "user_points": {
+                  "$undefined": true
+                }
+              }
+            }
+          }
+        }
+      ],
+      "known_defect": "An unmatched malformed response still throws"
+    },
+    {
+      "id": "stale-and-duplicate-response",
+      "purpose": "Scalar IDs remain after completion; stale IDs are ignored",
+      "phases": [
+        {
+          "id": "first-request",
+          "actions": [
+            {
+              "op": "component",
+              "name": "getTotalPoint",
+              "args": []
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000000000"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "second-request",
+          "actions": [
+            {
+              "op": "clock",
+              "ms": 1700000001000
+            },
+            {
+              "op": "component",
+              "name": "getTotalPoint",
+              "args": []
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000001,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000001000"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "stale",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_total_point_1700000000000",
+                "error_code": 0,
+                "data": "{\"total\":3}"
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "app": {
+                "user_points": 0,
+                "request_type_total_point": "get_total_point_1700000001000"
+              }
+            }
+          }
+        },
+        {
+          "id": "current",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_total_point_1700000001000",
+                "error_code": 0,
+                "data": "{\"total\":11}"
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "app": {
+                "user_points": 11
+              }
+            }
+          }
+        },
+        {
+          "id": "duplicate",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_total_point_1700000001000",
+                "error_code": 0,
+                "data": "{\"total\":12}"
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "app": {
+                "user_points": 12,
+                "request_type_total_point": "get_total_point_1700000001000"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pagination-retains-page",
+      "purpose": "Tab and size methods preserve page while real Element Plus is mounted",
+      "phases": [
+        {
+          "id": "login",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "studio_userlogin",
+                "data": {
+                  "name": "Alice",
+                  "avatar": "default.jpg",
+                  "email": "alice@example.test",
+                  "show_user_points": true
+                }
+              }
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/channels?language=en",
+                  "request_type": "get_channel_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=alice@example.test",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/benefits?language=en",
+                  "request_type": "get_benefits_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/points_details?language=en&types=all&currentPage=1&pageSize=10",
+                  "request_type": "get_points_list_1700000000000"
+                }
+              }
+            ],
+            "point_events": 1,
+            "state": {
+              "app": {
+                "user_name": "Alice",
+                "user_email": "alice@example.test",
+                "show_user_points": true,
+                "page_lang": "en",
+                "table_loading": true,
+                "loading_total_point": false,
+                "loading_channel_list": false,
+                "loading_site_url": false,
+                "loading_benefits_list": false,
+                "loading_points_list": false
+              }
+            }
+          }
+        },
+        {
+          "id": "seed",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_points_list_1700000000000",
+                "error_code": 0,
+                "data": "{\"result\":[{\"create_at\":\"2024-01-02T03:04:05Z\",\"description\":\"Fixture purchase\",\"history_type\":0,\"amount\":5},{\"create_at\":\"2024-01-03T03:04:05Z\",\"description\":\"Fixture redemption\",\"history_type\":1,\"amount\":2}],\"total\":1000,\"total_acquire\":5,\"total_spend\":2}"
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "app": {
+                "total": 1000,
+                "table_loading": false
+              }
+            }
+          }
+        },
+        {
+          "id": "page-three",
+          "actions": [
+            {
+              "op": "component",
+              "name": "handleCurrentChange",
+              "args": [
+                3
+              ]
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/points_details?language=en&types=all&currentPage=3&pageSize=10",
+                  "request_type": "get_points_list_1700000000000"
+                }
+              }
+            ],
+            "state": {
+              "app": {
+                "page": 3,
+                "pointsList": [
+                  {
+                    "create_at": "2024-01-02T03:04:05Z",
+                    "description": "Fixture purchase",
+                    "history_type": 0,
+                    "amount": 5
+                  },
+                  {
+                    "create_at": "2024-01-03T03:04:05Z",
+                    "description": "Fixture redemption",
+                    "history_type": 1,
+                    "amount": 2
+                  }
+                ],
+                "table_loading": true
+              }
+            }
+          }
+        },
+        {
+          "id": "tab",
+          "actions": [
+            {
+              "op": "click",
+              "selector": ".table_operation_btn_item",
+              "index": 1
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/points_details?language=en&types=acquire&currentPage=3&pageSize=10",
+                  "request_type": "get_points_list_1700000000000"
+                }
+              }
+            ],
+            "state": {
+              "app": {
+                "page": 3,
+                "point_tab_current": "acquire",
+                "pointsList": [],
+                "total": 1000,
+                "total_income": 5
+              }
+            }
+          }
+        },
+        {
+          "id": "size",
+          "actions": [
+            {
+              "op": "component",
+              "name": "handleSizeChange",
+              "args": [
+                20
+              ]
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/points_details?language=en&types=acquire&currentPage=3&pageSize=20",
+                  "request_type": "get_points_list_1700000000000"
+                }
+              }
+            ],
+            "state": {
+              "app": {
+                "page": 3,
+                "pageSize": 20,
+                "table_loading": true
+              }
+            }
+          }
+        }
+      ],
+      "behavior_note": "Tab and size changes retain page; intended pagination policy is not asserted"
+    },
+    {
+      "id": "history-send-failure",
+      "purpose": "Unawaited getter failure retains loading and appears as a real rejection",
+      "phases": [
+        {
+          "id": "failure",
+          "actions": [
+            {
+              "op": "native_fault",
+              "command": "send_network_request_get",
+              "request_prefix": "get_points_list_"
+            },
+            {
+              "op": "component",
+              "name": "changeTab",
+              "args": [
+                "spend"
+              ]
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "message": {
+                  "sequence_id": 1700000000,
+                  "command": "send_network_request_get",
+                  "data": {
+                    "url": "/api/v2/external/shop-center/apps/points_details?language=en&types=spend&currentPage=1&pageSize=10",
+                    "request_type": "get_points_list_1700000000000"
+                  }
+                },
+                "outcome": "threw"
+              }
+            ],
+            "state": {
+              "app": {
+                "table_loading": true,
+                "point_tab_current": "spend",
+                "request_type_points_list": "get_points_list_1700000000000"
+              }
+            },
+            "unhandled_rejections": [
+              {
+                "name": "Error",
+                "message": "homepage native boundary failed: send_network_request_get"
+              }
+            ]
+          }
+        }
+      ],
+      "known_defect": "getPointsList has no failure cleanup"
+    },
+    {
+      "id": "benefits-dom-actions",
+      "purpose": "Original Vue click listeners apply invalid/name guards",
+      "phases": [
+        {
+          "id": "login",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "studio_userlogin",
+                "data": {
+                  "name": "Alice",
+                  "avatar": "default.jpg",
+                  "email": "alice@example.test",
+                  "show_user_points": true
+                }
+              }
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/channels?language=en",
+                  "request_type": "get_channel_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=alice@example.test",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/benefits?language=en",
+                  "request_type": "get_benefits_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/points_details?language=en&types=all&currentPage=1&pageSize=10",
+                  "request_type": "get_points_list_1700000000000"
+                }
+              }
+            ],
+            "point_events": 1,
+            "state": {
+              "app": {
+                "user_name": "Alice",
+                "user_email": "alice@example.test",
+                "show_user_points": true,
+                "page_lang": "en",
+                "table_loading": true,
+                "loading_total_point": false,
+                "loading_channel_list": false,
+                "loading_site_url": false,
+                "loading_benefits_list": false,
+                "loading_points_list": false
+              }
+            }
+          }
+        },
+        {
+          "id": "cards",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_benefits_list_1700000000000",
+                "error_code": 0,
+                "data": "[{\"name\":\"orca_list_mypoints_benefits_product\",\"description\":\"Product benefit\",\"redirect\":\"https://shop.example.test\",\"invalid\":false,\"data\":{\"valid_url\":\"https://images.example.test/product.png\"}},{\"name\":\"orca_list_mypoints_benefits_image3d\",\"description\":\"AI benefit\",\"invalid\":false,\"data\":{\"valid_url\":\"https://images.example.test/ai.png\"}},{\"name\":\"orca_list_mypoints_benefits_product\",\"description\":\"Unavailable benefit\",\"redirect\":\"https://invalid.example.test\",\"invalid\":true,\"data\":{\"invalid_url\":\"https://images.example.test/invalid.png\"}},{\"name\":\"unknown-benefit\",\"description\":\"Unknown benefit\",\"invalid\":false,\"data\":{}}]"
+              }
+            }
+          ],
+          "expect": {
+            "dom": [
+              {
+                "selector": ".benefits_card_list_item",
+                "count": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "invalid",
+          "actions": [
+            {
+              "op": "click",
+              "selector": ".benefits_card_list_item",
+              "index": 2
+            }
+          ],
+          "expect": {
+            "state": {
+              "app": {
+                "has_open_site_url": []
+              }
+            }
+          }
+        },
+        {
+          "id": "unknown",
+          "actions": [
+            {
+              "op": "click",
+              "selector": ".benefits_card_list_item",
+              "index": 3
+            }
+          ],
+          "expect": {
+            "state": {
+              "app": {
+                "has_open_site_url": []
+              }
+            }
+          }
+        },
+        {
+          "id": "image3d",
+          "actions": [
+            {
+              "op": "click",
+              "selector": ".benefits_card_list_item",
+              "index": 1
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "image_generate_3d"
+              }
+            ]
+          }
+        },
+        {
+          "id": "product",
+          "actions": [
+            {
+              "op": "click",
+              "selector": ".benefits_card_list_item",
+              "index": 0
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=alice@example.test",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              }
+            ],
+            "state": {
+              "app": {
+                "has_open_site_url": [
+                  "https://shop.example.test"
+                ],
+                "request_type_site_url": [
+                  "get_site_url_1700000000000",
+                  "get_site_url_1700000000000"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "channels-dom-actions",
+      "purpose": "Original channel clicks distinguish referrals; earned/invalid status is not a click guard",
+      "phases": [
+        {
+          "id": "login",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "studio_userlogin",
+                "data": {
+                  "name": "Alice",
+                  "avatar": "default.jpg",
+                  "email": "alice@example.test",
+                  "show_user_points": true
+                }
+              }
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/channels?language=en",
+                  "request_type": "get_channel_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=alice@example.test",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/benefits?language=en",
+                  "request_type": "get_benefits_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/points_details?language=en&types=all&currentPage=1&pageSize=10",
+                  "request_type": "get_points_list_1700000000000"
+                }
+              }
+            ],
+            "point_events": 1,
+            "state": {
+              "app": {
+                "user_name": "Alice",
+                "user_email": "alice@example.test",
+                "show_user_points": true,
+                "page_lang": "en",
+                "table_loading": true,
+                "loading_total_point": false,
+                "loading_channel_list": false,
+                "loading_site_url": false,
+                "loading_benefits_list": false,
+                "loading_points_list": false
+              }
+            }
+          }
+        },
+        {
+          "id": "cards",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_channel_list_1700000000000",
+                "error_code": 0,
+                "data": "[{\"name\":\"orca_list_mypoints_earn_refer\",\"description\":\"Refer a person\",\"points\":0,\"redirect\":\"https://refer.example.test\"},{\"name\":\"orca_list_mypoints_earn_refershop\",\"description\":\"Refer a shop\",\"points\":7,\"redirect\":\"https://refer-shop.example.test\"},{\"name\":\"orca_list_mypoints_earn_birthday\",\"description\":\"Birthday\",\"points\":9,\"invalid\":true,\"redirect\":\"https://birthday.example.test\"}]"
+              }
+            }
+          ],
+          "expect": {
+            "dom": [
+              {
+                "selector": ".channel_item",
+                "count": 3
+              }
+            ]
+          }
+        },
+        {
+          "id": "refer",
+          "actions": [
+            {
+              "op": "click",
+              "selector": ".channel_item",
+              "index": 0
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "show_promo_share",
+                "data": {
+                  "name": "orca_list_mypoints_earn_refer",
+                  "description": "Refer a person",
+                  "points": 0,
+                  "redirect": "https://refer.example.test"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "refershop",
+          "actions": [
+            {
+              "op": "click",
+              "selector": ".channel_item",
+              "index": 1
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "show_promo_share",
+                "data": {
+                  "name": "orca_list_mypoints_earn_refershop",
+                  "description": "Refer a shop",
+                  "points": 7,
+                  "redirect": "https://refer-shop.example.test"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "earned-invalid",
+          "actions": [
+            {
+              "op": "click",
+              "selector": ".channel_item",
+              "index": 2
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=alice@example.test",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              }
+            ],
+            "state": {
+              "app": {
+                "has_open_site_url": [
+                  "https://birthday.example.test"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "public-format-and-channel",
+      "purpose": "Actual returned handlers cover whitelist and time-format branches",
+      "phases": [
+        {
+          "id": "whitelist",
+          "actions": [
+            {
+              "op": "component",
+              "name": "showChannel",
+              "args": [
+                {
+                  "name": "orca_list_mypoints_earn_signup_officialshop"
+                }
+              ]
+            },
+            {
+              "op": "component",
+              "name": "showChannel",
+              "args": [
+                {
+                  "name": "orca_list_mypoints_earn_birthday"
+                }
+              ]
+            },
+            {
+              "op": "component",
+              "name": "showChannel",
+              "args": [
+                {
+                  "name": "orca_list_mypoints_earn_profile"
+                }
+              ]
+            },
+            {
+              "op": "component",
+              "name": "showChannel",
+              "args": [
+                {
+                  "name": "orca_list_mypoints_earn_subscribe"
+                }
+              ]
+            },
+            {
+              "op": "component",
+              "name": "showChannel",
+              "args": [
+                {
+                  "name": "orca_list_mypoints_earn_refer"
+                }
+              ]
+            },
+            {
+              "op": "component",
+              "name": "showChannel",
+              "args": [
+                {
+                  "name": "unknown"
+                }
+              ]
+            }
+          ],
+          "expect": {
+            "returned": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              false
+            ]
+          }
+        },
+        {
+          "id": "times",
+          "actions": [
+            {
+              "op": "component",
+              "name": "formatLocalTime",
+              "args": [
+                {},
+                {},
+                "2024-01-02T03:04:05Z"
+              ]
+            },
+            {
+              "op": "component",
+              "name": "formatLocalTime",
+              "args": [
+                {},
+                {},
+                null
+              ]
+            },
+            {
+              "op": "component",
+              "name": "formatLocalTime",
+              "args": [
+                {},
+                {},
+                "not-a-date"
+              ]
+            }
+          ],
+          "expect": {
+            "returned": [
+              "2024-01-02 03:04:05",
+              "",
+              "NaN-NaN-NaN NaN:NaN:NaN"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "queue-out-of-order",
+      "purpose": "Matching tokens consume the first queued URL, not the matched request index",
+      "phases": [
+        {
+          "id": "queue",
+          "actions": [
+            {
+              "op": "component",
+              "name": "channelClick",
+              "args": [
+                {
+                  "name": "ordinary",
+                  "redirect": "https://a.example.test"
+                }
+              ]
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              }
+            ],
+            "state": {
+              "app": {
+                "has_open_site_url": [
+                  "https://a.example.test"
+                ],
+                "request_type_site_url": [
+                  "get_site_url_1700000000000"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "second",
+          "actions": [
+            {
+              "op": "clock",
+              "ms": 1700000001000
+            },
+            {
+              "op": "component",
+              "name": "channelClick",
+              "args": [
+                {
+                  "name": "ordinary",
+                  "redirect": "https://b.example.test"
+                }
+              ]
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000001,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=",
+                  "request_type": "get_site_url_1700000001000"
+                }
+              }
+            ],
+            "state": {
+              "app": {
+                "has_open_site_url": [
+                  "https://a.example.test",
+                  "https://b.example.test"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "second-response-first",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_site_url_1700000001000",
+                "error_code": 0,
+                "data": "{\"multipass_token\":\"token-B\"}"
+              }
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000001,
+                "command": "track_shopify_click"
+              },
+              {
+                "sequence_id": 1700000001,
+                "command": "common_openurl",
+                "url": "https://a.example.test/account/login/multipass/token-B"
+              }
+            ],
+            "state": {
+              "app": {
+                "has_open_site_url": [
+                  "https://b.example.test"
+                ],
+                "request_type_site_url": [
+                  "get_site_url_1700000000000"
+                ],
+                "site_url": ""
+              }
+            }
+          }
+        },
+        {
+          "id": "first-response-last",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_site_url_1700000000000",
+                "error_code": 0,
+                "data": "{\"multipass_token\":\"token-A\"}"
+              }
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000001,
+                "command": "track_shopify_click"
+              },
+              {
+                "sequence_id": 1700000001,
+                "command": "common_openurl",
+                "url": "https://b.example.test/account/login/multipass/token-A"
+              }
+            ],
+            "state": {
+              "app": {
+                "has_open_site_url": [],
+                "request_type_site_url": []
+              }
+            }
+          }
+        },
+        {
+          "id": "duplicate",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_site_url_1700000000000",
+                "error_code": 0,
+                "data": "{\"multipass_token\":\"token-A\"}"
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "app": {
+                "has_open_site_url": [],
+                "request_type_site_url": []
+              }
+            }
+          }
+        }
+      ],
+      "known_defect": "Out-of-order replies swap token and queued URL associations"
+    },
+    {
+      "id": "queue-error-token",
+      "purpose": "A missing token still opens a URL ending in undefined",
+      "phases": [
+        {
+          "id": "queue",
+          "actions": [
+            {
+              "op": "component",
+              "name": "channelClick",
+              "args": [
+                {
+                  "name": "ordinary",
+                  "redirect": "https://a.example.test"
+                }
+              ]
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              }
+            ],
+            "state": {
+              "app": {
+                "has_open_site_url": [
+                  "https://a.example.test"
+                ],
+                "request_type_site_url": [
+                  "get_site_url_1700000000000"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "token",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_site_url_1700000000000",
+                "error_code": 8,
+                "data": "not-json"
+              }
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "track_shopify_click"
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "common_openurl",
+                "url": "https://a.example.test/account/login/multipass/undefined"
+              }
+            ],
+            "state": {
+              "app": {
+                "has_open_site_url": [],
+                "request_type_site_url": [],
+                "site_url": ""
+              }
+            }
+          }
+        }
+      ],
+      "known_defect": "No success/token guard before navigation"
+    },
+    {
+      "id": "queue-missing-token",
+      "purpose": "A missing token still opens a URL ending in undefined",
+      "phases": [
+        {
+          "id": "queue",
+          "actions": [
+            {
+              "op": "component",
+              "name": "channelClick",
+              "args": [
+                {
+                  "name": "ordinary",
+                  "redirect": "https://a.example.test"
+                }
+              ]
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              }
+            ],
+            "state": {
+              "app": {
+                "has_open_site_url": [
+                  "https://a.example.test"
+                ],
+                "request_type_site_url": [
+                  "get_site_url_1700000000000"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "token",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_site_url_1700000000000",
+                "error_code": 0,
+                "data": "{}"
+              }
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "track_shopify_click"
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "common_openurl",
+                "url": "https://a.example.test/account/login/multipass/undefined"
+              }
+            ],
+            "state": {
+              "app": {
+                "has_open_site_url": [],
+                "request_type_site_url": [],
+                "site_url": ""
+              }
+            }
+          }
+        }
+      ],
+      "known_defect": "No success/token guard before navigation"
+    },
+    {
+      "id": "queue-failure-track_shopify_click",
+      "purpose": "Pending ID removal precedes throwing native navigation",
+      "phases": [
+        {
+          "id": "queue",
+          "actions": [
+            {
+              "op": "component",
+              "name": "channelClick",
+              "args": [
+                {
+                  "name": "ordinary",
+                  "redirect": "https://a.example.test"
+                }
+              ]
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              }
+            ],
+            "state": {
+              "app": {
+                "has_open_site_url": [
+                  "https://a.example.test"
+                ],
+                "request_type_site_url": [
+                  "get_site_url_1700000000000"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "failure",
+          "actions": [
+            {
+              "op": "native_fault",
+              "command": "track_shopify_click"
+            },
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_site_url_1700000000000",
+                "error_code": 0,
+                "data": "{\"multipass_token\":\"token\"}"
+              }
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "message": {
+                  "sequence_id": 1700000000,
+                  "command": "track_shopify_click"
+                },
+                "outcome": "threw"
+              }
+            ],
+            "error": {
+              "name": "Error",
+              "includes": "homepage native boundary failed: track_shopify_click"
+            },
+            "state": {
+              "app": {
+                "has_open_site_url": [
+                  "https://a.example.test"
+                ],
+                "request_type_site_url": []
+              }
+            }
+          }
+        }
+      ],
+      "known_defect": "Queue survives after the response ID is consumed"
+    },
+    {
+      "id": "queue-failure-common_openurl",
+      "purpose": "Pending ID removal precedes throwing native navigation",
+      "phases": [
+        {
+          "id": "queue",
+          "actions": [
+            {
+              "op": "component",
+              "name": "channelClick",
+              "args": [
+                {
+                  "name": "ordinary",
+                  "redirect": "https://a.example.test"
+                }
+              ]
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              }
+            ],
+            "state": {
+              "app": {
+                "has_open_site_url": [
+                  "https://a.example.test"
+                ],
+                "request_type_site_url": [
+                  "get_site_url_1700000000000"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "failure",
+          "actions": [
+            {
+              "op": "native_fault",
+              "command": "common_openurl"
+            },
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_site_url_1700000000000",
+                "error_code": 0,
+                "data": "{\"multipass_token\":\"token\"}"
+              }
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "message": {
+                  "sequence_id": 1700000000,
+                  "command": "track_shopify_click"
+                },
+                "outcome": "returned"
+              },
+              {
+                "message": {
+                  "sequence_id": 1700000000,
+                  "command": "common_openurl",
+                  "url": "https://a.example.test/account/login/multipass/token"
+                },
+                "outcome": "threw"
+              }
+            ],
+            "error": {
+              "name": "Error",
+              "includes": "homepage native boundary failed: common_openurl"
+            },
+            "state": {
+              "app": {
+                "has_open_site_url": [
+                  "https://a.example.test"
+                ],
+                "request_type_site_url": []
+              }
+            }
+          }
+        }
+      ],
+      "known_defect": "Queue survives after the response ID is consumed"
+    },
+    {
+      "id": "site-clock-mismatch",
+      "purpose": "Two adjacent clock readings give different recorded and emitted IDs",
+      "phases": [
+        {
+          "id": "advance",
+          "actions": [
+            {
+              "op": "clock",
+              "ms": 1700000000000,
+              "step": 1
+            },
+            {
+              "op": "component",
+              "name": "channelClick",
+              "args": [
+                {
+                  "name": "ordinary",
+                  "redirect": "https://clock.example.test"
+                }
+              ]
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=",
+                  "request_type": "get_site_url_1700000000001"
+                }
+              }
+            ],
+            "state": {
+              "app": {
+                "request_type_site_url": [
+                  "get_site_url_1700000000000"
+                ],
+                "has_open_site_url": [
+                  "https://clock.example.test"
+                ]
+              }
+            }
+          },
+          "controls": {
+            "stable_site_id": {
+              "messages": [
+                {
+                  "sequence_id": 1700000000,
+                  "command": "send_network_request_get",
+                  "data": {
+                    "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=",
+                    "request_type": "get_site_url_1700000000000"
+                  }
+                }
+              ],
+              "state": {
+                "app": {
+                  "request_type_site_url": [
+                    "get_site_url_1700000000000"
+                  ],
+                  "has_open_site_url": [
+                    "https://clock.example.test"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "emitted-id-response",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_site_url_1700000000001",
+                "error_code": 0,
+                "data": "{\"multipass_token\":\"token\"}"
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "app": {
+                "request_type_site_url": [
+                  "get_site_url_1700000000000"
+                ],
+                "has_open_site_url": [
+                  "https://clock.example.test"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "recorded-id-response",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_site_url_1700000000000",
+                "error_code": 0,
+                "data": "{\"multipass_token\":\"recorded-token\"}"
+              }
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "track_shopify_click"
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "common_openurl",
+                "url": "https://clock.example.test/account/login/multipass/recorded-token"
+              }
+            ],
+            "state": {
+              "app": {
+                "request_type_site_url": [],
+                "has_open_site_url": []
+              }
+            }
+          }
+        }
+      ],
+      "known_defect": "Pending site ID differs from the emitted network request ID; original accepts the stored ID it never sent"
+    },
+    {
+      "id": "logout-retains-pending-state",
+      "purpose": "Logout clears identity display while pending data and navigation survive",
+      "phases": [
+        {
+          "id": "login",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "studio_userlogin",
+                "data": {
+                  "name": "Alice",
+                  "avatar": "default.jpg",
+                  "email": "alice@example.test",
+                  "show_user_points": true
+                }
+              }
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/channels?language=en",
+                  "request_type": "get_channel_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=alice@example.test",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/benefits?language=en",
+                  "request_type": "get_benefits_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/points_details?language=en&types=all&currentPage=1&pageSize=10",
+                  "request_type": "get_points_list_1700000000000"
+                }
+              }
+            ],
+            "point_events": 1,
+            "state": {
+              "app": {
+                "user_name": "Alice",
+                "user_email": "alice@example.test",
+                "show_user_points": true,
+                "page_lang": "en",
+                "table_loading": true,
+                "loading_total_point": false,
+                "loading_channel_list": false,
+                "loading_site_url": false,
+                "loading_benefits_list": false,
+                "loading_points_list": false
+              }
+            }
+          }
+        },
+        {
+          "id": "seed",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_total_point_1700000000000",
+                "error_code": 0,
+                "data": "{\"total\":17}"
+              }
+            },
+            {
+              "op": "component",
+              "name": "benefitsClick",
+              "args": [
+                {
+                  "name": "orca_list_mypoints_benefits_product",
+                  "redirect": "https://a.example.test"
+                }
+              ]
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=alice@example.test",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              }
+            ],
+            "state": {
+              "app": {
+                "user_points": 17,
+                "has_open_site_url": [
+                  "https://a.example.test"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "logout",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "studio_useroffline"
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "app": {
+                "user_name": "",
+                "show_user_points": false,
+                "user_email": "alice@example.test",
+                "user_points": 17,
+                "table_loading": true,
+                "has_open_site_url": [
+                  "https://a.example.test"
+                ]
+              },
+              "selected_menus": [
+                "recent"
+              ]
+            },
+            "dom": [
+              {
+                "selector": "#my_point",
+                "count": 0
+              },
+              {
+                "selector": "#UserName",
+                "text": ""
+              },
+              {
+                "selector": "#UserAvatarIcon",
+                "attribute": {
+                  "name": "src",
+                  "value": "img/c.jpg"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "late-token",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "get_site_url_1700000000000",
+                "error_code": 0,
+                "data": "{\"multipass_token\":\"late-token\"}"
+              }
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "track_shopify_click"
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "common_openurl",
+                "url": "https://a.example.test/account/login/multipass/late-token"
+              }
+            ],
+            "state": {
+              "app": {
+                "has_open_site_url": [],
+                "request_type_site_url": [
+                  "get_site_url_1700000000000"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "known_defect": "Pending authenticated navigation survives logout"
+    },
+    {
+      "id": "unmount-listener",
+      "purpose": "Real Vue unmount restores the host handler but leaves the points listener",
+      "phases": [
+        {
+          "id": "login",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "studio_userlogin",
+                "data": {
+                  "name": "Alice",
+                  "avatar": "default.jpg",
+                  "email": "alice@example.test",
+                  "show_user_points": false
+                }
+              }
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/channels?language=en",
+                  "request_type": "get_channel_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=alice@example.test",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/benefits?language=en",
+                  "request_type": "get_benefits_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/points_details?language=en&types=all&currentPage=1&pageSize=10",
+                  "request_type": "get_points_list_1700000000000"
+                }
+              }
+            ],
+            "point_events": 1,
+            "state": {
+              "app": {
+                "user_name": "Alice",
+                "user_email": "alice@example.test",
+                "show_user_points": false,
+                "page_lang": "en",
+                "table_loading": true,
+                "loading_total_point": false,
+                "loading_channel_list": false,
+                "loading_site_url": false,
+                "loading_benefits_list": false,
+                "loading_points_list": false
+              }
+            }
+          }
+        },
+        {
+          "id": "unmount",
+          "actions": [
+            {
+              "op": "unmount"
+            }
+          ],
+          "expect": {
+            "state": {
+              "mounted": false,
+              "host_handler_is_base": true
+            }
+          }
+        },
+        {
+          "id": "event-after-unmount",
+          "actions": [
+            {
+              "op": "global",
+              "name": "GotoMenu",
+              "args": [
+                "my_point"
+              ]
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/channels?language=en",
+                  "request_type": "get_channel_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=alice@example.test",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/benefits?language=en",
+                  "request_type": "get_benefits_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/points_details?language=en&types=all&currentPage=1&pageSize=10",
+                  "request_type": "get_points_list_1700000000000"
+                }
+              }
+            ],
+            "point_events": 1,
+            "state": {
+              "mounted": false,
+              "host_handler_is_base": true,
+              "app": {
+                "request_type_site_url": [
+                  "get_site_url_1700000000000",
+                  "get_site_url_1700000000000"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "known_defect": "Anonymous points listener is not removed"
+    },
+    {
+      "id": "helper-success",
+      "purpose": "Actual request factory wraps and restores the mounted host callback",
+      "phases": [
+        {
+          "id": "start",
+          "actions": [
+            {
+              "op": "helper_start",
+              "id": "a",
+              "url": "/helper",
+              "request_type": "helper-A",
+              "with_loading": true
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/helper",
+                  "request_type": "helper-A"
+                }
+              }
+            ],
+            "state": {
+              "helpers": {
+                "a": {
+                  "status": "pending",
+                  "loading": true,
+                  "value": {
+                    "$undefined": true
+                  },
+                  "error": null,
+                  "handler_restored": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "mismatch",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "other",
+                "error_code": 0,
+                "data": "{\"ignored\":true}"
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "helpers": {
+                "a": {
+                  "status": "pending",
+                  "loading": true,
+                  "value": {
+                    "$undefined": true
+                  },
+                  "error": null,
+                  "handler_restored": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "success",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "helper-A",
+                "error_code": 0,
+                "data": "{\"ok\":true}"
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "helpers": {
+                "a": {
+                  "status": "fulfilled",
+                  "loading": false,
+                  "value": {
+                    "ok": true
+                  },
+                  "error": null,
+                  "handler_restored": true
+                }
+              },
+              "host_handler_is_initial_mounted": true
+            }
+          }
+        }
+      ],
+      "boundary": "actual_original_request_factory_with_actual_Vue_ref"
+    },
+    {
+      "id": "helper-failure-no-ref",
+      "purpose": "Failure response resolves null without a loading ref",
+      "phases": [
+        {
+          "id": "start",
+          "actions": [
+            {
+              "op": "helper_start",
+              "id": "a",
+              "url": "/helper",
+              "request_type": "helper-A",
+              "with_loading": false
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/helper",
+                  "request_type": "helper-A"
+                }
+              }
+            ],
+            "state": {
+              "helpers": {
+                "a": {
+                  "status": "pending",
+                  "loading": {
+                    "$undefined": true
+                  },
+                  "value": {
+                    "$undefined": true
+                  },
+                  "error": null,
+                  "handler_restored": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "failure",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "helper-A",
+                "error_code": 4,
+                "data": "not-json"
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "helpers": {
+                "a": {
+                  "status": "fulfilled",
+                  "loading": {
+                    "$undefined": true
+                  },
+                  "value": null,
+                  "error": null,
+                  "handler_restored": true
+                }
+              }
+            }
+          }
+        }
+      ],
+      "boundary": "actual_original_request_factory_with_actual_mounted_handler"
+    },
+    {
+      "id": "helper-native-failure",
+      "purpose": "Actual helper catch clears loading, logs and rejects",
+      "phases": [
+        {
+          "id": "reject",
+          "actions": [
+            {
+              "op": "native_fault",
+              "command": "send_network_request_get"
+            },
+            {
+              "op": "helper_start",
+              "id": "a",
+              "url": "/helper",
+              "request_type": "helper-A",
+              "with_loading": true
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "message": {
+                  "sequence_id": 1700000000,
+                  "command": "send_network_request_get",
+                  "data": {
+                    "url": "/helper",
+                    "request_type": "helper-A"
+                  }
+                },
+                "outcome": "threw"
+              }
+            ],
+            "diagnostics": {
+              "errors": 1,
+              "warnings": 0
+            },
+            "diagnostic_entries": [
+              {
+                "type": "error",
+                "values": [
+                  "Request failed:",
+                  {
+                    "name": "Error",
+                    "message": "homepage native boundary failed: send_network_request_get"
+                  }
+                ]
+              }
+            ],
+            "state": {
+              "helpers": {
+                "a": {
+                  "status": "rejected",
+                  "loading": false,
+                  "value": {
+                    "$undefined": true
+                  },
+                  "handler_restored": true,
+                  "error": {
+                    "name": "Error",
+                    "message": "homepage native boundary failed: send_network_request_get"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "boundary": "actual_original_request_factory_with_actual_Vue_ref"
+    },
+    {
+      "id": "helper-synchronous-response",
+      "purpose": "A synchronous reply reaches the actual old handler before the helper wrapper exists",
+      "phases": [
+        {
+          "id": "early-reply",
+          "actions": [
+            {
+              "op": "native_response",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "helper-A",
+                "error_code": 0,
+                "data": "{\"early\":true}"
+              }
+            },
+            {
+              "op": "helper_start",
+              "id": "a",
+              "url": "/helper",
+              "request_type": "helper-A",
+              "with_loading": true
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/helper",
+                  "request_type": "helper-A"
+                }
+              }
+            ],
+            "state": {
+              "helpers": {
+                "a": {
+                  "status": "pending",
+                  "loading": true,
+                  "value": {
+                    "$undefined": true
+                  },
+                  "error": null,
+                  "handler_restored": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "later-reply",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "helper-A",
+                "error_code": 0,
+                "data": "{\"later\":true}"
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "helpers": {
+                "a": {
+                  "status": "fulfilled",
+                  "loading": false,
+                  "value": {
+                    "later": true
+                  },
+                  "error": null,
+                  "handler_restored": true
+                }
+              }
+            }
+          }
+        }
+      ],
+      "known_defect": "Helper installs its response wrapper after sending",
+      "boundary": "actual_request_factory_with_explicit_synchronous_native_reply"
+    },
+    {
+      "id": "helper-malformed-mounted",
+      "purpose": "Malformed response ordering controls whether helper cleanup has occurred",
+      "phases": [
+        {
+          "id": "start",
+          "actions": [
+            {
+              "op": "helper_start",
+              "id": "a",
+              "url": "/helper",
+              "request_type": "helper-A",
+              "with_loading": true
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/helper",
+                  "request_type": "helper-A"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "malformed",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "helper-A",
+                "error_code": 0,
+                "data": "not-json"
+              }
+            }
+          ],
+          "expect": {
+            "error": {
+              "name": "SyntaxError"
+            },
+            "state": {
+              "helpers": {
+                "a": {
+                  "status": "pending",
+                  "loading": true,
+                  "value": {
+                    "$undefined": true
+                  },
+                  "error": null,
+                  "handler_restored": false
+                }
+              }
+            }
+          }
+        }
+      ],
+      "known_defect": "Promise remains pending after response parse throws",
+      "boundary": "actual_request_factory_after_real_mount"
+    },
+    {
+      "id": "helper-malformed-unmounted",
+      "purpose": "Malformed response ordering controls whether helper cleanup has occurred",
+      "phases": [
+        {
+          "id": "unmount",
+          "actions": [
+            {
+              "op": "unmount"
+            }
+          ],
+          "expect": {
+            "state": {
+              "mounted": false,
+              "host_handler_is_base": true
+            }
+          }
+        },
+        {
+          "id": "start",
+          "actions": [
+            {
+              "op": "helper_start",
+              "id": "a",
+              "url": "/helper",
+              "request_type": "helper-A",
+              "with_loading": true
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/helper",
+                  "request_type": "helper-A"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "malformed",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "helper-A",
+                "error_code": 0,
+                "data": "not-json"
+              }
+            }
+          ],
+          "expect": {
+            "error": {
+              "name": "SyntaxError"
+            },
+            "state": {
+              "helpers": {
+                "a": {
+                  "status": "pending",
+                  "loading": false,
+                  "value": {
+                    "$undefined": true
+                  },
+                  "error": null,
+                  "handler_restored": true
+                }
+              }
+            }
+          }
+        }
+      ],
+      "known_defect": "Promise remains pending after response parse throws",
+      "boundary": "actual_request_factory_after_real_unmount"
+    },
+    {
+      "id": "helper-empty-after-unmount",
+      "purpose": "Helper uses its own empty-data fallback once the main handler is unmounted",
+      "phases": [
+        {
+          "id": "unmount",
+          "actions": [
+            {
+              "op": "unmount"
+            }
+          ],
+          "expect": {}
+        },
+        {
+          "id": "start",
+          "actions": [
+            {
+              "op": "helper_start",
+              "id": "a",
+              "url": "/helper",
+              "request_type": "helper-A",
+              "with_loading": true
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/helper",
+                  "request_type": "helper-A"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "empty",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "helper-A",
+                "error_code": 0,
+                "data": ""
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "helpers": {
+                "a": {
+                  "status": "fulfilled",
+                  "loading": false,
+                  "value": {},
+                  "error": null,
+                  "handler_restored": true
+                }
+              }
+            }
+          }
+        }
+      ],
+      "boundary": "actual_request_factory_after_real_unmount"
+    },
+    {
+      "id": "helper-concurrent-in-order",
+      "purpose": "First completion restores the base handler and orphans the second pending request",
+      "phases": [
+        {
+          "id": "start",
+          "actions": [
+            {
+              "op": "helper_start",
+              "id": "a",
+              "url": "/helper",
+              "request_type": "helper-A",
+              "with_loading": true
+            },
+            {
+              "op": "helper_start",
+              "id": "b",
+              "url": "/helper",
+              "request_type": "helper-B",
+              "with_loading": true
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/helper",
+                  "request_type": "helper-A"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/helper",
+                  "request_type": "helper-B"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "first",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "helper-A",
+                "error_code": 0,
+                "data": "{\"ok\":true}"
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "helpers": {
+                "a": {
+                  "status": "fulfilled",
+                  "loading": false,
+                  "value": {
+                    "ok": true
+                  },
+                  "error": null,
+                  "handler_restored": true
+                },
+                "b": {
+                  "status": "pending",
+                  "loading": true,
+                  "value": {
+                    "$undefined": true
+                  },
+                  "error": null,
+                  "handler_restored": false
+                }
+              },
+              "host_handler_is_initial_mounted": true
+            }
+          }
+        },
+        {
+          "id": "second-lost",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "helper-B",
+                "error_code": 0,
+                "data": "{\"second\":true}"
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "helpers": {
+                "b": {
+                  "status": "pending",
+                  "loading": true,
+                  "value": {
+                    "$undefined": true
+                  },
+                  "error": null,
+                  "handler_restored": false
+                }
+              },
+              "host_handler_is_initial_mounted": true
+            }
+          }
+        }
+      ],
+      "known_defect": "Overlapping request wrappers lose the later handler",
+      "boundary": "actual_original_request_factory_with_two_actual_Vue_refs"
+    },
+    {
+      "id": "helper-concurrent-reverse",
+      "purpose": "Reverse response order restores each live wrapper in turn",
+      "phases": [
+        {
+          "id": "start",
+          "actions": [
+            {
+              "op": "helper_start",
+              "id": "a",
+              "url": "/helper",
+              "request_type": "helper-A",
+              "with_loading": true
+            },
+            {
+              "op": "helper_start",
+              "id": "b",
+              "url": "/helper",
+              "request_type": "helper-B",
+              "with_loading": true
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/helper",
+                  "request_type": "helper-A"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/helper",
+                  "request_type": "helper-B"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "second",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "helper-B",
+                "error_code": 0,
+                "data": "{\"second\":true}"
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "helpers": {
+                "a": {
+                  "status": "pending",
+                  "loading": true,
+                  "value": {
+                    "$undefined": true
+                  },
+                  "error": null,
+                  "handler_restored": false
+                },
+                "b": {
+                  "status": "fulfilled",
+                  "loading": false,
+                  "value": {
+                    "second": true
+                  },
+                  "error": null,
+                  "handler_restored": true
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "first",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "helper-A",
+                "error_code": 0,
+                "data": "{\"ok\":true}"
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "helpers": {
+                "a": {
+                  "status": "fulfilled",
+                  "loading": false,
+                  "value": {
+                    "ok": true
+                  },
+                  "error": null,
+                  "handler_restored": true
+                },
+                "b": {
+                  "status": "fulfilled",
+                  "loading": false,
+                  "value": {
+                    "second": true
+                  },
+                  "error": null,
+                  "handler_restored": false
+                }
+              }
+            }
+          }
+        }
+      ],
+      "boundary": "actual_original_request_factory_with_two_actual_Vue_refs"
+    },
+    {
+      "id": "helper-same-request-id",
+      "purpose": "Duplicate request types resolve both promises but leave an old wrapper installed",
+      "phases": [
+        {
+          "id": "start",
+          "actions": [
+            {
+              "op": "helper_start",
+              "id": "a",
+              "url": "/helper",
+              "request_type": "helper-A",
+              "with_loading": true
+            },
+            {
+              "op": "helper_start",
+              "id": "b",
+              "url": "/helper",
+              "request_type": "helper-A",
+              "with_loading": true
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/helper",
+                  "request_type": "helper-A"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/helper",
+                  "request_type": "helper-A"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "reply",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "helper-A",
+                "error_code": 0,
+                "data": "{\"ok\":true}"
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "helpers": {
+                "a": {
+                  "status": "fulfilled",
+                  "loading": false,
+                  "value": {
+                    "ok": true
+                  },
+                  "error": null,
+                  "handler_restored": false
+                },
+                "b": {
+                  "status": "fulfilled",
+                  "loading": false,
+                  "value": {
+                    "ok": true
+                  },
+                  "error": null,
+                  "handler_restored": true
+                }
+              },
+              "host_handler_is_initial_mounted": false
+            }
+          }
+        }
+      ],
+      "known_defect": "Completed duplicate request wrapper remains installed",
+      "boundary": "actual_original_request_factory_with_two_actual_Vue_refs"
+    },
+    {
+      "id": "unmount-discards-helper",
+      "purpose": "Real unmount discards a pending helper wrapper",
+      "phases": [
+        {
+          "id": "start",
+          "actions": [
+            {
+              "op": "helper_start",
+              "id": "a",
+              "url": "/helper",
+              "request_type": "helper-A",
+              "with_loading": true
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/helper",
+                  "request_type": "helper-A"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "unmount",
+          "actions": [
+            {
+              "op": "unmount"
+            }
+          ],
+          "expect": {
+            "state": {
+              "host_handler_is_base": true,
+              "helpers": {
+                "a": {
+                  "status": "pending",
+                  "loading": true,
+                  "value": {
+                    "$undefined": true
+                  },
+                  "error": null,
+                  "handler_restored": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "reply-lost",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_request_get",
+                "request_type": "helper-A",
+                "error_code": 0,
+                "data": "{\"ok\":true}"
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "helpers": {
+                "a": {
+                  "status": "pending",
+                  "loading": true,
+                  "value": {
+                    "$undefined": true
+                  },
+                  "error": null,
+                  "handler_restored": false
+                }
+              },
+              "host_handler_is_base": true
+            }
+          }
+        }
+      ],
+      "known_defect": "Pending helper callback is replaced at unmount",
+      "boundary": "actual_original_request_factory_and_real_unmount"
+    },
+    {
+      "id": "translation-english",
+      "purpose": "Original translator applies query/storage/fallback to explicit valid tid inputs",
+      "phases": [
+        {
+          "id": "translate",
+          "actions": [
+            {
+              "op": "fixture",
+              "name": "translation-probes"
+            },
+            {
+              "op": "global",
+              "name": "TranslatePageMyPoint",
+              "args": []
+            }
+          ],
+          "expect": {
+            "state": {
+              "lang_storage": "en"
+            },
+            "dom": [
+              {
+                "selector": "#probe-points",
+                "text": "My Points"
+              },
+              {
+                "selector": "#probe-ai",
+                "text": "AI model generation"
+              },
+              {
+                "selector": "#probe-unknown",
+                "text": "Keep this text"
+              },
+              {
+                "selector": "#probe-no-tid",
+                "text": "No translation id"
+              }
+            ]
+          }
+        }
+      ],
+      "query": "lang=en",
+      "storage": {},
+      "boundary": "actual_mounted_page_plus_explicit_translation_probe_DOM"
+    },
+    {
+      "id": "translation-chinese",
+      "purpose": "Original translator applies query/storage/fallback to explicit valid tid inputs",
+      "phases": [
+        {
+          "id": "translate",
+          "actions": [
+            {
+              "op": "fixture",
+              "name": "translation-probes"
+            },
+            {
+              "op": "global",
+              "name": "TranslatePageMyPoint",
+              "args": []
+            }
+          ],
+          "expect": {
+            "state": {
+              "lang_storage": "zh_CN"
+            },
+            "dom": [
+              {
+                "selector": "#probe-points",
+                "text": "我的积分"
+              },
+              {
+                "selector": "#probe-ai",
+                "text": "AI模型生成"
+              },
+              {
+                "selector": "#probe-unknown",
+                "text": "Keep this text"
+              },
+              {
+                "selector": "#probe-no-tid",
+                "text": "No translation id"
+              }
+            ]
+          }
+        }
+      ],
+      "query": "lang=zh_CN",
+      "storage": {},
+      "boundary": "actual_mounted_page_plus_explicit_translation_probe_DOM"
+    },
+    {
+      "id": "translation-unsupported",
+      "purpose": "Original translator applies query/storage/fallback to explicit valid tid inputs",
+      "phases": [
+        {
+          "id": "translate",
+          "actions": [
+            {
+              "op": "fixture",
+              "name": "translation-probes"
+            },
+            {
+              "op": "global",
+              "name": "TranslatePageMyPoint",
+              "args": []
+            }
+          ],
+          "expect": {
+            "state": {
+              "lang_storage": "not_a_locale"
+            },
+            "dom": [
+              {
+                "selector": "#probe-points",
+                "text": "My Points"
+              },
+              {
+                "selector": "#probe-ai",
+                "text": "AI model generation"
+              },
+              {
+                "selector": "#probe-unknown",
+                "text": "Keep this text"
+              },
+              {
+                "selector": "#probe-no-tid",
+                "text": "No translation id"
+              }
+            ]
+          }
+        }
+      ],
+      "query": "lang=not_a_locale",
+      "storage": {},
+      "boundary": "actual_mounted_page_plus_explicit_translation_probe_DOM"
+    },
+    {
+      "id": "translation-stored",
+      "purpose": "Original translator applies query/storage/fallback to explicit valid tid inputs",
+      "phases": [
+        {
+          "id": "translate",
+          "actions": [
+            {
+              "op": "fixture",
+              "name": "translation-probes"
+            },
+            {
+              "op": "global",
+              "name": "TranslatePageMyPoint",
+              "args": []
+            }
+          ],
+          "expect": {
+            "state": {
+              "lang_storage": "zh_CN"
+            },
+            "dom": [
+              {
+                "selector": "#probe-points",
+                "text": "我的积分"
+              },
+              {
+                "selector": "#probe-ai",
+                "text": "AI模型生成"
+              },
+              {
+                "selector": "#probe-unknown",
+                "text": "Keep this text"
+              },
+              {
+                "selector": "#probe-no-tid",
+                "text": "No translation id"
+              }
+            ]
+          }
+        }
+      ],
+      "query": "",
+      "storage": {
+        "BambuWebLang": "zh_CN"
+      },
+      "boundary": "actual_mounted_page_plus_explicit_translation_probe_DOM"
+    },
+    {
+      "id": "translation-absent",
+      "purpose": "Original translator applies query/storage/fallback to explicit valid tid inputs",
+      "phases": [
+        {
+          "id": "translate",
+          "actions": [
+            {
+              "op": "fixture",
+              "name": "translation-probes"
+            },
+            {
+              "op": "global",
+              "name": "TranslatePageMyPoint",
+              "args": []
+            }
+          ],
+          "expect": {
+            "state": {
+              "lang_storage": null
+            },
+            "dom": [
+              {
+                "selector": "#probe-points",
+                "text": "My Points"
+              },
+              {
+                "selector": "#probe-ai",
+                "text": "AI model generation"
+              },
+              {
+                "selector": "#probe-unknown",
+                "text": "Keep this text"
+              },
+              {
+                "selector": "#probe-no-tid",
+                "text": "No translation id"
+              }
+            ]
+          }
+        }
+      ],
+      "query": "",
+      "storage": {},
+      "boundary": "actual_mounted_page_plus_explicit_translation_probe_DOM"
+    },
+    {
+      "id": "api-locale-plain-en",
+      "purpose": "Actual points-event API language map is distinct from translation fallback",
+      "phases": [
+        {
+          "id": "event",
+          "actions": [
+            {
+              "op": "global",
+              "name": "GotoMenu",
+              "args": [
+                "my_point"
+              ]
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/channels?language=undefined",
+                  "request_type": "get_channel_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/benefits?language=undefined",
+                  "request_type": "get_benefits_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/points_details?language=undefined&types=all&currentPage=1&pageSize=10",
+                  "request_type": "get_points_list_1700000000000"
+                }
+              }
+            ],
+            "point_events": 1,
+            "state": {
+              "app": {
+                "page_lang": {
+                  "$undefined": true
+                }
+              }
+            }
+          }
+        }
+      ],
+      "query": "lang=en",
+      "behavior_note": "Current API language-map values; remote API acceptance is untested"
+    },
+    {
+      "id": "api-locale-lithuanian-map",
+      "purpose": "Actual points-event API language map is distinct from translation fallback",
+      "phases": [
+        {
+          "id": "event",
+          "actions": [
+            {
+              "op": "global",
+              "name": "GotoMenu",
+              "args": [
+                "my_point"
+              ]
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/channels?language=it",
+                  "request_type": "get_channel_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/benefits?language=it",
+                  "request_type": "get_benefits_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/points_details?language=it&types=all&currentPage=1&pageSize=10",
+                  "request_type": "get_points_list_1700000000000"
+                }
+              }
+            ],
+            "point_events": 1,
+            "state": {
+              "app": {
+                "page_lang": "it"
+              }
+            }
+          }
+        }
+      ],
+      "query": "lang=lt_LT",
+      "behavior_note": "Current API language-map values; remote API acceptance is untested"
+    },
+    {
+      "id": "api-locale-unknown-map",
+      "purpose": "Actual points-event API language map is distinct from translation fallback",
+      "phases": [
+        {
+          "id": "event",
+          "actions": [
+            {
+              "op": "global",
+              "name": "GotoMenu",
+              "args": [
+                "my_point"
+              ]
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/channels?language=undefined",
+                  "request_type": "get_channel_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/benefits?language=undefined",
+                  "request_type": "get_benefits_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/points_details?language=undefined&types=all&currentPage=1&pageSize=10",
+                  "request_type": "get_points_list_1700000000000"
+                }
+              }
+            ],
+            "point_events": 1,
+            "state": {
+              "app": {
+                "page_lang": {
+                  "$undefined": true
+                }
+              }
+            }
+          }
+        }
+      ],
+      "query": "lang=not_a_locale",
+      "behavior_note": "Current API language-map values; remote API acceptance is untested"
+    },
+    {
+      "id": "missing-query-mounted-login",
+      "purpose": "Actual login dispatches the points event without a query: API fallback runs while null I18n locale breaks rendering",
+      "phases": [
+        {
+          "id": "login",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "studio_userlogin",
+                "data": {
+                  "name": "Alice",
+                  "avatar": "default.jpg",
+                  "email": "alice@example.test",
+                  "show_user_points": true
+                }
+              }
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/channels?language=en",
+                  "request_type": "get_channel_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=alice@example.test",
+                  "request_type": "get_site_url_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/benefits?language=en",
+                  "request_type": "get_benefits_list_1700000000000"
+                }
+              },
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/points_details?language=en&types=all&currentPage=1&pageSize=10",
+                  "request_type": "get_points_list_1700000000000"
+                }
+              }
+            ],
+            "point_events": 1,
+            "state": {
+              "app": {
+                "user_name": "Alice",
+                "user_email": "alice@example.test",
+                "show_user_points": true,
+                "page_lang": "en",
+                "table_loading": true,
+                "loading_total_point": false,
+                "loading_channel_list": false,
+                "loading_site_url": false,
+                "loading_benefits_list": false,
+                "loading_points_list": false
+              },
+              "selected_menus": [],
+              "lang_storage": null,
+              "mounted": true
+            },
+            "diagnostics": {
+              "errors": 1,
+              "warnings": 0
+            },
+            "diagnostic_entries": [
+              {
+                "type": "error",
+                "values": [
+                  {
+                    "name": "Error",
+                    "message": "23"
+                  }
+                ]
+              }
+            ],
+            "dom": [
+              {
+                "selector": ".point_content",
+                "count": 1
+              },
+              {
+                "selector": ".BtnItem",
+                "count": 0
+              },
+              {
+                "selector": "#UserName",
+                "count": 0,
+                "text": null
+              },
+              {
+                "selector": "#my_point",
+                "count": 0
+              }
+            ],
+            "expressions": {
+              "i18n.global.locale.value": null
+            }
+          },
+          "controls": {
+            "default_i18n_locale": {
+              "messages": [
+                {
+                  "sequence_id": 1700000000,
+                  "command": "send_network_request_get",
+                  "data": {
+                    "url": "/api/v2/external/shop-center/apps/user_points",
+                    "request_type": "get_total_point_1700000000000"
+                  }
+                },
+                {
+                  "sequence_id": 1700000000,
+                  "command": "send_network_request_get",
+                  "data": {
+                    "url": "/api/v2/external/shop-center/apps/channels?language=en",
+                    "request_type": "get_channel_list_1700000000000"
+                  }
+                },
+                {
+                  "sequence_id": 1700000000,
+                  "command": "send_network_request_get",
+                  "data": {
+                    "url": "/api/v2/external/shop-center/apps/multi_info?client_type=slicer&email=alice@example.test",
+                    "request_type": "get_site_url_1700000000000"
+                  }
+                },
+                {
+                  "sequence_id": 1700000000,
+                  "command": "send_network_request_get",
+                  "data": {
+                    "url": "/api/v2/external/shop-center/apps/benefits?language=en",
+                    "request_type": "get_benefits_list_1700000000000"
+                  }
+                },
+                {
+                  "sequence_id": 1700000000,
+                  "command": "send_network_request_get",
+                  "data": {
+                    "url": "/api/v2/external/shop-center/apps/points_details?language=en&types=all&currentPage=1&pageSize=10",
+                    "request_type": "get_points_list_1700000000000"
+                  }
+                }
+              ],
+              "point_events": 1,
+              "diagnostic_entries": [],
+              "state": {
+                "app": {
+                  "user_name": "Alice",
+                  "user_email": "alice@example.test",
+                  "show_user_points": true,
+                  "page_lang": "en",
+                  "table_loading": true,
+                  "loading_total_point": false,
+                  "loading_channel_list": false,
+                  "loading_site_url": false,
+                  "loading_benefits_list": false,
+                  "loading_points_list": false
+                },
+                "selected_menus": [
+                  "recent"
+                ],
+                "lang_storage": null,
+                "mounted": true
+              },
+              "dom": [
+                {
+                  "selector": ".point_content",
+                  "count": 1
+                },
+                {
+                  "selector": ".BtnItem",
+                  "count": 2
+                },
+                {
+                  "selector": "#UserName",
+                  "count": 1,
+                  "text": "Alice"
+                },
+                {
+                  "selector": "#my_point",
+                  "count": 1
+                }
+              ],
+              "expressions": {
+                "i18n.global.locale.value": "en"
+              }
+            }
+          }
+        }
+      ],
+      "query": "",
+      "known_defect": "Null locale produces the original Vue-I18n Error 23 and Vue replaces the rendered application subtree"
+    },
+    {
+      "id": "legacy-staff-rendering",
+      "purpose": "Original staff renderer and real Swiper use an explicit legacy DOM fixture",
+      "phases": [
+        {
+          "id": "fixture",
+          "actions": [
+            {
+              "op": "fixture",
+              "name": "legacy-panels"
+            }
+          ],
+          "expect": {}
+        },
+        {
+          "id": "empty",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "modelmall_model_advise_get",
+                "hits": []
+              }
+            }
+          ],
+          "expect": {
+            "dom": [
+              {
+                "selector": "#HotModelList",
+                "html": ""
+              },
+              {
+                "selector": "#HotModelArea",
+                "style": {
+                  "name": "display",
+                  "value": "none"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "model",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "modelmall_model_advise_get",
+                "hits": [
+                  {
+                    "design": {
+                      "id": 42,
+                      "title": "Fixture model",
+                      "cover": "https://images.example.test/model.png",
+                      "designCreator": {
+                        "name": "Fixture creator",
+                        "avatar": "https://images.example.test/creator.png"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "op": "remember_expression",
+              "id": "staff",
+              "expression": "StaffPickSwiper"
+            }
+          ],
+          "expect": {
+            "dom": [
+              {
+                "selector": ".HotModelPiece",
+                "count": 1
+              },
+              {
+                "selector": ".HotModel_NameText",
+                "text": "Fixture model",
+                "attribute": {
+                  "name": "title",
+                  "value": null
+                }
+              },
+              {
+                "selector": ".HotModel_PrevImg",
+                "attribute": {
+                  "name": "src",
+                  "value": "https://images.example.test/model.png?image_process=resize,w_200/format,webp"
+                }
+              }
+            ],
+            "expressions": {
+              "StaffPickSwiper !== null": true
+            }
+          }
+        },
+        {
+          "id": "same",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "modelmall_model_advise_get",
+                "hits": [
+                  {
+                    "design": {
+                      "id": 42,
+                      "title": "Fixture model",
+                      "cover": "https://images.example.test/model.png",
+                      "designCreator": {
+                        "name": "Fixture creator",
+                        "avatar": "https://images.example.test/creator.png"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "reference_identity": {
+                "staff": true
+              }
+            },
+            "dom": [
+              {
+                "selector": ".HotModelPiece",
+                "count": 1
+              },
+              {
+                "selector": ".HotModel_NameText",
+                "text": "Fixture model"
+              }
+            ]
+          }
+        },
+        {
+          "id": "replace",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "modelmall_model_advise_get",
+                "hits": [
+                  {
+                    "design": {
+                      "id": 43,
+                      "title": "Second model",
+                      "cover": "https://images.example.test/second.png",
+                      "designCreator": {
+                        "name": "Another creator",
+                        "avatar": "https://images.example.test/another.png"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "expect": {
+            "state": {
+              "reference_identity": {
+                "staff": false
+              }
+            },
+            "dom": [
+              {
+                "selector": ".HotModelPiece",
+                "count": 1
+              },
+              {
+                "selector": ".HotModel_NameText",
+                "text": "Second model",
+                "attribute": {
+                  "name": "title",
+                  "value": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "open",
+          "actions": [
+            {
+              "op": "click",
+              "selector": ".HotModelPiece",
+              "original_attribute": true
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "modelmall_model_open",
+                "data": {
+                  "id": 43
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "clear",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "modelmall_model_advise_get",
+                "hits": []
+              }
+            }
+          ],
+          "expect": {
+            "dom": [
+              {
+                "selector": ".HotModelPiece",
+                "count": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "malformed",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "modelmall_model_advise_get",
+                "hits": [
+                  {}
+                ]
+              }
+            }
+          ],
+          "expect": {
+            "error": {
+              "name": "TypeError",
+              "includes": "id"
+            }
+          }
+        }
+      ],
+      "boundary": "actual_original_renderer_and_Swiper_with_explicit_legacy_DOM"
+    },
+    {
+      "id": "legacy-host-dispatch",
+      "purpose": "Legacy host branches manipulate explicit absent-from-current-page collaborators",
+      "phases": [
+        {
+          "id": "fixture",
+          "actions": [
+            {
+              "op": "fixture",
+              "name": "legacy-panels"
+            }
+          ],
+          "expect": {}
+        },
+        {
+          "id": "show",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_plugin_installtip",
+                "show": "1"
+              }
+            }
+          ],
+          "expect": {
+            "dom": [
+              {
+                "selector": "#NoPluginTip",
+                "style": {
+                  "name": "display",
+                  "value": "flex"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "hide",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "network_plugin_installtip",
+                "show": 0
+              }
+            }
+          ],
+          "expect": {
+            "dom": [
+              {
+                "selector": "#NoPluginTip",
+                "style": {
+                  "name": "display",
+                  "value": "none"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "mall",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "studio_set_mallurl",
+                "data": {
+                  "url": "https://mall.example.test"
+                }
+              }
+            }
+          ],
+          "expect": {
+            "dom": [
+              {
+                "selector": "#MallWeb",
+                "attribute": {
+                  "name": "src",
+                  "value": "https://mall.example.test"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "recent-empty",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "get_recent_projects",
+                "response": []
+              }
+            }
+          ],
+          "expect": {
+            "dom": [
+              {
+                "selector": "#FileList",
+                "html": ""
+              },
+              {
+                "selector": "#RecentClearAllBtn",
+                "style": {
+                  "name": "display",
+                  "value": "none"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "update-points",
+          "actions": [
+            {
+              "op": "host",
+              "message": {
+                "command": "update_user_points"
+              }
+            }
+          ],
+          "expect": {
+            "messages": [
+              {
+                "sequence_id": 1700000000,
+                "command": "send_network_request_get",
+                "data": {
+                  "url": "/api/v2/external/shop-center/apps/user_points",
+                  "request_type": "get_total_point_1700000000000"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "boundary": "actual_mounted_page_plus_explicit_legacy_DOM"
+    }
+  ]
+}

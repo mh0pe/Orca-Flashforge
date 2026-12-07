@@ -1,0 +1,853 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/web_provenance/guide_oracle",
+  "additional_control_reviewer": "/root/web_provenance/guide_oracle/homepage_controls",
+  "reviewed_at_utc": "2026-12-05T07:34:46.605478+00:00",
+  "status": "passed_as_finite_characterization_with_explicit_limits",
+  "execution_blockers_found": [],
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "content_reference": "70931e5321fa66966a5bfb251efca0e82307d427",
+  "artifact_root": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/homepage-characterization",
+  "method": {
+    "new_application_or_mounted_execution": false,
+    "remote_operations": false,
+    "source_fixture_or_existing_artifact_edits": false,
+    "review_operations": [
+      "Read frozen source, harness, runtime, cases, source variants and retained results.",
+      "Recompute SHA256 and Git blob hashes; compare the three custom source snapshots with git show at the frozen commit.",
+      "Compare all original assertion expected/actual values with type-sensitive JSON equality, preserving tagged undefined and NaN.",
+      "Match recorded phases and action inputs to frozen cases; parse every original raw native message and compare its decoded envelope.",
+      "Reconstruct every mutant and control from complete original source bytes and exact declared replacements.",
+      "Bind mutant evaluated-source entries to reconstructed JS or complete HTML plus inline script bytes; recompute each mutant assertion failure and its recorded exit status.",
+      "Second independent reviewer checks three repairs, six finite comparisons, same concrete inputs and selected rendered DOM observations."
+    ],
+    "not_repeated": [
+      "The complete 1428-artifact inventory and raw AST/V8 joins are assigned to root.",
+      "No browser/native integration, geometry, real external request or TurboLean proof was executed by this review."
+    ]
+  },
+  "independently_recomputed": {
+    "fixture_hashes": 14,
+    "source_byte_and_blob_bindings": 24,
+    "custom_sources_compared_to_frozen_git": 3,
+    "cases": 50,
+    "phases": 131,
+    "actions": 177,
+    "assertions": 1992,
+    "assertion_categories": {
+      "integrity": 481,
+      "behavior": 1511
+    },
+    "assertion_failures": 0,
+    "raw_native_message_envelopes": 314,
+    "known_defect_case_labels": 18,
+    "mutants_rejected": 13,
+    "controls_passed": 3,
+    "declared_finite_comparisons": 6
+  },
+  "recorded_runtime": {
+    "node": "v24.22.3",
+    "v8": "13.6.233.17-node.63",
+    "dom_implementation": "jsdom 26.1.0",
+    "real_vue_mount_update_unmount": true,
+    "modeled_Vue_or_computed_behavior": false,
+    "note": "Runtime identity and parser/V8 provenance remain bound in RESULT.json and are independently audited by root."
+  },
+  "original_expected_error_phases": [
+    {
+      "case": "wrapper-native-failure",
+      "phase": "throw",
+      "error": {
+        "name": "Error",
+        "message": "homepage native boundary failed: common_openurl"
+      },
+      "flush_error": null
+    },
+    {
+      "case": "missing-native",
+      "phase": "missing",
+      "error": {
+        "name": "TypeError",
+        "message": "Cannot read properties of undefined (reading 'postMessage')"
+      },
+      "flush_error": null
+    },
+    {
+      "case": "wrapper-serialization",
+      "phase": "cyclic",
+      "error": {
+        "name": "TypeError",
+        "message": "Converting circular structure to JSON\n    --> starting at object with constructor 'Object'\n    --- property 'self' closes the circle"
+      },
+      "flush_error": null
+    },
+    {
+      "case": "malformed-host",
+      "phase": "missing-login-data",
+      "error": {
+        "name": "TypeError",
+        "message": "Cannot read properties of undefined (reading 'avatar')"
+      },
+      "flush_error": null
+    },
+    {
+      "case": "malformed-host",
+      "phase": "null",
+      "error": {
+        "name": "TypeError",
+        "message": "Cannot read properties of null (reading 'command')"
+      },
+      "flush_error": null
+    },
+    {
+      "case": "unmatched-malformed-response",
+      "phase": "malformed-unmatched",
+      "error": {
+        "name": "SyntaxError",
+        "message": "Unexpected token 'o', \"not-json\" is not valid JSON"
+      },
+      "flush_error": null
+    },
+    {
+      "case": "queue-failure-track_shopify_click",
+      "phase": "failure",
+      "error": {
+        "name": "Error",
+        "message": "homepage native boundary failed: track_shopify_click"
+      },
+      "flush_error": null
+    },
+    {
+      "case": "queue-failure-common_openurl",
+      "phase": "failure",
+      "error": {
+        "name": "Error",
+        "message": "homepage native boundary failed: common_openurl"
+      },
+      "flush_error": null
+    },
+    {
+      "case": "helper-malformed-mounted",
+      "phase": "malformed",
+      "error": {
+        "name": "SyntaxError",
+        "message": "Unexpected token 'o', \"not-json\" is not valid JSON"
+      },
+      "flush_error": null
+    },
+    {
+      "case": "helper-malformed-unmounted",
+      "phase": "malformed",
+      "error": {
+        "name": "SyntaxError",
+        "message": "Unexpected token 'o', \"not-json\" is not valid JSON"
+      },
+      "flush_error": null
+    },
+    {
+      "case": "legacy-staff-rendering",
+      "phase": "malformed",
+      "error": {
+        "name": "TypeError",
+        "message": "Cannot read properties of undefined (reading 'id')"
+      },
+      "flush_error": null
+    }
+  ],
+  "original_expected_console_error_phases": [
+    {
+      "case": "helper-native-failure",
+      "phase": "reject",
+      "diagnostics": [
+        {
+          "type": "error",
+          "values": [
+            "Request failed:",
+            {
+              "name": "Error",
+              "message": "homepage native boundary failed: send_network_request_get"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "missing-query-mounted-login",
+      "phase": "login",
+      "diagnostics": [
+        {
+          "type": "error",
+          "values": [
+            {
+              "name": "Error",
+              "message": "23"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "original_expected_unhandled_rejections": [
+    {
+      "case_id": "history-send-failure",
+      "phase": "failure",
+      "name": "Error",
+      "message": "homepage native boundary failed: send_network_request_get"
+    }
+  ],
+  "semantic_findings": [
+    {
+      "topic": "Helper response ordering and cleanup",
+      "cases": [
+        "helper-success",
+        "helper-failure-no-ref",
+        "helper-native-failure",
+        "helper-synchronous-response",
+        "helper-malformed-mounted",
+        "helper-malformed-unmounted",
+        "helper-empty-after-unmount"
+      ],
+      "finding": "Original handler runs first. Synchronous reply during SendNetworkRequestGet arrives before wrapper installation and does not settle the helper. Mounted malformed JSON throws before helper cleanup; after unmount the helper cleans up then its own parse throws, leaving the promise pending. Native send failure is caught, disables loading and rejects with its declared console error. These are source behavior characterizations."
+    },
+    {
+      "topic": "Helper concurrency",
+      "cases": [
+        "helper-concurrent-in-order",
+        "helper-concurrent-reverse",
+        "helper-same-request-id",
+        "unmount-discards-helper"
+      ],
+      "finding": "A-before-B response order restores the mounted handler and strands B; B-before-A allows both to settle; equal IDs settle both but leave a completed wrapper installed. Actual unmount restores the base handler and strands a pending helper. handler_restored measures identity against each helper captured handler, not general absence of leaked wrappers."
+    },
+    {
+      "topic": "Response parsing and history state",
+      "cases": [
+        "mounted-response-success",
+        "response-errors",
+        "null-responses",
+        "unmatched-malformed-response",
+        "stale-and-duplicate-response",
+        "pagination-retains-page",
+        "history-send-failure"
+      ],
+      "finding": "Success data parses before request-ID matching; unmatched malformed JSON therefore throws. String error_code 0 does not pass the numeric comparison. Error objects produce undefined total points and NaN history total. Null responses use the actual nullish/default branches. Latest total request accepts current and repeated-current responses. Tab and page-size changes preserve page 3. History send failure leaves loading true and emits the sole intentionally recorded unhandled rejection."
+    },
+    {
+      "topic": "Request IDs, FIFO URLs and native failures",
+      "cases": [
+        "queue-out-of-order",
+        "queue-error-token",
+        "queue-missing-token",
+        "queue-failure-track_shopify_click",
+        "queue-failure-common_openurl",
+        "site-clock-mismatch"
+      ],
+      "finding": "Site response removes the matching pending ID but consumes the first queued URL, pairing token-B with URL-A for reversed replies. Missing/error token still opens /account/login/multipass/undefined. Tracking precedes navigation. A failure in either native effect removes the ID but preserves the URL. Adjacent Date.now reads can store T and emit T+1."
+    },
+    {
+      "topic": "Login, avatar, logout and lifecycle",
+      "cases": [
+        "login-and-menus",
+        "avatar-and-text",
+        "hidden-points-refresh",
+        "logout-retains-pending-state",
+        "unmount-listener"
+      ],
+      "finding": "Default avatar retains the previous image. Actual login updates state before queued refresh requests use it. Refresh can occur without visible points menu. Logout clears name/feature flag but retains email, points, pending IDs and URL queue; a later reply can still navigate. Unmount restores base postMessage but leaves the refresh listener active, so its later event still emits five requests."
+    },
+    {
+      "topic": "Mounted UI versus synthetic fixtures",
+      "cases": [
+        "benefits-dom-actions",
+        "channels-dom-actions",
+        "mounted-response-success",
+        "legacy-staff-rendering",
+        "legacy-host-dispatch",
+        "translation-english",
+        "translation-chinese",
+        "translation-unsupported",
+        "translation-stored",
+        "translation-absent"
+      ],
+      "finding": "Real Vue listeners receive actual DOM clicks for benefits/channels/tab; real Element Plus table renders the asserted rows. Invalid benefit is inert while invalid non-referral channel still queues navigation. Legacy staff/mall/plugin and translation probes use explicitly injected small DOM fixtures absent from the current HTML. Staff uses real Swiper and instance identity. Its dynamic inline click attribute is explicitly delivered by the harness."
+    },
+    {
+      "topic": "Locale distinctions",
+      "cases": [
+        "translation-unsupported",
+        "api-locale-plain-en",
+        "api-locale-lithuanian-map",
+        "api-locale-unknown-map",
+        "missing-query-mounted-login"
+      ],
+      "finding": "Translation helper unknown locale falls back to English, but API mapping yields undefined for plain en and unknown locale, and it for lt_LT. Missing query gives English API URLs while assigning null to I18n; the retained run emits exactly Error 23 and loses the measured descendants. These distinct paths are not conflated."
+    }
+  ],
+  "mutants": [
+    {
+      "name": "wrong_image_command",
+      "start_byte": 12776,
+      "modified_sha256": "d4523d4391817941dddecc8279416fb6f50c0fddf1ece548f1bf98b595e5108b",
+      "assertion_failures": 1,
+      "failed_assertion_ids": [
+        "initial-and-wrappers/commands/native-events"
+      ],
+      "semantic_reason": "The command is image_generate_wrong instead of image_generate_3d.",
+      "exact_declared_complete_source_change": true,
+      "recorded_evaluated_source_match": true,
+      "original_expectations_and_inputs_preserved": true,
+      "execution_errors": []
+    },
+    {
+      "name": "nested_open_url",
+      "start_byte": 13042,
+      "modified_sha256": "f1f4f6884cd60f890d9ab33548ee955bf6b678b7a857db2efc034e78842713c2",
+      "assertion_failures": 1,
+      "failed_assertion_ids": [
+        "initial-and-wrappers/commands/native-events"
+      ],
+      "semantic_reason": "The URL moves from the required top-level url field into data.url.",
+      "exact_declared_complete_source_change": true,
+      "recorded_evaluated_source_match": true,
+      "original_expectations_and_inputs_preserved": true,
+      "execution_errors": []
+    },
+    {
+      "name": "missing_login_refresh_event",
+      "start_byte": 4455,
+      "modified_sha256": "e896e951e1628839b37525edbd638ec4b654f4f8d6a646fd7a4d9ecf51f9cbf6",
+      "assertion_failures": 6,
+      "failed_assertion_ids": [
+        "avatar-and-text/new/native-events",
+        "avatar-and-text/new/point-events",
+        "avatar-and-text/same/native-events",
+        "avatar-and-text/same/point-events",
+        "avatar-and-text/sentinel/native-events",
+        "avatar-and-text/sentinel/point-events"
+      ],
+      "semantic_reason": "New, repeated and default-avatar login calls omit the refresh event and all five resulting requests.",
+      "exact_declared_complete_source_change": true,
+      "recorded_evaluated_source_match": true,
+      "original_expectations_and_inputs_preserved": true,
+      "execution_errors": []
+    },
+    {
+      "name": "missing_menu_refresh_event",
+      "start_byte": 3988,
+      "modified_sha256": "01d7b8953f867684feae155216de264aab1b9c5e6d852d46f1b63d5bb2818b9e",
+      "assertion_failures": 2,
+      "failed_assertion_ids": [
+        "hidden-points-refresh/missing-menu-event/native-events",
+        "hidden-points-refresh/missing-menu-event/point-events"
+      ],
+      "semantic_reason": "GotoMenu(my_point) omits the refresh event and five requests even when its menu element is absent.",
+      "exact_declared_complete_source_change": true,
+      "recorded_evaluated_source_match": true,
+      "original_expectations_and_inputs_preserved": true,
+      "execution_errors": []
+    },
+    {
+      "name": "default_avatar_overwrite",
+      "start_byte": 4300,
+      "modified_sha256": "fa4cd3a5e56b549a1bd8a0abb3e061098e5dabcbd030efcb22bcc68a2fc4fc34",
+      "assertion_failures": 1,
+      "failed_assertion_ids": [
+        "avatar-and-text/sentinel/dom/0/attribute"
+      ],
+      "semantic_reason": "The default.jpg sentinel replaces the previously recorded avatar instead of preserving it.",
+      "exact_declared_complete_source_change": true,
+      "recorded_evaluated_source_match": true,
+      "original_expectations_and_inputs_preserved": true,
+      "execution_errors": []
+    },
+    {
+      "name": "reintroduced_staff_title",
+      "start_byte": 12225,
+      "modified_sha256": "d7a3335df3f762461be1865f5653115dfb616f05bfbcc56b6b28915a6579c727",
+      "assertion_failures": 2,
+      "failed_assertion_ids": [
+        "legacy-staff-rendering/model/dom/1/attribute",
+        "legacy-staff-rendering/replace/dom/1/attribute"
+      ],
+      "semantic_reason": "Rendered original staff items gain title attributes that the frozen fork removed.",
+      "exact_declared_complete_source_change": true,
+      "recorded_evaluated_source_match": true,
+      "original_expectations_and_inputs_preserved": true,
+      "execution_errors": []
+    },
+    {
+      "name": "duplicate_staff_reinitialized",
+      "start_byte": 3509,
+      "modified_sha256": "c61f5bd041c02c4e640828d6ed63935b8fe544bfb45e627fb5cb1a6ee56aace8",
+      "assertion_failures": 1,
+      "failed_assertion_ids": [
+        "legacy-staff-rendering/same/state/reference_identity/staff"
+      ],
+      "semantic_reason": "The real Swiper instance identity changes on an identical repeated staff payload.",
+      "exact_declared_complete_source_change": true,
+      "recorded_evaluated_source_match": true,
+      "original_expectations_and_inputs_preserved": true,
+      "execution_errors": []
+    },
+    {
+      "name": "inverted_total_response_match",
+      "start_byte": 27098,
+      "modified_sha256": "858ba6abd6ee7f8bd11f1ebe42197c8bcca46b3955cc7d7ece7d66c417275c47",
+      "assertion_failures": 3,
+      "failed_assertion_ids": [
+        "stale-and-duplicate-response/stale/state/app/user_points",
+        "stale-and-duplicate-response/current/state/app/user_points",
+        "stale-and-duplicate-response/duplicate/state/app/user_points"
+      ],
+      "semantic_reason": "A stale response changes points to 3, while current and duplicate-current replies no longer update them to 11 and 12.",
+      "exact_declared_complete_source_change": true,
+      "recorded_evaluated_source_match": true,
+      "original_expectations_and_inputs_preserved": true,
+      "execution_errors": []
+    },
+    {
+      "name": "history_loading_not_cleared",
+      "start_byte": 28508,
+      "modified_sha256": "2db1211ff8273b03e32cbeb8a570e635e5a60144d7162001ebfce2c9673d8904",
+      "assertion_failures": 1,
+      "failed_assertion_ids": [
+        "mounted-response-success/responses/state/app/table_loading"
+      ],
+      "semantic_reason": "Successful history response leaves table_loading true.",
+      "exact_declared_complete_source_change": true,
+      "recorded_evaluated_source_match": true,
+      "original_expectations_and_inputs_preserved": true,
+      "execution_errors": []
+    },
+    {
+      "name": "helper_handler_not_restored",
+      "start_byte": 22173,
+      "modified_sha256": "22f4ccf24d17258cb14dd4d74d6b352ab99f7a320b172a56e516d9bbcbd33fce",
+      "assertion_failures": 2,
+      "failed_assertion_ids": [
+        "helper-success/success/state/helpers/a/handler_restored",
+        "helper-success/success/state/host_handler_is_initial_mounted"
+      ],
+      "semantic_reason": "Successful helper reply leaves the helper wrapper installed; both handler identity assertions fail.",
+      "exact_declared_complete_source_change": true,
+      "recorded_evaluated_source_match": true,
+      "original_expectations_and_inputs_preserved": true,
+      "execution_errors": []
+    },
+    {
+      "name": "invalid_benefit_enabled",
+      "start_byte": 29552,
+      "modified_sha256": "1425de8bded97b2e37c2976513a7ea3104f90af304a087ac9f72b30fa4ba8af7",
+      "assertion_failures": 5,
+      "failed_assertion_ids": [
+        "benefits-dom-actions/invalid/native-events",
+        "benefits-dom-actions/invalid/state/app/has_open_site_url",
+        "benefits-dom-actions/unknown/state/app/has_open_site_url",
+        "benefits-dom-actions/product/state/app/has_open_site_url",
+        "benefits-dom-actions/product/state/app/request_type_site_url"
+      ],
+      "semantic_reason": "Clicking an invalid benefit emits an extra site request and pollutes the FIFO URL and pending-ID arrays.",
+      "exact_declared_complete_source_change": true,
+      "recorded_evaluated_source_match": true,
+      "original_expectations_and_inputs_preserved": true,
+      "execution_errors": []
+    },
+    {
+      "name": "navigation_before_tracking",
+      "start_byte": 27871,
+      "modified_sha256": "34a679fceacadb4ea90457ad510d2570873b4ac0385ce484c0d593589db6586f",
+      "assertion_failures": 1,
+      "failed_assertion_ids": [
+        "queue-error-token/token/native-events"
+      ],
+      "semantic_reason": "Recorded navigation precedes tracking, reversing the original ordered native effects.",
+      "exact_declared_complete_source_change": true,
+      "recorded_evaluated_source_match": true,
+      "original_expectations_and_inputs_preserved": true,
+      "execution_errors": []
+    },
+    {
+      "name": "wrong_translation_fallback",
+      "start_byte": 17270,
+      "modified_sha256": "aedfcae4ba4eac4f3b894895543d98e9e7f738deba8b2c430f7c869e3bc93420",
+      "assertion_failures": 2,
+      "failed_assertion_ids": [
+        "translation-unsupported/translate/dom/0/text",
+        "translation-unsupported/translate/dom/1/text"
+      ],
+      "semantic_reason": "Unknown-locale probes produce Chinese instead of the expected English strings.",
+      "exact_declared_complete_source_change": true,
+      "recorded_evaluated_source_match": true,
+      "original_expectations_and_inputs_preserved": true,
+      "execution_errors": []
+    }
+  ],
+  "controls": [
+    {
+      "name": "stable_site_id",
+      "start_byte": 24556,
+      "modified_sha256": "2bfff9770ec96c64ecd7f0b42b33f5970f146c883c1de6df185305d9fbfdfece",
+      "assertions": 40,
+      "assertion_failures": 0,
+      "exact_declared_complete_source_change": true
+    },
+    {
+      "name": "finite_total",
+      "start_byte": 28455,
+      "modified_sha256": "37b4739d157ea8e928281f638bc9d363d852f7f60fcc4c7040b0a4b66557220a",
+      "assertions": 50,
+      "assertion_failures": 0,
+      "exact_declared_complete_source_change": true
+    },
+    {
+      "name": "default_i18n_locale",
+      "start_byte": 29118,
+      "modified_sha256": "d4bdd659a4d186379cf5a1f704fef475e638c708da57ba13cef0f45b63691695",
+      "assertions": 39,
+      "assertion_failures": 0,
+      "exact_declared_complete_source_change": true
+    }
+  ],
+  "finite_control_interpretations": [
+    {
+      "name": "stable_site_id",
+      "phases": 3,
+      "finding": "Replacement aligns emitted and stored ID at T. Both original and repair receive explicit T+1 then T replies. Both ignore T+1 and accept T, but original never emitted T. The first phase differs in native_events among the nine compared fields. Raw serialized request ID and clock-read counts also differ outside that field set."
+    },
+    {
+      "name": "finite_total",
+      "phases": 2,
+      "finding": "Matched error-response/missing-total input produces tagged NaN originally and 0 under the finite guard. Within recorded state only app.total changes; this is one finite witness, not all Number coercions."
+    },
+    {
+      "name": "default_i18n_locale",
+      "phases": 1,
+      "finding": "On a fresh repaired page with the same missing-query login, null locale becomes en, Error 23 disappears, .BtnItem count changes 0 to 2, #UserName absent to Alice, #my_point count 0 to 1, and selected menu becomes recent. .point_content remains 1 and mounted stays true in both. All five native envelopes and serialized messages match. The vendor source derives NOT_SUPPORT_LOCALE_TYPE=23. Extra rendering clock reads and ResizeObserver records exist outside compared fields."
+    }
+  ],
+  "wording_findings": [
+    "The frozen missing-query known_defect narrative says Vue replaces the rendered application subtree. The assertions only establish disappearance of the selected descendants, and four selected DOM probes return in a fresh repaired run. Report this narrower observation; do not claim complete DOM recovery or in-place recovery of the failed original instance.",
+    "Only the named fields differ must be qualified as only among the nine compared fields. Finite comparisons omit raw_messages, clock_reads, action records, custom events and case-level observer records."
+  ],
+  "remaining_obligations": [
+    "Entry into 34 changed/new explicit function bodies does not establish complete CFG, branch, statement or line coverage. Root audits exact AST/V8 evidence separately.",
+    "Current-page non-Vue onclick wiring for added model-site links, main image-generation entries and login/menu controls is not fully exercised by the wrapper calls. Outside-only DOM execution does not automatically execute HTML attribute handlers.",
+    "Pagination methods are called through the actual Vue proxy; real Element Plus page-size/current-page control interactions and browser layout behavior remain unproved.",
+    "Translation probes cover English/Chinese/fallback/stored/absent paths, not all translated strings, locale completeness, all locale rendering and all API locale mappings.",
+    "Legacy staff/mall/plugin fixtures demonstrate original helper behavior under explicit targets, not those elements existing in the current production page.",
+    "Request helper is defined/constructed but unused by the component getters; its direct concurrency tests are helper characterization rather than evidence of that production request path.",
+    "No complete response-type/input domain, arbitrary malformed/coercible values, unlimited concurrency or universal equivalence is established.",
+    "Deleted behavior, all declarative template/data obligations, geometry, long/string scheduler callbacks, real native host/network/authentication persistence and cross-platform execution remain separate obligations.",
+    "Test-only restoration controls make no production repair. This review establishes neither whole-custom-code 100 percent coverage nor rebase eligibility nor a TurboLean refinement proof."
+  ],
+  "boundary_doubles": [
+    "recorded WX message receiver with explicit failure or synchronous-response injection",
+    "fixed or explicitly advancing Date",
+    "recorded long and string timeouts plus intervals",
+    "original local CSS resource loader; other resource I/O blocked",
+    "inactive ResizeObserver with no synthetic geometry events",
+    "window.open recorder"
+  ],
+  "inputs": {
+    "RESULT.json": {
+      "bytes": 226659,
+      "sha256": "bc75b412035fb4ff24d48204abdd6ad6ebe37020f18e8588d90f26f1990fb5d5"
+    },
+    "runs/fork.json": {
+      "bytes": 1787672,
+      "sha256": "0ece5e9f2f7a2a30d2e335281324cb40c4e658cf5ea94517ce82a062f3581b6c"
+    },
+    "fixtures/tests/flashforge/homepage/fixtures/cases.json": {
+      "bytes": 170156,
+      "sha256": "431de4c9c19c4528c00b075c3a046808e15132adadec49e365d4561b876cb7a7"
+    },
+    "fixtures/tests/flashforge/homepage/fixtures/variants.json": {
+      "bytes": 7017,
+      "sha256": "ccf7a826a15f1e4f3e9ab1456b07fb4cbb8d73d1cbb758003710fe6d2f4cb238"
+    },
+    "fixtures/tests/flashforge/homepage/run.py": {
+      "bytes": 26260,
+      "sha256": "9d5154f56e6fa5483e5f885b09dc772e355daba3fccca33c62c8d9c1733f4a69"
+    },
+    "fixtures/tests/flashforge/homepage/runtime.cjs": {
+      "bytes": 14313,
+      "sha256": "e28556fa16bf25389ee457cec184373bc715cc03bff71019e85636207bc30ee7"
+    },
+    "fixtures/tests/flashforge/homepage/harness.cjs": {
+      "bytes": 12821,
+      "sha256": "16850364f6543eb42ae391a43d33cc7e3bfe1473ec8451fe293f3aabcd0c05f2"
+    },
+    "fixtures/tests/flashforge/homepage/inventory.cjs": {
+      "bytes": 8494,
+      "sha256": "225bb5a1bdff75b6d64c37e108758d263cc108d608460262bb818b862a8ff034"
+    },
+    "fixtures/tests/flashforge/homepage/fixtures/sources.json": {
+      "bytes": 5566,
+      "sha256": "270aba009418fff101822bc7a11d590c87d6b68687a91abfc66656a207e64c9d"
+    },
+    "fixtures/tests/flashforge/homepage/fixtures/vendor-provenance.json": {
+      "bytes": 12130,
+      "sha256": "f499777abb223572dc1681c0d9756b9c20550d3f9d1ed495715ac86444a8d73b"
+    },
+    "fixtures/tests/flashforge/homepage/fixtures/build_cases.py": {
+      "bytes": 37802,
+      "sha256": "b9acd1f7d673e1762cd60a43ae8080d55c2db4a69be5644dc53d8d29f7a98d1b"
+    },
+    "fixtures/tests/flashforge/homepage/fixtures/dom-package.json": {
+      "bytes": 147,
+      "sha256": "90bd52193b7e34a25f62ce0eb962c69d57dc694cd622f36246bad82ed5e61f37"
+    },
+    "fixtures/tests/flashforge/homepage/fixtures/dom-package-lock.json": {
+      "bytes": 17911,
+      "sha256": "eff37dc7028a4820fb6260e581a2dde4b50469b1d53d15269e40cf728356dfdb"
+    },
+    "fixtures/tests/flashforge/homepage/fixtures/jsdom-metadata.json": {
+      "bytes": 3302,
+      "sha256": "61414078b5d23ff41ba115da4cc02d3fab00ec9aef843bde70823fdaa83b9ce3"
+    },
+    "fixtures/tests/flashforge/homepage/fixtures/legacy-panels.html": {
+      "bytes": 491,
+      "sha256": "4a061e1eb767dba199d05ac05bb1a9622648838d7a2097a4ce3d149cc126d8bb"
+    },
+    "fixtures/tests/flashforge/homepage/fixtures/translation-probes.html": {
+      "bytes": 403,
+      "sha256": "1ce7ff5be7941ed40802a7f2d86b3057845463926bdfbde5acd2ebf61ba5903c"
+    },
+    "source/resources/web/homepage/index.html": {
+      "bytes": 33803,
+      "sha256": "d7f6192f78ed1bade9e87bf60d6c1f9e993530ccb5e9e47780822bd0c67ab1da"
+    },
+    "source/resources/web/homepage/css/elemenPlus.css": {
+      "bytes": 335914,
+      "sha256": "a948e8d539017fa5932e3d6a90bde49cba6cafd49fa516557308182dd01eaec7"
+    },
+    "source/resources/web/homepage/css/home.css": {
+      "bytes": 16418,
+      "sha256": "caf29f68fc0721d296f3b768b655b87a392ebb2fcad5007993b76d10b8917c7e"
+    },
+    "source/resources/web/homepage/css/dark.css": {
+      "bytes": 1725,
+      "sha256": "99f42f9fea5316bf4378896a1971629908edf5e4feb9f27db25526720cfecf81"
+    },
+    "source/resources/web/homepage/css/point.css": {
+      "bytes": 27,
+      "sha256": "5faf6e52db7fb2b2dd7dcdf8df96b3175e9e171b7558bb065af7bf8cac9fc3ac"
+    },
+    "source/resources/web/homepage/js/vue@3.js": {
+      "bytes": 159001,
+      "sha256": "4cfa2ce319ba2fc9c4f49a2790ceb68919c7590a14829c0dd2cf2239d344eaf3"
+    },
+    "source/resources/web/homepage/js/vue-i18n.js": {
+      "bytes": 58167,
+      "sha256": "597f6307191d01ba69efb9bc88e2c2913432ddf35c8a47fee37f7e6ae9228588"
+    },
+    "source/resources/web/homepage/js/elementPlus.js": {
+      "bytes": 2203568,
+      "sha256": "4840b86085a67456c82effca7cae25838d5503a8df1764e8690075fba986567d"
+    },
+    "source/resources/web/include/jquery-2.1.1.min.js": {
+      "bytes": 84248,
+      "sha256": "9451ed8fd4c4fd0d216a5f3e80409c0f8759a404fb1dda1f9b8b27aa39d74a6f"
+    },
+    "source/resources/web/include/json2.js": {
+      "bytes": 6669,
+      "sha256": "a007665847c56ceb60d3484735fcfad6979331d4b10740803ae1f31c4fa55df4"
+    },
+    "source/resources/web/include/globalapi.js": {
+      "bytes": 8558,
+      "sha256": "72356a398d3d1dc59bb8b1e3a1beeff69d3a0e265affe67f231d781a6391a0b5"
+    },
+    "source/resources/web/include/swiper/swiper-bundle.min.css": {
+      "bytes": 15562,
+      "sha256": "5297ba46897d0955bf211bd3d4239fc52a7add3a8830e7dec65523c022a75a9c"
+    },
+    "source/resources/web/include/swiper/swiper-bundle.min.js": {
+      "bytes": 135574,
+      "sha256": "330fe5965859f5757348be82340b21f1d473cc9b3fb8c3b1fcd4e082aaf4c0a9"
+    },
+    "source/resources/web/data/text.js": {
+      "bytes": 74329,
+      "sha256": "c13fbba3fe3ff29417067577bef39a2239f576bcb484671a4527a2a65e5cfd6f"
+    },
+    "source/resources/web/homepage/js/text.js": {
+      "bytes": 17621,
+      "sha256": "6bfc8c0a57696780809c6a1c379fdcc6fa03499651716a969757390832986196"
+    },
+    "source/resources/web/homepage/js/home.js": {
+      "bytes": 13998,
+      "sha256": "ed225b67b92a164245bb5a75697576e038c9eb4ad22da91fc18fb8f41aa0f6e7"
+    },
+    "source/resources/web/homepage/js/elementLang/zh_CN.js": {
+      "bytes": 6460,
+      "sha256": "18b54ccc8564e5f62b1849e0ffc70c6cf00cd378122bc0e8db2df4365428d8e7"
+    },
+    "source/resources/web/homepage/js/elementLang/en.js": {
+      "bytes": 5111,
+      "sha256": "7432b04c661c813b279547d8764ec218ddae9c100fa40fd5b15a639c1cd8eb8a"
+    },
+    "source/resources/web/homepage/js/elementLang/ko_KR.js": {
+      "bytes": 6542,
+      "sha256": "ee1b906c43243ef050f333d11c182dd174d66d6656602ec6b2283aaa07ccaa0b"
+    },
+    "source/resources/web/homepage/js/elementLang/de_DE.js": {
+      "bytes": 4028,
+      "sha256": "cbc4cc6ea2e8046bea1db22f31c55a9fe189db65bf1f1da1edfdebeb62c4e2e3"
+    },
+    "source/resources/web/homepage/js/elementLang/fr_FR.js": {
+      "bytes": 5591,
+      "sha256": "6b1d677ad58f27998eb2e8e91810e02d1520ffebb1c0aabf851ae33e0630cbb8"
+    },
+    "source/resources/web/homepage/js/elementLang/lt_LT.js": {
+      "bytes": 4156,
+      "sha256": "0b5fe59b5fef9b7f2cbfdda4e73a1fa647f12c9bd726512232dce0166efa2a2f"
+    },
+    "source/resources/web/homepage/js/elementLang/es_ES.js": {
+      "bytes": 3856,
+      "sha256": "70630015a80554105d5bbb995d5edb4cc079f258e3759ede3c74e19f3b72296b"
+    },
+    "source/resources/web/homepage/js/elementLang/ru_RU.js": {
+      "bytes": 8141,
+      "sha256": "353264fb2f27ec9cd8b63ec29d6e918eabdba2ffbf29d4f0b505cb0f747e7a79"
+    },
+    "mutation-controls.json": {
+      "bytes": 32804,
+      "sha256": "b11f977c52999cc22745cac362aa371fc4ca1edd57fd07fe44f1d7646bc122b6"
+    },
+    "mutations/wrong_image_command/resources/web/homepage/js/home.js": {
+      "bytes": 14001,
+      "sha256": "d4523d4391817941dddecc8279416fb6f50c0fddf1ece548f1bf98b595e5108b"
+    },
+    "runs/wrong_image_command.json": {
+      "bytes": 41116,
+      "sha256": "d159cd08f49dca94c03a20218e28c2b01398b9df77c66e4008c4abf189d627d6"
+    },
+    "mutations/nested_open_url/resources/web/homepage/js/home.js": {
+      "bytes": 14005,
+      "sha256": "f1f4f6884cd60f890d9ab33548ee955bf6b678b7a857db2efc034e78842713c2"
+    },
+    "runs/nested_open_url.json": {
+      "bytes": 41115,
+      "sha256": "fea3b184eab544c0d7616ad699eb8ef33a4819f4f9915f54cd886301974e32d3"
+    },
+    "mutations/missing_login_refresh_event/resources/web/homepage/js/home.js": {
+      "bytes": 13935,
+      "sha256": "e896e951e1628839b37525edbd638ec4b654f4f8d6a646fd7a4d9ecf51f9cbf6"
+    },
+    "runs/missing_login_refresh_event.json": {
+      "bytes": 49565,
+      "sha256": "9ed6924a842f17462b73d371caa32d39650ab743e1f5a80e8abeddb413509a0f"
+    },
+    "mutations/missing_menu_refresh_event/resources/web/homepage/js/home.js": {
+      "bytes": 14009,
+      "sha256": "01d7b8953f867684feae155216de264aab1b9c5e6d852d46f1b63d5bb2818b9e"
+    },
+    "runs/missing_menu_refresh_event.json": {
+      "bytes": 53517,
+      "sha256": "1b065f5843342f9675c846546dc8dd6322f56e2310ce6a445a5f65f254a4f91b"
+    },
+    "mutations/default_avatar_overwrite/resources/web/homepage/js/home.js": {
+      "bytes": 13976,
+      "sha256": "fa4cd3a5e56b549a1bd8a0abb3e061098e5dabcbd030efcb22bcc68a2fc4fc34"
+    },
+    "runs/default_avatar_overwrite.json": {
+      "bytes": 69820,
+      "sha256": "889c1c9dc529f2e0df367c6803384ad2a45d9e0c5415caee6b72603b4a6916fe"
+    },
+    "mutations/reintroduced_staff_title/resources/web/homepage/js/home.js": {
+      "bytes": 14019,
+      "sha256": "d7a3335df3f762461be1865f5653115dfb616f05bfbcc56b6b28915a6579c727"
+    },
+    "runs/reintroduced_staff_title.json": {
+      "bytes": 76648,
+      "sha256": "05833888fa9657c717e87e42956a51c9176d1e3a3ba42f74bc429ebf776fd543"
+    },
+    "mutations/duplicate_staff_reinitialized/resources/web/homepage/js/home.js": {
+      "bytes": 13993,
+      "sha256": "c61f5bd041c02c4e640828d6ed63935b8fe544bfb45e627fb5cb1a6ee56aace8"
+    },
+    "runs/duplicate_staff_reinitialized.json": {
+      "bytes": 77146,
+      "sha256": "2f5a163d3fbe9d1f4bc52b0139bd222230f89ad52c28a232ca47cbd638615fe6"
+    },
+    "mutations/inverted_total_response_match/resources/web/homepage/index.html": {
+      "bytes": 33803,
+      "sha256": "858ba6abd6ee7f8bd11f1ebe42197c8bcca46b3955cc7d7ece7d66c417275c47"
+    },
+    "runs/inverted_total_response_match.json": {
+      "bytes": 53506,
+      "sha256": "cd7c8b4b6e1cd44a7c1844e42f6800c516bf3a3b5499709413aca17722949f73"
+    },
+    "mutations/history_loading_not_cleared/resources/web/homepage/index.html": {
+      "bytes": 33800,
+      "sha256": "2db1211ff8273b03e32cbeb8a570e635e5a60144d7162001ebfce2c9673d8904"
+    },
+    "runs/history_loading_not_cleared.json": {
+      "bytes": 67825,
+      "sha256": "643919ae9d074bba2fb83cdeca0cba0eca2ae5f1e40c15bfea894f9c386504db"
+    },
+    "mutations/helper_handler_not_restored/resources/web/homepage/index.html": {
+      "bytes": 33787,
+      "sha256": "22f4ccf24d17258cb14dd4d74d6b352ab99f7a320b172a56e516d9bbcbd33fce"
+    },
+    "runs/helper_handler_not_restored.json": {
+      "bytes": 42374,
+      "sha256": "5dfbd0ff9d614a7d51e04e97dcba19636179ecfd04f0f3fb3d2a612c697a31cd"
+    },
+    "mutations/invalid_benefit_enabled/resources/web/homepage/index.html": {
+      "bytes": 33796,
+      "sha256": "1425de8bded97b2e37c2976513a7ea3104f90af304a087ac9f72b30fa4ba8af7"
+    },
+    "runs/invalid_benefit_enabled.json": {
+      "bytes": 90593,
+      "sha256": "69ec04ef1c787028095be37336a6b021e665f9ffd8b41d66389c7dbee0de6b2e"
+    },
+    "mutations/navigation_before_tracking/resources/web/homepage/index.html": {
+      "bytes": 33803,
+      "sha256": "34a679fceacadb4ea90457ad510d2570873b4ac0385ce484c0d593589db6586f"
+    },
+    "runs/navigation_before_tracking.json": {
+      "bytes": 35690,
+      "sha256": "f86217770c12c66fa809f457ba560eebfd1ecd18b6f9be54345f598f50d16e8f"
+    },
+    "mutations/wrong_translation_fallback/resources/web/homepage/js/text.js": {
+      "bytes": 17624,
+      "sha256": "aedfcae4ba4eac4f3b894895543d98e9e7f738deba8b2c430f7c869e3bc93420"
+    },
+    "runs/wrong_translation_fallback.json": {
+      "bytes": 26279,
+      "sha256": "f75b50f282268aa53fcfa2518313dfbf2a8f675e6414b2b0b0d8db5f7664ad0a"
+    },
+    "restoration-controls.json": {
+      "bytes": 3454,
+      "sha256": "90527b69f249d8abb20c528090c21fb7bb989c9efb46e57d365ceef13d4ec8be"
+    },
+    "finite-comparisons.json": {
+      "bytes": 3640,
+      "sha256": "464b0fbc8ee3abd0533be89bfaf73336d734312eade7b0e8dca9c82162012dcb"
+    },
+    "controls/stable_site_id/resources/web/homepage/index.html": {
+      "bytes": 33842,
+      "sha256": "2bfff9770ec96c64ecd7f0b42b33f5970f146c883c1de6df185305d9fbfdfece"
+    },
+    "runs/stable_site_id.json": {
+      "bytes": 43185,
+      "sha256": "f02a5845758d18cfbdd89be11a0e0e50873e1b422de5f3f844ec91aaff79c5fc"
+    },
+    "controls/finite_total/resources/web/homepage/index.html": {
+      "bytes": 33841,
+      "sha256": "37b4739d157ea8e928281f638bc9d363d852f7f60fcc4c7040b0a4b66557220a"
+    },
+    "runs/finite_total.json": {
+      "bytes": 48915,
+      "sha256": "6968b00cd126f789ddc2ddd53c245b57938b53a420cf2c3472eccf23ec09f8b2"
+    },
+    "controls/default_i18n_locale/resources/web/homepage/index.html": {
+      "bytes": 33811,
+      "sha256": "d4bdd659a4d186379cf5a1f704fef475e638c708da57ba13cef0f45b63691695"
+    },
+    "runs/default_i18n_locale.json": {
+      "bytes": 42369,
+      "sha256": "8a4d3dddf9bcdd63bbea93bcd5dface3513bf629db2a89e0ecaeb498bf286cbd"
+    }
+  }
+}

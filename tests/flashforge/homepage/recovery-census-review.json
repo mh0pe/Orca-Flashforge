@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-06T17:53:14.064883+00:00",
+  "status": "current_required_closure_verified_historical_extra_paths_not_recoverable_from_retained_receipts",
+  "new_report": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/homepage-recovery-001/RESULT.json",
+  "new_report_sha256": "eb8d60c782e3ecb3e44b77d1e15517d7ea3af7bd558702bdb8965d136092ac0a",
+  "new_artifact_count": 1423,
+  "new_artifact_directory_counts": {
+    "(root files)": 13,
+    "controls": 3,
+    "dependencies": 1234,
+    "dependency-archives": 39,
+    "fixtures": 14,
+    "mutations": 13,
+    "runs": 72,
+    "source": 24,
+    "upstream": 1,
+    "vendor-provenance": 10
+  },
+  "historical_artifact_count": 1428,
+  "historical_artifact_manifest_sha256": "a1c09f0b149a7b06d2a52673afb6da3f4915fa4339b8072b06473d9807ddc33d",
+  "historical_path_inventory_available": false,
+  "exact_five_historical_extra_paths_proven": false,
+  "reason": "The retained historical artifact review records the artifact-map digest, count and selected bindings, but no complete artifact map. The evidence summary retains eleven selected output hashes, not the historical artifact path set. A digest cannot establish the missing paths without that map.",
+  "inference_only_possible_preparation_extras": [
+    {
+      "candidate_build_path": "vendor-provenance/packages/vue-3.5.17/comparison.json",
+      "saved_vendor_archive_member": "web-provenance/packages/vue-3.5.17/comparison.json",
+      "bytes": 1398,
+      "sha256": "9c372cba1191c82a2aedb0bfa8085af03a2b4ddd4f156d6d7fca7402f61cca57",
+      "historical_homepage_membership_proven": false,
+      "current_suite_required_input": false
+    },
+    {
+      "candidate_build_path": "vendor-provenance/packages/vue-i18n-9.14.5/comparison.json",
+      "saved_vendor_archive_member": "web-provenance/packages/vue-i18n-9.14.5/comparison.json",
+      "bytes": 1468,
+      "sha256": "776d0869ece3a6d6431a9fd7a0422cef7150f0480f6af313a1a31e463a571e6c",
+      "historical_homepage_membership_proven": false,
+      "current_suite_required_input": false
+    },
+    {
+      "candidate_build_path": "vendor-provenance/packages/element-plus-2.10.2/comparison.json",
+      "saved_vendor_archive_member": "web-provenance/packages/element-plus-2.10.2/comparison.json",
+      "bytes": 1499,
+      "sha256": "90b89a473727bdf8ada76a7bfbcd77e9f1002436b060da93f43f9ab147badc3e",
+      "historical_homepage_membership_proven": false,
+      "current_suite_required_input": false
+    },
+    {
+      "candidate_build_path": "vendor-provenance/packages/element-plus-2.10.4/comparison.json",
+      "saved_vendor_archive_member": "web-provenance/packages/element-plus-2.10.4/comparison.json",
+      "bytes": 6511,
+      "sha256": "4f8790cc0be4e5363a309d7e896599082eeb386d002708951507b0ae4856abc7",
+      "historical_homepage_membership_proven": false,
+      "current_suite_required_input": false
+    },
+    {
+      "candidate_build_path": "vendor-provenance/packages/jquery-2.1.1/comparison.json",
+      "saved_vendor_archive_member": "web-provenance/packages/jquery-2.1.1/comparison.json",
+      "bytes": 1407,
+      "sha256": "229e446b7682d23e9ff0e79285ed7f1551b40b4ecc10b0aee13b6b67f221879e",
+      "historical_homepage_membership_proven": false,
+      "current_suite_required_input": false
+    }
+  ],
+  "current_dependency_closure": {
+    "artifact_tree_equality_verified": true,
+    "bound_artifact_hashes_verified": 1423,
+    "locked_dom_package_archives_verified": 39,
+    "dom_archive_member_occurrences_verified": 1233,
+    "dom_unique_installed_members_verified": 1230,
+    "dom_file_inventory_entries_verified": 1234,
+    "vendor_releases_verified": 5,
+    "required_vendor_input_files": 10,
+    "vendor_source_comparisons_verified": 13,
+    "reference_review": "/workspace/scratch/2643395b34b0/homepage-recovery/audit-002/review.json",
+    "reference_review_sha256": "767d01103237030c901d36198d7da59abe31357690a3a21fc977c8bd8977f737",
+    "vendor_input_contract": "Unchanged run.py verify_vendors reads metadata.json and package.tgz per release, verifies integrity and exact canonical-source transforms, then regenerates vendor-verification.json. The five candidate comparison.json files are not referenced by the Homepage source fixtures or runner and were absent during this successful run.",
+    "historical_provenance_output_byte_identity": "Both vendor-verification.json and dependency-provenance.json exactly match the historical hashes."
+  },
+  "eleven_historical_selected_output_comparisons": {
+    "RESULT.json": {
+      "historical_sha256": "bc75b412035fb4ff24d48204abdd6ad6ebe37020f18e8588d90f26f1990fb5d5",
+      "current_sha256": "eb8d60c782e3ecb3e44b77d1e15517d7ea3af7bd558702bdb8965d136092ac0a",
+      "identical": false
+    },
+    "runs/fork.json": {
+      "historical_sha256": "0ece5e9f2f7a2a30d2e335281324cb40c4e658cf5ea94517ce82a062f3581b6c",
+      "current_sha256": "1ca65ac5ae69d1302b0344bf3c6543329fc33237074b8cf09cf4938b54e187b2",
+      "identical": false
+    },
+    "v8-precise-raw.json.gz": {
+      "historical_sha256": "74673715ff91878ed8ff220aa301ba1a5649e2ac09f030d7b302efac9ce0a06e",
+      "current_sha256": "946ba0c7a68f8634acc88b35a7623de7dbc6253a5e61b74a6a7d890302fdf29a",
+      "identical": false
+    },
+    "inventory.json": {
+      "historical_sha256": "08ac3935c51beaa39d9766798976df2ea05d1349ea6876ecda217a4c92309cf8",
+      "current_sha256": "08ac3935c51beaa39d9766798976df2ea05d1349ea6876ecda217a4c92309cf8",
+      "identical": true
+    },
+    "parser-source.cjs": {
+      "historical_sha256": "fc3ed7b81e58464715d0291402892f22c3d86ea75302645a330390f85d8015c9",
+      "current_sha256": "fc3ed7b81e58464715d0291402892f22c3d86ea75302645a330390f85d8015c9",
+      "identical": true
+    },
+    "coverage-observations.json": {
+      "historical_sha256": "08a7832cd0e2102722cef0e2cada9328f52e76f761f42025b7e2687dde529fec",
+      "current_sha256": "08a7832cd0e2102722cef0e2cada9328f52e76f761f42025b7e2687dde529fec",
+      "identical": true
+    },
+    "mutation-controls.json": {
+      "historical_sha256": "b11f977c52999cc22745cac362aa371fc4ca1edd57fd07fe44f1d7646bc122b6",
+      "current_sha256": "b11f977c52999cc22745cac362aa371fc4ca1edd57fd07fe44f1d7646bc122b6",
+      "identical": true
+    },
+    "restoration-controls.json": {
+      "historical_sha256": "90527b69f249d8abb20c528090c21fb7bb989c9efb46e57d365ceef13d4ec8be",
+      "current_sha256": "90527b69f249d8abb20c528090c21fb7bb989c9efb46e57d365ceef13d4ec8be",
+      "identical": true
+    },
+    "finite-comparisons.json": {
+      "historical_sha256": "464b0fbc8ee3abd0533be89bfaf73336d734312eade7b0e8dca9c82162012dcb",
+      "current_sha256": "464b0fbc8ee3abd0533be89bfaf73336d734312eade7b0e8dca9c82162012dcb",
+      "identical": true
+    },
+    "vendor-verification.json": {
+      "historical_sha256": "383bd60ed07a91e7c1af1bf1a74f7b20e6e8b3a2c36953dd7c1112d01889dfe0",
+      "current_sha256": "383bd60ed07a91e7c1af1bf1a74f7b20e6e8b3a2c36953dd7c1112d01889dfe0",
+      "identical": true
+    },
+    "dependency-provenance.json": {
+      "historical_sha256": "e4a4cb1e344ee514eb7867dba789f6e64c7e1c629195ff61d3129dc56e07197f",
+      "current_sha256": "e4a4cb1e344ee514eb7867dba789f6e64c7e1c629195ff61d3129dc56e07197f",
+      "identical": true
+    }
+  },
+  "historical_exact_selected_output_matches": 8,
+  "unchanged_semantic_totals": {
+    "cases": 50,
+    "assertions": 1992,
+    "custom_function_bodies": 34,
+    "observed_ranges": 117,
+    "positive_observed_ranges": 116
+  },
+  "preserved_failed_review": {
+    "record": "/workspace/scratch/2643395b34b0/homepage-recovery/review-attempt-001.json",
+    "sha256": "35c08b84a6c1621be46d9e97b9533331b5c670e1593628b99a88b23cc08833ec",
+    "cause": "First review assumed the old artifact count, then failed against the fresh 1423-file preparation. No source, oracle or report was changed. The second review explicitly verified the whole current required artifact set and dependency closure."
+  },
+  "execution_report_modified_after_success": false,
+  "historical_reviews_modified": false,
+  "whole_custom_source_100_percent_coverage": false,
+  "eligible_for_rebase": false
+}

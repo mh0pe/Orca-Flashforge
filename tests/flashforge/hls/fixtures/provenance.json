@@ -1,0 +1,50 @@
+{
+  "package": "hls.js",
+  "version": "1.5.6",
+  "metadata_url": "https://registry.npmjs.org/hls.js/1.5.6",
+  "metadata_sha256": "279c00138efbcb332476e2c0bab05761f7251a6a69e27e1258c3669b0f6d11db",
+  "tarball_url": "https://registry.npmjs.org/hls.js/-/hls.js-1.5.6.tgz",
+  "tarball_bytes": 4785045,
+  "tarball_sha256": "36ab0fb06ad7e52ed983e503ba1d8bfae3a8b9b79fb1681337b1963dcfe078db",
+  "tarball_sha1_verified": "af342933b70bf1938cacf7961a1308406fb7b774",
+  "npm_integrity_verified": "sha512-rmlaIEfLuSwqRtYLeTk30ebYli5qNK2urdkEcqYoBezRpV+MFHhZnMX77lHWW+EMjNlwr2sx2apfqq54E3yXnA==",
+  "git_head": "4cd4e1c6e40648256cf45d404e3a3d2b66a54ef5",
+  "repository": {
+    "url": "git+https://github.com/video-dev/hls.js.git",
+    "type": "git"
+  },
+  "schema_version": 1,
+  "source": "resources/web/orca/js/hls.js",
+  "fork_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "fork_blob": "774b96e42da11c632cf3b5c9359915f98838aa93",
+  "fork_sha256": "dabbd1c4fdd9b69d5792ead3e96375360bd3226d420ab0e84f14520ba904dca3",
+  "canonical_fixture": "fixtures/hls-1.5.6.min.js",
+  "canonical_sha256": "5f51a62cccd57130518868c46aefa0c46a6344af7a6ad35ccdc2c1839c3a84a0",
+  "package_member": "package/dist/hls.min.js",
+  "exact_delta": [
+    {
+      "start_byte": 333335,
+      "end_byte": 333340,
+      "deleted_ascii": "var n",
+      "inserted_ascii": "",
+      "role": "throwError/format: remove local binding n"
+    },
+    {
+      "start_byte": 333630,
+      "end_byte": 333635,
+      "deleted_ascii": "var e",
+      "inserted_ascii": "",
+      "role": "serializeByteSequence/base64encode: remove local binding e"
+    },
+    {
+      "start_byte": 412287,
+      "end_byte": 412288,
+      "deleted_ascii": "\n",
+      "inserted_ascii": "",
+      "role": "remove final LF"
+    }
+  ],
+  "license_sha256": "ca8773cf798c7ed997d4dd7c8e23c348699f8d5b7462636694cc14de6cda12db",
+  "application_default_cmcd_enabled": false,
+  "application_observation": "Frozen resources/web/orca/js/home.js constructs new Hls() without cmcd configuration. Public CMCD configuration is exercised; normal application triggering is not established."
+}

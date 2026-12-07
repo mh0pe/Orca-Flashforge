@@ -1,0 +1,3562 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "reviewer": "/root/web_provenance/guide_oracle independent of suite implementation",
+  "reviewed_at_utc": "2026-12-05T07:40:53.878087+00:00",
+  "report": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/homepage-characterization/RESULT.json",
+  "report_sha256": "bc75b412035fb4ff24d48204abdd6ad6ebe37020f18e8588d90f26f1990fb5d5",
+  "prior_semantic_receipt": "/workspace/scratch/2643395b34b0/checkpoints/homepage-independent-review.json",
+  "prior_semantic_receipt_sha256": "e7baaa334052f42d78d817ffcaddf7407162dc59ae3b4290dd9d064448149b79",
+  "method": "Independent file hashes, Git object reads, archive member iteration, lock and metadata comparisons, inert Python HTML tokenization, and fresh Acorn AST analysis joined to retained raw V8 evidence. No application, harness, DOM mount or original source execution.",
+  "artifact_bindings_verified": 1428,
+  "artifact_bytes_hashed": 166135440,
+  "artifact_manifest_sha256": "a1c09f0b149a7b06d2a52673afb6da3f4915fa4339b8072b06473d9807ddc33d",
+  "fixture_bindings_verified": 14,
+  "source_git_bindings": [
+    {
+      "resource": "resources/web/homepage/index.html",
+      "blob": "a347524b8718f4a380c7ac117f859760eefc15ff",
+      "sha256": "d7f6192f78ed1bade9e87bf60d6c1f9e993530ccb5e9e47780822bd0c67ab1da"
+    },
+    {
+      "resource": "resources/web/homepage/css/elemenPlus.css",
+      "blob": "613a7c98e77b0fb4be37bae301b0d2a00a3c8ad5",
+      "sha256": "a948e8d539017fa5932e3d6a90bde49cba6cafd49fa516557308182dd01eaec7"
+    },
+    {
+      "resource": "resources/web/homepage/css/home.css",
+      "blob": "6201d37aba95390c6b8d9e76312123a4a73da81b",
+      "sha256": "caf29f68fc0721d296f3b768b655b87a392ebb2fcad5007993b76d10b8917c7e"
+    },
+    {
+      "resource": "resources/web/homepage/css/dark.css",
+      "blob": "cffe327a1be004d0c369ba3cf50b08ac7189c5af",
+      "sha256": "99f42f9fea5316bf4378896a1971629908edf5e4feb9f27db25526720cfecf81"
+    },
+    {
+      "resource": "resources/web/homepage/css/point.css",
+      "blob": "dd4f54f9e0efa2629d080361a8daa6d6106dbc47",
+      "sha256": "5faf6e52db7fb2b2dd7dcdf8df96b3175e9e171b7558bb065af7bf8cac9fc3ac"
+    },
+    {
+      "resource": "resources/web/homepage/js/vue@3.js",
+      "blob": "21fdcbef2c9ff9946b4fb8ed037a63ad2f6fab68",
+      "sha256": "4cfa2ce319ba2fc9c4f49a2790ceb68919c7590a14829c0dd2cf2239d344eaf3"
+    },
+    {
+      "resource": "resources/web/homepage/js/vue-i18n.js",
+      "blob": "5b3c29b12edebf26ea56211ea44b664f817d7c3b",
+      "sha256": "597f6307191d01ba69efb9bc88e2c2913432ddf35c8a47fee37f7e6ae9228588"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementPlus.js",
+      "blob": "96b37340922ee71b740cd29a185607c7f2bf3849",
+      "sha256": "4840b86085a67456c82effca7cae25838d5503a8df1764e8690075fba986567d"
+    },
+    {
+      "resource": "resources/web/include/jquery-2.1.1.min.js",
+      "blob": "e150866a71593469bd7d0d480f0d9d8a8b48ea79",
+      "sha256": "9451ed8fd4c4fd0d216a5f3e80409c0f8759a404fb1dda1f9b8b27aa39d74a6f"
+    },
+    {
+      "resource": "resources/web/include/json2.js",
+      "blob": "70064f382581fafeff4d1d685246e26e8f3bc0bf",
+      "sha256": "a007665847c56ceb60d3484735fcfad6979331d4b10740803ae1f31c4fa55df4"
+    },
+    {
+      "resource": "resources/web/include/globalapi.js",
+      "blob": "00f8b587925be80d854d1e609a3115fca4795d46",
+      "sha256": "72356a398d3d1dc59bb8b1e3a1beeff69d3a0e265affe67f231d781a6391a0b5"
+    },
+    {
+      "resource": "resources/web/include/swiper/swiper-bundle.min.css",
+      "blob": "531c09affcf160e921acc28c25dc29d8a8cc1b45",
+      "sha256": "5297ba46897d0955bf211bd3d4239fc52a7add3a8830e7dec65523c022a75a9c"
+    },
+    {
+      "resource": "resources/web/include/swiper/swiper-bundle.min.js",
+      "blob": "3a0b446768cb9e6097e5c3e86ec28401f291b891",
+      "sha256": "330fe5965859f5757348be82340b21f1d473cc9b3fb8c3b1fcd4e082aaf4c0a9"
+    },
+    {
+      "resource": "resources/web/data/text.js",
+      "blob": "95ca49162b7e86ee1c77e8476ba813e5912e1f60",
+      "sha256": "c13fbba3fe3ff29417067577bef39a2239f576bcb484671a4527a2a65e5cfd6f"
+    },
+    {
+      "resource": "resources/web/homepage/js/text.js",
+      "blob": "a68e901c3f5fa916a92fb780f8e48061bebddb4a",
+      "sha256": "6bfc8c0a57696780809c6a1c379fdcc6fa03499651716a969757390832986196"
+    },
+    {
+      "resource": "resources/web/homepage/js/home.js",
+      "blob": "079de8561ec64abfbdc9ea961779daf44b16908e",
+      "sha256": "ed225b67b92a164245bb5a75697576e038c9eb4ad22da91fc18fb8f41aa0f6e7"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementLang/zh_CN.js",
+      "blob": "d2a13d1d5228cb52aacea954bc3317e8194acd4e",
+      "sha256": "18b54ccc8564e5f62b1849e0ffc70c6cf00cd378122bc0e8db2df4365428d8e7"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementLang/en.js",
+      "blob": "f831ec427676eb2891a6c53876b31586c9205090",
+      "sha256": "7432b04c661c813b279547d8764ec218ddae9c100fa40fd5b15a639c1cd8eb8a"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementLang/ko_KR.js",
+      "blob": "ebedfdbbc13bf1de4d8b0a423f7c7a30169a9ede",
+      "sha256": "ee1b906c43243ef050f333d11c182dd174d66d6656602ec6b2283aaa07ccaa0b"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementLang/de_DE.js",
+      "blob": "148c747cc5814308daa1ae95e4dfb601fa5082a5",
+      "sha256": "cbc4cc6ea2e8046bea1db22f31c55a9fe189db65bf1f1da1edfdebeb62c4e2e3"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementLang/fr_FR.js",
+      "blob": "437af5234fe36020c6b629c99ffd83682fba8dd4",
+      "sha256": "6b1d677ad58f27998eb2e8e91810e02d1520ffebb1c0aabf851ae33e0630cbb8"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementLang/lt_LT.js",
+      "blob": "9a9513824e84472c3059c41b1bca3b3289347cc4",
+      "sha256": "0b5fe59b5fef9b7f2cbfdda4e73a1fa647f12c9bd726512232dce0166efa2a2f"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementLang/es_ES.js",
+      "blob": "83b03fbcd419be6361d516bd3696f02a7ce79eb1",
+      "sha256": "70630015a80554105d5bbb995d5edb4cc079f258e3759ede3c74e19f3b72296b"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementLang/ru_RU.js",
+      "blob": "e33cb2f2491c180c8500f742303db297fcb5cb4d",
+      "sha256": "353264fb2f27ec9cd8b63ec29d6e918eabdba2ffbf29d4f0b505cb0f747e7a79"
+    }
+  ],
+  "subprocesses_verified": 19,
+  "process_streams_verified": 38,
+  "streams": [
+    {
+      "step": "runtime-identity",
+      "channel": "stdout",
+      "path": "runs/runtime-identity.stdout",
+      "bytes": 584,
+      "sha256": "29750fda3c4d4b7ef88f553179668c4fe788dce4b53c5d528a3bb3f53a902340"
+    },
+    {
+      "step": "runtime-identity",
+      "channel": "stderr",
+      "path": "runs/runtime-identity.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "inventory",
+      "channel": "stdout",
+      "path": "runs/inventory.stdout",
+      "bytes": 125,
+      "sha256": "35e43b7f61313e5729241ff91a1502b4b214a1911d2611542a228d437846f413"
+    },
+    {
+      "step": "inventory",
+      "channel": "stderr",
+      "path": "runs/inventory.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "fork",
+      "channel": "stdout",
+      "path": "runs/fork.stdout",
+      "bytes": 110,
+      "sha256": "4cf5b2f85c49f77c931e7d167aa13d42a5481760230e0bd2cb4c561c95150b53"
+    },
+    {
+      "step": "fork",
+      "channel": "stderr",
+      "path": "runs/fork.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "wrong_image_command",
+      "channel": "stdout",
+      "path": "runs/wrong_image_command.stdout",
+      "bytes": 115,
+      "sha256": "99e1583ceb6ae0f40383c28505e2d1851101248bfb072bcddbb57830a31ec86c"
+    },
+    {
+      "step": "wrong_image_command",
+      "channel": "stderr",
+      "path": "runs/wrong_image_command.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "nested_open_url",
+      "channel": "stdout",
+      "path": "runs/nested_open_url.stdout",
+      "bytes": 115,
+      "sha256": "99e1583ceb6ae0f40383c28505e2d1851101248bfb072bcddbb57830a31ec86c"
+    },
+    {
+      "step": "nested_open_url",
+      "channel": "stderr",
+      "path": "runs/nested_open_url.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "missing_login_refresh_event",
+      "channel": "stdout",
+      "path": "runs/missing_login_refresh_event.stdout",
+      "bytes": 115,
+      "sha256": "b9321207e41c71bfcfbc76b70d7276fef8392b3e95e676dd52bfce1cba083455"
+    },
+    {
+      "step": "missing_login_refresh_event",
+      "channel": "stderr",
+      "path": "runs/missing_login_refresh_event.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "missing_menu_refresh_event",
+      "channel": "stdout",
+      "path": "runs/missing_menu_refresh_event.stdout",
+      "bytes": 115,
+      "sha256": "d6173ea95485089ece32bc00a7bd98ef60a41cacfde8ec5194f5e0451068ed8b"
+    },
+    {
+      "step": "missing_menu_refresh_event",
+      "channel": "stderr",
+      "path": "runs/missing_menu_refresh_event.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "default_avatar_overwrite",
+      "channel": "stdout",
+      "path": "runs/default_avatar_overwrite.stdout",
+      "bytes": 115,
+      "sha256": "e9db984ba10dc52902a8bc3c840a14b870095a376ef81bdc30e7d15a9b53056e"
+    },
+    {
+      "step": "default_avatar_overwrite",
+      "channel": "stderr",
+      "path": "runs/default_avatar_overwrite.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "reintroduced_staff_title",
+      "channel": "stdout",
+      "path": "runs/reintroduced_staff_title.stdout",
+      "bytes": 115,
+      "sha256": "4c5e27ef1b7ec28a55e3287a68a6b3ca7ef014a0708a27ad98d2a16b7888c5af"
+    },
+    {
+      "step": "reintroduced_staff_title",
+      "channel": "stderr",
+      "path": "runs/reintroduced_staff_title.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "duplicate_staff_reinitialized",
+      "channel": "stdout",
+      "path": "runs/duplicate_staff_reinitialized.stdout",
+      "bytes": 115,
+      "sha256": "37b2785bc068d1d6e50106f6e84eb1d367778ad6892ef5415ce1f29a2cad4b3d"
+    },
+    {
+      "step": "duplicate_staff_reinitialized",
+      "channel": "stderr",
+      "path": "runs/duplicate_staff_reinitialized.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "inverted_total_response_match",
+      "channel": "stdout",
+      "path": "runs/inverted_total_response_match.stdout",
+      "bytes": 115,
+      "sha256": "fb9462debb789cafe225052f3dfd4f37824c6213491ecfb7b392c6cdc5d2e0ff"
+    },
+    {
+      "step": "inverted_total_response_match",
+      "channel": "stderr",
+      "path": "runs/inverted_total_response_match.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "history_loading_not_cleared",
+      "channel": "stdout",
+      "path": "runs/history_loading_not_cleared.stdout",
+      "bytes": 115,
+      "sha256": "9dd04d8064a58a5f6b7564f8f0f7c367b6dd8ae62211e61ffad71da58b4a4d02"
+    },
+    {
+      "step": "history_loading_not_cleared",
+      "channel": "stderr",
+      "path": "runs/history_loading_not_cleared.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "helper_handler_not_restored",
+      "channel": "stdout",
+      "path": "runs/helper_handler_not_restored.stdout",
+      "bytes": 115,
+      "sha256": "d8c30fe5008db366a531973e723f7289f0a5a78ead550f7fd12e5330346b166e"
+    },
+    {
+      "step": "helper_handler_not_restored",
+      "channel": "stderr",
+      "path": "runs/helper_handler_not_restored.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "invalid_benefit_enabled",
+      "channel": "stdout",
+      "path": "runs/invalid_benefit_enabled.stdout",
+      "bytes": 115,
+      "sha256": "d1810a1c5a09f4ff2298d61789cfa85d6aa3d16a3e3bf590d26871be08360ac8"
+    },
+    {
+      "step": "invalid_benefit_enabled",
+      "channel": "stderr",
+      "path": "runs/invalid_benefit_enabled.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "navigation_before_tracking",
+      "channel": "stdout",
+      "path": "runs/navigation_before_tracking.stdout",
+      "bytes": 115,
+      "sha256": "976914e32061f3ac1bcee6b1b3656863a0afad7f61072321670ed1ca59912c3b"
+    },
+    {
+      "step": "navigation_before_tracking",
+      "channel": "stderr",
+      "path": "runs/navigation_before_tracking.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "wrong_translation_fallback",
+      "channel": "stdout",
+      "path": "runs/wrong_translation_fallback.stdout",
+      "bytes": 115,
+      "sha256": "427a4882cf3c0d4346ea7c502cc1243213ad07c586349f41f69aed96e8e3f9ec"
+    },
+    {
+      "step": "wrong_translation_fallback",
+      "channel": "stderr",
+      "path": "runs/wrong_translation_fallback.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "stable_site_id",
+      "channel": "stdout",
+      "path": "runs/stable_site_id.stdout",
+      "bytes": 105,
+      "sha256": "a0b8dc2a7683e65df7610943d8759ccd023e173e6efe87a1e5e3368d0defd7b9"
+    },
+    {
+      "step": "stable_site_id",
+      "channel": "stderr",
+      "path": "runs/stable_site_id.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "finite_total",
+      "channel": "stdout",
+      "path": "runs/finite_total.stdout",
+      "bytes": 105,
+      "sha256": "e1180c4a6b6b6eec6a54cccd2767e3901b2dd5f00c1a68b128546f50e8123d48"
+    },
+    {
+      "step": "finite_total",
+      "channel": "stderr",
+      "path": "runs/finite_total.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "default_i18n_locale",
+      "channel": "stdout",
+      "path": "runs/default_i18n_locale.stdout",
+      "bytes": 105,
+      "sha256": "b0914ae1aa89a498836a33d4e11bfe816b294c4746a863f5a02dbe4a7e89189e"
+    },
+    {
+      "step": "default_i18n_locale",
+      "channel": "stderr",
+      "path": "runs/default_i18n_locale.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "dependency_packages_verified": 39,
+  "dependency_archive_member_occurrences_verified": 1233,
+  "dependency_unique_member_install_paths": 1230,
+  "dependency_file_inventory_entries": 1234,
+  "dependency_duplicate_member_names": [],
+  "dependency_packages": [
+    {
+      "path": "node_modules/@asamuzakjp/css-color",
+      "name": "@asamuzakjp/css-color",
+      "version": "3.2.0",
+      "archive_sha256": "b65bd3770651faf0b081aad7c2b4b7d4ec575f466c4cc881313e4a3ed0a38759",
+      "regular_member_occurrences": 58,
+      "integrity": "sha512-K1A6z8tS3XsmCMM86xoWdn7Fkdn9m6RSVtocUrJYIwZnFVkng/PvkEoWtOWmP+Scc6saYWHWZYbndEEXxl24jw=="
+    },
+    {
+      "path": "node_modules/@csstools/color-helpers",
+      "name": "@csstools/color-helpers",
+      "version": "5.1.0",
+      "archive_sha256": "b95d5f63268d0d884b2c5caeecba9f08b81ff1ca4d75923c12673afca080d7aa",
+      "regular_member_occurrences": 7,
+      "integrity": "sha512-S11EXWJyy0Mz5SYvRmY8nJYTFFd1LCNV+7cXyAgQtOOuzb4EsgfqDufL+9esx72/eLhsRdGZwaldu/h+E4t4BA=="
+    },
+    {
+      "path": "node_modules/@csstools/css-calc",
+      "name": "@csstools/css-calc",
+      "version": "2.1.4",
+      "archive_sha256": "2971adbbee310145798494965c74d2228bcede97b2f9dd369f8d5e6909340236",
+      "regular_member_occurrences": 7,
+      "integrity": "sha512-3N8oaj+0juUw/1H3YwmDDJXCgTB1gKU6Hc/bB502u9zR0q2vd786XJH9QfrKIEgFlZmhZiq6epXl4rHqhzsIgQ=="
+    },
+    {
+      "path": "node_modules/@csstools/css-color-parser",
+      "name": "@csstools/css-color-parser",
+      "version": "3.1.0",
+      "archive_sha256": "492d6a310a91735b721329f89e3e99304ef6e87c98df70c20eed3a97a64220da",
+      "regular_member_occurrences": 7,
+      "integrity": "sha512-nbtKwh3a6xNVIp/VRuXV64yTKnb1IjTAEEh3irzS+HkKjAOYLTGNb9pmVNntZ8iVBHcWDA2Dof0QtPgFI1BaTA=="
+    },
+    {
+      "path": "node_modules/@csstools/css-parser-algorithms",
+      "name": "@csstools/css-parser-algorithms",
+      "version": "3.0.5",
+      "archive_sha256": "11418fddd5e05444e4b24705d5313e5e26ba9b7a07c9099062fdab3206653e7e",
+      "regular_member_occurrences": 7,
+      "integrity": "sha512-DaDeUkXZKjdGhgYaHNJTV9pV7Y9B3b644jCLs9Upc3VeNGg6LWARAT6O+Q+/COo+2gg/bM5rhpMAtf70WqfBdQ=="
+    },
+    {
+      "path": "node_modules/@csstools/css-tokenizer",
+      "name": "@csstools/css-tokenizer",
+      "version": "3.0.4",
+      "archive_sha256": "0a92d4d311b7acf320aadcb632acde29569711f8eadcca9f0e980f3af93f4339",
+      "regular_member_occurrences": 7,
+      "integrity": "sha512-Vd/9EVDiu6PPJt9yAh6roZP6El1xHrdvIVGjyBsHR0RYwNHgL7FJPyIIW4fANJNG6FtyZfvlRPpFI4ZM/lubvw=="
+    },
+    {
+      "path": "node_modules/agent-base",
+      "name": "agent-base",
+      "version": "7.1.4",
+      "archive_sha256": "7dd4a61668a9a4e8d4e903f1a254f94d53dafd3f316f2b9b597c5ad8c79cb57e",
+      "regular_member_occurrences": 12,
+      "integrity": "sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ=="
+    },
+    {
+      "path": "node_modules/cssstyle",
+      "name": "cssstyle",
+      "version": "4.6.0",
+      "archive_sha256": "c3698bac3074af4449a75345eabc31d5b43fdeb8267cffe0b2907c196fde5929",
+      "regular_member_occurrences": 86,
+      "integrity": "sha512-2z+rWdzbbSZv6/rhtvzvqeZQHrBaqgogqt85sqFNbabZOuFbCVFb8kPeEtZjiKkbrm395irpNKiYeFeLiQnFPg=="
+    },
+    {
+      "path": "node_modules/data-urls",
+      "name": "data-urls",
+      "version": "5.0.0",
+      "archive_sha256": "207c4648a8378e07c1816b15ed67b966d250dd099c488f4b2918ea9fad54f52a",
+      "regular_member_occurrences": 5,
+      "integrity": "sha512-ZYP5VBHshaDAiVZxjbRVcFJpc+4xGgT0bK3vzy1HLN8jTO975HEbuYzZJcHoQEY5K1a0z8YayJkyVETa08eNTg=="
+    },
+    {
+      "path": "node_modules/debug",
+      "name": "debug",
+      "version": "4.4.3",
+      "archive_sha256": "89c1ac9c946ee8905a875837114528e97eeae35e03be3190584b2216af43e4a7",
+      "regular_member_occurrences": 7,
+      "integrity": "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA=="
+    },
+    {
+      "path": "node_modules/decimal.js",
+      "name": "decimal.js",
+      "version": "10.6.0",
+      "archive_sha256": "433210122e8149972f64054c54b0ce0872e5f15a3c5835aab57ff1a8e6d071b1",
+      "regular_member_occurrences": 6,
+      "integrity": "sha512-YpgQiITW3JXGntzdUmyUR1V812Hn8T1YVXhCu+wO3OpS4eU9l4YdD3qjyiKdV6mvV29zapkMeD390UVEf2lkUg=="
+    },
+    {
+      "path": "node_modules/entities",
+      "name": "entities",
+      "version": "6.0.1",
+      "archive_sha256": "a4de957ab0852f6c91eae59a6000ced5a25a04f0b6e1c3062fbad732a6b5479d",
+      "regular_member_occurrences": 86,
+      "integrity": "sha512-aN97NXWF6AWBTahfVOIrB/NShkzi5H7F9r1s9mD3cDj4Ko5f2qhhVoYMibXF7GlLveb/D2ioWay8lxI97Ven3g=="
+    },
+    {
+      "path": "node_modules/html-encoding-sniffer",
+      "name": "html-encoding-sniffer",
+      "version": "4.0.0",
+      "archive_sha256": "11c97fd835c46da51a793b369dbee136da1bdfd41417a17b93f9b53fad77d4cb",
+      "regular_member_occurrences": 4,
+      "integrity": "sha512-Y22oTqIU4uuPgEemfz7NDJz6OeKf12Lsu+QC+s3BVpda64lTiMYCyGwg5ki4vFxkMwQdeZDl2adZoqUgdFuTgQ=="
+    },
+    {
+      "path": "node_modules/http-proxy-agent",
+      "name": "http-proxy-agent",
+      "version": "7.0.2",
+      "archive_sha256": "785f73faa92bfba8d61da20bf59325ab2b3dca1bbc0bbac523406f404d8a6f02",
+      "regular_member_occurrences": 8,
+      "integrity": "sha512-T1gkAiYYDWYx3V5Bmyu7HcfcvL7mUrTWiM6yOfa3PIphViJ/gFPbvidQ+veqSOHci/PxBcDabeUNCzpOODJZig=="
+    },
+    {
+      "path": "node_modules/https-proxy-agent",
+      "name": "https-proxy-agent",
+      "version": "7.0.6",
+      "archive_sha256": "960f89e8e5240882f64249d04a538421dd39d62ffacc138544647cc3251bc0e0",
+      "regular_member_occurrences": 12,
+      "integrity": "sha512-vK9P5/iUfdl95AI+JVyUuIcVtd4ofvtrOr3HNtM2yxC9bnMbEdp3x01OhQNnjb8IJYi38VlTE3mBXwcfvywuSw=="
+    },
+    {
+      "path": "node_modules/iconv-lite",
+      "name": "iconv-lite",
+      "version": "0.6.3",
+      "archive_sha256": "7127ec148f994f031eff658a50dc0629f6010775a8202213b0526ec5e30fc8f4",
+      "regular_member_occurrences": 33,
+      "integrity": "sha512-4fCk79wshMdzMp2rH06qWrJE4iolqLhCUH+OiuIgU++RB0+94NlDL81atO7GX55uUKueo0txHNtvEyI6D7WdMw=="
+    },
+    {
+      "path": "node_modules/is-potential-custom-element-name",
+      "name": "is-potential-custom-element-name",
+      "version": "1.0.1",
+      "archive_sha256": "b6e425bb136422af133754814046a640c1573349755c63130c424abcee398621",
+      "regular_member_occurrences": 4,
+      "integrity": "sha512-bCYeRA2rVibKZd+s2625gGnGF/t7DSqDs4dP7CrLA1m7jKWz6pps0LpYLJN8Q64HtmPKJ1hrN3nzPNKFEKOUiQ=="
+    },
+    {
+      "path": "node_modules/jsdom",
+      "name": "jsdom",
+      "version": "26.1.0",
+      "archive_sha256": "5619b4779f68dec3ae076a97ccc5b8e4aeceaef7d4821ebcfcc1eb124b192000",
+      "regular_member_occurrences": 500,
+      "integrity": "sha512-Cvc9WUhxSMEo4McES3P7oK3QaXldCfNWp7pl2NNeiIFlCoLr3kfq9kb1fxftiwk1FLV7CvpvDfonxtzUDeSOPg=="
+    },
+    {
+      "path": "node_modules/lru-cache",
+      "name": "lru-cache",
+      "version": "10.4.3",
+      "archive_sha256": "0ea17b527beaaaac504ea7a7aaab90db0581dc9a2e117bfbdba44789f15496ed",
+      "regular_member_occurrences": 17,
+      "integrity": "sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ=="
+    },
+    {
+      "path": "node_modules/ms",
+      "name": "ms",
+      "version": "2.1.3",
+      "archive_sha256": "f6616e15e530ed552f9daa2d3ce71963947c6bc7c98c9b64fd3e673fd02622c6",
+      "regular_member_occurrences": 4,
+      "integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA=="
+    },
+    {
+      "path": "node_modules/nwsapi",
+      "name": "nwsapi",
+      "version": "2.2.28",
+      "archive_sha256": "955dacfdc21ce959bf397798e4c6125e00b8141e08dfff4f8b53956ade4ffc61",
+      "regular_member_occurrences": 7,
+      "integrity": "sha512-IlVB7OS7qrOsVYlpnFIkETjMwT9jwvmocJmmM+GZU/PAB3uGi9Ezd7vcWhWBUnSc0ya4ppmQITOyP1ez9gg8cg=="
+    },
+    {
+      "path": "node_modules/parse5",
+      "name": "parse5",
+      "version": "7.3.0",
+      "archive_sha256": "9316ca7af41da9e85071b62b9605aa0a6aaeb0463f833c29e7a331e7898f0420",
+      "regular_member_occurrences": 64,
+      "integrity": "sha512-IInvU7fabl34qmi9gY8XOVxhYyMyuH2xUNpb2q8/Y+7552KlejkRvqvD19nMoUW/uQGGbqNpA6Tufu5FL5BZgw=="
+    },
+    {
+      "path": "node_modules/punycode",
+      "name": "punycode",
+      "version": "2.3.1",
+      "archive_sha256": "e4ce59f9fbac44349abab87279ab658f6b4614916bec5e088ae3be9323e193bb",
+      "regular_member_occurrences": 5,
+      "integrity": "sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg=="
+    },
+    {
+      "path": "node_modules/rrweb-cssom",
+      "name": "rrweb-cssom",
+      "version": "0.8.0",
+      "archive_sha256": "6b975deba1561fbc7c6ce1e3982e354e958a34cc36097491083b472c8a922370",
+      "regular_member_occurrences": 30,
+      "integrity": "sha512-guoltQEx+9aMf2gDZ0s62EcV8lsXR+0w8915TC3ITdn2YueuNjdAYh/levpU9nFaoChh9RUS5ZdQMrKfVEN9tw=="
+    },
+    {
+      "path": "node_modules/safer-buffer",
+      "name": "safer-buffer",
+      "version": "2.1.2",
+      "archive_sha256": "78812f65ae3b98071ce1c9bacbe0666f4220d0b2753c2a11530eb27df440a3b3",
+      "regular_member_occurrences": 7,
+      "integrity": "sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg=="
+    },
+    {
+      "path": "node_modules/saxes",
+      "name": "saxes",
+      "version": "6.0.0",
+      "archive_sha256": "1cdf52fbbe1ccbd175c365d2b8e63f46e590e74aff23fa6a44a6ec51522e96db",
+      "regular_member_occurrences": 5,
+      "integrity": "sha512-xAg7SOnEhrm5zI3puOOKyy1OMcMlIJZYNJY7xLBwSze0UjhPLnWfj2GF2EpT0jmzaJKIWKHLsaSSajf35bcYnA=="
+    },
+    {
+      "path": "node_modules/symbol-tree",
+      "name": "symbol-tree",
+      "version": "3.2.4",
+      "archive_sha256": "8a69700a00d00bdbbadf116f94398cc37f38ecdda559dc6220e17eb977b94abc",
+      "regular_member_occurrences": 7,
+      "integrity": "sha512-9QNk5KwDF+Bvz+PyObkmSYjI5ksVUYtjW7AU22r2NKcfLJcXp96hkDWU3+XndOsUb+AQ9QhfzfCT2O+CNWT5Tw=="
+    },
+    {
+      "path": "node_modules/tldts",
+      "name": "tldts",
+      "version": "6.1.86",
+      "archive_sha256": "80d90fdad94b1c9f2415bb64829a00a5d577f3b2ce97c566e5b080d5b420ccc6",
+      "regular_member_occurrences": 30,
+      "integrity": "sha512-WMi/OQ2axVTf/ykqCQgXiIct+mSQDFdH2fkwhPwgEwvJ1kSzZRiinb0zF2Xb8u4+OqPChmyI6MEu4EezNJz+FQ=="
+    },
+    {
+      "path": "node_modules/tldts-core",
+      "name": "tldts-core",
+      "version": "6.1.86",
+      "archive_sha256": "f75448d0aa827cc18c8344c8e0f703a68d977f294d81f16d73e8126a0a9bfe84",
+      "regular_member_occurrences": 71,
+      "integrity": "sha512-Je6p7pkk+KMzMv2XXKmAE3McmolOQFdxkKw0R8EYNr7sELW46JqnNeTX8ybPiQgvg1ymCoF8LXs5fzFaZvJPTA=="
+    },
+    {
+      "path": "node_modules/tough-cookie",
+      "name": "tough-cookie",
+      "version": "5.1.2",
+      "archive_sha256": "73baea52c8cdd34f301126e7b4e47c19ec43e228d49c9db5230b1dc3039ac43b",
+      "regular_member_occurrences": 41,
+      "integrity": "sha512-FVDYdxtnj0G6Qm/DhNPSb8Ju59ULcup3tuJxkFb5K8Bv2pUXILbf0xZWU8PX8Ov19OXljbUyveOFwRMwkXzO+A=="
+    },
+    {
+      "path": "node_modules/tr46",
+      "name": "tr46",
+      "version": "5.1.1",
+      "archive_sha256": "62dbfa0e7959c7bf972b157afcbedd7432116891c374b7de3f78224bd7e4d7e6",
+      "regular_member_occurrences": 7,
+      "integrity": "sha512-hdF5ZgjTqgAntKkklYw0R03MG2x/bSzTtkxmIRw/sTNV8YXsCJ1tfLAX23lhxhHJlEf3CRCOCGGWw3vI3GaSPw=="
+    },
+    {
+      "path": "node_modules/w3c-xmlserializer",
+      "name": "w3c-xmlserializer",
+      "version": "5.0.0",
+      "archive_sha256": "7fea0c33bb82228932e677a4c7aaaad45bdb04541d8517e40700355cbefebd03",
+      "regular_member_occurrences": 6,
+      "integrity": "sha512-o8qghlI8NZHU1lLPrpi2+Uq7abh4GGPpYANlalzWxyWteJOCsr/P+oPBA49TOLu5FTZO4d3F9MnWJfiMo4BkmA=="
+    },
+    {
+      "path": "node_modules/webidl-conversions",
+      "name": "webidl-conversions",
+      "version": "7.0.0",
+      "archive_sha256": "fd4d12781018d99e2cc68cf2d997215a0b301761ab26ac2a171116960419e454",
+      "regular_member_occurrences": 4,
+      "integrity": "sha512-VwddBukDzu71offAQR975unBIGqfKZpM+8ZX6ySk8nYhVoo5CYaZyzt3YBvYtRtO+aoGlqxPg/B87NGVZ/fu6g=="
+    },
+    {
+      "path": "node_modules/whatwg-encoding",
+      "name": "whatwg-encoding",
+      "version": "3.1.1",
+      "archive_sha256": "86295e4f0565d4d0de730180dcc32ccf8c4a001831d361a1493b4e9a25e5c8d3",
+      "regular_member_occurrences": 6,
+      "integrity": "sha512-6qN4hJdMwfYBtE3YBTTHhoeuUrDBPZmbQaxWAqSALV/MeEnR5z1xd8UKud2RAkFoPkmB+hli1TZSnyi84xz1vQ=="
+    },
+    {
+      "path": "node_modules/whatwg-mimetype",
+      "name": "whatwg-mimetype",
+      "version": "4.0.0",
+      "archive_sha256": "d1618a0f551c0b9d770f9ae15b54313956713d1430298e59dfc4f5d4b4bb5183",
+      "regular_member_occurrences": 8,
+      "integrity": "sha512-QaKxh0eNIi2mE9p2vEdzfagOKHCcj1pJ56EEHGQOVxp8r9/iszLUUV7v89x9O1p/T+NlTM5W7jW6+cz4Fq1YVg=="
+    },
+    {
+      "path": "node_modules/whatwg-url",
+      "name": "whatwg-url",
+      "version": "14.2.0",
+      "archive_sha256": "b26982a9855af10a5cd8fedbdba5ac73db4b8eab1f81528104f585039fac863e",
+      "regular_member_occurrences": 17,
+      "integrity": "sha512-De72GdQZzNTUBBChsXueQUnPKDkg/5A5zp7pFDuQAj5UFoENpiACU0wlCvzpAGnTkj++ihpKwKyYewn/XNUbKw=="
+    },
+    {
+      "path": "node_modules/ws",
+      "name": "ws",
+      "version": "8.23.1",
+      "archive_sha256": "86236e8c3cc4fd2d136d413670efb5b105ebddfbda975f1143b8b0429d584ade",
+      "regular_member_occurrences": 19,
+      "integrity": "sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA=="
+    },
+    {
+      "path": "node_modules/xml-name-validator",
+      "name": "xml-name-validator",
+      "version": "5.0.0",
+      "archive_sha256": "3d40b1428dae32a6328ea20543abaafb72101a2652a95f43ec8757fef213f0be",
+      "regular_member_occurrences": 4,
+      "integrity": "sha512-EvGK8EJ3DhaHfbRlETOWAS5pO9MZITeauHKJyb8wyajUfQUenkIg2MvLDTZ4T/TgIcm3HU0TFBgWWboAZ30UHg=="
+    },
+    {
+      "path": "node_modules/xmlchars",
+      "name": "xmlchars",
+      "version": "2.2.0",
+      "archive_sha256": "bdf900298963e4bd95b76aa95e96d29f05687e6ae662d617061778267b576da8",
+      "regular_member_occurrences": 18,
+      "integrity": "sha512-JZnDKK8B0RCDw84FNdDAIpZK+JuJw+s7Lz8nksI7SIuU3UXJJslUthsi+uWBUYOwPFwW7W7PRLRfUKpxjtjFCw=="
+    }
+  ],
+  "dependency_links": {
+    "node_modules/.bin/tldts": "../tldts/bin/cli.js"
+  },
+  "vendor_releases_verified": [
+    {
+      "name": "vue",
+      "version": "3.5.17",
+      "metadata_sha256": "20202b851d9aeba99565c4c8cb018571c0b7995353495af11f8e225e3ce1f52a",
+      "archive_sha256": "0516223c8b0172cf63996b412d42c147b35455b967c17529ab0ca1be0f41df54",
+      "sha1": "ea8a6a45abb2b0620e7d479319ce8434b55650cf",
+      "integrity": "sha512-LbHV3xPN9BeljML+Xctq4lbz2lVHCR6DtbpTf5XIO6gugpXUN49j2QQPcMj086r9+AkJ0FfUT8xjulKKBkkr9g=="
+    },
+    {
+      "name": "vue-i18n",
+      "version": "9.14.5",
+      "metadata_sha256": "ee1321a76b9067a50f76953b376f3ce2c4f3a98bec0248daee2395f3d1bf811a",
+      "archive_sha256": "39deac8cb356758cee3223a06705030a69f74d647f04013cd6394272f131b685",
+      "sha1": "72fbf4384b83a1c59ec9e01ff5d30224bd9150cf",
+      "integrity": "sha512-0jQ9Em3ymWngyiIkj0+c/k7WgaPO+TNzjKSNq9BvBQaKJECqn9cd9fL4tkDhB5G1QBskGl9YxxbDAhgbFtpe2g=="
+    },
+    {
+      "name": "element-plus",
+      "version": "2.10.2",
+      "metadata_sha256": "f28c8c418b19490136f69ad1cc0e9ad47e05ab688690c3917dde80c82646d955",
+      "archive_sha256": "020bca28cab467cb55c7fd264d7c483dd52ea9940c6b0ff59bbff3c5b586ad6c",
+      "sha1": "5eb8ea6aa54cfdd88b903d7d65b623bdaeaf899d",
+      "integrity": "sha512-p2KiAa0jEGXrzdlTAfpiS7HQFAhla4gvx6H7RuDf+OO0uC3DGpolxvdHjFR8gt7+vaWyxQNcHa1sAdBkmjqlgA=="
+    },
+    {
+      "name": "element-plus",
+      "version": "2.10.4",
+      "metadata_sha256": "4aa14175c5f975d2d89916a7d4061b6e91ea855ac4d29081b6f0bd3cf273b844",
+      "archive_sha256": "01c5f3fe117f3a0f9a0c1ff2e4d3e736979caf987721dfe3fa41515e70c9ab01",
+      "sha1": "72de60a6074be79f9f1b299f422e7ac96a3b5e9a",
+      "integrity": "sha512-UD4elWHrCnp1xlPhbXmVcaKFLCRaRAY6WWRwemGfGW3ceIjXm9fSYc9RNH3AiOEA6Ds1p9ZvhCs76CR9J8Vd+A=="
+    },
+    {
+      "name": "jquery",
+      "version": "2.1.1",
+      "metadata_sha256": "92f3dcfa94d44c1e2622067d2ba02def432e6fd004b8327e4b66de702d121806",
+      "archive_sha256": "16de0b23163cf2a03c01dae3df6d7dc06cf75fcac53dcb6d5c91be5528d14a06",
+      "sha1": "828fc60f50f7ee5983363ef4eb01c5f70af4bd5b",
+      "integrity": "sha512-y+iOyLV9My82vtN1cc96DLlklSv15h5Jjug52TK+vXmgtN/dE89WvmP1W/g7lL+RWFzdsTmBwJgX/yf4RY9mPA=="
+    }
+  ],
+  "vendor_comparisons_verified": [
+    {
+      "resource": "resources/web/homepage/js/elementLang/de_DE.js",
+      "kind": "delete_exactly_one_final_LF",
+      "archive": "vendor-provenance/packages/element-plus-2.10.4/package.tgz",
+      "member": "package/dist/locale/de.js",
+      "canonical_sha256": "6a2c582779852f2e02c63fecaee64024a0d4994626c7d7d720c29c3fae97bdad",
+      "source_sha256": "cbc4cc6ea2e8046bea1db22f31c55a9fe189db65bf1f1da1edfdebeb62c4e2e3"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementLang/en.js",
+      "kind": "delete_exactly_one_final_LF",
+      "archive": "vendor-provenance/packages/element-plus-2.10.4/package.tgz",
+      "member": "package/dist/locale/en.js",
+      "canonical_sha256": "347744f62601f716305d625474593cc3a1a58d71a146e4ac8d591b56cb8e48ad",
+      "source_sha256": "7432b04c661c813b279547d8764ec218ddae9c100fa40fd5b15a639c1cd8eb8a"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementLang/es_ES.js",
+      "kind": "delete_exactly_one_final_LF",
+      "archive": "vendor-provenance/packages/element-plus-2.10.4/package.tgz",
+      "member": "package/dist/locale/es.js",
+      "canonical_sha256": "b2a2b975d2bc48f97e5dcd200f8bc4572655fc421cbcbcaf662b88fc2868c74d",
+      "source_sha256": "70630015a80554105d5bbb995d5edb4cc079f258e3759ede3c74e19f3b72296b"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementLang/fr_FR.js",
+      "kind": "delete_exactly_one_final_LF",
+      "archive": "vendor-provenance/packages/element-plus-2.10.4/package.tgz",
+      "member": "package/dist/locale/fr.js",
+      "canonical_sha256": "908188dc9d2d2c369a89713594005d15beea3ed7d6787157f543a46a489923d2",
+      "source_sha256": "6b1d677ad58f27998eb2e8e91810e02d1520ffebb1c0aabf851ae33e0630cbb8"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementLang/ko_KR.js",
+      "kind": "delete_exactly_one_final_LF",
+      "archive": "vendor-provenance/packages/element-plus-2.10.4/package.tgz",
+      "member": "package/dist/locale/ko.js",
+      "canonical_sha256": "ea239ab8c47720a903e53783874dcccbeea40d697937fab3f348d5417d2c15ec",
+      "source_sha256": "ee1b906c43243ef050f333d11c182dd174d66d6656602ec6b2283aaa07ccaa0b"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementLang/lt_LT.js",
+      "kind": "delete_exactly_one_final_LF",
+      "archive": "vendor-provenance/packages/element-plus-2.10.4/package.tgz",
+      "member": "package/dist/locale/lt.js",
+      "canonical_sha256": "a8ec1db1d7cbac57c34675cd7f045cbda3490b90092cec8b2cce2043b45be571",
+      "source_sha256": "0b5fe59b5fef9b7f2cbfdda4e73a1fa647f12c9bd726512232dce0166efa2a2f"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementLang/ru_RU.js",
+      "kind": "delete_exactly_one_final_LF",
+      "archive": "vendor-provenance/packages/element-plus-2.10.4/package.tgz",
+      "member": "package/dist/locale/ru.js",
+      "canonical_sha256": "4f8de8785249773d40bdd44e9473395c161d7e79662b9ec26779893e3c5e7d9f",
+      "source_sha256": "353264fb2f27ec9cd8b63ec29d6e918eabdba2ffbf29d4f0b505cb0f747e7a79"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementLang/zh_CN.js",
+      "kind": "delete_exactly_one_final_LF",
+      "archive": "vendor-provenance/packages/element-plus-2.10.4/package.tgz",
+      "member": "package/dist/locale/zh-cn.js",
+      "canonical_sha256": "e445db3c431a2f7b17560604ef41adb3d81f86e173f6522364137dee220ccaec",
+      "source_sha256": "18b54ccc8564e5f62b1849e0ffc70c6cf00cd378122bc0e8db2df4365428d8e7"
+    },
+    {
+      "resource": "resources/web/homepage/js/elementPlus.js",
+      "kind": "delete_exactly_one_final_LF",
+      "archive": "vendor-provenance/packages/element-plus-2.10.2/package.tgz",
+      "member": "package/dist/index.full.js",
+      "canonical_sha256": "f2381697571e064e322bd69331a59deef2a1615b76dfd45795dfbef25029ade8",
+      "source_sha256": "4840b86085a67456c82effca7cae25838d5503a8df1764e8690075fba986567d"
+    },
+    {
+      "resource": "resources/web/homepage/js/vue-i18n.js",
+      "kind": "delete_exactly_one_final_LF",
+      "archive": "vendor-provenance/packages/vue-i18n-9.14.5/package.tgz",
+      "member": "package/dist/vue-i18n.global.prod.js",
+      "canonical_sha256": "112ed7006f9f5f84ad17d775b6e32d3ca8d6b32abf427030521eee71d855321a",
+      "source_sha256": "597f6307191d01ba69efb9bc88e2c2913432ddf35c8a47fee37f7e6ae9228588"
+    },
+    {
+      "resource": "resources/web/homepage/js/vue@3.js",
+      "kind": "delete_exactly_one_final_LF",
+      "archive": "vendor-provenance/packages/vue-3.5.17/package.tgz",
+      "member": "package/dist/vue.global.prod.js",
+      "canonical_sha256": "d648e7acd318f2a31f5d65eaf1d09f4987fc9cec0a3b8bb15750ab673761004b",
+      "source_sha256": "4cfa2ce319ba2fc9c4f49a2790ceb68919c7590a14829c0dd2cf2239d344eaf3"
+    },
+    {
+      "resource": "resources/web/include/jquery-2.1.1.min.js",
+      "kind": "exact_upstream_Git_blob_reuse",
+      "upstream_commit": "70931e5321fa66966a5bfb251efca0e82307d427",
+      "upstream_paths": [
+        "resources/web/guide/js/jquery-2.1.1.min.js"
+      ],
+      "source_sha256": "9451ed8fd4c4fd0d216a5f3e80409c0f8759a404fb1dda1f9b8b27aa39d74a6f"
+    },
+    {
+      "resource": "resources/web/include/json2.js",
+      "kind": "exact_upstream_Git_blob_reuse",
+      "upstream_commit": "70931e5321fa66966a5bfb251efca0e82307d427",
+      "upstream_paths": [
+        "resources/web/guide/js/json2.js",
+        "resources/web/login/js/json2.js"
+      ],
+      "source_sha256": "a007665847c56ceb60d3484735fcfad6979331d4b10740803ae1f31c4fa55df4"
+    }
+  ],
+  "jquery_exact_transform": {
+    "schema_version": 1,
+    "vendor_version": "2.1.1",
+    "canonical_sha256": "c0d4098bc8b34c6f87a3d7723988ae81214a53a0bb4a1d4d36a67640f98ed079",
+    "fork_sha256": "9451ed8fd4c4fd0d216a5f3e80409c0f8759a404fb1dda1f9b8b27aa39d74a6f",
+    "exact_transform_match": true,
+    "transform": [
+      {
+        "operation": "delete_suffix",
+        "ascii": "//# sourceMappingURL=jquery.min.map"
+      },
+      {
+        "operation": "prepend",
+        "hex": "efbbbf"
+      }
+    ],
+    "upstream_base_exact_reuse": true,
+    "coverage_credit": false
+  },
+  "fresh_AST_and_raw_V8_review": {
+    "status": "passed",
+    "runtime": {
+      "node": "v24.22.3",
+      "v8": "13.6.233.17-node.63",
+      "versions": {
+        "node": "24.22.3",
+        "acorn": "8.18.0",
+        "ada": "4.0.0",
+        "amaro": "1.1.11",
+        "ares": "1.34.9",
+        "brotli": "1.2.1",
+        "cldr": "48.0",
+        "icu": "78.3",
+        "llhttp": "9.4.4",
+        "merve": "1.2.2",
+        "modules": "137",
+        "napi": "10",
+        "nbytes": "0.1.4",
+        "ncrypto": "0.0.1",
+        "nghttp2": "1.70.0",
+        "nghttp3": "",
+        "ngtcp2": "",
+        "openssl": "3.5.9",
+        "simdjson": "4.6.11",
+        "simdutf": "6.4.0",
+        "sqlite": "3.54.1",
+        "tz": "2026e",
+        "undici": "7.30.2",
+        "unicode": "17.0",
+        "uv": "1.52.1",
+        "uvwasi": "0.0.23",
+        "v8": "13.6.233.17-node.63",
+        "zlib": "1.3.2.1-motley-285e94b",
+        "zstd": "1.5.7"
+      },
+      "platform": "linux",
+      "arch": "x64"
+    },
+    "executable_sha256": "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa",
+    "parser": {
+      "name": "Acorn",
+      "version": "8.18.0",
+      "source_sha256": "fc3ed7b81e58464715d0291402892f22c3d86ea75302645a330390f85d8015c9",
+      "retained_source_equals_current_embedded_source": true
+    },
+    "inert_HTML_tokenizer": "Python standard-library HTMLParser; exact Unicode, UTF-16 and UTF-8 extent cross-checks",
+    "original_external_scripts_freshly_parsed": [
+      {
+        "resource": "resources/web/homepage/js/vue@3.js",
+        "source_sha256": "4cfa2ce319ba2fc9c4f49a2790ceb68919c7590a14829c0dd2cf2239d344eaf3",
+        "utf16_code_units": 159001,
+        "top_level_statements": 1
+      },
+      {
+        "resource": "resources/web/homepage/js/vue-i18n.js",
+        "source_sha256": "597f6307191d01ba69efb9bc88e2c2913432ddf35c8a47fee37f7e6ae9228588",
+        "utf16_code_units": 58163,
+        "top_level_statements": 1
+      },
+      {
+        "resource": "resources/web/homepage/js/elementPlus.js",
+        "source_sha256": "4840b86085a67456c82effca7cae25838d5503a8df1764e8690075fba986567d",
+        "utf16_code_units": 2203564,
+        "top_level_statements": 1
+      },
+      {
+        "resource": "resources/web/include/jquery-2.1.1.min.js",
+        "source_sha256": "9451ed8fd4c4fd0d216a5f3e80409c0f8759a404fb1dda1f9b8b27aa39d74a6f",
+        "utf16_code_units": 84246,
+        "top_level_statements": 1
+      },
+      {
+        "resource": "resources/web/include/json2.js",
+        "source_sha256": "a007665847c56ceb60d3484735fcfad6979331d4b10740803ae1f31c4fa55df4",
+        "utf16_code_units": 6669,
+        "top_level_statements": 3
+      },
+      {
+        "resource": "resources/web/include/globalapi.js",
+        "source_sha256": "72356a398d3d1dc59bb8b1e3a1beeff69d3a0e265affe67f231d781a6391a0b5",
+        "utf16_code_units": 8222,
+        "top_level_statements": 30
+      },
+      {
+        "resource": "resources/web/include/swiper/swiper-bundle.min.js",
+        "source_sha256": "330fe5965859f5757348be82340b21f1d473cc9b3fb8c3b1fcd4e082aaf4c0a9",
+        "utf16_code_units": 135574,
+        "top_level_statements": 1
+      },
+      {
+        "resource": "resources/web/data/text.js",
+        "source_sha256": "c13fbba3fe3ff29417067577bef39a2239f576bcb484671a4527a2a65e5cfd6f",
+        "utf16_code_units": 63330,
+        "top_level_statements": 4
+      },
+      {
+        "resource": "resources/web/homepage/js/text.js",
+        "source_sha256": "6bfc8c0a57696780809c6a1c379fdcc6fa03499651716a969757390832986196",
+        "utf16_code_units": 16755,
+        "top_level_statements": 4
+      },
+      {
+        "resource": "resources/web/homepage/js/home.js",
+        "source_sha256": "ed225b67b92a164245bb5a75697576e038c9eb4ad22da91fc18fb8f41aa0f6e7",
+        "utf16_code_units": 13818,
+        "top_level_statements": 40
+      },
+      {
+        "resource": "resources/web/homepage/js/elementLang/zh_CN.js",
+        "source_sha256": "18b54ccc8564e5f62b1849e0ffc70c6cf00cd378122bc0e8db2df4365428d8e7",
+        "utf16_code_units": 6460,
+        "top_level_statements": 1
+      },
+      {
+        "resource": "resources/web/homepage/js/elementLang/en.js",
+        "source_sha256": "7432b04c661c813b279547d8764ec218ddae9c100fa40fd5b15a639c1cd8eb8a",
+        "utf16_code_units": 5111,
+        "top_level_statements": 1
+      },
+      {
+        "resource": "resources/web/homepage/js/elementLang/ko_KR.js",
+        "source_sha256": "ee1b906c43243ef050f333d11c182dd174d66d6656602ec6b2283aaa07ccaa0b",
+        "utf16_code_units": 6542,
+        "top_level_statements": 1
+      },
+      {
+        "resource": "resources/web/homepage/js/elementLang/de_DE.js",
+        "source_sha256": "cbc4cc6ea2e8046bea1db22f31c55a9fe189db65bf1f1da1edfdebeb62c4e2e3",
+        "utf16_code_units": 4028,
+        "top_level_statements": 1
+      },
+      {
+        "resource": "resources/web/homepage/js/elementLang/fr_FR.js",
+        "source_sha256": "6b1d677ad58f27998eb2e8e91810e02d1520ffebb1c0aabf851ae33e0630cbb8",
+        "utf16_code_units": 5591,
+        "top_level_statements": 1
+      },
+      {
+        "resource": "resources/web/homepage/js/elementLang/lt_LT.js",
+        "source_sha256": "0b5fe59b5fef9b7f2cbfdda4e73a1fa647f12c9bd726512232dce0166efa2a2f",
+        "utf16_code_units": 4156,
+        "top_level_statements": 1
+      },
+      {
+        "resource": "resources/web/homepage/js/elementLang/es_ES.js",
+        "source_sha256": "70630015a80554105d5bbb995d5edb4cc079f258e3759ede3c74e19f3b72296b",
+        "utf16_code_units": 3856,
+        "top_level_statements": 1
+      },
+      {
+        "resource": "resources/web/homepage/js/elementLang/ru_RU.js",
+        "source_sha256": "353264fb2f27ec9cd8b63ec29d6e918eabdba2ffbf29d4f0b505cb0f747e7a79",
+        "utf16_code_units": 8141,
+        "top_level_statements": 1
+      }
+    ],
+    "original_inline_scripts": [
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "source_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+        "ordinal": 18,
+        "attributes": {},
+        "start_utf16": 20872,
+        "end_utf16": 32549,
+        "start_byte": 20880,
+        "end_byte": 32883,
+        "body_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df"
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-19",
+        "source_sha256": "a992ba12719fc33d600a718625a84569b7d5b13b788ed7f3234f3856072681d1",
+        "ordinal": 19,
+        "attributes": {
+          "type": "text/javascript"
+        },
+        "start_utf16": 32592,
+        "end_utf16": 33451,
+        "start_byte": 32926,
+        "end_byte": 33785,
+        "body_sha256": "a992ba12719fc33d600a718625a84569b7d5b13b788ed7f3234f3856072681d1"
+      }
+    ],
+    "exact_onload_source_bound": true,
+    "source_inventory_counts": [
+      {
+        "resource": "resources/web/homepage/js/text.js",
+        "functions": 1
+      },
+      {
+        "resource": "resources/web/homepage/js/home.js",
+        "functions": 37
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "functions": 23
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-19",
+        "functions": 2
+      }
+    ],
+    "content_baseline": {
+      "commit": "70931e5321fa66966a5bfb251efca0e82307d427",
+      "home_delta": [
+        {
+          "name": "OnInit",
+          "classification": "changed"
+        },
+        {
+          "name": "Set_RecentFile_MouseRightBtn_Event",
+          "classification": "structurally_identical"
+        },
+        {
+          "name": "HandleStudio",
+          "classification": "changed"
+        },
+        {
+          "name": "GotoMenu",
+          "classification": "changed"
+        },
+        {
+          "name": "SetLoginInfo",
+          "classification": "changed"
+        },
+        {
+          "name": "SetUserOffline",
+          "classification": "structurally_identical"
+        },
+        {
+          "name": "SetMallUrl",
+          "classification": "structurally_identical"
+        },
+        {
+          "name": "ShowRecentFileList",
+          "classification": "structurally_identical"
+        },
+        {
+          "name": "ShowRecnetFileContextMenu",
+          "classification": "structurally_identical"
+        },
+        {
+          "name": "SendMsg_GetLoginInfo",
+          "classification": "structurally_identical"
+        },
+        {
+          "name": "SendMsg_GetRecentFile",
+          "classification": "structurally_identical"
+        },
+        {
+          "name": "OnLoginOrRegister",
+          "classification": "structurally_identical"
+        },
+        {
+          "name": "OnClickModelDepot",
+          "classification": "structurally_identical"
+        },
+        {
+          "name": "OnClickNewProject",
+          "classification": "structurally_identical"
+        },
+        {
+          "name": "OnClickOpenProject",
+          "classification": "structurally_identical"
+        },
+        {
+          "name": "OnOpenRecentFile",
+          "classification": "structurally_identical"
+        },
+        {
+          "name": "OnDeleteRecentFile",
+          "classification": "structurally_identical"
+        },
+        {
+          "name": "OnDeleteAllRecentFiles",
+          "classification": "structurally_identical"
+        },
+        {
+          "name": "UpdateRecentClearBtnDisplay",
+          "classification": "structurally_identical"
+        },
+        {
+          "name": "OnExploreRecentFile",
+          "classification": "structurally_identical"
+        },
+        {
+          "name": "OnLogOut",
+          "classification": "structurally_identical"
+        },
+        {
+          "name": "BeginDownloadNetworkPlugin",
+          "classification": "structurally_identical"
+        },
+        {
+          "name": "OutputKey",
+          "classification": "structurally_identical"
+        },
+        {
+          "name": "OpenWikiUrl",
+          "classification": "structurally_identical"
+        },
+        {
+          "name": "InitStaffPick",
+          "classification": "structurally_identical"
+        },
+        {
+          "name": "SendMsg_GetStaffPick",
+          "classification": "structurally_identical"
+        },
+        {
+          "name": "ShowStaffPick",
+          "classification": "changed"
+        },
+        {
+          "name": "OpenOneStaffPickModel",
+          "classification": "structurally_identical"
+        },
+        {
+          "name": "OnClickOpenImageGenerate3D",
+          "classification": "added"
+        },
+        {
+          "name": "OpenUrl",
+          "classification": "added"
+        },
+        {
+          "name": "SendNetworkRequestGet",
+          "classification": "added"
+        },
+        {
+          "name": "SendShowPromoShare",
+          "classification": "added"
+        },
+        {
+          "name": "SendTrackShopifyClick",
+          "classification": "added"
+        },
+        {
+          "name": "SetLoginPanelVisibility",
+          "classification": "deleted"
+        }
+      ],
+      "home_delta_counts": {
+        "changed": 5,
+        "added": 5,
+        "structurally_identical": 23,
+        "deleted": 1
+      },
+      "html_is_modified_existing_file": true,
+      "html_baseline_sha256": "495a311bd26b7489faef5dce7a8f50f96f4b71c860cca5b654bb1ee2d83fd7c2",
+      "application_inline_script_is_added": true,
+      "inherited_keyboard_inline_AST_unchanged": true,
+      "text_js_is_added_file": true,
+      "deleted_function": "SetLoginPanelVisibility"
+    },
+    "custom_function_bodies": 34,
+    "observed_ranges": 117,
+    "positive_ranges": 116,
+    "independently_derived_functions": [
+      {
+        "resource": "resources/web/homepage/js/text.js",
+        "id": "resources/web/homepage/js/text.js#16043:16754",
+        "name": "TranslatePageMyPoint",
+        "type": "FunctionDeclaration",
+        "start_offset": 16043,
+        "end_offset": 16754,
+        "source_sha256": "6bfc8c0a57696780809c6a1c379fdcc6fa03499651716a969757390832986196",
+        "definition_sha256": "7f94620b0f4b8f3c792c0057f9fc15ab3781be3578ddd8dc53292fe0f72aea4e",
+        "loc": {
+          "start": {
+            "line": 357,
+            "column": 0
+          },
+          "end": {
+            "line": 381,
+            "column": 1
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "Program",
+        "enclosing_function_ids": [],
+        "qualified_name": "TranslatePageMyPoint",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 16043,
+            "end_offset": 16754
+          }
+        ],
+        "role": "added_translation_function"
+      },
+      {
+        "resource": "resources/web/homepage/js/home.js",
+        "id": "resources/web/homepage/js/home.js#891:1080",
+        "name": "OnInit",
+        "type": "FunctionDeclaration",
+        "start_offset": 891,
+        "end_offset": 1080,
+        "source_sha256": "ed225b67b92a164245bb5a75697576e038c9eb4ad22da91fc18fb8f41aa0f6e7",
+        "definition_sha256": "7c484e269521450967f0c2c3707d8b50789ba9c89d43fc787a5ccb39ec1e08cd",
+        "loc": {
+          "start": {
+            "line": 5,
+            "column": 0
+          },
+          "end": {
+            "line": 15,
+            "column": 1
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "Program",
+        "enclosing_function_ids": [],
+        "qualified_name": "OnInit",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 891,
+            "end_offset": 1080
+          }
+        ],
+        "role": "changed_home_function"
+      },
+      {
+        "resource": "resources/web/homepage/js/home.js",
+        "id": "resources/web/homepage/js/home.js#2461:3490",
+        "name": "HandleStudio",
+        "type": "FunctionDeclaration",
+        "start_offset": 2461,
+        "end_offset": 3490,
+        "source_sha256": "ed225b67b92a164245bb5a75697576e038c9eb4ad22da91fc18fb8f41aa0f6e7",
+        "definition_sha256": "ebf3da5f4bf07d4a3f0761f3ac531c4201abcf63caff141d658cf7609e1ba416",
+        "loc": {
+          "start": {
+            "line": 81,
+            "column": 0
+          },
+          "end": {
+            "line": 135,
+            "column": 1
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "Program",
+        "enclosing_function_ids": [],
+        "qualified_name": "HandleStudio",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 2461,
+            "end_offset": 3490
+          }
+        ],
+        "role": "changed_home_function"
+      },
+      {
+        "resource": "resources/web/homepage/js/home.js",
+        "id": "resources/web/homepage/js/home.js#3492:3959",
+        "name": "GotoMenu",
+        "type": "FunctionDeclaration",
+        "start_offset": 3492,
+        "end_offset": 3959,
+        "source_sha256": "ed225b67b92a164245bb5a75697576e038c9eb4ad22da91fc18fb8f41aa0f6e7",
+        "definition_sha256": "8e3e0aec61080d160bef9eb827e724c6cd5a957964806abdc78066b204d0546c",
+        "loc": {
+          "start": {
+            "line": 137,
+            "column": 0
+          },
+          "end": {
+            "line": 159,
+            "column": 1
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "Program",
+        "enclosing_function_ids": [],
+        "qualified_name": "GotoMenu",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 3492,
+            "end_offset": 3959
+          }
+        ],
+        "role": "changed_home_function"
+      },
+      {
+        "resource": "resources/web/homepage/js/home.js",
+        "id": "resources/web/homepage/js/home.js#3961:4429",
+        "name": "SetLoginInfo",
+        "type": "FunctionDeclaration",
+        "start_offset": 3961,
+        "end_offset": 4429,
+        "source_sha256": "ed225b67b92a164245bb5a75697576e038c9eb4ad22da91fc18fb8f41aa0f6e7",
+        "definition_sha256": "8b790798a51ebdf5f80779a336925abd705081bd9dd232fe0b8910e4122b41fc",
+        "loc": {
+          "start": {
+            "line": 161,
+            "column": 0
+          },
+          "end": {
+            "line": 184,
+            "column": 1
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "Program",
+        "enclosing_function_ids": [],
+        "qualified_name": "SetLoginInfo",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 3961,
+            "end_offset": 4429
+          }
+        ],
+        "role": "changed_home_function"
+      },
+      {
+        "resource": "resources/web/homepage/js/home.js",
+        "id": "resources/web/homepage/js/home.js#11128:12267",
+        "name": "ShowStaffPick",
+        "type": "FunctionDeclaration",
+        "start_offset": 11128,
+        "end_offset": 12267,
+        "source_sha256": "ed225b67b92a164245bb5a75697576e038c9eb4ad22da91fc18fb8f41aa0f6e7",
+        "definition_sha256": "11442d2f2e2431378c9c56db5b56af62ce96b0b0b60f5787138a22bff102aaf1",
+        "loc": {
+          "start": {
+            "line": 480,
+            "column": 0
+          },
+          "end": {
+            "line": 513,
+            "column": 1
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "Program",
+        "enclosing_function_ids": [],
+        "qualified_name": "ShowStaffPick",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 11128,
+            "end_offset": 12267
+          }
+        ],
+        "role": "changed_home_function"
+      },
+      {
+        "resource": "resources/web/homepage/js/home.js",
+        "id": "resources/web/homepage/js/home.js#12539:12785",
+        "name": "OnClickOpenImageGenerate3D",
+        "type": "FunctionDeclaration",
+        "start_offset": 12539,
+        "end_offset": 12785,
+        "source_sha256": "ed225b67b92a164245bb5a75697576e038c9eb4ad22da91fc18fb8f41aa0f6e7",
+        "definition_sha256": "e36fe8b07990b6f44ed5c4dc344c7926c7891011cdaf2dd4b536730e60760f07",
+        "loc": {
+          "start": {
+            "line": 527,
+            "column": 0
+          },
+          "end": {
+            "line": 536,
+            "column": 1
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "Program",
+        "enclosing_function_ids": [],
+        "qualified_name": "OnClickOpenImageGenerate3D",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 12539,
+            "end_offset": 12785
+          }
+        ],
+        "role": "added_home_function"
+      },
+      {
+        "resource": "resources/web/homepage/js/home.js",
+        "id": "resources/web/homepage/js/home.js#12787:12980",
+        "name": "OpenUrl",
+        "type": "FunctionDeclaration",
+        "start_offset": 12787,
+        "end_offset": 12980,
+        "source_sha256": "ed225b67b92a164245bb5a75697576e038c9eb4ad22da91fc18fb8f41aa0f6e7",
+        "definition_sha256": "0aae010de6c756e1635f3bd916886426fc0aae583cbc914c35bd726eb085c7e8",
+        "loc": {
+          "start": {
+            "line": 538,
+            "column": 0
+          },
+          "end": {
+            "line": 546,
+            "column": 1
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "Program",
+        "enclosing_function_ids": [],
+        "qualified_name": "OpenUrl",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 12787,
+            "end_offset": 12980
+          }
+        ],
+        "role": "added_home_function"
+      },
+      {
+        "resource": "resources/web/homepage/js/home.js",
+        "id": "resources/web/homepage/js/home.js#12982:13282",
+        "name": "SendNetworkRequestGet",
+        "type": "FunctionDeclaration",
+        "start_offset": 12982,
+        "end_offset": 13282,
+        "source_sha256": "ed225b67b92a164245bb5a75697576e038c9eb4ad22da91fc18fb8f41aa0f6e7",
+        "definition_sha256": "00d01176ba92b8ebe4d545a54ca2bf6ffefaebc3c5b84e7fbe0dc159724cead5",
+        "loc": {
+          "start": {
+            "line": 548,
+            "column": 0
+          },
+          "end": {
+            "line": 557,
+            "column": 1
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "Program",
+        "enclosing_function_ids": [],
+        "qualified_name": "SendNetworkRequestGet",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 12982,
+            "end_offset": 13282
+          }
+        ],
+        "role": "added_home_function"
+      },
+      {
+        "resource": "resources/web/homepage/js/home.js",
+        "id": "resources/web/homepage/js/home.js#13325:13531",
+        "name": "SendShowPromoShare",
+        "type": "FunctionDeclaration",
+        "start_offset": 13325,
+        "end_offset": 13531,
+        "source_sha256": "ed225b67b92a164245bb5a75697576e038c9eb4ad22da91fc18fb8f41aa0f6e7",
+        "definition_sha256": "57b532305335dab2adad70d2ef835d225db7eba679b15a0337662ecd467f1c35",
+        "loc": {
+          "start": {
+            "line": 560,
+            "column": 0
+          },
+          "end": {
+            "line": 567,
+            "column": 1
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "Program",
+        "enclosing_function_ids": [],
+        "qualified_name": "SendShowPromoShare",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 13325,
+            "end_offset": 13531
+          }
+        ],
+        "role": "added_home_function"
+      },
+      {
+        "resource": "resources/web/homepage/js/home.js",
+        "id": "resources/web/homepage/js/home.js#13550:13737",
+        "name": "SendTrackShopifyClick",
+        "type": "FunctionDeclaration",
+        "start_offset": 13550,
+        "end_offset": 13737,
+        "source_sha256": "ed225b67b92a164245bb5a75697576e038c9eb4ad22da91fc18fb8f41aa0f6e7",
+        "definition_sha256": "50118ad1beaf59a23cd68d0b099f91845edf1b354432846f9eba0053cca5262e",
+        "loc": {
+          "start": {
+            "line": 570,
+            "column": 0
+          },
+          "end": {
+            "line": 576,
+            "column": 1
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "Program",
+        "enclosing_function_ids": [],
+        "qualified_name": "SendTrackShopifyClick",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 13550,
+            "end_offset": 13737
+          }
+        ],
+        "role": "added_home_function"
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "id": "resources/web/homepage/index.html#inline-18#331:1607",
+        "name": "createRequestHandler",
+        "type": "ArrowFunctionExpression",
+        "start_offset": 331,
+        "end_offset": 1607,
+        "source_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+        "definition_sha256": "85adad4ff6139265dd9011d55e48fe8817dcf360cf888e60fc26e1ce3cb7b8a3",
+        "loc": {
+          "start": {
+            "line": 11,
+            "column": 33
+          },
+          "end": {
+            "line": 49,
+            "column": 5
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "VariableDeclarator",
+        "enclosing_function_ids": [],
+        "qualified_name": "createRequestHandler",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 331,
+            "end_offset": 1607
+          }
+        ],
+        "role": "added_inline_application_function"
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "id": "resources/web/homepage/index.html#inline-18#352:1601",
+        "name": "returned-function",
+        "type": "ArrowFunctionExpression",
+        "start_offset": 352,
+        "end_offset": 1601,
+        "source_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+        "definition_sha256": "0af366f734025e3ec9e789f018ad3afbca020bb9d7c24bc85301ea018a568ec6",
+        "loc": {
+          "start": {
+            "line": 12,
+            "column": 13
+          },
+          "end": {
+            "line": 48,
+            "column": 7
+          }
+        },
+        "async": true,
+        "generator": false,
+        "parent_type": "ReturnStatement",
+        "enclosing_function_ids": [
+          "resources/web/homepage/index.html#inline-18#331:1607"
+        ],
+        "qualified_name": "createRequestHandler/returned-function",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 352,
+            "end_offset": 1601
+          }
+        ],
+        "role": "added_inline_application_function"
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "id": "resources/web/homepage/index.html#inline-18#644:1405",
+        "name": "Promise:executor",
+        "type": "ArrowFunctionExpression",
+        "start_offset": 644,
+        "end_offset": 1405,
+        "source_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+        "definition_sha256": "6c632f5b20422608ef13b5b885a1281dfe0d6e46d3efd962934f104c246ae082",
+        "loc": {
+          "start": {
+            "line": 21,
+            "column": 29
+          },
+          "end": {
+            "line": 41,
+            "column": 11
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "NewExpression",
+        "enclosing_function_ids": [
+          "resources/web/homepage/index.html#inline-18#331:1607",
+          "resources/web/homepage/index.html#inline-18#352:1601"
+        ],
+        "qualified_name": "createRequestHandler/returned-function/Promise:executor",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 644,
+            "end_offset": 1405
+          }
+        ],
+        "role": "added_inline_application_function"
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "id": "resources/web/homepage/index.html#inline-18#833:1393",
+        "name": "window.postMessage",
+        "type": "FunctionExpression",
+        "start_offset": 833,
+        "end_offset": 1393,
+        "source_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+        "definition_sha256": "08efb09a38b2dcd1dd9338be1bf3ca9311ad16f3fe2abadbc6a8fb2aa8029da5",
+        "loc": {
+          "start": {
+            "line": 26,
+            "column": 33
+          },
+          "end": {
+            "line": 40,
+            "column": 13
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "AssignmentExpression",
+        "enclosing_function_ids": [
+          "resources/web/homepage/index.html#inline-18#331:1607",
+          "resources/web/homepage/index.html#inline-18#352:1601",
+          "resources/web/homepage/index.html#inline-18#644:1405"
+        ],
+        "qualified_name": "createRequestHandler/returned-function/Promise:executor/window.postMessage",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 833,
+            "end_offset": 1393
+          }
+        ],
+        "role": "added_inline_application_function"
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "id": "resources/web/homepage/index.html#inline-18#1637:11082",
+        "name": "setup",
+        "type": "FunctionExpression",
+        "start_offset": 1637,
+        "end_offset": 11082,
+        "source_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+        "definition_sha256": "2582ef624b2c4a39fc01843df6f0d628e782fea55541ae6e0a82ebd356e77e25",
+        "loc": {
+          "start": {
+            "line": 51,
+            "column": 11
+          },
+          "end": {
+            "line": 310,
+            "column": 7
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "Property",
+        "enclosing_function_ids": [],
+        "qualified_name": "setup",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 1637,
+            "end_offset": 11082
+          },
+          {
+            "kind": "Acorn_method_property",
+            "start_offset": 1632,
+            "end_offset": 11082
+          }
+        ],
+        "role": "added_inline_application_function"
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "id": "resources/web/homepage/index.html#inline-18#2416:2653",
+        "name": "getTotalPoint",
+        "type": "ArrowFunctionExpression",
+        "start_offset": 2416,
+        "end_offset": 2653,
+        "source_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+        "definition_sha256": "f489e3764d954479ea803a77db563abd14ab7517b53320c90a50886eee85ef3a",
+        "loc": {
+          "start": {
+            "line": 75,
+            "column": 30
+          },
+          "end": {
+            "line": 79,
+            "column": 9
+          }
+        },
+        "async": true,
+        "generator": false,
+        "parent_type": "VariableDeclarator",
+        "enclosing_function_ids": [
+          "resources/web/homepage/index.html#inline-18#1637:11082"
+        ],
+        "qualified_name": "setup/getTotalPoint",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 2416,
+            "end_offset": 2653
+          }
+        ],
+        "role": "added_inline_application_function"
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "id": "resources/web/homepage/index.html#inline-18#2797:3062",
+        "name": "getChannelList",
+        "type": "ArrowFunctionExpression",
+        "start_offset": 2797,
+        "end_offset": 3062,
+        "source_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+        "definition_sha256": "d2c3c01ad96d60268b3babfc93444125414c80c203317b42d712a7374f33289a",
+        "loc": {
+          "start": {
+            "line": 84,
+            "column": 31
+          },
+          "end": {
+            "line": 88,
+            "column": 9
+          }
+        },
+        "async": true,
+        "generator": false,
+        "parent_type": "VariableDeclarator",
+        "enclosing_function_ids": [
+          "resources/web/homepage/index.html#inline-18#1637:11082"
+        ],
+        "qualified_name": "setup/getChannelList",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 2797,
+            "end_offset": 3062
+          }
+        ],
+        "role": "added_inline_application_function"
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "id": "resources/web/homepage/index.html#inline-18#3193:3554",
+        "name": "getSiteUrl",
+        "type": "ArrowFunctionExpression",
+        "start_offset": 3193,
+        "end_offset": 3554,
+        "source_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+        "definition_sha256": "6e457371cc696d797830ecc1357f6a06a6686488c8efb65902e9090680c6513f",
+        "loc": {
+          "start": {
+            "line": 93,
+            "column": 27
+          },
+          "end": {
+            "line": 99,
+            "column": 9
+          }
+        },
+        "async": true,
+        "generator": false,
+        "parent_type": "VariableDeclarator",
+        "enclosing_function_ids": [
+          "resources/web/homepage/index.html#inline-18#1637:11082"
+        ],
+        "qualified_name": "setup/getSiteUrl",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 3193,
+            "end_offset": 3554
+          }
+        ],
+        "role": "added_inline_application_function"
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "id": "resources/web/homepage/index.html#inline-18#3695:3963",
+        "name": "getBenefitsList",
+        "type": "ArrowFunctionExpression",
+        "start_offset": 3695,
+        "end_offset": 3963,
+        "source_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+        "definition_sha256": "9334deac79c48d43da8dd514d7325e441479b3fc524e06cc6c41fc56133791b1",
+        "loc": {
+          "start": {
+            "line": 104,
+            "column": 32
+          },
+          "end": {
+            "line": 108,
+            "column": 9
+          }
+        },
+        "async": true,
+        "generator": false,
+        "parent_type": "VariableDeclarator",
+        "enclosing_function_ids": [
+          "resources/web/homepage/index.html#inline-18#1637:11082"
+        ],
+        "qualified_name": "setup/getBenefitsList",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 3695,
+            "end_offset": 3963
+          }
+        ],
+        "role": "added_inline_application_function"
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "id": "resources/web/homepage/index.html#inline-18#4226:4617",
+        "name": "getPointsList",
+        "type": "ArrowFunctionExpression",
+        "start_offset": 4226,
+        "end_offset": 4617,
+        "source_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+        "definition_sha256": "3d3c224a742c17d23e51d5bf6c1a8cbd45847a5911569f969b0d3a14cf7e8dc6",
+        "loc": {
+          "start": {
+            "line": 117,
+            "column": 30
+          },
+          "end": {
+            "line": 122,
+            "column": 9
+          }
+        },
+        "async": true,
+        "generator": false,
+        "parent_type": "VariableDeclarator",
+        "enclosing_function_ids": [
+          "resources/web/homepage/index.html#inline-18#1637:11082"
+        ],
+        "qualified_name": "setup/getPointsList",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 4226,
+            "end_offset": 4617
+          }
+        ],
+        "role": "added_inline_application_function"
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "id": "resources/web/homepage/index.html#inline-18#4652:4729",
+        "name": "handleSizeChange",
+        "type": "ArrowFunctionExpression",
+        "start_offset": 4652,
+        "end_offset": 4729,
+        "source_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+        "definition_sha256": "968242f62536958748e1dd8a0b974c9263d119c52d4738e0291ba22896e0a546",
+        "loc": {
+          "start": {
+            "line": 124,
+            "column": 33
+          },
+          "end": {
+            "line": 127,
+            "column": 9
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "VariableDeclarator",
+        "enclosing_function_ids": [
+          "resources/web/homepage/index.html#inline-18#1637:11082"
+        ],
+        "qualified_name": "setup/handleSizeChange",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 4652,
+            "end_offset": 4729
+          }
+        ],
+        "role": "added_inline_application_function"
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "id": "resources/web/homepage/index.html#inline-18#4766:4839",
+        "name": "handleCurrentChange",
+        "type": "ArrowFunctionExpression",
+        "start_offset": 4766,
+        "end_offset": 4839,
+        "source_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+        "definition_sha256": "0376ac5dc80ff9d4deeaddaa5b9cb59286b6b5e5680884c5f36d3f59dd326d72",
+        "loc": {
+          "start": {
+            "line": 128,
+            "column": 36
+          },
+          "end": {
+            "line": 131,
+            "column": 9
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "VariableDeclarator",
+        "enclosing_function_ids": [
+          "resources/web/homepage/index.html#inline-18#1637:11082"
+        ],
+        "qualified_name": "setup/handleCurrentChange",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 4766,
+            "end_offset": 4839
+          }
+        ],
+        "role": "added_inline_application_function"
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "id": "resources/web/homepage/index.html#inline-18#4926:7393",
+        "name": "window.postMessage",
+        "type": "FunctionExpression",
+        "start_offset": 4926,
+        "end_offset": 7393,
+        "source_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+        "definition_sha256": "e5e8bb2e6a429a3bd992c7adbc6603dfb4980fe7fc536271f9426de8b4629460",
+        "loc": {
+          "start": {
+            "line": 135,
+            "column": 29
+          },
+          "end": {
+            "line": 193,
+            "column": 9
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "AssignmentExpression",
+        "enclosing_function_ids": [
+          "resources/web/homepage/index.html#inline-18#1637:11082"
+        ],
+        "qualified_name": "setup/window.postMessage",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 4926,
+            "end_offset": 7393
+          }
+        ],
+        "role": "added_inline_application_function"
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "id": "resources/web/homepage/index.html#inline-18#5650:5704",
+        "name": "nextTick:callback",
+        "type": "ArrowFunctionExpression",
+        "start_offset": 5650,
+        "end_offset": 5704,
+        "source_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+        "definition_sha256": "688e5003c4a6b7106ceafecf50acf002cac5c1e0e40963b4a6ec8a1fdaa22091",
+        "loc": {
+          "start": {
+            "line": 153,
+            "column": 21
+          },
+          "end": {
+            "line": 155,
+            "column": 13
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "CallExpression",
+        "enclosing_function_ids": [
+          "resources/web/homepage/index.html#inline-18#1637:11082",
+          "resources/web/homepage/index.html#inline-18#4926:7393"
+        ],
+        "qualified_name": "setup/window.postMessage/nextTick:callback",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 5650,
+            "end_offset": 5704
+          }
+        ],
+        "role": "added_inline_application_function"
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "id": "resources/web/homepage/index.html#inline-18#7414:8228",
+        "name": "onMounted:callback",
+        "type": "ArrowFunctionExpression",
+        "start_offset": 7414,
+        "end_offset": 8228,
+        "source_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+        "definition_sha256": "fa0f6c128b64b69e89df025c3e55923ec99cff8c1de4a736a668266c6a0039cc",
+        "loc": {
+          "start": {
+            "line": 196,
+            "column": 18
+          },
+          "end": {
+            "line": 221,
+            "column": 9
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "CallExpression",
+        "enclosing_function_ids": [
+          "resources/web/homepage/index.html#inline-18#1637:11082"
+        ],
+        "qualified_name": "setup/onMounted:callback",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 7414,
+            "end_offset": 8228
+          }
+        ],
+        "role": "added_inline_application_function"
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "id": "resources/web/homepage/index.html#inline-18#7480:8217",
+        "name": "window.addEventListener:callback",
+        "type": "ArrowFunctionExpression",
+        "start_offset": 7480,
+        "end_offset": 8217,
+        "source_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+        "definition_sha256": "8ff1b124581490bd054a8bf12fa20bf399410c0c7a998d33d4b76bb3594188c0",
+        "loc": {
+          "start": {
+            "line": 197,
+            "column": 58
+          },
+          "end": {
+            "line": 220,
+            "column": 11
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "CallExpression",
+        "enclosing_function_ids": [
+          "resources/web/homepage/index.html#inline-18#1637:11082",
+          "resources/web/homepage/index.html#inline-18#7414:8228"
+        ],
+        "qualified_name": "setup/onMounted:callback/window.addEventListener:callback",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 7480,
+            "end_offset": 8217
+          }
+        ],
+        "role": "added_inline_application_function"
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "id": "resources/web/homepage/index.html#inline-18#7509:8204",
+        "name": "nextTick:callback",
+        "type": "ArrowFunctionExpression",
+        "start_offset": 7509,
+        "end_offset": 8204,
+        "source_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+        "definition_sha256": "0d8aa778a63ea6a24b1c97ba0a601c8e1bf6c7e325a6f06b0822e0f8eeb697a0",
+        "loc": {
+          "start": {
+            "line": 198,
+            "column": 21
+          },
+          "end": {
+            "line": 219,
+            "column": 13
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "CallExpression",
+        "enclosing_function_ids": [
+          "resources/web/homepage/index.html#inline-18#1637:11082",
+          "resources/web/homepage/index.html#inline-18#7414:8228",
+          "resources/web/homepage/index.html#inline-18#7480:8217"
+        ],
+        "qualified_name": "setup/onMounted:callback/window.addEventListener:callback/nextTick:callback",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 7509,
+            "end_offset": 8204
+          }
+        ],
+        "role": "added_inline_application_function"
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "id": "resources/web/homepage/index.html#inline-18#8251:8319",
+        "name": "onUnmounted:callback",
+        "type": "ArrowFunctionExpression",
+        "start_offset": 8251,
+        "end_offset": 8319,
+        "source_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+        "definition_sha256": "ab7de77dc416371f3fd386681f1d1b1c1bbd941a65d98c0685189c09dbf27dc4",
+        "loc": {
+          "start": {
+            "line": 223,
+            "column": 20
+          },
+          "end": {
+            "line": 225,
+            "column": 9
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "CallExpression",
+        "enclosing_function_ids": [
+          "resources/web/homepage/index.html#inline-18#1637:11082"
+        ],
+        "qualified_name": "setup/onUnmounted:callback",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 8251,
+            "end_offset": 8319
+          }
+        ],
+        "role": "added_inline_application_function"
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "id": "resources/web/homepage/index.html#inline-18#8352:8756",
+        "name": "benefitsClick",
+        "type": "ArrowFunctionExpression",
+        "start_offset": 8352,
+        "end_offset": 8756,
+        "source_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+        "definition_sha256": "ac2ff7a400aeb35f3d85b2c47c8171f3e272a45e827a13a4f480aeede5d70fb7",
+        "loc": {
+          "start": {
+            "line": 227,
+            "column": 30
+          },
+          "end": {
+            "line": 239,
+            "column": 9
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "VariableDeclarator",
+        "enclosing_function_ids": [
+          "resources/web/homepage/index.html#inline-18#1637:11082"
+        ],
+        "qualified_name": "setup/benefitsClick",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 8352,
+            "end_offset": 8756
+          }
+        ],
+        "role": "added_inline_application_function"
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "id": "resources/web/homepage/index.html#inline-18#8787:9111",
+        "name": "channelClick",
+        "type": "ArrowFunctionExpression",
+        "start_offset": 8787,
+        "end_offset": 9111,
+        "source_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+        "definition_sha256": "5c074be7e1b620d9a3b0164bb5b1f4a1913170c935ae3ba60693db5e3246de75",
+        "loc": {
+          "start": {
+            "line": 241,
+            "column": 29
+          },
+          "end": {
+            "line": 249,
+            "column": 9
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "VariableDeclarator",
+        "enclosing_function_ids": [
+          "resources/web/homepage/index.html#inline-18#1637:11082"
+        ],
+        "qualified_name": "setup/channelClick",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 8787,
+            "end_offset": 9111
+          }
+        ],
+        "role": "added_inline_application_function"
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "id": "resources/web/homepage/index.html#inline-18#9139:9257",
+        "name": "changeTab",
+        "type": "ArrowFunctionExpression",
+        "start_offset": 9139,
+        "end_offset": 9257,
+        "source_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+        "definition_sha256": "126de42f8fed60c1443018d4cecb21ff4db7d53b3e918ff749cbb846d9e28685",
+        "loc": {
+          "start": {
+            "line": 251,
+            "column": 26
+          },
+          "end": {
+            "line": 255,
+            "column": 9
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "VariableDeclarator",
+        "enclosing_function_ids": [
+          "resources/web/homepage/index.html#inline-18#1637:11082"
+        ],
+        "qualified_name": "setup/changeTab",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 9139,
+            "end_offset": 9257
+          }
+        ],
+        "role": "added_inline_application_function"
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "id": "resources/web/homepage/index.html#inline-18#9287:9552",
+        "name": "showChannel",
+        "type": "ArrowFunctionExpression",
+        "start_offset": 9287,
+        "end_offset": 9552,
+        "source_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+        "definition_sha256": "5da5b3c6426c2e5b7621a9c8cc1d15a59cd26ebb0d7f3729739514b75b9a3887",
+        "loc": {
+          "start": {
+            "line": 257,
+            "column": 28
+          },
+          "end": {
+            "line": 259,
+            "column": 9
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "VariableDeclarator",
+        "enclosing_function_ids": [
+          "resources/web/homepage/index.html#inline-18#1637:11082"
+        ],
+        "qualified_name": "setup/showChannel",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 9287,
+            "end_offset": 9552
+          }
+        ],
+        "role": "added_inline_application_function"
+      },
+      {
+        "resource": "resources/web/homepage/index.html#inline-18",
+        "id": "resources/web/homepage/index.html#inline-18#9586:10025",
+        "name": "formatLocalTime",
+        "type": "ArrowFunctionExpression",
+        "start_offset": 9586,
+        "end_offset": 10025,
+        "source_sha256": "e33240f627617ea2fbf5af3a765350af31f7efcdc968dab1c4b22970bbfa22df",
+        "definition_sha256": "a8dcf210c4cdad7cfee4ac296e67bf26db044cbe79d57359aef1a46178768c20",
+        "loc": {
+          "start": {
+            "line": 261,
+            "column": 32
+          },
+          "end": {
+            "line": 267,
+            "column": 9
+          }
+        },
+        "async": false,
+        "generator": false,
+        "parent_type": "VariableDeclarator",
+        "enclosing_function_ids": [
+          "resources/web/homepage/index.html#inline-18#1637:11082"
+        ],
+        "qualified_name": "setup/formatLocalTime",
+        "exact_syntactic_extents": [
+          {
+            "kind": "Acorn_function_value",
+            "start_offset": 9586,
+            "end_offset": 10025
+          }
+        ],
+        "role": "added_inline_application_function"
+      }
+    ],
+    "exact_raw_V8_joins": [
+      {
+        "id": "resources/web/homepage/js/text.js#16043:16754",
+        "script_id": "915",
+        "url": "orca-homepage/fork/resources/web/homepage/js/text.js",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 16043,
+          "end_offset": 16754
+        },
+        "root_count": 55,
+        "ranges": [
+          {
+            "startOffset": 16043,
+            "endOffset": 16754,
+            "count": 55
+          },
+          {
+            "startOffset": 16140,
+            "endOffset": 16270,
+            "count": 50
+          },
+          {
+            "startOffset": 16270,
+            "endOffset": 16378,
+            "count": 5
+          },
+          {
+            "startOffset": 16450,
+            "endOffset": 16465,
+            "count": 47
+          },
+          {
+            "startOffset": 16562,
+            "endOffset": 16752,
+            "count": 625
+          },
+          {
+            "startOffset": 16687,
+            "endOffset": 16748,
+            "count": 10
+          }
+        ],
+        "observed_ranges": 6,
+        "positive_observed_ranges": 6
+      },
+      {
+        "id": "resources/web/homepage/js/home.js#891:1080",
+        "script_id": "916",
+        "url": "orca-homepage/fork/resources/web/homepage/js/home.js",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 891,
+          "end_offset": 1080
+        },
+        "root_count": 50,
+        "ranges": [
+          {
+            "startOffset": 891,
+            "endOffset": 1080,
+            "count": 50
+          }
+        ],
+        "observed_ranges": 1,
+        "positive_observed_ranges": 1
+      },
+      {
+        "id": "resources/web/homepage/js/home.js#2461:3490",
+        "script_id": "916",
+        "url": "orca-homepage/fork/resources/web/homepage/js/home.js",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 2461,
+          "end_offset": 3490
+        },
+        "root_count": 75,
+        "ranges": [
+          {
+            "startOffset": 2461,
+            "endOffset": 3490,
+            "count": 75
+          },
+          {
+            "startOffset": 2562,
+            "endOffset": 2606,
+            "count": 1
+          },
+          {
+            "startOffset": 2606,
+            "endOffset": 3488,
+            "count": 73
+          },
+          {
+            "startOffset": 2645,
+            "endOffset": 2710,
+            "count": 12
+          },
+          {
+            "startOffset": 2710,
+            "endOffset": 3488,
+            "count": 61
+          },
+          {
+            "startOffset": 2751,
+            "endOffset": 2775,
+            "count": 1
+          },
+          {
+            "startOffset": 2775,
+            "endOffset": 3488,
+            "count": 60
+          },
+          {
+            "startOffset": 2818,
+            "endOffset": 2859,
+            "count": 1
+          },
+          {
+            "startOffset": 2859,
+            "endOffset": 3488,
+            "count": 59
+          },
+          {
+            "startOffset": 2900,
+            "endOffset": 2961,
+            "count": 1
+          },
+          {
+            "startOffset": 2961,
+            "endOffset": 3488,
+            "count": 58
+          },
+          {
+            "startOffset": 3011,
+            "endOffset": 3189,
+            "count": 2
+          },
+          {
+            "startOffset": 3064,
+            "endOffset": 3186,
+            "count": 1
+          },
+          {
+            "startOffset": 3189,
+            "endOffset": 3488,
+            "count": 56
+          },
+          {
+            "startOffset": 3239,
+            "endOffset": 3488,
+            "count": 6
+          },
+          {
+            "startOffset": 3290,
+            "endOffset": 3413,
+            "count": 5
+          },
+          {
+            "startOffset": 3402,
+            "endOffset": 3409,
+            "count": 1
+          },
+          {
+            "startOffset": 3413,
+            "endOffset": 3488,
+            "count": 5
+          }
+        ],
+        "observed_ranges": 18,
+        "positive_observed_ranges": 18
+      },
+      {
+        "id": "resources/web/homepage/js/home.js#3492:3959",
+        "script_id": "916",
+        "url": "orca-homepage/fork/resources/web/homepage/js/home.js",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 3492,
+          "end_offset": 3959
+        },
+        "root_count": 71,
+        "ranges": [
+          {
+            "startOffset": 3492,
+            "endOffset": 3959,
+            "count": 71
+          },
+          {
+            "startOffset": 3607,
+            "endOffset": 3860,
+            "count": 80
+          },
+          {
+            "startOffset": 3680,
+            "endOffset": 3857,
+            "count": 64
+          },
+          {
+            "startOffset": 3889,
+            "endOffset": 3957,
+            "count": 7
+          }
+        ],
+        "observed_ranges": 4,
+        "positive_observed_ranges": 4
+      },
+      {
+        "id": "resources/web/homepage/js/home.js#3961:4429",
+        "script_id": "916",
+        "url": "orca-homepage/fork/resources/web/homepage/js/home.js",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 3961,
+          "end_offset": 4429
+        },
+        "root_count": 14,
+        "ranges": [
+          {
+            "startOffset": 3961,
+            "endOffset": 4429,
+            "count": 14
+          },
+          {
+            "startOffset": 4170,
+            "endOffset": 4262,
+            "count": 13
+          },
+          {
+            "startOffset": 4207,
+            "endOffset": 4259,
+            "count": 1
+          },
+          {
+            "startOffset": 4262,
+            "endOffset": 4303,
+            "count": 1
+          }
+        ],
+        "observed_ranges": 4,
+        "positive_observed_ranges": 4
+      },
+      {
+        "id": "resources/web/homepage/js/home.js#11128:12267",
+        "script_id": "916",
+        "url": "orca-homepage/fork/resources/web/homepage/js/home.js",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 11128,
+          "end_offset": 12267
+        },
+        "root_count": 5,
+        "ranges": [
+          {
+            "startOffset": 11128,
+            "endOffset": 12267,
+            "count": 5
+          },
+          {
+            "startOffset": 11218,
+            "endOffset": 11295,
+            "count": 2
+          },
+          {
+            "startOffset": 11295,
+            "endOffset": 12178,
+            "count": 3
+          },
+          {
+            "startOffset": 12178,
+            "endOffset": 12266,
+            "count": 2
+          }
+        ],
+        "observed_ranges": 4,
+        "positive_observed_ranges": 4
+      },
+      {
+        "id": "resources/web/homepage/js/home.js#12539:12785",
+        "script_id": "916",
+        "url": "orca-homepage/fork/resources/web/homepage/js/home.js",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 12539,
+          "end_offset": 12785
+        },
+        "root_count": 3,
+        "ranges": [
+          {
+            "startOffset": 12539,
+            "endOffset": 12785,
+            "count": 3
+          }
+        ],
+        "observed_ranges": 1,
+        "positive_observed_ranges": 1
+      },
+      {
+        "id": "resources/web/homepage/js/home.js#12787:12980",
+        "script_id": "916",
+        "url": "orca-homepage/fork/resources/web/homepage/js/home.js",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 12787,
+          "end_offset": 12980
+        },
+        "root_count": 13,
+        "ranges": [
+          {
+            "startOffset": 12787,
+            "endOffset": 12980,
+            "count": 13
+          }
+        ],
+        "observed_ranges": 1,
+        "positive_observed_ranges": 1
+      },
+      {
+        "id": "resources/web/homepage/js/home.js#12982:13282",
+        "script_id": "916",
+        "url": "orca-homepage/fork/resources/web/homepage/js/home.js",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 12982,
+          "end_offset": 13282
+        },
+        "root_count": 140,
+        "ranges": [
+          {
+            "startOffset": 12982,
+            "endOffset": 13282,
+            "count": 140
+          }
+        ],
+        "observed_ranges": 1,
+        "positive_observed_ranges": 1
+      },
+      {
+        "id": "resources/web/homepage/js/home.js#13325:13531",
+        "script_id": "916",
+        "url": "orca-homepage/fork/resources/web/homepage/js/home.js",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 13325,
+          "end_offset": 13531
+        },
+        "root_count": 6,
+        "ranges": [
+          {
+            "startOffset": 13325,
+            "endOffset": 13531,
+            "count": 6
+          }
+        ],
+        "observed_ranges": 1,
+        "positive_observed_ranges": 1
+      },
+      {
+        "id": "resources/web/homepage/js/home.js#13550:13737",
+        "script_id": "916",
+        "url": "orca-homepage/fork/resources/web/homepage/js/home.js",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 13550,
+          "end_offset": 13737
+        },
+        "root_count": 11,
+        "ranges": [
+          {
+            "startOffset": 13550,
+            "endOffset": 13737,
+            "count": 11
+          }
+        ],
+        "observed_ranges": 1,
+        "positive_observed_ranges": 1
+      },
+      {
+        "id": "resources/web/homepage/index.html#inline-18#331:1607",
+        "script_id": "925",
+        "url": "orca-homepage/fork/resources/web/homepage/index.html#inline-18",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 331,
+          "end_offset": 1607
+        },
+        "root_count": 64,
+        "ranges": [
+          {
+            "startOffset": 331,
+            "endOffset": 1607,
+            "count": 64
+          }
+        ],
+        "observed_ranges": 1,
+        "positive_observed_ranges": 1
+      },
+      {
+        "id": "resources/web/homepage/index.html#inline-18#352:1601",
+        "script_id": "925",
+        "url": "orca-homepage/fork/resources/web/homepage/index.html#inline-18",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 352,
+          "end_offset": 1601
+        },
+        "root_count": 14,
+        "ranges": [
+          {
+            "startOffset": 352,
+            "endOffset": 1601,
+            "count": 14
+          },
+          {
+            "startOffset": 462,
+            "endOffset": 485,
+            "count": 13
+          },
+          {
+            "startOffset": 1417,
+            "endOffset": 1593,
+            "count": 1
+          }
+        ],
+        "observed_ranges": 3,
+        "positive_observed_ranges": 3
+      },
+      {
+        "id": "resources/web/homepage/index.html#inline-18#644:1405",
+        "script_id": "925",
+        "url": "orca-homepage/fork/resources/web/homepage/index.html#inline-18",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 644,
+          "end_offset": 1405
+        },
+        "root_count": 13,
+        "ranges": [
+          {
+            "startOffset": 644,
+            "endOffset": 1405,
+            "count": 13
+          }
+        ],
+        "observed_ranges": 1,
+        "positive_observed_ranges": 1
+      },
+      {
+        "id": "resources/web/homepage/index.html#inline-18#833:1393",
+        "script_id": "925",
+        "url": "orca-homepage/fork/resources/web/homepage/index.html#inline-18",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 833,
+          "end_offset": 1393
+        },
+        "root_count": 14,
+        "ranges": [
+          {
+            "startOffset": 833,
+            "endOffset": 1393,
+            "count": 14
+          },
+          {
+            "startOffset": 962,
+            "endOffset": 998,
+            "count": 13
+          },
+          {
+            "startOffset": 1000,
+            "endOffset": 1379,
+            "count": 10
+          },
+          {
+            "startOffset": 1068,
+            "endOffset": 1092,
+            "count": 9
+          },
+          {
+            "startOffset": 1294,
+            "endOffset": 1326,
+            "count": 9
+          },
+          {
+            "startOffset": 1318,
+            "endOffset": 1325,
+            "count": 1
+          },
+          {
+            "startOffset": 1327,
+            "endOffset": 1333,
+            "count": 1
+          }
+        ],
+        "observed_ranges": 7,
+        "positive_observed_ranges": 7
+      },
+      {
+        "id": "resources/web/homepage/index.html#inline-18#1637:11082",
+        "script_id": "925",
+        "url": "orca-homepage/fork/resources/web/homepage/index.html#inline-18",
+        "matched_extent": {
+          "kind": "Acorn_method_property",
+          "start_offset": 1632,
+          "end_offset": 11082
+        },
+        "root_count": 50,
+        "ranges": [
+          {
+            "startOffset": 1632,
+            "endOffset": 11082,
+            "count": 50
+          }
+        ],
+        "observed_ranges": 1,
+        "positive_observed_ranges": 1
+      },
+      {
+        "id": "resources/web/homepage/index.html#inline-18#2416:2653",
+        "script_id": "925",
+        "url": "orca-homepage/fork/resources/web/homepage/index.html#inline-18",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 2416,
+          "end_offset": 2653
+        },
+        "root_count": 25,
+        "ranges": [
+          {
+            "startOffset": 2416,
+            "endOffset": 2653,
+            "count": 25
+          }
+        ],
+        "observed_ranges": 1,
+        "positive_observed_ranges": 1
+      },
+      {
+        "id": "resources/web/homepage/index.html#inline-18#2797:3062",
+        "script_id": "925",
+        "url": "orca-homepage/fork/resources/web/homepage/index.html#inline-18",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 2797,
+          "end_offset": 3062
+        },
+        "root_count": 21,
+        "ranges": [
+          {
+            "startOffset": 2797,
+            "endOffset": 3062,
+            "count": 21
+          }
+        ],
+        "observed_ranges": 1,
+        "positive_observed_ranges": 1
+      },
+      {
+        "id": "resources/web/homepage/index.html#inline-18#3193:3554",
+        "script_id": "925",
+        "url": "orca-homepage/fork/resources/web/homepage/index.html#inline-18",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 3193,
+          "end_offset": 3554
+        },
+        "root_count": 31,
+        "ranges": [
+          {
+            "startOffset": 3193,
+            "endOffset": 3554,
+            "count": 31
+          }
+        ],
+        "observed_ranges": 1,
+        "positive_observed_ranges": 1
+      },
+      {
+        "id": "resources/web/homepage/index.html#inline-18#3695:3963",
+        "script_id": "925",
+        "url": "orca-homepage/fork/resources/web/homepage/index.html#inline-18",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 3695,
+          "end_offset": 3963
+        },
+        "root_count": 21,
+        "ranges": [
+          {
+            "startOffset": 3695,
+            "endOffset": 3963,
+            "count": 21
+          }
+        ],
+        "observed_ranges": 1,
+        "positive_observed_ranges": 1
+      },
+      {
+        "id": "resources/web/homepage/index.html#inline-18#4226:4617",
+        "script_id": "925",
+        "url": "orca-homepage/fork/resources/web/homepage/index.html#inline-18",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 4226,
+          "end_offset": 4617
+        },
+        "root_count": 25,
+        "ranges": [
+          {
+            "startOffset": 4226,
+            "endOffset": 4617,
+            "count": 25
+          }
+        ],
+        "observed_ranges": 1,
+        "positive_observed_ranges": 1
+      },
+      {
+        "id": "resources/web/homepage/index.html#inline-18#4652:4729",
+        "script_id": "925",
+        "url": "orca-homepage/fork/resources/web/homepage/index.html#inline-18",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 4652,
+          "end_offset": 4729
+        },
+        "root_count": 1,
+        "ranges": [
+          {
+            "startOffset": 4652,
+            "endOffset": 4729,
+            "count": 1
+          }
+        ],
+        "observed_ranges": 1,
+        "positive_observed_ranges": 1
+      },
+      {
+        "id": "resources/web/homepage/index.html#inline-18#4766:4839",
+        "script_id": "925",
+        "url": "orca-homepage/fork/resources/web/homepage/index.html#inline-18",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 4766,
+          "end_offset": 4839
+        },
+        "root_count": 1,
+        "ranges": [
+          {
+            "startOffset": 4766,
+            "endOffset": 4839,
+            "count": 1
+          }
+        ],
+        "observed_ranges": 1,
+        "positive_observed_ranges": 1
+      },
+      {
+        "id": "resources/web/homepage/index.html#inline-18#4926:7393",
+        "script_id": "925",
+        "url": "orca-homepage/fork/resources/web/homepage/index.html#inline-18",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 4926,
+          "end_offset": 7393
+        },
+        "root_count": 72,
+        "ranges": [
+          {
+            "startOffset": 4926,
+            "endOffset": 7393,
+            "count": 72
+          },
+          {
+            "startOffset": 5057,
+            "endOffset": 5177,
+            "count": 1
+          },
+          {
+            "startOffset": 5177,
+            "endOffset": 7383,
+            "count": 68
+          },
+          {
+            "startOffset": 5226,
+            "endOffset": 5287,
+            "count": 1
+          },
+          {
+            "startOffset": 5287,
+            "endOffset": 7383,
+            "count": 67
+          },
+          {
+            "startOffset": 5337,
+            "endOffset": 5406,
+            "count": 1
+          },
+          {
+            "startOffset": 5406,
+            "endOffset": 7383,
+            "count": 66
+          },
+          {
+            "startOffset": 5453,
+            "endOffset": 5717,
+            "count": 11
+          },
+          {
+            "startOffset": 5717,
+            "endOffset": 7383,
+            "count": 55
+          },
+          {
+            "startOffset": 5767,
+            "endOffset": 7383,
+            "count": 44
+          },
+          {
+            "startOffset": 5889,
+            "endOffset": 5952,
+            "count": 37
+          },
+          {
+            "startOffset": 5952,
+            "endOffset": 6018,
+            "count": 42
+          },
+          {
+            "startOffset": 6018,
+            "endOffset": 6100,
+            "count": 7
+          },
+          {
+            "startOffset": 6079,
+            "endOffset": 6086,
+            "count": 6
+          },
+          {
+            "startOffset": 6100,
+            "endOffset": 7371,
+            "count": 35
+          },
+          {
+            "startOffset": 6159,
+            "endOffset": 6246,
+            "count": 4
+          },
+          {
+            "startOffset": 6227,
+            "endOffset": 6232,
+            "count": 1
+          },
+          {
+            "startOffset": 6246,
+            "endOffset": 7371,
+            "count": 31
+          },
+          {
+            "startOffset": 6313,
+            "endOffset": 6856,
+            "count": 9
+          },
+          {
+            "startOffset": 6596,
+            "endOffset": 6842,
+            "count": 8
+          },
+          {
+            "startOffset": 6856,
+            "endOffset": 7371,
+            "count": 22
+          },
+          {
+            "startOffset": 6916,
+            "endOffset": 7002,
+            "count": 4
+          },
+          {
+            "startOffset": 6983,
+            "endOffset": 6988,
+            "count": 1
+          },
+          {
+            "startOffset": 7002,
+            "endOffset": 7371,
+            "count": 18
+          },
+          {
+            "startOffset": 7060,
+            "endOffset": 7371,
+            "count": 4
+          },
+          {
+            "startOffset": 7134,
+            "endOffset": 7139,
+            "count": 2
+          },
+          {
+            "startOffset": 7195,
+            "endOffset": 7199,
+            "count": 2
+          },
+          {
+            "startOffset": 7258,
+            "endOffset": 7262,
+            "count": 2
+          },
+          {
+            "startOffset": 7311,
+            "endOffset": 7315,
+            "count": 0
+          }
+        ],
+        "observed_ranges": 29,
+        "positive_observed_ranges": 28
+      },
+      {
+        "id": "resources/web/homepage/index.html#inline-18#5650:5704",
+        "script_id": "925",
+        "url": "orca-homepage/fork/resources/web/homepage/index.html#inline-18",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 5650,
+          "end_offset": 5704
+        },
+        "root_count": 11,
+        "ranges": [
+          {
+            "startOffset": 5650,
+            "endOffset": 5704,
+            "count": 11
+          }
+        ],
+        "observed_ranges": 1,
+        "positive_observed_ranges": 1
+      },
+      {
+        "id": "resources/web/homepage/index.html#inline-18#7414:8228",
+        "script_id": "925",
+        "url": "orca-homepage/fork/resources/web/homepage/index.html#inline-18",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 7414,
+          "end_offset": 8228
+        },
+        "root_count": 50,
+        "ranges": [
+          {
+            "startOffset": 7414,
+            "endOffset": 8228,
+            "count": 50
+          }
+        ],
+        "observed_ranges": 1,
+        "positive_observed_ranges": 1
+      },
+      {
+        "id": "resources/web/homepage/index.html#inline-18#7480:8217",
+        "script_id": "925",
+        "url": "orca-homepage/fork/resources/web/homepage/index.html#inline-18",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 7480,
+          "end_offset": 8217
+        },
+        "root_count": 21,
+        "ranges": [
+          {
+            "startOffset": 7480,
+            "endOffset": 8217,
+            "count": 21
+          }
+        ],
+        "observed_ranges": 1,
+        "positive_observed_ranges": 1
+      },
+      {
+        "id": "resources/web/homepage/index.html#inline-18#7509:8204",
+        "script_id": "925",
+        "url": "orca-homepage/fork/resources/web/homepage/index.html#inline-18",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 7509,
+          "end_offset": 8204
+        },
+        "root_count": 21,
+        "ranges": [
+          {
+            "startOffset": 7509,
+            "endOffset": 8204,
+            "count": 21
+          },
+          {
+            "startOffset": 8029,
+            "endOffset": 8039,
+            "count": 1
+          }
+        ],
+        "observed_ranges": 2,
+        "positive_observed_ranges": 2
+      },
+      {
+        "id": "resources/web/homepage/index.html#inline-18#8251:8319",
+        "script_id": "925",
+        "url": "orca-homepage/fork/resources/web/homepage/index.html#inline-18",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 8251,
+          "end_offset": 8319
+        },
+        "root_count": 50,
+        "ranges": [
+          {
+            "startOffset": 8251,
+            "endOffset": 8319,
+            "count": 50
+          }
+        ],
+        "observed_ranges": 1,
+        "positive_observed_ranges": 1
+      },
+      {
+        "id": "resources/web/homepage/index.html#inline-18#8352:8756",
+        "script_id": "925",
+        "url": "orca-homepage/fork/resources/web/homepage/index.html#inline-18",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 8352,
+          "end_offset": 8756
+        },
+        "root_count": 5,
+        "ranges": [
+          {
+            "startOffset": 8352,
+            "endOffset": 8756,
+            "count": 5
+          },
+          {
+            "startOffset": 8392,
+            "endOffset": 8424,
+            "count": 1
+          },
+          {
+            "startOffset": 8424,
+            "endOffset": 8491,
+            "count": 4
+          },
+          {
+            "startOffset": 8491,
+            "endOffset": 8625,
+            "count": 2
+          },
+          {
+            "startOffset": 8625,
+            "endOffset": 8692,
+            "count": 4
+          },
+          {
+            "startOffset": 8692,
+            "endOffset": 8746,
+            "count": 1
+          }
+        ],
+        "observed_ranges": 6,
+        "positive_observed_ranges": 6
+      },
+      {
+        "id": "resources/web/homepage/index.html#inline-18#8787:9111",
+        "script_id": "925",
+        "url": "orca-homepage/fork/resources/web/homepage/index.html#inline-18",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 8787,
+          "end_offset": 9111
+        },
+        "root_count": 10,
+        "ranges": [
+          {
+            "startOffset": 8787,
+            "endOffset": 9111,
+            "count": 10
+          },
+          {
+            "startOffset": 8858,
+            "endOffset": 8909,
+            "count": 9
+          },
+          {
+            "startOffset": 8911,
+            "endOffset": 8961,
+            "count": 2
+          },
+          {
+            "startOffset": 8961,
+            "endOffset": 9101,
+            "count": 8
+          }
+        ],
+        "observed_ranges": 4,
+        "positive_observed_ranges": 4
+      },
+      {
+        "id": "resources/web/homepage/index.html#inline-18#9139:9257",
+        "script_id": "925",
+        "url": "orca-homepage/fork/resources/web/homepage/index.html#inline-18",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 9139,
+          "end_offset": 9257
+        },
+        "root_count": 2,
+        "ranges": [
+          {
+            "startOffset": 9139,
+            "endOffset": 9257,
+            "count": 2
+          }
+        ],
+        "observed_ranges": 1,
+        "positive_observed_ranges": 1
+      },
+      {
+        "id": "resources/web/homepage/index.html#inline-18#9287:9552",
+        "script_id": "925",
+        "url": "orca-homepage/fork/resources/web/homepage/index.html#inline-18",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 9287,
+          "end_offset": 9552
+        },
+        "root_count": 14,
+        "ranges": [
+          {
+            "startOffset": 9287,
+            "endOffset": 9552,
+            "count": 14
+          },
+          {
+            "startOffset": 9375,
+            "endOffset": 9425,
+            "count": 13
+          },
+          {
+            "startOffset": 9426,
+            "endOffset": 9475,
+            "count": 8
+          },
+          {
+            "startOffset": 9476,
+            "endOffset": 9527,
+            "count": 7
+          },
+          {
+            "startOffset": 9528,
+            "endOffset": 9534,
+            "count": 8
+          },
+          {
+            "startOffset": 9535,
+            "endOffset": 9542,
+            "count": 6
+          }
+        ],
+        "observed_ranges": 6,
+        "positive_observed_ranges": 6
+      },
+      {
+        "id": "resources/web/homepage/index.html#inline-18#9586:10025",
+        "script_id": "925",
+        "url": "orca-homepage/fork/resources/web/homepage/index.html#inline-18",
+        "matched_extent": {
+          "kind": "Acorn_function_value",
+          "start_offset": 9586,
+          "end_offset": 10025
+        },
+        "root_count": 7,
+        "ranges": [
+          {
+            "startOffset": 9586,
+            "endOffset": 10025,
+            "count": 7
+          },
+          {
+            "startOffset": 9642,
+            "endOffset": 9652,
+            "count": 1
+          },
+          {
+            "startOffset": 9652,
+            "endOffset": 10024,
+            "count": 6
+          }
+        ],
+        "observed_ranges": 3,
+        "positive_observed_ranges": 3
+      }
+    ],
+    "sole_zero_range": {
+      "resource": "resources/web/homepage/index.html#inline-18",
+      "function_id": "resources/web/homepage/index.html#inline-18#4926:7393",
+      "function_name": "setup/window.postMessage",
+      "startOffset": 7311,
+      "endOffset": 7315,
+      "count": 0,
+      "source": "?? 0",
+      "enclosing_expression": "Number(data?.total) ?? 0",
+      "expression_start_utf16": 7291,
+      "expression_end_utf16": 7315
+    },
+    "raw_profile_sha256": "74673715ff91878ed8ff220aa301ba1a5649e2ac09f030d7b302efac9ce0a06e",
+    "coverage_report_sha256": "08a7832cd0e2102722cef0e2cada9328f52e76f761f42025b7e2687dde529fec",
+    "CFG_branch_line_statement_coverage_claimed": false,
+    "application_or_harness_executed": false
+  },
+  "review_scripts_sha256": {
+    "/workspace/scratch/2643395b34b0/checkpoints/review-homepage-artifacts.py": "2327b520bcd42a10243554546cfb16297ff8d706b05c5499c563a1cf6dcd2f8e",
+    "/workspace/scratch/2643395b34b0/checkpoints/review-homepage-ast.cjs": "59da7066ea78370b8f4e988e8b42f75e07841d1fb5e01dead953790233baa5c3"
+  },
+  "limitations": [
+    "The 1233 npm file-member occurrences contain three repeated identical member names and cover 1230 unique installed payload paths.",
+    "Registry metadata, SHA1, SHA256 and SRI bind retained bytes; no registry signature or external attestation verification is claimed.",
+    "Recorded subprocess streams and commands are checked against retained reports, not rerun.",
+    "117 observed V8 ranges with 116 positive counts is not a CFG, branch, statement or line coverage denominator.",
+    "The sole zero V8 range is the nullish fallback in Number(data?.total) ?? 0. The built-in Number result is non-nullish; this does not turn range observation into universal proof.",
+    "Template-generated functions, top-level translation-data completeness, deleted behavior, browser/native integration and TurboLean refinement remain separate obligations.",
+    "No whole-custom-source 100 percent claim or rebase authorization is supplied by this receipt."
+  ]
+}
