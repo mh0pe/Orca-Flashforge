@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-07T09:34:45.220639+00:00",
+  "generated_utc": "2026-12-07T10:24:01.105808+00:00",
   "status": "incomplete",
   "eligible_for_rebase": false,
   "baseline": {
@@ -1201,16 +1201,52 @@
   "colab_authentication_status": "Connected Better Colab account slot01 used successfully for this continuation.",
   "colab_authentication_verified_utc": "2026-12-06T21:10Z",
   "colab_runtime_inspection_status": "Existing shared CPU runtime reused; owned sessions only may be closed after collection. The runtime is not deleted by this continuation.",
-  "active_colab_run": {
-    "component": "fftextctrl_wxmsw",
-    "status": "running",
-    "execution_environment": "Windows PE and genuine wxMSW under Wine on Linux",
-    "accepted_coverage_credit": false,
-    "included_in_native_python_aggregate": false,
-    "scope": "Separate genuine-backend investigation; dependency builds and native execution pending."
-  },
+  "active_colab_run": null,
   "new_native_suite_executed_since_recovery": true,
-  "unaccepted_executed_components": [],
+  "unaccepted_executed_components": [
+    {
+      "component": "fftextctrl_wxmsw",
+      "status": "completed_diagnostic_only",
+      "execution_environment": "Genuine Windows PE / wxMSW 3.2.4 debug1 / Wine 9.0 on Linux",
+      "accepted_coverage_credit": false,
+      "included_in_native_python_aggregate": false,
+      "actual_windows_os": false,
+      "original": {
+        "report_sha256": "5515d7f824ae29e9b3fadc68c7635b34255abef94dc30a115c5cca50dd749946",
+        "native_exit": 86,
+        "completed_cases": 0,
+        "outcome": "Constructor returned; first public SetMaxLength triggered wx argument-type assertion for size_t formatted as %d."
+      },
+      "repair": {
+        "report_sha256": "1ed12e315438b478dcb75afa31df29531016e6382c467ec8d2b67c795b75881f",
+        "native_exit": 1,
+        "completed_cases": 1,
+        "successful_assertions_before_failure": 13,
+        "executions": 1,
+        "outcome": "Two format corrections removed the assertion; rollback text passed and caret predicate failed. Numeric caret value was not logged.",
+        "production_patch_applied": false,
+        "candidate_patch_sha256": "57eb2175ffab03436ba4b39c0bff8f6a457b55f47e390fcedf8ab8486d25fc6b"
+      },
+      "planned_original_controls_executed": 0,
+      "documentation": "tests/flashforge/diagnostics/fftextctrl_msw/README.md",
+      "independent_review": "tests/flashforge/diagnostics/fftextctrl_msw/independent-review.json",
+      "independent_review_sha256": "3cad223610ea0f447e1c86c630141601ae6a5159a35aa1bc2c3d3723094a6c14",
+      "metadata_correction": "tests/flashforge/diagnostics/fftextctrl_msw/metadata-correction.json",
+      "metadata_correction_sha256": "583abb1f442e648a8ccad051ea7fc5691fe83648f2cd5e252176dae8897f1529",
+      "archive": {
+        "filename": "Orca-Flashforge-FFTextCtrl-Better-Colab-Diagnostics.zip",
+        "bytes": 52653347,
+        "sha256": "ef6cbf3b8805f1189779a37326b8fc3f0cd45c12979c0e707935a49d51bfea10",
+        "library_file_id": "libfile_fde3_f-3c39cf1943e0819194f246aa00bd4b1b_c44702440d7481919f3597ef8fe106b6",
+        "library_url": "https://chatgpt.com/library?file_id=libfile_fde3_f-3c39cf1943e0819194f246aa00bd4b1b_c44702440d7481919f3597ef8fe106b6&account_id=personal"
+      },
+      "limitations": [
+        "Declared debug-level-0 and historical SDK profiles remain unexecuted.",
+        "WINEDEBUG=-all suppresses Wine host logging, while wx debug1 assertions remain active.",
+        "No clipboard, rendering, lifetime or complete editing-suite pass is claimed."
+      ]
+    }
+  ],
   "accepted_measurement_summary": {
     "native_python_execution_reports": 28,
     "separately_reviewed_javascript_reports": 4,
@@ -2195,7 +2231,7 @@
       "aggregate_overlap_ref": "scroll24_overlap_assessment"
     }
   ],
-  "prepared_unexecuted_components_scope": "Earlier selected GUI profiles retain every documented unexecuted scenario and control. StaticBox, MultiComMgr and DeviceFilter selected Linux profiles are now accepted. The separate FFTextCtrl wxMSW investigation is not merged into this native/Python aggregate.",
+  "prepared_unexecuted_components_scope": "Earlier selected GUI profiles retain every unexecuted scenario and control. StaticBox, MultiComMgr and DeviceFilter selected Linux profiles are accepted. The completed FFTextCtrl wxMSW original-source failure and one failed repair control remain diagnostic-only; their original five mutation controls were not executed.",
   "unaccepted_diagnostic_observations": [
     {
       "suite": "button_controls",
@@ -2263,6 +2299,48 @@
       ],
       "source_and_branch_obligations_unchanged": true,
       "historical_aggregate_generated_utc_unchanged": "2026-12-07T02:23:40.664557+00:00"
+    },
+    {
+      "component": "fftextctrl_wxmsw",
+      "status": "completed_diagnostic_only",
+      "execution_environment": "Genuine Windows PE / wxMSW 3.2.4 debug1 / Wine 9.0 on Linux",
+      "accepted_coverage_credit": false,
+      "included_in_native_python_aggregate": false,
+      "actual_windows_os": false,
+      "original": {
+        "report_sha256": "5515d7f824ae29e9b3fadc68c7635b34255abef94dc30a115c5cca50dd749946",
+        "native_exit": 86,
+        "completed_cases": 0,
+        "outcome": "Constructor returned; first public SetMaxLength triggered wx argument-type assertion for size_t formatted as %d."
+      },
+      "repair": {
+        "report_sha256": "1ed12e315438b478dcb75afa31df29531016e6382c467ec8d2b67c795b75881f",
+        "native_exit": 1,
+        "completed_cases": 1,
+        "successful_assertions_before_failure": 13,
+        "executions": 1,
+        "outcome": "Two format corrections removed the assertion; rollback text passed and caret predicate failed. Numeric caret value was not logged.",
+        "production_patch_applied": false,
+        "candidate_patch_sha256": "57eb2175ffab03436ba4b39c0bff8f6a457b55f47e390fcedf8ab8486d25fc6b"
+      },
+      "planned_original_controls_executed": 0,
+      "documentation": "tests/flashforge/diagnostics/fftextctrl_msw/README.md",
+      "independent_review": "tests/flashforge/diagnostics/fftextctrl_msw/independent-review.json",
+      "independent_review_sha256": "3cad223610ea0f447e1c86c630141601ae6a5159a35aa1bc2c3d3723094a6c14",
+      "metadata_correction": "tests/flashforge/diagnostics/fftextctrl_msw/metadata-correction.json",
+      "metadata_correction_sha256": "583abb1f442e648a8ccad051ea7fc5691fe83648f2cd5e252176dae8897f1529",
+      "archive": {
+        "filename": "Orca-Flashforge-FFTextCtrl-Better-Colab-Diagnostics.zip",
+        "bytes": 52653347,
+        "sha256": "ef6cbf3b8805f1189779a37326b8fc3f0cd45c12979c0e707935a49d51bfea10",
+        "library_file_id": "libfile_fde3_f-3c39cf1943e0819194f246aa00bd4b1b_c44702440d7481919f3597ef8fe106b6",
+        "library_url": "https://chatgpt.com/library?file_id=libfile_fde3_f-3c39cf1943e0819194f246aa00bd4b1b_c44702440d7481919f3597ef8fe106b6&account_id=personal"
+      },
+      "limitations": [
+        "Declared debug-level-0 and historical SDK profiles remain unexecuted.",
+        "WINEDEBUG=-all suppresses Wine host logging, while wx debug1 assertions remain active.",
+        "No clipboard, rendering, lifetime or complete editing-suite pass is claimed."
+      ]
     }
   ],
   "unaccepted_core_attempts": [
@@ -2334,16 +2412,7 @@
       "preservation_receipt_ref": "core002_preservation_receipt"
     }
   ],
-  "active_colab_component_runs": [
-    {
-      "component": "fftextctrl_wxmsw",
-      "status": "running",
-      "execution_environment": "Windows PE and genuine wxMSW under Wine on Linux",
-      "accepted_coverage_credit": false,
-      "included_in_native_python_aggregate": false,
-      "scope": "Separate genuine-backend investigation; dependency builds and native execution pending."
-    }
-  ],
+  "active_colab_component_runs": [],
   "shared_gui_integration_checks": {
     "review_ref": "shared_progress_cairo_integration_review",
     "transport_checks_passed": 68,
@@ -2647,6 +2716,6 @@
   },
   "better_colab_continuation": {
     "record": "tests/flashforge/better_colab/continuation.json",
-    "sha256": "8419f10e45ebdbe336e301230a43e73296cbc61e420fd3e269ad43a7cc251b05"
+    "sha256": "18f96c6ad3bde81a9830feb614245a87baf2b08911e9e5ad65c3618b5302bfec"
   }
 }

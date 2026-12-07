@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "classification": "explicit metadata correction; captured driver and report remain unchanged",
+  "applies_to": {
+    "archive_sha256": "2a052b2a2e8351f3eb03bcf42aa7efa626efc2e13b9ab97f60f078f173b06709",
+    "report": "runtime/fixture-run-011/RESULT.json",
+    "report_sha256": "5515d7f824ae29e9b3fadc68c7635b34255abef94dc30a115c5cca50dd749946",
+    "driver": "runtime/relink_and_run_011.py",
+    "driver_sha256": "d3b241f2e88d3f5c04ec96941e86f485d270b37cfc39eb42b791b5a8a615a5b3"
+  },
+  "field": "dependency_result_sha256",
+  "reported_value": "c195cfee731fe21160c0f3089552fae5f4a975d998c07666d6864eba2ccfd092",
+  "actual_binding": {
+    "path": "runtime/fixture-run-011/utils.d",
+    "sha256": "c195cfee731fe21160c0f3089552fae5f4a975d998c07666d6864eba2ccfd092"
+  },
+  "intended_binding": {
+    "path": "runtime/windows-dependencies-005/RESULT.json",
+    "sha256": "0dffd8accb11a813e4fde738495995f7a13fbe6e0cfcfbfa12d6c56019c7b48d"
+  },
+  "cause": "The local variable depfile was reassigned by the compiler-prerequisite loop before constructing the report. The captured field hashes the final utils.d dependency file rather than the dependency005 RESULT.",
+  "interpretation": "Use this independently checked intended binding for the build dependency receipt; retain the captured field as evidence of the metadata error.",
+  "linked_library_cross_check": {
+    "count": 12,
+    "all_dependency005_hashes_match_final_sdk_inventory": true,
+    "libraries": [
+      {
+        "path": "/content/orca-textctrl-msw-e178/windows-dependencies/boost_1_83_0/stage/lib/libboost_atomic.a",
+        "sha256": "aa05221ec0dd85ec2c2a1b5c7b325b3e16ee80b77143ffbe560e81f2e78031e9"
+      },
+      {
+        "path": "/content/orca-textctrl-msw-e178/windows-dependencies/boost_1_83_0/stage/lib/libboost_chrono.a",
+        "sha256": "befd30ed2c3665a2bcdd843a5e6be469a5ff12c176a9bc8c7ae82aeae56dce81"
+      },
+      {
+        "path": "/content/orca-textctrl-msw-e178/windows-dependencies/boost_1_83_0/stage/lib/libboost_date_time.a",
+        "sha256": "df777ba1d2eef35308be2ccce7f570cfec91a2c836daa0292a5341f95304d1a4"
+      },
+      {
+        "path": "/content/orca-textctrl-msw-e178/windows-dependencies/boost_1_83_0/stage/lib/libboost_filesystem.a",
+        "sha256": "a10db58c3e07884481aa500acf6d82c774e1d8dcb852b22e07f08a5132576de7"
+      },
+      {
+        "path": "/content/orca-textctrl-msw-e178/windows-dependencies/boost_1_83_0/stage/lib/libboost_locale.a",
+        "sha256": "5ca78c42c21983378f8a288fa9c0b93eb39accb364075a68471b8f6a2822cd12"
+      },
+      {
+        "path": "/content/orca-textctrl-msw-e178/windows-dependencies/boost_1_83_0/stage/lib/libboost_log.a",
+        "sha256": "16eb64786ec92f20705220f0eab42635800ef2e434416fb365e489d00e3f931b"
+      },
+      {
+        "path": "/content/orca-textctrl-msw-e178/windows-dependencies/boost_1_83_0/stage/lib/libboost_log_setup.a",
+        "sha256": "451afbd7d276dff99c0e4716078afe59debd3361893628d1779a744864078806"
+      },
+      {
+        "path": "/content/orca-textctrl-msw-e178/windows-dependencies/boost_1_83_0/stage/lib/libboost_regex.a",
+        "sha256": "c1a3ddaedf75cce656e1e22489bb1456ef29ae555adecee546293e9de1999b51"
+      },
+      {
+        "path": "/content/orca-textctrl-msw-e178/windows-dependencies/boost_1_83_0/stage/lib/libboost_system.a",
+        "sha256": "dade2a680d0b1feec0220d25f4b7090ab29492175748ed33e71ae3d68f1a0c75"
+      },
+      {
+        "path": "/content/orca-textctrl-msw-e178/windows-dependencies/boost_1_83_0/stage/lib/libboost_thread.a",
+        "sha256": "3af3a3bbdb630c3c07afa1287b25a4fcd250a400ffbf24f96a8308a246b31187"
+      },
+      {
+        "path": "/content/orca-textctrl-msw-e178/windows-dependencies-002/tbb-build/gnu_13.0_cxx11_64_release/libtbb12.dll.a",
+        "sha256": "587f890bfedb5d87ea7f2425f482fbe555b7959be28547fe0bc1f17cbee23d3e"
+      },
+      {
+        "path": "/content/orca-textctrl-msw-e178/openssl-3.0.13/libcrypto.a",
+        "sha256": "1fc3e0f22b3b4619daca4eb3fdfed8bab546dbab6c95d677ff8bbb4e83470c97"
+      }
+    ]
+  },
+  "original_artifact_bytes_preserved": true,
+  "native_reruns_for_this_correction": 0,
+  "coverage_credit": false
+}

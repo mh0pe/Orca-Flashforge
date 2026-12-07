@@ -1,0 +1,6 @@
+NATIVE_ENV compiled_wx=wxWidgets 3.2.4 loaded_wx=wxWidgets 3.2.4 port=wxMSW wx_debug_level=1
+CASE_BEGIN constructor_and_public_limit
+CASE_PASS constructor_and_public_limit assertions=10
+CASE_BEGIN edits_and_rollback
+FAIL edits_and_rollback: rollback caret at end completed_cases=1 assertions=13
+WINE_PROCESS_EXIT 1

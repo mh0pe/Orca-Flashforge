@@ -1,0 +1,297 @@
+{
+  "configuration_sources": {
+    "deps/wxWidgets/wxWidgets.cmake": {
+      "bytes": 1684,
+      "sha256": "4d4367183d47a7bcddc21adbb81059ea487260815c469eb05562110e70189869"
+    },
+    "src/slic3r/CMakeLists.txt": {
+      "bytes": 25063,
+      "sha256": "7d3ebd7e286ffd626c020606979666c709f09707c8dd44b9ba3a6f9894befb5f"
+    }
+  },
+  "fixture_object_sha256": "4a8a277504e2d90004df3702be05f680aa7dd944a98638038f6ddc45ba236edf",
+  "fixture_sha256": "3f42fa4ef24fc85d4b21e8845c66a989286f0f69d35b27ec7e1c4d7e89e94249",
+  "original_result_sha256": "5515d7f824ae29e9b3fadc68c7635b34255abef94dc30a115c5cca50dd749946",
+  "repair_result_sha256": "1ed12e315438b478dcb75afa31df29531016e6382c467ec8d2b67c795b75881f",
+  "repository_prerequisites": {
+    "src/Shiny/Shiny.h": {
+      "bytes": 1362,
+      "sha256": "3e6cf548c29fab307f898eaa60a5477c0b068e860959659a4a0044630f6264e6"
+    },
+    "src/Shiny/ShinyMacros.h": {
+      "bytes": 8971,
+      "sha256": "eab3e76e819465fa635e26a09ad82a6fec00ddddb6c745811c608c8370c96628"
+    },
+    "src/admesh/stl.h": {
+      "bytes": 16609,
+      "sha256": "e7c88b0277c624dbd2d4337fbfd5dc79490fc914ca0e005bc9c3e4feb745c102"
+    },
+    "src/boost/nowide/cenv.hpp": {
+      "bytes": 3618,
+      "sha256": "2b05409ac21700c34f31ceadd952898f366a74d172dc049aeb2c5bf405c4ee66"
+    },
+    "src/boost/nowide/config.hpp": {
+      "bytes": 1509,
+      "sha256": "5fa63c4e2bd947e5e136cd834a77f9b879a1ea47ff5779bd44163519348d2af0"
+    },
+    "src/boost/nowide/convert.hpp": {
+      "bytes": 5251,
+      "sha256": "337954039d8742e58a2287fecd13aec69d8e1f6920044126e0a7cb4d49cfa2fe"
+    },
+    "src/boost/nowide/cstdio.hpp": {
+      "bytes": 2482,
+      "sha256": "b98366e3b2aa7ad9fa76d1d614e4ea1ad826c2473627409de218f192052b7f5e"
+    },
+    "src/boost/nowide/cstdlib.hpp": {
+      "bytes": 435,
+      "sha256": "7a792109d394ee69e40dd8cb4246a796fe9dbc99fa61cbeffc8ef292c9b44416"
+    },
+    "src/boost/nowide/filebuf.hpp": {
+      "bytes": 12049,
+      "sha256": "43e645d9808fbe68d561800bbe9da9a26adc61186351a954e4c6af3c8d0cad57"
+    },
+    "src/boost/nowide/fstream.hpp": {
+      "bytes": 8475,
+      "sha256": "00c2a07c875b0c9727502d5e4c0abbc2b6bdf4c09935d23e489927052f17e37e"
+    },
+    "src/boost/nowide/integration/filesystem.hpp": {
+      "bytes": 900,
+      "sha256": "19329100589a405aed43bb7d96e71c24413975ea20442d6020728df18ae1c674"
+    },
+    "src/boost/nowide/iostream.hpp": {
+      "bytes": 2766,
+      "sha256": "a4be45023e43be7faa7d510050e2818da919109814105806ce1b2a295e03eaad"
+    },
+    "src/boost/nowide/stackstring.hpp": {
+      "bytes": 3968,
+      "sha256": "1b5f2ac866212dc95b076266211e20b37e317e9d86dad0b668d04bd3dbc47e4f"
+    },
+    "src/boost/nowide/system.hpp": {
+      "bytes": 948,
+      "sha256": "17d0da438cb577370a748d24650c1019a4602b893f11e991f566f4869671325b"
+    },
+    "src/boost/nowide/utf8_codecvt.hpp": {
+      "bytes": 17116,
+      "sha256": "cb8c1d324ecbf1c0f0d66670300a019d68b9888e03ecfcd22263e991afe5d0f3"
+    },
+    "src/boost/nowide/windows.hpp": {
+      "bytes": 1225,
+      "sha256": "3e73afd6ada37d1501f33933895949f09913bee40688ebf32a04c76e934c57a5"
+    },
+    "src/clipper/clipper.hpp": {
+      "bytes": 22275,
+      "sha256": "bc71807eec6ee7429ba5ffb3bfbaae03090abbc35fd7d1f9f75d50a456aa1c75"
+    },
+    "src/clipper/clipper_z.hpp": {
+      "bytes": 392,
+      "sha256": "aa5de6b7d90f84207a317d533c2aaf02853ba90e2434fcab95286a96debaeeba"
+    },
+    "src/libslic3r/ArcFitter.hpp": {
+      "bytes": 1655,
+      "sha256": "f345e76a5527ae230c5d9dc1c246463b5d2f58436ee2569f4b568def9b11f028"
+    },
+    "src/libslic3r/BoundingBox.hpp": {
+      "bytes": 13173,
+      "sha256": "299e12ba1b5c84761536d3542d59a7d17079686f4b83ca8f346e1d822cff4bbc"
+    },
+    "src/libslic3r/Circle.hpp": {
+      "bytes": 4843,
+      "sha256": "f579a390f3cebddbb80cc169cb3520927381794f58beb189ce9ce7518a49e08b"
+    },
+    "src/libslic3r/ClipperUtils.hpp": {
+      "bytes": 41918,
+      "sha256": "d81904ac554820c8c70fe1ea7c5570ceacdca25a5ad7637b465013e234dcd20e"
+    },
+    "src/libslic3r/Color.hpp": {
+      "bytes": 8409,
+      "sha256": "2e17e94e73b23736ea23c38d49701bea41dd58e1cc069928a8501b77f6242e2b"
+    },
+    "src/libslic3r/Config.hpp": {
+      "bytes": 110899,
+      "sha256": "d12a26ef6ce7ae3565a3c74d813531fb9a33e3cf0f52955b5a85b240d8d61551"
+    },
+    "src/libslic3r/ExPolygon.hpp": {
+      "bytes": 21263,
+      "sha256": "be076550e623c9d9a2ad27798aa9736fa89e89a20bfbb76e32563bfb205c816b"
+    },
+    "src/libslic3r/Exception.hpp": {
+      "bytes": 2120,
+      "sha256": "4270aa4f1d74f35991380b321084799abad625461b9368ccbbca4d3a477a8882"
+    },
+    "src/libslic3r/Format/STL.hpp": {
+      "bytes": 646,
+      "sha256": "3c7d25f91042eea7937406c3f491e83b4ceefecc8c95cae07daabe70a8f22ca7"
+    },
+    "src/libslic3r/I18N.hpp": {
+      "bytes": 1404,
+      "sha256": "a1a1330d35bf8054bfc5f4c0eecd78ce6fe42aea66655bce5924317e5e63d34b"
+    },
+    "src/libslic3r/Line.hpp": {
+      "bytes": 11510,
+      "sha256": "d138653c0e9d1169724ddf8cd5988f78f22016b82b755a119d1218caefe27a51"
+    },
+    "src/libslic3r/LocalesUtils.hpp": {
+      "bytes": 1273,
+      "sha256": "105d026963a90a97bad64744e846bb9e4e3b09e996eb9c2b7963edd57d77e687"
+    },
+    "src/libslic3r/MultiPoint.hpp": {
+      "bytes": 6329,
+      "sha256": "99db9abb2804d645321e92532e386f76f58b52b6cb78cd34af5133e6d81f1ced"
+    },
+    "src/libslic3r/Platform.hpp": {
+      "bytes": 1061,
+      "sha256": "68fb47c4d0aba7785f94a71c90f936ce1ff669fd9756c9c4239ab81833331167"
+    },
+    "src/libslic3r/Point.hpp": {
+      "bytes": 30379,
+      "sha256": "0cc9874a781daa8d4cc7f0c50d078219d886c46b9ca4c9f59df4fd3b66f04795"
+    },
+    "src/libslic3r/Polygon.hpp": {
+      "bytes": 13554,
+      "sha256": "8c8e49a11d2512683a82ac926d764f2542b9ba4ddadbeb5f84cfbc4b7221e31a"
+    },
+    "src/libslic3r/Polyline.hpp": {
+      "bytes": 9810,
+      "sha256": "d4a6d9ff8b5e88258f6b5a6098b902d75e3aa636c4e64845760dec7d52ce7704"
+    },
+    "src/libslic3r/Preset.hpp": {
+      "bytes": 57307,
+      "sha256": "304693afeb14b7a8c3bc2a01e70a7c81bb9883112fab166209ec946cb1dfe555"
+    },
+    "src/libslic3r/PrintConfig.hpp": {
+      "bytes": 81766,
+      "sha256": "83351033c9e223e8738dd40ed9a8fc84497cd8a667f48c8a41075b7ccfd4a83b"
+    },
+    "src/libslic3r/ProjectTask.hpp": {
+      "bytes": 9911,
+      "sha256": "686898365c89ff426825a93a0d49e0024052a324676bdf86a18d3ea331ed46e9"
+    },
+    "src/libslic3r/SVG.hpp": {
+      "bytes": 10408,
+      "sha256": "7e1cb28b6d45a951cdfb1bc19f042fad79adfb4d0acef002fa37076d367693bd"
+    },
+    "src/libslic3r/Semver.hpp": {
+      "bytes": 6523,
+      "sha256": "f993a407d957728bbf9bdc24c39337f3e02ed1eabeb59cf28058ed337c673977"
+    },
+    "src/libslic3r/Surface.hpp": {
+      "bytes": 11959,
+      "sha256": "2e713534d1fb3eb561e7122062e1eddecf72a9f70b633f77391ac4d7a14a38ac"
+    },
+    "src/libslic3r/Technologies.hpp": {
+      "bytes": 2511,
+      "sha256": "23100401e57a2ef88d5563743ee410381e3bf8befe3bfd1114f7fb4e9da577bc"
+    },
+    "src/libslic3r/Time.hpp": {
+      "bytes": 1836,
+      "sha256": "ce3f01b03d42ddad833d1b23d1adbcfdeb6611d23e6285ce70bed741823468b0"
+    },
+    "src/libslic3r/TriangleMesh.hpp": {
+      "bytes": 20411,
+      "sha256": "29913ea537c02436f6bccd0191ff878267c173cfa2e1fc6f563029ef697e1149"
+    },
+    "src/libslic3r/Utils.hpp": {
+      "bytes": 25744,
+      "sha256": "8c22ab2eaf67e958a8f776c1818331d29bd338b762327b1b3a1bed0b216f229b"
+    },
+    "src/libslic3r/clipper.hpp": {
+      "bytes": 684,
+      "sha256": "735d822049cf1946466a6960df5e569d39b2963418d68422a6b905a4642c5266"
+    },
+    "src/libslic3r/clonable_ptr.hpp": {
+      "bytes": 4688,
+      "sha256": "68babe81275a0f84bccfbe70daeb1aae802bf09a6acf77977a17805b1fd0cd03"
+    },
+    "src/libslic3r/enum_bitmask.hpp": {
+      "bytes": 4427,
+      "sha256": "0afe98b680a17f46f5b6355a5b620f93b7a20658b038f1977573f37fb0c537c8"
+    },
+    "src/libslic3r/format.hpp": {
+      "bytes": 2037,
+      "sha256": "6d62234daa0466c1a0e6ce97ed8ab9df2d99a2d5882311d3875a0ce6674c75e8"
+    },
+    "src/libslic3r/libslic3r.h": {
+      "bytes": 14692,
+      "sha256": "b85f76f1a7a16b84e82ac6f2dd65780d6f30a1ac56f87e598e9a0d12a60b0e8a"
+    },
+    "src/libslic3r/pchheader.hpp": {
+      "bytes": 3467,
+      "sha256": "cf304db7c241e60ff6e9a7db0c64856de3e12a0ac9c13f0c28a3886d0f420839"
+    },
+    "src/libslic3r/utils.cpp": {
+      "bytes": 53710,
+      "sha256": "ff072cc60546ea7c0923bf4480911ae84e98a5628c9b516662b2d8080dd391e1"
+    },
+    "src/semver/semver.h": {
+      "bytes": 1506,
+      "sha256": "ff8ce70a8a62fa0bb13740d3e650e52333e1bd41ad2ad330c4bbb2ee3a3bdcf8"
+    },
+    "src/slic3r/GUI/BitmapCache.hpp": {
+      "bytes": 4088,
+      "sha256": "bfa6131507d3ea74ba1035bd1df6608a59a0596d2279d6aa21fdd84fbd7e34c8"
+    },
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": {
+      "bytes": 3501,
+      "sha256": "22f138c41e74f62e7bc8d6722127b83faa3d15f571b7c87d51fc08632c765bc0"
+    },
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": {
+      "bytes": 714,
+      "sha256": "ef82cc13f8c55dbdc6878983d779de5354b3b52a662d1aba4ffe6691221ff2de"
+    },
+    "src/slic3r/GUI/GUI.hpp": {
+      "bytes": 3784,
+      "sha256": "cd6a82452de9a1946852a9fc318764712b23e5d1ff672bd646e316d4494f9817"
+    },
+    "src/slic3r/GUI/Widgets/Label.cpp": {
+      "bytes": 10243,
+      "sha256": "31a6878dae440f170e24b0b5b6046d94ce8f4a380dfab8bca51ed1cc503e0d4d"
+    },
+    "src/slic3r/GUI/Widgets/Label.hpp": {
+      "bytes": 1410,
+      "sha256": "fb56302dd6166126e90c51ea1a935b6b9b86e0c723b1bf1bfbb50b5ca619f44b"
+    },
+    "src/slic3r/GUI/Widgets/PopupWindow.hpp": {
+      "bytes": 495,
+      "sha256": "d08b691a6801a485f5fb5009b38786d040b80a996f77b395834a1296795468fa"
+    },
+    "src/slic3r/GUI/Widgets/StateColor.cpp": {
+      "bytes": 11588,
+      "sha256": "4c4fac85851148159768aa9e189538aa0f9627aac570fb8534c35af1daa329b9"
+    },
+    "src/slic3r/GUI/Widgets/StateColor.hpp": {
+      "bytes": 2464,
+      "sha256": "7ff39b976a6bdce09c8b31a54537c293543d1f44f04853f9feb15ba10eae2b70"
+    },
+    "src/slic3r/GUI/Widgets/StateHandler.cpp": {
+      "bytes": 4158,
+      "sha256": "90fe1e53a02cb38434e8774ad61bcb83defac153e3924fdcb99a5e27f10bef10"
+    },
+    "src/slic3r/GUI/Widgets/StateHandler.hpp": {
+      "bytes": 1355,
+      "sha256": "4cc3bbe7f65830c145c27d32809ace2998c74e9303d2da8a5fc269daedff5358"
+    },
+    "src/slic3r/GUI/Widgets/StaticBox.cpp": {
+      "bytes": 6391,
+      "sha256": "8890f716cc8bda6b71ab914e7e4cc945c87e7d22c027150a7a3c8ded192df5b0"
+    },
+    "src/slic3r/GUI/Widgets/StaticBox.hpp": {
+      "bytes": 1495,
+      "sha256": "bcf483c678174520307c2f9f197954df8000a1bec2a4c26f1709cb8806eb222d"
+    },
+    "src/slic3r/GUI/format.hpp": {
+      "bytes": 2972,
+      "sha256": "28baeab7c64391ae19c8bc8770e92dba6b79292cccae13dc9f5c84aaf4ad5f30"
+    },
+    "src/slic3r/GUI/wxExtensions.hpp": {
+      "bytes": 15254,
+      "sha256": "54e17d3ab1584b9d6fec5db3100f10bf8593e326f8a62035621fe648d02afc3d"
+    },
+    "src/slic3r/pchheader.hpp": {
+      "bytes": 4955,
+      "sha256": "1f852003f25376b006b5d3e6c20f1fad6700c63e40345ac04787ee0633f4df38"
+    }
+  },
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "test_checkout": "77f60fc50cb2f80ef106e681602a94d21898b484",
+  "wx_assertion_header_sha256": "1cd2b5cc1ee569cdab525883981c666204c6882aa3e4be8f109784318c662f2b"
+}

@@ -1,0 +1,104 @@
+{
+  "classification": "unaccepted diagnostic and one unmerged repair control",
+  "coverage_credit": false,
+  "actual_windows_os": false,
+  "original": {
+    "native_exit": 86,
+    "completed_cases": 0,
+    "complete_records": [],
+    "binary_sha256": "dca158663b72c5766e224f91be692075a8cb651e942a8b4bdf4762f616fb1d69",
+    "functions": [
+      {
+        "demangled_name": "Slic3r::GUI::FFTextCtrl::FFTextCtrl(wxWindow*, wxString, wxSize, int, wxString)",
+        "execution_count": 1
+      },
+      {
+        "demangled_name": "Slic3r::GUI::FFTextCtrl::FFTextCtrl(wxWindow*, wxString, wxSize, int, wxString)::{lambda(wxCommandEvent&)#1}::operator()(wxCommandEvent&) const",
+        "execution_count": 0
+      },
+      {
+        "demangled_name": "Slic3r::GUI::FFTextCtrl::FFTextCtrl(wxWindow*, wxString, wxSize, int, wxString)::{lambda(wxCommandEvent&)#2}::operator()(wxCommandEvent&) const",
+        "execution_count": 0
+      },
+      {
+        "demangled_name": "Slic3r::GUI::FFTextCtrl::SetTextHint(wxString const&)",
+        "execution_count": 1
+      },
+      {
+        "demangled_name": "Slic3r::GUI::FFTextCtrl::SetMaxLength(int)",
+        "execution_count": 1
+      },
+      {
+        "demangled_name": "Slic3r::GUI::FFTextCtrl::OnPaint(wxPaintEvent&)",
+        "execution_count": 0
+      }
+    ],
+    "lines": [
+      {
+        "line": 60,
+        "count": 1
+      },
+      {
+        "line": 62,
+        "count": 1
+      },
+      {
+        "line": 64,
+        "count": 1
+      },
+      {
+        "line": 65,
+        "count": 1
+      },
+      {
+        "line": 66,
+        "count": 1
+      },
+      {
+        "line": 68,
+        "count": 1
+      },
+      {
+        "line": 69,
+        "count": 1
+      },
+      {
+        "line": 70,
+        "count": 1
+      },
+      {
+        "line": 71,
+        "count": 2
+      },
+      {
+        "line": 72,
+        "count": 0
+      },
+      {
+        "line": 73,
+        "count": 0
+      },
+      {
+        "line": 75,
+        "count": 0
+      }
+    ]
+  },
+  "repair": {
+    "native_exit": 1,
+    "native_run_count": 1,
+    "case_census": [
+      [
+        "constructor_and_public_limit",
+        "10"
+      ]
+    ],
+    "complete_records": [],
+    "original_profiles_and_objects_unchanged": true,
+    "variant_source_sha256": "0bca9dad10c748cd8fac92ae9c9faaacfab6da81cd419a20c4cec0c79bd594e4",
+    "candidate_patch_sha256": "57eb2175ffab03436ba4b39c0bff8f6a457b55f47e390fcedf8ab8486d25fc6b",
+    "binary_sha256": "8516065f58b05b3e578cc57cda3d5de67e267fe33519f2b92bc0d6be52ca67f4"
+  },
+  "five_original_semantic_controls": "blocked; none executed",
+  "backend": "genuine wxMSW 3.2.4 / Wine 9.0 / Linux x86_64, not a native Windows OS"
+}

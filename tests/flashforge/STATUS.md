@@ -130,14 +130,37 @@ rebase remains the governing objective.
 
 ## Separate FFTextCtrl investigation
 
-The original FFTextCtrl constructor failure on genuine wxGTK remains documented
-in the [bounded diagnostic](diagnostics/fftextctrl_constructor/COLAB_RESULTS.md).
-A separate genuine wxMSW build is running through Better Colab. The complete
-original text-control and supporting source files compile; Windows dependency
-libraries and the native run are still pending. Windows PE execution under
-Wine, if completed, will be reported explicitly and will not substitute for an
-actual Windows OS or satisfy the existing missing-platform gate. This ongoing
-investigation adds no cases, proofs or coverage to the accepted totals above.
+The [genuine wxMSW investigation](diagnostics/fftextctrl_msw/README.md) is complete
+as diagnostic evidence. It does not change the accepted aggregate above.
+
+The original constructor returned under wxMSW 3.2.4 with debug level 1, executed
+as Windows PE code through Wine on Linux. The first public `SetMaxLength` call
+then triggered wxWidgets' format-type assertion because `%d` receives a
+`size_t`. Original execution exited 86 with zero completed fixture cases. Both
+custom event callbacks and `OnPaint` had zero entries in the retained counters.
+
+One separate complete source copy changed only the two first-field formats to
+`%zu/%d`. The same fixture and debug1 SDK passed the constructor/limit case,
+then exited one after 13 successful assertions at the rollback-caret predicate.
+The rollback text check passed immediately before it. The actual caret value
+was not logged. The [unapplied candidate patch](diagnostics/fftextctrl_msw/candidate.patch)
+removes the observed format blocker in this control but is not a complete repair.
+No further variant was tried, and all five original mutation controls stayed
+blocked. Original profiles and objects remained byte-identical.
+
+Independent review verified the complete 439-payload closure, 71 original source
+and build-configuration snapshots, both binaries, separate profiles and the exact
+patch. A captured dependency-hash field used the wrong local variable; the
+[explicit correction](diagnostics/fftextctrl_msw/metadata-correction.json) identifies
+both hashes without rewriting the original report. The actual dependency receipt
+and all 12 linked library identities were independently checked.
+
+`WINEDEBUG=-all` suppressed Wine host channels while the wx debug1 assertion hook
+remained active. This is not actual Windows OS validation. The declared static
+application debug-level-0 profile and historical unpinned wx SDK were not run;
+the assertion is not generalized to those configurations. The earlier bounded
+[wxGTK constructor diagnostic](diagnostics/fftextctrl_constructor/COLAB_RESULTS.md)
+remains unchanged.
 
 ## Reproducibility and history
 

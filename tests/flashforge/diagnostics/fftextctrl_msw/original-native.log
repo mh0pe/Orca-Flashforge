@@ -1,0 +1,7 @@
+wine: created the configuration directory '/content/orca-textctrl-msw-e178/wineprefix'
+wine: failed to open L"C:\\windows\\syswow64\\rundll32.exe": c0000135
+wine: configuration in L"/content/orca-textctrl-msw-e178/wineprefix" has been updated.
+NATIVE_ENV compiled_wx=wxWidgets 3.2.4 loaded_wx=wxWidgets 3.2.4 port=wxMSW wx_debug_level=1
+CASE_BEGIN constructor_and_public_limit
+WX_ASSERT /content/orca-textctrl-msw-e178/wxWidgets-3.2.4/include/wx/strvararg.h:484 wxArgNormalizer (argtype & (wxFormatStringSpecifier<T>::value)) == argtype format specifier doesn't match argument type
+WINE_PROCESS_EXIT 86

@@ -1,0 +1,79 @@
+{
+  "kind": "final_read_only_integration_consistency_review",
+  "reviewer": "/root/locate_orca_flashforge",
+  "status": "passed_no_blocking_findings",
+  "reviewed_head_before_commit": "d997da67f0dd3967780938a7f922d5de74dd19ae",
+  "reviewed_files": [
+    {
+      "path": "/tmp/orca-e178/tests/flashforge/STATUS.md",
+      "sha256": "e31ea811f5cdeea09ceeea7db51ede81a152fe04e081471d13f764df4e176ec4",
+      "bytes": 10844
+    },
+    {
+      "path": "/tmp/orca-e178/tests/flashforge/latest-runs.json",
+      "sha256": "c268e97f2cafc9c697851f07b0b2dea65a7c089acff0b446336b0498a2015f02",
+      "bytes": 136826
+    },
+    {
+      "path": "/tmp/orca-e178/tests/flashforge/better_colab/continuation.json",
+      "sha256": "18f96c6ad3bde81a9830feb614245a87baf2b08911e9e5ad65c3618b5302bfec",
+      "bytes": 7235
+    },
+    {
+      "path": "/tmp/orca-e178/tests/flashforge/diagnostics/fftextctrl_msw/README.md",
+      "sha256": "629cc491a19e95d105552d3eed9f080b7709b500a4cd5640cccce8f7c7857a22",
+      "bytes": 8740
+    },
+    {
+      "path": "/tmp/orca-e178/tests/flashforge/diagnostics/fftextctrl_msw/independent-review.json",
+      "sha256": "3cad223610ea0f447e1c86c630141601ae6a5159a35aa1bc2c3d3723094a6c14",
+      "bytes": 8587
+    },
+    {
+      "path": "/tmp/orca-e178/tests/flashforge/diagnostics/fftextctrl_msw/metadata-correction.json",
+      "sha256": "583abb1f442e648a8ccad051ea7fc5691fe83648f2cd5e252176dae8897f1529",
+      "bytes": 4175
+    }
+  ],
+  "latest_runs_changed_keys": [
+    "active_colab_component_runs",
+    "active_colab_run",
+    "better_colab_continuation",
+    "generated_utc",
+    "prepared_unexecuted_components_scope",
+    "unaccepted_diagnostic_observations",
+    "unaccepted_executed_components"
+  ],
+  "continuation_changed_keys": [
+    "additional_investigations",
+    "owned_sessions_closed",
+    "shared_runtime_deleted"
+  ],
+  "accepted_measurement_summary_unchanged": true,
+  "assessment_sha256": "729f8b4818c7e3882f936fa24f0ceab0ba28b049d464c6f8b48117616e778683",
+  "baseline_scope_assessor_unchanged": true,
+  "production_source_unchanged": true,
+  "package": {
+    "filename": "Orca-Flashforge-FFTextCtrl-Better-Colab-Diagnostics.zip",
+    "bytes": 52653347,
+    "sha256": "ef6cbf3b8805f1189779a37326b8fc3f0cd45c12979c0e707935a49d51bfea10",
+    "library_file_id": "libfile_fde3_f-3c39cf1943e0819194f246aa00bd4b1b_c44702440d7481919f3597ef8fe106b6",
+    "library_url": "https://chatgpt.com/library?file_id=libfile_fde3_f-3c39cf1943e0819194f246aa00bd4b1b_c44702440d7481919f3597ef8fe106b6&account_id=personal"
+  },
+  "outer_payload_hash_size_mode_checks": 12,
+  "inner_archive_sha256_preserved": "2a052b2a2e8351f3eb03bcf42aa7efa626efc2e13b9ab97f60f078f173b06709",
+  "embedded_source_and_review_bytes_preserved": true,
+  "readme_additions": "Wine logging limitation and saved package/review links reviewed; repository README appends download section to packaged README.",
+  "original_completed_cases": 0,
+  "repair_completed_cases": 1,
+  "repair_successful_assertions_before_failure": 13,
+  "original_controls_executed": 0,
+  "new_original_coverage_or_pass_credit": false,
+  "native_windows_os_credit": false,
+  "rebase_performed": false,
+  "findings": [],
+  "limits": [
+    "Package persistence and owned-session closure are owner-reported operational actions; this local consistency review did not redownload Library or query remote runtime sessions.",
+    "No native execution or coverage assessment was repeated for this review."
+  ]
+}

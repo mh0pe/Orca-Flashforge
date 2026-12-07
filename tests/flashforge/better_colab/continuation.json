@@ -58,11 +58,45 @@
   "additional_investigations": [
     {
       "component": "fftextctrl_wxmsw",
-      "status": "running",
-      "execution_environment": "Windows PE and genuine wxMSW under Wine on Linux",
+      "status": "completed_diagnostic_only",
+      "execution_environment": "Genuine Windows PE / wxMSW 3.2.4 debug1 / Wine 9.0 on Linux",
       "accepted_coverage_credit": false,
       "included_in_native_python_aggregate": false,
-      "scope": "Separate genuine-backend investigation; dependency builds and native execution pending."
+      "actual_windows_os": false,
+      "original": {
+        "report_sha256": "5515d7f824ae29e9b3fadc68c7635b34255abef94dc30a115c5cca50dd749946",
+        "native_exit": 86,
+        "completed_cases": 0,
+        "outcome": "Constructor returned; first public SetMaxLength triggered wx argument-type assertion for size_t formatted as %d."
+      },
+      "repair": {
+        "report_sha256": "1ed12e315438b478dcb75afa31df29531016e6382c467ec8d2b67c795b75881f",
+        "native_exit": 1,
+        "completed_cases": 1,
+        "successful_assertions_before_failure": 13,
+        "executions": 1,
+        "outcome": "Two format corrections removed the assertion; rollback text passed and caret predicate failed. Numeric caret value was not logged.",
+        "production_patch_applied": false,
+        "candidate_patch_sha256": "57eb2175ffab03436ba4b39c0bff8f6a457b55f47e390fcedf8ab8486d25fc6b"
+      },
+      "planned_original_controls_executed": 0,
+      "documentation": "tests/flashforge/diagnostics/fftextctrl_msw/README.md",
+      "independent_review": "tests/flashforge/diagnostics/fftextctrl_msw/independent-review.json",
+      "independent_review_sha256": "3cad223610ea0f447e1c86c630141601ae6a5159a35aa1bc2c3d3723094a6c14",
+      "metadata_correction": "tests/flashforge/diagnostics/fftextctrl_msw/metadata-correction.json",
+      "metadata_correction_sha256": "583abb1f442e648a8ccad051ea7fc5691fe83648f2cd5e252176dae8897f1529",
+      "archive": {
+        "filename": "Orca-Flashforge-FFTextCtrl-Better-Colab-Diagnostics.zip",
+        "bytes": 52653347,
+        "sha256": "ef6cbf3b8805f1189779a37326b8fc3f0cd45c12979c0e707935a49d51bfea10",
+        "library_file_id": "libfile_fde3_f-3c39cf1943e0819194f246aa00bd4b1b_c44702440d7481919f3597ef8fe106b6",
+        "library_url": "https://chatgpt.com/library?file_id=libfile_fde3_f-3c39cf1943e0819194f246aa00bd4b1b_c44702440d7481919f3597ef8fe106b6&account_id=personal"
+      },
+      "limitations": [
+        "Declared debug-level-0 and historical SDK profiles remain unexecuted.",
+        "WINEDEBUG=-all suppresses Wine host logging, while wx debug1 assertions remain active.",
+        "No clipboard, rendering, lifetime or complete editing-suite pass is claimed."
+      ]
     }
   ],
   "gate_policy_changed": false,
@@ -102,5 +136,7 @@
   "scope_sha256": "16d2b47185a5b0b1c8dc2a2a19e91945060693219d5fe0915b5ebe0d87170734",
   "baseline_unchanged": true,
   "production_source_modified": false,
-  "rebase_performed": false
+  "rebase_performed": false,
+  "owned_sessions_closed": true,
+  "shared_runtime_deleted": false
 }

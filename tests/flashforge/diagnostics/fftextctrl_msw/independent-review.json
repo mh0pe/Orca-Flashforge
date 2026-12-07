@@ -1,0 +1,188 @@
+{
+  "kind": "independent_terminal_diagnostic_review",
+  "reviewer": "/root/locate_orca_flashforge",
+  "status": "accepted_as_diagnostic_evidence_only",
+  "archive": {
+    "path": "/tmp/orca-msw-diagnostic-closure-012.tar.gz",
+    "bytes": 52586369,
+    "sha256": "2a052b2a2e8351f3eb03bcf42aa7efa626efc2e13b9ab97f60f078f173b06709"
+  },
+  "manifested_payloads": 439,
+  "original_archive_payloads": 374,
+  "original_payload_changes": [
+    "CLOSURE.json",
+    "runtime/export-driver-011.log",
+    "source-bindings.json"
+  ],
+  "production_pin": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "original_source_files_compared_to_git": 71,
+  "original_compiler_input_records": 6615,
+  "matching_system_and_upstream_dependency_header_records": 2146,
+  "dependency_link_libraries_cross_checked": 12,
+  "provenance_field_error": {
+    "field": "original RESULT.json dependency_result_sha256",
+    "recorded_sha256": "c195cfee731fe21160c0f3089552fae5f4a975d998c07666d6864eba2ccfd092",
+    "actual_recorded_object": "runtime/fixture-run-011/utils.d",
+    "intended_object": "runtime/windows-dependencies-005/RESULT.json",
+    "intended_sha256": "0dffd8accb11a813e4fde738495995f7a13fbe6e0cfcfbfa12d6c56019c7b48d",
+    "cause": "The runner reuses depfile as a compiler-dependency loop variable, shadowing the earlier dependency receipt path.",
+    "original_report_or_driver_rewritten": false,
+    "alternative_binding": "Retained dependency receipt chain, all linked library artifact identities, actual compile header comparison, and immutable export manifest were checked independently."
+  },
+  "original_result_sha256": "5515d7f824ae29e9b3fadc68c7635b34255abef94dc30a115c5cca50dd749946",
+  "original_exit": 86,
+  "original_completed_cases": 0,
+  "original_assertion": "wxArgNormalizer at wx/strvararg.h:484 rejects the first public SetMaxLength format argument",
+  "constructor_completed": true,
+  "original_callbacks_and_paint_entered": false,
+  "original_semantic_controls": "blocked without execution",
+  "variant_result_sha256": "1ed12e315438b478dcb75afa31df29531016e6382c467ec8d2b67c795b75881f",
+  "candidate_patch_sha256": "57eb2175ffab03436ba4b39c0bff8f6a457b55f47e390fcedf8ab8486d25fc6b",
+  "variant_source_sha256": "0bca9dad10c748cd8fac92ae9c9faaacfab6da81cd419a20c4cec0c79bd594e4",
+  "variant_exit": 1,
+  "variant_completed_cases": 1,
+  "variant_successful_assertions": 13,
+  "variant_failure": "rollback caret at end",
+  "actual_variant_caret_position": null,
+  "variant_runs": 1,
+  "variant_compiler_input_records": 3161,
+  "variant_shared_compiler_input_differences": [],
+  "original_profiles_and_objects_preserved": 16,
+  "same_fixture_object_and_sdk_link_inputs": true,
+  "raw_gcov_records": [
+    {
+      "path": "runtime/fixture-run-011/FFTextCtrl.gcov.json.gz",
+      "lines": 2755,
+      "branches": 1526,
+      "functions": 856
+    },
+    {
+      "path": "runtime/fixture-run-011/Label.gcov.json.gz",
+      "lines": 3626,
+      "branches": 2322,
+      "functions": 1008
+    },
+    {
+      "path": "runtime/fixture-run-011/StateColor.gcov.json.gz",
+      "lines": 2294,
+      "branches": 1148,
+      "functions": 705
+    },
+    {
+      "path": "runtime/fixture-run-011/StateHandler.gcov.json.gz",
+      "lines": 2152,
+      "branches": 994,
+      "functions": 663
+    },
+    {
+      "path": "runtime/fixture-run-011/StaticBox.gcov.json.gz",
+      "lines": 2490,
+      "branches": 1196,
+      "functions": 789
+    },
+    {
+      "path": "runtime/format-repair-012/FFTextCtrl.gcov.json.gz",
+      "lines": 2755,
+      "branches": 1526,
+      "functions": 856
+    },
+    {
+      "path": "runtime/format-repair-012/Label.gcov.json.gz",
+      "lines": 3626,
+      "branches": 2322,
+      "functions": 1008
+    },
+    {
+      "path": "runtime/format-repair-012/StateColor.gcov.json.gz",
+      "lines": 2294,
+      "branches": 1148,
+      "functions": 705
+    },
+    {
+      "path": "runtime/format-repair-012/StateHandler.gcov.json.gz",
+      "lines": 2152,
+      "branches": 994,
+      "functions": 663
+    },
+    {
+      "path": "runtime/format-repair-012/StaticBox.gcov.json.gz",
+      "lines": 2490,
+      "branches": 1196,
+      "functions": 789
+    }
+  ],
+  "production_repo_modified": false,
+  "aggregate_modified": false,
+  "original_pass_credit": false,
+  "coverage_credit": false,
+  "native_windows_os_credit": false,
+  "wine_host_logging_configuration": "WINEDEBUG=-all; not all Wine host diagnostic channels are enabled",
+  "wx_assertion_configuration": "wx_debug_level=1 with active fatal wx assertion handler; original WX_ASSERT retained in raw log",
+  "metadata_correction_sidecar": {
+    "path": "/workspace/scratch/e178136fa916/textctrl-research/delivery/tests/flashforge/diagnostics/fftextctrl_msw/metadata-correction.json",
+    "sha256": "583abb1f442e648a8ccad051ea7fc5691fe83648f2cd5e252176dae8897f1529"
+  },
+  "reviewed_delivery_files": [
+    {
+      "path": "/workspace/scratch/e178136fa916/textctrl-research/delivery/tests/flashforge/diagnostics/fftextctrl_msw/README.md",
+      "sha256": "a025647a7649ef244bfe785bb314a2dac3f9b5a34cab1ebef190901fb2bed377",
+      "bytes": 7744
+    },
+    {
+      "path": "/workspace/scratch/e178136fa916/textctrl-research/delivery/tests/flashforge/diagnostics/fftextctrl_msw/candidate.patch",
+      "sha256": "57eb2175ffab03436ba4b39c0bff8f6a457b55f47e390fcedf8ab8486d25fc6b",
+      "bytes": 794
+    },
+    {
+      "path": "/workspace/scratch/e178136fa916/textctrl-research/delivery/tests/flashforge/diagnostics/fftextctrl_msw/inputs.json",
+      "sha256": "a24b7c542be104f68330d29a254378f65a9be411bb027a547a930fc7f0c09a1f",
+      "bytes": 11259
+    },
+    {
+      "path": "/workspace/scratch/e178136fa916/textctrl-research/delivery/tests/flashforge/diagnostics/fftextctrl_msw/metadata-correction.json",
+      "sha256": "583abb1f442e648a8ccad051ea7fc5691fe83648f2cd5e252176dae8897f1529",
+      "bytes": 4175
+    },
+    {
+      "path": "/workspace/scratch/e178136fa916/textctrl-research/delivery/tests/flashforge/diagnostics/fftextctrl_msw/observations.json",
+      "sha256": "7a4cdffce7aaa8a46b9ca02e90393942cca034cc803954ee43daff7f986412ef",
+      "bytes": 2684
+    },
+    {
+      "path": "/workspace/scratch/e178136fa916/textctrl-research/delivery/tests/flashforge/diagnostics/fftextctrl_msw/original-native.log",
+      "sha256": "8976169ff1dbcadc78390d80963211404923f0ea7b5b765cbd53b38c50e40c26",
+      "bytes": 606
+    },
+    {
+      "path": "/workspace/scratch/e178136fa916/textctrl-research/delivery/tests/flashforge/diagnostics/fftextctrl_msw/original_driver.py",
+      "sha256": "d3b241f2e88d3f5c04ec96941e86f485d270b37cfc39eb42b791b5a8a615a5b3",
+      "bytes": 9163
+    },
+    {
+      "path": "/workspace/scratch/e178136fa916/textctrl-research/delivery/tests/flashforge/diagnostics/fftextctrl_msw/repair-native.log",
+      "sha256": "aae2d931046881641384ed8ad7cea6a9e9ae6ceea0e160d43e9edb625b67b5f7",
+      "bytes": 320
+    },
+    {
+      "path": "/workspace/scratch/e178136fa916/textctrl-research/delivery/tests/flashforge/diagnostics/fftextctrl_msw/repair_control.py",
+      "sha256": "3a420de28839e5074a8d16a56c8ba6ea32163321d0a39f5abc3447a7f3fc4a09",
+      "bytes": 6617
+    },
+    {
+      "path": "/workspace/scratch/e178136fa916/textctrl-research/delivery/tests/flashforge/diagnostics/fftextctrl_msw/witness.cpp",
+      "sha256": "3f42fa4ef24fc85d4b21e8845c66a989286f0f69d35b27ec7e1c4d7e89e94249",
+      "bytes": 10585
+    }
+  ],
+  "blocking_documentation_findings": [],
+  "limits": [
+    "No original fixture case completed. Raw counters are diagnostic and do not enter the accepted aggregate.",
+    "The one repair changes a separate full source copy in exactly two format strings. Its partial pass is not an original-source pass.",
+    "The rollback text-value assertion passed before the caret predicate failed. The actual numeric caret position is not logged.",
+    "Paint, clipboard, later edit cases and normal owner-cleanup assertions were not reached by either terminal run.",
+    "The static application wxDEBUG_LEVEL=0 setting and dependency recipe wxBUILD_DEBUG_LEVEL=0 are unexecuted configurations. Historical application SDK equivalence is not established.",
+    "Wine hosted by Linux does not satisfy actual Windows OS execution. WINEDEBUG=-all suppresses Wine debug channels; application logs retain the reported assertion and Wine bootstrap warning.",
+    "External SDK artifacts have recorded identities and build/link receipts; the export does not embed every external SDK archive or library byte."
+  ],
+  "verifier_sha256": "c278081ed7f44e56ec991c8157a9ee6b0a53ee060f621d4dd95a003c0dcd1025"
+}

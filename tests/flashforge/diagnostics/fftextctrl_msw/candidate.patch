@@ -1,0 +1,20 @@
+--- a/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp
++++ b/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp
+@@ -32,7 +32,7 @@
+             textCtrl->SetInsertionPointEnd();
+             return;
+         }
+-        auto str  = wxString::Format(wxT("%d/%d"), text.Length(), m_max_length);
++        auto str  = wxString::Format(wxT("%zu/%d"), text.Length(), m_max_length);
+         m_length_label->SetLabel(str);
+         m_old_text = textCtrl->GetValue();
+         Refresh();
+@@ -67,7 +67,7 @@
+ 
+ void FFTextCtrl::SetMaxLength(int max_length) {
+     m_max_length = max_length; 
+-    auto str     = wxString::Format(wxT("%d/%d"), GetValue().ToStdString().size(),
++    auto str     = wxString::Format(wxT("%zu/%d"), GetValue().ToStdString().size(),
+         m_max_length);
+     m_length_label->SetLabel(str);
+ }
