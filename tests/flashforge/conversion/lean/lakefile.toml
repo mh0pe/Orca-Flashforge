@@ -1,0 +1,9 @@
+name = "flashforge-texture-contracts"
+version = "0.1.0"
+defaultTargets = ["TextureContracts", "texture-oracle"]
+[[lean_lib]]
+name = "TextureContracts"
+roots = ["TextureContracts"]
+[[lean_exe]]
+name = "texture-oracle"
+root = "Oracle"

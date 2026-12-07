@@ -1,0 +1,19 @@
+{
+  "fixture_source": "tests/flashforge/core/test_core.cpp",
+  "fixture_source_sha256": "9331110669780c04cd225af2ace388af80ad38079bce8d437d4249fac0c5590d",
+  "copied_region": "Reviewed AppConfig-only fixture helpers and eleven case functions, plus original fixture entry point",
+  "production_implementations_replaced": false,
+  "cases": [
+    "binding_add_and_update",
+    "binding_copy_and_special_values",
+    "binding_erase_contract",
+    "binding_json_optional_fields",
+    "binding_repeated_load_and_reset",
+    "binding_bad_input_and_partial_load",
+    "binding_oracle_corpus",
+    "binding_partial_state_serialization",
+    "printer_preset_round_trip",
+    "app_language_and_endpoints",
+    "save_thread_guard"
+  ]
+}

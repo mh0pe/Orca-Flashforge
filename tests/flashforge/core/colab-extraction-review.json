@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-06T23:27:28.295390+00:00",
+  "archive_sha256": "03fe584f5d725e5f38ec9bd6c9ac4fff530011342ee1d994e4617b15c2297b4e",
+  "closure_manifest_sha256": "a545b1968fa3c88d4cecfacd26cf0d4c542cafb366e5d7c4b7c3669dc399529e",
+  "destination": "/orca-coverage-evidence/core003",
+  "payloads": 436,
+  "bytes": 1559245545,
+  "all_payloads_verified": true,
+  "reports_unmodified": true,
+  "coverage_credit_granted": false
+}

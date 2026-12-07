@@ -1,0 +1,469 @@
+{
+  "schema_version": 1,
+  "status": "adopted_reviewed_core003_original_release_cohort",
+  "generated_utc": "2026-12-06T23:48:23.422195+00:00",
+  "adoption_script": {
+    "path": "/workspace/scratch/2643395b34b0/core-recovery/native-review-001/adopt_core003.py",
+    "bytes": 41676,
+    "sha256": "0b3d125316c4f3b4678b2f7b2050189f2c1ff69a63ff0dfcce052b8c6bc80e91"
+  },
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "production_source_modified": false,
+  "original_report_bytes_modified": false,
+  "captured_component_readmes_modified": false,
+  "original_assessment_sha256": "1f73c3670ecfd28f7d2cca7847f0dc19b7b69fb006ac596b25d34bbc77048a97",
+  "adopted_assessment_sha256": "db180f5515f459ad8109fecd6774a1ea25a0f251b871b296a307c51c4ffd6aed",
+  "assessment_source": {
+    "path": "/workspace/scratch/2643395b34b0/core-recovery/retry-003/provisional-assessment.json",
+    "bytes": 1627662,
+    "sha256": "db180f5515f459ad8109fecd6774a1ea25a0f251b871b296a307c51c4ffd6aed"
+  },
+  "assessment_invocation": {
+    "schema_version": 1,
+    "created_utc": "2026-12-06T23:29:03.067840+00:00",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "tests/flashforge/assess.py",
+      "--scope",
+      "tests/flashforge/scope.json",
+      "--run",
+      "network=build/flashforge-network",
+      "--run",
+      "native=build/flashforge-native",
+      "--run",
+      "multicom=build/flashforge-multicom",
+      "--run",
+      "commands=build/commands-final",
+      "--run",
+      "connection=build/connection-final",
+      "--run",
+      "wan_connection=build/wan-connection-final",
+      "--run",
+      "communication_helper=build/communication-helper-final",
+      "--run",
+      "token_manager=build/token-manager-recovered",
+      "--run",
+      "wan_workers=build/token-workers-recovered",
+      "--run",
+      "download_tool=build/download-tool-final",
+      "--run",
+      "conversion=build/conversion-final",
+      "--run",
+      "nanosvg=build/nanosvg-final",
+      "--run",
+      "localization=build/token-localization-recovered",
+      "--run",
+      "translation_conversion=build/translation-conversion-final",
+      "--run",
+      "protocol=build/flashforge-protocol-platform-final",
+      "--run",
+      "device_data=build/device-data-colab-final",
+      "--run",
+      "login_controls=build/login-controls-colab-final",
+      "--run",
+      "toggle_controls=build/toggle-controls-colab-final",
+      "--run",
+      "core=/orca-coverage-evidence/core003/Orca-Flashforge/build/colab-core",
+      "--formal",
+      "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-protocol-platform-final/RESULT.json",
+      "--formal",
+      "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-formal-final/RESULT.json",
+      "--formal",
+      "/orca-coverage-evidence/core003/Orca-Flashforge/build/colab-core-contracts/RESULT.json",
+      "--output",
+      "/workspace/scratch/2643395b34b0/core-recovery/retry-003/provisional-assessment.json",
+      "--require-complete"
+    ],
+    "exit_code": 2,
+    "assessor_sha256": "c4d90eff398bdb6f02e6e33f56669453563cbc19cec0d8ef64105c7b6451e49a",
+    "input_latest_runs_sha256": "c77321a93485486994c49d4af8fe1132ce5ec6477ada5234e4dd5d6188ff95b0",
+    "output_sha256": "db180f5515f459ad8109fecd6774a1ea25a0f251b871b296a307c51c4ffd6aed",
+    "log_sha256": "fd4b0e7a358ed8d2d2508c28cef0aeb2a425bd7ce6ae2a1a3727cca62af6f220",
+    "accepted_runs": 19,
+    "invalid_evidence": [],
+    "eligible_for_rebase": false,
+    "canonical_aggregate_modified": false
+  },
+  "strict_completeness_exit_code": 2,
+  "invalid_evidence": [],
+  "eligible_for_rebase": false,
+  "whole_source_percent": null,
+  "native_or_formal_execution_during_adoption": false,
+  "review_receipts_copied_without_byte_changes": [
+    {
+      "source": {
+        "path": "/workspace/scratch/2643395b34b0/core-recovery/native-review-001/retry003-archive-index-review.json",
+        "bytes": 48179,
+        "sha256": "f0a1b8f79228b26a0845994e9ff1955f99eece7f20394d560d33c6e7a77e4de2"
+      },
+      "destination": "tests/flashforge/core/colab-archive-review.json",
+      "bytes_unchanged": true
+    },
+    {
+      "source": {
+        "path": "/workspace/scratch/2643395b34b0/core-recovery/native-review-001/retry003-positive-and-preservation-review.json",
+        "bytes": 39183,
+        "sha256": "ae7bbaed3ca90e9ade2d5da48be8d61d9a2d2b3077245cf2fa9eafb8c15b7626"
+      },
+      "destination": "tests/flashforge/core/colab-native-review.json",
+      "bytes_unchanged": true
+    },
+    {
+      "source": {
+        "path": "/workspace/scratch/2643395b34b0/core-recovery/native-review-001/retry003-raw-core-review.json",
+        "bytes": 79834,
+        "sha256": "5585ba49372b126ff47256b1b646d76298dcc5ab7fb51777ea4424798e4ad407"
+      },
+      "destination": "tests/flashforge/core/colab-raw-review.json",
+      "bytes_unchanged": true
+    },
+    {
+      "source": {
+        "path": "/workspace/scratch/2643395b34b0/core003-acceptance-review/collected-001/review.json",
+        "bytes": 70610,
+        "sha256": "563adf34c59d1fbfb1253bcb7d68d853c4e3928405c62a18d4c7a9ae25edd1ea"
+      },
+      "destination": "tests/flashforge/core/colab-supporting-review.json",
+      "bytes_unchanged": true
+    },
+    {
+      "source": {
+        "path": "/workspace/scratch/2643395b34b0/core-recovery/native-review-001/retry003-assessment-closure.json",
+        "bytes": 96391,
+        "sha256": "a545b1968fa3c88d4cecfacd26cf0d4c542cafb366e5d7c4b7c3669dc399529e"
+      },
+      "destination": "tests/flashforge/core/colab-assessment-closure.json",
+      "bytes_unchanged": true
+    },
+    {
+      "source": {
+        "path": "/workspace/scratch/2643395b34b0/core-recovery/retry-003/assessment-closure-extraction.json",
+        "bytes": 457,
+        "sha256": "77e507ec72fcc2be27d5c3be1e40aacd580dfd03daddd06350a1258b1d194b9d"
+      },
+      "destination": "tests/flashforge/core/colab-extraction-review.json",
+      "bytes_unchanged": true
+    },
+    {
+      "source": {
+        "path": "/workspace/scratch/2643395b34b0/core-recovery/retry-003/provisional-assessment-receipt.json",
+        "bytes": 2433,
+        "sha256": "140e04bbb2bd53301e3fb840f588e54148b8c20a192b7e4e6213714ecf7505cd"
+      },
+      "destination": "tests/flashforge/core/colab-assessment-run.json",
+      "bytes_unchanged": true
+    }
+  ],
+  "original_reports": [
+    {
+      "path": "/orca-coverage-evidence/core003/Orca-Flashforge/build/colab-core/RESULT.json",
+      "bytes": 122472,
+      "sha256": "193f7489e560ed915a60314bf7861b45fcb2aae567cf1557a33750bba96a145f"
+    },
+    {
+      "path": "/orca-coverage-evidence/core003/Orca-Flashforge/build/colab-core-controls/RESULT.json",
+      "bytes": 33177,
+      "sha256": "05340c75169e8a6c0e22fda91d484c1fa21c49f82247284d04101bbd2ebf66a7"
+    },
+    {
+      "path": "/orca-coverage-evidence/core003/Orca-Flashforge/build/colab-core-pressure/RESULT.json",
+      "bytes": 30015,
+      "sha256": "1088bd371e0006f66ac05bea0f78e59c13ffbf8b49a98557dd4030df8283661d"
+    },
+    {
+      "path": "/orca-coverage-evidence/core003/Orca-Flashforge/build/colab-core-contracts/RESULT.json",
+      "bytes": 39367,
+      "sha256": "360903603de3044259b3d1671778c7c6d7b7912fac12e854ee283b50d9ab86ee"
+    }
+  ],
+  "complete_archive": {
+    "sha256": "03fe584f5d725e5f38ec9bd6c9ac4fff530011342ee1d994e4617b15c2297b4e",
+    "bytes": 378987728,
+    "payloads": 2017,
+    "library_file_id": "libfile_fde3_f-d80b125d310081919db22d10775dc051_c44702440d7481919f3597ef8fe106b6",
+    "save_receipt": {
+      "path": "/workspace/scratch/2643395b34b0/core-recovery/retry-003/complete-library-receipt.json",
+      "bytes": 1864,
+      "sha256": "58804acb6b451c84f0727622b6b706d6645d253fcd13c9727b0de96c9c470659"
+    }
+  },
+  "evidence_root": "/orca-coverage-evidence/core003",
+  "assessment_closure_payloads": 431,
+  "assessment_closure_expanded_bytes": 1558400238,
+  "audit_context_additional_files": 5,
+  "restoration_recipe": [
+    "Restore the complete saved export and require its exact SHA-256 and byte count.",
+    "Validate the original manifest, then selectively restore every path in colab-assessment-closure.json plus its five audit-context suggestions under /orca-coverage-evidence/core003. Verify each size and hash and preserve original report bytes.",
+    "Use the exact source/fixture identities and nineteen native/Python plus three formal report inputs recorded in colab-assessment-run.json. Existing four JavaScript receipts remain separate from native/Python denominators.",
+    "The completed provisional assessment has already passed evidence validation. Its --require-complete exit 2 reflects remaining coverage obligations, not an invalid input report.",
+    "Copy that exact assessment to tests/flashforge/coverage-assessment.json and build/coverage-assessment.json; update latest metadata and top documentation without rewriting captured component READMEs or any original evidence report."
+  ],
+  "accepted_measurement_summary": {
+    "native_python_execution_reports": 19,
+    "separately_reviewed_javascript_reports": 4,
+    "native_candidate_files_measured": 77,
+    "native_candidate_files_total": 264,
+    "changed_by_operational_update": false,
+    "assessment_sha256": "db180f5515f459ad8109fecd6774a1ea25a0f251b871b296a307c51c4ffd6aed",
+    "whole_source_percent": null,
+    "eligible_for_rebase": false,
+    "updated_by_core003_adoption": true,
+    "emitted_changed_native_lines": {
+      "covered": 5266,
+      "total": 5284
+    },
+    "emitted_changed_native_branches": {
+      "covered": 4619,
+      "total": 7066
+    },
+    "emitted_native_functions": {
+      "executed": 633,
+      "total": 640
+    },
+    "nonempty_unmeasured_native_candidate_files": 186,
+    "empty_translation_unit_integration_obligations": 1,
+    "invalid_evidence_reports": 0,
+    "current_fixture_drift": 0,
+    "current_proof_fixture_drift": 0
+  },
+  "regression_summary": {
+    "native_cases_excluding_protocol_vectors": 2503,
+    "native_assertions": 570130,
+    "python_cases": 44,
+    "javascript_cases": 237,
+    "javascript_assertions": 6087,
+    "total_cases_excluding_protocol_vectors": 2784,
+    "native_python_standardized_semantic_mutants_rejected": 95,
+    "javascript_standardized_semantic_mutants_rejected": 35,
+    "formal_theorems": 21,
+    "formal_native_comparisons": 16588
+  },
+  "separate_core_control_summary": {
+    "status": "independently_verified_separate_from_standardized_mutant_total",
+    "semantic_report": "/orca-coverage-evidence/core003/Orca-Flashforge/build/colab-core-controls/RESULT.json",
+    "semantic_report_sha256": "05340c75169e8a6c0e22fda91d484c1fa21c49f82247284d04101bbd2ebf66a7",
+    "distinct_complete_TU_source_mutations": 2,
+    "intended_semantic_failure_executions": 4,
+    "pressure_report": "/orca-coverage-evidence/core003/Orca-Flashforge/build/colab-core-pressure/RESULT.json",
+    "pressure_report_sha256": "1088bd371e0006f66ac05bea0f78e59c13ffbf8b49a98557dd4030df8283661d",
+    "pressure_original_assertions": 7,
+    "pressure_assertion_restorations": 1,
+    "positive_report_mutants_rejected": 0,
+    "added_to_standardized_semantic_mutant_total": 0,
+    "semantic_variant_binaries_retired": 2,
+    "pressure_variant_binaries_retired": 2,
+    "pressure_retirements_not_listed_by_exporter": true,
+    "profiles_merged_into_positive_release_cohort": false,
+    "review": "tests/flashforge/core/colab-supporting-review.json",
+    "review_sha256": "563adf34c59d1fbfb1253bcb7d68d853c4e3928405c62a18d4c7a9ae25edd1ea"
+  },
+  "historical_unknown_record_preserved": {
+    "directory": "build/colab-job-cli-run-002",
+    "session": "orca-coverage-0119b11a507b4650a06d84f0e5f947ca",
+    "hardware": "CPU",
+    "compiler_jobs": 1,
+    "status": "unknown_after_workspace_interruption",
+    "phase": "not_currently_observed",
+    "native_core_pass_claimed": false,
+    "input_sha256": "d13142308dd57ccbdde19ab1401d12bc0db235425348c5668755012a23612363",
+    "current_runtime_availability_verified": false,
+    "last_continuation_final_result_recovered": false
+  },
+  "failed_core_attempts_preserved": [
+    {
+      "directory": "core-recovery/colab-recovery-001",
+      "session": "orca-coverage-943c0513a3ef4b9e8f2d6157a67dcc5b",
+      "backend": "m-s-usc1b0-2pjifrdo72qz2",
+      "hardware": "CPU",
+      "status": "failed_collected_verified_saved",
+      "native_core_pass_claimed": false,
+      "recovery_runner_sha256": "ffd7982c252f88a0292b65afd2b3240d49cc3b671671a2909cfaba5fc50417d1",
+      "cache_sha256": "01b07790ab284c0f6497a3c1bf250985fc5a1c51c8f2c33c7c78b67d3d766751",
+      "phase": "recover-001-core-tests",
+      "job_running": false,
+      "finished_utc": "2026-12-06T21:37:20.079075+00:00",
+      "launcher_exit_code": 1,
+      "accepted_coverage_credit": false,
+      "failure": "export_default_template_rejection; coverage collection failed",
+      "observed_case_logs_passed": 39,
+      "observed_case_logs_total": 40,
+      "status_snapshot": "core-recovery/colab-recovery-001/job-status-006.json",
+      "status_snapshot_sha256": "f573a45c866ca31708053b71f26cb489e6aa53fd71a9b235b198d4c2cb7fb906",
+      "launcher_receipt": "core-recovery/colab-recovery-001/core-launch-final-001.json",
+      "launcher_receipt_sha256": "912f545729e5c1d73c9e013ef797c4ad339640ae5b9fb1baff199d05db28ce75",
+      "failed_export": {
+        "bytes": 343943572,
+        "sha256": "223e7b11030a3e40bfbacb9c421ae29cec35d7aa727157bf8055a0ad5b37ad6f",
+        "reported_payloads": 1459,
+        "reported_integrity_errors": [],
+        "collection_and_independent_review_status": "complete_failed_export_verified_and_saved",
+        "accepted_native_coverage_credit": false,
+        "verified_payloads": 1459,
+        "independently_verified_manifest_bindings": 1033
+      },
+      "attempt": "core001",
+      "collection_and_independent_review_status": "complete_failed_export_verified_and_saved",
+      "failure_review_ref": "core001_failure_review",
+      "diagnosis_ref": "core001_failure_diagnosis",
+      "raw_counter_review_ref": "core001_raw_counter_review",
+      "preservation_receipt_ref": "core001_preservation_receipt",
+      "confirmed_raw_negative_branch_counts": 2,
+      "raw_counter_root_cause_proven": false
+    },
+    {
+      "attempt": "core002",
+      "directory": "core-recovery/retry-002",
+      "status": "failed_collected_verified_saved",
+      "job_running": false,
+      "native_core_pass_claimed": false,
+      "accepted_coverage_credit": false,
+      "observed_case_logs_passed": 18,
+      "observed_assertions_in_completed_cases": 1010,
+      "failure": "export_bbl_vendor timed out",
+      "case_timeout_seconds": 90,
+      "raw_coverage_collection_reached": false,
+      "controls_pressure_and_formal_executed": false,
+      "failed_export": {
+        "sha256": "bb83010862da9ab0a1344492375f069624626a51a1aca24f481a0169d0e8ab8c",
+        "bytes": 325937290,
+        "verified_payloads": 1440,
+        "manifest_bindings": 990,
+        "integrity_errors": []
+      },
+      "timeout_diagnosis": "Source supports a possible mismatch between global parallelism limited to one and a larger task arena, causing the original arrival barrier to wait indefinitely. No blocked stack or actual arena value was captured.",
+      "timeout_root_cause_proven": false,
+      "original_negative_counter_issue_resolved": false,
+      "failure_review_ref": "core002_failure_review",
+      "diagnosis_ref": "core002_timeout_diagnosis",
+      "preservation_receipt_ref": "core002_preservation_receipt"
+    }
+  ],
+  "button004_adopted": false,
+  "documentation_draft": {
+    "path": "/workspace/scratch/2643395b34b0/status-drafts/coverage-update-001/draft-manifest.json",
+    "bytes": 11205,
+    "sha256": "04419a493ff674b3baa73084dcdf4d2b7287fa998cf0fade115aa337e42fdbfc"
+  },
+  "before": {
+    "tests/flashforge/README.md": {
+      "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/README.md",
+      "bytes": 16315,
+      "sha256": "1e42cb22fae75d7f36947c91a9de3868f27fe3ee3220af16a61f6a1c8f476af8"
+    },
+    "tests/flashforge/STATUS.md": {
+      "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/STATUS.md",
+      "bytes": 12403,
+      "sha256": "f49475dbf0c710713ac9d90119582abdf548ed17bcb183cc65c0c08c23d06cb4"
+    },
+    "tests/flashforge/latest-runs.json": {
+      "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/latest-runs.json",
+      "bytes": 21613,
+      "sha256": "c77321a93485486994c49d4af8fe1132ce5ec6477ada5234e4dd5d6188ff95b0"
+    },
+    "tests/flashforge/coverage-assessment.json": {
+      "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/coverage-assessment.json",
+      "bytes": 1560345,
+      "sha256": "1f73c3670ecfd28f7d2cca7847f0dc19b7b69fb006ac596b25d34bbc77048a97"
+    },
+    "build/coverage-assessment.json": {
+      "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/coverage-assessment.json",
+      "bytes": 1560345,
+      "sha256": "1f73c3670ecfd28f7d2cca7847f0dc19b7b69fb006ac596b25d34bbc77048a97"
+    }
+  },
+  "outputs": {
+    "tests/flashforge/README.md": {
+      "bytes": 20341,
+      "sha256": "0b997a91d6e5500f2f8586f1cea30f041a306f5b947d5ac6cef8d20af69049fc"
+    },
+    "tests/flashforge/STATUS.md": {
+      "bytes": 17008,
+      "sha256": "b77072e3f2bd4ad275ca3ea1291339aef08b63d9a396140f26e60f0ff4101ed6"
+    },
+    "tests/flashforge/latest-runs.json": {
+      "bytes": 60122,
+      "sha256": "fb8edcf663c835990a2395886dfae70fd63eb2b7c4e932eef35a960896a98767"
+    },
+    "tests/flashforge/coverage-assessment.json": {
+      "bytes": 1627662,
+      "sha256": "db180f5515f459ad8109fecd6774a1ea25a0f251b871b296a307c51c4ffd6aed"
+    },
+    "build/coverage-assessment.json": {
+      "bytes": 1627662,
+      "sha256": "db180f5515f459ad8109fecd6774a1ea25a0f251b871b296a307c51c4ffd6aed"
+    },
+    "tests/flashforge/core/COLAB_RESULTS.md": {
+      "bytes": 14816,
+      "sha256": "e8603cadd99beee7be1242c1586e5965fef1d11ac500f458ea0b28e8a9ad0b9a"
+    },
+    "tests/flashforge/core/colab-archive-review.json": {
+      "bytes": 48179,
+      "sha256": "f0a1b8f79228b26a0845994e9ff1955f99eece7f20394d560d33c6e7a77e4de2"
+    },
+    "tests/flashforge/core/colab-native-review.json": {
+      "bytes": 39183,
+      "sha256": "ae7bbaed3ca90e9ade2d5da48be8d61d9a2d2b3077245cf2fa9eafb8c15b7626"
+    },
+    "tests/flashforge/core/colab-raw-review.json": {
+      "bytes": 79834,
+      "sha256": "5585ba49372b126ff47256b1b646d76298dcc5ab7fb51777ea4424798e4ad407"
+    },
+    "tests/flashforge/core/colab-supporting-review.json": {
+      "bytes": 70610,
+      "sha256": "563adf34c59d1fbfb1253bcb7d68d853c4e3928405c62a18d4c7a9ae25edd1ea"
+    },
+    "tests/flashforge/core/colab-assessment-closure.json": {
+      "bytes": 96391,
+      "sha256": "a545b1968fa3c88d4cecfacd26cf0d4c542cafb366e5d7c4b7c3669dc399529e"
+    },
+    "tests/flashforge/core/colab-extraction-review.json": {
+      "bytes": 457,
+      "sha256": "77e507ec72fcc2be27d5c3be1e40aacd580dfd03daddd06350a1258b1d194b9d"
+    },
+    "tests/flashforge/core/colab-assessment-run.json": {
+      "bytes": 2433,
+      "sha256": "140e04bbb2bd53301e3fb840f588e54148b8c20a192b7e4e6213714ecf7505cd"
+    }
+  },
+  "captured_component_readme_hashes_unchanged": {
+    "tests/flashforge/login_controls/README.md": "32d444e5fbe88715cc38844aeac3cafbce926efa69c4d98caaa49e0ee6d71d1e",
+    "tests/flashforge/communication_helper/README.md": "53e1ead6b52785792fe2bd7cc1c92ffad5f02c9ce28fb73302d72c29295a9b19",
+    "tests/flashforge/download_tool/README.md": "e74c168cee4d4a2c1031e5c82211640f64762d1dfdcc0b0f8b45dfbd26fe0dca",
+    "tests/flashforge/web_bridge/README.md": "3bbaae1996a3fbee82bb41c5f611f8e967e4c496c1ebf2d6ff4b4cc698e9c0e1",
+    "tests/flashforge/colab/README.md": "d1b109b3b088f2f24ad1c4104414a0bfad1dd50875a283e8c742a1c0734628cc",
+    "tests/flashforge/toggle_controls/README.md": "804b6f26f53315d44e019fccee2899b08a9efb15e446b1c02962ef6ce636363a",
+    "tests/flashforge/localization/README.md": "f3f1fb0f8dbe3b743eca72f3bbf5b9ae3e94e1603f7888fab700f2c12847ffd9",
+    "tests/flashforge/homepage/README.md": "f8c1b53c9745a7a5950f56a81f33d82a69a026b48271fc24dd10fa327613a5a5",
+    "tests/flashforge/hls/README.md": "fd3e1c9496857390f0fd979ae9deb4a993b1aa7e1bfb70fac7c2ad663fbb380c",
+    "tests/flashforge/native/README.md": "bf43c70e82e3a76b084e293de4137d901f2cc5ef7e78e181e5ff0141f3ae038b",
+    "tests/flashforge/network/README.md": "dd3c29052178c7c03795959b015edcacc901c89ae740bddecb31e4d48edd9584",
+    "tests/flashforge/connection/README.md": "b0e7e1314959c1a8a30e17a3ee424a56d832bd710d9eceec68039af92deb3ae3",
+    "tests/flashforge/protocol/README.md": "72c207dee5dd469cb0ee2130e472528f17a26c503cb70cc392d5594bd17ba7bb",
+    "tests/flashforge/wan_connection/README.md": "304fef4ac439a43999941c53ec570633af411327041615a876890de13f983da4",
+    "tests/flashforge/core/README.md": "a40bfa2500269814bd3be6102d4ce6bc08315e3b6e6f8d9b272646a36490a8eb",
+    "tests/flashforge/button_controls/README.md": "2bad6bf5e13babc420575d0d23b94e3fa6780353022e6a95d913b456d8e1bfd7",
+    "tests/flashforge/guide/README.md": "2b274e444448d80ff19b165ce0bbb04c0401e766d973b25365c55df9c8889717",
+    "tests/flashforge/translation_conversion/README.md": "24265bed1438af9033ee8d30b8f2547d6e5ad645e438cfd3df8529dd72994343",
+    "tests/flashforge/device_data/README.md": "a632ef91aa32fb5adaa940007fdb2da60b4d6becdb007489d8de27dddd5c09c2",
+    "tests/flashforge/token_manager/README.md": "4c3ef21d12d613912b76f86add330007d811b9d60128142d471e3ec764cd6123",
+    "tests/flashforge/wan_workers/README.md": "b3bf46896bad5e88a511a80cd3e8bb35c0957e33c73b3c36bddd899476039849",
+    "tests/flashforge/progress_controls/README.md": "88a6cc75e8878803422772d05c4422bfb5b640dd799f4d7cffe3c9a49ed00cfe",
+    "tests/flashforge/multicom/README.md": "42312881bc2844b03c7b931f8b593993baf19736139f8834d566813913f425d4",
+    "tests/flashforge/commands/README.md": "004d44b7dad3c8a2911d9bd8e64823e25430468138feff66e6d34b3b5bdec026",
+    "tests/flashforge/choice_controls/README.md": "71b1d97594ce7057e0a4dec092b312de341f91a4a0fa8eae39c2e3c18cb9fb9d"
+  },
+  "checks": [
+    "exact provisional SHA",
+    "19 accepted and no invalid reports",
+    "zero current fixture and proof-fixture drift",
+    "all original report hashes unchanged",
+    "prior 18 accepted execution records unchanged",
+    "four JavaScript records unchanged",
+    "historical unknown continuation unchanged",
+    "both failed histories retained",
+    "95 plus 35 standardized mutant counts unchanged",
+    "all documented aggregate counts agree with the completed assessor output",
+    "captured component README hashes unchanged",
+    "original production source/CMake/version guard unchanged"
+  ]
+}

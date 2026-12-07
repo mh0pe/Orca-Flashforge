@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "draft_unexecuted_dependency_build_blocked",
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "planned_cases": 11,
+  "planned_binding_inputs": 432,
+  "fixture_sha256": "1fd54960127fac7f8779c8a4245e73aa3abf1d11f99872633acf755ea2d3a8a0",
+  "runner_sha256": "573304479f369fb0b7fd11acfec4ef0c2d426db4a68fb3b0171adbb90020101b",
+  "parent_fixture_sha256": "9331110669780c04cd225af2ace388af80ad38079bce8d437d4249fac0c5590d",
+  "native_fixture_compiled": false,
+  "native_fixture_linked": false,
+  "native_cases_executed": 0,
+  "native_model_comparisons_executed": 0,
+  "coverage_creditable": false,
+  "full_core_success_claimed": false,
+  "blocking_record": "build/full-coverage/probe-compile-one-0004.json",
+  "blocking_record_sha256": "35ab60ad7ff3f0c7007d77baa29bcb96cc42fd8fac222bd62f0891367fe9c612",
+  "dependency_inspection": "build/core-appconfig-dependency-check/RESULT.json",
+  "dependency_inspection_sha256": "99268d8686f8691e403b2858933b23c816e1ee013937b744c86937b53981d2c8"
+}

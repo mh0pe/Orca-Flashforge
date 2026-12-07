@@ -1,0 +1,121 @@
+{
+  "status": "recovered_sources_native_build_halted",
+  "current_native_coverage_claimed": false,
+  "external_checkpoint_before_reset": null,
+  "registered_native_cases": 40,
+  "full_fixture_sha256": "9331110669780c04cd225af2ace388af80ad38079bce8d437d4249fac0c5590d",
+  "completed_main_core_objects": 136,
+  "expected_main_core_objects": 191,
+  "completed_cgal_objects": 5,
+  "native_core_cases_executed": 0,
+  "native_appconfig_cases_executed": 0,
+  "latest_build_status": "tests/flashforge/full-build/observed-result.json",
+  "latest_build_status_sha256": "21bce1f51f7713f339172e22c9dc257c31e872f4716890395ccf028017dc5b28",
+  "files": [
+    {
+      "path": "tests/flashforge/core/.gitignore",
+      "sha256": "32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b"
+    },
+    {
+      "path": "tests/flashforge/core/README.md",
+      "sha256": "35f18db80c2ac33676b26c4b8a51319c1d9fa5b8072e84e251eaae69e5c1ac8d"
+    },
+    {
+      "path": "tests/flashforge/core/appconfig/DERIVATION.json",
+      "sha256": "1cdb93ecc1a70e5b22fc30b4e9e40d156e8b656589301146f647896f14b05c1e"
+    },
+    {
+      "path": "tests/flashforge/core/appconfig/README.md",
+      "sha256": "f274300d8076fa1e9d47ea359031b50573d0b7eceff055deabd707d12fd30e47"
+    },
+    {
+      "path": "tests/flashforge/core/appconfig/STATUS.json",
+      "sha256": "cfc1133fa86a9deccf74901efad3e22bdd5ffb2d6188606ac7d05e68fb116025"
+    },
+    {
+      "path": "tests/flashforge/core/appconfig/run.py",
+      "sha256": "573304479f369fb0b7fd11acfec4ef0c2d426db4a68fb3b0171adbb90020101b"
+    },
+    {
+      "path": "tests/flashforge/core/appconfig/test_appconfig.cpp",
+      "sha256": "1fd54960127fac7f8779c8a4245e73aa3abf1d11f99872633acf755ea2d3a8a0"
+    },
+    {
+      "path": "tests/flashforge/core/contracts/.gitignore",
+      "sha256": "fde850d24186b6e99c8c0debd641fb3ab85198b109eb66f71a1fea02bd6ea1b3"
+    },
+    {
+      "path": "tests/flashforge/core/contracts/CoreContracts.lean",
+      "sha256": "7e5dd9c536533cf7d962c990d50fae47fea0361a0605c08c0d29d4c242dcaade"
+    },
+    {
+      "path": "tests/flashforge/core/contracts/Oracle.lean",
+      "sha256": "c1ee2fc3e4b13574d5f450bcb1db1ee35d212a90ed64fb2db8b92927ba55014a"
+    },
+    {
+      "path": "tests/flashforge/core/contracts/TOOLCHAIN_PIN.json",
+      "sha256": "be3cdf1ade8afa8c8ce44502f3b205f3d0a559c6ae083b73bf4ffde76735bfe8"
+    },
+    {
+      "path": "tests/flashforge/core/contracts/lake-manifest.json",
+      "sha256": "7da4b2ca473298e60be135b9991cf6b0f26473fb44204d7b60fdd14f7e6083a8"
+    },
+    {
+      "path": "tests/flashforge/core/contracts/lakefile.toml",
+      "sha256": "b7703007462aa24f7f02cfece15108a17f3a7cffcc034d53ea665e3319dcecac"
+    },
+    {
+      "path": "tests/flashforge/core/contracts/lean-toolchain",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "tests/flashforge/core/contracts/run.py",
+      "sha256": "9ba20918a697e6b6f9a1730515a53d4a285043d26fcfb614499af955a6ed6529"
+    },
+    {
+      "path": "tests/flashforge/core/debug_pressure.py",
+      "sha256": "0e60414f672b4b3a75a4562ec5535962c42b4c038cd6a6f37049f7c685be35f4"
+    },
+    {
+      "path": "tests/flashforge/core/negative_controls.py",
+      "sha256": "ffb31b6900bec20d6abbd3e47fa66681dfd453ba1aac5c34864c55f1fc73c104"
+    },
+    {
+      "path": "tests/flashforge/core/run.py",
+      "sha256": "7ce0f31a740a57fd2983d8118e4aa658691c8f456d2ca748774be4c69169e626"
+    },
+    {
+      "path": "tests/flashforge/core/summarize.py",
+      "sha256": "bb1fcb6a7f4bf1822c4ccc8bca716d21837707cc7832134b828acb04f55215bc"
+    },
+    {
+      "path": "tests/flashforge/core/test_core.cpp",
+      "sha256": "9331110669780c04cd225af2ace388af80ad38079bce8d437d4249fac0c5590d"
+    },
+    {
+      "path": "tests/flashforge/full-build/inherited-test-repairs.json",
+      "sha256": "14b92f7864b0dc10b4ffdb9e364ae7e9d490219e7f45070a8518746eb2a79eba"
+    },
+    {
+      "path": "tests/flashforge/full-build/inherited-test-repairs.patch",
+      "sha256": "1ba10b7b707c4061e1cf02b97050a4409251c8b260377b03210eb73597792e35"
+    },
+    {
+      "path": "tests/flashforge/full-build/install_cgal_headers.py",
+      "sha256": "d93e95c46cbbccacde679c9e7e4eeb667b93ca5ee9b9d41bd96112bc720cb4fa"
+    },
+    {
+      "path": "tests/flashforge/full-build/isolate.py",
+      "sha256": "c0f280d5ba53a292ca4651113a270e27205f9c321981915c59751bdfbab949ff"
+    },
+    {
+      "path": "tests/flashforge/full-build/observed-result.json",
+      "sha256": "21bce1f51f7713f339172e22c9dc257c31e872f4716890395ccf028017dc5b28"
+    },
+    {
+      "path": "tests/flashforge/full-build/probe.py",
+      "sha256": "d2e41688828b5438e9afbcf7e33f4f4778d0a7878914acdcbc6d5a4403c2cb6a"
+    }
+  ],
+  "recovery_notes": "No pre-reset profiles or passing native results recovered. Current compiled objects remain unexecuted. Killed compiler processes halted both full build and smaller dependency attempt; root cause not established."
+}

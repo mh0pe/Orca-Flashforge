@@ -1,0 +1,1786 @@
+{
+  "schema_version": 1,
+  "status": "minimal_report_binding_closure_verified",
+  "archive_path": "/tmp/Orca-Flashforge-Core-Retry-003-evidence.zip",
+  "archive_sha256": "03fe584f5d725e5f38ec9bd6c9ac4fff530011342ee1d994e4617b15c2297b4e",
+  "archive_bytes": 378987728,
+  "work_root": "/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca",
+  "source_root": "/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge",
+  "report_roots": [
+    "Orca-Flashforge/build/colab-core/RESULT.json",
+    "Orca-Flashforge/build/colab-core-controls/RESULT.json",
+    "Orca-Flashforge/build/colab-core-pressure/RESULT.json",
+    "Orca-Flashforge/build/colab-core-contracts/RESULT.json"
+  ],
+  "payload_count": 431,
+  "expanded_bytes": 1558400238,
+  "compressed_member_bytes": 248376188,
+  "files": {
+    "Orca-Flashforge/build/colab-core-contracts/CoreContracts.lean": {
+      "bytes": 2505,
+      "sha256": "7e5dd9c536533cf7d962c990d50fae47fea0361a0605c08c0d29d4c242dcaade"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/Oracle.lean": {
+      "bytes": 2214,
+      "sha256": "c1ee2fc3e4b13574d5f450bcb1db1ee35d212a90ed64fb2db8b92927ba55014a"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/RESULT.json": {
+      "bytes": 39367,
+      "sha256": "360903603de3044259b3d1671778c7c6d7b7912fac12e854ee283b50d9ab86ee"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/TOOLCHAIN_PIN.json": {
+      "bytes": 458,
+      "sha256": "be3cdf1ade8afa8c8ce44502f3b205f3d0a559c6ae083b73bf4ffde76735bfe8"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/axiom-audit.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/axiom-audit.stdout": {
+      "bytes": 484,
+      "sha256": "c6e7048a556547830f2e1fcceebc8511bf515320273192ee7ad234d1f7a44fb9"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/binding_update_idempotent.stderr": {
+      "bytes": 767,
+      "sha256": "3d2b2d28eeaec8b88bf3ff3c51eb65c96f2f43b94b79b0853333664d959316fb"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/binding_update_idempotent.stdout": {
+      "bytes": 1930,
+      "sha256": "06dea29a42388a7cc26aa01cc877075953d7671aca92d37d4c8605f96a0f86df"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/disabled_placement_preserved.stderr": {
+      "bytes": 767,
+      "sha256": "3d2b2d28eeaec8b88bf3ff3c51eb65c96f2f43b94b79b0853333664d959316fb"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/disabled_placement_preserved.stdout": {
+      "bytes": 1894,
+      "sha256": "e9696315707a9b38cf6faadc75fa9582bf3173c32f356de88567bd9d00503467"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/enabled_placement_replaced.stderr": {
+      "bytes": 767,
+      "sha256": "3d2b2d28eeaec8b88bf3ff3c51eb65c96f2f43b94b79b0853333664d959316fb"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/enabled_placement_replaced.stdout": {
+      "bytes": 1868,
+      "sha256": "a2ed611c0a07155ddc6834bbfcdea654476d80f25aa6f943aafb0799cc567ece"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/false-order-control.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/false-order-control.stdout": {
+      "bytes": 242,
+      "sha256": "78b08eb9d0797830bf588a70dc06678b769bc7ca80741748f46a374a7f36ecc3"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/lake-build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/lake-build.stdout": {
+      "bytes": 778,
+      "sha256": "79b9843c68b731ecd0cce875ee0ac6fe6b769e0fdb1772a3ff037d8e127f4eab"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/lakefile.toml": {
+      "bytes": 229,
+      "sha256": "b7703007462aa24f7f02cfece15108a17f3a7cffcc034d53ea665e3319dcecac"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/lean-oracle.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/lean-oracle.stdout": {
+      "bytes": 94915,
+      "sha256": "5bde0b57069e1d8c6d26be45e3ace30460454b77c8e83c099595b50e91dbd496"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/lean-toolchain": {
+      "bytes": 25,
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/reorder_header_prefix.stderr": {
+      "bytes": 767,
+      "sha256": "3d2b2d28eeaec8b88bf3ff3c51eb65c96f2f43b94b79b0853333664d959316fb"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/reorder_header_prefix.stdout": {
+      "bytes": 2273,
+      "sha256": "d395be30169330aaf70c0f8cd4e06e274615001d7267045aa5d99f1076b6e151"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/reorder_length.stderr": {
+      "bytes": 767,
+      "sha256": "3d2b2d28eeaec8b88bf3ff3c51eb65c96f2f43b94b79b0853333664d959316fb"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/reorder_length.stdout": {
+      "bytes": 2537,
+      "sha256": "8c9d114b1105da262b74dde1cdbff71b1cee8dd1c06046a050219c04f8ff1df9"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/reorder_membership.stderr": {
+      "bytes": 767,
+      "sha256": "3d2b2d28eeaec8b88bf3ff3c51eb65c96f2f43b94b79b0853333664d959316fb"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/reorder_membership.stdout": {
+      "bytes": 2383,
+      "sha256": "79afcb3668a2b9a505049528db272dbf6488142d02151e644e4e06cc0b6ac50a"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/run.py": {
+      "bytes": 14327,
+      "sha256": "9ba20918a697e6b6f9a1730515a53d4a285043d26fcfb614499af955a6ed6529"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/sorry-control.stderr": {
+      "bytes": 78,
+      "sha256": "d7f41b71e08cd2acc3968aa0faaf99c9087be8e95d7bc5a267e9a122c332272d"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/sorry-control.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/update_preserves_id.stderr": {
+      "bytes": 767,
+      "sha256": "3d2b2d28eeaec8b88bf3ff3c51eb65c96f2f43b94b79b0853333664d959316fb"
+    },
+    "Orca-Flashforge/build/colab-core-contracts/update_preserves_id.stdout": {
+      "bytes": 1865,
+      "sha256": "469cd9678b157450eb81fbba3dbb3734197089772dfe7343ecb9bd55724fe00e"
+    },
+    "Orca-Flashforge/build/colab-core-controls/RESULT.json": {
+      "bytes": 33177,
+      "sha256": "05340c75169e8a6c0e22fda91d484c1fa21c49f82247284d04101bbd2ebf66a7"
+    },
+    "Orca-Flashforge/build/colab-core-controls/binding_placement_guard_inverted/AppConfig.cpp": {
+      "bytes": 55202,
+      "sha256": "fd3675e41c427c02d42947efa12ac1c08f401009f15d1c8d1a9ccc794c5409af"
+    },
+    "Orca-Flashforge/build/colab-core-controls/binding_placement_guard_inverted/binding_add_and_update.log": {
+      "bytes": 805,
+      "sha256": "5b2abe8e50862126c81ca21b8c5d644d4224803f8744ca5357925d755a16f70b"
+    },
+    "Orca-Flashforge/build/colab-core-controls/binding_placement_guard_inverted/compile.log": {
+      "bytes": 3389,
+      "sha256": "f37cecebdd9791bba75b80a7356b29eb956109e206371004f28efe8770daf162"
+    },
+    "Orca-Flashforge/build/colab-core-controls/binding_placement_guard_inverted/link.log": {
+      "bytes": 5366,
+      "sha256": "8407d2cc9cb7ce5ec2c8e9277cf8c471d3b7de934b40b9f7fdbcd608273928ee"
+    },
+    "Orca-Flashforge/build/colab-core-controls/linear_and_arc_flow_ratio_ignored/GCodeProcessor.cpp": {
+      "bytes": 220089,
+      "sha256": "0b60f33c495bfdffd0a717239ae6f61635513712a3ff596b9eaa08ac18a3a039"
+    },
+    "Orca-Flashforge/build/colab-core-controls/linear_and_arc_flow_ratio_ignored/compile.log": {
+      "bytes": 3427,
+      "sha256": "856ebb7d209cfbb5b6c16872077bb4684a8e2dc099b4a67a1ac0f702af371df6"
+    },
+    "Orca-Flashforge/build/colab-core-controls/linear_and_arc_flow_ratio_ignored/link.log": {
+      "bytes": 5373,
+      "sha256": "11600f439ecdd15875beb91a6138a67e354bb4655e5b1ef3e562dfc406fe1bb6"
+    },
+    "Orca-Flashforge/build/colab-core-controls/linear_and_arc_flow_ratio_ignored/processor_clockwise_flow.log": {
+      "bytes": 856,
+      "sha256": "4a3a3cf0dccb9170a8da9eaa883f88c2ac9250fb63be166a67b7ba3b3bda9628"
+    },
+    "Orca-Flashforge/build/colab-core-controls/linear_and_arc_flow_ratio_ignored/processor_counterclockwise_flow.log": {
+      "bytes": 870,
+      "sha256": "890d30dcb93448d15783c0219323068e147e08e0bac8087e5bf2149f0796c4f8"
+    },
+    "Orca-Flashforge/build/colab-core-controls/linear_and_arc_flow_ratio_ignored/processor_linear_flow.log": {
+      "bytes": 850,
+      "sha256": "69c26977eb8de4f358795b96dda3034d4af977b259ef11192a2d1240526a381b"
+    },
+    "Orca-Flashforge/build/colab-core-pressure/RESULT.json": {
+      "bytes": 30015,
+      "sha256": "1088bd371e0006f66ac05bea0f78e59c13ffbf8b49a98557dd4030df8283661d"
+    },
+    "Orca-Flashforge/build/colab-core-pressure/original_assertions_enabled/compile.log": {
+      "bytes": 3707,
+      "sha256": "03bc060c9dfb6556582389ee8c81f56e9cb2c3526c18deddfc2c1126f586ad8f"
+    },
+    "Orca-Flashforge/build/colab-core-pressure/original_assertions_enabled/coverage.log": {
+      "bytes": 629,
+      "sha256": "206dde7cda3c6fb6937865e948e927de9ef32f9c58d9c3039d4de897c217480c"
+    },
+    "Orca-Flashforge/build/colab-core-pressure/original_assertions_enabled/link.log": {
+      "bytes": 5352,
+      "sha256": "857b61675c1412c7099a3e65d06c5c8e536624ac4db3250a9cd5fd4dd5f21629"
+    },
+    "Orca-Flashforge/build/colab-core-pressure/original_assertions_enabled/original-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-core-pressure/original_assertions_enabled/pressure.gcda": {
+      "bytes": 22252,
+      "sha256": "b01131a4cc9979ebb88e29899b0a5894299034adb42edeb8ca87d1c031990191"
+    },
+    "Orca-Flashforge/build/colab-core-pressure/original_assertions_enabled/pressure-gap-case.log": {
+      "bytes": 744,
+      "sha256": "b1697df460f523edc9af263de9c54cc8bb722fd92d301e77b552e50ccd29ace6"
+    },
+    "Orca-Flashforge/build/colab-core-pressure/original_assertions_enabled/pressure.gcno": {
+      "bytes": 683651,
+      "sha256": "8988ed336482666dc320952cfe40658892ec131d1c9a27b2e5a185850d42cd22"
+    },
+    "Orca-Flashforge/build/colab-core-pressure/restored_old_assertion/PressureEqualizer.cpp": {
+      "bytes": 37119,
+      "sha256": "29a307de2544d6bd853c3ca4a9c359f37e9d30a794dbdd9ea312c5e3e8ac3ef9"
+    },
+    "Orca-Flashforge/build/colab-core-pressure/restored_old_assertion/compile.log": {
+      "bytes": 3789,
+      "sha256": "6830a80cd0393c920d72f51c3110dac462c286b4fd9261f8f6aba85a5da006a6"
+    },
+    "Orca-Flashforge/build/colab-core-pressure/restored_old_assertion/link.log": {
+      "bytes": 5342,
+      "sha256": "a762ea4c62d1aead8a03d697caedd0dba5a2c8a927b9ce60ce53521649c7192b"
+    },
+    "Orca-Flashforge/build/colab-core-pressure/restored_old_assertion/pressure-gap-case.log": {
+      "bytes": 685,
+      "sha256": "070280f0798aed9c9d8c922be9ccb7fbb0847f06653048f899dce8eed424dea2"
+    },
+    "Orca-Flashforge/build/colab-core/RESULT.json": {
+      "bytes": 122472,
+      "sha256": "193f7489e560ed915a60314bf7861b45fcb2aae567cf1557a33750bba96a145f"
+    },
+    "Orca-Flashforge/build/colab-core/case-000-app_language_and_endpoints.log": {
+      "bytes": 673,
+      "sha256": "36450398156c3ed257e25c2f492907648054ed26eb3cff00bef7b178ac0913dc"
+    },
+    "Orca-Flashforge/build/colab-core/case-001-binding_add_and_update.log": {
+      "bytes": 665,
+      "sha256": "eec23d3b83a85c00b8c586f5dbd0ca7a590ee40bf9af03185a88b4ae00ef9e25"
+    },
+    "Orca-Flashforge/build/colab-core/case-002-binding_bad_input_and_partial_load.log": {
+      "bytes": 688,
+      "sha256": "204b27bde6603b31e779c3f692cbddf627870e755e66fa0c10289a7ca1c34022"
+    },
+    "Orca-Flashforge/build/colab-core/case-003-binding_copy_and_special_values.log": {
+      "bytes": 682,
+      "sha256": "c0995f9c1edb70a1590f82db059a60cb037f0389999ccd7e8a1119a7292d2610"
+    },
+    "Orca-Flashforge/build/colab-core/case-004-binding_erase_contract.log": {
+      "bytes": 664,
+      "sha256": "ea073c071dc5ff7cb3e0dee5918b3a1eb92e9a52e959556f5b45f0a5884824b8"
+    },
+    "Orca-Flashforge/build/colab-core/case-005-binding_json_optional_fields.log": {
+      "bytes": 676,
+      "sha256": "9e1ff967850c2ece6a337e8e2b3dbbd91a2b09a2cd34418cd93f2373311e3639"
+    },
+    "Orca-Flashforge/build/colab-core/case-006-binding_oracle_corpus.log": {
+      "bytes": 664,
+      "sha256": "36dfa90a5b2b1939e962c469f94f33560a4145bdd20fe5572a19af65f5e36765"
+    },
+    "Orca-Flashforge/build/colab-core/case-007-binding_partial_state_serialization.log": {
+      "bytes": 690,
+      "sha256": "f5bab4b98dcd9199f1acab523f47c2565b550e6f94b388ffd709fb39d977ba62"
+    },
+    "Orca-Flashforge/build/colab-core/case-008-binding_repeated_load_and_reset.log": {
+      "bytes": 682,
+      "sha256": "8878ca03fc41a31d7f22a4c7e3363413eedd0e3b40803265a8edf4d7a4142e7c"
+    },
+    "Orca-Flashforge/build/colab-core/case-009-cache_format_error.log": {
+      "bytes": 656,
+      "sha256": "8eff6b432abac392d63152df5b107cdcb2caf32283e0ab0b114546301fa568c3"
+    },
+    "Orca-Flashforge/build/colab-core/case-010-cache_formatting.log": {
+      "bytes": 652,
+      "sha256": "fadd4808cd4fe3059f714ad7e8a837f7f90f9aa4a8c53fcc3caf01f95a17b401"
+    },
+    "Orca-Flashforge/build/colab-core/case-011-cache_marker_boundaries.log": {
+      "bytes": 667,
+      "sha256": "6a75d6e05af4a62c66989f34a39044320ec885558b9e62be2b3cf8ca9277a6e4"
+    },
+    "Orca-Flashforge/build/colab-core/case-012-cache_output_error.log": {
+      "bytes": 656,
+      "sha256": "b7290bcb500fc3e182734511c09f2389402e53da79e688cc9b4b938426f1668e"
+    },
+    "Orca-Flashforge/build/colab-core/case-013-cache_plain_and_newlines.log": {
+      "bytes": 668,
+      "sha256": "39bcbab641773c1ad26f059f19f55065d7dc158162d6424ee0b289486796dc63"
+    },
+    "Orca-Flashforge/build/colab-core/case-014-cache_processor_interaction.log": {
+      "bytes": 674,
+      "sha256": "a5b7950a4940373d48e89423c03cae03808f0b8ceb6051c236c9e0f29f9558c2"
+    },
+    "Orca-Flashforge/build/colab-core/case-015-cache_reordering.log": {
+      "bytes": 652,
+      "sha256": "a05c5e24dd20b5e8c7fca31c2dd1de0c7b541a61ef7a3765df6b1726951f06ad"
+    },
+    "Orca-Flashforge/build/colab-core/case-016-cgal_boolean_volume_invariants.log": {
+      "bytes": 680,
+      "sha256": "a9bae9b346deb6170965159f16229e0548b45240a85ad4e70c526623fd034f17"
+    },
+    "Orca-Flashforge/build/colab-core/case-017-cgal_conversion_boundaries.log": {
+      "bytes": 673,
+      "sha256": "df244abffed28fddecaff44f1752f0173e9157240e218cf76540d89508e78463"
+    },
+    "Orca-Flashforge/build/colab-core/case-018-export_bbl_vendor.log": {
+      "bytes": 655,
+      "sha256": "4ea908f4170672affffb8ac310d9b685a1c71ec35b990b6e8cab6cc3bf1bc791"
+    },
+    "Orca-Flashforge/build/colab-core/case-019-export_combined_vendor_flags.log": {
+      "bytes": 677,
+      "sha256": "6caee07748b32c28a443598a994b73cca30d67c074c61a5f48a99a9cbb033c81"
+    },
+    "Orca-Flashforge/build/colab-core/case-020-export_combined_vendor_no_exclusion.log": {
+      "bytes": 691,
+      "sha256": "57e0f35619db9449416838a59af62044c8d352030a9af185a460ba185e8228eb"
+    },
+    "Orca-Flashforge/build/colab-core/case-021-export_flashforge_klipper.log": {
+      "bytes": 671,
+      "sha256": "6d27956bc7e320d9d45f37e045936edf8ec2696a9370dcc2ecae0d36fe06f787"
+    },
+    "Orca-Flashforge/build/colab-core/case-022-export_flashforge_no_exclusion.log": {
+      "bytes": 681,
+      "sha256": "9b92a3e39f5fc927d548b05ea0d3a2aadc5a91da8ea3887b4009e7e0f0460e97"
+    },
+    "Orca-Flashforge/build/colab-core/case-023-export_generic_klipper.log": {
+      "bytes": 665,
+      "sha256": "44a6b2730a4b863905d972222af92d53ccb9b85c7babc5f434ece96398f5cae3"
+    },
+    "Orca-Flashforge/build/colab-core/case-024-export_generic_no_exclusion.log": {
+      "bytes": 675,
+      "sha256": "eb1269b11a69af36058f4f50a1d1ba26e06ad71ee285130a96133b774dfd1c22"
+    },
+    "Orca-Flashforge/build/colab-core/case-025-export_release_default_template.log": {
+      "bytes": 683,
+      "sha256": "5c2f2fb9f966d61132499c94d350847e6d72ad63ed419061358f1542dc4451d5"
+    },
+    "Orca-Flashforge/build/colab-core/case-026-export_support_path.log": {
+      "bytes": 659,
+      "sha256": "e639bea9e4ca051812998820b4ef15f1280e6495b206ef837916f5de665b6da2"
+    },
+    "Orca-Flashforge/build/colab-core/case-027-model_backup_namespace.log": {
+      "bytes": 664,
+      "sha256": "fcb50f726194d327fdcc6aca5d7a649d641d0fe83ce61df081354e4db4aa3609"
+    },
+    "Orca-Flashforge/build/colab-core/case-028-object_info_firmware_matrix.log": {
+      "bytes": 675,
+      "sha256": "ad4e7519b1ad3e39aeb069ba6483fc65c9ced2952ab01fcd66673c7e441b6060"
+    },
+    "Orca-Flashforge/build/colab-core/case-029-preset_vendor_routing.log": {
+      "bytes": 663,
+      "sha256": "09323e58d18baa985c16cf929ac928ea97f3a4e0b83de3dea9c1667efd203605"
+    },
+    "Orca-Flashforge/build/colab-core/case-030-pressure_gap_boundaries.log": {
+      "bytes": 666,
+      "sha256": "67480e514da4b31c9de160f5bcbacba56410b58bac59ccc34d821d811b8022c6"
+    },
+    "Orca-Flashforge/build/colab-core/case-031-printer_preset_round_trip.log": {
+      "bytes": 670,
+      "sha256": "973fa36398ff8f5ac3e945c4d21b8b24664aff8efe8f2179fd9fa59754015feb"
+    },
+    "Orca-Flashforge/build/colab-core/case-032-processor_clockwise_flow.log": {
+      "bytes": 669,
+      "sha256": "b103fe698fa3269d8ae161c3942dac61aed5c008fda1b5a578d2990470c2daa4"
+    },
+    "Orca-Flashforge/build/colab-core/case-033-processor_configuration.log": {
+      "bytes": 667,
+      "sha256": "c9e549a42fbb061a7bec7aad4ca090bcdc9a375b4ca4a8dd31baf754dbdd3aba"
+    },
+    "Orca-Flashforge/build/colab-core/case-034-processor_counterclockwise_flow.log": {
+      "bytes": 683,
+      "sha256": "941ed73e256c44fa111cc26a3bd3f20855db5f83d7d4286268a3167ec64216dd"
+    },
+    "Orca-Flashforge/build/colab-core/case-035-processor_flow_fallback.log": {
+      "bytes": 666,
+      "sha256": "94f312b7067739dd1761c229ea08be1239548d8cdc5cfd2981f3635b261954e8"
+    },
+    "Orca-Flashforge/build/colab-core/case-036-processor_linear_flow.log": {
+      "bytes": 663,
+      "sha256": "49d2922a8974c54701e8c7463d5758002ee3ef81d6398ff6152cd4dfc77188db"
+    },
+    "Orca-Flashforge/build/colab-core/case-037-processor_producer_detection.log": {
+      "bytes": 676,
+      "sha256": "b30f2bba023f4fa41e35b3ec1c8b8a40f4ef2e23619b0899a2a55966d29cd49e"
+    },
+    "Orca-Flashforge/build/colab-core/case-038-save_thread_guard.log": {
+      "bytes": 654,
+      "sha256": "dca2663e3ec3249eedc7d0a6fd21caa03af803e87fe36c9d58c3c520d75bde29"
+    },
+    "Orca-Flashforge/build/colab-core/case-039-version_and_printer_identity.log": {
+      "bytes": 676,
+      "sha256": "a266467ab599b885bfac3f1128d770c81d8349a24928a4990ffe4f31e8f8249f"
+    },
+    "Orca-Flashforge/build/colab-core/compile.log": {
+      "bytes": 2622,
+      "sha256": "b97c029e191d5c511387d362f5f31068c657d1a5f08d19f09be02f904ff29434"
+    },
+    "Orca-Flashforge/build/colab-core/core_tests": {
+      "bytes": 256038064,
+      "sha256": "b112345f58938966e82a2453ad1324b3a168bd0db2dc25e9793200c768de521d"
+    },
+    "Orca-Flashforge/build/colab-core/coverage.json": {
+      "bytes": 40256203,
+      "sha256": "b15237fc8cf61deef458787198ec535c62620b76bb1cb585fc986c936dcffb81"
+    },
+    "Orca-Flashforge/build/colab-core/coverage.log": {
+      "bytes": 916,
+      "sha256": "ca558ccce343272064e340ef40c1b279f8a6741a4ca457e9aea8e25f76f65bc5"
+    },
+    "Orca-Flashforge/build/colab-core/data/binding_bad_input_and_partial_load/Orca-Flashforge.conf": {
+      "bytes": 72,
+      "sha256": "07aee87a67e653388c029e98939619df172a7ab0bb50f7f3082fc641ac584ae1"
+    },
+    "Orca-Flashforge/build/colab-core/data/binding_copy_and_special_values/Orca-Flashforge.conf": {
+      "bytes": 2625,
+      "sha256": "91a424a89d1d98495bb00d3010a6b6df4c938fadef172042acf4577a3bfa5f85"
+    },
+    "Orca-Flashforge/build/colab-core/data/binding_erase_contract/Orca-Flashforge.conf": {
+      "bytes": 2443,
+      "sha256": "524f94e462779bb6dc39dd86a4727843d70ae2b1a815a8a61d68dea5f523a054"
+    },
+    "Orca-Flashforge/build/colab-core/data/binding_json_optional_fields/Orca-Flashforge.conf": {
+      "bytes": 2946,
+      "sha256": "9f4abd3836a780e7e5ca329764ebc996a5f0b7658acdc7753595c5dec67c234c"
+    },
+    "Orca-Flashforge/build/colab-core/data/binding_oracle_corpus/bindings.json": {
+      "bytes": 112898,
+      "sha256": "fc73153b262f93aae4c9d2cce05bd6978b2690436da1b4dcb5ccf22bdcfbfb5a"
+    },
+    "Orca-Flashforge/build/colab-core/data/binding_partial_state_serialization/Orca-Flashforge.conf": {
+      "bytes": 3819,
+      "sha256": "be2dec5880b3cb54d193e7380863164a4005e144ba1dec8cc80e5ff3236bb56e"
+    },
+    "Orca-Flashforge/build/colab-core/data/binding_repeated_load_and_reset/Orca-Flashforge.conf": {
+      "bytes": 88,
+      "sha256": "329c59f75efddc9ff5cd4246bff2fd4fd5fe3113eb95093a9bb969bf3a0d7050"
+    },
+    "Orca-Flashforge/build/colab-core/data/cache_format_error/format-error.gcode": {
+      "bytes": 12,
+      "sha256": "3329f4e28be31323f4e00eb6d9182299e27637bb2f71eccf01af479eeecbaa6b"
+    },
+    "Orca-Flashforge/build/colab-core/data/cache_formatting/format.gcode": {
+      "bytes": 7183,
+      "sha256": "0b05acad434463a9c1b5ab4792d365fad5063f20b0e4f38a01286d9d490043c8"
+    },
+    "Orca-Flashforge/build/colab-core/data/cache_marker_boundaries/end-markers": {
+      "bytes": 4,
+      "sha256": "722cdd399249d70c5dac1ff2b103a0b271d8fb9816fa52af6ce6b88eda1d389a"
+    },
+    "Orca-Flashforge/build/colab-core/data/cache_marker_boundaries/markers-0": {
+      "bytes": 11,
+      "sha256": "9fcdfdf9ac4c9e7a1d717e9bf13f8fec583b8a47215c47f0c46eea8d95501c38"
+    },
+    "Orca-Flashforge/build/colab-core/data/cache_marker_boundaries/markers-1": {
+      "bytes": 11,
+      "sha256": "9fcdfdf9ac4c9e7a1d717e9bf13f8fec583b8a47215c47f0c46eea8d95501c38"
+    },
+    "Orca-Flashforge/build/colab-core/data/cache_marker_boundaries/markers-2": {
+      "bytes": 11,
+      "sha256": "9fcdfdf9ac4c9e7a1d717e9bf13f8fec583b8a47215c47f0c46eea8d95501c38"
+    },
+    "Orca-Flashforge/build/colab-core/data/cache_marker_boundaries/markers-3": {
+      "bytes": 11,
+      "sha256": "9fcdfdf9ac4c9e7a1d717e9bf13f8fec583b8a47215c47f0c46eea8d95501c38"
+    },
+    "Orca-Flashforge/build/colab-core/data/cache_plain_and_newlines/plain.gcode": {
+      "bytes": 5,
+      "sha256": "621fda268ceb981ddfbeec8bd0d0d8b182b00a9f359eb0b20bb1650137d377a7"
+    },
+    "Orca-Flashforge/build/colab-core/data/cache_processor_interaction/processing.gcode": {
+      "bytes": 36,
+      "sha256": "373c5feefacc33333c1491e01d3caaf246dc2dac4d892cdcf1cfe8e20858b065"
+    },
+    "Orca-Flashforge/build/colab-core/data/cache_reordering/ordered.gcode": {
+      "bytes": 66,
+      "sha256": "3a5cad86eafa7feb114b074277d8c7a008c06e492d1201b96fe0da1eeb47b653"
+    },
+    "Orca-Flashforge/build/colab-core/data/export_bbl_vendor/small-print.gcode": {
+      "bytes": 23193,
+      "sha256": "557606a4f0ed4fb15b4930abba3d067d04b40166fc221bd500dda1672655a9f8"
+    },
+    "Orca-Flashforge/build/colab-core/data/export_combined_vendor_flags/small-print.gcode": {
+      "bytes": 23311,
+      "sha256": "0ca96d345300890bd5f46972fbc75dbb4c8533224ffda516e1779cd00f0eb14b"
+    },
+    "Orca-Flashforge/build/colab-core/data/export_combined_vendor_no_exclusion/small-print.gcode": {
+      "bytes": 23193,
+      "sha256": "d56b5ce91a3b08aca7070eb353aef59e3f901370baaf67e97aed74befd118aa9"
+    },
+    "Orca-Flashforge/build/colab-core/data/export_flashforge_klipper/small-print.gcode": {
+      "bytes": 23042,
+      "sha256": "0713dbe9c607b6d6342546b0aa821be936678c95b13de2dfe77d962867e6cc1b"
+    },
+    "Orca-Flashforge/build/colab-core/data/export_flashforge_no_exclusion/small-print.gcode": {
+      "bytes": 22588,
+      "sha256": "a9ed83b1be04168c19abebb748a1de56290dbc15793d7f12d41a1bec850228a9"
+    },
+    "Orca-Flashforge/build/colab-core/data/export_generic_klipper/small-print.gcode": {
+      "bytes": 23042,
+      "sha256": "1477b94933ee7e1d67ad5bcabc6291ddca2ace36f32e9aa970d7bea2f66c0518"
+    },
+    "Orca-Flashforge/build/colab-core/data/export_generic_no_exclusion/small-print.gcode": {
+      "bytes": 22588,
+      "sha256": "e30a4db5f7fb7586339abb757adccc67c0f6bacda34d332c3ab28631bc7d4ef4"
+    },
+    "Orca-Flashforge/build/colab-core/data/export_release_default_template/small-print.gcode": {
+      "bytes": 23043,
+      "sha256": "dd6da309cae6462e7089b682ad4d54bac8dc13327238b4980a2197f374df4c5a"
+    },
+    "Orca-Flashforge/build/colab-core/data/export_support_path/small-print.gcode": {
+      "bytes": 29859,
+      "sha256": "e708af7ea5be6204201dd0cd12c0ea4b2fe8747c36f2f2c500dcbfc218fb6afc"
+    },
+    "Orca-Flashforge/build/colab-core/data/printer_preset_round_trip/Orca-Flashforge.conf": {
+      "bytes": 2582,
+      "sha256": "71c551dd6a0053bd1e695dac4ebdf10abe268e6cdeba6712c1ea642cad7079ce"
+    },
+    "Orca-Flashforge/build/colab-core/data/printer_preset_round_trip/presets.json": {
+      "bytes": 111,
+      "sha256": "b9e832c0148bfb63cbb3c61f2785787a9f3105aed2d80abcdfade2bae80a4acf"
+    },
+    "Orca-Flashforge/build/colab-core/fixture-source.cpp": {
+      "bytes": 49390,
+      "sha256": "d1d1045503ae83d9d20ce1fb72e54b6e4581ad4979b49fd35434112f66498aca"
+    },
+    "Orca-Flashforge/build/colab-core/generated-libslic3r-version.h": {
+      "bytes": 595,
+      "sha256": "45bcb9fba6aa95bc764bddea6738ba05cd5823b11e8f88401a15b7b88baa276b"
+    },
+    "Orca-Flashforge/build/colab-core/link.log": {
+      "bytes": 5174,
+      "sha256": "78b8c31f174eb673b787566ac542a743533863f074f43d7b5e06b34c80a79c6b"
+    },
+    "Orca-Flashforge/build/colab-core/profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-core/test_core.gcda": {
+      "bytes": 553120,
+      "sha256": "8aa4cb85194720bb555cf945060eeb2f0745b6b0087a6ac4f0900ae04f46de4b"
+    },
+    "Orca-Flashforge/build/colab-core/profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/AppConfig.cpp.gcda": {
+      "bytes": 120712,
+      "sha256": "4b87cf0c2187057dca810d9f259853a393ba909e76b9c28803d13d4b81a7b54e"
+    },
+    "Orca-Flashforge/build/colab-core/profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Config.cpp.gcda": {
+      "bytes": 371716,
+      "sha256": "b4470f29c8592b946ccc9ea81e85c0d8505b117e12ca30fe56b8e1dc4ca570d3"
+    },
+    "Orca-Flashforge/build/colab-core/profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Format/bbs_3mf.cpp.gcda": {
+      "bytes": 407940,
+      "sha256": "9c0c3b1b2eee41cd532d8c1c6323dbfd41e867fba4189c7e719fb541b621a90d"
+    },
+    "Orca-Flashforge/build/colab-core/profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode.cpp.gcda": {
+      "bytes": 655228,
+      "sha256": "33ac216e0d6f813ddcc2ef280294dad12623855b862f969baff4443e4ee24df2"
+    },
+    "Orca-Flashforge/build/colab-core/profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/GCodeProcessor.cpp.gcda": {
+      "bytes": 283872,
+      "sha256": "bbc14bc4066b2e80d76a129b76a1838521eb871c31a47daca6c33f2684d57540"
+    },
+    "Orca-Flashforge/build/colab-core/profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/PressureEqualizer.cpp.gcda": {
+      "bytes": 22692,
+      "sha256": "3f387d1b46433ad1f3fcaf1e2b907cb6d1aa9cf5b21c2510759f5424a9775af7"
+    },
+    "Orca-Flashforge/build/colab-core/profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Model.cpp.gcda": {
+      "bytes": 365220,
+      "sha256": "b399c882e08eac0f5b8c45d6467867846ce0dc01059d1443347a249ca5f1cd98"
+    },
+    "Orca-Flashforge/build/colab-core/profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PlaceholderParser.cpp.gcda": {
+      "bytes": 774744,
+      "sha256": "bdad50b8abdb2a61d15b0bc892d32c2e782e8f6765f82beadbc54f8e7a26155b"
+    },
+    "Orca-Flashforge/build/colab-core/profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PresetBundle.cpp.gcda": {
+      "bytes": 159852,
+      "sha256": "c15b378aff7e3f977298e5c9f0cf9c5a488706841cf2364fa3ee49bb5e56e480"
+    },
+    "Orca-Flashforge/build/colab-core/profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PrintBase.cpp.gcda": {
+      "bytes": 43064,
+      "sha256": "4b8ffee369f7281cf5846a2ca89bce922d237c28a12f066a87b97c457b924cc4"
+    },
+    "Orca-Flashforge/build/colab-core/profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PrintObject.cpp.gcda": {
+      "bytes": 510508,
+      "sha256": "c123034ff06f1d3e2fb5088c64754aea10ae137057f3782530ddd508d37db18c"
+    },
+    "Orca-Flashforge/build/colab-core/profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/utils.cpp.gcda": {
+      "bytes": 67624,
+      "sha256": "be887c85911eccecb19eea88afd8a4ee68342f90f90664d7db4cfb6772ae3f71"
+    },
+    "Orca-Flashforge/build/colab-core/profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r_cgal.dir/MeshBoolean.cpp.gcda": {
+      "bytes": 1325116,
+      "sha256": "d7e545e2a7142749ada0d818f5008a12075b85e65779cbcb980cc5f0d097099a"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov-000.log": {
+      "bytes": 26332,
+      "sha256": "cac1bfb3257f6b4565dde9a9a1a8752379bb8161fc6101ed15e2db995493f69e"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov-001.log": {
+      "bytes": 39546,
+      "sha256": "3115f4e29c39ec6edb021d57a1fd63522f587a807fe06ca3a212cecc6c633394"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov-002.log": {
+      "bytes": 68137,
+      "sha256": "81e277862099e9bcbfe8577fabbb4631924b58fa1b0b6e65819a00c0c5810bb6"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov-003.log": {
+      "bytes": 45053,
+      "sha256": "3fcd7e777a2fa35420ce1b516a4fd7d12e77cc9120618de05c8598ea54094c21"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov-004.log": {
+      "bytes": 32848,
+      "sha256": "d75e72047bc4fe8a929bbf6f7ac2a500fd797b658d9dad4cf4a78ca1f976d1c1"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov-005.log": {
+      "bytes": 11780,
+      "sha256": "b352620c152af12ecf63a04051222aa69c687e9c8afcf7fa1595ec951b02cbe3"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov-006.log": {
+      "bytes": 39277,
+      "sha256": "f32dd14b8eb1eb4fce0ac4a0948851ee680811a1e80f24bd614f52fec434bff2"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov-007.log": {
+      "bytes": 46161,
+      "sha256": "bb2297ba26bf643d87e3eb5b89eebc10763502c724a34196d04aa996cb69e9dd"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov-008.log": {
+      "bytes": 32798,
+      "sha256": "b08f2befc0a9bc215c08554d734618c85c99ecfc3d3b37d454cc96ed546bc9e3"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov-009.log": {
+      "bytes": 19953,
+      "sha256": "e90e7ddf5b645ac058d20661fd4be6c2bf5e31edbcc6536d8c89733b54febae3"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov-010.log": {
+      "bytes": 46624,
+      "sha256": "5f62996b1c8c35b34f8e9ad4103da1725c169755643550133c0026bd484d0da8"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov-011.log": {
+      "bytes": 36880,
+      "sha256": "59b3826bf54e9fe86cadebde259aa755854eea741c9c7a94ccedf4f949aef161"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov-012.log": {
+      "bytes": 127292,
+      "sha256": "d4a71bab8f330db4c7179a457764a946a361286e6242314bb02e422d508c6baa"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov-013.log": {
+      "bytes": 37026,
+      "sha256": "94ab10a658f996b45f88429cc9bb41dd709d1fb9a44d3fa2d6092f00dd034aa6"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov/tu-000/AppConfig.cpp.gcov.json.gz": {
+      "bytes": 223870,
+      "sha256": "3ede336b0412c24e504102899b676683c59c0197b017873c1953ac1bfb5e2f47"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov/tu-001/Config.cpp.gcov.json.gz": {
+      "bytes": 529176,
+      "sha256": "24b73fe09fe7bd0a56f7305afe7e0883323c5777898fe9ab97528eea081c90f5"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov/tu-002/bbs_3mf.cpp.gcov.json.gz": {
+      "bytes": 804051,
+      "sha256": "b396cdb192e94fa261c85c01360ab3cc8edc0f5593277cd8d5c36cbc72cd7199"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov/tu-003/GCode.cpp.gcov.json.gz": {
+      "bytes": 825082,
+      "sha256": "866832cbd6ee99a0429a48d22f95ac0ae59c6c6b81f19e05056d10b4ed36bee1"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov/tu-004/GCodeProcessor.cpp.gcov.json.gz": {
+      "bytes": 410318,
+      "sha256": "39d705e123b7acc9c9200b9c03d0fd7aafa590fbaa6547c73b6550a624f2542c"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov/tu-005/PressureEqualizer.cpp.gcov.json.gz": {
+      "bytes": 49154,
+      "sha256": "88985782f49834a07d316e3c8819fefdae62f9730b1ca270995f38f5c55ad051"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov/tu-006/Model.cpp.gcov.json.gz": {
+      "bytes": 512853,
+      "sha256": "f341e1108ffa11becfafab92b95338e2f0324e9b526ccbf196c14df7eeca570b"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov/tu-007/PlaceholderParser.cpp.gcov.json.gz": {
+      "bytes": 3402579,
+      "sha256": "2a9fe31b18be1588f380fecec87b17440ca47135147cfacbd44818a7c47f3a48"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov/tu-008/PresetBundle.cpp.gcov.json.gz": {
+      "bytes": 345670,
+      "sha256": "6683f8e15a4568825d803a30c32cfe80b9b3bce30d79cdb8a89c4bffdefbe1aa"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov/tu-009/PrintBase.cpp.gcov.json.gz": {
+      "bytes": 81860,
+      "sha256": "92ef6cd5f5e2f7f99f274336ac323deb9f33ee28dd52b8435400b22a970886a5"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov/tu-010/PrintObject.cpp.gcov.json.gz": {
+      "bytes": 767624,
+      "sha256": "2c5cf24df1a822446d9da860850a8968e5bc359c88588af9e9745ba2cc5b5fd7"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov/tu-011/utils.cpp.gcov.json.gz": {
+      "bytes": 163609,
+      "sha256": "fdd0ce97a069bfda173661553bc94453d752f68cfd884b5d60d42bfcc87fc6f6"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov/tu-012/MeshBoolean.cpp.gcov.json.gz": {
+      "bytes": 3347640,
+      "sha256": "9295e86cf5a95ada8baaf81687b41ad919197c3dd1831a85422f38ae480af0f2"
+    },
+    "Orca-Flashforge/build/colab-core/raw-gcov/tu-013/test_core.gcov.json.gz": {
+      "bytes": 542133,
+      "sha256": "c5d4881453a1935d0f44a3f44d6673baf026b48376bb7345873b176cff59449e"
+    },
+    "Orca-Flashforge/build/colab-core/runner-source.py": {
+      "bytes": 22400,
+      "sha256": "61ad372a735eca477cd1eebab9cd1d6c5c05a388f2035249c9dcc9d6a4e44f8a"
+    },
+    "Orca-Flashforge/build/colab-core/runtime-resources/info/filament_info.json": {
+      "bytes": 628,
+      "sha256": "5f9660e64741ad8ab6c5718060165a67d131c09099d94a7078da40e5aa71850b"
+    },
+    "Orca-Flashforge/build/colab-core/runtime-resources/info/nozzle_info.json": {
+      "bytes": 158,
+      "sha256": "137a27c54ac04ce407bb2b09df22bea029c0b759ed2d0688ab928d1d94339f7a"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-core/test_core.gcda": {
+      "bytes": 553120,
+      "sha256": "8aa4cb85194720bb555cf945060eeb2f0745b6b0087a6ac4f0900ae04f46de4b"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-core/test_core.gcno": {
+      "bytes": 8842172,
+      "sha256": "86a7fbbb48b1e8bbd42a6f4d330d56994cfcaf8baca28529a3289d43c581e9ba"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/AppConfig.cpp.gcda": {
+      "bytes": 120712,
+      "sha256": "4b87cf0c2187057dca810d9f259853a393ba909e76b9c28803d13d4b81a7b54e"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/AppConfig.cpp.gcno": {
+      "bytes": 3699471,
+      "sha256": "5ac779df7917b3523c510b57aef3d9e5ca92d4daf00b794dd9d30b13e34a6112"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Config.cpp.gcda": {
+      "bytes": 371716,
+      "sha256": "b4470f29c8592b946ccc9ea81e85c0d8505b117e12ca30fe56b8e1dc4ca570d3"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Config.cpp.gcno": {
+      "bytes": 8449081,
+      "sha256": "dd381a6f1fb212111574f813440369914512df66a92d0912e0e5a6dfe491c21a"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Format/bbs_3mf.cpp.gcda": {
+      "bytes": 407940,
+      "sha256": "9c0c3b1b2eee41cd532d8c1c6323dbfd41e867fba4189c7e719fb541b621a90d"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Format/bbs_3mf.cpp.gcno": {
+      "bytes": 13202312,
+      "sha256": "d5b770531d5e9c8b84c9c434ef0eee63cd131e3883b3dad35de9d5fbe1bd4e3e"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode.cpp.gcda": {
+      "bytes": 655228,
+      "sha256": "33ac216e0d6f813ddcc2ef280294dad12623855b862f969baff4443e4ee24df2"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode.cpp.gcno": {
+      "bytes": 13262798,
+      "sha256": "6c518c5abf9d5856094e4dc325d772d4614bf17b27f9969e8e7b8d31b50e78a4"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/GCodeProcessor.cpp.gcda": {
+      "bytes": 283872,
+      "sha256": "bbc14bc4066b2e80d76a129b76a1838521eb871c31a47daca6c33f2684d57540"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/GCodeProcessor.cpp.gcno": {
+      "bytes": 6827477,
+      "sha256": "fa624aa6b3dc0f2e23b1fc5a29532cb79b94213ea6eb2fd58508d1a433e279f6"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/PressureEqualizer.cpp.gcda": {
+      "bytes": 22692,
+      "sha256": "3f387d1b46433ad1f3fcaf1e2b907cb6d1aa9cf5b21c2510759f5424a9775af7"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/PressureEqualizer.cpp.gcno": {
+      "bytes": 678421,
+      "sha256": "85feb2d4d0bbba2cfd19d2027491160cc7249be193456cbd201df4fbe66b838c"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Model.cpp.gcda": {
+      "bytes": 365220,
+      "sha256": "b399c882e08eac0f5b8c45d6467867846ce0dc01059d1443347a249ca5f1cd98"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Model.cpp.gcno": {
+      "bytes": 8518851,
+      "sha256": "2d455dfbdb461cbfbef98fb28270e1d2f175576e644ff0f2aa520967223ef17f"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PlaceholderParser.cpp.gcda": {
+      "bytes": 774744,
+      "sha256": "bdad50b8abdb2a61d15b0bc892d32c2e782e8f6765f82beadbc54f8e7a26155b"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PlaceholderParser.cpp.gcno": {
+      "bytes": 25734922,
+      "sha256": "b2631962dfa7effae4cda6e1cd2b8c07e80a3d401dcf7211b59b6bd198269df3"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PresetBundle.cpp.gcda": {
+      "bytes": 159852,
+      "sha256": "c15b378aff7e3f977298e5c9f0cf9c5a488706841cf2364fa3ee49bb5e56e480"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PresetBundle.cpp.gcno": {
+      "bytes": 6582408,
+      "sha256": "a68517ef15bb1ae38d23b136110066b2278a2b0d7b523632fcb63217b9fc937e"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PrintBase.cpp.gcda": {
+      "bytes": 43064,
+      "sha256": "4b8ffee369f7281cf5846a2ca89bce922d237c28a12f066a87b97c457b924cc4"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PrintBase.cpp.gcno": {
+      "bytes": 1115174,
+      "sha256": "c8d1fc856e82cc58630366871cafa08850900a7ea2d92e7cff00424b4da4b663"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PrintObject.cpp.gcda": {
+      "bytes": 510508,
+      "sha256": "c123034ff06f1d3e2fb5088c64754aea10ae137057f3782530ddd508d37db18c"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PrintObject.cpp.gcno": {
+      "bytes": 12949672,
+      "sha256": "90f83dcda80fd86c4e2f27061092f79d829398015ae513e3bf714b2b5a89a88f"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/utils.cpp.gcda": {
+      "bytes": 67624,
+      "sha256": "be887c85911eccecb19eea88afd8a4ee68342f90f90664d7db4cfb6772ae3f71"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/utils.cpp.gcno": {
+      "bytes": 1997545,
+      "sha256": "a203fcda69abf4740276d2e8f60b6c1a70f6465e50b61eee2ce1e1bc7958c447"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r_cgal.dir/MeshBoolean.cpp.gcda": {
+      "bytes": 1325116,
+      "sha256": "d7e545e2a7142749ada0d818f5008a12075b85e65779cbcb980cc5f0d097099a"
+    },
+    "Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r_cgal.dir/MeshBoolean.cpp.gcno": {
+      "bytes": 49478423,
+      "sha256": "724e56f221d13cb58c878908f12fdda82f35dff4d671d13a1766adb4abdc2fef"
+    },
+    "Orca-Flashforge/build/colab-full-core/archive-manifest.json": {
+      "bytes": 52073,
+      "sha256": "722e8a3397010e98b2705689a8ca3ba2e6abb812aa796f7f718dc1ea9b05871f"
+    },
+    "Orca-Flashforge/build/colab-full-core/probe-link-original-0001.log": {
+      "bytes": 4832,
+      "sha256": "ed21c2794ca7ad37cbb9369cdcbb58ff469fa39b9a770d2c5bc7711c2a158ffb"
+    },
+    "Orca-Flashforge/build/colab-full-core/probe-link-system-modules-0001-runner.py": {
+      "bytes": 21510,
+      "sha256": "d2e41688828b5438e9afbcf7e33f4f4778d0a7878914acdcbc6d5a4403c2cb6a"
+    },
+    "Orca-Flashforge/build/colab-full-core/probe-link-system-modules-0001.json": {
+      "bytes": 20131,
+      "sha256": "cc98d6b1e8438779512c8a96e7537e2ff68e42720ced141854b4152082b72b39"
+    },
+    "Orca-Flashforge/build/colab-full-core/probe-link-system-modules-0001.log": {
+      "bytes": 5028,
+      "sha256": "28a2b1fb59d15a46bcf76160631f87c82aead31b9420f71a6f23d0966a1b72e5"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/AABBMesh.cpp.o": {
+      "bytes": 3473328,
+      "sha256": "d2d94c8f6775ac6f03af024020ad9de3a3b3b84931f1c503423c1127c9e94fb0"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Algorithm/LineSplit.cpp.o": {
+      "bytes": 2854408,
+      "sha256": "c1af00fb2563e2a2e15ce9ab8ea4668f326454a2598262958ccd933f41cc2ff0"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Algorithm/RegionExpansion.cpp.o": {
+      "bytes": 3067104,
+      "sha256": "9edf8c535d7a329bce3fe63a8c55ae1b3a0f52e145bfe29e5ade3dd68cfcdc47"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/AppConfig.cpp.o": {
+      "bytes": 5459216,
+      "sha256": "1988bb52f8b23a8f21455a6bcfe186f999b130a73e1034c896c8d9b33ec20ed3"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Arachne/BeadingStrategy/BeadingStrategy.cpp.o": {
+      "bytes": 35232,
+      "sha256": "21ff9f99b3b9e442e90fea431d19f1e445faeae4a098661d9ed4e4c06eb2c124"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Arachne/BeadingStrategy/BeadingStrategyFactory.cpp.o": {
+      "bytes": 325384,
+      "sha256": "b4c35d545fe0aca6753d46efb0d8cc5739a59e72d5c0c656c4ce6d4e62e99a9b"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Arachne/BeadingStrategy/DistributedBeadingStrategy.cpp.o": {
+      "bytes": 116776,
+      "sha256": "f33dd8c2cc8331b4134c85917f7e6e10f0dfe7cc8cefd5b6fb6c35710636d895"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Arachne/BeadingStrategy/LimitedBeadingStrategy.cpp.o": {
+      "bytes": 233584,
+      "sha256": "3e1f102a4eb2c2b007dcb0346ebfc48e05e1932cd8703f371dd0ff4e5e6553ed"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Arachne/BeadingStrategy/OuterWallInsetBeadingStrategy.cpp.o": {
+      "bytes": 95704,
+      "sha256": "415516857dfc612463bd50fd939e6a24763effbe746913822f995d38afaac88d"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Arachne/BeadingStrategy/RedistributeBeadingStrategy.cpp.o": {
+      "bytes": 181176,
+      "sha256": "c9d51ba42264713f0f40207103392408667f270041a00228c9f2c8b2116dd11b"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Arachne/BeadingStrategy/WideningBeadingStrategy.cpp.o": {
+      "bytes": 186080,
+      "sha256": "d4296a1caf28508507a3f7fe9fccf1245b802583b9fa3f11e88c197aa019b347"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Arachne/SkeletalTrapezoidation.cpp.o": {
+      "bytes": 3231696,
+      "sha256": "70cadc90236b0ca90ae7ed60b583a6661d2aa73d47f33eb4731920e467373fa0"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Arachne/SkeletalTrapezoidationGraph.cpp.o": {
+      "bytes": 1482248,
+      "sha256": "915a9254f5b83fd2e9a34349016e9162238f8a2597a9b1ad77e84c53c11a52bb"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Arachne/WallToolPaths.cpp.o": {
+      "bytes": 3784704,
+      "sha256": "9f130ecdd1c34e898a416b526cd59af84fff6316dc576b9caf37ba6c45691861"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Arachne/utils/ExtrusionLine.cpp.o": {
+      "bytes": 1604336,
+      "sha256": "663f999f193664269af23cdcd669b464919d0e6771e7f45646e51daf00ec9a64"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Arachne/utils/PolylineStitcher.cpp.o": {
+      "bytes": 138816,
+      "sha256": "ffebf9e18ec0882148339051ac48b2773adf14901eaa0818e143f3620c061da0"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Arachne/utils/SquareGrid.cpp.o": {
+      "bytes": 146144,
+      "sha256": "14e5089d4e499824b544a2d2accfa60402c67e51a62cebf00816cd0274f04518"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/ArcFitter.cpp.o": {
+      "bytes": 359496,
+      "sha256": "c3525bc98b3bb71f8a6d7155623017a6eacea626d62e1c3e9c8a937baa3c7b84"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Arrange.cpp.o": {
+      "bytes": 13730608,
+      "sha256": "be1ec5ee008a78727a7c1122777ec27d9499754d7c4035f3fbdb1d588fcf8805"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/BlacklistedLibraryCheck.cpp.o": {
+      "bytes": 1376,
+      "sha256": "d007460727119c73cec6cd14836e45c1566c298dd9198a65cf2c1c53974b0688"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/BoundingBox.cpp.o": {
+      "bytes": 2737704,
+      "sha256": "8b68b331e9f91f3491f9d2851015f64750d31e3d130e120e114e9c0dc3bed7fa"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/BridgeDetector.cpp.o": {
+      "bytes": 1624040,
+      "sha256": "d5dd5687d25286e6304cbb4a7bbf381a92b7067aeb6a14a6786295b63b51b9b8"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Brim.cpp.o": {
+      "bytes": 6831160,
+      "sha256": "e190e2e418d3954e05e469e30051e3f1cf7fb8d60f22476f7607c473c7c648a2"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/BuildVolume.cpp.o": {
+      "bytes": 3117600,
+      "sha256": "92199613b8c7548976a394d8b6e0668faab119bb3698c9d40c2e5a2a636543ec"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Circle.cpp.o": {
+      "bytes": 1199984,
+      "sha256": "dc3aca58c07d2b60326c45ae96ff1b34458fdca48bc861bdcdb9bdaaea555ca0"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Clipper2Utils.cpp.o": {
+      "bytes": 498024,
+      "sha256": "fb05e68d8c4c00eb7f6f4a5864b660e285a7d7f34412172b0527f9573f4fc21b"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/ClipperUtils.cpp.o": {
+      "bytes": 3656080,
+      "sha256": "538851815152c039f4dfd46169921fed47586f7d61808001285419126bb8acbb"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Color.cpp.o": {
+      "bytes": 213008,
+      "sha256": "1d9f6736826746952f9b7225c8fca9951339ef6f56b840e608b72079d9db2750"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Config.cpp.o": {
+      "bytes": 13837032,
+      "sha256": "e0493d425b63ded8aef1e601fe94a7203eb4fe604ed381c4675129b03684e02a"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/CurveAnalyzer.cpp.o": {
+      "bytes": 783128,
+      "sha256": "9ade215f2b002b51ee19ce9a9959839f5ea7b77c068008b306e2c9e860f3cfc1"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/CustomGCode.cpp.o": {
+      "bytes": 407104,
+      "sha256": "bd69416882c7444efe7048019a62504a151f0b95966b4506ea01a5a6c6dcbf31"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/CutUtils.cpp.o": {
+      "bytes": 4211120,
+      "sha256": "f8e3206c8df410fe6694a042fe77c9cbc67a54c730ce8ec07bd56cbc7fb0bbdf"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/EdgeGrid.cpp.o": {
+      "bytes": 1595096,
+      "sha256": "a436fef37df9940ef37d5f2d20bd3022a5895ea890129d73dbc1b31c87f4a4d8"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/ElephantFootCompensation.cpp.o": {
+      "bytes": 2824440,
+      "sha256": "b59e30a55516158f89684cfd25f07518f4d58e9a08bf774643ecd82fd78378da"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Emboss.cpp.o": {
+      "bytes": 8071448,
+      "sha256": "d458b91f2633d69844bdf0e11e9dc3afe64a63fe1075116d4ba8ed59df79210d"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/ExPolygon.cpp.o": {
+      "bytes": 2205472,
+      "sha256": "da10ac4e7a04f9d9e7fb630a6844cf4c65d03a942d1ee1d01c8ab03dbd694b17"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/ExPolygonsIndex.cpp.o": {
+      "bytes": 170936,
+      "sha256": "3fc3338848b085c339bedb0228197d2e15970b439d6214e8bb57602474f40173"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Extruder.cpp.o": {
+      "bytes": 291896,
+      "sha256": "bda39c016be5ad445978fb1a8ef0975ee5f89b1cb2a3228e061fdbdaa9f9a57d"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/ExtrusionEntity.cpp.o": {
+      "bytes": 1778704,
+      "sha256": "e45a019fa76eb2c7051026c730a6d83e05f770fda18eb53a1bc90625d1cd663e"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/ExtrusionEntityCollection.cpp.o": {
+      "bytes": 470960,
+      "sha256": "e9d20a90670f84e40ed421ae95f98a4633a8dc41275c93a6b57d9b2b48289699"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/ExtrusionSimulator.cpp.o": {
+      "bytes": 1386336,
+      "sha256": "3e9d60e3a22dab1aa93db6d72767cbd2eec69857180794052c91d4249f8a8d9d"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/FaceDetector.cpp.o": {
+      "bytes": 980904,
+      "sha256": "a4eec027a136725352b42faa18a0d7b0ef12a68f72c48a864edb0032c785e23f"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Fill/Fill.cpp.o": {
+      "bytes": 4756376,
+      "sha256": "95871f1e9793bcfef91d5bc295e92bb44f314fa5f4f0914f50987f36b4df4f5c"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Fill/Fill3DHoneycomb.cpp.o": {
+      "bytes": 1098032,
+      "sha256": "5f8b1b3bc7ecb2251d871583b9a32122865de09e9a4dc74a7a17a2fbb8d03392"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Fill/FillAdaptive.cpp.o": {
+      "bytes": 10573888,
+      "sha256": "ece5a569d6063de0e255b3e3b5ff62c3d3cd32536c21ce7c55902125cc5bddcf"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Fill/FillBase.cpp.o": {
+      "bytes": 4542384,
+      "sha256": "b204cd5da3d108a45b8b791d065e53dcdc777e935fdbd844746916021aa6c6f6"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Fill/FillConcentric.cpp.o": {
+      "bytes": 1560744,
+      "sha256": "622d49e7615a6420415342deef76ae0aa7a70c64589d5e0cffbddcf0798fc72a"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Fill/FillConcentricInternal.cpp.o": {
+      "bytes": 1353928,
+      "sha256": "b6072e4060607e869576fe5f129bdac4f6ea0a272804de8ee93a082a08de9348"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Fill/FillCrossHatch.cpp.o": {
+      "bytes": 1175992,
+      "sha256": "464de56e869a2bc92d558b1c7be790737ea5e25fe6c1ed1d4a0288818ca477dd"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Fill/FillGyroid.cpp.o": {
+      "bytes": 1191752,
+      "sha256": "7f6dabc117dd1be0255c2418a8797cc5197545c7109817512d1a973a98ccc8be"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Fill/FillHoneycomb.cpp.o": {
+      "bytes": 849144,
+      "sha256": "d88209c65d4f235241069998f2691d784bebf710453ada597a634cb60222a234"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Fill/FillLightning.cpp.o": {
+      "bytes": 1061520,
+      "sha256": "d69a39ecbfb737d8f7946cfc460a6e6e91e3ca7569ffcd14a73f44514dbe8946"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Fill/FillLine.cpp.o": {
+      "bytes": 884088,
+      "sha256": "14ff20d914edadde78bd62ac49ead5f4b347f624b7a1816d25069948be8133e6"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Fill/FillPlanePath.cpp.o": {
+      "bytes": 846016,
+      "sha256": "53a5b1ca3f49cfefb427c398ce8f43bdc3592033749c843ce53516becea3042c"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Fill/FillRectilinear.cpp.o": {
+      "bytes": 3101920,
+      "sha256": "eb8e640aca2f8807e34aa81b703be16d1337ba0159912bd6b4ef5655f3a9f00e"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Fill/Lightning/DistanceField.cpp.o": {
+      "bytes": 2183928,
+      "sha256": "7284545d929fc94de43c37f4a986dfa7c2bd7d677d767a5da02cc9f60eafc14c"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Fill/Lightning/Generator.cpp.o": {
+      "bytes": 1464256,
+      "sha256": "4efded779ae4f5e63d3e9ee12077b6b44892922143bb69dc15136dad41b7fd0e"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Fill/Lightning/Layer.cpp.o": {
+      "bytes": 1987888,
+      "sha256": "d89abaf84cc6813570b6195d11c7832c6139f51ea3c5b89cb6c124ac6345966d"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Fill/Lightning/TreeNode.cpp.o": {
+      "bytes": 2649152,
+      "sha256": "20ec9d6e2331b506e5c68b7665b27da69f2b19bdfdba3f9c64a62b8932341922"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Flow.cpp.o": {
+      "bytes": 1166448,
+      "sha256": "81c714c256b09bc20e34448c53fc6f02b3f29ecee7d59b3f612da314fdb6fdfe"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/FlushVolCalc.cpp.o": {
+      "bytes": 31928,
+      "sha256": "ab61c104c7f899ea226028f20ca0c58a966810d8b91f605a41ad16e04f5309f2"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Format/3mf.cpp.o": {
+      "bytes": 9258744,
+      "sha256": "187209f13cc23391a5caff69396d3382b949fd0ceac9643bc3d586b71706fbd9"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Format/AMF.cpp.o": {
+      "bytes": 2119200,
+      "sha256": "a296d62d61d657ec8a2458612f0d74f13f2f1aad3b8f13926cd12ff8d79a2968"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Format/OBJ.cpp.o": {
+      "bytes": 1527360,
+      "sha256": "0801bede63e8f2e05c134b8dc4f4b772b95a56c91a85b4046fa118b06c99c779"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Format/SL1.cpp.o": {
+      "bytes": 4495880,
+      "sha256": "8662a6372060058b622112cc816028c684d2f9ea7418be25c91049a20d5e76fe"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Format/STEP.cpp.o": {
+      "bytes": 1667408,
+      "sha256": "9b4deb4a45e731a5081dbaa45663aba8c913ead3a2f925ecbb85c867228ead69"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Format/STL.cpp.o": {
+      "bytes": 669200,
+      "sha256": "bb42b9618763e36deaeb11b33475b1af5ed603a2e61d1babb77179e6fa957228"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Format/ZipperArchiveImport.cpp.o": {
+      "bytes": 1622152,
+      "sha256": "230603b0ef691679a18d1e05f1ac6b705de373ec6479991ea2b5bba8a1a21ef5"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Format/bbs_3mf.cpp.o": {
+      "bytes": 21918280,
+      "sha256": "e0467a9182bdd5f9ae1f025715b21cfe9821ee41bbeb920b518f48ed419c1274"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Format/objparser.cpp.o": {
+      "bytes": 954152,
+      "sha256": "509b822329e76e2992dcf2a6b928e34711a6f983b065871b9c30d6cafb58a120"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Format/svg.cpp.o": {
+      "bytes": 2445160,
+      "sha256": "dc81828e5e7814c8b1fc24e952c13447ee4efa89b4473033c3195a2fb01e3614"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode.cpp.o": {
+      "bytes": 21755344,
+      "sha256": "f19217c0c40cc677ed74b608d15a0a1eb74c99647dc356e3f74c3f50b2fb89b0"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/AdaptivePAInterpolator.cpp.o": {
+      "bytes": 348208,
+      "sha256": "535d9c6943f619e629f1f1e0c424a52d65f75c6a258b371bddfbbfa9f8161fd0"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/AdaptivePAProcessor.cpp.o": {
+      "bytes": 3124016,
+      "sha256": "dec0dcb274746793a0cb7d50acff1d7465bbe88acefbe206a7ce5cb6b53c6b9e"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/AvoidCrossingPerimeters.cpp.o": {
+      "bytes": 5170520,
+      "sha256": "2bcdae7572aefb6c813aaa3c61cb6888be43c01fb22d761c75a33d7e11034521"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/ConflictChecker.cpp.o": {
+      "bytes": 2572712,
+      "sha256": "e6e65d0a440b1075a7ecc49000af3a20f0802a6309423d139d9de85869b5a254"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/CoolingBuffer.cpp.o": {
+      "bytes": 1827128,
+      "sha256": "9f14bcaee7c3307688a796fc4129fb5069c3d61c495cbac738fb78bd4c264aae"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/FanMover.cpp.o": {
+      "bytes": 430976,
+      "sha256": "8ea0805ac6dddee3c4bce787e1ee67ae1a6c2db4e6f9343f77ea992e1870c8be"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/GCodeProcessor.cpp.o": {
+      "bytes": 10486760,
+      "sha256": "c40deff906faff218349b89597e34a1fd23b2b6e9a32b6a4447aed5af0f1ac1f"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/PchipInterpolatorHelper.cpp.o": {
+      "bytes": 232024,
+      "sha256": "71bd5e98bae407e03b8ab59e830e196c580fd596c55cedf83062aee4c8b4c3a7"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/PostProcessor.cpp.o": {
+      "bytes": 2937216,
+      "sha256": "adada7e2a560b96bf6ad2ed5a0770ad9b0af94b5ebd33d81a009db54f2876ce7"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/PressureEqualizer.cpp.o": {
+      "bytes": 971208,
+      "sha256": "8224351cac8fc30c934cf1eb8ba4dff1d4dce75e23493cc053664bde6cbbf5f8"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/PrintExtents.cpp.o": {
+      "bytes": 2195984,
+      "sha256": "3e20f6d7f2b46ba5a8fac25c0bd4b7496df6e7e1dde47ccf7e9525881b05afe3"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/RetractWhenCrossingPerimeters.cpp.o": {
+      "bytes": 989968,
+      "sha256": "a08d437dcc5a53474d7439a8cfaf4744e026421f6072b67832876cdd6ca7b0c3"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/SeamPlacer.cpp.o": {
+      "bytes": 16513624,
+      "sha256": "30341b99f9a3e65f70ece817a2a31c82802d0ffbe88164e2d4e32c154b85cdbb"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/SmallAreaInfillFlowCompensator.cpp.o": {
+      "bytes": 3290936,
+      "sha256": "bdac3dc37251566e24971aece4f71abd9c20188cfbf12e4ca8fba81876301c3a"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/SpiralVase.cpp.o": {
+      "bytes": 2406520,
+      "sha256": "1d72f3b20c6a61d0a37e4184aa65bb3c0209bfdbc4f7de4a77fd796a6ff69a3b"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/ThumbnailData.cpp.o": {
+      "bytes": 129816,
+      "sha256": "8cc8be9923f3118563c16a3e594a7e09e9a415bbc3c22b00cce260d6706531b2"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/Thumbnails.cpp.o": {
+      "bytes": 1574072,
+      "sha256": "2a78d93ccb2048129adcdff57e6b09c407f07ba4d042c908e0d3f936614c4f4a"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/ToolOrdering.cpp.o": {
+      "bytes": 3153680,
+      "sha256": "40ec7ed2bf42beb60ef74ae295766c64c64fe3caf50b2c8893a459d66ac1fce3"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/WipeTower.cpp.o": {
+      "bytes": 2001464,
+      "sha256": "df8cca48fbd7093bdf200c07371468cc609f0bb15bdb93126236110410e9f905"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/WipeTower2.cpp.o": {
+      "bytes": 3441672,
+      "sha256": "09e3ad110248f72f23d0d72ad268d469a475bc8a61e8baffe492c1f08be38c55"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCodeReader.cpp.o": {
+      "bytes": 1630584,
+      "sha256": "1d7f0347bdbdc0d7ecf0f24109c5c7639e564bd23ab65ff4cd9931d2f4b381d7"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCodeWriter.cpp.o": {
+      "bytes": 1386648,
+      "sha256": "169d6c13d64ec0d386c24f038a7175bff1c37a6caac01f5cb56ea87c758a2435"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Geometry.cpp.o": {
+      "bytes": 17246576,
+      "sha256": "305c0e21832ca2a7c40da5db50db17377ec9b7194d682d3ee6bc435e98729605"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Geometry/Circle.cpp.o": {
+      "bytes": 1009600,
+      "sha256": "4774c5df233181ae4314c482063f8e2b41103c01061a85b68bb1587b15a049e2"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Geometry/ConvexHull.cpp.o": {
+      "bytes": 1195680,
+      "sha256": "3ef5591b7192112613464d71eb35a796dde1c56f48ae2584a4bdd9f962a488d3"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Geometry/MedialAxis.cpp.o": {
+      "bytes": 1654392,
+      "sha256": "3c57f1d75c403412c81be1f849e48280bb749bb2bc1127179f1d8b47492c0d70"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Geometry/Voronoi.cpp.o": {
+      "bytes": 2307792,
+      "sha256": "1e3df34d4513e91545c3bd83374eafd34e68c18ec626ce03cebac0c7a97a7b3a"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Geometry/VoronoiOffset.cpp.o": {
+      "bytes": 2521536,
+      "sha256": "1947fb159b893338c577a33e182235c9338477616cc8ef024afb9a5efc7c58ab"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Geometry/VoronoiUtils.cpp.o": {
+      "bytes": 1453184,
+      "sha256": "b4a18ab9dc0f0b3534fadec94b69517aae736859ea020c69bf27cbd58879dfab"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Geometry/VoronoiUtilsCgal.cpp.o": {
+      "bytes": 5926880,
+      "sha256": "26bd5f1c4c44da9fb7e9ea0d545d3f73d92a19dd0ed186bb2886ca7ee254adbf"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Interlocking/InterlockingGenerator.cpp.o": {
+      "bytes": 1880944,
+      "sha256": "add8a25d65af6cf552bdb173c5048d0cf9cd97752289b4e6dafe4c79dace4a4e"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Interlocking/VoxelUtils.cpp.o": {
+      "bytes": 1723488,
+      "sha256": "c5b1e48ab4c658943ded299c9859bc0a6e61fba8818451d057aeac9b61c1a7fd"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Layer.cpp.o": {
+      "bytes": 3935392,
+      "sha256": "0ab30238ee6deeb14c656cc41b80643f117c8023932be6f574d0991e24c9d598"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/LayerRegion.cpp.o": {
+      "bytes": 5941320,
+      "sha256": "2c16e183794de88a7c7d78fd464ef8e9a8d19777781f9257622f61665fa88390"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Line.cpp.o": {
+      "bytes": 1909696,
+      "sha256": "ddbf24366ef06911dcfddabb0bc39e5c2d0a5a91ea4df1f1ec0c8255f7cff4e2"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/LocalesUtils.cpp.o": {
+      "bytes": 90216,
+      "sha256": "3bc7b88349e2fa8149d2001137acc1af8d4a37a5df9d6b6b1c29ec5bda61f38f"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Measure.cpp.o": {
+      "bytes": 19899840,
+      "sha256": "c40b44d323d1de5ea9e0a13cd2ab85310f7a8ea96d4a2a9b9840d9918511a4ae"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/MinAreaBoundingBox.cpp.o": {
+      "bytes": 1113352,
+      "sha256": "f747ae8559b4c39531118599e151c1bd07cd9aeaa7705aec1085297d67d57e84"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/MinimumSpanningTree.cpp.o": {
+      "bytes": 878192,
+      "sha256": "3363fa6f9447eed4c425217e39c47dc764a055f7ba2d3260ed47044d49de8f60"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Model.cpp.o": {
+      "bytes": 14953096,
+      "sha256": "4e04962d078fb0fcbf82a5a852ab0b9e76fd161ff7da8ccf90074025a6ba7683"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/ModelArrange.cpp.o": {
+      "bytes": 1582352,
+      "sha256": "d748570bc73fa46f5a1e42e9c9b73722a2cc4fc9b92ed0b5000b63a9262055bd"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/MultiMaterialSegmentation.cpp.o": {
+      "bytes": 10268680,
+      "sha256": "d61aff0bcecf14de47851e411072cabd82874b0ffa9d4b8b367b9be1b265108e"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/MultiPoint.cpp.o": {
+      "bytes": 1989632,
+      "sha256": "122c2afc864250606a4aad69e13c442478a3fc5e5c7d4f24cbd588b04ac4f698"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/MutablePolygon.cpp.o": {
+      "bytes": 1432952,
+      "sha256": "6c01c6d98b51cbf95988014d6f5bbb1bd4fabfa6afe57547729edd9231c6a126"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/NSVGUtils.cpp.o": {
+      "bytes": 1562464,
+      "sha256": "d16ad11410c3d6be3c3e77a475488aae6982339b15db6c19f3e54705b3ae0d0d"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/NormalUtils.cpp.o": {
+      "bytes": 1181616,
+      "sha256": "9b19ba9937991ac60a9250b64ff89eb1d029476bd51c01127854329565693f3a"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/ObjectID.cpp.o": {
+      "bytes": 15376,
+      "sha256": "84dc26704e5a032509454143cb6a849b6df639a467d2658d05aa7b66b3165c0a"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/OpenVDBUtils.cpp.o": {
+      "bytes": 35074896,
+      "sha256": "c6dceffb9ecffc41ae9b170fa2c724951aa64c81d6eb683af60c475b5949effb"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Orient.cpp.o": {
+      "bytes": 5267984,
+      "sha256": "c5402a155838218da8bb56f7a40b7969ecb19236e4e9a7042dae5ee873820a30"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PNGReadWrite.cpp.o": {
+      "bytes": 822776,
+      "sha256": "2182b6e9242b84516b79b8d060437eb785ec91c1c920e8e969951ecf5ff7cf18"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/ParameterUtils.cpp.o": {
+      "bytes": 204656,
+      "sha256": "357970d7393abb4a7750a46ddcb8f0631d4f4ce7f73d9e95daa07d380c6abd69"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PerimeterGenerator.cpp.o": {
+      "bytes": 11644632,
+      "sha256": "181f578be4cd06bff55ab10b3908abfc7153dcd6b80520ea3b76c3d88b18f04c"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PlaceholderParser.cpp.o": {
+      "bytes": 53958952,
+      "sha256": "7707464f4d5085c232e3f8639498bd6e69f7bfa61e09b7e7279981b364c7c6b4"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Platform.cpp.o": {
+      "bytes": 161080,
+      "sha256": "c16b7428e9fb2fb6afb4fae5d4f7d0dc608f1098a7daa2c3f0ffafa6d95a9abd"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Point.cpp.o": {
+      "bytes": 2580376,
+      "sha256": "81212451f2195fd86777775528debd1768e27540202508b21487cb03e43a5a96"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Polygon.cpp.o": {
+      "bytes": 3196976,
+      "sha256": "3cd05e0eed3354f1493225e84f1c694d4e24de7616745b4cf246560f50cbd60b"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PolygonTrimmer.cpp.o": {
+      "bytes": 298176,
+      "sha256": "c8910a66f9565368b4ba1d4b95706d5e723ca2bfc6c7fd12cd7bf1f5cd5bfcbf"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Polyline.cpp.o": {
+      "bytes": 2150392,
+      "sha256": "47b3d2fd630c7e7b2ab8892c639dbdb0d29060b53cd2ca4807758975fdc190bc"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Preset.cpp.o": {
+      "bytes": 11336624,
+      "sha256": "45131dae5f371bba0378749b9f12634f97d574015c5f2395c04b1b83b3d9e331"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PresetBundle.cpp.o": {
+      "bytes": 9225776,
+      "sha256": "2ce911e4eb7dee2a5237b4878480f248705dd7207a8844808791b9cd5267deef"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PrincipalComponents2D.cpp.o": {
+      "bytes": 1390472,
+      "sha256": "5eaf464992dd3153ccfa80799ff3da507cc3ec5274339c36cb7cddfd6d73d052"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Print.cpp.o": {
+      "bytes": 20504560,
+      "sha256": "ec7034cf5eaa5f471a3088e619df2972dcdc91e952792f1ac9e1d23db879973b"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PrintApply.cpp.o": {
+      "bytes": 9449328,
+      "sha256": "cd539a2731c0ad679d9eb6b39d70de8c7d415be169d5bd7576abeb2507f7bb6e"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PrintBase.cpp.o": {
+      "bytes": 1954944,
+      "sha256": "4956bb3f0b01ad32b67dc8d0495d3ddc9ce002020239d3162177cb3ab9c6cd1d"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PrintConfig.cpp.o": {
+      "bytes": 11780352,
+      "sha256": "c526767cf1d85bda27e7e062781398e87b04602eb3291955bbeda8c579c9146b"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PrintObject.cpp.o": {
+      "bytes": 21452144,
+      "sha256": "359fea6637a9c354dd75a68511ad16dccb7d759232b62c38f29cae59bc21b4a5"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PrintObjectSlice.cpp.o": {
+      "bytes": 7255976,
+      "sha256": "fdb36affe8ae16d2a9b6b2e1804c12ca872284fa50f58c595502ee8e8f86b372"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PrintRegion.cpp.o": {
+      "bytes": 666472,
+      "sha256": "36bb1e4f0a67b978d8469dd70e8b991ea2e908f251b1917a85265213d98e575b"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/ProjectTask.cpp.o": {
+      "bytes": 3439176,
+      "sha256": "44732d5be43c41be9728d39ee965de72945a582ff412697a4004043b99ab77a4"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/QuadricEdgeCollapse.cpp.o": {
+      "bytes": 2111928,
+      "sha256": "ada78164f1d94ca029b4c4883385466684b50d026bdf4d5e7f3e34f926bf7963"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/SLA/Clustering.cpp.o": {
+      "bytes": 4760024,
+      "sha256": "a3c94109aaad8fb33e916716cabb2f7af582c091ae8a1878e129c56e02b69f8f"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/SLA/ConcaveHull.cpp.o": {
+      "bytes": 901768,
+      "sha256": "cc8d1e039a3b83cafa99c4b439553c792baaca643e27f4146fb225e8f90451a7"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/SLA/Hollowing.cpp.o": {
+      "bytes": 12909392,
+      "sha256": "8b52274fd5207af72cdb0d646b6eebaa583722cbb2a5f2b88e2cb93f05c2062d"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/SLA/IndexedMesh.cpp.o": {
+      "bytes": 4797976,
+      "sha256": "f008ca959504f8636890ece5bb2673e219fd3c74b8bff0bf5318e85e7a7700eb"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/SLA/Pad.cpp.o": {
+      "bytes": 2404048,
+      "sha256": "2260de50fada551b80bb678ee1244133675a4a081dc055dc56e9eafd55ee3cef"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/SLA/RasterBase.cpp.o": {
+      "bytes": 603568,
+      "sha256": "da20e780b0d2d6a06c0f2cbc7bfa9b68cb39ee2073b1059274ef5138bf75c012"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/SLA/RasterToPolygons.cpp.o": {
+      "bytes": 565824,
+      "sha256": "1f8728e144713007792924f24cdab26bbf245cb32c0afc705003e1f462944e2d"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/SLA/Rotfinder.cpp.o": {
+      "bytes": 11382088,
+      "sha256": "816a932b40dc8a30a943391da3d45abab6d9f587dcb77ee0121218fa7ab967b4"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/SLA/SpatIndex.cpp.o": {
+      "bytes": 7532896,
+      "sha256": "41b57d49c086f7e6e8a7a50dc8e7612e34b3b802e5d531db476e458bde8e9bc2"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/SLA/SupportPointGenerator.cpp.o": {
+      "bytes": 3923672,
+      "sha256": "875927f6981334977f53465adb15d13358a501755ec4e85434d88d57f9468b7b"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/SLA/SupportTree.cpp.o": {
+      "bytes": 1809320,
+      "sha256": "96df3b8170b13227e26ef1a9a59cf709337d06ba376b55bf3e03e57819465cd8"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/SLA/SupportTreeBuilder.cpp.o": {
+      "bytes": 10377384,
+      "sha256": "fa5324706f24edc39e46b97bc01edecd5d78118689745b0ebcd9d99536cf3e2b"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/SLA/SupportTreeBuildsteps.cpp.o": {
+      "bytes": 4264440,
+      "sha256": "1ec35d3bf9d14b5df29a6f2f3e5297fad66fd343becf46d763ac0083b65a523f"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/SLA/SupportTreeMesher.cpp.o": {
+      "bytes": 711208,
+      "sha256": "e63f0b5a07dd51479a6b0a2a5664faea63b2fd1b965470f5feb2eee3a8537066"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/SLAPrint.cpp.o": {
+      "bytes": 7807216,
+      "sha256": "637d81318d5e7bd65979ace891ff951dca23fb79eb97a5f8be0c9eee0dc44286"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/SLAPrintSteps.cpp.o": {
+      "bytes": 5005000,
+      "sha256": "21a6e909bfbdef8cb110695a7b70156a5d66d0f06e05b39a648e349b05a7b6ec"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/SVG.cpp.o": {
+      "bytes": 780592,
+      "sha256": "0a8c7b6ea666c2a234f65b1d82762acd49cbd03643cdf1b92d9aa17784c82472"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Semver.cpp.o": {
+      "bytes": 67664,
+      "sha256": "14661b4f9955dcdc784434b302408eaf45d1e472e8d260383c492a75b1acf1ff"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Shape/TextShape.cpp.o": {
+      "bytes": 1629616,
+      "sha256": "4576aa3e9d8508d48b714cc607b22dd0d15206d185f8d869d2c9e7bb18a85c5f"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/ShortEdgeCollapse.cpp.o": {
+      "bytes": 1304184,
+      "sha256": "c5f2b0617586d5c90f6caf9ac3f9cb96232f377c5fd45def068593a2c6d5a736"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/ShortestPath.cpp.o": {
+      "bytes": 4570248,
+      "sha256": "09392146fa73240e73e7264f8c578de4559e4f9cd1b0c16daee1081c6b4bcbb4"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/SlicesToTriangleMesh.cpp.o": {
+      "bytes": 1047512,
+      "sha256": "5177489a7c5b84733cd83646b02648d77fc2c8d16d63e3ae123862650feef163"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Slicing.cpp.o": {
+      "bytes": 1044776,
+      "sha256": "d2d174723c66c0201fb79b33e76a89deea9835a51265af44eae970c25952c6da"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/SlicingAdaptive.cpp.o": {
+      "bytes": 1188400,
+      "sha256": "ddc1cf72a15b9e00be36465d09f3ed32ef35e1df5d88a485abebb30cbfb55f04"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Support/SupportCommon.cpp.o": {
+      "bytes": 5336320,
+      "sha256": "70c7e78b02d37211357e2c24629dddd0521df10370e257fff1e2f8df8723460d"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Support/SupportMaterial.cpp.o": {
+      "bytes": 4769632,
+      "sha256": "ae272caa3c3f034d08b4b3c2a305e26e2168038a8b73f09984d47f6b89fe87b1"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Support/SupportSpotsGenerator.cpp.o": {
+      "bytes": 5400920,
+      "sha256": "6c4877f298de964e0e937515914b8285b90d31e9bc7660b82d1f4bef2fe14218"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Support/TreeModelVolumes.cpp.o": {
+      "bytes": 3975592,
+      "sha256": "aec9871a270c45aac99c8c656c3b2f706008016eff6e8276b8cd8ad1909151c5"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Support/TreeSupport.cpp.o": {
+      "bytes": 11512672,
+      "sha256": "28179185215dd9c944ea7f3590daf7f72710bc34bc6abcc1dd9a69e5be3c10fd"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Support/TreeSupport3D.cpp.o": {
+      "bytes": 13454528,
+      "sha256": "ee614d8bdde9c606675a789bc3df739a6fff33ce0b7e72f1ec74a1818d4e97d1"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Surface.cpp.o": {
+      "bytes": 249824,
+      "sha256": "30f03f186f11d90ec0f4968a98d69f9f9c00dcfd98661b87a4d019bf5605a442"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/SurfaceCollection.cpp.o": {
+      "bytes": 823016,
+      "sha256": "c703a1f5e63cf6d85353cbe53311e938ca17ea01b263bed661d7faccdd16ac96"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Tesselate.cpp.o": {
+      "bytes": 467416,
+      "sha256": "3a3473943ea89ae4f3614baf484649e40430d1c409bfb97bd2ec51591ef5bce8"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Thread.cpp.o": {
+      "bytes": 418352,
+      "sha256": "90ac66b75c7f53831d1b571b0f70db5e5dd335a86a9fd30046cd9b36e12d19d4"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Time.cpp.o": {
+      "bytes": 55200,
+      "sha256": "9e06f29aef75a9980bebe32cc3417150711cfd11b21107cc8806ab9a7c42ec6a"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Timer.cpp.o": {
+      "bytes": 116976,
+      "sha256": "9ef9a0c0b5d3a49a4ab8a578a218ede78bf40b342cc47974810f09781ad83a1f"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/TriangleMesh.cpp.o": {
+      "bytes": 9686736,
+      "sha256": "337a5cc13eb8dc7195a0abbb25490ba68356a08ca60ddab85086d4ffe518e27a"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/TriangleMeshSlicer.cpp.o": {
+      "bytes": 7591744,
+      "sha256": "f9c2151fbc6950fb5656b1bb11fd6c058a71266adc9dcccf404237c01670d574"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/TriangleSelector.cpp.o": {
+      "bytes": 7073832,
+      "sha256": "9a07c4c93b3fcf3eee2b079a01aa8583a064a5b0ad6aedf81dae7116af93ad2f"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/TriangleSetSampling.cpp.o": {
+      "bytes": 1030312,
+      "sha256": "79861ed71cd7a6bba0b1b974303fbea65f0da3a59070c5525b6e2aeac140ce6c"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/TriangulateWall.cpp.o": {
+      "bytes": 18888,
+      "sha256": "744578e826b66064996f1dbf0000977a51c9e137964dcce7abe6fd6e57a9ba22"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/VariableWidth.cpp.o": {
+      "bytes": 1133736,
+      "sha256": "575ea915b3436825b398013ab6df6e5bc941ddc128e9f1b850377c3d826cbf0e"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Zipper.cpp.o": {
+      "bytes": 190960,
+      "sha256": "52831bf51727beebfc32af0c40d2d1c699c41338520f0a19c12cd7dcc9153fab"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/calib.cpp.o": {
+      "bytes": 3859168,
+      "sha256": "06be1ca7c1f55f69b1a510a3ffe4e9fdc930fadb526cc253d8c7d2f9a788fc17"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/clipper.cpp.o": {
+      "bytes": 1784680,
+      "sha256": "ba27525494b25fe547d7ce61d9900f8f029e4b39a3b362a8707302da057680d9"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/libslic3r.cpp.o": {
+      "bytes": 7672,
+      "sha256": "1864185bceb925a18c39bf7d9e789de8f62d97158c2e6c53dedd9f8f6a1b1b4b"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/miniz_extension.cpp.o": {
+      "bytes": 36616,
+      "sha256": "d65e7729bc8a86297d92a0089a735df795780a335d207887a55261fd2b7ff798"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/pchheader.cpp.o": {
+      "bytes": 302896,
+      "sha256": "f285b611aca1b6b56a4669316c91bcb9c3dd77301ef622ed5f9ae05445a38b6b"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/utils.cpp.o": {
+      "bytes": 3687504,
+      "sha256": "9832212005bd32722a1ad185f295f29a6b0dfbe1ebf03f41a787b15fa3347cd3"
+    },
+    "Orca-Flashforge/build/colab-full-core/src/libslic3r/liblibslic3r.a": {
+      "bytes": 93008374,
+      "sha256": "1ac8ca8f9cf027df79f44f3a5be072dce60912228f97682d35114ca0c42911b9"
+    },
+    "Orca-Flashforge/build/colab-full-core/tests/libslic3r/libslic3r_tests": {
+      "bytes": 208371096,
+      "sha256": "1d8ee504f1c0609f4648ba1054004bef33142c27919462629b0e275811e53e63"
+    },
+    "Orca-Flashforge/src/libslic3r/AppConfig.cpp": {
+      "bytes": 55201,
+      "sha256": "d0a3c92cbc673bf6597b8337d40e18f683a03d328f15ecbf6472909d2b066b4c"
+    },
+    "Orca-Flashforge/src/libslic3r/AppConfig.hpp": {
+      "bytes": 15858,
+      "sha256": "346ea110985aac54eede5704ef883835a286ebec47a25311695b94cf2ac31ca7"
+    },
+    "Orca-Flashforge/src/libslic3r/Config.cpp": {
+      "bytes": 78226,
+      "sha256": "c129f06e1e9cedda96610d6e03c262ddc972b21f0101a73c96c9282dba494ea4"
+    },
+    "Orca-Flashforge/src/libslic3r/Config.hpp": {
+      "bytes": 110899,
+      "sha256": "d12a26ef6ce7ae3565a3c74d813531fb9a33e3cf0f52955b5a85b240d8d61551"
+    },
+    "Orca-Flashforge/src/libslic3r/Format/bbs_3mf.cpp": {
+      "bytes": 422764,
+      "sha256": "c151fc7df9598a927a1f6e11f683ae3359719be5003277db95441d9e87fa6c6c"
+    },
+    "Orca-Flashforge/src/libslic3r/GCode.cpp": {
+      "bytes": 362728,
+      "sha256": "da99f2e74c6b3dd365c47152ddc382a07b69b0efc9c46fabe52308d21bdef736"
+    },
+    "Orca-Flashforge/src/libslic3r/GCode.hpp": {
+      "bytes": 31535,
+      "sha256": "144010417e13da06b6504d13d5c239a67d215a514f57f6e8d1d2220fcdcc15a8"
+    },
+    "Orca-Flashforge/src/libslic3r/GCode/GCodeProcessor.cpp": {
+      "bytes": 220131,
+      "sha256": "53584daf7db707eead0be4f0e340f4cdfa72de9d2a36a9ec18a82c170c1392ef"
+    },
+    "Orca-Flashforge/src/libslic3r/GCode/GCodeProcessor.hpp": {
+      "bytes": 38321,
+      "sha256": "008f88497a51cb2986a1697479828be0bfeabe8d3a98a2334e61c508a903fd58"
+    },
+    "Orca-Flashforge/src/libslic3r/GCode/PressureEqualizer.cpp": {
+      "bytes": 37125,
+      "sha256": "e438eddc1c6b9adfd34df89c1790bf84491964d68d0584e4acb5f64d84be3c31"
+    },
+    "Orca-Flashforge/src/libslic3r/MeshBoolean.cpp": {
+      "bytes": 30563,
+      "sha256": "4793d0f691f92d3fdc3e760fd9f81b48af17b9aa689343cc99b2f2c122fc894a"
+    },
+    "Orca-Flashforge/src/libslic3r/MeshBoolean.hpp": {
+      "bytes": 3291,
+      "sha256": "f60f34c4ebf201416a8a77d0b2f6b45298288660fc73875e247d0334112ccaf3"
+    },
+    "Orca-Flashforge/src/libslic3r/Model.cpp": {
+      "bytes": 141812,
+      "sha256": "6b2280d224c41831c6dc17160c35e0548088420d02bd52597a352333670b0eb1"
+    },
+    "Orca-Flashforge/src/libslic3r/PlaceholderParser.cpp": {
+      "bytes": 116382,
+      "sha256": "c4ea02a475c705ac3cd31d537dc1ef121db143b0f792a449f4276a92b8aeae62"
+    },
+    "Orca-Flashforge/src/libslic3r/PlaceholderParser.hpp": {
+      "bytes": 4639,
+      "sha256": "27d7309a869113c4016cc7d4cc9491ad4d7cd3b3426cb40ca05397a4ec43a827"
+    },
+    "Orca-Flashforge/src/libslic3r/PresetBundle.cpp": {
+      "bytes": 180930,
+      "sha256": "ac72254fab7dbddf3d9ea2c9c441ba130c3c68726044cf453a3b30c52924f954"
+    },
+    "Orca-Flashforge/src/libslic3r/PresetBundle.hpp": {
+      "bytes": 18442,
+      "sha256": "0e86f1eb1d2a659d1d5fb2affd39c892ecc4e7cd9a4247745b137a8f826af718"
+    },
+    "Orca-Flashforge/src/libslic3r/Print.hpp": {
+      "bytes": 51424,
+      "sha256": "7de2f1ec0952d464cc8f82bcbf23cd28f1e99d105dd0093b3a18cd6dabc61f26"
+    },
+    "Orca-Flashforge/src/libslic3r/PrintBase.cpp": {
+      "bytes": 6557,
+      "sha256": "5a74bf8387acb2cb55ecd4e90e22a70cfa08a69964850235c7cfe44dc5f30476"
+    },
+    "Orca-Flashforge/src/libslic3r/PrintBase.hpp": {
+      "bytes": 34567,
+      "sha256": "ff345ae16e57d2a31223f1908a27cebb4cac7065cb077a24914ad704ada88991"
+    },
+    "Orca-Flashforge/src/libslic3r/PrintObject.cpp": {
+      "bytes": 241828,
+      "sha256": "cf72d55c9dc0dda5217d9483c393ac1b7cf4520e575455ec54a46c2a4df15969"
+    },
+    "Orca-Flashforge/src/libslic3r/libslic3r.h": {
+      "bytes": 14692,
+      "sha256": "b85f76f1a7a16b84e82ac6f2dd65780d6f30a1ac56f87e598e9a0d12a60b0e8a"
+    },
+    "Orca-Flashforge/src/libslic3r/utils.cpp": {
+      "bytes": 53710,
+      "sha256": "ff072cc60546ea7c0923bf4480911ae84e98a5628c9b516662b2d8080dd391e1"
+    },
+    "Orca-Flashforge/tests/flashforge/core/contracts/CoreContracts.lean": {
+      "bytes": 2505,
+      "sha256": "7e5dd9c536533cf7d962c990d50fae47fea0361a0605c08c0d29d4c242dcaade"
+    },
+    "Orca-Flashforge/tests/flashforge/core/contracts/Oracle.lean": {
+      "bytes": 2214,
+      "sha256": "c1ee2fc3e4b13574d5f450bcb1db1ee35d212a90ed64fb2db8b92927ba55014a"
+    },
+    "Orca-Flashforge/tests/flashforge/core/contracts/TOOLCHAIN_PIN.json": {
+      "bytes": 458,
+      "sha256": "be3cdf1ade8afa8c8ce44502f3b205f3d0a559c6ae083b73bf4ffde76735bfe8"
+    },
+    "Orca-Flashforge/tests/flashforge/core/contracts/lakefile.toml": {
+      "bytes": 229,
+      "sha256": "b7703007462aa24f7f02cfece15108a17f3a7cffcc034d53ea665e3319dcecac"
+    },
+    "Orca-Flashforge/tests/flashforge/core/contracts/lean-toolchain": {
+      "bytes": 25,
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "Orca-Flashforge/tests/flashforge/core/contracts/run.py": {
+      "bytes": 14327,
+      "sha256": "9ba20918a697e6b6f9a1730515a53d4a285043d26fcfb614499af955a6ed6529"
+    },
+    "Orca-Flashforge/tests/flashforge/core/run.py": {
+      "bytes": 22400,
+      "sha256": "61ad372a735eca477cd1eebab9cd1d6c5c05a388f2035249c9dcc9d6a4e44f8a"
+    },
+    "Orca-Flashforge/tests/flashforge/core/test_core.cpp": {
+      "bytes": 49390,
+      "sha256": "d1d1045503ae83d9d20ce1fb72e54b6e4581ad4979b49fd35434112f66498aca"
+    }
+  },
+  "explicit_external_references": [
+    {
+      "report": "Orca-Flashforge/build/colab-full-core/probe-link-system-modules-0001.json",
+      "record": "/headless_link_support/openssl_crypto_sha256",
+      "recorded_path": "/usr/lib/x86_64-linux-gnu/libcrypto.so",
+      "member": null,
+      "sha256": "2785b623b3867b92d9c996b65b475a2e7ea048fd62155b80db5fbc1ead88b05e"
+    },
+    {
+      "report": "Orca-Flashforge/build/colab-full-core/probe-link-system-modules-0001.json",
+      "record": "/dependency_module_adjustments/0/sha256",
+      "recorded_path": "/usr/lib/x86_64-linux-gnu/libopencv_imgcodecs.so.4.6.0",
+      "member": null,
+      "sha256": "1649e3c13457616f9a399c2403bcd1833d4499e4f46021d2a7637244650057d5"
+    },
+    {
+      "report": "Orca-Flashforge/build/colab-full-core/probe-link-system-modules-0001.json",
+      "record": "/dependency_module_adjustments/0/sha256",
+      "recorded_path": "/usr/lib/x86_64-linux-gnu/libopencv_imgproc.so.4.6.0",
+      "member": null,
+      "sha256": "1d3e02665dc45b40be7f8a3051150ed26602783f08af1e96a56e53bc2cef6530"
+    },
+    {
+      "report": "Orca-Flashforge/build/colab-full-core/probe-link-system-modules-0001.json",
+      "record": "/dependency_module_adjustments/0/sha256",
+      "recorded_path": "/usr/lib/x86_64-linux-gnu/libopencv_core.so.4.6.0",
+      "member": null,
+      "sha256": "b0997f6ad1379bfd4e645cca851254d638885d86e8c1f69a675dd723563af7d0"
+    }
+  ],
+  "integrity_review_path": "/workspace/scratch/2643395b34b0/core-recovery/native-review-001/retry003-archive-index-review.json",
+  "integrity_review_sha256": "f0a1b8f79228b26a0845994e9ff1955f99eece7f20394d560d33c6e7a77e4de2",
+  "extraction_performed": false,
+  "adoption_granted": false,
+  "scope": "Exact transitive report-artifact closure for all four positive/control/pressure/formal reports. Reproduce archive-relative paths, verify every size/hash, and retain original report bytes. Full archive/old histories remain separate evidence.",
+  "separate_small_audit_context_suggested": [
+    "EVIDENCE_MANIFEST.json",
+    "job.json",
+    "overlay-manifest.json",
+    "logs/retry003-0771be6e64ca-admission.json",
+    "logs/retry003-0771be6e64ca-history.json"
+  ]
+}

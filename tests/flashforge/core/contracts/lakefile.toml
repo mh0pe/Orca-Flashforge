@@ -1,0 +1,11 @@
+name = "flashforge-core-contracts"
+version = "0.1.0"
+defaultTargets = ["CoreContracts", "core-cache-oracle"]
+
+[[lean_lib]]
+name = "CoreContracts"
+roots = ["CoreContracts"]
+
+[[lean_exe]]
+name = "core-cache-oracle"
+root = "Oracle"

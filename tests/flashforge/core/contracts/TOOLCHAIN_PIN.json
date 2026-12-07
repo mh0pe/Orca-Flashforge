@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "turbo_lean_repository": "https://github.com/Th0rgal/turbo-lean.git",
+  "turbo_lean_commit": "cf2b536909b0c2ef1ee006dcea66e55e3e287d3a",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "lean_sys_commit": "077775ba387f1eeb2976cb8763b4633b8d5ce313",
+  "build_command": "cargo build --release --locked -j 4",
+  "reconstruction_status": "Pin recovered from retained tool output. Tools and proof results must be rebuilt and rerun."
+}
