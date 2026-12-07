@@ -1,0 +1,92 @@
+{
+  "native_admission": {
+    "name": "reference_conversion",
+    "directory": "/workspace/scratch/e178136fa916/orca-coverage-restored/reference-conversion-positive/build-v3",
+    "report_sha256": "535a1e2813faefb71d3981d7ac1e630ebac727b5bef9f4e234a43ec6978f5237",
+    "raw_artifact_count": 256,
+    "raw_gcov_files": 5,
+    "cases": 38,
+    "assertions": 99525,
+    "mutants_rejected": 2,
+    "current_fixture_changes": [],
+    "unresolved_fixture_bindings": [],
+    "platform": "linux",
+    "compiler_cohorts": [
+      {
+        "platform": "linux",
+        "gcc_version": "14.2.0",
+        "gcov_format": "2"
+      }
+    ],
+    "executed_binaries": [
+      {
+        "path": "reference-driver",
+        "sha256": "b0e584cbddc99ce5c7637005aa3c64ecc24319532c8ccbcdaef15808446617c1",
+        "recorded_path": "/content/orca-reference-coverage-20261207/conversion/build-v3/reference-driver"
+      }
+    ],
+    "status": "passed"
+  },
+  "status": "accepted_for_append_only_coverage_union",
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "original_top_level_reference_files_executed": 24,
+  "additional_mtl_files_executed": 10,
+  "derived_or_fault_cases": 4,
+  "complete_registered_cases": 38,
+  "assertions_independently_rechecked": 99525,
+  "retained_original_files_verified": 64,
+  "spider_outcomes": {
+    "original_layout": "expected rejection",
+    "filename_aliases_only": "expected rejection",
+    "filename_aliases_and_one_LF_copied_MTL": "successful import"
+  },
+  "spider_derivation": {
+    "original": "corpus/sources/assimp/test/models/OBJ/spider.mtl",
+    "original_sha256": "64f270152d0f7d70cd635e8f074f73f0d62f0432e05ead7a0a8a80290a61f1d3",
+    "derived": "derived/spider-portable-terminated-mtl/spider.mtl",
+    "derived_sha256": "8b9b238e056017606539cd0c1daac2834fc674b72618220ba30293124d277e68",
+    "original_bytes": 731,
+    "derived_bytes": 732,
+    "operation": "append exactly one LF byte to an unchanged copied MTL",
+    "original_bytes_modified": false,
+    "added_bytes_hex": "0a"
+  },
+  "alias_byte_equivalences_verified": 10,
+  "original_reference_bytes_modified": false,
+  "original_production_source_modified": false,
+  "obj_reservation_faults_verified": 2,
+  "glb_postparse_allocation_ordinals_verified": 52,
+  "production_mutants_rejected_by_exact_oracle_assertion": [
+    "obj-position-stride",
+    "glb-triangle-count"
+  ],
+  "graph_common_functions": 38,
+  "graph_mismatches": 0,
+  "changed_line_gain": 0,
+  "changed_branch_gain": 19,
+  "new_branch_denominator": 0,
+  "branch_gain_by_source": {
+    "src/slic3r/GUI/ConvertModel/CMLoadGlb.cpp": 17,
+    "src/slic3r/GUI/ConvertModel/CMLoadObj.cpp": 2
+  },
+  "ordinary_branch_gain": 2,
+  "exception_branch_gain": 17,
+  "limits": [
+    "Four original textured GLBs import successfully; five other GLBs are deliberately checked as frozen-loader compatibility rejections.",
+    "All 15 original OBJ references are parsed and compared; textured conversion rejection remains explicit until the separately recorded Spider derivation.",
+    "The broad public-import allocation diagnostic terminated after injected bad_alloc; no exact failing frame was captured and no vendor defect is established by that run.",
+    "Failed diagnostics, mutated-source profiles and control profiles receive zero positive coverage credit.",
+    "Known original sampler-wrap behavior is characterized, not repaired or claimed standards conformant."
+  ],
+  "schema_version": 1,
+  "review_role": "independent evidence admission audit",
+  "assessor_unchanged_sha256": "f7cf2f91901f5b762a4f61f6c399a7564817f0d612d3dfdf6594e16c21308ad5",
+  "scope_unchanged_sha256": "16d2b47185a5b0b1c8dc2a2a19e91945060693219d5fe0915b5ebe0d87170734",
+  "corpus_manifest_sha256": "8761cc87fb0bc7f6fcd877e43bd9cf81386f836b332d88b8cb031ba392dc46b0",
+  "graph_review_sha256": "78efe11417d4dc2baa01bd14cba2849acf34ce85c77cc3ce7364528ec3b1362a",
+  "audit_script_sha256": "d686fa1ee1bfce56a58578c9cd2b4412bb1ee2b01251039a89e732c91f468141",
+  "native_programs_reexecuted_by_this_review": false,
+  "historical_reports_rewritten": false,
+  "full_coverage_claimed": false,
+  "method": "Unchanged assessor validation, source-derived oracle recomputation against retained observations, exact control/derivation inspection and raw graph comparison against all 28 preserved historical runs."
+}

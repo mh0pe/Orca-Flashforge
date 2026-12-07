@@ -1,0 +1,65 @@
+{
+  "native_admission": {
+    "name": "reference_3mf",
+    "directory": "/workspace/scratch/e178136fa916/orca-reference-3mf-evidence/unpacked/reference_3mf",
+    "report_sha256": "868c50dfb8ea971d1f68c5d8d7574c09a772bc92883078f830cc9d03ccf3dfce",
+    "raw_artifact_count": 237,
+    "raw_gcov_files": 11,
+    "cases": 28,
+    "assertions": 328,
+    "mutants_rejected": 0,
+    "current_fixture_changes": [],
+    "unresolved_fixture_bindings": [],
+    "platform": "linux",
+    "compiler_cohorts": [
+      {
+        "platform": "linux",
+        "gcc_version": "13.3.0",
+        "gcov_format": "1"
+      }
+    ],
+    "executed_binaries": [
+      {
+        "path": "reference_3mf_tests",
+        "sha256": "8cc7c235bc689ce4f5289fc46166919d7b8b26454e5ab6d186693aa920c9f091",
+        "recorded_path": "/content/orca-reference-coverage-20261207/3mf/run-003/reference_3mf_tests"
+      }
+    ],
+    "status": "passed"
+  },
+  "status": "accepted_for_append_only_coverage_union",
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "independent_original_input_oracles_recomputed": 9,
+  "complete_registered_cases": 28,
+  "assertions": 328,
+  "outer_manifest_files_verified": 494,
+  "outer_manifest_sha256": "a44605c5977e2921997fd6fcd08326ff875ce250db642d6606fc8c814ec7e3e0",
+  "evidence_archive_sha256": "ed4ca42c037619251068772f28c8011987dbe8209ff0c9928cc893ec80404153",
+  "evidence_archive_bytes": 107337877,
+  "controls_report_sha256": "0737df240582ebd5110b9425a12c4405236e3901307e90d94549e8d635b2a82b",
+  "exact_oracle_sensitivity_controls": 3,
+  "production_mutants": 0,
+  "verified_inherited_payload_identities": 224,
+  "inherited_core_archive_sha256": "03fe584f5d725e5f38ec9bd6c9ac4fff530011342ee1d994e4617b15c2297b4e",
+  "graph_common_functions": 1842,
+  "graph_mismatches": 0,
+  "changed_line_gain": 0,
+  "changed_branch_gain": 0,
+  "scope_note": "Standard/project importer integration and emitted function execution; the six bbs_3mf.cpp changed lines are comments.",
+  "limits": [
+    "Material examples verify geometry/import paths, not vertex-color or texture preservation/rendering.",
+    "Prior failed runs, assertion-control counters and transport replay receive no native positive coverage credit.",
+    "Seven late attribution sidecars are bound by the outer export manifest without rewriting the positive report."
+  ],
+  "schema_version": 1,
+  "review_role": "independent evidence admission audit",
+  "assessor_unchanged_sha256": "f7cf2f91901f5b762a4f61f6c399a7564817f0d612d3dfdf6594e16c21308ad5",
+  "scope_unchanged_sha256": "16d2b47185a5b0b1c8dc2a2a19e91945060693219d5fe0915b5ebe0d87170734",
+  "corpus_manifest_sha256": "8761cc87fb0bc7f6fcd877e43bd9cf81386f836b332d88b8cb031ba392dc46b0",
+  "graph_review_sha256": "2bfca3597d18be14933dab727c4170a4ed56c7539a9a2e545116e6dd0e0b16ab",
+  "audit_script_sha256": "d686fa1ee1bfce56a58578c9cd2b4412bb1ee2b01251039a89e732c91f468141",
+  "native_programs_reexecuted_by_this_review": false,
+  "historical_reports_rewritten": false,
+  "full_coverage_claimed": false,
+  "method": "Unchanged assessor validation, source-derived oracle recomputation against retained observations, exact control/derivation inspection and raw graph comparison against all 28 preserved historical runs."
+}

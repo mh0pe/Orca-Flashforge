@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "source_assessment": "/workspace/scratch/e178136fa916/orca-coverage-reference/tests/flashforge/coverage-assessment.json",
+  "source_sha256": "729f8b4818c7e3882f936fa24f0ceab0ba28b049d464c6f8b48117616e778683",
+  "restored_assessment": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/baseline28-assessment.json",
+  "restored_sha256": "17270239ea8175e8d4079eb96882c544bd594f3d4abc0389acf3aa8ebfcea32a",
+  "same_after_only_explicit_evidence_path_relocation": true,
+  "accepted_runs": 28,
+  "validated_formal_reports": 4,
+  "invalid_evidence": [],
+  "path_relocation_count": 32,
+  "unexpected_differences": [],
+  "path_relocations": [
+    {
+      "path": "$/runs/0/directory",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-network",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-network"
+    },
+    {
+      "path": "$/runs/1/directory",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-native",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-native"
+    },
+    {
+      "path": "$/runs/2/directory",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-multicom",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-multicom"
+    },
+    {
+      "path": "$/runs/3/directory",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final"
+    },
+    {
+      "path": "$/runs/4/directory",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final"
+    },
+    {
+      "path": "$/runs/5/directory",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final"
+    },
+    {
+      "path": "$/runs/6/directory",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/communication-helper-final",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/communication-helper-final"
+    },
+    {
+      "path": "$/runs/7/directory",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-manager-recovered",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-manager-recovered"
+    },
+    {
+      "path": "$/runs/8/directory",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered"
+    },
+    {
+      "path": "$/runs/9/directory",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/download-tool-final",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/download-tool-final"
+    },
+    {
+      "path": "$/runs/10/directory",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-final",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-final"
+    },
+    {
+      "path": "$/runs/11/directory",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/nanosvg-final",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/nanosvg-final"
+    },
+    {
+      "path": "$/runs/12/directory",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-localization-recovered",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-localization-recovered"
+    },
+    {
+      "path": "$/runs/13/directory",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/translation-conversion-final",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/translation-conversion-final"
+    },
+    {
+      "path": "$/runs/14/directory",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-protocol-platform-final",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-protocol-platform-final"
+    },
+    {
+      "path": "$/runs/15/directory",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/device-data-colab-final",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/device-data-colab-final"
+    },
+    {
+      "path": "$/runs/16/directory",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/login-controls-colab-final",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/login-controls-colab-final"
+    },
+    {
+      "path": "$/runs/17/directory",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/toggle-controls-colab-final",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/toggle-controls-colab-final"
+    },
+    {
+      "path": "$/runs/18/directory",
+      "before": "/tmp/orca-e178-historical/orca-coverage-evidence/core003/Orca-Flashforge/build/colab-core",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/orca-coverage-evidence/core003/Orca-Flashforge/build/colab-core"
+    },
+    {
+      "path": "$/runs/19/directory",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/button-controls-colab-final",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/button-controls-colab-final"
+    },
+    {
+      "path": "$/runs/20/directory",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/choice-controls-colab-final",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/choice-controls-colab-final"
+    },
+    {
+      "path": "$/runs/21/directory",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/progress-controls-colab-final",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/progress-controls-colab-final"
+    },
+    {
+      "path": "$/runs/22/directory",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/ffutils-colab-final",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/ffutils-colab-final"
+    },
+    {
+      "path": "$/runs/23/directory",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/scroll-controls-colab-final",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/scroll-controls-colab-final"
+    },
+    {
+      "path": "$/runs/24/directory",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/ffutils-alloc-colab-final",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/ffutils-alloc-colab-final"
+    },
+    {
+      "path": "$/runs/25/directory",
+      "before": "/tmp/orca-e178-new-evidence/static_box-001",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/static_box001"
+    },
+    {
+      "path": "$/runs/26/directory",
+      "before": "/tmp/orca-multicom-manager-e178-evidence/attempt002",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/multicom002/attempt002"
+    },
+    {
+      "path": "$/runs/27/directory",
+      "before": "/tmp/orca-device-filter-e178-evidence-005/native",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/device_filter005/native"
+    },
+    {
+      "path": "$/formal/validated_native_comparisons/0/path",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-protocol-platform-final/RESULT.json",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-protocol-platform-final/RESULT.json"
+    },
+    {
+      "path": "$/formal/validated_native_comparisons/1/path",
+      "before": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-formal-final/RESULT.json",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-formal-final/RESULT.json"
+    },
+    {
+      "path": "$/formal/validated_native_comparisons/2/path",
+      "before": "/tmp/orca-e178-historical/orca-coverage-evidence/core003/Orca-Flashforge/build/colab-core-contracts/RESULT.json",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/orca-coverage-evidence/core003/Orca-Flashforge/build/colab-core-contracts/RESULT.json"
+    },
+    {
+      "path": "$/formal/validated_native_comparisons/3/path",
+      "before": "/tmp/orca-device-filter-e178-evidence-005/formal/RESULT.json",
+      "after": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/device_filter005/formal/RESULT.json"
+    }
+  ],
+  "native_aggregate_identical": true,
+  "script_aggregate_identical": true,
+  "blocking_reasons_identical": true
+}

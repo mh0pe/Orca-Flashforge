@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "before": {
+    "accepted_native_python_reports": 28,
+    "measured_native_candidates": 77,
+    "total_native_candidates": 264,
+    "changed_native_lines": {
+      "covered": 6354,
+      "total": 7022,
+      "missing": 668
+    },
+    "changed_native_branches": {
+      "covered": 5692,
+      "total": 10071,
+      "missing": 4379
+    },
+    "emitted_native_functions": {
+      "executed": 795,
+      "total": 887
+    },
+    "whole_source_line_percent": null,
+    "whole_source_branch_percent": null,
+    "eligible_for_rebase": false,
+    "invalid_evidence": []
+  },
+  "after": {
+    "accepted_native_python_reports": 30,
+    "measured_native_candidates": 77,
+    "total_native_candidates": 264,
+    "changed_native_lines": {
+      "covered": 6354,
+      "total": 7022,
+      "missing": 668
+    },
+    "changed_native_branches": {
+      "covered": 5711,
+      "total": 10071,
+      "missing": 4360
+    },
+    "emitted_native_functions": {
+      "executed": 797,
+      "total": 887
+    },
+    "whole_source_line_percent": null,
+    "whole_source_branch_percent": null,
+    "eligible_for_rebase": false,
+    "invalid_evidence": []
+  },
+  "changed_file_measurements": [
+    {
+      "path": "src/libslic3r/Format/bbs_3mf.cpp",
+      "changes": {
+        "executed_functions": {
+          "before": 0,
+          "after": 2
+        }
+      }
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/CMLoadGlb.cpp",
+      "changes": {
+        "covered_changed_branches": {
+          "before": 581,
+          "after": 598
+        }
+      }
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/CMLoadObj.cpp",
+      "changes": {
+        "covered_changed_branches": {
+          "before": 286,
+          "after": 288
+        }
+      }
+    }
+  ],
+  "assessment_sha256": "933ef160aab7e089506ade8b9a1bb03d9ee844697fa8e75a7cffcec7458976a8",
+  "assessor_unchanged": true
+}

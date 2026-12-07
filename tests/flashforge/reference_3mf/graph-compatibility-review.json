@@ -1,0 +1,1123 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "purpose": "Independent compatibility audit for same-compiler-cohort branch unions; does not rewrite raw profiles or the assessor",
+  "old_report": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/baseline28-invocation.json",
+  "old_report_sha256": "385c165c11e8a4369c8d852515db426b1c55e7fdc754a6d0b47bd5fd8b1de497",
+  "historical_reports": [
+    {
+      "name": "network",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-network/results.json",
+      "sha256": "676b0381b55ca8ada876fcb37b27c4a00753156192f7b6334a0efba996cc5102"
+    },
+    {
+      "name": "native",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-native/results.json",
+      "sha256": "bc7990aadc6b33dc71bbee388e4be887ec22d5d3d04faf9bec8b6a989fcf0f4d"
+    },
+    {
+      "name": "multicom",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-multicom/results.json",
+      "sha256": "4dc8d26f906cd95672b4212bdbdd146ce0c194a9025f3fd1339b940514917025"
+    },
+    {
+      "name": "commands",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final/results.json",
+      "sha256": "1873e1317e971234f09e5c09d6548e1d8bd54d0c0863fe0e32935f687df913e0"
+    },
+    {
+      "name": "connection",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final/results.json",
+      "sha256": "4cc000f555852d9eac1dd846717e6363da39110b33408620c07b2fb453dcc2a1"
+    },
+    {
+      "name": "wan_connection",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final/results.json",
+      "sha256": "db7a4b63d02aa831ee28268fc3e72f87836ec110026d6be735cecd03360df1a3"
+    },
+    {
+      "name": "communication_helper",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/communication-helper-final/results.json",
+      "sha256": "d6235795a7a8629167c9256e28e65e3d4dfeb306b689453026b019d0fff4f0c8"
+    },
+    {
+      "name": "token_manager",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-manager-recovered/results.json",
+      "sha256": "64fce3f25162f99c385f81e453e84925a3a3d4cfdefd69dfb3aadd2d559d62d5"
+    },
+    {
+      "name": "wan_workers",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered/results.json",
+      "sha256": "b2aaf0c2df855bb092b0d4f700497c87a59488a487a80cc52cf267c5a5621d27"
+    },
+    {
+      "name": "download_tool",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/download-tool-final/results.json",
+      "sha256": "7e0575f3578ab5e14b9c046fcf16a4a63446cb9f751f1d6027abdca688087f3f"
+    },
+    {
+      "name": "conversion",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-final/results.json",
+      "sha256": "8f6efb4772c5621499dc06e493fb2afa0b5117d1f23e8d4f870821263d71fd42"
+    },
+    {
+      "name": "nanosvg",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/nanosvg-final/results.json",
+      "sha256": "0ae3c64efcfd50127fda28f5d35eca114792fa43b7d725c1c226e84cf126faca"
+    },
+    {
+      "name": "localization",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-localization-recovered/results.json",
+      "sha256": "42d962fff55b700db469ec84cd20c70469b9689046d566e6db1f72206c7d1904"
+    },
+    {
+      "name": "translation_conversion",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/translation-conversion-final/results.json",
+      "sha256": "a4c61006cea32692f2d22eb389dfa66f989662c06296a5d17cec9efba7fc992c"
+    },
+    {
+      "name": "protocol",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-protocol-platform-final/RESULT.json",
+      "sha256": "dfbb21914ca7f8c5e878211411266a13f055680afe8bfe52b18a4077aaa9dd2d"
+    },
+    {
+      "name": "device_data",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/device-data-colab-final/results.json",
+      "sha256": "5dc511a2cd7e3a7360ff01d83b6e93022ae390d7c4ac222eae88f2fb7ed86e55"
+    },
+    {
+      "name": "login_controls",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/login-controls-colab-final/results.json",
+      "sha256": "f30c2566b9284c25ef6f53374a4ad0453ef2e1a2402ec230ad323aa4b399b96f"
+    },
+    {
+      "name": "toggle_controls",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/toggle-controls-colab-final/results.json",
+      "sha256": "8f2e4241529dfe56e2b6657e6cd432818273bd16e9959b6e06391031f20e7857"
+    },
+    {
+      "name": "core",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/orca-coverage-evidence/core003/Orca-Flashforge/build/colab-core/RESULT.json",
+      "sha256": "193f7489e560ed915a60314bf7861b45fcb2aae567cf1557a33750bba96a145f"
+    },
+    {
+      "name": "button_controls",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/button-controls-colab-final/results.json",
+      "sha256": "07effff68de8ec0c45de9c274ab5ad624e7c8bdfcbb63c4bade545f19bb58ad8"
+    },
+    {
+      "name": "choice_controls",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/choice-controls-colab-final/results.json",
+      "sha256": "8ac241857fa966509e146e2fea1312516fea6a2f8dda611f9773bd39285e011a"
+    },
+    {
+      "name": "progress_controls",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/progress-controls-colab-final/results.json",
+      "sha256": "b2a5f739907be46f18cc56fcba33864e4576382a75c2529bad08b29467965bad"
+    },
+    {
+      "name": "ffutils",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/ffutils-colab-final/results.json",
+      "sha256": "65d9a8cc2ee9fd3b399ccf3135dfea07e028f6753b932ae51a294c993107268d"
+    },
+    {
+      "name": "scroll_controls",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/scroll-controls-colab-final/results.json",
+      "sha256": "d7d5fd5f1e7680d06b78684003ccfa045c67de5eddde5f4f0a7835a63037b172"
+    },
+    {
+      "name": "ffutils_alloc",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/inputs025/payload/workspace/scratch/2643395b34b0/Orca-Flashforge/build/ffutils-alloc-colab-final/results.json",
+      "sha256": "d83c6b96ab4be6a2a6048982954d3afac4de32584a81f55504dd5e2cea304fa2"
+    },
+    {
+      "name": "static_box",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/static_box001/results.json",
+      "sha256": "45a857073c065082858632530f0f0c5ff33461d91fa8981046d2af5771fed02a"
+    },
+    {
+      "name": "multicom_manager",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/multicom002/attempt002/results.json",
+      "sha256": "908b7d0b2394b264b35dc38b304389a15419ca716b4cda0142d1410cb9ba0dd5"
+    },
+    {
+      "name": "device_filter",
+      "path": "/workspace/scratch/e178136fa916/orca-coverage-restored/history025/device_filter005/native/results.json",
+      "sha256": "c9ea8795e4920394c74484af474ba09c5b245967eea85cc7d1f58822ca67568b"
+    }
+  ],
+  "new_report": "/workspace/scratch/e178136fa916/orca-reference-3mf-evidence/unpacked/reference_3mf/RESULT.json",
+  "new_report_sha256": "868c50dfb8ea971d1f68c5d8d7574c09a772bc92883078f830cc9d03ccf3dfce",
+  "source_hash_disagreements": [],
+  "old_raw_profiles": [
+    {
+      "path": "FlashNetworkIntfc.gcov.json.gz",
+      "sha256": "732e28e922763c125b27f35586675df23cee73839c7b09f2b2749853ab1532b0",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-network/FlashNetworkIntfc.o"
+    },
+    {
+      "path": "MultiComEvent.gcov.json.gz",
+      "sha256": "8eb11399fd29fc0ae4ebf0afda56375680064d4f1ba7b6c48042c4fbc67a9026",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-native/MultiComEvent.o"
+    },
+    {
+      "path": "ComCommand.gcov.json.gz",
+      "sha256": "ab1b67ba007159739c352f3bb91bd0dc918cb490baf2d24ea73fbe64f1a1a7bb",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-native/ComCommand.o"
+    },
+    {
+      "path": "ComCommandQue.gcov.json.gz",
+      "sha256": "a743772566c3d76b5658410cb7bab1bb09db56bfae710aac55e6686088ab6047",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-native/ComCommandQue.o"
+    },
+    {
+      "path": "WaitEvent.gcov.json.gz",
+      "sha256": "4d7261ea6273622b17d2efa0ad678d4fbc6341035ce5bda0e71b5567a9043942",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-native/WaitEvent.o"
+    },
+    {
+      "path": "ComThreadPool.gcov.json.gz",
+      "sha256": "3cb36ca83e2d803de0bca2b7ef4263f2010daf58ba7986f3818cdb11a2d5793e",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-native/ComThreadPool.o"
+    },
+    {
+      "path": "test_events.gcov.json.gz",
+      "sha256": "7a4cba28d7635cc901fdd90ea98187b79535b5ef472f529f56b37ffaf75a3fb5",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-native/test_events.o"
+    },
+    {
+      "path": "test_native.gcov.json.gz",
+      "sha256": "90dda384e8327729781c0288504a7fcf89c89275d110216eaaaf9b11a6db0f4c",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-native/test_native.o"
+    },
+    {
+      "path": "MultiComUtils.gcov.json.gz",
+      "sha256": "703110dbd47ce25507faabecd53583f2076031560c7ede93077e1bfcfa3bf7bf",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-multicom/MultiComUtils.o"
+    },
+    {
+      "path": "ComCommand.gcov.json.gz",
+      "sha256": "9933dd7c70288fc94c64aae0417b503236cc6fb3dee80afede02432d4b95d4e9",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final/ComCommand.o"
+    },
+    {
+      "path": "test_commands.gcov.json.gz",
+      "sha256": "5460e816f4802839c646279fb4e8e9875adc06382b560db2cd6c66870da31a3a",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final/test_commands.o"
+    },
+    {
+      "path": "ComCommandQue.gcov.json.gz",
+      "sha256": "37a3ee036803045616fb46da2db8a17f800bb558bc467cb794c182a1ec90afe0",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final/ComCommandQue.o"
+    },
+    {
+      "path": "ComConnection.gcov.json.gz",
+      "sha256": "8d9df2f35ae4e9b9d872a46434f7a7a90bb6586b5d051fa755ccd2e650ad5458",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final/ComConnection.o"
+    },
+    {
+      "path": "test_connection.gcov.json.gz",
+      "sha256": "18372df7244690e26fe89d83ccaa849a2d803a20f68d78e73d68f70395497c92",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final/test_connection.o"
+    },
+    {
+      "path": "ComWanConn.gcov.json.gz",
+      "sha256": "c2730f7716f619cee91ad3d1c0a77b611553ccd5cbcba505c0abefd8ff672c16",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final/ComWanConn.o"
+    },
+    {
+      "path": "MultiComHelper.gcov.json.gz",
+      "sha256": "5d7d0756f8300638f9cf47936b54c1e8491d155378126592b20a6051e82b9edb",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/communication-helper-final/MultiComHelper.o"
+    },
+    {
+      "path": "WanDevTokenMgr.gcov.json.gz",
+      "sha256": "e8ef0f6ecffd74e824a4a50a0ea2b1739b44af958b9263a56d0716c8aa0cab63",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-manager-recovered/WanDevTokenMgr.o"
+    },
+    {
+      "path": "WanDevSendGcodeThd.gcov.json.gz",
+      "sha256": "93b51783660ebfa75d24f91950469e308bce5e8e42bcef00019719e8922df444",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered/WanDevSendGcodeThd.o"
+    },
+    {
+      "path": "WanDevMaintainThd.gcov.json.gz",
+      "sha256": "818149763ebb67e6f3bd567d7893010c513a3c4e4bddb9121e5ec60655db21ad",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered/WanDevMaintainThd.o"
+    },
+    {
+      "path": "FFDownloadTool.gcov.json.gz",
+      "sha256": "d24c52fad6ceae6fd2b743964a60a7e942ab10f79fd86ad0fcc4aa730a833e38",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/download-tool-final/FFDownloadTool.o"
+    },
+    {
+      "path": "SampleColorData.gcov.json.gz",
+      "sha256": "e386988fdb556145c50d63aab218207b3c59ecde0ee13451f995af165f8a8e98",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-final/SampleColorData.o"
+    },
+    {
+      "path": "CMSaveObj.gcov.json.gz",
+      "sha256": "82c2ff4ec89509c9c456f28cf43215bbcc0cbd6dceadc6d1e915abca10641d94",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-final/CMSaveObj.o"
+    },
+    {
+      "path": "CMLoadObj.gcov.json.gz",
+      "sha256": "b2de19bc5b29133cc4cc1459d7a5fd11cbf615d8d7cc761dc7de4d4ed3965c6d",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-final/CMLoadObj.o"
+    },
+    {
+      "path": "ConvertModelUtils.gcov.json.gz",
+      "sha256": "bddc9525de3b4a38d509ac1df4936e9ba6e3cd7f09ec363b9ee93c50d2d7787d",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-final/ConvertModelUtils.o"
+    },
+    {
+      "path": "MakeOutData.gcov.json.gz",
+      "sha256": "02111dfe142155ab12786b874e09dfa3238c18e0b5972831e0474af60fb8f528",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-final/MakeOutData.o"
+    },
+    {
+      "path": "CMLoadGlb.gcov.json.gz",
+      "sha256": "7571089be775c81f4b50bebd0dd20dc3fc46cd9e45273820577b9752eb4bd948",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-final/CMLoadGlb.o"
+    },
+    {
+      "path": "LocalesUtils.gcov.json.gz",
+      "sha256": "21c74968710f64dae13e975128b6c4e3a8ccf3600fc7ea2641f9dfde74715e06",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-final/LocalesUtils.o"
+    },
+    {
+      "path": "KMeansCluster.gcov.json.gz",
+      "sha256": "e85429de415a8c14a067d59a68adab5671e1dcf53f4c55c6f5a1218a254f6238",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-final/KMeansCluster.o"
+    },
+    {
+      "path": "MeshSubdivide.gcov.json.gz",
+      "sha256": "37dca084c373abbef80265874ab52f68b561cc3d0f446f4c72f5c0012bbd9bc2",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-final/MeshSubdivide.o"
+    },
+    {
+      "path": "ConvertModelProc.gcov.json.gz",
+      "sha256": "1684b96185aea9c6f713a880e8e152b251be53a281186cc17f60062ccd352754",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-final/ConvertModelProc.o"
+    },
+    {
+      "path": "MeshSubdivideBase.gcov.json.gz",
+      "sha256": "aaabbb7825915372313daa1850d47365771097276221fdd93bf432b1e77cc40f",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-final/MeshSubdivideBase.o"
+    },
+    {
+      "path": "ConvertModel.gcov.json.gz",
+      "sha256": "cb3d7cb265dcad9807b7026542a455fec7a378bded359a98203962fbb7c806d3",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-final/ConvertModel.o"
+    },
+    {
+      "path": "objparser.gcov.json.gz",
+      "sha256": "3c751992a0086f5a24993914886d31e7d24eaf9ebfe74bdd3dc96adf0620bde5",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-final/objparser.o"
+    },
+    {
+      "path": "Vertex2FaceColor.gcov.json.gz",
+      "sha256": "02a6cc368a184612c5d44ff7fa873c154d1daf3094ecbd2e6c04899c68b8e8ed",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-final/Vertex2FaceColor.o"
+    },
+    {
+      "path": "RemoveSmallPatches.gcov.json.gz",
+      "sha256": "c9f2ec96e9e77efd0010032e5986a9bf96de714a3d75fc1fc2c21d1ea10ab6b1",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-final/RemoveSmallPatches.o"
+    },
+    {
+      "path": "TextureSample.gcov.json.gz",
+      "sha256": "2e1b96fd0a811d7737875b542ef56e1ad794773635326e269a939ca3fc2820cb",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-final/TextureSample.o"
+    },
+    {
+      "path": "test_nanosvg.gcov.json.gz",
+      "sha256": "e4c5d02c1ce1acd7b59fece2d7cd9bff93a7399771a07cf25749f435622578c7",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/nanosvg-final/test_nanosvg.o"
+    },
+    {
+      "path": "MultiComUtils.gcov.json.gz",
+      "sha256": "89565f09848d04a83d1ea5689060d00ea0c0f0ac5d605691c0705d12d019f70e",
+      "cohort": [
+        "linux",
+        "14.2.0",
+        "2"
+      ],
+      "data_file": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-protocol-platform-final/MultiComUtils.o"
+    },
+    {
+      "path": "DeviceData.gcov.json.gz",
+      "sha256": "4b7655b6be5915cdf9a9cdabda8e8e00a31a42c1f4d4adbc88cb2617ed995446",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-b4e80e93539c4104a86a7aadeaf985ff/Orca-Flashforge/build/colab-device_data/DeviceData.o"
+    },
+    {
+      "path": "test_device_data.gcov.json.gz",
+      "sha256": "32bd28f46d4f8caf9a6ba3aa71470aca193ef037f44187bc1ea946aa1d2043ac",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-b4e80e93539c4104a86a7aadeaf985ff/Orca-Flashforge/build/colab-device_data/test_device_data.o"
+    },
+    {
+      "path": "PasswordCtrl.gcov.json.gz",
+      "sha256": "678305a40aa0b445a4fd5de748456dfc2bfca64f00de8cd318feb81518043ab4",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-53d47de0e8e445e490e250c062c1eaa0/Orca-Flashforge/build/colab-login_controls/PasswordCtrl.o"
+    },
+    {
+      "path": "UserNameCtrl.gcov.json.gz",
+      "sha256": "136cd1e11bbb793dacdc8594eca3a2b951bb25592195123bad9121594b4d991d",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-53d47de0e8e445e490e250c062c1eaa0/Orca-Flashforge/build/colab-login_controls/UserNameCtrl.o"
+    },
+    {
+      "path": "VerifyCodeCtrl.gcov.json.gz",
+      "sha256": "49aa1e490d9af62ac76cb8907170191c431a15bd06387beba24c99f224738320",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-53d47de0e8e445e490e250c062c1eaa0/Orca-Flashforge/build/colab-login_controls/VerifyCodeCtrl.o"
+    },
+    {
+      "path": "test_login_controls.gcov.json.gz",
+      "sha256": "e5e51927df62f6ecb698620e0ffb67bc11b58e52357d4505b809d85c5a9dd92a",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-53d47de0e8e445e490e250c062c1eaa0/Orca-Flashforge/build/colab-login_controls/test_login_controls.o"
+    },
+    {
+      "path": "FFToggleButton.gcov.json.gz",
+      "sha256": "aaca4c76278008ae1db842096d5651478a591ff0f06adb066f84e491c9e1eee4",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-6e3ee90c294f44b3909131780eb76791/Orca-Flashforge/build/colab-toggle_controls/FFToggleButton.o"
+    },
+    {
+      "path": "test_toggle_controls.gcov.json.gz",
+      "sha256": "2f100584f9cc2e7b5a278fad4b03e03c600b509ff744d465ce2f3f60d38c9388",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-6e3ee90c294f44b3909131780eb76791/Orca-Flashforge/build/colab-toggle_controls/test_toggle_controls.o"
+    },
+    {
+      "path": "raw-gcov/tu-000/AppConfig.cpp.gcov.json.gz",
+      "sha256": "3ede336b0412c24e504102899b676683c59c0197b017873c1953ac1bfb5e2f47",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/AppConfig.cpp.gcno"
+    },
+    {
+      "path": "raw-gcov/tu-001/Config.cpp.gcov.json.gz",
+      "sha256": "24b73fe09fe7bd0a56f7305afe7e0883323c5777898fe9ab97528eea081c90f5",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Config.cpp.gcno"
+    },
+    {
+      "path": "raw-gcov/tu-002/bbs_3mf.cpp.gcov.json.gz",
+      "sha256": "b396cdb192e94fa261c85c01360ab3cc8edc0f5593277cd8d5c36cbc72cd7199",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Format/bbs_3mf.cpp.gcno"
+    },
+    {
+      "path": "raw-gcov/tu-003/GCode.cpp.gcov.json.gz",
+      "sha256": "866832cbd6ee99a0429a48d22f95ac0ae59c6c6b81f19e05056d10b4ed36bee1",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode.cpp.gcno"
+    },
+    {
+      "path": "raw-gcov/tu-004/GCodeProcessor.cpp.gcov.json.gz",
+      "sha256": "39d705e123b7acc9c9200b9c03d0fd7aafa590fbaa6547c73b6550a624f2542c",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/GCodeProcessor.cpp.gcno"
+    },
+    {
+      "path": "raw-gcov/tu-005/PressureEqualizer.cpp.gcov.json.gz",
+      "sha256": "88985782f49834a07d316e3c8819fefdae62f9730b1ca270995f38f5c55ad051",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/GCode/PressureEqualizer.cpp.gcno"
+    },
+    {
+      "path": "raw-gcov/tu-006/Model.cpp.gcov.json.gz",
+      "sha256": "f341e1108ffa11becfafab92b95338e2f0324e9b526ccbf196c14df7eeca570b",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/Model.cpp.gcno"
+    },
+    {
+      "path": "raw-gcov/tu-007/PlaceholderParser.cpp.gcov.json.gz",
+      "sha256": "2a9fe31b18be1588f380fecec87b17440ca47135147cfacbd44818a7c47f3a48",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PlaceholderParser.cpp.gcno"
+    },
+    {
+      "path": "raw-gcov/tu-008/PresetBundle.cpp.gcov.json.gz",
+      "sha256": "6683f8e15a4568825d803a30c32cfe80b9b3bce30d79cdb8a89c4bffdefbe1aa",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PresetBundle.cpp.gcno"
+    },
+    {
+      "path": "raw-gcov/tu-009/PrintBase.cpp.gcov.json.gz",
+      "sha256": "92ef6cd5f5e2f7f99f274336ac323deb9f33ee28dd52b8435400b22a970886a5",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PrintBase.cpp.gcno"
+    },
+    {
+      "path": "raw-gcov/tu-010/PrintObject.cpp.gcov.json.gz",
+      "sha256": "2c5cf24df1a822446d9da860850a8968e5bc359c88588af9e9745ba2cc5b5fd7",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/PrintObject.cpp.gcno"
+    },
+    {
+      "path": "raw-gcov/tu-011/utils.cpp.gcov.json.gz",
+      "sha256": "fdd0ce97a069bfda173661553bc94453d752f68cfd884b5d60d42bfcc87fc6f6",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r.dir/utils.cpp.gcno"
+    },
+    {
+      "path": "raw-gcov/tu-012/MeshBoolean.cpp.gcov.json.gz",
+      "sha256": "9295e86cf5a95ada8baaf81687b41ad919197c3dd1831a85422f38ae480af0f2",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-full-core/src/libslic3r/CMakeFiles/libslic3r_cgal.dir/MeshBoolean.cpp.gcno"
+    },
+    {
+      "path": "raw-gcov/tu-013/test_core.gcov.json.gz",
+      "sha256": "c5d4881453a1935d0f44a3f44d6673baf026b48376bb7345873b176cff59449e",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-core/selected-profiles/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca/Orca-Flashforge/build/colab-core/test_core.gcno"
+    },
+    {
+      "path": "FFButton.gcov.json.gz",
+      "sha256": "c94e65e3552521c90a92f5660569c9261284ba2a2468d076b10ca803a89c52e0",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-d54889e3485e4dc0a2322bc9347ff09e/Orca-Flashforge/build/colab-button_controls/FFButton.o"
+    },
+    {
+      "path": "test_button_controls.gcov.json.gz",
+      "sha256": "21deefb3c7a3d24aa8cadfebac039f31f081002e507a649aa2dbf0d25e5d11a3",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-d54889e3485e4dc0a2322bc9347ff09e/Orca-Flashforge/build/colab-button_controls/test_button_controls.o"
+    },
+    {
+      "path": "FFCheckBox.gcov.json.gz",
+      "sha256": "7870227d2e44f90da39a5c0b8904beee748ce1a46c58eff109b469253089fd18",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-9fe19c107f8c469ea0c4c081d581b294/Orca-Flashforge/build/colab-choice_controls/FFCheckBox.o"
+    },
+    {
+      "path": "RadioBox.gcov.json.gz",
+      "sha256": "9b83103eb121480475e9357d050155e30a176813eb9b08f92cf3aa746ab3fb24",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-9fe19c107f8c469ea0c4c081d581b294/Orca-Flashforge/build/colab-choice_controls/RadioBox.o"
+    },
+    {
+      "path": "test_choice_controls.gcov.json.gz",
+      "sha256": "06ae92c42d212027e03094ab0fef696751a36ac044323412cb7d3ee59ce2dd93",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-9fe19c107f8c469ea0c4c081d581b294/Orca-Flashforge/build/colab-choice_controls/test_choice_controls.o"
+    },
+    {
+      "path": "ProgressBar.gcov.json.gz",
+      "sha256": "457ce50773ac7d9ebb3c612480246e2a9591036988cbadb14f5cd506a659e1e6",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-01a6ef0cdd9d40279dac190b105bb2f3/Orca-Flashforge/build/colab-progress_controls/ProgressBar.o"
+    },
+    {
+      "path": "test_progress_controls.gcov.json.gz",
+      "sha256": "e14f0f4e74f9aa49266e2dd5b8d2e8cd13014d8aa3aee4fba82bdc8f6e53bd0a",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-01a6ef0cdd9d40279dac190b105bb2f3/Orca-Flashforge/build/colab-progress_controls/test_progress_controls.o"
+    },
+    {
+      "path": "FFUtils.gcov.json.gz",
+      "sha256": "f2877f0f756d364be98e41a7a96354b390e4222f4f169d0f5095446a507fb83e",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-47ba1695f6ac4fbbbe10059fb80e4ff6/Orca-Flashforge/build/colab-ffutils/FFUtils.o"
+    },
+    {
+      "path": "test_ffutils.gcov.json.gz",
+      "sha256": "f63cf2e956d91861966f7fb8fb9a5fbbfa324afb936af395aa74115abd993f76",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-47ba1695f6ac4fbbbe10059fb80e4ff6/Orca-Flashforge/build/colab-ffutils/test_ffutils.o"
+    },
+    {
+      "path": "FFButton.gcov.json.gz",
+      "sha256": "aa3a4916cf96d8566bd51b7af7d4bef2c052e01d7ad6d8473f20fa446418dbc0",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-ad707a7e925343c895c649af0bb8ad59/Orca-Flashforge/build/colab-scroll_controls/FFButton.o"
+    },
+    {
+      "path": "FFScrollButton.gcov.json.gz",
+      "sha256": "c3e23b320bd939a34305f75ae3582e81cccc2fafbb953258f9ab662d47aaef56",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-ad707a7e925343c895c649af0bb8ad59/Orca-Flashforge/build/colab-scroll_controls/FFScrollButton.o"
+    },
+    {
+      "path": "test_scroll_controls.gcov.json.gz",
+      "sha256": "b394a444c678ce44c64fd4b6c2c60ab92305ad81c1fb7a0523f49a6b33fff520",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-coverage-ad707a7e925343c895c649af0bb8ad59/Orca-Flashforge/build/colab-scroll_controls/test_scroll_controls.o"
+    },
+    {
+      "path": "FFUtils.gcov.json.gz",
+      "sha256": "fb0f1b7c36d8a940fc4b532ab3c06434fae082ae78027758213cdb7102072c19",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-fftext-connector-b72e5eb5b5a0/extensions-001/ffutils-alloc-001/Orca-Flashforge/build/colab-ffutils_alloc/FFUtils.o"
+    },
+    {
+      "path": "test_ffutils_alloc.gcov.json.gz",
+      "sha256": "58ffa115d4a2a5ed0f4f8130b0def07e723ad35de7c86f33456230583f0f17b4",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-fftext-connector-b72e5eb5b5a0/extensions-001/ffutils-alloc-001/Orca-Flashforge/build/colab-ffutils_alloc/test_ffutils_alloc.o"
+    },
+    {
+      "path": "StateColor.gcov.json.gz",
+      "sha256": "089e505c9482110ee4b1c66d85d62d9ff973bcd5afc5ebcdfcc65ccd03cdde4c",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-flashforge-e178/static_box-001/StateColor.o"
+    },
+    {
+      "path": "StateHandler.gcov.json.gz",
+      "sha256": "c7341c3c7b2561ff40011490781c0d0428f45b79e8cb40c27060268773ba6e90",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-flashforge-e178/static_box-001/StateHandler.o"
+    },
+    {
+      "path": "StaticBox.gcov.json.gz",
+      "sha256": "1167f203179d3f9f9721c7caa6c283e7ab0c51ea1bb841a9fbb85d5bc6ac3fcd",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-flashforge-e178/static_box-001/StaticBox.o"
+    },
+    {
+      "path": "test_static_box.gcov.json.gz",
+      "sha256": "cc59dda6e968ea6cf51f4506bdd346d193e9af74565acc652050611b11031506",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-flashforge-e178/static_box-001/test_static_box.o"
+    },
+    {
+      "path": "MultiComMgr.gcov.json.gz",
+      "sha256": "a795564bef9385d4e9d5e10016b6575a1387756b6b40e7b03f755c5504423bdb",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-multicom-manager-e178/attempt002/MultiComMgr.o"
+    },
+    {
+      "path": "DeviceFilterPopup.gcov.json.gz",
+      "sha256": "929cb480480b7c1baa1ce81c1af5f4ac38dcea8dc0ad32326da6fc90ff13b2c8",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-flashforge-e178/device_filter-003/DeviceFilterPopup.o"
+    },
+    {
+      "path": "FFUtils.gcov.json.gz",
+      "sha256": "2916ed79d6b8fa8333cc9eaf915d3def89d8f0b559127f7d2955f00dc6d5c63f",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-flashforge-e178/device_filter-003/FFUtils.o"
+    },
+    {
+      "path": "PopupWindow.gcov.json.gz",
+      "sha256": "e80887e6f9ac4ad80e0fa753c7d7fd3e2898f3030044a49f8b8145ce19bd4273",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-flashforge-e178/device_filter-003/PopupWindow.o"
+    },
+    {
+      "path": "test_device_filter.gcov.json.gz",
+      "sha256": "f14dfcd8b448dec7aeadbc1390a29a61ed444dcafe57470032e34de4e6756f41",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-flashforge-e178/device_filter-003/test_device_filter.o"
+    }
+  ],
+  "new_raw_profiles": [
+    {
+      "path": "raw-gcov/tu-000/AppConfig.cpp.gcov.json.gz",
+      "sha256": "d23fb2ffa3c4996bedd716264ad0c64da9ad5e9e5489892b24b8c6e81306cf0c",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-reference-coverage-20261207/3mf/run-003/selected-profiles/AppConfig.cpp.gcno"
+    },
+    {
+      "path": "raw-gcov/tu-001/Config.cpp.gcov.json.gz",
+      "sha256": "76130491bda0d87841a15e625ed58a6e2dc24033ad7fd399d09095772df4f9ee",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-reference-coverage-20261207/3mf/run-003/selected-profiles/Config.cpp.gcno"
+    },
+    {
+      "path": "raw-gcov/tu-002/3mf.cpp.gcov.json.gz",
+      "sha256": "f0b91766692b760d10fb0d7aa84e73e03414e70af4d9ea8c73ac933a9d17293b",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-reference-coverage-20261207/3mf/run-003/selected-profiles/3mf.cpp.gcno"
+    },
+    {
+      "path": "raw-gcov/tu-003/bbs_3mf.cpp.gcov.json.gz",
+      "sha256": "1a16f11e1b2cd07e0f57fc5a6fa4b4b23fa8b3f7ed17d868cbc01ad37d6196c6",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-reference-coverage-20261207/3mf/run-003/selected-profiles/bbs_3mf.cpp.gcno"
+    },
+    {
+      "path": "raw-gcov/tu-007/Model.cpp.gcov.json.gz",
+      "sha256": "e4ad4b1bd2f701de31a1470b8c7a3c109ef426db7f2bb0f269c4c015ad390930",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-reference-coverage-20261207/3mf/run-003/selected-profiles/Model.cpp.gcno"
+    },
+    {
+      "path": "raw-gcov/tu-008/PlaceholderParser.cpp.gcov.json.gz",
+      "sha256": "11692a320e2eef50a005ec9c13df56aa7d8299ffbe98753f2766ec5df1d142b0",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-reference-coverage-20261207/3mf/run-003/selected-profiles/PlaceholderParser.cpp.gcno"
+    },
+    {
+      "path": "raw-gcov/tu-009/Preset.cpp.gcov.json.gz",
+      "sha256": "84e8ace580ff607702df46ea7921b47dc902916833471892a8e6b3a2b6d3639a",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-reference-coverage-20261207/3mf/run-003/selected-profiles/Preset.cpp.gcno"
+    },
+    {
+      "path": "raw-gcov/tu-010/PresetBundle.cpp.gcov.json.gz",
+      "sha256": "98ec02751447a2f9ef24f28eda3412b5e8515090df1b3cc827316ba9a83c3b27",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-reference-coverage-20261207/3mf/run-003/selected-profiles/PresetBundle.cpp.gcno"
+    },
+    {
+      "path": "raw-gcov/tu-012/PrintConfig.cpp.gcov.json.gz",
+      "sha256": "df312fb52d330dd3199a42b21990547d3a14f0844d7a83b8db1b2e5ba976d366",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-reference-coverage-20261207/3mf/run-003/selected-profiles/PrintConfig.cpp.gcno"
+    },
+    {
+      "path": "raw-gcov/tu-014/utils.cpp.gcov.json.gz",
+      "sha256": "68c01b53b07146b58dac595579ff780e002acbb5c3c91e7e57f9a3e4925e7641",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-reference-coverage-20261207/3mf/run-003/selected-profiles/utils.cpp.gcno"
+    },
+    {
+      "path": "raw-gcov/tu-015/reference_3mf_fixture.gcov.json.gz",
+      "sha256": "b65bd896c3114ce08a11f446662c9a46ea81e03e266ceb56548a87f5daccb126",
+      "cohort": [
+        "linux",
+        "13.3.0",
+        "1"
+      ],
+      "data_file": "/content/orca-reference-coverage-20261207/3mf/run-003/selected-profiles/reference_3mf_fixture.gcno"
+    }
+  ],
+  "common_function_graphs": 1842,
+  "matching_function_graphs": 1842,
+  "differing_function_graphs": 0,
+  "exact_graph_set_matches": 1833,
+  "new_graphs_are_subset_of_preexisting_variants": 9,
+  "graph_differences": [],
+  "newly_covered_existing_lines": [],
+  "newly_covered_new_lines": [],
+  "compatible_existing_branch_closures": [],
+  "ambiguous_existing_branch_closures": [],
+  "newly_emitted_branches": [],
+  "counts": {
+    "line_closures": 0,
+    "new_covered_lines": 0,
+    "compatible_branch_closures": 0,
+    "ambiguous_branch_closures": 0,
+    "new_emitted_branches": 0,
+    "new_covered_branches": 0
+  },
+  "limits": [
+    "This compares raw graph metadata and original bound source identities; dependency/toolchain byte equivalence requires separate build provenance review.",
+    "A changed function graph never supports a same-key branch-closure claim in this audit, even if the unchanged assessor mechanically unions it."
+  ],
+  "new_evidence_diagnostic_only": false,
+  "coverage_credit_granted_by_this_audit": false,
+  "audit_script_sha256": "d751f4266cb48cdcd7c652a1bc21872c996ff5208906de02bc290c88a2fc9520",
+  "scope_sha256": "16d2b47185a5b0b1c8dc2a2a19e91945060693219d5fe0915b5ebe0d87170734"
+}

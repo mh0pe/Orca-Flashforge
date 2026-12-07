@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "status": "native_execution_passed",
+  "platform": "linux",
+  "positive_cases": 28,
+  "positive_assertions": 328,
+  "raw_gcc_reports": 11,
+  "original_translation_units_with_runtime_profiles": 10,
+  "fixture_translation_units_with_runtime_profiles": 1,
+  "bound_original_source_and_header_files": 74,
+  "oracle_sensitivity_controls": 3,
+  "production_mutants_rejected": 0,
+  "execution_profile_required": {
+    "ndebug": true,
+    "orca_check_gcode_placeholders": 0,
+    "tbb_max_allowed_parallelism": 1,
+    "tbb_task_arena_max_concurrency": 1
+  },
+  "whole_custom_scope_coverage_claimed": false,
+  "archive": {
+    "name": "Orca-Flashforge-Reference-3MF-20261207-evidence.zip",
+    "bytes": 107337877,
+    "sha256": "ed4ca42c037619251068772f28c8011987dbe8209ff0c9928cc893ec80404153",
+    "bound_payloads": 494
+  },
+  "positive_report_sha256": "868c50dfb8ea971d1f68c5d8d7574c09a772bc92883078f830cc9d03ccf3dfce",
+  "controls_report_sha256": "0737df240582ebd5110b9425a12c4405236e3901307e90d94549e8d635b2a82b",
+  "corpus_manifest_sha256": "8761cc87fb0bc7f6fcd877e43bd9cf81386f836b332d88b8cb031ba392dc46b0",
+  "fixture_files_sha256": {
+    "tests/flashforge/reference_3mf/run.py": "e44f582bb1dc438bbedbf2e88d7405d4c081b4db9b78ce7b976feb882c4b3f26",
+    "tests/flashforge/reference_3mf/oracle.py": "d6b65a710a354d7d7800844cc5f5d7ee3f71054d2bb074971c0f0ba59e1546f8",
+    "tests/flashforge/reference_3mf/test_reference_3mf.cpp": "2228998c8500881360a836a625c2a4a29fb4ad4f8548395a289420519d3c48d1",
+    "tests/flashforge/reference_corpus/manifest.json": "8761cc87fb0bc7f6fcd877e43bd9cf81386f836b332d88b8cb031ba392dc46b0"
+  },
+  "limitations": [
+    "Geometry import only for vertex-color and texture examples; no preservation or rendering claim",
+    "Project filament colors asserted as configuration values",
+    "Bounded millimeter reference corpus",
+    "No slicing/export/GUI/printer or other-platform behavior exercised",
+    "Custom changed-code percentages require unchanged aggregate assessor"
+  ]
+}

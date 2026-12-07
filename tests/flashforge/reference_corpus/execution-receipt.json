@@ -1,0 +1,11 @@
+{
+  "finished_utc": "2026-12-07T16:18:15.897691+00:00",
+  "exit_code": 2,
+  "assessor_sha256": "f7cf2f91901f5b762a4f61f6c399a7564817f0d612d3dfdf6594e16c21308ad5",
+  "assessment_sha256": "933ef160aab7e089506ade8b9a1bb03d9ee844697fa8e75a7cffcec7458976a8",
+  "runner_sha256": "7643105741a96932d65d4aceb154e3cebdc3a0f00cc4447237328aeff96ae210",
+  "assessor_unchanged": true,
+  "scope_unchanged": true,
+  "bound_report_count_rechecked_before_and_after": 34,
+  "changed_input_reports": []
+}

@@ -1,19 +1,63 @@
 # FlashForge contribution coverage
 
 This work characterizes the unchanged original fork before rebasing it. The
-current accepted evidence is partial: **28 native/Python reports, four formal
+current accepted evidence is partial: **30 native/Python reports, four formal
 reports, four separately reviewed JavaScript reports, and measurements for
-77 of 264 native candidate files**. The strict completion check exits **2**.
+77 of 264 native candidate files**. The strict completion check remains
+`status: incomplete`, `eligible_for_rebase: false`, with exit status **2**.
 No rebase has been performed.
 
 Start with [the current status](STATUS.md) for measured gaps, completed work and
 remaining decisions. [coverage-assessment.json](coverage-assessment.json) is the
 exact cumulative assessment. [latest-runs.json](latest-runs.json) binds accepted
-reports, reviews and archives by SHA-256.
+reports, reviews and archives by SHA-256. The current assessment SHA-256 is
+`933ef160aab7e089506ade8b9a1bb03d9ee844697fa8e75a7cffcec7458976a8`.
 
-## Current Better Colab continuation
+## Current public-reference continuation
 
-Three additional suites passed native execution and independent review:
+The latest Better Colab work used all **33 acquired model/project references**
+through two new native suites, adding **66 cases and 99,853 assertions**. Both
+passed independent source/oracle, artifact and compiler-graph admission review.
+
+| Suite | Cases | Assertions | Rejected production mutants | Result |
+| --- | ---: | ---: | ---: | --- |
+| Reference conversion | 38 | 99,525 | 2 | [OBJ/MTL parsing, specialized OBJ/GLB conversion and bounded allocation paths](reference_conversion/COLAB_RESULTS.md) |
+| Reference 3MF/projects | 28 | 328 | 0 | [Geometry, project settings, package rejection and cancellation](reference_3mf/COLAB_RESULTS.md) |
+
+Four original GLB references imported successfully; five produced expected
+compatibility rejections when the specialized loader encountered a primitive
+without its required base-color texture. All 15 original OBJ inputs exercised
+the parsers and passed their source-derived assertions. The specialized textured
+converter rejected those original inputs. A separately recorded Spider copy
+imported after Linux filename aliases and exactly one appended LF byte in its
+copied MTL; aliases alone still failed. Original reference bytes were preserved.
+
+All 28 3MF/project executions passed, covering both importers, complete-project
+loading modes, invalid model relationships and cancellation. Material examples
+assert geometry import; preservation or rendering of vertex colors, textures and
+materials remains outside this suite. Three separate wrong-oracle controls
+failed at their designated assertions and add no production-mutant count or
+positive coverage.
+
+The admitted gain is **19 covered raw branch outcomes**: two ordinary OBJ
+outcomes and 17 GLB exception outcomes. Two additional BBS import methods
+executed. Changed-line coverage and the observed line/branch/function
+denominators are unchanged. Cumulative evidence now contains **2,675 named native
+cases and 934,075 native assertions**, or **2,956 named cases** including the 44
+Python and 237 separately reviewed JavaScript cases. There are **267 rejected native/Python semantic controls and 302 combined
+with JavaScript**; the three 3MF oracle-sensitivity controls remain separate.
+
+[The reference continuation record](reference_corpus/continuation.json) binds
+the accepted archives and reviews. [The coverage comparison](reference_corpus/coverage-comparison.json)
+records the change from the preserved 28-report baseline. [The reference catalog](reference_corpus/CATALOG.md)
+also retains three external UDP discovery examples. The frozen code receives
+decoded structures from an external SDK and has no original raw UDP decoder to
+exercise with those files, so they add no parser coverage.
+
+## Historical Better Colab continuation: 25 to 28 reports
+
+Before the reference work, three additional suites passed native execution and
+independent review. These figures describe the historical 28-report cutoff:
 
 | Suite | Cases | Assertions | Exact rejected controls | Result |
 | --- | ---: | ---: | ---: | --- |
@@ -21,18 +65,19 @@ Three additional suites passed native execution and independent review:
 | MultiComMgr | 16 | 96 | 8 | [Original loader, workers and event dispatch](multicom_manager/COLAB_RESULTS.md) |
 | DeviceFilter | 10 | 245 | 20 | [Native state, paint, layout and popup dismissal](device_filter/COLAB_RESULTS.md) |
 
-DeviceFilter also adds eight standard-kernel TurboLean laws and 21 actual
-native/model comparisons, including explicit rejection of a false theorem and
-a deliberate `sorry`. Cumulative formal evidence is **29 laws and 16,609 finite
+That continuation also added eight DeviceFilter standard-kernel TurboLean laws
+and 21 actual native/model comparisons, including explicit rejection of a false
+theorem and a deliberate `sorry`. Cumulative formal evidence is **29 laws and 16,609 finite
 comparisons**. Models and finite comparisons do not establish universal C++
 equivalence or add native branch coverage.
 
 [Better Colab reproduction notes](better_colab/README.md) describe the actual
 native entry points, GUI environment, pinned toolchain and compiler-discovery
-requirements. [The continuation record](better_colab/continuation.json) binds
+requirements. [The earlier continuation record](better_colab/continuation.json) binds
 the complete saved archives and independent reviews. Failed attempts remain
-preserved and excluded from positive coverage. The historical 25 reports were
-restored and checked locally without being rerun or uploaded to the new runtime.
+preserved and excluded from positive coverage. During that continuation, the
+historical 25 reports were restored and checked locally without being rerun or
+uploaded to that runtime.
 
 ## Source identity and scope
 
@@ -56,16 +101,18 @@ instrumentation is unknown; declaration-only headers and an empty translation
 unit are not automatically counted as fully covered.
 
 The current measured native scope contains **6,354 / 7,022 changed emitted
-lines, 5,692 / 10,071 raw changed branch outcomes and 795 / 887 executed emitted
+lines, 5,711 / 10,071 raw changed branch outcomes and 797 / 887 executed emitted
 functions**. There is no established complete source/body denominator, so the
-whole-source line and branch percentages remain unset. Exception outcomes,
-unemitted bodies and platform paths remain explicit.
+whole-source line and branch percentages remain unset. There are 186 nonempty
+native candidates without measurements. Unemitted bodies and platform paths
+remain unknown, and raw exception outcomes remain included in the branch counts.
 
 ## Implemented component suites
 
-Every accepted native suite compiles original production code. Component test
-collaborators act only at documented external boundaries. A simulated network
-ABI does not establish real printer or service behavior.
+Accepted native suites compile original production code or reuse hash-verified
+original objects. Component test collaborators act only at documented external
+boundaries. A simulated network ABI does not establish real printer or service
+behavior.
 
 | Area | Suite and documented scope |
 | --- | --- |
@@ -85,11 +132,11 @@ ABI does not establish real printer or service behavior.
 | Text/PID/HTTP helpers and fallback paths | [FFUtils](ffutils/COLAB_RESULTS.md), [Allocation supplement](ffutils_alloc/COLAB_RESULTS.md) |
 | Border, gradient and native state rendering | [StaticBox](static_box/COLAB_RESULTS.md) |
 | Device-filter state, rendering and native popup | [DeviceFilter](device_filter/COLAB_RESULTS.md) |
-| OBJ/GLB and image conversion | [Conversion evidence](conversion/evidence-summary.json) |
+| OBJ/GLB and image conversion | [Original conversion evidence](conversion/evidence-summary.json), [public reference conversion](reference_conversion/COLAB_RESULTS.md) |
 | Changed NanoSVG CSS parsing | [NanoSVG evidence](nanosvg/evidence-summary.json) |
 | Original localization and translation scripts | [Localization](localization/README.md), [Translation conversion](translation_conversion/README.md) |
 | Error-code/native-model comparisons | [Protocol](protocol/README.md) |
-| Slicing, G-code, settings, files and bindings | [Core](core/COLAB_RESULTS.md) |
+| Slicing, G-code, settings, files and bindings | [Core](core/COLAB_RESULTS.md), [public 3MF/project references](reference_3mf/COLAB_RESULTS.md) |
 
 The four JavaScript suites have separate V8 evidence:
 [web bridge](web_bridge/README.md), [HLS customization](hls/README.md),
@@ -117,8 +164,9 @@ not remove them from the gate or authorize rebase. The separate FFTextCtrl
 backend investigation is outside the accepted aggregate; its current status is
 recorded in [STATUS.md](STATUS.md).
 
-The earlier detailed 25-report overview remains available at its
-[published historical checkpoint](https://github.com/mh0pe/Orca-Flashforge/blob/34db0571b2edc0e2918b8d8047d2e0a04f3ab834/tests/flashforge/README.md).
+The earlier detailed [25-report overview](https://github.com/mh0pe/Orca-Flashforge/blob/34db0571b2edc0e2918b8d8047d2e0a04f3ab834/tests/flashforge/README.md)
+and [28-report overview](https://github.com/mh0pe/Orca-Flashforge/blob/71573c87ad9c1bdc19f1e108556318d24f2225b4/tests/flashforge/README.md)
+remain available at their published historical checkpoints.
 Current counts are defined by the exact assessment linked above. Full native
 body coverage, meaningful application integration, missing platforms, scripts,
 packaging and deleted-source behavior remain unfinished.

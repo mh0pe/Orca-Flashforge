@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-07T16:18:15.897691+00:00",
+  "execution_service": "Better Colab",
+  "account_slot": "01",
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "upstream_target": "cb660ecfa5cd3913dcda7a73f892801bf3359d31",
+  "prior_published_snapshot": "71573c87ad9c1bdc19f1e108556318d24f2225b4",
+  "prior_assessment_sha256": "729f8b4818c7e3882f936fa24f0ceab0ba28b049d464c6f8b48117616e778683",
+  "historical_reports_preserved": 28,
+  "historical_formal_reports_preserved": 4,
+  "accepted_components": [
+    {
+      "name": "reference_conversion",
+      "report": "/workspace/scratch/e178136fa916/orca-coverage-restored/reference-conversion-positive/build-v3/results.json",
+      "sha256": "535a1e2813faefb71d3981d7ac1e630ebac727b5bef9f4e234a43ec6978f5237",
+      "cases": 38,
+      "assertions": 99525,
+      "mutants_rejected": 2,
+      "execution_service": "Better Colab slot01 CPU",
+      "independent_review": "tests/flashforge/reference_conversion/independent-admission-review.json",
+      "independent_review_sha256": "41dad82e5d1cbd0db1023181760b25f3638142a9702a7e42e6b085a0ae7c88df",
+      "graph_review": "tests/flashforge/reference_conversion/graph-compatibility-review.json",
+      "graph_review_sha256": "78efe11417d4dc2baa01bd14cba2849acf34ce85c77cc3ce7364528ec3b1362a",
+      "archive": {
+        "filename": "reference-conversion-positive.tgz",
+        "bytes": 15594281,
+        "sha256": "44c4821ede94825f3bbdb741c397fe6413af1c09f441b58fb7e9082ea8fee7e8",
+        "library_file_id": "libfile_fde3_f-ad6d25603d0c81919d174c64c9698abb_c44702440d7481919f3597ef8fe106b6",
+        "library_url": "https://chatgpt.com/library?file_id=libfile_fde3_f-ad6d25603d0c81919d174c64c9698abb_c44702440d7481919f3597ef8fe106b6&account_id=personal"
+      },
+      "original_source_unchanged": true
+    },
+    {
+      "name": "reference_3mf",
+      "report": "/workspace/scratch/e178136fa916/orca-reference-3mf-evidence/unpacked/reference_3mf/RESULT.json",
+      "sha256": "868c50dfb8ea971d1f68c5d8d7574c09a772bc92883078f830cc9d03ccf3dfce",
+      "cases": 28,
+      "assertions": 328,
+      "mutants_rejected": 0,
+      "execution_service": "Better Colab slot01 CPU",
+      "independent_review": "tests/flashforge/reference_3mf/independent-admission-review.json",
+      "independent_review_sha256": "33bdc11d90554e1c8ef4d2879a04c521a7b59491c22b98b9a6cf42b966e31829",
+      "graph_review": "tests/flashforge/reference_3mf/graph-compatibility-review.json",
+      "graph_review_sha256": "2bfca3597d18be14933dab727c4170a4ed56c7539a9a2e545116e6dd0e0b16ab",
+      "archive": {
+        "filename": "Orca-Flashforge-Reference-3MF-20261207-evidence.zip",
+        "bytes": 107337877,
+        "sha256": "ed4ca42c037619251068772f28c8011987dbe8209ff0c9928cc893ec80404153",
+        "library_file_id": "libfile_fde3_f-e25792970f708191b0a79b4248c1261b_c44702440d7481919f3597ef8fe106b6",
+        "library_url": "https://chatgpt.com/library?file_id=libfile_fde3_f-e25792970f708191b0a79b4248c1261b_c44702440d7481919f3597ef8fe106b6&account_id=personal"
+      },
+      "original_source_unchanged": true
+    }
+  ],
+  "diagnostic_archive": {
+    "filename": "reference-conversion-diagnostics.tgz",
+    "bytes": 25079789,
+    "sha256": "356cabfd3b2f2a30a35ebaeff615faa9cd1e67fbc08e53a0fdf23ee7a086b855",
+    "library_file_id": "libfile_fde3_f-43fdd224d0648191993d9e4b9d38b60e_c44702440d7481919f3597ef8fe106b6",
+    "library_url": "https://chatgpt.com/library?file_id=libfile_fde3_f-43fdd224d0648191993d9e4b9d38b60e_c44702440d7481919f3597ef8fe106b6&account_id=personal"
+  },
+  "assessment": {
+    "native_python_execution_reports": 30,
+    "separately_reviewed_javascript_reports": 4,
+    "formal_reports": 4,
+    "native_candidate_files_measured": 77,
+    "native_candidate_files_total": 264,
+    "nonempty_unmeasured_native_candidate_files": 186,
+    "empty_translation_unit_integration_obligations": 1,
+    "assessment_sha256": "933ef160aab7e089506ade8b9a1bb03d9ee844697fa8e75a7cffcec7458976a8",
+    "emitted_changed_native_lines": {
+      "covered": 6354,
+      "total": 7022,
+      "missing": 668
+    },
+    "emitted_changed_native_branches": {
+      "covered": 5711,
+      "total": 10071,
+      "missing": 4360
+    },
+    "emitted_native_functions": {
+      "executed": 797,
+      "total": 887
+    },
+    "invalid_evidence_reports": 0,
+    "current_fixture_drift": 0,
+    "current_proof_fixture_drift": 0,
+    "whole_source_percent": null,
+    "eligible_for_rebase": false,
+    "updated_by_better_colab_continuation": true,
+    "updated_by_reference_corpus_continuation": true
+  },
+  "assessment_comparison": "tests/flashforge/reference_corpus/coverage-comparison.json",
+  "assessment_comparison_sha256": "a2df8fa6f1dbf5bb25499f2f9ae9e38d1dac139a61fdcae04e524fced6a6484f",
+  "assessor_sha256": "f7cf2f91901f5b762a4f61f6c399a7564817f0d612d3dfdf6594e16c21308ad5",
+  "scope_sha256": "16d2b47185a5b0b1c8dc2a2a19e91945060693219d5fe0915b5ebe0d87170734",
+  "baseline_sha256": "c77b4f21fc216193536a98f1df1f5c437d7b2ca4a7fd34147e4f22722a6592c0",
+  "corpus_manifest_sha256": "8761cc87fb0bc7f6fcd877e43bd9cf81386f836b332d88b8cb031ba392dc46b0",
+  "reference_inputs": {
+    "selected_top_level": 36,
+    "native_exercised_model_and_project_inputs": 33,
+    "external_sdk_packet_references_without_original_decoder_execution": 3,
+    "additional_direct_mtl_inputs": 10,
+    "original_glb_imports_accepted": 4,
+    "original_glb_imports_rejected_as_characterized": 5,
+    "original_obj_parsers_checked": 15,
+    "original_obj_specialized_imports_rejected_as_characterized": 15,
+    "derived_spider_import_success": true
+  },
+  "new_census": {
+    "named_cases": 66,
+    "assertions": 99853,
+    "rejected_production_mutants": 2,
+    "separate_oracle_sensitivity_controls": 3,
+    "glb_postparse_allocation_injections": 52,
+    "obj_reservation_failure_injections": 2
+  },
+  "coverage_gain": {
+    "changed_lines": 0,
+    "raw_changed_branches": 19,
+    "ordinary_obj_branches": 2,
+    "glb_exception_branches": 17,
+    "executed_emitted_functions": 2,
+    "new_measured_candidate_files": 0,
+    "denominators_changed": false
+  },
+  "limits": [
+    "Passing characterization cases include expected importer rejection; 33 exercised references do not mean 33 successful imports.",
+    "The 3MF material examples establish geometry import, not texture/material preservation or rendering.",
+    "The six changed bbs_3mf.cpp lines are comments. Its new evidence adds importer-function execution, not changed-code line coverage.",
+    "The excluded allocation sweep terminated during public GLB import; the exact crashing frame was not captured.",
+    "All three Spider layouts remain distinct. The successful derived layout adds exactly one LF byte to a copied MTL plus same-byte filename aliases.",
+    "The external network SDK owns raw discovery decoding; the three packet references add no original parser execution coverage.",
+    "Whole-source coverage remains unknown and the strict completion gate remains incomplete."
+  ],
+  "baseline_unchanged": true,
+  "gate_policy_changed": false,
+  "source_exclusions_added": [],
+  "branch_exclusions_added": [],
+  "production_source_modified": false,
+  "rebase_performed": false,
+  "owned_sessions_closed": true,
+  "shared_runtime_deleted": false,
+  "assessment_archive": {
+    "filename": "Orca-Flashforge-Reference-Coverage-Assessment-20261207.zip",
+    "bytes": 358253,
+    "sha256": "f798ceb9398759ba9f612ef25aa80b8800bbae380e6cd046f4b6a62ada66f155",
+    "library_file_id": "libfile_fde3_f-50d8592b348c8191ae79c5316c622267_c44702440d7481919f3597ef8fe106b6",
+    "library_url": "https://chatgpt.com/library?file_id=libfile_fde3_f-50d8592b348c8191ae79c5316c622267_c44702440d7481919f3597ef8fe106b6&account_id=personal",
+    "scope": "Assessment and independent audit package; raw native archives and historical evidence inputs are linked by immutable hashes."
+  }
+}

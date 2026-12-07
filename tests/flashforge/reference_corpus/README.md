@@ -69,3 +69,14 @@ must be asserted and reported according to the actual original entry point.
 Reference acquisition does not resolve unreachable production paths, missing
 platform execution or the complete-source denominator. The baseline gate is
 unchanged.
+
+## Accepted native execution
+
+The two reference suites are now admitted: **66 named cases and 99,853
+assertions** exercised all 33 model/project references and 10 companion MTLs.
+See [the exact comparison](coverage-comparison.json),
+[the continuation record](continuation.json), and the component results for
+[conversion](../reference_conversion/COLAB_RESULTS.md) and
+[3MF](../reference_3mf/COLAB_RESULTS.md). The gain is 19 existing raw branch
+outcomes and two importer-function executions, with unchanged denominators.
+Expected rejections are part of these characterization tests.
