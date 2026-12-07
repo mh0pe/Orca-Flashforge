@@ -1,0 +1,11 @@
+name = "flashforge-protocol-contracts"
+version = "0.1.0"
+defaultTargets = ["FlashForgeContracts", "protocol-oracle"]
+
+[[lean_lib]]
+name = "FlashForgeContracts"
+roots = ["FlashForgeContracts"]
+
+[[lean_exe]]
+name = "protocol-oracle"
+root = "Oracle"

@@ -1,0 +1,438 @@
+{
+  "scope": "Every original required Linux loader symbol",
+  "source_sha256": "69d022ec3cb5d21352a25f0101cd7ddda4d43ba5bd8354a41cdcbf15d6c24ad3",
+  "symbols": [
+    {
+      "field": "initlize",
+      "symbol": "fnet_initlize"
+    },
+    {
+      "field": "uninitlize",
+      "symbol": "fnet_uninitlize"
+    },
+    {
+      "field": "getVersion",
+      "symbol": "fnet_getVersion"
+    },
+    {
+      "field": "setUserAgent",
+      "symbol": "fnet_setUserAgent"
+    },
+    {
+      "field": "getLanDevList",
+      "symbol": "fnet_getLanDevList"
+    },
+    {
+      "field": "freeLanDevInfos",
+      "symbol": "fnet_freeLanDevInfos"
+    },
+    {
+      "field": "getLanDevProduct",
+      "symbol": "fnet_getLanDevProduct"
+    },
+    {
+      "field": "freeDevProduct",
+      "symbol": "fnet_freeDevProduct"
+    },
+    {
+      "field": "getLanDevDetail",
+      "symbol": "fnet_getLanDevDetail"
+    },
+    {
+      "field": "freeDevDetail",
+      "symbol": "fnet_freeDevDetail"
+    },
+    {
+      "field": "getLanDevGcodeList",
+      "symbol": "fnet_getLanDevGcodeList"
+    },
+    {
+      "field": "freeGcodeList",
+      "symbol": "fnet_freeGcodeList"
+    },
+    {
+      "field": "getLanDevGcodeThumb",
+      "symbol": "fnet_getLanDevGcodeThumb"
+    },
+    {
+      "field": "lanDevStartJob",
+      "symbol": "fnet_lanDevStartJob"
+    },
+    {
+      "field": "ctrlLanDevTemp",
+      "symbol": "fnet_ctrlLanDevTemp"
+    },
+    {
+      "field": "ctrlLanDevLight",
+      "symbol": "fnet_ctrlLanDevLight"
+    },
+    {
+      "field": "ctrlLanDevAirFilter",
+      "symbol": "fnet_ctrlLanDevAirFilter"
+    },
+    {
+      "field": "ctrlLanDevClearFan",
+      "symbol": "fnet_ctrlLanDevClearFan"
+    },
+    {
+      "field": "ctrlLanDevMove",
+      "symbol": "fnet_ctrlLanDevMove"
+    },
+    {
+      "field": "ctrlLanDevExtrude",
+      "symbol": "fnet_ctrlLanDevExtrude"
+    },
+    {
+      "field": "ctrlLanDevHoming",
+      "symbol": "fnet_ctrlLanDevHoming"
+    },
+    {
+      "field": "ctrlLanDevMatlStation",
+      "symbol": "fnet_ctrlLanDevMatlStation"
+    },
+    {
+      "field": "ctrlLanDevIndepMatl",
+      "symbol": "fnet_ctrlLanDevIndepMatl"
+    },
+    {
+      "field": "ctrlLanDevPrint",
+      "symbol": "fnet_ctrlLanDevPrint"
+    },
+    {
+      "field": "ctrlLanDevJob",
+      "symbol": "fnet_ctrlLanDevJob"
+    },
+    {
+      "field": "ctrlLanDevState",
+      "symbol": "fnet_ctrlLanDevState"
+    },
+    {
+      "field": "ctrlLanDevErrorCode",
+      "symbol": "fnet_ctrlLanDevErrorCode"
+    },
+    {
+      "field": "ctrlLanDevPlateDetect",
+      "symbol": "fnet_ctrlLanDevPlateDetect"
+    },
+    {
+      "field": "ctrlLanDevFirstLayerDetect",
+      "symbol": "fnet_ctrlLanDevFirstLayerDetect"
+    },
+    {
+      "field": "configLanDevMatlStation",
+      "symbol": "fnet_configLanDevMatlStation"
+    },
+    {
+      "field": "configLanDevIndepMatl",
+      "symbol": "fnet_configLanDevIndepMatl"
+    },
+    {
+      "field": "lanDevSendGcode",
+      "symbol": "fnet_lanDevSendGcode"
+    },
+    {
+      "field": "notifyLanDevWanBind",
+      "symbol": "fnet_notifyLanDevWanBind"
+    },
+    {
+      "field": "downloadFileMem",
+      "symbol": "fnet_downloadFileMem"
+    },
+    {
+      "field": "downloadFileDisk",
+      "symbol": "fnet_downloadFileDisk"
+    },
+    {
+      "field": "freeFileData",
+      "symbol": "fnet_freeFileData"
+    },
+    {
+      "field": "getTokenByPassword",
+      "symbol": "fnet_getTokenByPassword"
+    },
+    {
+      "field": "refreshToken",
+      "symbol": "fnet_refreshToken"
+    },
+    {
+      "field": "freeToken",
+      "symbol": "fnet_freeToken"
+    },
+    {
+      "field": "sendSMSCode",
+      "symbol": "fnet_sendSMSCode"
+    },
+    {
+      "field": "getTokenBySMSCode",
+      "symbol": "fnet_getTokenBySMSCode"
+    },
+    {
+      "field": "signOut",
+      "symbol": "fnet_signOut"
+    },
+    {
+      "field": "getUserProfile",
+      "symbol": "fnet_getUserProfile"
+    },
+    {
+      "field": "freeUserProfile",
+      "symbol": "fnet_freeUserProfile"
+    },
+    {
+      "field": "bindWanDev",
+      "symbol": "fnet_bindWanDev"
+    },
+    {
+      "field": "freeBindData",
+      "symbol": "fnet_freeBindData"
+    },
+    {
+      "field": "unbindWanDev",
+      "symbol": "fnet_unbindWanDev"
+    },
+    {
+      "field": "getWanDevList",
+      "symbol": "fnet_getWanDevList"
+    },
+    {
+      "field": "freeWanDevList",
+      "symbol": "fnet_freeWanDevList"
+    },
+    {
+      "field": "getWanDevProductDetail",
+      "symbol": "fnet_getWanDevProductDetail"
+    },
+    {
+      "field": "getWanDevGcodeList",
+      "symbol": "fnet_getWanDevGcodeList"
+    },
+    {
+      "field": "getWanDevTimeLapseVideoList",
+      "symbol": "fnet_getWanDevTimeLapseVideoList"
+    },
+    {
+      "field": "freeTimeLapseVideoList",
+      "symbol": "fnet_freeTimeLapseVideoList"
+    },
+    {
+      "field": "deleteTimeLapseVideo",
+      "symbol": "fnet_deleteTimeLapseVideo"
+    },
+    {
+      "field": "wanDevAddJob",
+      "symbol": "fnet_wanDevAddJob"
+    },
+    {
+      "field": "freeAddJobResult",
+      "symbol": "fnet_freeAddJobResult"
+    },
+    {
+      "field": "wanDevSendGcodeClound",
+      "symbol": "fnet_wanDevSendGcodeClound"
+    },
+    {
+      "field": "freeCloundGcodeData",
+      "symbol": "fnet_freeCloundGcodeData"
+    },
+    {
+      "field": "wanDevAddCloundJob",
+      "symbol": "fnet_wanDevAddCloundJob"
+    },
+    {
+      "field": "freeAddCloudJobResults",
+      "symbol": "fnet_freeAddCloudJobResults"
+    },
+    {
+      "field": "bindAccountRelp",
+      "symbol": "fnet_bindAccountRelp"
+    },
+    {
+      "field": "freeBindAccountRelpResult",
+      "symbol": "fnet_freeBindAccountRelpResult"
+    },
+    {
+      "field": "uploadAiImageClound",
+      "symbol": "fnet_uploadAiImageClound"
+    },
+    {
+      "field": "freeCloundFileData",
+      "symbol": "fnet_freeCloundFileData"
+    },
+    {
+      "field": "getUserAiPointsInfo",
+      "symbol": "fnet_getUserAiPointsInfo"
+    },
+    {
+      "field": "freeUserAiPointsInfo",
+      "symbol": "fnet_freeUserAiPointsInfo"
+    },
+    {
+      "field": "createAiJobPipeline",
+      "symbol": "fnet_createAiJobPipeline"
+    },
+    {
+      "field": "freeAiJobPipelineInfo",
+      "symbol": "fnet_freeAiJobPipelineInfo"
+    },
+    {
+      "field": "startAiModelJob",
+      "symbol": "fnet_startAiModelJob"
+    },
+    {
+      "field": "freeStartAiModelJobResult",
+      "symbol": "fnet_freeStartAiModelJobResult"
+    },
+    {
+      "field": "getAiModelJobState",
+      "symbol": "fnet_getAiModelJobState"
+    },
+    {
+      "field": "freeAiModelJobState",
+      "symbol": "fnet_freeAiModelJobState"
+    },
+    {
+      "field": "abortAiModelJob",
+      "symbol": "fnet_abortAiModelJob"
+    },
+    {
+      "field": "getExistingAiModelJob",
+      "symbol": "fnet_getExistingAiModelJob"
+    },
+    {
+      "field": "startAiImg2imgJob",
+      "symbol": "fnet_startAiImg2imgJob"
+    },
+    {
+      "field": "startAiTxt2txtJob",
+      "symbol": "fnet_startAiTxt2txtJob"
+    },
+    {
+      "field": "startAiTxt2imgJob",
+      "symbol": "fnet_startAiTxt2imgJob"
+    },
+    {
+      "field": "freeStartAiGeneralJobResult",
+      "symbol": "fnet_freeStartAiGeneralJobResult"
+    },
+    {
+      "field": "getAiImg2imgJobState",
+      "symbol": "fnet_getAiImg2imgJobState"
+    },
+    {
+      "field": "getAiTxt2txtJobState",
+      "symbol": "fnet_getAiTxt2txtJobState"
+    },
+    {
+      "field": "getAiTxt2imgJobState",
+      "symbol": "fnet_getAiTxt2imgJobState"
+    },
+    {
+      "field": "freeAiGeneralJobState",
+      "symbol": "fnet_freeAiGeneralJobState"
+    },
+    {
+      "field": "abortAiImg2imgJob",
+      "symbol": "fnet_abortAiImg2imgJob"
+    },
+    {
+      "field": "abortAiTxt2txtJob",
+      "symbol": "fnet_abortAiTxt2txtJob"
+    },
+    {
+      "field": "abortAiTxt2imgJob",
+      "symbol": "fnet_abortAiTxt2imgJob"
+    },
+    {
+      "field": "userClickCount",
+      "symbol": "fnet_userClickCount"
+    },
+    {
+      "field": "addPrintListModel",
+      "symbol": "fnet_addPrintListModel"
+    },
+    {
+      "field": "removePrintListModel",
+      "symbol": "fnet_removePrintListModel"
+    },
+    {
+      "field": "reportModel",
+      "symbol": "fnet_reportModel"
+    },
+    {
+      "field": "reportTrackingData",
+      "symbol": "fnet_reportTrackingData"
+    },
+    {
+      "field": "reportTrackingDataBatch",
+      "symbol": "fnet_reportTrackingDataBatch"
+    },
+    {
+      "field": "doBusGetRequest",
+      "symbol": "fnet_doBusGetRequest"
+    },
+    {
+      "field": "doBusPostRequest",
+      "symbol": "fnet_doBusPostRequest"
+    },
+    {
+      "field": "getMqttConfig",
+      "symbol": "fnet_getMqttConfig"
+    },
+    {
+      "field": "freeMqttConfig",
+      "symbol": "fnet_freeMqttConfig"
+    },
+    {
+      "field": "createConnection",
+      "symbol": "fnet_createConnection"
+    },
+    {
+      "field": "freeConnection",
+      "symbol": "fnet_freeConnection"
+    },
+    {
+      "field": "connectionStop",
+      "symbol": "fnet_connectionStop"
+    },
+    {
+      "field": "connectionSend",
+      "symbol": "fnet_connectionSend"
+    },
+    {
+      "field": "connectionSendMulti",
+      "symbol": "fnet_connectionSendMulti"
+    },
+    {
+      "field": "connectionSubscribe",
+      "symbol": "fnet_connectionSubscribe"
+    },
+    {
+      "field": "connectionUnsubscribe",
+      "symbol": "fnet_connectionUnsubscribe"
+    },
+    {
+      "field": "freeWriteMultiResult",
+      "symbol": "fnet_freeWriteMultiResult"
+    },
+    {
+      "field": "freeSyncLoginInfo",
+      "symbol": "fnet_freeSyncLoginInfo"
+    },
+    {
+      "field": "freeSyncBindInfo",
+      "symbol": "fnet_freeSyncBindInfo"
+    },
+    {
+      "field": "freeSyncOnlineInfo",
+      "symbol": "fnet_freeSyncOnlineInfo"
+    },
+    {
+      "field": "allocString",
+      "symbol": "fnet_allocString"
+    },
+    {
+      "field": "freeString",
+      "symbol": "fnet_freeString"
+    }
+  ]
+}

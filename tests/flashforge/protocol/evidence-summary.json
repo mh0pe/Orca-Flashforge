@@ -1,0 +1,204 @@
+{
+  "admitted_proof_rejected": true,
+  "assessor_validation": {
+    "assessor_sha256": "d5f96ee6a4db998c83b895b6e38c85735f5f6fc91d376a8598402591ba9b5bb6",
+    "compiler_cohorts": [
+      {
+        "gcc_version": "14.2.0",
+        "gcov_format": "2",
+        "platform": "linux"
+      }
+    ],
+    "current_fixture_changes": [],
+    "platform": "linux",
+    "raw_artifact_count": 3,
+    "raw_gcov_files": 1,
+    "status": "passed",
+    "unresolved_fixture_bindings": []
+  },
+  "axiom_audit": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": {
+      "above_range_is_error": [
+        "propext",
+        "Quot.sound"
+      ],
+      "errorCode_bounded": [
+        "propext",
+        "Quot.sound"
+      ],
+      "negative_is_error": [
+        "propext",
+        "Quot.sound"
+      ],
+      "never_unsupported": [
+        "propext",
+        "Quot.sound"
+      ],
+      "success_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "independent_kernel_invocation": true,
+    "sorry_absent": true
+  },
+  "branch_exclusions": [],
+  "complete_source_inventory": false,
+  "differential": {
+    "comparisons": 12293,
+    "corpus_sha256": "441d72740683cdbab024c48751fc8a606a579f4f7ef8abe32c622f7724d4bf81",
+    "generation": {
+      "dense_range": [
+        -4096,
+        4096
+      ],
+      "int32_boundary_neighbors": [
+        -2147483648,
+        -2147483647,
+        2147483646,
+        2147483647
+      ],
+      "random_samples_before_deduplication": 4096,
+      "random_seed": "0x464C415348"
+    },
+    "lean_stdout_sha256": "52ca23ab3c20bfed0ca213f3006d2b466e9216d5472a2ba8a30e07f542ec65c2",
+    "mismatches": 0,
+    "native_stdout_sha256": "52ca23ab3c20bfed0ca213f3006d2b466e9216d5472a2ba8a30e07f542ec65c2"
+  },
+  "eligible_for_rebase": false,
+  "false_theorem_rejected": true,
+  "fixture_files_sha256": {
+    "tests/flashforge/native_support.py": "3dc2672eac4bc29fae0ea8d97767ba20a0052c2e59842a1a69cbee0f5ced0e33",
+    "tests/flashforge/protocol/TOOLCHAIN_PIN.json": "4621b2b9162e5fc20550804d3905ee5b85b88441f3d4e812eec2aeb8a5baf0f9",
+    "tests/flashforge/protocol/lean/FlashForgeContracts.lean": "ddfddaf507a26b16e4c72df8b7701fa1da663339a689a327bbea90214511b3fc",
+    "tests/flashforge/protocol/lean/Oracle.lean": "b0f6251969ddcc3a4550f5733696b2af1a6ba20fb781e1f3a9798e091864a647",
+    "tests/flashforge/protocol/lean/lake-manifest.json": "62183c5b9c2f220c1b17e9bd41d1ee24ec5f55c46103244d0ea2f3185fe2e224",
+    "tests/flashforge/protocol/lean/lakefile.toml": "8fb1a93a471d4bb663a1e1b4633ed70e2c385fcd62d19c0e372c223ea57203de",
+    "tests/flashforge/protocol/lean/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "tests/flashforge/protocol/native_error_oracle.cpp": "56cec732ccd701b32675a1aa14980df7d38e25b3b0b237c7bb47d33384556dd5",
+    "tests/flashforge/protocol/run.py": "b1e61934f994a96407807859939a360b6b2ccad1bc4220a4b0ce94af79a6aa85"
+  },
+  "fork_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "full_report_sha256": "dfbb21914ca7f8c5e878211411266a13f055680afe8bfe52b18a4077aaa9dd2d",
+  "full_translation_unit_coverage": {
+    "branches": 165,
+    "covered_branches": 15,
+    "covered_functions": 1,
+    "covered_lines": 32,
+    "functions": 12,
+    "lines": 179,
+    "uncovered_throw_branches": 49
+  },
+  "limits": [
+    "Kernel theorems concern the Lean definition, not automatically imported C++.",
+    "Native comparison is finite over signed 32-bit inputs; it is not a universal equivalence proof.",
+    "Only the target function is linked into the native oracle; full original translation-unit gcov data is retained.",
+    "Uncalled functions and other custom files remain coverage obligations.",
+    "Mutants and deliberate invalid-proof controls never contribute positive coverage."
+  ],
+  "mutation_controls": [
+    {
+      "assertion": "Native mutant output must equal the independently compiled Lean oracle",
+      "instrumented": false,
+      "mismatches": 1,
+      "name": "success_returns_error",
+      "rejected": true,
+      "source_sha256": "66b8670e808925d5b8028e0c4cac9c6fb5cf8f0def6ccfdc2d46fc985b0358a2",
+      "status": "rejected",
+      "stdout_sha256": "8b529ee68de7305cb6d42e94e3249a464f31843079ea755f75fa59a6a8215d99"
+    }
+  ],
+  "native_binary_sha256": "452a0f78efb6cc3b5005e49cd46d8d28b5968a52b20bff1bd61bc3e61f7bd0a9",
+  "note": "Portable observation summary. Regenerate executable, proof, and compiler artifacts with run.py.",
+  "platform": "linux",
+  "raw_coverage_artifacts_sha256": {
+    "MultiComUtils.gcda": "6cf8cbcb5d6e3c9aafb2caab6da0653c234af3c8487f39a832a0766113138293",
+    "MultiComUtils.gcno": "2e92704908adbfd8aff88ba9a6ba732a82cd91007aa4b3f961aa1095b7d11ec1",
+    "MultiComUtils.gcov.json.gz": "89565f09848d04a83d1ea5689060d00ea0c0f0ac5d605691c0705d12d019f70e"
+  },
+  "recovery": "Reconstructed from retained descriptions after workspace loss. Every reported result is freshly executed.",
+  "run_name": "flashforge-protocol-platform-final",
+  "schema_version": 1,
+  "scope": "Five independent Lean error-mapping properties plus a finite original-C++ comparison.",
+  "source_exclusions": [],
+  "source_sha256": {
+    "src/slic3r/GUI/FlashForge/ComCommand.hpp": "7f08be2d0989d8227212bf7e71d5516544da2d6f7f368c1d928e4dbf27c98969",
+    "src/slic3r/GUI/FlashForge/ComCommandQue.hpp": "2cf8f6cc27c99c6556ceed00742d7bde03058a334ee060b1aae47a1d3c4bdfb7",
+    "src/slic3r/GUI/FlashForge/ComConnection.hpp": "7910022493f5a0cafd006d009248b4dbaf412889df8e307d9115b233cfcacfd7",
+    "src/slic3r/GUI/FlashForge/ComThreadPool.hpp": "bdea8a74fd60484282edb0b7f1266c332b1ca353cd32020723f24288400c7126",
+    "src/slic3r/GUI/FlashForge/ComWanConn.hpp": "7433174b9a300b8bbed72a5aab67350a733e75c34f6aeb0911f84ca011bfeda8",
+    "src/slic3r/GUI/FlashForge/FlashNetwork.h": "1277a9d97a798502c5391dd3e5984bacfb21e1ec40d6cd64ddcffbe53d16fe2e",
+    "src/slic3r/GUI/FlashForge/FlashNetworkIntfc.h": "010f42b9911936d07c94dd56bb90d358586a09b0b4339ca061fca6a592510443",
+    "src/slic3r/GUI/FlashForge/FreeInDestructor.h": "89a19f9e186752dd5c3bf1aef59a647d32f534395d52585496b766dc891597b0",
+    "src/slic3r/GUI/FlashForge/MultiComDef.hpp": "82debde723d79c538c571fa5f3e5649ae643a1f539bda50e131e8dbc7a7a57fd",
+    "src/slic3r/GUI/FlashForge/MultiComEvent.hpp": "8753fe0b06754cfabc1784720cfb6010a51c7cf92860eb3b3f806b5af7ff278b",
+    "src/slic3r/GUI/FlashForge/MultiComMgr.hpp": "2226831fbe6d62caeda53163fa4ca0fc654815e82681aac7a631fee5cc1c075f",
+    "src/slic3r/GUI/FlashForge/MultiComUtils.cpp": "7b9235905ba14dea7637a4b2c586ba5dafe8e0cf203473dd869061561c7e441e",
+    "src/slic3r/GUI/FlashForge/MultiComUtils.hpp": "0cb17fdcfe3beb0634719c6c4b3e233b0d277456a342012200092d99d7fad3ba",
+    "src/slic3r/GUI/FlashForge/Singleton.hpp": "559cb711faf7138e6f2f92b96f387fe06b661033bbd8997213d530db9b01b6ce",
+    "src/slic3r/GUI/FlashForge/WaitEvent.hpp": "96cf111fc3d6df746931ddb28fb2c477d84b083fbe161377e1ea3b88a38c9b33",
+    "src/slic3r/GUI/FlashForge/WanDevMaintainThd.hpp": "9800396c06ace42d6fdf14ec43e2b46caa5699f90b34f55302451e5f0aedc470",
+    "src/slic3r/GUI/FlashForge/WanDevSendGcodeThd.hpp": "8ecefc8989ba6ed60f7ceda46a01c63db6ea0f4a826f328a827a1b1886127e33",
+    "src/slic3r/GUI/FlashForge/WanDevTokenMgr.hpp": "e3c885225596fc870ea6aac4bb67308cfce81be04551dc826b3caaff2a2d9e45"
+  },
+  "status": "passed",
+  "target_coverage": {
+    "branches": 15,
+    "covered_branches": 15,
+    "covered_lines": 32,
+    "end_line": 245,
+    "executions": 12293,
+    "function": "Slic3r::GUI::MultiComUtils::fnetRet2ComErrno(int)",
+    "lines": 32,
+    "mangled_name": "_ZN6Slic3r3GUI13MultiComUtils16fnetRet2ComErrnoEi",
+    "scope": "This function only; full translation-unit data is retained separately.",
+    "start_line": 211
+  },
+  "theorems": [
+    {
+      "decl": "FlashForgeContracts.errorCode_bounded",
+      "kernel_engine": "standard",
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "status": "theorem_verified"
+    },
+    {
+      "decl": "FlashForgeContracts.success_iff",
+      "kernel_engine": "standard",
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "status": "theorem_verified"
+    },
+    {
+      "decl": "FlashForgeContracts.never_unsupported",
+      "kernel_engine": "standard",
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "status": "theorem_verified"
+    },
+    {
+      "decl": "FlashForgeContracts.negative_is_error",
+      "kernel_engine": "standard",
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "status": "theorem_verified"
+    },
+    {
+      "decl": "FlashForgeContracts.above_range_is_error",
+      "kernel_engine": "standard",
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "status": "theorem_verified"
+    }
+  ],
+  "toolchain": {
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "expected_binary_sha256": "09448f8b0733a90c5ce59971af2e44bff93d9854787af948b21705ed101dd9a5",
+    "kernel_engine": "standard",
+    "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "turbo_lean_binary_sha256": "09448f8b0733a90c5ce59971af2e44bff93d9854787af948b21705ed101dd9a5",
+    "turbo_lean_commit": "cf2b536909b0c2ef1ee006dcea66e55e3e287d3a"
+  },
+  "universal_cpp_refinement_proved": false
+}

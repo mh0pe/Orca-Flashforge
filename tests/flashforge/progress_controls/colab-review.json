@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/choice_review",
+  "status": "selected_profile_native_evidence_independently_verified_not_aggregate_adopted",
+  "archive": {
+    "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/colab-progress-job-002/collection-c44184a607a3/coverage-evidence.zip",
+    "sha256": "5a5315cf95056f9960e2b358d5195d57a136a1bbf887d36e1e59e52f0b08079c",
+    "bytes": 6785663
+  },
+  "manifest": {
+    "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/colab-progress-job-002/collection-c44184a607a3/evidence/EVIDENCE_MANIFEST.json",
+    "sha256": "4c04b41bfc40b9afc8cf6dac9b6963abde7a50ba1d59c231ed0e2cf1e6c0fdfa",
+    "bytes": 467490
+  },
+  "payloads_verified": 773,
+  "report_bindings_verified": 456,
+  "export_integrity_errors": [],
+  "retired_artifacts": [],
+  "result": {
+    "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/colab-progress-job-002/collection-c44184a607a3/evidence/Orca-Flashforge/build/colab-progress_controls/results.json",
+    "sha256": "b2a5f739907be46f18cc56fcba33864e4576382a75c2529bad08b29467965bad",
+    "bytes": 257620
+  },
+  "job": {
+    "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/colab-progress-job-002/collection-c44184a607a3/evidence/job.json",
+    "sha256": "696ee8ba2ad2b1723c7bfdba8cce099e4338dd11c1b2f338909cd01447f6f591",
+    "bytes": 8410
+  },
+  "passed_completion_stages": [
+    {
+      "name": "component-progress_controls",
+      "command": [
+        "/usr/bin/xvfb-run",
+        "-a",
+        "--server-args=-screen 0 1280x1024x24 -nolisten tcp",
+        "/content/orca-coverage-01a6ef0cdd9d40279dac190b105bb2f3/python/bin/python",
+        "/content/orca-coverage-01a6ef0cdd9d40279dac190b105bb2f3/Orca-Flashforge/tests/flashforge/progress_controls/run.py",
+        "--build-dir",
+        "/content/orca-coverage-01a6ef0cdd9d40279dac190b105bb2f3/Orca-Flashforge/build/colab-progress_controls",
+        "--cxx",
+        "/usr/bin/g++",
+        "--gcov",
+        "/usr/bin/gcov"
+      ],
+      "exit_code": 0,
+      "log": "/content/orca-coverage-01a6ef0cdd9d40279dac190b105bb2f3/logs/component-progress_controls.log",
+      "log_sha256": "d4755301587304b05a7de3f33cd2d98c79cb50d28b3e1de19cbe247e797119c0",
+      "seconds": 190.622,
+      "retained_log": {
+        "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/colab-progress-job-002/collection-c44184a607a3/evidence/logs/component-progress_controls.log",
+        "sha256": "d4755301587304b05a7de3f33cd2d98c79cb50d28b3e1de19cbe247e797119c0",
+        "bytes": 2809
+      }
+    },
+    {
+      "name": "final-production-guard",
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "c45cc8216c184574c36873314ae7caea67c7a1ad",
+        "--",
+        "src",
+        "cmake",
+        "CMakeLists.txt",
+        "version.inc"
+      ],
+      "exit_code": 0,
+      "log": "/content/orca-coverage-01a6ef0cdd9d40279dac190b105bb2f3/logs/final-production-guard.log",
+      "log_sha256": "fbabce5bbfdee890e7a5a9793aed43b3b8ace20577e7ba209743447d1d858bcc",
+      "seconds": 0.018,
+      "retained_log": {
+        "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/colab-progress-job-002/collection-c44184a607a3/evidence/logs/final-production-guard.log",
+        "sha256": "fbabce5bbfdee890e7a5a9793aed43b3b8ace20577e7ba209743447d1d858bcc",
+        "bytes": 130
+      }
+    }
+  ],
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "source_scope": {
+    "src/slic3r/GUI/Widgets/ProgressBar.cpp": "aa9af64c5b76092a70c5229368de377e61b2fd6a5f819709e5ef863124751d29",
+    "src/slic3r/GUI/Widgets/ProgressBar.hpp": "1a7310eed947c9cd6e95e73b7ec9ff101363a2aaf754a8bc2654966f2785c711"
+  },
+  "frozen_original_dependencies_verified": 8,
+  "captured_current_fixture_bindings_verified": 11,
+  "full_original_translation_unit_compiled": true,
+  "positive_elf": {
+    "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/colab-progress-job-002/collection-c44184a607a3/evidence/Orca-Flashforge/build/colab-progress_controls/test_progress_controls",
+    "sha256": "983d4942d1b69a46473ac279b83cc5765a51616f223620635decec1cf3be796a",
+    "bytes": 642824,
+    "elf_type": 3,
+    "machine": 62
+  },
+  "selected_profile": "linux_gtk",
+  "verification_scope": "selected_execution_profile_only",
+  "native_cases_passed": 12,
+  "native_assertions_passed": 194,
+  "assertion_census": {
+    "environment_checks": 2,
+    "cases": {
+      "constructors_preserve_native_identity_height_floor_range_and_font": 10,
+      "appearance_setters_and_custom_disable_preserve_existing_contract": 9,
+      "negative_progress_reenables_without_changing_value_and_reset_clears_state": 5,
+      "vertical_spacing_minimum_size_and_height_boundaries_preserve_layout": 11,
+      "original_memory_renderer_handles_zero_partial_full_and_lazy_clamp": 28,
+      "custom_disabled_fill_is_independent_of_native_enable_state": 18,
+      "vertical_inset_moves_both_fills_and_preserves_outside_margins": 8,
+      "rounded_render_inflates_small_nonzero_progress_but_preserves_zero": 35,
+      "numeric_text_uses_reserved_right_gutter_and_exact_percentage_raster": 41,
+      "disabled_text_uses_original_external_font_and_number_visibility": 19,
+      "bound_native_paint_event_executes_original_renderer_without_screen_capture": 6,
+      "native_parent_destruction_releases_both_original_progress_controls": 2
+    },
+    "total": 194,
+    "native_reported_total": 194,
+    "memory_renderer_calls": 17,
+    "literal_text_reference_calls": 4
+  },
+  "positive_run_log": {
+    "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/colab-progress-job-002/collection-c44184a607a3/evidence/Orca-Flashforge/build/colab-progress_controls/run.log",
+    "sha256": "e74e0554d72e84255d3d1c8e36df356fdabdba3f23cbeeeea562325ecb5bcda3",
+    "bytes": 1350
+  },
+  "native_constructor_states": {
+    "bar": {
+      "id": 1001,
+      "client": [
+        200,
+        40
+      ],
+      "minimum": [
+        200,
+        40
+      ],
+      "mini_height": 40,
+      "radius": 16.666666666666668,
+      "range": 100,
+      "shown": false
+    },
+    "floor": {
+      "id": 1002,
+      "client": [
+        200,
+        14
+      ],
+      "minimum": [
+        200,
+        14
+      ],
+      "mini_height": 14,
+      "radius": 5.833333333333334,
+      "range": 80,
+      "shown": true
+    }
+  },
+  "native_environment": "NATIVE_ENV wx=wxWidgets 3.2.4 display=:99 screen=1280x1024 depth=24 font=Sans 12",
+  "selected_exact_controls_verified": 30,
+  "original_control_definitions_retained": 31,
+  "unexecuted_controls": [
+    {
+      "name": "minimum_size_changes_current_geometry_instead_of_constraint",
+      "status": "UNEXECUTED",
+      "reason": "wxWindowGTK::Create invokes CreateBase before allocating m_widget. CreateBase dispatches virtual ProgressBar::SetMinSize. This original control replaces the constraint setter with SetSize and reaches GTK DoSetSize while m_widget is absent, violating its wxCHECK_RET native precondition. A framework failure cannot stand in for the declared later semantic assertion.",
+      "expected_assertion": "bar.GetMinSize()==wxSize(80,24) && bar.m_miniHeight==24 && close_to(bar.m_radius,10.0)",
+      "completed_cases_before_rejection": 3,
+      "coverage_credit": false,
+      "excluded_from_raw_coverage": false
+    }
+  ],
+  "full_fixture_complete": false,
+  "control_review": {
+    "path": "/workspace/scratch/2643395b34b0/progress-review/collected-002/controls-review.json",
+    "sha256": "f6c7a5cd376da94529263a1199d4e0e4809dd0b1c444ff48284c4654dcf0bfc9",
+    "bytes": 64335
+  },
+  "raw_review": {
+    "path": "/workspace/scratch/2643395b34b0/progress-review/collected-002/raw-review.json",
+    "sha256": "1290bef4d96f3d1ee673566d3a843bbc6dd67084ff3c7aea4b348dcb99474325",
+    "bytes": 49752
+  },
+  "read_only_shared_gate": {
+    "path": "/workspace/scratch/2643395b34b0/progress-review/collected-002/read-only-gate.json",
+    "sha256": "c0765b19a5826e55b83a7a34fe220632b9bdf3d3eebedbf3d3c95f2a41e1ce48",
+    "bytes": 1266
+  },
+  "assessor": {
+    "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/assess.py",
+    "sha256": "9c2a7566e967d3dcecde9abf5822bee9217d810737f314b17da10c7ee46704b4",
+    "bytes": 55557
+  },
+  "coverage_summary": {
+    "whole_target_emitted_lines": {
+      "covered": 130,
+      "total": 130
+    },
+    "whole_target_raw_branches": {
+      "covered": 89,
+      "total": 142,
+      "uncovered_throw_edges_retained": 53
+    },
+    "whole_target_emitted_functions": {
+      "executed": 20,
+      "total": 22
+    },
+    "changed_cpp_hunks": {
+      "emitted_lines": {
+        "covered": 35,
+        "total": 35
+      },
+      "branches": {
+        "covered": 32,
+        "total": 56
+      },
+      "uncovered_throw_edges_retained": 24
+    },
+    "changed_header_hunks": {
+      "emitted_lines": 0,
+      "emitted_functions": 0,
+      "emitted_branches": 0,
+      "interpretation": "SetHeight is executed, but no raw record intersects the changed field/declaration lines 29 and 54. No changed-header percentage is inferred."
+    }
+  },
+  "source_inventory": {
+    "handwritten_bodies_retained": 19,
+    "handwritten_execution_observations": {
+      "exact_symbol": 17,
+      "source_span_candidate": 2
+    },
+    "macro_obligations_retained": 2,
+    "macro_execution_observations": [
+      {
+        "name": "ProgressBar::GetEventTable()",
+        "symbol": "_ZNK11ProgressBar13GetEventTableEv",
+        "execution_count": 0,
+        "original_declaration_retained": true
+      },
+      {
+        "name": "ProgressBar::GetEventHashTable()",
+        "symbol": "_ZNK11ProgressBar17GetEventHashTableEv",
+        "execution_count": 35,
+        "original_declaration_retained": true
+      }
+    ],
+    "unexecuted_compiler_function_symbols": [
+      "_ZNK11ProgressBar13GetEventTableEv",
+      "_ZN11ProgressBarD0Ev"
+    ],
+    "complete_source_inventory": false,
+    "inactive_windows_branch_retained": true,
+    "unforced_input_obligations_retained": 3,
+    "undefined_default_constructor_retained": true,
+    "deletion_hunk_obligation_retained": [
+      {
+        "old_start": 192,
+        "old_count": 9,
+        "new_anchor": 218
+      }
+    ]
+  },
+  "preserved_history": {
+    "constructor_proposal": {
+      "path": "/workspace/scratch/2643395b34b0/progress-review/constructor-review/correction-report.json",
+      "sha256": "53ccf750cf1647b5d5c3aeb29c2cb399c8e4aa00aec5672ec19ff763a8e5d4c7",
+      "bytes": 35712
+    },
+    "root_independent_source_review": {
+      "path": "/workspace/scratch/2643395b34b0/progress-review/constructor-review/root-independent-review.json",
+      "sha256": "351a549b361c19a82d9408325b81bf9f350e05a26980527d988b7f7497feb7f1",
+      "bytes": 5700
+    },
+    "failure001_archive": {
+      "path": "/workspace/scratch/2643395b34b0/progress-review/Orca-Flashforge-Progress-Controls-Failure-001.zip",
+      "sha256": "1639a1f3368214dc51d4b87d9f3539f001b0561a411a26daefea336a099d830e",
+      "bytes": 2210487
+    },
+    "original_v2_package": {
+      "path": "/workspace/scratch/2643395b34b0/progress-review/inventory-correction-001/progress-controls-input-v2.tar.gz",
+      "sha256": "da5ead97bf87683131be65a9cd9af6c31b38cc88a7be126f77046520758f4463",
+      "bytes": 1313888
+    },
+    "failed_attempt_rewritten_or_credited": false,
+    "new_observation": "Progress002 now logs both exact final radii; the selected height-floor mutant logs radius seven and fails its corrected constructor assertion before any completed case."
+  },
+  "limitations": [
+    "This is Linux wxGTK 3.2.4 / GCC 13.3.0 / gcov format 1 evidence; inactive Windows behavior is unexecuted.",
+    "The pending pre-widget SetSize control remains UNEXECUTED and uncredited. Full fixture completion is false.",
+    "GetEventTable and the deleting destructor ABI entry remain emitted but unexecuted. Constructor/destructor source-span observations do not prove complete ABI/body equivalence.",
+    "All 53 uncovered raw branches, including 24 changed-hunk throw edges, remain in denominators. Unsafe range/null/overflow paths remain unforced, not excluded.",
+    "Compiler, system SDK, wx libraries, OS and fonts are external identities rather than a complete retained environment. Six additional captured original dependencies receive no target credit from this review.",
+    "Negative exit code one is enforced by the captured helper before each rejection record; separate per-control exit sidecars are not emitted."
+  ],
+  "unresolved_evidence_integrity_findings": [],
+  "native_compilation_or_execution_by_reviewer": false,
+  "canonical_source_edits": false,
+  "raw_evidence_edits": false,
+  "remote_actions": false,
+  "aggregate_adoption": false,
+  "whole_custom_scope_complete": false,
+  "eligible_for_rebase": false
+}

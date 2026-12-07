@@ -1,0 +1,784 @@
+{
+  "schema_version": 1,
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "platform": "linux",
+  "configuration": "C++17; real wx GTK Unicode; original application Unicode/I18N defines; no include overlay",
+  "generator_sha256": "f4c49f6356da8b27fe3450d66aa3f231998250f9413adbc655674d05cb9fb0d5",
+  "libclang_package_version": "18.1.1",
+  "resource_directory": "/workspace/scratch/2643395b34b0/toggle-review/clang-resource",
+  "arguments": [
+    "-x",
+    "c++",
+    "-resource-dir=/workspace/scratch/2643395b34b0/toggle-review/clang-resource",
+    "-std=c++17",
+    "-O0",
+    "-g0",
+    "-pthread",
+    "-DwxUSE_UNICODE",
+    "-D_UNICODE",
+    "-DUNICODE",
+    "-DWXINTL_NO_GETTEXT_MACRO",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/progress_controls",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/Widgets",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+    "-I/workspace/scratch/2643395b34b0/toggle-review/headers/usr/include/wx-3.2",
+    "-I/workspace/scratch/2643395b34b0/toggle-review/headers/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+    "-D__WXGTK__",
+    "-include",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/progress_controls/prelude.hpp",
+    "-I/workspace/scratch/2643395b34b0/toggle-review/headers/usr/include",
+    "-I/workspace/scratch/2643395b34b0/toggle-review/headers/usr/include/eigen3"
+  ],
+  "complete_source_inventory": false,
+  "eligible_for_rebase": false,
+  "limitations": [
+    "Only active explicit bodies in this Linux/C++17 configuration are inventoried.",
+    "Explicit original definitions and the inline SetHeight wrapper are inventoried. Macro-generated definitions are retained separately with original invocation spans and remain visible in raw compiler counts. The inactive Windows render branch is retained without foreign-SDK parsing or execution credit. The default constructor has a declaration but no definition in the original translation unit.",
+    "Source-span ABI matches are execution observations, not equivalence proofs. Inactive platform code and all template instantiations are not established."
+  ],
+  "original_dependencies_sha256": {
+    "src/libslic3r/Color.hpp": "2e17e94e73b23736ea23c38d49701bea41dd58e1cc069928a8501b77f6242e2b",
+    "src/slic3r/GUI/BitmapCache.hpp": "bfa6131507d3ea74ba1035bd1df6608a59a0596d2279d6aa21fdd84fbd7e34c8",
+    "src/slic3r/GUI/I18N.hpp": "7c8c715bff97a607b9005e2c293ff5c711d2a3527e3ef697c0629deffa6dc269",
+    "src/slic3r/GUI/Widgets/Label.hpp": "fb56302dd6166126e90c51ea1a935b6b9b86e0c723b1bf1bfbb50b5ca619f44b",
+    "src/slic3r/GUI/Widgets/PopupWindow.hpp": "d08b691a6801a485f5fb5009b38786d040b80a996f77b395834a1296795468fa",
+    "src/slic3r/GUI/Widgets/ProgressBar.cpp": "aa9af64c5b76092a70c5229368de377e61b2fd6a5f819709e5ef863124751d29",
+    "src/slic3r/GUI/Widgets/ProgressBar.hpp": "1a7310eed947c9cd6e95e73b7ec9ff101363a2aaf754a8bc2654966f2785c711",
+    "src/slic3r/GUI/wxExtensions.hpp": "54e17d3ab1584b9d6fec5db3100f10bf8593e326f8a62035621fe648d02afc3d"
+  },
+  "files": [
+    {
+      "path": "src/slic3r/GUI/Widgets/ProgressBar.cpp",
+      "source_sha256": "aa9af64c5b76092a70c5229368de377e61b2fd6a5f819709e5ef863124751d29",
+      "parse_valid": true,
+      "diagnostics": [
+        {
+          "severity": 2,
+          "message": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/Widgets/ProgressBar.hpp:61:18: warning: 'DoSetSize' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]"
+        }
+      ],
+      "explicit_bodies": 18,
+      "obligations": [
+        {
+          "name": "ProgressBar::ProgressBar(wxWindow *, wxWindowID, int, const wxPoint &, const wxSize &, bool)",
+          "kind": "CONSTRUCTOR",
+          "usr": "c:@S@ProgressBar@F@ProgressBar#*$@S@wxWindow#I#I#&1$@S@wxPoint#&1$@S@wxSize#b#",
+          "mangled_name": "_ZN11ProgressBarC1EP8wxWindowiiRK7wxPointRK6wxSizeb",
+          "definition_extent": {
+            "start": {
+              "line": 14,
+              "column": 1
+            },
+            "end": {
+              "line": 31,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 15,
+                "column": 1
+              },
+              "end": {
+                "line": 31,
+                "column": 2
+              }
+            }
+          ],
+          "body_origin": "explicit_original_source_body"
+        },
+        {
+          "name": "ProgressBar::~ProgressBar()",
+          "kind": "DESTRUCTOR",
+          "usr": "c:@S@ProgressBar@F@~ProgressBar#",
+          "mangled_name": "_ZN11ProgressBarD1Ev",
+          "definition_extent": {
+            "start": {
+              "line": 34,
+              "column": 1
+            },
+            "end": {
+              "line": 34,
+              "column": 31
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 34,
+                "column": 29
+              },
+              "end": {
+                "line": 34,
+                "column": 31
+              }
+            }
+          ],
+          "body_origin": "explicit_original_source_body"
+        },
+        {
+          "name": "ProgressBar::create(wxWindow *, wxWindowID, const wxPoint &, wxSize &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@ProgressBar@F@create#*$@S@wxWindow#I#&1$@S@wxPoint#&$@S@wxSize#",
+          "mangled_name": "_ZN11ProgressBar6createEP8wxWindowiRK7wxPointR6wxSize",
+          "definition_extent": {
+            "start": {
+              "line": 37,
+              "column": 1
+            },
+            "end": {
+              "line": 64,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 38,
+                "column": 1
+              },
+              "end": {
+                "line": 64,
+                "column": 2
+              }
+            }
+          ],
+          "body_origin": "explicit_original_source_body"
+        },
+        {
+          "name": "ProgressBar::SetRadius(double)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@ProgressBar@F@SetRadius#d#",
+          "mangled_name": "_ZN11ProgressBar9SetRadiusEd",
+          "definition_extent": {
+            "start": {
+              "line": 67,
+              "column": 1
+            },
+            "end": {
+              "line": 70,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 67,
+                "column": 44
+              },
+              "end": {
+                "line": 70,
+                "column": 2
+              }
+            }
+          ],
+          "body_origin": "explicit_original_source_body"
+        },
+        {
+          "name": "ProgressBar::SetProgressForedColour(wxColour)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@ProgressBar@F@SetProgressForedColour#$@S@wxColour#",
+          "mangled_name": "_ZN11ProgressBar22SetProgressForedColourE8wxColour",
+          "definition_extent": {
+            "start": {
+              "line": 72,
+              "column": 1
+            },
+            "end": {
+              "line": 76,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 73,
+                "column": 1
+              },
+              "end": {
+                "line": 76,
+                "column": 2
+              }
+            }
+          ],
+          "body_origin": "explicit_original_source_body"
+        },
+        {
+          "name": "ProgressBar::SetProgressBackgroundColour(wxColour)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@ProgressBar@F@SetProgressBackgroundColour#$@S@wxColour#",
+          "mangled_name": "_ZN11ProgressBar27SetProgressBackgroundColourE8wxColour",
+          "definition_extent": {
+            "start": {
+              "line": 78,
+              "column": 1
+            },
+            "end": {
+              "line": 82,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 79,
+                "column": 1
+              },
+              "end": {
+                "line": 82,
+                "column": 2
+              }
+            }
+          ],
+          "body_origin": "explicit_original_source_body"
+        },
+        {
+          "name": "ProgressBar::Rescale()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@ProgressBar@F@Rescale#",
+          "mangled_name": "_ZN11ProgressBar7RescaleEv",
+          "definition_extent": {
+            "start": {
+              "line": 84,
+              "column": 1
+            },
+            "end": {
+              "line": 87,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 85,
+                "column": 1
+              },
+              "end": {
+                "line": 87,
+                "column": 2
+              }
+            }
+          ],
+          "body_origin": "explicit_original_source_body"
+        },
+        {
+          "name": "ProgressBar::ShowNumber(bool)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@ProgressBar@F@ShowNumber#b#",
+          "mangled_name": "_ZN11ProgressBar10ShowNumberEb",
+          "definition_extent": {
+            "start": {
+              "line": 89,
+              "column": 1
+            },
+            "end": {
+              "line": 93,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 90,
+                "column": 1
+              },
+              "end": {
+                "line": 93,
+                "column": 2
+              }
+            }
+          ],
+          "body_origin": "explicit_original_source_body"
+        },
+        {
+          "name": "ProgressBar::Disable(wxString)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@ProgressBar@F@Disable#$@S@wxString#",
+          "mangled_name": "_ZN11ProgressBar7DisableE8wxString",
+          "definition_extent": {
+            "start": {
+              "line": 95,
+              "column": 1
+            },
+            "end": {
+              "line": 101,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 96,
+                "column": 1
+              },
+              "end": {
+                "line": 101,
+                "column": 2
+              }
+            }
+          ],
+          "body_origin": "explicit_original_source_body"
+        },
+        {
+          "name": "ProgressBar::SetValue(int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@ProgressBar@F@SetValue#I#",
+          "mangled_name": "_ZN11ProgressBar8SetValueEi",
+          "definition_extent": {
+            "start": {
+              "line": 103,
+              "column": 1
+            },
+            "end": {
+              "line": 107,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 104,
+                "column": 1
+              },
+              "end": {
+                "line": 107,
+                "column": 2
+              }
+            }
+          ],
+          "body_origin": "explicit_original_source_body"
+        },
+        {
+          "name": "ProgressBar::Reset()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@ProgressBar@F@Reset#",
+          "mangled_name": "_ZN11ProgressBar5ResetEv",
+          "definition_extent": {
+            "start": {
+              "line": 109,
+              "column": 1
+            },
+            "end": {
+              "line": 113,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 110,
+                "column": 1
+              },
+              "end": {
+                "line": 113,
+                "column": 2
+              }
+            }
+          ],
+          "body_origin": "explicit_original_source_body"
+        },
+        {
+          "name": "ProgressBar::SetProgress(int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@ProgressBar@F@SetProgress#I#",
+          "mangled_name": "_ZN11ProgressBar11SetProgressEi",
+          "definition_extent": {
+            "start": {
+              "line": 115,
+              "column": 1
+            },
+            "end": {
+              "line": 122,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 116,
+                "column": 1
+              },
+              "end": {
+                "line": 122,
+                "column": 2
+              }
+            }
+          ],
+          "body_origin": "explicit_original_source_body"
+        },
+        {
+          "name": "ProgressBar::SetVerticalSpace(int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@ProgressBar@F@SetVerticalSpace#I#",
+          "mangled_name": "_ZN11ProgressBar16SetVerticalSpaceEi",
+          "definition_extent": {
+            "start": {
+              "line": 125,
+              "column": 1
+            },
+            "end": {
+              "line": 133,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 126,
+                "column": 1
+              },
+              "end": {
+                "line": 133,
+                "column": 2
+              }
+            }
+          ],
+          "body_origin": "explicit_original_source_body"
+        },
+        {
+          "name": "ProgressBar::SetMinSize(const wxSize &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@ProgressBar@F@SetMinSize#&1$@S@wxSize#",
+          "mangled_name": "_ZN11ProgressBar10SetMinSizeERK6wxSize",
+          "definition_extent": {
+            "start": {
+              "line": 135,
+              "column": 1
+            },
+            "end": {
+              "line": 147,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 136,
+                "column": 1
+              },
+              "end": {
+                "line": 147,
+                "column": 2
+              }
+            }
+          ],
+          "body_origin": "explicit_original_source_body"
+        },
+        {
+          "name": "ProgressBar::paintEvent(wxPaintEvent &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@ProgressBar@F@paintEvent#&$@S@wxPaintEvent#",
+          "mangled_name": "_ZN11ProgressBar10paintEventER12wxPaintEvent",
+          "definition_extent": {
+            "start": {
+              "line": 150,
+              "column": 1
+            },
+            "end": {
+              "line": 155,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 151,
+                "column": 1
+              },
+              "end": {
+                "line": 155,
+                "column": 2
+              }
+            }
+          ],
+          "body_origin": "explicit_original_source_body"
+        },
+        {
+          "name": "ProgressBar::render(wxDC &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@ProgressBar@F@render#&$@S@wxDC#",
+          "mangled_name": "_ZN11ProgressBar6renderER4wxDC",
+          "definition_extent": {
+            "start": {
+              "line": 157,
+              "column": 1
+            },
+            "end": {
+              "line": 176,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 158,
+                "column": 1
+              },
+              "end": {
+                "line": 176,
+                "column": 2
+              }
+            }
+          ],
+          "body_origin": "explicit_original_source_body"
+        },
+        {
+          "name": "ProgressBar::doRender(wxDC &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@ProgressBar@F@doRender#&$@S@wxDC#",
+          "mangled_name": "_ZN11ProgressBar8doRenderER4wxDC",
+          "definition_extent": {
+            "start": {
+              "line": 178,
+              "column": 1
+            },
+            "end": {
+              "line": 251,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 179,
+                "column": 1
+              },
+              "end": {
+                "line": 251,
+                "column": 2
+              }
+            }
+          ],
+          "body_origin": "explicit_original_source_body"
+        },
+        {
+          "name": "ProgressBar::DoSetSize(int, int, int, int, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@ProgressBar@F@DoSetSize#I#I#I#I#I#",
+          "mangled_name": "_ZN11ProgressBar9DoSetSizeEiiiii",
+          "definition_extent": {
+            "start": {
+              "line": 254,
+              "column": 1
+            },
+            "end": {
+              "line": 257,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 255,
+                "column": 1
+              },
+              "end": {
+                "line": 257,
+                "column": 2
+              }
+            }
+          ],
+          "body_origin": "explicit_original_source_body"
+        }
+      ]
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/ProgressBar.hpp",
+      "source_sha256": "1a7310eed947c9cd6e95e73b7ec9ff101363a2aaf754a8bc2654966f2785c711",
+      "parse_valid": true,
+      "diagnostics": [],
+      "explicit_bodies": 1,
+      "obligations": [
+        {
+          "name": "ProgressBar::SetHeight(int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@ProgressBar@F@SetHeight#I#",
+          "mangled_name": "_ZN11ProgressBar9SetHeightEi",
+          "definition_extent": {
+            "start": {
+              "line": 49,
+              "column": 5
+            },
+            "end": {
+              "line": 53,
+              "column": 6
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 49,
+                "column": 40
+              },
+              "end": {
+                "line": 53,
+                "column": 6
+              }
+            }
+          ],
+          "body_origin": "explicit_original_source_body"
+        }
+      ]
+    }
+  ],
+  "fixture_syntax_preflight": [
+    {
+      "path": "tests/flashforge/progress_controls/test_progress_controls.cpp",
+      "source_sha256": "f7c35b8de2d1611946027845b817ca9e643f141447128cc72d3cb76880b12707",
+      "status": "syntax_parsed_only",
+      "diagnostics": [
+        {
+          "severity": 2,
+          "message": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/Widgets/ProgressBar.hpp:61:18: warning: 'DoSetSize' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]"
+        }
+      ],
+      "native_execution": false
+    },
+    {
+      "path": "tests/flashforge/progress_controls/font.cpp",
+      "source_sha256": "0177dbdd8e50860918963d791fd92181a6a07b5d60648989685d90dc8f99875a",
+      "status": "syntax_parsed_only",
+      "diagnostics": [],
+      "native_execution": false
+    }
+  ],
+  "macro_generated_obligations": [
+    {
+      "name": "ProgressBar::GetEventTable()",
+      "kind": "CXX_METHOD",
+      "usr": "c:@S@ProgressBar@F@GetEventTable#1",
+      "mangled_name": "_ZNK11ProgressBar13GetEventTableEv",
+      "definition_extent": {
+        "start": {
+          "line": 10,
+          "column": 1
+        },
+        "end": {
+          "line": 10,
+          "column": 40
+        }
+      },
+      "body_extents": [
+        {
+          "start": {
+            "line": 10,
+            "column": 1
+          },
+          "end": {
+            "line": 10,
+            "column": 40
+          }
+        }
+      ],
+      "path": "src/slic3r/GUI/Widgets/ProgressBar.cpp",
+      "source_sha256": "aa9af64c5b76092a70c5229368de377e61b2fd6a5f819709e5ef863124751d29",
+      "body_origin": "definition_generated_by_original_macro_invocation",
+      "original_invocation": "BEGIN_EVENT_TABLE(ProgressBar, wxPanel)",
+      "execution_credit": false
+    },
+    {
+      "name": "ProgressBar::GetEventHashTable()",
+      "kind": "CXX_METHOD",
+      "usr": "c:@S@ProgressBar@F@GetEventHashTable#1",
+      "mangled_name": "_ZNK11ProgressBar17GetEventHashTableEv",
+      "definition_extent": {
+        "start": {
+          "line": 10,
+          "column": 1
+        },
+        "end": {
+          "line": 10,
+          "column": 40
+        }
+      },
+      "body_extents": [
+        {
+          "start": {
+            "line": 10,
+            "column": 1
+          },
+          "end": {
+            "line": 10,
+            "column": 40
+          }
+        }
+      ],
+      "path": "src/slic3r/GUI/Widgets/ProgressBar.cpp",
+      "source_sha256": "aa9af64c5b76092a70c5229368de377e61b2fd6a5f819709e5ef863124751d29",
+      "body_origin": "definition_generated_by_original_macro_invocation",
+      "original_invocation": "BEGIN_EVENT_TABLE(ProgressBar, wxPanel)",
+      "execution_credit": false
+    }
+  ],
+  "inactive_platform_obligations": [
+    {
+      "path": "src/slic3r/GUI/Widgets/ProgressBar.cpp",
+      "source_sha256": "aa9af64c5b76092a70c5229368de377e61b2fd6a5f819709e5ef863124751d29",
+      "name": "ProgressBar::render Windows memory/GCDC path",
+      "kind": "inactive_conditional_branch_within_active_definition",
+      "guard": "__WXMSW__",
+      "enclosing_definition": "ProgressBar::render(wxDC &)",
+      "source_extent": {
+        "start": {
+          "line": 159,
+          "column": 1
+        },
+        "end": {
+          "line": 173,
+          "column": 1
+        }
+      },
+      "inventory_method": "lexical original-source preprocessor branch",
+      "platform_sdk_parsed": false,
+      "active_in_linux_profile": false,
+      "execution_credit": false
+    }
+  ],
+  "unforced_paths": [
+    {
+      "path": "src/slic3r/GUI/Widgets/ProgressBar.cpp",
+      "source_sha256": "aa9af64c5b76092a70c5229368de377e61b2fd6a5f819709e5ef863124751d29",
+      "lines": [
+        39
+      ],
+      "anchor": "wxWindow::Create(parent, id, pos, size);",
+      "reason": "A real native child requires a non-null valid parent; null native construction is not used.",
+      "excluded_from_raw_coverage": false,
+      "execution_credit": false
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/ProgressBar.cpp",
+      "source_sha256": "aa9af64c5b76092a70c5229368de377e61b2fd6a5f819709e5ef863124751d29",
+      "lines": [
+        197,
+        220
+      ],
+      "anchor": "float(this->m_step) / float(this->m_max)",
+      "reason": "The fixture uses positive constructor ranges. Nonpositive maximum values can produce nonfinite or negative drawing geometry; they are not manufactured for coverage.",
+      "excluded_from_raw_coverage": false,
+      "execution_credit": false
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/ProgressBar.cpp",
+      "source_sha256": "aa9af64c5b76092a70c5229368de377e61b2fd6a5f819709e5ef863124751d29",
+      "lines": [
+        127
+      ],
+      "anchor": "space * 2 >= m_miniHeight",
+      "reason": "The fixture checks accepted, rejected, exact-boundary and bounded negative offsets. Values whose doubling overflows signed int are not executed.",
+      "excluded_from_raw_coverage": false,
+      "execution_credit": false
+    }
+  ],
+  "unimplemented_declarations": [
+    {
+      "path": "src/slic3r/GUI/Widgets/ProgressBar.hpp",
+      "source_sha256": "1a7310eed947c9cd6e95e73b7ec9ff101363a2aaf754a8bc2654966f2785c711",
+      "name": "ProgressBar::ProgressBar()",
+      "line": 10,
+      "status": "declaration_without_definition_in_original_translation_unit",
+      "execution_credit": false
+    }
+  ]
+}

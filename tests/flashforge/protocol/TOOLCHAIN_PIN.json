@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "turbo_lean_repository": "https://github.com/Th0rgal/turbo-lean",
+  "turbo_lean_commit": "cf2b536909b0c2ef1ee006dcea66e55e3e287d3a",
+  "tested_linux_binary_sha256": "09448f8b0733a90c5ce59971af2e44bff93d9854787af948b21705ed101dd9a5",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "kernel": "standard"
+}

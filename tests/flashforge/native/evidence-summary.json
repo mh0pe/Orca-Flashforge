@@ -1,0 +1,1221 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "platform": "linux",
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "checkout_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "reconstructed_after_reset": true,
+  "historical_execution_reused": false,
+  "cases_passed": 26,
+  "assertions_passed": 179,
+  "coverage_exclusions": [],
+  "mutations": [
+    {
+      "name": "priority_reversed",
+      "status": "rejected_by_assertion",
+      "source_sha256": "a598cf66459d98a6cb159a569d7547079824cbbefeea01ba4182ccf6c52a3f30",
+      "run_log_sha256": "8c474fb33aabdafefdd351304109a82d8dd5f163b9add3df52aa9ed8da065db7",
+      "instrumented": false
+    },
+    {
+      "name": "wait_success_lost",
+      "status": "rejected_by_assertion",
+      "source_sha256": "721502b8bcaf5701ca439a3e242a76bf726f2f6c0443921b144ce2824da8e052",
+      "run_log_sha256": "370b79f46bb59a720ec456383c9ff2711d5d7f8bc94372469385f9356fe9c5a2",
+      "instrumented": false
+    },
+    {
+      "name": "singleton_identity_lost",
+      "status": "rejected_by_assertion",
+      "source_sha256": "aa0f76eb1e8c4256e6beb07428c8c86312fb9b8bd210f479feb9b27f1192a1fe",
+      "run_log_sha256": "9781e3e0892c17e7ad01714466b287112bc52a4cc82d87ac073fe35b6beb2c7c",
+      "instrumented": false
+    },
+    {
+      "name": "post_event_code_lost",
+      "status": "rejected_by_assertion",
+      "source_sha256": "62195ea7288e0a23f72c59fff42c02eef9b9ba48416aee791e00053c96746e62",
+      "run_log_sha256": "75899d870f772aba9e2986f76a6908f10d0c4bff5f0cf369931f9f43d4865aea",
+      "instrumented": false
+    }
+  ],
+  "report": "build/flashforge-native/results.json",
+  "report_sha256": "bc7990aadc6b33dc71bbee388e4be887ec22d5d3d04faf9bec8b6a989fcf0f4d",
+  "build_directory": "build/flashforge-native",
+  "coverage": {
+    "files": {
+      "src/slic3r/GUI/FlashForge/ComThreadPool.hpp": {
+        "lines": 0,
+        "covered_lines": 0,
+        "uncovered_lines": [],
+        "branches": 0,
+        "covered_branches": 0,
+        "uncovered_throw_branches": 0,
+        "uncovered_branches": [],
+        "functions": 0,
+        "covered_functions": 0
+      },
+      "src/slic3r/GUI/FlashForge/ComThreadPool.cpp": {
+        "lines": 56,
+        "covered_lines": 56,
+        "uncovered_lines": [],
+        "branches": 56,
+        "covered_branches": 42,
+        "uncovered_throw_branches": 14,
+        "uncovered_branches": [
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 3,
+            "destination_block_id": 5,
+            "line": 8
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 2,
+            "destination_block_id": 40,
+            "line": 14
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 5,
+            "destination_block_id": 37,
+            "line": 16
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 7,
+            "destination_block_id": 35,
+            "line": 19
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 8,
+            "destination_block_id": 35,
+            "line": 20
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 9,
+            "destination_block_id": 35,
+            "line": 21
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 18,
+            "destination_block_id": 34,
+            "line": 26
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 28,
+            "destination_block_id": 38,
+            "line": 29
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 2,
+            "destination_block_id": 24,
+            "line": 55
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 3,
+            "destination_block_id": 22,
+            "line": 56
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 14,
+            "destination_block_id": 21,
+            "line": 60
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 2,
+            "destination_block_id": 15,
+            "line": 67
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 4,
+            "destination_block_id": 13,
+            "line": 69
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 2,
+            "destination_block_id": 7,
+            "line": 75
+          }
+        ],
+        "functions": 7,
+        "covered_functions": 7
+      },
+      "src/slic3r/GUI/FlashForge/WaitEvent.cpp": {
+        "lines": 21,
+        "covered_lines": 21,
+        "uncovered_lines": [],
+        "branches": 18,
+        "covered_branches": 13,
+        "uncovered_throw_branches": 5,
+        "uncovered_branches": [
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 3,
+            "destination_block_id": 5,
+            "line": 6
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 2,
+            "destination_block_id": 6,
+            "line": 12
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 2,
+            "destination_block_id": 14,
+            "line": 18
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 2,
+            "destination_block_id": 13,
+            "line": 30
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 6,
+            "destination_block_id": 11,
+            "line": 35
+          }
+        ],
+        "functions": 4,
+        "covered_functions": 4
+      },
+      "src/slic3r/GUI/FlashForge/ComCommandQue.hpp": {
+        "lines": 0,
+        "covered_lines": 0,
+        "uncovered_lines": [],
+        "branches": 0,
+        "covered_branches": 0,
+        "uncovered_throw_branches": 0,
+        "uncovered_branches": [],
+        "functions": 0,
+        "covered_functions": 0
+      },
+      "src/slic3r/GUI/FlashForge/ComCommandQue.cpp": {
+        "lines": 49,
+        "covered_lines": 49,
+        "uncovered_lines": [],
+        "branches": 56,
+        "covered_branches": 41,
+        "uncovered_throw_branches": 13,
+        "uncovered_branches": [
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 2,
+            "destination_block_id": 6,
+            "line": 8
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 2,
+            "destination_block_id": 16,
+            "line": 24
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 4,
+            "destination_block_id": 13,
+            "line": 25
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 2,
+            "destination_block_id": 17,
+            "line": 35
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": false,
+            "source_block_id": 7,
+            "destination_block_id": 11,
+            "line": 37
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 2,
+            "destination_block_id": 47,
+            "line": 46
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 15,
+            "destination_block_id": 16,
+            "line": 48
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 8,
+            "destination_block_id": 39,
+            "line": 49
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 10,
+            "destination_block_id": 39,
+            "line": 50
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 24,
+            "destination_block_id": 40,
+            "line": 56
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 19,
+            "destination_block_id": 45,
+            "line": 57
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 29,
+            "destination_block_id": 41,
+            "line": 62
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 14,
+            "destination_block_id": 25,
+            "line": 74
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 9,
+            "destination_block_id": 26,
+            "line": 75
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 16,
+            "destination_block_id": 26,
+            "line": 79
+          }
+        ],
+        "functions": 6,
+        "covered_functions": 6
+      },
+      "src/slic3r/GUI/FlashForge/ComCommand.hpp": {
+        "lines": 10,
+        "covered_lines": 10,
+        "uncovered_lines": [],
+        "branches": 2,
+        "covered_branches": 2,
+        "uncovered_throw_branches": 0,
+        "uncovered_branches": [],
+        "functions": 5,
+        "covered_functions": 4
+      },
+      "src/slic3r/GUI/FlashForge/MultiComEvent.cpp": {
+        "lines": 0,
+        "covered_lines": 0,
+        "uncovered_lines": [],
+        "branches": 0,
+        "covered_branches": 0,
+        "uncovered_throw_branches": 0,
+        "uncovered_branches": [],
+        "functions": 0,
+        "covered_functions": 0
+      },
+      "src/slic3r/GUI/FlashForge/Singleton.hpp": {
+        "lines": 3,
+        "covered_lines": 3,
+        "uncovered_lines": [],
+        "branches": 10,
+        "covered_branches": 5,
+        "uncovered_throw_branches": 1,
+        "uncovered_branches": [
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": false,
+            "source_block_id": 4,
+            "destination_block_id": 10,
+            "line": 10
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 5,
+            "destination_block_id": 12,
+            "line": 10
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 8,
+            "destination_block_id": 9,
+            "line": 10
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 12,
+            "destination_block_id": 13,
+            "line": 10
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": false,
+            "source_block_id": 12,
+            "destination_block_id": 14,
+            "line": 10
+          }
+        ],
+        "functions": 1,
+        "covered_functions": 1
+      },
+      "src/slic3r/GUI/FlashForge/FreeInDestructor.h": {
+        "lines": 15,
+        "covered_lines": 15,
+        "uncovered_lines": [],
+        "branches": 0,
+        "covered_branches": 0,
+        "uncovered_throw_branches": 0,
+        "uncovered_branches": [],
+        "functions": 8,
+        "covered_functions": 8
+      },
+      "src/slic3r/GUI/FlashForge/WanDevTokenMgr.hpp": {
+        "lines": 17,
+        "covered_lines": 17,
+        "uncovered_lines": [],
+        "branches": 2,
+        "covered_branches": 1,
+        "uncovered_throw_branches": 1,
+        "uncovered_branches": [
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 3,
+            "destination_block_id": 5,
+            "line": 20
+          }
+        ],
+        "functions": 5,
+        "covered_functions": 5
+      },
+      "src/slic3r/GUI/FlashForge/WaitEvent.hpp": {
+        "lines": 0,
+        "covered_lines": 0,
+        "uncovered_lines": [],
+        "branches": 0,
+        "covered_branches": 0,
+        "uncovered_throw_branches": 0,
+        "uncovered_branches": [],
+        "functions": 0,
+        "covered_functions": 0
+      },
+      "src/slic3r/GUI/FlashForge/MultiComEvent.hpp": {
+        "lines": 136,
+        "covered_lines": 136,
+        "uncovered_lines": [],
+        "branches": 120,
+        "covered_branches": 42,
+        "uncovered_throw_branches": 24,
+        "uncovered_branches": [
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 4,
+            "destination_block_id": 10,
+            "line": 33
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 6,
+            "destination_block_id": 7,
+            "line": 33
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 10,
+            "destination_block_id": 11,
+            "line": 33
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": false,
+            "source_block_id": 10,
+            "destination_block_id": 12,
+            "line": 33
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 4,
+            "destination_block_id": 10,
+            "line": 48
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 6,
+            "destination_block_id": 7,
+            "line": 48
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 10,
+            "destination_block_id": 11,
+            "line": 48
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": false,
+            "source_block_id": 10,
+            "destination_block_id": 12,
+            "line": 48
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 4,
+            "destination_block_id": 10,
+            "line": 61
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 6,
+            "destination_block_id": 7,
+            "line": 61
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 10,
+            "destination_block_id": 11,
+            "line": 61
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": false,
+            "source_block_id": 10,
+            "destination_block_id": 12,
+            "line": 61
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 4,
+            "destination_block_id": 10,
+            "line": 74
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 6,
+            "destination_block_id": 7,
+            "line": 74
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 10,
+            "destination_block_id": 11,
+            "line": 74
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": false,
+            "source_block_id": 10,
+            "destination_block_id": 12,
+            "line": 74
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 4,
+            "destination_block_id": 10,
+            "line": 91
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 6,
+            "destination_block_id": 7,
+            "line": 91
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 10,
+            "destination_block_id": 11,
+            "line": 91
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": false,
+            "source_block_id": 10,
+            "destination_block_id": 12,
+            "line": 91
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 4,
+            "destination_block_id": 10,
+            "line": 108
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 6,
+            "destination_block_id": 7,
+            "line": 108
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 10,
+            "destination_block_id": 11,
+            "line": 108
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": false,
+            "source_block_id": 10,
+            "destination_block_id": 12,
+            "line": 108
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 4,
+            "destination_block_id": 10,
+            "line": 125
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 6,
+            "destination_block_id": 7,
+            "line": 125
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 10,
+            "destination_block_id": 11,
+            "line": 125
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": false,
+            "source_block_id": 10,
+            "destination_block_id": 12,
+            "line": 125
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 4,
+            "destination_block_id": 10,
+            "line": 140
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 6,
+            "destination_block_id": 7,
+            "line": 140
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 10,
+            "destination_block_id": 11,
+            "line": 140
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": false,
+            "source_block_id": 10,
+            "destination_block_id": 12,
+            "line": 140
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 4,
+            "destination_block_id": 10,
+            "line": 154
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 6,
+            "destination_block_id": 7,
+            "line": 154
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 10,
+            "destination_block_id": 11,
+            "line": 154
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": false,
+            "source_block_id": 10,
+            "destination_block_id": 12,
+            "line": 154
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 4,
+            "destination_block_id": 10,
+            "line": 175
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 6,
+            "destination_block_id": 7,
+            "line": 175
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 10,
+            "destination_block_id": 11,
+            "line": 175
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": false,
+            "source_block_id": 10,
+            "destination_block_id": 12,
+            "line": 175
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 3,
+            "destination_block_id": 5,
+            "line": 192
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 4,
+            "destination_block_id": 10,
+            "line": 197
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 5,
+            "destination_block_id": 6,
+            "line": 197
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 10,
+            "destination_block_id": 11,
+            "line": 197
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": false,
+            "source_block_id": 10,
+            "destination_block_id": 12,
+            "line": 197
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 4,
+            "destination_block_id": 10,
+            "line": 216
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 6,
+            "destination_block_id": 7,
+            "line": 216
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 10,
+            "destination_block_id": 11,
+            "line": 216
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": false,
+            "source_block_id": 10,
+            "destination_block_id": 12,
+            "line": 216
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 3,
+            "destination_block_id": 5,
+            "line": 228
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 4,
+            "destination_block_id": 10,
+            "line": 233
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 6,
+            "destination_block_id": 7,
+            "line": 233
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 10,
+            "destination_block_id": 11,
+            "line": 233
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": false,
+            "source_block_id": 10,
+            "destination_block_id": 12,
+            "line": 233
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 3,
+            "destination_block_id": 5,
+            "line": 244
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 4,
+            "destination_block_id": 10,
+            "line": 249
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 6,
+            "destination_block_id": 7,
+            "line": 249
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 10,
+            "destination_block_id": 11,
+            "line": 249
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": false,
+            "source_block_id": 10,
+            "destination_block_id": 12,
+            "line": 249
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 3,
+            "destination_block_id": 5,
+            "line": 261
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 4,
+            "destination_block_id": 10,
+            "line": 266
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 6,
+            "destination_block_id": 7,
+            "line": 266
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 10,
+            "destination_block_id": 11,
+            "line": 266
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": false,
+            "source_block_id": 10,
+            "destination_block_id": 12,
+            "line": 266
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 3,
+            "destination_block_id": 5,
+            "line": 278
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 4,
+            "destination_block_id": 10,
+            "line": 283
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 6,
+            "destination_block_id": 7,
+            "line": 283
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 10,
+            "destination_block_id": 11,
+            "line": 283
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": false,
+            "source_block_id": 10,
+            "destination_block_id": 12,
+            "line": 283
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 4,
+            "destination_block_id": 10,
+            "line": 298
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 6,
+            "destination_block_id": 7,
+            "line": 298
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 10,
+            "destination_block_id": 11,
+            "line": 298
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": false,
+            "source_block_id": 10,
+            "destination_block_id": 12,
+            "line": 298
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 3,
+            "destination_block_id": 5,
+            "line": 307
+          },
+          {
+            "count": 0,
+            "throw": true,
+            "fallthrough": false,
+            "source_block_id": 4,
+            "destination_block_id": 10,
+            "line": 312
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 6,
+            "destination_block_id": 7,
+            "line": 312
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": true,
+            "source_block_id": 10,
+            "destination_block_id": 11,
+            "line": 312
+          },
+          {
+            "count": 0,
+            "throw": false,
+            "fallthrough": false,
+            "source_block_id": 10,
+            "destination_block_id": 12,
+            "line": 312
+          }
+        ],
+        "functions": 39,
+        "covered_functions": 39
+      }
+    },
+    "totals": {
+      "lines": 307,
+      "covered_lines": 307,
+      "branches": 264,
+      "covered_branches": 146,
+      "uncovered_throw_branches": 58,
+      "functions": 75,
+      "covered_functions": 74
+    }
+  },
+  "source_sha256": {
+    "src/slic3r/GUI/FlashForge/ComThreadPool.cpp": "ebd8edefcafba36b1254f4227b8a6c5cb37829112cea93406c5d792aec4c1a16",
+    "src/slic3r/GUI/FlashForge/WaitEvent.cpp": "b84e36a9a39305fdc8ec0068165cad6db3c3fe23d3f446cddceb06281a70b53d",
+    "src/slic3r/GUI/FlashForge/ComCommandQue.cpp": "39697c7ea3b2f46921b745175f4aeb98df44d6ee53a86ff0444245063ce4c342",
+    "src/slic3r/GUI/FlashForge/ComCommand.cpp": "99aea3e24ec91271f50bb391ffbf71731497c42cc095747fd595d85768339916",
+    "src/slic3r/GUI/FlashForge/ComThreadPool.hpp": "bdea8a74fd60484282edb0b7f1266c332b1ca353cd32020723f24288400c7126",
+    "src/slic3r/GUI/FlashForge/WaitEvent.hpp": "96cf111fc3d6df746931ddb28fb2c477d84b083fbe161377e1ea3b88a38c9b33",
+    "src/slic3r/GUI/FlashForge/ComCommandQue.hpp": "2cf8f6cc27c99c6556ceed00742d7bde03058a334ee060b1aae47a1d3c4bdfb7",
+    "src/slic3r/GUI/FlashForge/ComCommand.hpp": "7f08be2d0989d8227212bf7e71d5516544da2d6f7f368c1d928e4dbf27c98969",
+    "src/slic3r/GUI/FlashForge/FreeInDestructor.h": "89a19f9e186752dd5c3bf1aef59a647d32f534395d52585496b766dc891597b0",
+    "src/slic3r/GUI/FlashForge/Singleton.hpp": "559cb711faf7138e6f2f92b96f387fe06b661033bbd8997213d530db9b01b6ce",
+    "src/slic3r/GUI/FlashForge/WanDevTokenMgr.hpp": "e3c885225596fc870ea6aac4bb67308cfce81be04551dc826b3caaff2a2d9e45",
+    "src/slic3r/GUI/FlashForge/MultiComEvent.cpp": "8e5cfd6cfd8eb5b02316128c10c1ecf929cce8e08b2cffe575296bb1520c4765",
+    "src/slic3r/GUI/FlashForge/MultiComEvent.hpp": "8753fe0b06754cfabc1784720cfb6010a51c7cf92860eb3b3f806b5af7ff278b",
+    "src/slic3r/GUI/FlashForge/MultiComDef.hpp": "82debde723d79c538c571fa5f3e5649ae643a1f539bda50e131e8dbc7a7a57fd",
+    "src/slic3r/GUI/FlashForge/FlashNetwork.h": "1277a9d97a798502c5391dd3e5984bacfb21e1ec40d6cd64ddcffbe53d16fe2e"
+  },
+  "fixture_sha256": {
+    "tests/flashforge/native/run.py": "1016b612a8e8df9fa91f18e838f387cd97307a41c9145fd46ac1559ad7f5ea11",
+    "tests/flashforge/native/test_native.cpp": "da95475cfa15a44b44aec0423b20fe1c3e929fd70c43b03324a295d3aab34d62",
+    "tests/flashforge/native/test_events.cpp": "089fff9912f860250b60d565ad3d3aa788b7ca20bfa571cb228650fed49a7ac7",
+    "tests/flashforge/native_support.py": "3dc2672eac4bc29fae0ea8d97767ba20a0052c2e59842a1a69cbee0f5ced0e33",
+    "tests/flashforge/multicom/run.py": "6b1bf75947d3b530ebfa786996b5b3e94873125ad9166a624913dcb2af143c41"
+  },
+  "binary_sha256": {
+    "test_native": "aaf5a0c4ae63f754a42d650d65bd0e5d13d0ef64b1c13da5456710bc4f40d214",
+    "test_events": "cf9a38882437212de9a27bfec1daadbad3c1edd0086742141e25d7cc19661644"
+  },
+  "raw_coverage_artifacts_sha256": {
+    "MultiComEvent.gcov.json.gz": "8eb11399fd29fc0ae4ebf0afda56375680064d4f1ba7b6c48042c4fbc67a9026",
+    "ComCommand.gcov.json.gz": "ab1b67ba007159739c352f3bb91bd0dc918cb490baf2d24ea73fbe64f1a1a7bb",
+    "WaitEvent.gcda": "e1dcfae417ebb3834ebdf55050d7a4bbc6f6570a913a8597196910d1c40694e0",
+    "ComCommandQue.gcda": "48d950f3914c54c0fd3611470543ee8efbebf5a2136c9e26a44cdcfd03956fc3",
+    "ComCommandQue.gcov.json.gz": "a743772566c3d76b5658410cb7bab1bb09db56bfae710aac55e6686088ab6047",
+    "WaitEvent.gcov.json.gz": "4d7261ea6273622b17d2efa0ad678d4fbc6341035ce5bda0e71b5567a9043942",
+    "ComThreadPool.gcov.json.gz": "3cb36ca83e2d803de0bca2b7ef4263f2010daf58ba7986f3818cdb11a2d5793e",
+    "test_native.gcda": "e1c0047879375ac2e343841f95298bd649bc378f71090a529487db50aaac0a52",
+    "MultiComEvent.gcno": "c1aa9f5f5bcda5aa8e93bc75dad40e5b53705dd6837193d87c18e56d5a3998af",
+    "test_events.gcov.json.gz": "7a4cba28d7635cc901fdd90ea98187b79535b5ef472f529f56b37ffaf75a3fb5",
+    "ComThreadPool.gcno": "d72a7a5d4070c08c0cdebbb3f975fd7fe84bbecb237fea796537cf2cb498f87a",
+    "test_native.gcov.json.gz": "90dda384e8327729781c0288504a7fcf89c89275d110216eaaaf9b11a6db0f4c",
+    "WaitEvent.gcno": "cb18dbb4ac32f8c46a356ccd3d171222981d981a977b885b49c5a3bbd8efb42d",
+    "MultiComEvent.gcda": "a6f61dea4abe6ab81badd321ad1e3292cc3653e560138d18bde3fd2fd0f35600",
+    "ComThreadPool.gcda": "4e9754186de24a771a5f70331ba4cfc4d0219f90cd8ea449e7a8930185c945a6",
+    "ComCommand.gcno": "423c76f80ec0d7d23fe5add40420b41c9dc76f24953c9f07738c379127ef9e0d",
+    "test_events.gcno": "83495df58187bc5f31909c7998be663ebed7316f4b6e3fea4ab87666bd0e3114",
+    "test_native.gcno": "fb2220cd660e3a2a13898acf4e6f7b16f3608064ce5443dc9dfd39c26d658f29",
+    "ComCommand.gcda": "92dbd3425abdece0bcdac7a6363d8d8e99b3364f5c01b10dbf4a0fc87daa2a3f",
+    "ComCommandQue.gcno": "880c15ab1965883fa864b1426c1f4470923ad0946e601e3632b05358e50746c1",
+    "test_events.gcda": "9bbb8f5e7d130602ca15d89259eb610f51d7ddd94056b43509649334e889e61e"
+  },
+  "artifact_sha256": {
+    "MultiComEvent.gcov.json.gz": "8eb11399fd29fc0ae4ebf0afda56375680064d4f1ba7b6c48042c4fbc67a9026",
+    "ComCommand.gcov.json.gz": "ab1b67ba007159739c352f3bb91bd0dc918cb490baf2d24ea73fbe64f1a1a7bb",
+    "WaitEvent.gcda": "e1dcfae417ebb3834ebdf55050d7a4bbc6f6570a913a8597196910d1c40694e0",
+    "ComCommandQue.gcda": "48d950f3914c54c0fd3611470543ee8efbebf5a2136c9e26a44cdcfd03956fc3",
+    "ComCommandQue.gcov.json.gz": "a743772566c3d76b5658410cb7bab1bb09db56bfae710aac55e6686088ab6047",
+    "WaitEvent.gcov.json.gz": "4d7261ea6273622b17d2efa0ad678d4fbc6341035ce5bda0e71b5567a9043942",
+    "ComThreadPool.gcov.json.gz": "3cb36ca83e2d803de0bca2b7ef4263f2010daf58ba7986f3818cdb11a2d5793e",
+    "test_native.gcda": "e1c0047879375ac2e343841f95298bd649bc378f71090a529487db50aaac0a52",
+    "MultiComEvent.gcno": "c1aa9f5f5bcda5aa8e93bc75dad40e5b53705dd6837193d87c18e56d5a3998af",
+    "test_events.gcov.json.gz": "7a4cba28d7635cc901fdd90ea98187b79535b5ef472f529f56b37ffaf75a3fb5",
+    "ComThreadPool.gcno": "d72a7a5d4070c08c0cdebbb3f975fd7fe84bbecb237fea796537cf2cb498f87a",
+    "test_native.gcov.json.gz": "90dda384e8327729781c0288504a7fcf89c89275d110216eaaaf9b11a6db0f4c",
+    "WaitEvent.gcno": "cb18dbb4ac32f8c46a356ccd3d171222981d981a977b885b49c5a3bbd8efb42d",
+    "MultiComEvent.gcda": "a6f61dea4abe6ab81badd321ad1e3292cc3653e560138d18bde3fd2fd0f35600",
+    "ComThreadPool.gcda": "4e9754186de24a771a5f70331ba4cfc4d0219f90cd8ea449e7a8930185c945a6",
+    "ComCommand.gcno": "423c76f80ec0d7d23fe5add40420b41c9dc76f24953c9f07738c379127ef9e0d",
+    "test_events.gcno": "83495df58187bc5f31909c7998be663ebed7316f4b6e3fea4ab87666bd0e3114",
+    "test_native.gcno": "fb2220cd660e3a2a13898acf4e6f7b16f3608064ce5443dc9dfd39c26d658f29",
+    "ComCommand.gcda": "92dbd3425abdece0bcdac7a6363d8d8e99b3364f5c01b10dbf4a0fc87daa2a3f",
+    "ComCommandQue.gcno": "880c15ab1965883fa864b1426c1f4470923ad0946e601e3632b05358e50746c1",
+    "test_events.gcda": "9bbb8f5e7d130602ca15d89259eb610f51d7ddd94056b43509649334e889e61e",
+    "test_native": "aaf5a0c4ae63f754a42d650d65bd0e5d13d0ef64b1c13da5456710bc4f40d214",
+    "test_events": "cf9a38882437212de9a27bfec1daadbad3c1edd0086742141e25d7cc19661644",
+    "events-run.log": "22efb7e43bc6b6085ae2f68569e87db21ee1c700934d38b7463daeaab8ce21de",
+    "native-run.log": "e6dbca83926b8d3e960fed944383527285235c0df979741a4bee371261232d46"
+  },
+  "eligible_for_rebase": false,
+  "complete_source_inventory": false,
+  "evidence_note": "Fresh reconstructed Linux execution of the specified original sources. The denominators contain emitted source only, keep all raw exception branches, and do not establish whole-fork or cross-platform coverage."
+}
