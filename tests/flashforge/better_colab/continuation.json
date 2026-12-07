@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "execution_service": "Better Colab",
+  "account_slot": "01",
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "upstream_target": "cb660ecfa5cd3913dcda7a73f892801bf3359d31",
+  "accepted_components": [
+    {
+      "name": "static_box",
+      "report": "/tmp/orca-e178-new-evidence/static_box-001/results.json",
+      "report_sha256": "45a857073c065082858632530f0f0c5ff33461d91fa8981046d2af5771fed02a",
+      "review": "tests/flashforge/static_box/colab-review.json",
+      "review_sha256": "70b6ad4deb19eea5a956cd6743be59db980d672ffcdabdbe9ab74be6b2e088cc",
+      "archive": {
+        "file_name": "Orca-Flashforge-StaticBox-Better-Colab-001.zip",
+        "local_path": "/workspace/scratch/e178136fa916/Orca-Flashforge-StaticBox-Better-Colab-001.zip",
+        "bytes": 8003038,
+        "sha256": "fd34e5837e3988ee6a9cda972314d74f1b00af87fbfbb9f4868fad19d3f09703",
+        "library_file_id": "libfile_fde3_f-6b4234c414d081918687fe48904185de_c44702440d7481919f3597ef8fe106b6",
+        "library_url": "https://chatgpt.com/library?file_id=libfile_fde3_f-6b4234c414d081918687fe48904185de_c44702440d7481919f3597ef8fe106b6&account_id=personal"
+      }
+    },
+    {
+      "name": "multicom_manager",
+      "report": "/tmp/orca-multicom-manager-e178-evidence/attempt002/results.json",
+      "report_sha256": "908b7d0b2394b264b35dc38b304389a15419ca716b4cda0142d1410cb9ba0dd5",
+      "review": "tests/flashforge/multicom_manager/independent-review.json",
+      "review_sha256": "de71be33546e8101aa7d1f644aba54bb42a6a3b8eaaf3f23fe12de216d950a3a",
+      "archive": {
+        "file_name": "Orca-Flashforge-MultiComMgr-Better-Colab-002.zip",
+        "local_path": "/workspace/scratch/e178136fa916/Orca-Flashforge-MultiComMgr-Better-Colab-002.zip",
+        "bytes": 10754456,
+        "sha256": "e69f69f97f8d1e6da2ecb3dd8ab3fb1bf55ec20fa8cf708e94e4454c7b19a268",
+        "library_file_id": "libfile_fde3_f-cb41f63bb4148191a289eb0475c130b9_c44702440d7481919f3597ef8fe106b6",
+        "library_url": "https://chatgpt.com/library?file_id=libfile_fde3_f-cb41f63bb4148191a289eb0475c130b9_c44702440d7481919f3597ef8fe106b6&account_id=personal"
+      }
+    },
+    {
+      "name": "device_filter",
+      "report": "/tmp/orca-device-filter-e178-evidence-005/native/results.json",
+      "report_sha256": "c9ea8795e4920394c74484af474ba09c5b245967eea85cc7d1f58822ca67568b",
+      "review": "tests/flashforge/device_filter/native-review.json",
+      "review_sha256": "30e531f630dc4adfb395cda634bd5f43a00cf916fbad9a73825000fb55c25034",
+      "archive": {
+        "file_name": "Orca-Flashforge-DeviceFilter-Better-Colab-005.zip",
+        "local_path": "/tmp/Orca-Flashforge-DeviceFilter-Better-Colab-005.zip",
+        "bytes": 12955872,
+        "sha256": "946d92a09dad5312052aabef1b51a0a895cdf40bf530889b62fdec1e11f2dcf7",
+        "library_file_id": "libfile_fde3_f-04a63ca6c34481918f7ae3cce8011cbd_c44702440d7481919f3597ef8fe106b6",
+        "library_url": "https://chatgpt.com/library?file_id=libfile_fde3_f-04a63ca6c34481918f7ae3cce8011cbd_c44702440d7481919f3597ef8fe106b6&account_id=personal"
+      }
+    }
+  ],
+  "formal_review": {
+    "path": "tests/flashforge/device_filter/formal-review.json",
+    "sha256": "ebd921fa960d6b5350650ee22cca925ebc4c74959dc132e48d666f3c8deab19b"
+  },
+  "additional_investigations": [
+    {
+      "component": "fftextctrl_wxmsw",
+      "status": "running",
+      "execution_environment": "Windows PE and genuine wxMSW under Wine on Linux",
+      "accepted_coverage_credit": false,
+      "included_in_native_python_aggregate": false,
+      "scope": "Separate genuine-backend investigation; dependency builds and native execution pending."
+    }
+  ],
+  "gate_policy_changed": false,
+  "source_exclusions_added": [],
+  "branch_exclusions_added": [],
+  "assessment": {
+    "native_python_execution_reports": 28,
+    "separately_reviewed_javascript_reports": 4,
+    "formal_reports": 4,
+    "native_candidate_files_measured": 77,
+    "native_candidate_files_total": 264,
+    "nonempty_unmeasured_native_candidate_files": 186,
+    "empty_translation_unit_integration_obligations": 1,
+    "assessment_sha256": "729f8b4818c7e3882f936fa24f0ceab0ba28b049d464c6f8b48117616e778683",
+    "emitted_changed_native_lines": {
+      "covered": 6354,
+      "total": 7022,
+      "missing": 668
+    },
+    "emitted_changed_native_branches": {
+      "covered": 5692,
+      "total": 10071,
+      "missing": 4379
+    },
+    "emitted_native_functions": {
+      "executed": 795,
+      "total": 887
+    },
+    "invalid_evidence_reports": 0,
+    "current_fixture_drift": 0,
+    "current_proof_fixture_drift": 0,
+    "whole_source_percent": null,
+    "eligible_for_rebase": false,
+    "updated_by_better_colab_continuation": true
+  },
+  "assessor_sha256": "f7cf2f91901f5b762a4f61f6c399a7564817f0d612d3dfdf6594e16c21308ad5",
+  "scope_sha256": "16d2b47185a5b0b1c8dc2a2a19e91945060693219d5fe0915b5ebe0d87170734",
+  "baseline_unchanged": true,
+  "production_source_modified": false,
+  "rebase_performed": false
+}

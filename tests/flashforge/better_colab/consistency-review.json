@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "reviewer": "independent-audit-agent",
+  "review_script_sha256": "4e6480a8b26641b83e362f9f08d610b8a376f0e1218452a4a66f53144a41427e",
+  "status": "passed_for_partial_evidence_handoff",
+  "reviewed_git_head": "0ec715ce632f26cfb62f1a104a8fbeffa2bf5a62",
+  "reviewed_files_sha256": {
+    "tests/flashforge/README.md": "06b178b4c7d5f2b74f604183003b12df60c804962683d24e45515b4be52120a9",
+    "tests/flashforge/STATUS.md": "321a1da9a7dabd0ae8f3e54ba616d16c1a32a6c11a28e368f33fc6d15c334a1a",
+    "tests/flashforge/KNOWN_UNREACHABLE.md": "264508b24d67aa745a5d9cce3137f9f595555d7656ce95d2ab9fb8872559920f",
+    "tests/flashforge/known-unreachable.json": "51989597e7f0bb5aba4e69c5459eeb0d8ac8fc5cd45e4fe81a09e66a5f170994",
+    "tests/flashforge/latest-runs.json": "808c8d8a0339430e2a5e3f290d22b1fa750f2d5be2ccb79a1ad9f1d0cac54f6d",
+    "tests/flashforge/coverage-assessment.json": "729f8b4818c7e3882f936fa24f0ceab0ba28b049d464c6f8b48117616e778683",
+    "tests/flashforge/baseline.json": "c77b4f21fc216193536a98f1df1f5c437d7b2ca4a7fd34147e4f22722a6592c0",
+    "tests/flashforge/scope.json": "16d2b47185a5b0b1c8dc2a2a19e91945060693219d5fe0915b5ebe0d87170734",
+    "tests/flashforge/assess.py": "f7cf2f91901f5b762a4f61f6c399a7564817f0d612d3dfdf6594e16c21308ad5",
+    "tests/flashforge/device_filter/COLAB_RESULTS.md": "1e23fef3652daa54750bef3e48aa91d1fa22d4ef465d4f063d32b7a1d12daa60",
+    "tests/flashforge/device_filter/native-review.json": "30e531f630dc4adfb395cda634bd5f43a00cf916fbad9a73825000fb55c25034",
+    "tests/flashforge/device_filter/formal-review.json": "ebd921fa960d6b5350650ee22cca925ebc4c74959dc132e48d666f3c8deab19b",
+    "tests/flashforge/static_box/COLAB_RESULTS.md": "28ee2daba05d0610b3e1110c8bfa82b9b3410253044d964771cdd0b0e9dbeffe",
+    "tests/flashforge/static_box/colab-review.json": "70b6ad4deb19eea5a956cd6743be59db980d672ffcdabdbe9ab74be6b2e088cc",
+    "tests/flashforge/multicom_manager/COLAB_RESULTS.md": "27985fcc9d3fd0def43b2a44ca9745186cab69906a29c799fafde68907c7e131",
+    "tests/flashforge/multicom_manager/independent-review.json": "de71be33546e8101aa7d1f644aba54bb42a6a3b8eaaf3f23fe12de216d950a3a",
+    "tests/flashforge/better_colab/README.md": "c4ba32328e0ce8598e92e748b5bf0f0eb7178dd7400e8a105d0d79384a95923d",
+    "tests/flashforge/better_colab/assessment-aggregate-summary.json": "645cfb4223a387f9fe444411bdb1cb5b6475b5c8d08a97a4e0a44a660f51f3cd",
+    "tests/flashforge/better_colab/assessment-execution-receipt.json": "1e85c365bac137514e4b4d8b82c049067ebed9616b22b2358915e0d5a77c4633",
+    "tests/flashforge/better_colab/assessment-invocation.json": "905c1b9e4c662cd4e6bdcdf584216c1c32244235100f69839a271baecd09892f",
+    "tests/flashforge/better_colab/continuation.json": "8419f10e45ebdbe336e301230a43e73296cbc61e420fd3e269ad43a7cc251b05"
+  },
+  "adopted_final_assessment_sha256": "729f8b4818c7e3882f936fa24f0ceab0ba28b049d464c6f8b48117616e778683",
+  "source_and_gate_unchanged": true,
+  "original_25_report_entries_unchanged": true,
+  "original_4_javascript_report_entries_unchanged": true,
+  "all_28_report_hashes_unchanged": true,
+  "fresh_fixture_bindings": [
+    {
+      "name": "static_box",
+      "fixture_files_current_and_unchanged": 14,
+      "report_sha256": "45a857073c065082858632530f0f0c5ff33461d91fa8981046d2af5771fed02a",
+      "review_sha256": "70b6ad4deb19eea5a956cd6743be59db980d672ffcdabdbe9ab74be6b2e088cc",
+      "archive_sha256": "fd34e5837e3988ee6a9cda972314d74f1b00af87fbfbb9f4868fad19d3f09703"
+    },
+    {
+      "name": "multicom_manager",
+      "fixture_files_current_and_unchanged": 6,
+      "report_sha256": "908b7d0b2394b264b35dc38b304389a15419ca716b4cda0142d1410cb9ba0dd5",
+      "review_sha256": "de71be33546e8101aa7d1f644aba54bb42a6a3b8eaaf3f23fe12de216d950a3a",
+      "archive_sha256": "e69f69f97f8d1e6da2ecb3dd8ab3fb1bf55ec20fa8cf708e94e4454c7b19a268"
+    },
+    {
+      "name": "device_filter",
+      "fixture_files_current_and_unchanged": 23,
+      "report_sha256": "c9ea8795e4920394c74484af474ba09c5b245967eea85cc7d1f58822ca67568b",
+      "review_sha256": "30e531f630dc4adfb395cda634bd5f43a00cf916fbad9a73825000fb55c25034",
+      "archive_sha256": "946d92a09dad5312052aabef1b51a0a895cdf40bf530889b62fdec1e11f2dcf7"
+    }
+  ],
+  "formal_reports": 4,
+  "formal_laws": 29,
+  "formal_native_comparisons": 16609,
+  "formal_process_output_streams_checked": 126,
+  "native_cases_excluding_protocol_vectors": 2609,
+  "python_cases": 44,
+  "javascript_cases": 237,
+  "combined_named_cases": 2890,
+  "native_assertions": 834222,
+  "native_python_semantic_controls": 265,
+  "javascript_semantic_controls": 35,
+  "combined_semantic_controls": 300,
+  "measured_native_files": 77,
+  "native_candidate_files": 264,
+  "complete_function_body_inventory": false,
+  "whole_source_percent": null,
+  "eligible_for_rebase": false,
+  "strict_exit_code": 2,
+  "fftextctrl_investigation_running_and_outside_aggregate": true,
+  "device_filter_raw_header_branch_coalescing_verified": true,
+  "resolved_findings": [
+    {
+      "file": "tests/flashforge/STATUS.md",
+      "finding": "A blanket original-source-snapshot claim applied to all three archives. MultiComMgr retains original source identities and compiler dependencies, while its input archives contain only fixture sources.",
+      "resolution": "Documentation now distinguishes embedded StaticBox/DeviceFilter source snapshots from MultiComMgr originals recovered from the pinned Git commit. No evidence or scope was changed."
+    }
+  ],
+  "remaining_blocking_findings": [],
+  "review_limits": [
+    "Library object persistence is supported by the owner upload receipts. This review checked local archive bytes and consistency of Library identifiers/links, without downloading Library objects again.",
+    "The running FFTextCtrl backend observation is a snapshot and needs an updated terminal status when that investigation ends. It contributes nothing to this reviewed aggregate.",
+    "No native, formal, assessor or gate test was rerun for this metadata check; the exact already-validated final assessment and execution receipt were adopted byte-for-byte."
+  ]
+}

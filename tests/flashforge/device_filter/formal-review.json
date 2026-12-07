@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "reviewer": "independent-audit-agent",
+  "suite": "device_filter_contracts",
+  "evidence_path": "/tmp/orca-device-filter-e178-evidence-005/formal",
+  "review_script_sha256": "bb5f26b403b5f77aae7dc168c366d446fb355f44c580af22f2ba66918ec860fd",
+  "closure": {
+    "archive_sha256": "946d92a09dad5312052aabef1b51a0a895cdf40bf530889b62fdec1e11f2dcf7",
+    "archive_bytes": 12955872,
+    "exported_payloads": 1096,
+    "all_export_hashes_and_sizes_verified": true,
+    "initial_payloads_preserved_byte_for_byte": 656,
+    "native_review_receipt_sha256": "30e531f630dc4adfb395cda634bd5f43a00cf916fbad9a73825000fb55c25034",
+    "native_report_sha256": "c9ea8795e4920394c74484af474ba09c5b245967eea85cc7d1f58822ca67568b",
+    "formal_report_sha256": "960ef7094fd7b47b0b69c3c83fbe9c6867cbaa44d4e6e1b328a55ca74544bfce",
+    "accepted_native_subtree": "native",
+    "accepted_formal_subtree": "formal",
+    "failed_evidence_kept_under": "excluded"
+  },
+  "toolchain_recovery": {
+    "setup_receipt_sha256": "26440eda8756af74f2925f6d6f182fbb1cc55e233219e703ff71fa1abaab5e66",
+    "canonical_exact_installation": "/content/orca-flashforge-e178/formal-tools/elan-device-filter-003/toolchains/leanprover--lean4---v4.35.0",
+    "reported_hardlinked_regular_files": 17925,
+    "exact_original_tool_binary_hashes_preserved_across_three_attempts": true,
+    "binary_hashes": {
+      "lean_binary_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "lake_binary_sha256": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "turbo_lean_binary_sha256": "09448f8b0733a90c5ce59971af2e44bff93d9854787af948b21705ed101dd9a5"
+    },
+    "fallback_flags_added": false,
+    "resolver_or_frozen_fixture_modified": false,
+    "native_and_failed_evidence_identity_digests_recomputed": true,
+    "binary_bytes_external_to_export": true
+  },
+  "theorems": [
+    {
+      "decl": "DeviceFilterContracts.identical_press_has_no_event",
+      "status": "theorem_verified",
+      "kernel_engine": "standard",
+      "actual_exit_code": 0,
+      "stdout_sha256": "399046b5fd501f1d901dd03c4d28ee8b0efcdc3ea3338fd8c55fd0bcbf01f8b5",
+      "used_sorry": false
+    },
+    {
+      "decl": "DeviceFilterContracts.outside_has_no_event",
+      "status": "theorem_verified",
+      "kernel_engine": "standard",
+      "actual_exit_code": 0,
+      "stdout_sha256": "0f407473dd638a354c36e67b87e5cd575e69d7c0086ad80ad83b1c3d56fe39eb",
+      "used_sorry": false
+    },
+    {
+      "decl": "DeviceFilterContracts.pressing_has_no_release_event",
+      "status": "theorem_verified",
+      "kernel_engine": "standard",
+      "actual_exit_code": 0,
+      "stdout_sha256": "d21dcf078db3437e5279110096ace57d6a5eab19cd691b728fe624918ffc2194",
+      "used_sorry": false
+    },
+    {
+      "decl": "DeviceFilterContracts.inside_release_emits_once",
+      "status": "theorem_verified",
+      "kernel_engine": "standard",
+      "actual_exit_code": 0,
+      "stdout_sha256": "7242477f320dd41db5bc415e4cbda8b0e3c06173129c87926aa333a4d77decf5",
+      "used_sorry": false
+    },
+    {
+      "decl": "DeviceFilterContracts.pressed_color_has_priority",
+      "status": "theorem_verified",
+      "kernel_engine": "standard",
+      "actual_exit_code": 0,
+      "stdout_sha256": "8dfa9467663e854e7a55689087dbac291379f8dfa57c1d9fd0bec019dadeac7b",
+      "used_sorry": false
+    },
+    {
+      "decl": "DeviceFilterContracts.hover_color_has_priority",
+      "status": "theorem_verified",
+      "kernel_engine": "standard",
+      "actual_exit_code": 0,
+      "stdout_sha256": "d7b2efe8b426922a9a4245207f6c491055de8c00d10370e648bd609e347ab445",
+      "used_sorry": false
+    },
+    {
+      "decl": "DeviceFilterContracts.empty_layout_retains_border",
+      "status": "theorem_verified",
+      "kernel_engine": "standard",
+      "actual_exit_code": 0,
+      "stdout_sha256": "de05ed3b43d2262b9547c39decd92f73d29ef71522aba8ebfbb8784bea26e827",
+      "used_sorry": false
+    },
+    {
+      "decl": "DeviceFilterContracts.layout_height_counts_rows",
+      "status": "theorem_verified",
+      "kernel_engine": "standard",
+      "actual_exit_code": 0,
+      "stdout_sha256": "9ca2148e5cf2e985505b1e4944bd14527cd8f4dfe6397cd062eb1aa8f94ff798",
+      "used_sorry": false
+    }
+  ],
+  "axiom_audit": {
+    "actual_declarations": {
+      "identical_press_has_no_event": [],
+      "outside_has_no_event": [],
+      "pressing_has_no_release_event": [],
+      "inside_release_emits_once": [],
+      "pressed_color_has_priority": [],
+      "hover_color_has_priority": [],
+      "empty_layout_retains_border": [
+        "propext"
+      ],
+      "layout_height_counts_rows": []
+    },
+    "sorry_absent": true,
+    "stdout_sha256": "b46596c5a02991a8a39a495b8519f436e68f7929fd56b408250105b1fc4f7a65"
+  },
+  "correspondence": {
+    "actual_native_rows_equal_actual_lean_stdout": true,
+    "comparisons": 21,
+    "mismatches": 0,
+    "press_rows": 8,
+    "color_rows": 8,
+    "layout_rows": 5,
+    "native_layout_inputs": {
+      "row_height": 30,
+      "narrow_width": 80,
+      "wide_width": 202
+    },
+    "native_observations_sha256": "287b2cc2235896729c1797f68f7f63af4855b3d253083a77600b401fc1935602",
+    "lean_stdout_sha256": "238214b7ccc333543078b3b9ea63db43bd301394be3817bda3a4833270e90718"
+  },
+  "formal_negative_controls": [
+    {
+      "name": "false_release_event_count",
+      "source_sha256": "a1779db23457a329d9277c1fd5aa4f5a1972370cb26eae2a47f100b5556a8f7c",
+      "actual_exit_code": 1,
+      "semantic_falsehood_diagnostic_verified": true
+    },
+    {
+      "name": "deliberate_sorry",
+      "source_sha256": "58b4fb25e712289ccad4316751b15d9ad80b6e949eeff54e127241cef9f1d06d",
+      "actual_exit_code": 1,
+      "precise_soundness_hygiene_diagnostic_verified": true
+    }
+  ],
+  "excluded_failures": [
+    {
+      "path": "excluded/formal-attempt001/RESULT.json",
+      "sha256": "6ef9e57a992d3c6d228de8051239292a277bdd22d2a77cc09246e028a0960664",
+      "status": "failed",
+      "coverage_or_formal_credit": false,
+      "error": "TurboLean failed: DeviceFilterContracts.identical_press_has_no_event"
+    },
+    {
+      "path": "excluded/formal-attempt002/RESULT.json",
+      "sha256": "9fcda53f75bca80521bb724aa3c8dcc6e658c7140e49a37ac6bb0dad0198f7e3",
+      "status": "failed",
+      "coverage_or_formal_credit": false,
+      "error": "TurboLean failed: DeviceFilterContracts.identical_press_has_no_event"
+    },
+    {
+      "path": "excluded/formal-recovery-setup002/receipt.json",
+      "sha256": "2c9966a5b509e82b176685252c5a184d6e6d2f0fd9c0d666424dc105bb762b13",
+      "status": "failed",
+      "coverage_or_formal_credit": false,
+      "error": "Fresh formal run failed: TurboLean failed: DeviceFilterContracts.identical_press_has_no_event"
+    },
+    {
+      "path": "excluded/native-attempt001/results.json",
+      "sha256": "967fba10055cc96c2ab6bfe491493cfdb241aa0dd3da85c29bcd1155f19ab9f6",
+      "status": "failed",
+      "coverage_or_formal_credit": false,
+      "error": "Native command did not produce its exact expected exit; complete log retained: /content/orca-flashforge-e178/device_filter-001/run.log"
+    }
+  ],
+  "final_aggregate": {
+    "path": "/tmp/orca-e178-local-assessment/final-28-native-4-formal/assessment.json",
+    "sha256": "729f8b4818c7e3882f936fa24f0ceab0ba28b049d464c6f8b48117616e778683",
+    "accepted_native_python_reports": 28,
+    "accepted_formal_reports": 4,
+    "invalid_evidence": [],
+    "strict_exit_code": 2,
+    "eligible_for_rebase": false,
+    "native_source_denominator": 264,
+    "measured_native_files": 77,
+    "changed_emitted_lines": {
+      "covered": 6354,
+      "total": 7022,
+      "missing": 668
+    },
+    "changed_raw_branches": {
+      "covered": 5692,
+      "total": 10071,
+      "missing": 4379
+    }
+  },
+  "limitations": [
+    "This is a review of retained actual Colab execution and standard-kernel outputs; no second local proof execution is claimed.",
+    "The toolchain binaries are external dependencies. The recovery receipt binds their hashes across failed and successful attempts, and preserved strict canonical-path discovery without source or policy changes.",
+    "Seven model laws have no axioms; the empty-layout law uses only standard propext. No sorry axiom or admitted theorem was accepted.",
+    "The 21 equality comparisons bind actual native observations to the executable independent Lean model for the recorded finite corpus. They are not a universal C++ refinement proof or wx rendering proof.",
+    "Formal success adds no native coverage and does not narrow source, function, raw-branch or platform obligations.",
+    "The 100 percent all-source gate remains unsatisfied and unchanged."
+  ],
+  "status": "accepted_as_partial_native_correspondence_evidence"
+}

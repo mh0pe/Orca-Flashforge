@@ -12,7 +12,8 @@ commit `c45cc8216c184574c36873314ae7caea67c7a1ad`. The observations refer to tha
 source, not a later fix. The machine-readable counterpart is
 [known-unreachable.json](known-unreachable.json).
 
-The assessment snapshot is [coverage-assessment.json](coverage-assessment.json),
+The historical assessment snapshot is [coverage-assessment.json at the published
+checkpoint](https://github.com/mh0pe/Orca-Flashforge/blob/34db0571b2edc0e2918b8d8047d2e0a04f3ab834/tests/flashforge/coverage-assessment.json),
 SHA-256 `2cb0df754885793e18b5af8b9cd217e6b645873204c7bcf935f8691549fda83d`.
 If the current assessment changes, retrieve this exact version from the reviewed
 checkpoint when checking the recorded gaps. No assessment was rerun to create

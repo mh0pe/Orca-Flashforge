@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "status": "valid_partial_evidence_gate_blocked",
+  "accepted_native_python_reports": 28,
+  "accepted_formal_reports": 4,
+  "invalid_evidence": [],
+  "strict_exit_code": 2,
+  "candidate_files": 264,
+  "measured_files": 77,
+  "unmeasured_nonempty_files": 186,
+  "emitted_changed_lines": {
+    "covered": 6354,
+    "total": 7022,
+    "missing": 668
+  },
+  "emitted_changed_branches": {
+    "covered": 5692,
+    "total": 10071,
+    "missing": 4379
+  },
+  "functions": {
+    "emitted_functions": 887,
+    "executed_functions": 795
+  },
+  "whole_scope_line_percent": null,
+  "whole_scope_branch_percent": null,
+  "complete_function_body_inventory": false,
+  "eligible_for_rebase": false,
+  "required_platforms_missing": [
+    "macos",
+    "windows"
+  ],
+  "blocking_reasons": [
+    "Original native source remains without execution evidence",
+    "An independent complete native function-body denominator is not established",
+    "Measured changed native lines remain uncovered",
+    "Measured changed native branch outcomes remain uncovered",
+    "Original script or web behavior remains without execution evidence",
+    "Measured script statements or branches remain uncovered",
+    "Build and packaging changes retain unverified integration obligations",
+    "Deleted-source behavior retains integration obligations",
+    "Required native platform executions are missing"
+  ],
+  "delta_from_25_report_baseline": {
+    "measured_files": 5,
+    "emitted_changed_lines": {
+      "covered": 410,
+      "total": 921,
+      "missing": 511
+    },
+    "emitted_changed_branches": {
+      "covered": 372,
+      "total": 1698,
+      "missing": 1326
+    },
+    "functions": {
+      "emitted_functions": 139,
+      "executed_functions": 73
+    }
+  },
+  "new_actual_native_cases": 35,
+  "new_actual_native_assertions": 605,
+  "new_exact_native_mutation_controls": 47,
+  "new_model_laws": 8,
+  "new_native_model_comparisons": 21,
+  "new_formal_negative_controls": 2,
+  "assessor_sha256": "f7cf2f91901f5b762a4f61f6c399a7564817f0d612d3dfdf6594e16c21308ad5",
+  "assessment_sha256": "729f8b4818c7e3882f936fa24f0ceab0ba28b049d464c6f8b48117616e778683",
+  "execution_receipt_sha256": "1e85c365bac137514e4b4d8b82c049067ebed9616b22b2358915e0d5a77c4633",
+  "invocation_sha256": "905c1b9e4c662cd4e6bdcdf584216c1c32244235100f69839a271baecd09892f",
+  "independent_receipts": {
+    "static_box": {
+      "path": "/tmp/orca-e178-local-assessment/static-box-review/acceptance-receipt.json",
+      "sha256": "70b6ad4deb19eea5a956cd6743be59db980d672ffcdabdbe9ab74be6b2e088cc"
+    },
+    "multicom_manager": {
+      "path": "/tmp/orca-e178-local-assessment/multicom-manager-review/acceptance-receipt.json",
+      "sha256": "de71be33546e8101aa7d1f644aba54bb42a6a3b8eaaf3f23fe12de216d950a3a"
+    },
+    "device_filter_native": {
+      "path": "/tmp/orca-e178-local-assessment/device-filter-review/native-acceptance-receipt.json",
+      "sha256": "30e531f630dc4adfb395cda634bd5f43a00cf916fbad9a73825000fb55c25034"
+    },
+    "device_filter_formal": {
+      "path": "/tmp/orca-e178-local-assessment/device-filter-review/formal-acceptance-receipt.json",
+      "sha256": "ebd921fa960d6b5350650ee22cca925ebc4c74959dc132e48d666f3c8deab19b"
+    }
+  }
+}

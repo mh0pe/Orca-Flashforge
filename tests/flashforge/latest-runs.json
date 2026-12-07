@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-07T05:44:52.876962+00:00",
+  "generated_utc": "2026-12-07T09:34:45.220639+00:00",
   "status": "incomplete",
   "eligible_for_rebase": false,
   "baseline": {
@@ -639,11 +639,74 @@
       "native_execution_during_adoption": false,
       "formal_theorems_added": 0,
       "formal_native_comparisons_added": 0
+    },
+    {
+      "name": "static_box",
+      "report": "/tmp/orca-e178-new-evidence/static_box-001/results.json",
+      "sha256": "45a857073c065082858632530f0f0c5ff33461d91fa8981046d2af5771fed02a",
+      "cases": 9,
+      "assertions": 264,
+      "mutants_rejected": 19,
+      "execution_service": "Google Colab through Better Colab, account slot 01",
+      "execution_review": "tests/flashforge/static_box/colab-review.json",
+      "execution_review_sha256": "70b6ad4deb19eea5a956cd6743be59db980d672ffcdabdbe9ab74be6b2e088cc",
+      "complete_archive": {
+        "file_name": "Orca-Flashforge-StaticBox-Better-Colab-001.zip",
+        "local_path": "/workspace/scratch/e178136fa916/Orca-Flashforge-StaticBox-Better-Colab-001.zip",
+        "bytes": 8003038,
+        "sha256": "fd34e5837e3988ee6a9cda972314d74f1b00af87fbfbb9f4868fad19d3f09703",
+        "library_file_id": "libfile_fde3_f-6b4234c414d081918687fe48904185de_c44702440d7481919f3597ef8fe106b6",
+        "library_url": "https://chatgpt.com/library?file_id=libfile_fde3_f-6b4234c414d081918687fe48904185de_c44702440d7481919f3597ef8fe106b6&account_id=personal"
+      },
+      "selected_profile_complete": true,
+      "whole_component_coverage_complete": false
+    },
+    {
+      "name": "multicom_manager",
+      "report": "/tmp/orca-multicom-manager-e178-evidence/attempt002/results.json",
+      "sha256": "908b7d0b2394b264b35dc38b304389a15419ca716b4cda0142d1410cb9ba0dd5",
+      "cases": 16,
+      "assertions": 96,
+      "mutants_rejected": 8,
+      "execution_service": "Google Colab through Better Colab, account slot 01",
+      "execution_review": "tests/flashforge/multicom_manager/independent-review.json",
+      "execution_review_sha256": "de71be33546e8101aa7d1f644aba54bb42a6a3b8eaaf3f23fe12de216d950a3a",
+      "complete_archive": {
+        "file_name": "Orca-Flashforge-MultiComMgr-Better-Colab-002.zip",
+        "local_path": "/workspace/scratch/e178136fa916/Orca-Flashforge-MultiComMgr-Better-Colab-002.zip",
+        "bytes": 10754456,
+        "sha256": "e69f69f97f8d1e6da2ecb3dd8ab3fb1bf55ec20fa8cf708e94e4454c7b19a268",
+        "library_file_id": "libfile_fde3_f-cb41f63bb4148191a289eb0475c130b9_c44702440d7481919f3597ef8fe106b6",
+        "library_url": "https://chatgpt.com/library?file_id=libfile_fde3_f-cb41f63bb4148191a289eb0475c130b9_c44702440d7481919f3597ef8fe106b6&account_id=personal"
+      },
+      "selected_profile_complete": true,
+      "whole_component_coverage_complete": false
+    },
+    {
+      "name": "device_filter",
+      "report": "/tmp/orca-device-filter-e178-evidence-005/native/results.json",
+      "sha256": "c9ea8795e4920394c74484af474ba09c5b245967eea85cc7d1f58822ca67568b",
+      "cases": 10,
+      "assertions": 245,
+      "mutants_rejected": 20,
+      "execution_service": "Google Colab through Better Colab, account slot 01",
+      "execution_review": "tests/flashforge/device_filter/native-review.json",
+      "execution_review_sha256": "30e531f630dc4adfb395cda634bd5f43a00cf916fbad9a73825000fb55c25034",
+      "complete_archive": {
+        "file_name": "Orca-Flashforge-DeviceFilter-Better-Colab-005.zip",
+        "local_path": "/tmp/Orca-Flashforge-DeviceFilter-Better-Colab-005.zip",
+        "bytes": 12955872,
+        "sha256": "946d92a09dad5312052aabef1b51a0a895cdf40bf530889b62fdec1e11f2dcf7",
+        "library_file_id": "libfile_fde3_f-04a63ca6c34481918f7ae3cce8011cbd_c44702440d7481919f3597ef8fe106b6",
+        "library_url": "https://chatgpt.com/library?file_id=libfile_fde3_f-04a63ca6c34481918f7ae3cce8011cbd_c44702440d7481919f3597ef8fe106b6&account_id=personal"
+      },
+      "selected_profile_complete": true,
+      "whole_component_coverage_complete": false
     }
   ],
   "formal_reports": [
     {
-      "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-protocol-platform-final/RESULT.json",
+      "path": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/flashforge-protocol-platform-final/RESULT.json",
       "report_sha256": "dfbb21914ca7f8c5e878211411266a13f055680afe8bfe52b18a4077aaa9dd2d",
       "theorems": 5,
       "native_comparisons": 12293,
@@ -656,7 +719,7 @@
       "whole_cpp_refinement_proved": false
     },
     {
-      "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-formal-final/RESULT.json",
+      "path": "/tmp/orca-e178-historical/workspace/scratch/2643395b34b0/Orca-Flashforge/build/conversion-formal-final/RESULT.json",
       "report_sha256": "1888da03f814d31b709661f76d88a8b36420b1025392c361cab1066e93cd1f4e",
       "theorems": 9,
       "native_comparisons": 3855,
@@ -669,7 +732,7 @@
       "whole_cpp_refinement_proved": false
     },
     {
-      "path": "/orca-coverage-evidence/core003/Orca-Flashforge/build/colab-core-contracts/RESULT.json",
+      "path": "/tmp/orca-e178-historical/orca-coverage-evidence/core003/Orca-Flashforge/build/colab-core-contracts/RESULT.json",
       "report_sha256": "360903603de3044259b3d1671778c7c6d7b7912fac12e854ee283b50d9ab86ee",
       "theorems": 7,
       "native_comparisons": 440,
@@ -747,17 +810,42 @@
       "native_report_sha256": "193f7489e560ed915a60314bf7861b45fcb2aae567cf1557a33750bba96a145f",
       "current_fixture_changes": [],
       "whole_cpp_refinement_proved": false
+    },
+    {
+      "path": "/tmp/orca-device-filter-e178-evidence-005/formal/RESULT.json",
+      "report_sha256": "960ef7094fd7b47b0b69c3c83fbe9c6867cbaa44d4e6e1b328a55ca74544bfce",
+      "theorems": 8,
+      "native_comparisons": 21,
+      "kernel": "standard",
+      "checked_process_outputs": 26,
+      "comparison_kind": "original-native-device-filter-public-observations-v1",
+      "lean_output_sha256": "238214b7ccc333543078b3b9ea63db43bd301394be3817bda3a4833270e90718",
+      "native_observations_sha256": "287b2cc2235896729c1797f68f7f63af4855b3d253083a77600b401fc1935602",
+      "native_run_log_sha256": "6c65e9dc082bd90bf9485345c90fd07300d8fe962bb066ff8f425ae16c43ffc3",
+      "press_rows": 8,
+      "color_rows": 8,
+      "layout_rows": 5,
+      "actual_native_layout_arguments": {
+        "row_height": 30,
+        "narrow_width": 80,
+        "wide_width": 202
+      },
+      "validated_proof_project_snapshots": 7,
+      "validated_native_source_snapshots": 6,
+      "native_report_sha256": "c9ea8795e4920394c74484af474ba09c5b245967eea85cc7d1f58822ca67568b",
+      "current_fixture_changes": [],
+      "whole_cpp_refinement_proved": false
     }
   ],
   "assessment": "tests/flashforge/coverage-assessment.json",
-  "assessment_sha256": "2cb0df754885793e18b5af8b9cd217e6b645873204c7bcf935f8691549fda83d",
-  "native_regression_cases_excluding_protocol_vectors": 2574,
+  "assessment_sha256": "729f8b4818c7e3882f936fa24f0ceab0ba28b049d464c6f8b48117616e778683",
+  "native_regression_cases_excluding_protocol_vectors": 2609,
   "python_regression_cases": 44,
-  "native_assertions": 833617,
-  "semantic_mutants_rejected": 253,
+  "native_assertions": 834222,
+  "semantic_mutants_rejected": 300,
   "whole_source_percent": null,
-  "colab_runtime_created_for_job": true,
-  "colab_access_status": "The 25-report cutoff adds independently reviewed FFUtils allocation001 native evidence. Its worker and final guard passed and the complete export is preserved; its launcher retains KeyboardInterrupt with child exit 0, so successful orchestration is not claimed. The unchanged strict aggregate completed on connected Colab with exit 2. Earlier accepted CLI runs retain their recorded stopped-runtime observations. No current runtime inventory or cleanup action is inferred by this metadata adoption.",
+  "colab_runtime_created_for_job": false,
+  "colab_access_status": "Three new native suites executed through Better Colab slot01 and passed independent acceptance. The dedicated DeviceFilter formal run completed with the real pinned TurboLean and standard Lean kernel. The unchanged strict combined assessor ran locally against all retained hash-bound evidence and exited2. Shared-runtime availability and other sessions are not inferred from completed-job records.",
   "core_native_status": "Core003 passed forty cases and 1,338 assertions, with all eighty exact release/global/arena profile observations. Its complete saved export, fourteen raw profile groups, separate semantic and pressure controls, seven standard-kernel laws and 440 native/model comparisons passed independent acceptance. Only the original positive release cohort is adopted. Both failed attempts remain uncredited, and the interrupted historical continuation remains unknown.",
   "javascript_reports": [
     {
@@ -864,9 +952,9 @@
   ],
   "javascript_regression_cases": 237,
   "javascript_assertions": 6087,
-  "native_and_python_semantic_mutants_rejected": 218,
+  "native_and_python_semantic_mutants_rejected": 265,
   "javascript_semantic_mutants_rejected": 35,
-  "total_regression_cases_excluding_protocol_vectors": 2855,
+  "total_regression_cases_excluding_protocol_vectors": 2890,
   "colab_transport_checks_passed": 68,
   "colab_transport_review": "tests/flashforge/colab/toggle-profile-review.json",
   "colab_installed_parser_checks_passed": 12,
@@ -874,7 +962,7 @@
   "colab_transport_review_sha256": "62176c23239bf0f1ebd937f7691961dbbe5e08a44f3c653b42eb4a4d12afacf9",
   "coverage_gate_checks_passed": 98,
   "coverage_gate_review": "tests/flashforge/colab/toggle-profile-review.json",
-  "semantic_control_count_note": "Legacy mutants_rejected fields count rejected semantic source variants. Login, toggle, button, choice and progress include explicit policy controls as classified in each execution entry. Progress adds 27 injected faults and three policy changes, with its 31st full-fixture control retained UNEXECUTED; FFUtils adds ten rejected source variants. Scroll adds 32 injected-fault controls from its selected initialized Linux timer profile. Policy rejection characterizes existing behavior without labeling an alternative defective. Successful restoration controls are separate. Core003 remains separate: its positive report records zero standardized mutants_rejected, while supporting reports establish two distinct source mutations with four intended failures and one pressure assertion restoration. These supporting results add nothing to the current standardized totals, and no supporting profiles are merged into positive release coverage. FFUtils allocation001 adds three exact injected fallback-return faults. Its three successful restoration observations occur inside the three named positive cases and are not extra cases or rejected controls. The standardized totals are 218 native/Python plus 35 JavaScript controls; core supporting results remain separately counted.",
+  "semantic_control_count_note": "Legacy mutants_rejected fields count rejected semantic source variants. Login, toggle, button, choice and progress include explicit policy controls as classified in each execution entry. Progress adds 27 injected faults and three policy changes, with its 31st full-fixture control retained UNEXECUTED; FFUtils adds ten rejected source variants. Scroll adds 32 injected-fault controls from its selected initialized Linux timer profile. Policy rejection characterizes existing behavior without labeling an alternative defective. Successful restoration controls are separate. Core003 remains separate: its positive report records zero standardized mutants_rejected, while supporting reports establish two distinct source mutations with four intended failures and one pressure assertion restoration. These supporting results add nothing to the current standardized totals, and no supporting profiles are merged into positive release coverage. FFUtils allocation001 adds three exact injected fallback-return faults. Its three successful restoration observations occur inside the three named positive cases and are not extra cases or rejected controls. At the historical 25-report cutoff, the standardized totals were 218 native/Python plus 35 JavaScript controls; core supporting results remain separately counted. The Better Colab continuation adds 19 StaticBox, 8 MultiComMgr and 20 DeviceFilter exact injected-fault controls. Current standardized totals are 265 native/Python plus 35 JavaScript, 300 combined; formal false-claim and sorry controls remain separate.",
   "coverage_gate_review_sha256": "62176c23239bf0f1ebd937f7691961dbbe5e08a44f3c653b42eb4a4d12afacf9",
   "historical_colab_core_run": {
     "directory": "build/colab-job-cli-run-002",
@@ -1110,45 +1198,48 @@
   ],
   "new_colab_run_started_since_recovery": true,
   "prepared_unexecuted_components": [],
-  "colab_authentication_status": "authenticated",
+  "colab_authentication_status": "Connected Better Colab account slot01 used successfully for this continuation.",
   "colab_authentication_verified_utc": "2026-12-06T21:10Z",
-  "colab_runtime_inspection_status": "saved_evidence_only_no_runtime_access_during_25_report_adoption",
-  "active_colab_run": null,
+  "colab_runtime_inspection_status": "Existing shared CPU runtime reused; owned sessions only may be closed after collection. The runtime is not deleted by this continuation.",
+  "active_colab_run": {
+    "component": "fftextctrl_wxmsw",
+    "status": "running",
+    "execution_environment": "Windows PE and genuine wxMSW under Wine on Linux",
+    "accepted_coverage_credit": false,
+    "included_in_native_python_aggregate": false,
+    "scope": "Separate genuine-backend investigation; dependency builds and native execution pending."
+  },
   "new_native_suite_executed_since_recovery": true,
   "unaccepted_executed_components": [],
   "accepted_measurement_summary": {
-    "native_python_execution_reports": 25,
+    "native_python_execution_reports": 28,
     "separately_reviewed_javascript_reports": 4,
-    "native_candidate_files_measured": 72,
+    "formal_reports": 4,
+    "native_candidate_files_measured": 77,
     "native_candidate_files_total": 264,
-    "changed_by_operational_update": false,
-    "assessment_sha256": "2cb0df754885793e18b5af8b9cd217e6b645873204c7bcf935f8691549fda83d",
-    "whole_source_percent": null,
-    "eligible_for_rebase": false,
-    "updated_by_core003_adoption": true,
+    "nonempty_unmeasured_native_candidate_files": 186,
+    "empty_translation_unit_integration_obligations": 1,
+    "assessment_sha256": "729f8b4818c7e3882f936fa24f0ceab0ba28b049d464c6f8b48117616e778683",
     "emitted_changed_native_lines": {
-      "covered": 5944,
-      "total": 6101,
-      "missing": 157
+      "covered": 6354,
+      "total": 7022,
+      "missing": 668
     },
     "emitted_changed_native_branches": {
-      "covered": 5320,
-      "total": 8373,
-      "missing": 3053
+      "covered": 5692,
+      "total": 10071,
+      "missing": 4379
     },
     "emitted_native_functions": {
-      "executed": 722,
-      "total": 748
+      "executed": 795,
+      "total": 887
     },
-    "nonempty_unmeasured_native_candidate_files": 191,
-    "empty_translation_unit_integration_obligations": 1,
     "invalid_evidence_reports": 0,
     "current_fixture_drift": 0,
     "current_proof_fixture_drift": 0,
-    "updated_by_gui004_002_adoption": true,
-    "updated_by_progress002_ffutils002_adoption": true,
-    "updated_by_scroll003_adoption": true,
-    "updated_by_ffutils_allocation001_adoption": true
+    "whole_source_percent": null,
+    "eligible_for_rebase": false,
+    "updated_by_better_colab_continuation": true
   },
   "operational_evidence_references": {
     "core001_failure_review": {
@@ -1842,7 +1933,7 @@
       "sha256": "47d6f0ab39c724d622eac9fa8429113cfd97806e9a1efadbed98de54d1b4fa93"
     }
   },
-  "operational_observation_policy": "Only independently accepted reports enter these totals. This 25-report cutoff adds FFUtils allocation001 after complete export review, exact relocation and the actual unchanged strict Colab assessment. The historical V9 cutoff remains 21; Progress002 and FFUtils002 first entered 23 and Scroll003 first entered 24. Preserved failures, uncredited diagnostics and newer component work add no accepted coverage. These cutoff records do not assert a live runtime inventory.",
+  "operational_observation_policy": "Only independently accepted reports enter current totals. This28-report cutoff adds StaticBox001, MultiComMgr002 and DeviceFilter003. DeviceFilter formal verification is separately bound to its unchanged native report. Failed native, setup and formal attempts remain uncredited. Earlier operational records retain their own historical cutoffs.",
   "prepared_gui_profiles": [
     {
       "suite": "button_controls",
@@ -2104,7 +2195,7 @@
       "aggregate_overlap_ref": "scroll24_overlap_assessment"
     }
   ],
-  "prepared_unexecuted_components_scope": "The recorded button, choice, progress and scroll selected profiles are accepted with every retained unexecuted scenario, control and source obligation explicit. Later text-control work requires separate execution review and adoption.",
+  "prepared_unexecuted_components_scope": "Earlier selected GUI profiles retain every documented unexecuted scenario and control. StaticBox, MultiComMgr and DeviceFilter selected Linux profiles are now accepted. The separate FFTextCtrl wxMSW investigation is not merged into this native/Python aggregate.",
   "unaccepted_diagnostic_observations": [
     {
       "suite": "button_controls",
@@ -2243,7 +2334,16 @@
       "preservation_receipt_ref": "core002_preservation_receipt"
     }
   ],
-  "active_colab_component_runs": [],
+  "active_colab_component_runs": [
+    {
+      "component": "fftextctrl_wxmsw",
+      "status": "running",
+      "execution_environment": "Windows PE and genuine wxMSW under Wine on Linux",
+      "accepted_coverage_credit": false,
+      "included_in_native_python_aggregate": false,
+      "scope": "Separate genuine-backend investigation; dependency builds and native execution pending."
+    }
+  ],
   "shared_gui_integration_checks": {
     "review_ref": "shared_progress_cairo_integration_review",
     "transport_checks_passed": 68,
@@ -2252,9 +2352,9 @@
     "application_coverage_credit": false,
     "scope": "Progress strict-suite and fixed GUI registration plus button libcairo2-dev. Earlier 98 assessor checks retain their original historical receipt."
   },
-  "formal_theorems_verified": 21,
-  "formal_native_comparisons": 16588,
-  "formal_process_output_streams_checked": 100,
+  "formal_theorems_verified": 29,
+  "formal_native_comparisons": 16609,
+  "formal_process_output_streams_checked": 126,
   "core_control_evidence": {
     "status": "independently_verified_separate_from_standardized_mutant_total",
     "semantic_report": "/orca-coverage-evidence/core003/Orca-Flashforge/build/colab-core-controls/RESULT.json",
@@ -2424,7 +2524,7 @@
     "prior_physically_empty_records_removed_from_measured_file_count": 15,
     "prior_measured_files_after_correction": 62,
     "new_GUI_measured_files": 5,
-    "current_measured_files": 72,
+    "current_measured_files": 77,
     "prior_changed_line_branch_function_totals_unchanged": true,
     "raw_source_records_preserved": true,
     "empty_record_guard": "No measured candidate is created for a raw source record with neither line nor function records. Zero-hit emitted and function-only records still count as measurements.",
@@ -2434,7 +2534,8 @@
     "subsequent_progress_ffutils_measured_files_added": 4,
     "historical_23_report_measured_files": 71,
     "subsequent_scroll_measured_files_added": 1,
-    "scroll_shared_FFButton_line_branch_function_totals_unchanged": true
+    "scroll_shared_FFButton_line_branch_function_totals_unchanged": true,
+    "subsequent_better_colab_measured_files_added": 5
   },
   "historical_component_observations_before_adoption": [
     {
@@ -2512,6 +2613,17 @@
       "independent_assessment_review_ref": "ffutils_alloc25_independent_review",
       "recorded_execution_exit_code": 2,
       "eligible_for_rebase": false
+    },
+    {
+      "milestone": "Better Colab StaticBox, MultiComMgr and DeviceFilter adoption",
+      "accepted_native_python_reports": 28,
+      "formal_reports": 4,
+      "assessment_sha256": "729f8b4818c7e3882f936fa24f0ceab0ba28b049d464c6f8b48117616e778683",
+      "continuation_record": "tests/flashforge/better_colab/continuation.json",
+      "recorded_execution_exit_code": 2,
+      "eligible_for_rebase": false,
+      "previous_latest_runs_sha256": "1bf52ef76b071f6c176141cc97397c054b7d1267fa48de8b37842978cfe1c0a7",
+      "previous_public_snapshot": "34db0571b2edc0e2918b8d8047d2e0a04f3ab834"
     }
   ],
   "historical_allocation_adoption_overview": {
@@ -2524,13 +2636,17 @@
   },
   "case_count_interpretation": {
     "collection_response_ref": "ffutils_alloc25_collection_response",
-    "captured_native_cases_field": 14867,
-    "named_native_cases_excluding_protocol_vectors": 2574,
+    "named_native_cases_excluding_protocol_vectors": 2609,
     "protocol_vector_records_in_captured_field": 12293,
     "python_cases": 44,
     "javascript_cases": 237,
-    "total_named_regression_cases_excluding_protocol_vectors": 2855,
+    "total_named_regression_cases_excluding_protocol_vectors": 2890,
     "captured_response_rewritten": false,
-    "note": "The collection helper summed raw cases fields, including the protocol corpus. These vectors remain formal comparisons, not named regression cases."
+    "note": "The historical collection response is preserved at its25-report cutoff. Current named cases include35 additional Better Colab cases. The12,293 protocol vectors remain finite formal comparisons and are excluded from named regression-case totals.",
+    "historical_captured_native_cases_field": 14867
+  },
+  "better_colab_continuation": {
+    "record": "tests/flashforge/better_colab/continuation.json",
+    "sha256": "8419f10e45ebdbe336e301230a43e73296cbc61e420fd3e269ad43a7cc251b05"
   }
 }
