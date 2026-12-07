@@ -1,0 +1,496 @@
+{
+  "schema_version": 1,
+  "reviewer": "independent-audit-agent",
+  "suite": "static_box",
+  "evidence_path": "/tmp/orca-e178-new-evidence/static_box-001",
+  "review_script_sha256": "08af653dacce4bd61682f8c0559720f285e6ef1d8fe3957327fc019d514c03c9",
+  "artifact_validation": {
+    "export_files": 487,
+    "report_artifacts": 486,
+    "protected_positive_artifacts": 156,
+    "production_files_bound_to_pin": 45,
+    "fixture_files": 14,
+    "archive_sha256": "fd34e5837e3988ee6a9cda972314d74f1b00af87fbfbb9f4868fad19d3f09703",
+    "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad"
+  },
+  "positive": {
+    "cases": 9,
+    "assertions": 264,
+    "assertions_by_case": [
+      9,
+      8,
+      32,
+      40,
+      36,
+      64,
+      38,
+      28,
+      9
+    ],
+    "captures": 26,
+    "reference_rasters": 3,
+    "run_log_sha256": "5bd707faee305d0b065782d2e389b5f6722fe4c3d36a17905c61cc7751ace9ab",
+    "binary_sha256": "f1b8a63688a13e128078cf9492cf6a7df6d17e4514332907e302f21f909e6db4",
+    "validated_command_records": 83
+  },
+  "saved_raster_review": {
+    "uniform_images_all_rgb_checked": 18,
+    "declared_geometry_points_checked": 10,
+    "gradient_comparisons": [
+      {
+        "role": "gradient_mixed_channels",
+        "size": [
+          79,
+          7
+        ],
+        "all_rgb_pixels_equal": true,
+        "interior_closed_form_rows_verified": true,
+        "left_endpoint_rgb": [
+          [
+            38,
+            222,
+            91
+          ],
+          [
+            61,
+            199,
+            91
+          ],
+          [
+            85,
+            175,
+            92
+          ],
+          [
+            109,
+            152,
+            92
+          ],
+          [
+            132,
+            128,
+            93
+          ],
+          [
+            156,
+            104,
+            93
+          ],
+          [
+            179,
+            81,
+            94
+          ]
+        ],
+        "reference_sha256": "f0bfe295bdf7b2ca41f7f6c98d05334601ab91f9019728e7ae3235260d50f3f4"
+      },
+      {
+        "role": "gradient_reversed",
+        "size": [
+          79,
+          7
+        ],
+        "all_rgb_pixels_equal": true,
+        "interior_closed_form_rows_verified": true,
+        "left_endpoint_rgb": [
+          [
+            203,
+            57,
+            95
+          ],
+          [
+            179,
+            81,
+            95
+          ],
+          [
+            156,
+            104,
+            94
+          ],
+          [
+            132,
+            128,
+            94
+          ],
+          [
+            109,
+            152,
+            93
+          ],
+          [
+            85,
+            175,
+            93
+          ],
+          [
+            61,
+            199,
+            92
+          ]
+        ],
+        "reference_sha256": "88080249bf5860da132db34344626a53409d813a505aab9165a31ee5c0e8bb12"
+      },
+      {
+        "role": "gradient_one_pixel",
+        "size": [
+          1,
+          1
+        ],
+        "all_rgb_pixels_equal": true,
+        "interior_closed_form_rows_verified": false,
+        "left_endpoint_rgb": [
+          [
+            203,
+            57,
+            95
+          ]
+        ],
+        "reference_sha256": "5c61d5a3d7873eaeb0515286b17da38fdff3db6115f2d9f4d2a58ad004b60ab4"
+      }
+    ],
+    "endpoint_pixels_included_in_full_comparison": true,
+    "complete_border_raster_oracle_claimed": false
+  },
+  "controls": [
+    {
+      "name": "null_parent_black",
+      "completed_cases": 0,
+      "captures": 0,
+      "references": 0,
+      "exact_failure": "FAIL static_box: 201: StaticBox::GetParentBackgroundColor(nullptr)==white",
+      "source_sha256": "eb99a248fade55d6c9c1f13f1106a4f1441b5a2c71e2ec228f2e882d9acd9c14",
+      "binary_sha256": "a790f81733a35602911032db1dd9d19d30ef1464653900698f820bafbd633779",
+      "run_log_sha256": "f55d856c68af496bdbeb2c12dd8a850d0ab8e10596c558e984e67e91f0aec128",
+      "source_delta_exact": true,
+      "compile_and_link_succeeded": true,
+      "actual_exit_code": 1,
+      "diagnostic_or_timeout_failure": false,
+      "unchanged_images_before_failed_capture": true
+    },
+    {
+      "name": "native_parent_black",
+      "completed_cases": 0,
+      "captures": 0,
+      "references": 0,
+      "exact_failure": "FAIL static_box: 200: control.GetBackgroundColour()==host_color && parent_box->GetBackgroundColour()==host_color",
+      "source_sha256": "a48835cd62070444af6e15903ebef533b2051be49969fe1cefabb4aafa000e05",
+      "binary_sha256": "4b0f688e2be49f05e869894194abc6b4230098dd8051ac12d2432f84694d9603",
+      "run_log_sha256": "08e1a092f14c0dfadfde938d9ae532ac9dbd00012a0afe7d95b627189e57b89c",
+      "source_delta_exact": true,
+      "compile_and_link_succeeded": true,
+      "actual_exit_code": 1,
+      "diagnostic_or_timeout_failure": false,
+      "unchanged_images_before_failed_capture": true
+    },
+    {
+      "name": "single_primary_ignored",
+      "completed_cases": 1,
+      "captures": 0,
+      "references": 0,
+      "exact_failure": "FAIL static_box: 209: StaticBox::GetParentBackgroundColor(parent_box)==first",
+      "source_sha256": "99158c4abe2d9b904ff64e6dd6e9044659c03fbe3a2bd18c7c38761e69a4d5d7",
+      "binary_sha256": "b4950027947289b33a1bf6044bbbc85a2fe69279d03a913ef536b6685571b19f",
+      "run_log_sha256": "d2b88bac97a1db68d6884085ede75d9bfff7180c573996fef0ee452afc0c6b7a",
+      "source_delta_exact": true,
+      "compile_and_link_succeeded": true,
+      "actual_exit_code": 1,
+      "diagnostic_or_timeout_failure": false,
+      "unchanged_images_before_failed_capture": true
+    },
+    {
+      "name": "red_average_divisor_three",
+      "completed_cases": 1,
+      "captures": 0,
+      "references": 0,
+      "exact_failure": "FAIL static_box: 211: StaticBox::GetParentBackgroundColor(parent_box)==mean",
+      "source_sha256": "99a48a2b3fdd5884936c79cbde4f9bc7a7c389ae2e342c34b79c321f8335f7e9",
+      "binary_sha256": "e898c174c09857b45adda70520c17c3e8d50a5cbe736baadc57b87f7e2ad23ea",
+      "run_log_sha256": "374192eecb59e3ba7e1a29ef38471402010f3d89517bdf3e12e5cd06f9dcdc18",
+      "source_delta_exact": true,
+      "compile_and_link_succeeded": true,
+      "actual_exit_code": 1,
+      "diagnostic_or_timeout_failure": false,
+      "unchanged_images_before_failed_capture": true
+    },
+    {
+      "name": "green_average_wrong_channel",
+      "completed_cases": 1,
+      "captures": 0,
+      "references": 0,
+      "exact_failure": "FAIL static_box: 211: StaticBox::GetParentBackgroundColor(parent_box)==mean",
+      "source_sha256": "1b13629c500ae98ac1be05b152f51ab29a0ecd6d640060f93c31adce89326d1b",
+      "binary_sha256": "4d37531ea5931755528671f43849f8b4ee1d1d9b73207dd4cdb63740c636c8fb",
+      "run_log_sha256": "ec41e2025360d661425c1c9f443a548421f5da929b13660dbed46b8900b1df87",
+      "source_delta_exact": true,
+      "compile_and_link_succeeded": true,
+      "actual_exit_code": 1,
+      "diagnostic_or_timeout_failure": false,
+      "unchanged_images_before_failed_capture": true
+    },
+    {
+      "name": "blue_average_rounds_up",
+      "completed_cases": 1,
+      "captures": 0,
+      "references": 0,
+      "exact_failure": "FAIL static_box: 211: StaticBox::GetParentBackgroundColor(parent_box)==mean",
+      "source_sha256": "1f2320a2fb63ec1dd62fb8268b45ba59f81fc45776d0a73f71e7ec15672c6432",
+      "binary_sha256": "e21dca4f7f8fe96ed57a11ea738a2d1ae249fbea6cba2b60124ab9e387d972bc",
+      "run_log_sha256": "0de8eee011747a4428f5ac312980505825f5a03320169b79d090a3d2172ff828",
+      "source_delta_exact": true,
+      "compile_and_link_succeeded": true,
+      "actual_exit_code": 1,
+      "diagnostic_or_timeout_failure": false,
+      "unchanged_images_before_failed_capture": true
+    },
+    {
+      "name": "background_normal_replace_omitted",
+      "completed_cases": 1,
+      "captures": 0,
+      "references": 0,
+      "exact_failure": "FAIL static_box: 219: StaticBox::GetParentBackgroundColor(parent_box)==second",
+      "source_sha256": "4c27fa332aec5802d515f67fb42e73c4f0a3280d317ca1d78232ef0af58d2554",
+      "binary_sha256": "5900263bd75f6ff9dea724ba5eda3c67ad8c61ceb48bc95477058c7bc45d3789",
+      "run_log_sha256": "65351ad83bb42bec131f4437b250a7bf04022bf043f18475fdf320bd613e48ae",
+      "source_delta_exact": true,
+      "compile_and_link_succeeded": true,
+      "actual_exit_code": 1,
+      "diagnostic_or_timeout_failure": false,
+      "unchanged_images_before_failed_capture": true
+    },
+    {
+      "name": "borderless_creation_keeps_border",
+      "completed_cases": 2,
+      "captures": 4,
+      "references": 0,
+      "exact_failure": "FAIL static_box: 234: uniform(borderless.image,fill_b)",
+      "source_sha256": "cbfd76b3b1a3e14e4a2da15f6485c1a8ff0a545592fe8e590c88f900e10245c3",
+      "binary_sha256": "5b2688368c98738d996d028b2931ee10aea406bf5b9570d97c090747eb4360a2",
+      "run_log_sha256": "3d7650f9c5618faca74b7703b9b640bc7bce9b15d1af38f293abba3644a8d243",
+      "source_delta_exact": true,
+      "compile_and_link_succeeded": true,
+      "actual_exit_code": 1,
+      "diagnostic_or_timeout_failure": false,
+      "unchanged_images_before_failed_capture": true
+    },
+    {
+      "name": "border_width_forced_one",
+      "completed_cases": 3,
+      "captures": 5,
+      "references": 0,
+      "exact_failure": "FAIL static_box: 239: point_is(rectangle.image,1,32,border)",
+      "source_sha256": "7a5d34e13b0abe1546b3be0eb058e7c1fad93b20d0e5047984c15eebcf9d0882",
+      "binary_sha256": "9a142f0361db1cd1a59eb2ea826049354511775d3b38114ef469e88e3afea7d5",
+      "run_log_sha256": "20bc2f936ba1d199d4473d6e3352d658486b80deedf5d8e33028312f0ea2df49",
+      "source_delta_exact": true,
+      "compile_and_link_succeeded": true,
+      "actual_exit_code": 1,
+      "diagnostic_or_timeout_failure": false,
+      "unchanged_images_before_failed_capture": true
+    },
+    {
+      "name": "corner_radius_forced_square",
+      "completed_cases": 3,
+      "captures": 6,
+      "references": 0,
+      "exact_failure": "FAIL static_box: 243: point_is(rounded.image,0,0,host_color)",
+      "source_sha256": "e8a6011210fdabc8ce905512f8c60e5ed3fb52dd5dcb67b4ab68cbbe65d88299",
+      "binary_sha256": "8ddb0aa06407763137d77199a549be367aa49dfdbf208e599ccae67c0a3cac76",
+      "run_log_sha256": "6258154f2bf53b83a88727f05f7052ad47fe2f5cbbd3eb64afd819d7558e3a13",
+      "source_delta_exact": true,
+      "compile_and_link_succeeded": true,
+      "actual_exit_code": 1,
+      "diagnostic_or_timeout_failure": false,
+      "unchanged_images_before_failed_capture": true
+    },
+    {
+      "name": "border_normal_replace_omitted",
+      "completed_cases": 3,
+      "captures": 7,
+      "references": 0,
+      "exact_failure": "FAIL static_box: 247: point_is(rounded_wide.image,2,32,border_next)",
+      "source_sha256": "724c66fce8a27e4e34a9bf71d606fc73a3126e07b0cc1c3f068aafab25a4af89",
+      "binary_sha256": "96c293a6d64115ffb647e3937a172cfda8000b4f5be9b225cd4cb7986c46661e",
+      "run_log_sha256": "4405bc2ac79d1379183385819d0e2d62f4932bb28586b22b5c5e83978d270f55",
+      "source_delta_exact": true,
+      "compile_and_link_succeeded": true,
+      "actual_exit_code": 1,
+      "diagnostic_or_timeout_failure": false,
+      "unchanged_images_before_failed_capture": true
+    },
+    {
+      "name": "gradient_red_increment_reversed",
+      "completed_cases": 4,
+      "captures": 9,
+      "references": 1,
+      "exact_failure": "FAIL static_box: 258: gradient(ascending.image,gradient_start,gradient_stop,host_color)",
+      "source_sha256": "7e9743466bbb63edd6a4fa80906114f17bb2278cf2136cafd503d35e76e0a4ee",
+      "binary_sha256": "3502102facad9de7c1efaba1f22504df6c97720ae528611f5122d20d6dd77845",
+      "run_log_sha256": "6e5753025843218dfa04e175eaacb75ff590071e1728331a6eb55f2e5ab8ce85",
+      "source_delta_exact": true,
+      "compile_and_link_succeeded": true,
+      "actual_exit_code": 1,
+      "diagnostic_or_timeout_failure": false,
+      "unchanged_images_before_failed_capture": true
+    },
+    {
+      "name": "gradient_positive_threshold_strict",
+      "completed_cases": 4,
+      "captures": 9,
+      "references": 1,
+      "exact_failure": "FAIL static_box: 258: gradient(ascending.image,gradient_start,gradient_stop,host_color)",
+      "source_sha256": "7a21af7d5713bf351b9801a01c2dc76559b1fddcf23b8945a99128515b74109a",
+      "binary_sha256": "699a263c781c4829451b61adbe8760e95473499f87923512ec375d09357ee95e",
+      "run_log_sha256": "ca9bc0019c5abe3d8f175737308b64698f19b15aef55016b883756c8db6d1089",
+      "source_delta_exact": true,
+      "compile_and_link_succeeded": true,
+      "actual_exit_code": 1,
+      "diagnostic_or_timeout_failure": false,
+      "unchanged_images_before_failed_capture": true
+    },
+    {
+      "name": "gradient_negative_threshold_strict",
+      "completed_cases": 4,
+      "captures": 9,
+      "references": 1,
+      "exact_failure": "FAIL static_box: 258: gradient(ascending.image,gradient_start,gradient_stop,host_color)",
+      "source_sha256": "fbc7a0ea0f23581e7c9034ee7e9c16de40c435389acd24849d9a7d66c9761588",
+      "binary_sha256": "420de9e2fd12d3cc2643aaac4d5a0c1e1bb990553c41d86fbee7c813013b2cec",
+      "run_log_sha256": "fac57fe5d274863fc01c262162370132e915114e0d07418745b333174c051e47",
+      "source_delta_exact": true,
+      "compile_and_link_succeeded": true,
+      "actual_exit_code": 1,
+      "diagnostic_or_timeout_failure": false,
+      "unchanged_images_before_failed_capture": true
+    },
+    {
+      "name": "gradient_red_only_one_increment",
+      "completed_cases": 4,
+      "captures": 9,
+      "references": 1,
+      "exact_failure": "FAIL static_box: 258: gradient(ascending.image,gradient_start,gradient_stop,host_color)",
+      "source_sha256": "dda7af16a93925681c11113bfec002bc7192c47a5f6f01e458b394870ff3fafc",
+      "binary_sha256": "bab53cff7c2d77a7a9ce40237b08bd83e1434e86488096d6db889f6c5857c79e",
+      "run_log_sha256": "e9f5e1625d070200be1f5cf0883e63cbf4279ddc234ca5630b1b63a1101f354e",
+      "source_delta_exact": true,
+      "compile_and_link_succeeded": true,
+      "actual_exit_code": 1,
+      "diagnostic_or_timeout_failure": false,
+      "unchanged_images_before_failed_capture": true
+    },
+    {
+      "name": "gradient_final_row_omitted",
+      "completed_cases": 4,
+      "captures": 9,
+      "references": 1,
+      "exact_failure": "FAIL static_box: 258: gradient(ascending.image,gradient_start,gradient_stop,host_color)",
+      "source_sha256": "5062d54bc5b965962062966967952a9610e9368c16bfc4ca46e0cdd70fa5271d",
+      "binary_sha256": "8fda88b9528a0991adedd22409b60d04539e3ac41dc786926038da61d3c21a0a",
+      "run_log_sha256": "8080ecbfc80d35d115c49d90615dbfc5aacecd7366bea925b33d9674ef7ad818",
+      "source_delta_exact": true,
+      "compile_and_link_succeeded": true,
+      "actual_exit_code": 1,
+      "diagnostic_or_timeout_failure": false,
+      "unchanged_images_before_failed_capture": true
+    },
+    {
+      "name": "state_positive_edge_clears",
+      "completed_cases": 5,
+      "captures": 14,
+      "references": 3,
+      "exact_failure": "FAIL static_box: 277: uniform(state_hover.image,hover)",
+      "source_sha256": "6461c9ff59d983e93aa36963ea76ce7b767dff4cef2435b33b39cbaf79fe9446",
+      "binary_sha256": "cfa0b51f2e7698a6072b18c9f1d3b86073e405351ac62429ab6c2c6a49f1b74a",
+      "run_log_sha256": "80ec7c4a80aca8d3be884429eb701495aa6f35a6124607467ed86de6722204df",
+      "source_delta_exact": true,
+      "compile_and_link_succeeded": true,
+      "actual_exit_code": 1,
+      "diagnostic_or_timeout_failure": false,
+      "unchanged_images_before_failed_capture": true
+    },
+    {
+      "name": "state_negative_edge_sets",
+      "completed_cases": 5,
+      "captures": 13,
+      "references": 3,
+      "exact_failure": "FAIL static_box: 275: uniform(state_normal.image,normal)",
+      "source_sha256": "5ea620184471703e004c3fd3d6f8afa7e1764b97fd735afeab648849570f3b58",
+      "binary_sha256": "7b1a720e7c14806997689ce55bfd11d0e07a690747538518beea307e08440e6a",
+      "run_log_sha256": "34259130e1d8a6c594f9c6f065983dbcaee7eac3d5218f6f0a3f91b88ae10c00",
+      "source_delta_exact": true,
+      "compile_and_link_succeeded": true,
+      "actual_exit_code": 1,
+      "diagnostic_or_timeout_failure": false,
+      "unchanged_images_before_failed_capture": true
+    },
+    {
+      "name": "state_color_existing_entry_not_replaced",
+      "completed_cases": 1,
+      "captures": 0,
+      "references": 0,
+      "exact_failure": "FAIL static_box: 219: StaticBox::GetParentBackgroundColor(parent_box)==second",
+      "source_sha256": "9ea59f4d4dc84a87ee3b1ed5b01d369d3977c21eabea4277e8cd12e04ab9df73",
+      "binary_sha256": "cb8aee73f8a08d3e82e83fbce5597a83c8ee01a041ffd20a2427e21acb4c6c44",
+      "run_log_sha256": "9d96c83837b221e6f98d80b736874db8eebefe6eb3bba28118dabffd21d20cf8",
+      "source_delta_exact": true,
+      "compile_and_link_succeeded": true,
+      "actual_exit_code": 1,
+      "diagnostic_or_timeout_failure": false,
+      "unchanged_images_before_failed_capture": true
+    }
+  ],
+  "raw_coverage": {
+    "reports": 4,
+    "record_counts": {
+      "line": 8074,
+      "branch": 4232,
+      "function": 2729
+    },
+    "all_nonnegative": true,
+    "notes_and_data_bound": true,
+    "raw_bytes_changed": false,
+    "excluded_throw_branches": false
+  },
+  "aggregate": {
+    "assessment_path": "/tmp/orca-e178-local-assessment/with-static-box-001/assessment.json",
+    "assessment_sha256": "648c928611fd540b5ecd4fbfdaa1ceeb73653191600de02d75970a3efbea17ae",
+    "accepted_native_python_reports": 26,
+    "accepted_formal_reports": 3,
+    "invalid_evidence": [],
+    "measured_files": 73,
+    "candidate_files": 264,
+    "added_measured_files": 1,
+    "emitted_changed_lines": {
+      "covered": 5948,
+      "total": 6105,
+      "missing": 157
+    },
+    "emitted_changed_branches": {
+      "covered": 5330,
+      "total": 8389,
+      "missing": 3059
+    },
+    "added_changed_lines": {
+      "covered": 4,
+      "total": 4,
+      "missing": 0
+    },
+    "added_changed_branches": {
+      "covered": 10,
+      "total": 16,
+      "missing": 6
+    },
+    "eligible_for_rebase": false,
+    "whole_scope_percentages_unknown": true
+  },
+  "limitations": [
+    "Accepted only as evidence from the declared Linux wxGTK 3.2.4, Cairo, unit-scale profile.",
+    "Constructed events reach real production handlers; no physical user-input claim.",
+    "Gradient expected channels use a closed form independent of the production remainder loop. Endpoint reference pixels use the genuine SDK line renderer.",
+    "All flat and gradient RGB pixels were compared again from retained PNGs. Border and corner assertions check explicit points and image differences, without claiming a complete raster oracle.",
+    "No production, fixture, source denominator, raw counters, report, gate or platform requirements were changed.",
+    "Full application, full source-body census, macOS and Windows remain incomplete.",
+    "Coverage reports are compiler-emitted observations; newly measured missing branch outcomes remain missing."
+  ],
+  "status": "accepted_as_partial_native_evidence"
+}

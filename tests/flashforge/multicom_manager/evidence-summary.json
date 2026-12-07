@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "suite": "multicom_manager",
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "native_execution_status": "passed",
+  "aggregate_adoption": "pending_parent_integration",
+  "complete_source_inventory": false,
+  "full_scope_complete": false,
+  "eligible_for_rebase": false,
+  "archive": {
+    "filename": "multicom-manager-colab-evidence-e178.zip",
+    "bytes": 10754456,
+    "sha256": "e69f69f97f8d1e6da2ecb3dd8ab3fb1bf55ec20fa8cf708e94e4454c7b19a268",
+    "payload_count": 200,
+    "persistent_filename": "Orca-Flashforge-MultiComMgr-Better-Colab-002.zip",
+    "persistent_url": "https://chatgpt.com/library?file_id=libfile_fde3_f-cb41f63bb4148191a289eb0475c130b9_c44702440d7481919f3597ef8fe106b6&account_id=personal"
+  },
+  "positive_report": {
+    "path_in_archive": "attempt002/results.json",
+    "sha256": "908b7d0b2394b264b35dc38b304389a15419ca716b4cda0142d1410cb9ba0dd5",
+    "bound_artifacts": 152
+  },
+  "execution": {
+    "cases": 16,
+    "assertions": 96,
+    "semantic_controls_rejected": 8,
+    "case_assertions": [
+      {
+        "case": "constructor_and_invalid_device_sentinel",
+        "assertions": 10
+      },
+      {
+        "case": "uninitialized_public_guards",
+        "assertions": 7
+      },
+      {
+        "case": "invalid_command_ownership",
+        "assertions": 2
+      },
+      {
+        "case": "missing_library_rollback",
+        "assertions": 2
+      },
+      {
+        "case": "failed_external_initialization_rollback",
+        "assertions": 3
+      },
+      {
+        "case": "real_loader_and_worker_initialization",
+        "assertions": 8
+      },
+      {
+        "case": "duplicate_initialization_guard",
+        "assertions": 2
+      },
+      {
+        "case": "actual_lan_worker_and_ready_event",
+        "assertions": 12
+      },
+      {
+        "case": "distinct_device_identity_and_order",
+        "assertions": 5
+      },
+      {
+        "case": "replacement_detail_ownership_and_forwarding",
+        "assertions": 4
+      },
+      {
+        "case": "gcode_list_replacement_and_forwarding",
+        "assertions": 10
+      },
+      {
+        "case": "command_ownership_and_abort_id_policy",
+        "assertions": 6
+      },
+      {
+        "case": "wan_profile_retry_and_unauthorized_policy",
+        "assertions": 7
+      },
+      {
+        "case": "one_device_exit_releases_only_owned_data",
+        "assertions": 7
+      },
+      {
+        "case": "actual_worker_shutdown_and_idempotent_uninitialization",
+        "assertions": 6
+      },
+      {
+        "case": "debug_file_policy_and_idle_send_abort",
+        "assertions": 5
+      }
+    ],
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "external_abi_symbol_count": 108,
+    "source_fixture_drift": []
+  },
+  "manager_emitted_coverage": {
+    "physical_lines": 669,
+    "covered_physical_lines": 238,
+    "raw_branches": 1272,
+    "covered_raw_branches": 230,
+    "emitted_functions": 59,
+    "executed_functions": 26,
+    "uncovered_throw_branches": 423,
+    "branch_exclusions": []
+  },
+  "binary_sha256": "290bfaf34dcd73e0aed52ad6a278036e49ed1d309f9910c6a4a4875c13349b5e",
+  "raw_coverage_artifacts_sha256": {
+    "MultiComMgr.gcda": "c64ae0ba3005d3003be6a2ad6f7ac882ec5d986d0a2748cfd179deaa11b168aa",
+    "MultiComMgr.gcov.json.gz": "a795564bef9385d4e9d5e10016b6575a1387756b6b40e7b03f755c5504423bdb",
+    "MultiComMgr.gcno": "906218f94ca552e84b16ff54e9121a8f891d57bff3bb8e874bb07a91e154141c"
+  },
+  "independent_review": {
+    "status": "accepted_as_partial_native_evidence",
+    "receipt": "independent-review.json",
+    "sha256": "de71be33546e8101aa7d1f644aba54bb42a6a3b8eaaf3f23fe12de216d950a3a",
+    "review_script_sha256": "9402d861fd2d2ecd511eac88657e468e17d1f7533ad2928069af3fc83d5e414d",
+    "exact_controls_independently_validated": true,
+    "source_identities_verified": 90,
+    "original_compiler_prerequisites_verified": 329,
+    "recorded_commands_verified": 43,
+    "generic_assessor_treated_as_exact_control_validator": false
+  },
+  "unchanged_assessor": {
+    "result": "accepted_selected_run_full_gate_incomplete",
+    "strict_exit": 2,
+    "passed_runs": 1,
+    "invalid_evidence": 0,
+    "fixture_drift": 0,
+    "assessment_sha256": "67d7115f354a7221e2e83b39744626a1c3e9c15d881e7b09cd1960398a19f7cd",
+    "scope_note": "Seven raw measured source records in isolation; overlapping baseline records must be unioned by the actual combined assessment."
+  },
+  "excluded_attempt": {
+    "path_in_archive": "attempt001",
+    "status": "interrupted_before_native_execution",
+    "coverage_credit": false,
+    "reason": "Stopped for independent-review correction of request-specific event matching."
+  }
+}

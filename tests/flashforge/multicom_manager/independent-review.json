@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "reviewer": "independent-audit-agent",
+  "suite": "multicom_manager",
+  "evidence_path": "/tmp/orca-multicom-manager-e178-evidence/attempt002",
+  "review_script_sha256": "9402d861fd2d2ecd511eac88657e468e17d1f7533ad2928069af3fc83d5e414d",
+  "artifact_validation": {
+    "exported_payloads": 200,
+    "accepted_attempt": "attempt002",
+    "candidate_artifacts": 152,
+    "recorded_production_files_verified_against_pin": 90,
+    "fixture_files_verified": 6,
+    "prerequisite_checks": {
+      "paths_resolved_in_frozen_git": 329,
+      "available_checkout_bytes_verified": 329,
+      "only_frozen_git_available": []
+    },
+    "all_export_hashes_and_sizes_verified": true,
+    "all_candidate_artifact_hashes_verified": true,
+    "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+    "archive_sha256": "e69f69f97f8d1e6da2ecb3dd8ab3fb1bf55ec20fa8cf708e94e4454c7b19a268",
+    "report_sha256": "908b7d0b2394b264b35dc38b304389a15419ca716b4cda0142d1410cb9ba0dd5"
+  },
+  "build_review": {
+    "actual_original_translation_units": [
+      "MultiComMgr",
+      "ComConnection",
+      "ComCommand",
+      "ComCommandQue",
+      "ComWanConn",
+      "ComThreadPool",
+      "WaitEvent",
+      "WanDevMaintainThd",
+      "WanDevSendGcodeThd",
+      "WanDevTokenMgr",
+      "MultiComUtils",
+      "MultiComEvent",
+      "MultiComHelper",
+      "FlashNetworkIntfc"
+    ],
+    "instrumented_original_units": [
+      "MultiComMgr"
+    ],
+    "source_replacement_or_target_macro_detected": false,
+    "native_pending_events_and_boost_threads": true,
+    "proprietary_external_network_abi_simulated": true,
+    "actual_required_abi_exports": 108,
+    "linker_section_garbage_collection": true,
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "gcov": "gcov (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "all_43_command_receipts_verified": true
+  },
+  "positive": {
+    "cases": 16,
+    "assertions": 96,
+    "case_names": [
+      "constructor_and_invalid_device_sentinel",
+      "uninitialized_public_guards",
+      "invalid_command_ownership",
+      "missing_library_rollback",
+      "failed_external_initialization_rollback",
+      "real_loader_and_worker_initialization",
+      "duplicate_initialization_guard",
+      "actual_lan_worker_and_ready_event",
+      "distinct_device_identity_and_order",
+      "replacement_detail_ownership_and_forwarding",
+      "gcode_list_replacement_and_forwarding",
+      "command_ownership_and_abort_id_policy",
+      "wan_profile_retry_and_unauthorized_policy",
+      "one_device_exit_releases_only_owned_data",
+      "actual_worker_shutdown_and_idempotent_uninitialization",
+      "debug_file_policy_and_idle_send_abort"
+    ],
+    "case_assertions": [
+      10,
+      7,
+      2,
+      2,
+      3,
+      8,
+      2,
+      12,
+      5,
+      4,
+      10,
+      6,
+      7,
+      7,
+      6,
+      5
+    ],
+    "binary_sha256": "290bfaf34dcd73e0aed52ad6a278036e49ed1d309f9910c6a4a4875c13349b5e",
+    "run_log_sha256": "88256ca8697400071023fcffc3f6b3a2ff35648c160143706e15487ce14d0262",
+    "actual_exit_code": 0,
+    "device_and_command_identity_checked": true
+  },
+  "controls": [
+    {
+      "name": "invalid_id_marked_valid",
+      "source_delta_exact": true,
+      "completed_cases": 0,
+      "actual_rejection_assertions": 4,
+      "expected_rejection_assertions": 4,
+      "exact_failure": "FAIL multicom_manager: 71: !valid",
+      "binary_sha256": "51157cabda5266625f328c5278d10e38db48033292ce0a769e21ece47d4fe278",
+      "source_sha256": "0ca25e25101667c6b38ab1c436c5e48298055171de51782a2374179578ec173b",
+      "run_log_sha256": "a3d70ed03541a0763b9be153439ae58137a13829611594a0de9dbb507e2a040e",
+      "actual_exit_code": 1,
+      "timeout_or_framework_failure": false
+    },
+    {
+      "name": "lost_rejected_command_ownership",
+      "source_delta_exact": true,
+      "completed_cases": 2,
+      "actual_rejection_assertions": 19,
+      "expected_rejection_assertions": 19,
+      "exact_failure": "FAIL multicom_manager: 90: destroyed==1",
+      "binary_sha256": "7f897302d40dede4216ed228d9857477df2a553986f114d2c293ea7428556fe0",
+      "source_sha256": "a8b78b357629e11aedf913aa2ea8d1600cf09bf3549ba39e6226b025515d611f",
+      "run_log_sha256": "2c57d35a5d305c0a3e90c56aa218852b28455bf80e051b8bfca53d86f88a0991",
+      "actual_exit_code": 1,
+      "timeout_or_framework_failure": false
+    },
+    {
+      "name": "duplicate_initialization_accepted",
+      "source_delta_exact": true,
+      "completed_cases": 6,
+      "actual_rejection_assertions": 33,
+      "expected_rejection_assertions": 33,
+      "exact_failure": "FAIL multicom_manager: 105: !manager->initalize(plugin,run_dir)",
+      "binary_sha256": "a46ceb2f4de045f83eaf33009e367443f9b934e908868d7e147d26ff41948366",
+      "source_sha256": "b6bccfc8e81e5711effc2af6c1d6a0987b33207d7fc7752ae0de27e97ea0c306",
+      "run_log_sha256": "556d9fd9bd7366d1bee6cbc61dc414956103644b896c9b689e23bfffab860447",
+      "actual_exit_code": 1,
+      "timeout_or_framework_failure": false
+    },
+    {
+      "name": "wrong_first_device_id",
+      "source_delta_exact": true,
+      "completed_cases": 7,
+      "actual_rejection_assertions": 35,
+      "expected_rejection_assertions": 35,
+      "exact_failure": "FAIL multicom_manager: 116: a==ComInvalidId+1",
+      "binary_sha256": "366c58562ffeb62698defba5554e915ffc53902296363e48e9e90e35aa4ba6e9",
+      "source_sha256": "7779519ccfb7cb33305fcedb1cb5f0a49fbf1731718d9b067f0065e41009c3f3",
+      "run_log_sha256": "482674e22322218fc534c054a62363383cfd2b47c4c5c47042c860860b2a87d3",
+      "actual_exit_code": 1,
+      "timeout_or_framework_failure": false
+    },
+    {
+      "name": "wrong_ready_identity",
+      "source_delta_exact": true,
+      "completed_cases": 7,
+      "actual_rejection_assertions": 41,
+      "expected_rejection_assertions": 41,
+      "exact_failure": "FAIL multicom_manager: 121: manager->getReadyDevList()==std::vector<com_id_t>{a}",
+      "binary_sha256": "bb570c6d6b19616f556cd68f411de32427bfae228f1d8ed93828810de847c7b7",
+      "source_sha256": "9c49b164d177baf0327f36519ca5dd27691fdc87679090a8079d8314580c6ff1",
+      "run_log_sha256": "42323365c2f9adda0dc61f409a9ba20efb0c32329124cd376ca0bd93f483fe19",
+      "actual_exit_code": 1,
+      "timeout_or_framework_failure": false
+    },
+    {
+      "name": "wrong_list_destination",
+      "source_delta_exact": true,
+      "completed_cases": 10,
+      "actual_rejection_assertions": 59,
+      "expected_rejection_assertions": 59,
+      "exact_failure": "FAIL multicom_manager: 146: manager->devData(a).lanGcodeList.gcodeCnt==2",
+      "binary_sha256": "17231e10e4a2dc5bbdc31337465d0a615c1087342b221b7a18f491edab97b5a7",
+      "source_sha256": "510c8256f3b280bf35fae3d34ebd21494079ffc449f96b4aca7f3143a0548907",
+      "run_log_sha256": "a2b2be12c6095b6cac1dcf9021225ebf683dad6537ce1dd4b632e780df3bd5ad",
+      "actual_exit_code": 1,
+      "timeout_or_framework_failure": false
+    },
+    {
+      "name": "unauthorized_retried",
+      "source_delta_exact": true,
+      "completed_cases": 12,
+      "actual_rejection_assertions": 75,
+      "expected_rejection_assertions": 75,
+      "exact_failure": "FAIL multicom_manager: 165: snapshot().profile_calls==profile_before+1",
+      "binary_sha256": "6b3ef74d67491d24867f7443fd26a2c5d1addd6a1e3ddc8bd575c753b5f7e74d",
+      "source_sha256": "8d2d442035618b0ce681ed3fc19aefd64a9f690efc2cdbabc4f5cd9ad7501a9e",
+      "run_log_sha256": "2a18bc2a10902ebc3b5f1ca5fd19902c22952d085a836d178c9fe5321aa4c4dc",
+      "actual_exit_code": 1,
+      "timeout_or_framework_failure": false
+    },
+    {
+      "name": "network_survives_shutdown",
+      "source_delta_exact": true,
+      "completed_cases": 14,
+      "actual_rejection_assertions": 90,
+      "expected_rejection_assertions": 90,
+      "exact_failure": "FAIL multicom_manager: 180: manager->networkIntfc()==nullptr",
+      "binary_sha256": "0e7df987647de428449692c9a37a8d4d7992795ffd9badf00ecd8a053eff3f72",
+      "source_sha256": "a6369e5a290723a98878179c6398cd7589a0c9125fe4b55547bc396df134d989",
+      "run_log_sha256": "9658c92ef5f0b7864d183460649934f67d606de3bea19599fa6768b6c8f5704e",
+      "actual_exit_code": 1,
+      "timeout_or_framework_failure": false
+    }
+  ],
+  "exact_controls_independently_validated": true,
+  "generic_assessor_control_status_treated_as_exact_review": false,
+  "raw_coverage": {
+    "raw_files": 239,
+    "all_counter_records_checked": {
+      "line": 9255,
+      "branch": 5819,
+      "function": 2689
+    },
+    "all_counts_nonnegative": true,
+    "notes_data_and_json_hashes_bound": true,
+    "target_statistics": {
+      "physical_lines": 669,
+      "covered_physical_lines": 238,
+      "raw_branches": 1272,
+      "covered_raw_branches": 230,
+      "emitted_functions": 59,
+      "executed_functions": 26
+    },
+    "raw_sha256": {
+      "MultiComMgr.gcda": "c64ae0ba3005d3003be6a2ad6f7ac882ec5d986d0a2748cfd179deaa11b168aa",
+      "MultiComMgr.gcov.json.gz": "a795564bef9385d4e9d5e10016b6575a1387756b6b40e7b03f755c5504423bdb",
+      "MultiComMgr.gcno": "906218f94ca552e84b16ff54e9121a8f891d57bff3bb8e874bb07a91e154141c"
+    },
+    "excluded_throw_branches": false
+  },
+  "excluded_attempt": {
+    "name": "attempt001",
+    "status": "failed",
+    "report_sha256": "26a50969e8f839e5655c035b888b57b74a6f04d1262e83f7fe3f8d19ea239f2a",
+    "coverage_credit": false,
+    "reason": "Unexpected command result: /content/orca-multicom-manager-e178/attempt001/WanDevMaintainThd.compile.log"
+  },
+  "limitations": [
+    "This is partial native evidence for the declared Linux build, with linker section garbage collection.",
+    "The proprietary network plugin is simulated. The original manager, dynamic loader, command queue, connection classes, worker threads and event handlers remain in the compiled target.",
+    "The simulator handle remains open for ownership observations; the fixture does not prove physical module unloading.",
+    "All 108 ABI symbols are resolved, but only the declared exercised ABI behaviors are simulated successfully; unexpected calls abort and cannot count as passing controls.",
+    "Only MultiComMgr.cpp is explicitly instrumented. Emitted inline/header records remain subject to the unchanged source-scope assessor.",
+    "Successful WAN login, all non-LAN paths, exception alternatives, full application instrumentation, all source bodies and other platforms remain incomplete.",
+    "The generic assessor is not an exact-control validator for this suite. This independent receipt binds each real mutant binary and log to its exact source delta and expected assertion total.",
+    "No coverage report, source, fixture, source denominator, counter, completion gate or required platform was modified."
+  ],
+  "status": "accepted_as_partial_native_evidence"
+}
