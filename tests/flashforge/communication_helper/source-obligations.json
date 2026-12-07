@@ -1,0 +1,858 @@
+{
+  "schema_version": 1,
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "platform": "linux",
+  "configuration": "C++17, real wx GTK Unicode headers",
+  "generator_sha256": "ed49adb31798b843755c0ec5b60dd9ca4f2960d18ecf9c0e90294a0e4eb0eb72",
+  "libclang_package_version": "18.1.1",
+  "resource_directory": "/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/llvm-18/lib/clang/18",
+  "arguments": [
+    "-x",
+    "c++",
+    "-std=c++17",
+    "-resource-dir=/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/llvm-18/lib/clang/18",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+    "-include",
+    "wx/string.h",
+    "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+    "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+    "-D__WXGTK__",
+    "-include",
+    "wx/event.h",
+    "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+    "-include",
+    "boost/log/trivial.hpp",
+    "-DBOOST_LOG_DYN_LINK"
+  ],
+  "complete_source_inventory": false,
+  "eligible_for_rebase": false,
+  "limitations": [
+    "Only active explicit source bodies in these files and this configuration are inventoried.",
+    "GCC source-span ABI matches are observations, not equivalence proofs.",
+    "Implicit generated bodies, other platforms and all template instantiations are not established."
+  ],
+  "files": [
+    {
+      "path": "src/slic3r/GUI/FlashForge/MultiComHelper.cpp",
+      "source_sha256": "aa14aad8215e7488321e2985a5c855072bb7370c65eaaec63b60f0b6b80d2744",
+      "parse_valid": true,
+      "diagnostics": [],
+      "explicit_bodies": 29,
+      "obligations": [
+        {
+          "name": "Slic3r::GUI::MultiComHelper::MultiComHelper()",
+          "kind": "CONSTRUCTOR",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@MultiComHelper#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelperC1Ev",
+          "definition_extent": {
+            "start": {
+              "line": 9,
+              "column": 1
+            },
+            "end": {
+              "line": 13,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 12,
+                "column": 1
+              },
+              "end": {
+                "line": 13,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::loginInit(const std::string &, const std::string &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@loginInit#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#S0_#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper9loginInitERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_",
+          "definition_extent": {
+            "start": {
+              "line": 15,
+              "column": 1
+            },
+            "end": {
+              "line": 19,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 16,
+                "column": 1
+              },
+              "end": {
+                "line": 19,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::userClickCount(const std::string &, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@userClickCount#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper14userClickCountERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEi",
+          "definition_extent": {
+            "start": {
+              "line": 21,
+              "column": 1
+            },
+            "end": {
+              "line": 35,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 22,
+                "column": 1
+              },
+              "end": {
+                "line": 35,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::reportTrackingData(const com_tracking_common_data_t &, const com_tracking_event_data_t &, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@reportTrackingData#&1$@N@Slic3r@N@GUI@S@com_tracking_common_data_t#&1$@N@Slic3r@N@GUI@S@com_tracking_event_data_t#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper18reportTrackingDataERKNS0_26com_tracking_common_data_tERKNS0_25com_tracking_event_data_tEi",
+          "definition_extent": {
+            "start": {
+              "line": 37,
+              "column": 1
+            },
+            "end": {
+              "line": 72,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 39,
+                "column": 1
+              },
+              "end": {
+                "line": 72,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::reportTrackingDataBatch(const com_tracking_common_data_t &, const std::vector<com_tracking_event_data_t> &, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@reportTrackingDataBatch#&1$@N@Slic3r@N@GUI@S@com_tracking_common_data_t#&1$@N@std@S@vector>#$@N@Slic3r@N@GUI@S@com_tracking_event_data_t#$@N@std@S@allocator>#S4_#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper23reportTrackingDataBatchERKNS0_26com_tracking_common_data_tERKSt6vectorINS0_25com_tracking_event_data_tESaIS6_EEi",
+          "definition_extent": {
+            "start": {
+              "line": 74,
+              "column": 1
+            },
+            "end": {
+              "line": 80,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 76,
+                "column": 1
+              },
+              "end": {
+                "line": 80,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::reportTrackingDataBatchSync(const com_tracking_common_data_t &, const std::vector<com_tracking_event_data_t> &, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@reportTrackingDataBatchSync#&1$@N@Slic3r@N@GUI@S@com_tracking_common_data_t#&1$@N@std@S@vector>#$@N@Slic3r@N@GUI@S@com_tracking_event_data_t#$@N@std@S@allocator>#S4_#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper27reportTrackingDataBatchSyncERKNS0_26com_tracking_common_data_tERKSt6vectorINS0_25com_tracking_event_data_tESaIS6_EEi",
+          "definition_extent": {
+            "start": {
+              "line": 82,
+              "column": 1
+            },
+            "end": {
+              "line": 116,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 84,
+                "column": 1
+              },
+              "end": {
+                "line": 116,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::addPrintListModel(const std::string &, const std::string &, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@addPrintListModel#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#S0_#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper17addPrintListModelERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_i",
+          "definition_extent": {
+            "start": {
+              "line": 118,
+              "column": 1
+            },
+            "end": {
+              "line": 138,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 119,
+                "column": 1
+              },
+              "end": {
+                "line": 138,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::removePrintListModel(const std::string &, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@removePrintListModel#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper20removePrintListModelERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEi",
+          "definition_extent": {
+            "start": {
+              "line": 140,
+              "column": 1
+            },
+            "end": {
+              "line": 154,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 141,
+                "column": 1
+              },
+              "end": {
+                "line": 154,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::reportModel(int, const std::string &, const std::string &, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@reportModel#I#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#S0_#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper11reportModelEiRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_i",
+          "definition_extent": {
+            "start": {
+              "line": 156,
+              "column": 1
+            },
+            "end": {
+              "line": 175,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 158,
+                "column": 1
+              },
+              "end": {
+                "line": 175,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::doBusGetRequest(const std::string &, const std::string &, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@doBusGetRequest#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#S0_#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper15doBusGetRequestERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_i",
+          "definition_extent": {
+            "start": {
+              "line": 177,
+              "column": 1
+            },
+            "end": {
+              "line": 197,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 178,
+                "column": 1
+              },
+              "end": {
+                "line": 197,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::doBusGetRequestSystem(const std::string &, const std::string &, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@doBusGetRequestSystem#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#S0_#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper21doBusGetRequestSystemERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_i",
+          "definition_extent": {
+            "start": {
+              "line": 199,
+              "column": 1
+            },
+            "end": {
+              "line": 218,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 200,
+                "column": 1
+              },
+              "end": {
+                "line": 218,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::doBusPostRequest(const std::string &, const std::string &, const std::string &, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@doBusPostRequest#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#S0_#S0_#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper16doBusPostRequestERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_S9_i",
+          "definition_extent": {
+            "start": {
+              "line": 220,
+              "column": 1
+            },
+            "end": {
+              "line": 236,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 222,
+                "column": 1
+              },
+              "end": {
+                "line": 236,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::singOut(int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@singOut#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper7singOutEi",
+          "definition_extent": {
+            "start": {
+              "line": 238,
+              "column": 1
+            },
+            "end": {
+              "line": 246,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 239,
+                "column": 1
+              },
+              "end": {
+                "line": 246,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::getUserAiPointsInfo(com_user_ai_points_info_t &, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@getUserAiPointsInfo#&$@N@Slic3r@N@GUI@S@com_user_ai_points_info_t#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper19getUserAiPointsInfoERNS0_25com_user_ai_points_info_tEi",
+          "definition_extent": {
+            "start": {
+              "line": 248,
+              "column": 1
+            },
+            "end": {
+              "line": 270,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 249,
+                "column": 1
+              },
+              "end": {
+                "line": 270,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::uploadAiImageClound(const std::string &, const std::string &, std::string &, fnet_progress_callback_t, void *, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@uploadAiImageClound#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#S0_#&S1_#*FI(#K#K#*v)#S7_#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper19uploadAiImageCloundERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_RS7_PFixxPvESB_i",
+          "definition_extent": {
+            "start": {
+              "line": 272,
+              "column": 1
+            },
+            "end": {
+              "line": 295,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 274,
+                "column": 1
+              },
+              "end": {
+                "line": 295,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::createAiJobPipeline(const std::string &, com_ai_job_pipeline_info_t &, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@createAiJobPipeline#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#&$@N@Slic3r@N@GUI@S@com_ai_job_pipeline_info_t#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper19createAiJobPipelineERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERNS0_26com_ai_job_pipeline_info_tEi",
+          "definition_extent": {
+            "start": {
+              "line": 297,
+              "column": 1
+            },
+            "end": {
+              "line": 315,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 299,
+                "column": 1
+              },
+              "end": {
+                "line": 315,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::startAiModelJob(int, int64_t, const std::string &, const std::string &, com_ai_model_job_result_t &, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@startAiModelJob#I#L#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#S0_#&$@N@Slic3r@N@GUI@S@com_ai_model_job_result_t#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper15startAiModelJobEilRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_RNS0_25com_ai_model_job_result_tEi",
+          "definition_extent": {
+            "start": {
+              "line": 317,
+              "column": 1
+            },
+            "end": {
+              "line": 343,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 319,
+                "column": 1
+              },
+              "end": {
+                "line": 343,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::getAiModelJobState(int64_t, com_ai_model_job_state_t &, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@getAiModelJobState#L#&$@N@Slic3r@N@GUI@S@com_ai_model_job_state_t#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper18getAiModelJobStateElRNS0_24com_ai_model_job_state_tEi",
+          "definition_extent": {
+            "start": {
+              "line": 345,
+              "column": 1
+            },
+            "end": {
+              "line": 370,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 346,
+                "column": 1
+              },
+              "end": {
+                "line": 370,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::abortAiModelJob(int64_t, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@abortAiModelJob#L#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper15abortAiModelJobEli",
+          "definition_extent": {
+            "start": {
+              "line": 372,
+              "column": 1
+            },
+            "end": {
+              "line": 385,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 373,
+                "column": 1
+              },
+              "end": {
+                "line": 385,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::getExistingAiModelJob(com_ai_model_job_result_t &, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@getExistingAiModelJob#&$@N@Slic3r@N@GUI@S@com_ai_model_job_result_t#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper21getExistingAiModelJobERNS0_25com_ai_model_job_result_tEi",
+          "definition_extent": {
+            "start": {
+              "line": 387,
+              "column": 1
+            },
+            "end": {
+              "line": 407,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 388,
+                "column": 1
+              },
+              "end": {
+                "line": 407,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::startAiImg2imgJob(int, int64_t, const std::string &, com_ai_general_job_result_t &, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@startAiImg2imgJob#I#L#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#&$@N@Slic3r@N@GUI@S@com_ai_general_job_result_t#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper17startAiImg2imgJobEilRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERNS0_27com_ai_general_job_result_tEi",
+          "definition_extent": {
+            "start": {
+              "line": 409,
+              "column": 1
+            },
+            "end": {
+              "line": 435,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 411,
+                "column": 1
+              },
+              "end": {
+                "line": 435,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::startAiTxt2txtJob(int, int64_t, const std::string &, com_ai_general_job_result_t &, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@startAiTxt2txtJob#I#L#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#&$@N@Slic3r@N@GUI@S@com_ai_general_job_result_t#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper17startAiTxt2txtJobEilRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERNS0_27com_ai_general_job_result_tEi",
+          "definition_extent": {
+            "start": {
+              "line": 437,
+              "column": 1
+            },
+            "end": {
+              "line": 463,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 439,
+                "column": 1
+              },
+              "end": {
+                "line": 463,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::startAiTxt2imgJob(int, int64_t, const std::string &, com_ai_general_job_result_t &, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@startAiTxt2imgJob#I#L#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#&$@N@Slic3r@N@GUI@S@com_ai_general_job_result_t#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper17startAiTxt2imgJobEilRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERNS0_27com_ai_general_job_result_tEi",
+          "definition_extent": {
+            "start": {
+              "line": 465,
+              "column": 1
+            },
+            "end": {
+              "line": 491,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 467,
+                "column": 1
+              },
+              "end": {
+                "line": 491,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::getAiImg2imgJobState(int64_t, com_ai_general_job_state_t &, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@getAiImg2imgJobState#L#&$@N@Slic3r@N@GUI@S@com_ai_general_job_state_t#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper20getAiImg2imgJobStateElRNS0_26com_ai_general_job_state_tEi",
+          "definition_extent": {
+            "start": {
+              "line": 493,
+              "column": 1
+            },
+            "end": {
+              "line": 518,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 494,
+                "column": 1
+              },
+              "end": {
+                "line": 518,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::getAiTxt2txtJobState(int64_t, com_ai_general_job_state_t &, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@getAiTxt2txtJobState#L#&$@N@Slic3r@N@GUI@S@com_ai_general_job_state_t#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper20getAiTxt2txtJobStateElRNS0_26com_ai_general_job_state_tEi",
+          "definition_extent": {
+            "start": {
+              "line": 520,
+              "column": 1
+            },
+            "end": {
+              "line": 545,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 521,
+                "column": 1
+              },
+              "end": {
+                "line": 545,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::getAiTxt2imgJobState(int64_t, com_ai_general_job_state_t &, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@getAiTxt2imgJobState#L#&$@N@Slic3r@N@GUI@S@com_ai_general_job_state_t#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper20getAiTxt2imgJobStateElRNS0_26com_ai_general_job_state_tEi",
+          "definition_extent": {
+            "start": {
+              "line": 547,
+              "column": 1
+            },
+            "end": {
+              "line": 572,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 548,
+                "column": 1
+              },
+              "end": {
+                "line": 572,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::abortAiImg2imgJob(int64_t, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@abortAiImg2imgJob#L#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper17abortAiImg2imgJobEli",
+          "definition_extent": {
+            "start": {
+              "line": 574,
+              "column": 1
+            },
+            "end": {
+              "line": 587,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 575,
+                "column": 1
+              },
+              "end": {
+                "line": 587,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::abortAiTxt2txtJob(int64_t, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@abortAiTxt2txtJob#L#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper17abortAiTxt2txtJobEli",
+          "definition_extent": {
+            "start": {
+              "line": 589,
+              "column": 1
+            },
+            "end": {
+              "line": 602,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 590,
+                "column": 1
+              },
+              "end": {
+                "line": 602,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::MultiComHelper::abortAiTxt2imgJob(int64_t, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@MultiComHelper@F@abortAiTxt2imgJob#L#I#",
+          "mangled_name": "_ZN6Slic3r3GUI14MultiComHelper17abortAiTxt2imgJobEli",
+          "definition_extent": {
+            "start": {
+              "line": 604,
+              "column": 1
+            },
+            "end": {
+              "line": 617,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 605,
+                "column": 1
+              },
+              "end": {
+                "line": 617,
+                "column": 2
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "wrapper_sha256": "f655d431d3727c4e4cc752ee02c1854174c4161fab77f20b96de32ed9c9d81a5"
+}

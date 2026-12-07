@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "status": "independent_evidence_review_passed",
+  "suite": "choice_controls",
+  "reviewer": "checkpoint_review",
+  "recommendation": "Accept only the verified Linux native-bitmap subset measurement through parent-owned adoption.",
+  "blocking_findings": [],
+  "archive": {
+    "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/colab-choice-job-002/collection-a754e2f8cec2/coverage-evidence.zip",
+    "bytes": 5950086,
+    "sha256": "5578b9eb04f06802ba9ea4f51260a2ad1c924cdfb0db991417093d605e9c2224"
+  },
+  "export_payloads": 485,
+  "expanded_archive_bytes": 29192495,
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "report_member": "Orca-Flashforge/build/colab-choice_controls/results.json",
+  "report_sha256": "8ac241857fa966509e146e2fea1312516fea6a2f8dda611f9773bd39285e011a",
+  "native_profile": "linux-native-bitmap-subset",
+  "native_cases": 9,
+  "native_assertions": 234,
+  "exact_controls": 19,
+  "full_fixture_complete": false,
+  "retained_full_cases": 12,
+  "retained_full_controls": 27,
+  "original_source_sha256": {
+    "src/slic3r/GUI/Widgets/FFCheckBox.cpp": "cb1e6c20e877adb011b68ac70c6bd86e7a6a3972afaf5001664878fab8430fd7",
+    "src/slic3r/GUI/Widgets/FFCheckBox.hpp": "db6e090c66dc6b5a7c02b6f48a2c765bf7f746c4f1bdeaf31283aaa625ef022c",
+    "src/slic3r/GUI/Widgets/RadioBox.cpp": "563a575ec32e72039c105726712af1ec9301f35c4c4479eeff5742071c14d136",
+    "src/slic3r/GUI/Widgets/RadioBox.hpp": "d379b524492fd1994bf74fbff40d0166ce646bd45592d4f4e9102db90d98dc5f"
+  },
+  "all_emitted_totals": {
+    "physical_lines": 107,
+    "covered_physical_lines": 78,
+    "raw_branches": 181,
+    "covered_raw_branches": 86,
+    "emitted_functions": 23,
+    "executed_functions": 17,
+    "uncovered_throw_branches": 79
+  },
+  "changed_hunk_totals": {
+    "lines": 82,
+    "covered_lines": 54,
+    "branches": 139,
+    "covered_branches": 64
+  },
+  "active_body_observations": {
+    "executed_source_span_candidate": 5,
+    "executed_exact_symbol": 11,
+    "emitted_without_execution": 6
+  },
+  "inactive_platform_definition_count": 4,
+  "unforced_source_paths": [
+    {
+      "path": "src/slic3r/GUI/Widgets/FFCheckBox.cpp",
+      "source_sha256": "cb1e6c20e877adb011b68ac70c6bd86e7a6a3972afaf5001664878fab8430fd7",
+      "line": 15,
+      "anchor": "if (parent)",
+      "reason": "A native child control requires a parent; the null-parent alternative is not a valid fixture construction.",
+      "excluded_from_raw_coverage": false,
+      "execution_credit": false
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/RadioBox.cpp",
+      "source_sha256": "563a575ec32e72039c105726712af1ec9301f35c4c4479eeff5742071c14d136",
+      "line": 11,
+      "anchor": "if (parent)",
+      "reason": "A native child control requires a parent; the null-parent alternative is not a valid fixture construction.",
+      "excluded_from_raw_coverage": false,
+      "execution_credit": false
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/RadioBox.cpp",
+      "source_sha256": "563a575ec32e72039c105726712af1ec9301f35c4c4479eeff5742071c14d136",
+      "line": 88,
+      "anchor": "default: break;",
+      "reason": "The private PaintMode has only Normal and Hover reachable through construction and public event dispatch. No invalid enum state is manufactured.",
+      "excluded_from_raw_coverage": false,
+      "execution_credit": false
+    }
+  ],
+  "unretained_environment_references": 350,
+  "unretained_environment_roles": {
+    "cxx_driver": 1,
+    "gcov_reader": 1,
+    "compiler_backend": 1,
+    "static_coverage_runtime": 1,
+    "display_server": 1,
+    "display_launcher": 1,
+    "display_auth_tool": 1,
+    "third_party_compile_dependency": 259,
+    "loaded_shared_library": 84
+  },
+  "checks": [
+    {
+      "name": "complete_archive_and_extraction",
+      "status": "passed",
+      "detail": "All 485 payloads plus the manifest have exact regular-file inventories, sizes, CRC-readable streams and SHA-256 identities; the existing extraction is byte-identical."
+    },
+    {
+      "name": "all_report_digest_occurrences",
+      "status": "passed",
+      "detail": "All 619 report digest occurrences resolve exactly, including duplicates at distinct fields: 190 unique retained payloads and 350 explicit unretained SDK references."
+    },
+    {
+      "name": "real_job_and_frozen_input",
+      "status": "passed",
+      "detail": "All 16 recorded job stages exited zero and both production guards are clean. The exact 292-file input ZIP and frozen bootstrap match the completed job. Its 286 flashforge inputs are retained identically in the export; the six declared inherited core-test repairs are retained only in the separate input ZIP and are not compiled or claimed by this component."
+    },
+    {
+      "name": "original_sources_and_full_inventory",
+      "status": "passed",
+      "detail": "All eight original compiler dependencies equal pinned Git blobs; all twelve fixture/helper inputs match their executed copies. All 22 active bodies, four inactive platform definitions and three unforced source paths remain unchanged."
+    },
+    {
+      "name": "positive_case_assertion_and_profile_census",
+      "status": "passed",
+      "detail": "The exact native binary log contains the nine selected scenarios and 234 assertions. Independent source census is 233 scenario/shared-setup assertions plus one display assertion. All twelve original cases and twenty-seven controls remain present; three visual cases and eight controls remain explicitly unexecuted."
+    },
+    {
+      "name": "complete_original_compilation_and_exact_controls",
+      "status": "passed",
+      "detail": "The complete original TUs and genuine headers compiled with GCC 13 at -O0; no source substitution or dead-section removal. All nineteen separate uninstrumented ELF controls are the declared scoped source edits and fail their exact original assertion after the expected case prefix, with no framework failure or mutant profiles."
+    },
+    {
+      "name": "independent_raw_counter_and_denominator_reconstruction",
+      "status": "passed",
+      "detail": "All counters in all three complete GCC JSON documents are nonnegative integers. Independent line unions, every raw branch occurrence, merged emitted functions and all body observations exactly reproduce the report, including zero-execution paint and platform obligations."
+    },
+    {
+      "name": "strict_assessor_and_saved_identity",
+      "status": "passed",
+      "detail": "The unchanged shared assessor validates the real result with zero changed/unresolved fixture bindings and all nineteen exact controls. The actual successful save response selects the same archive bytes. No canonical metadata is adopted by this review."
+    }
+  ],
+  "bindings_review": {
+    "path": "/workspace/scratch/2643395b34b0/choice-review/collected-002/bindings.json",
+    "bytes": 195139,
+    "sha256": "d7120c0bb5aa0abd8a6399b4f4584bdea36bef8df4df8aa8876f778cc3e284b4"
+  },
+  "raw_review": {
+    "path": "/workspace/scratch/2643395b34b0/choice-review/collected-002/raw-audit.json",
+    "bytes": 5667,
+    "sha256": "964389475a06ba8e5f46b4468204dc1c2ca64cc963564012d1b27e42bf86f639"
+  },
+  "census_review": {
+    "path": "/workspace/scratch/2643395b34b0/choice-review/collected-002/case-and-control-census.json",
+    "bytes": 14399,
+    "sha256": "5ad0b17d1113ded18f72492505b7710871bb58a18dbe56d6a164a63b53cd1f66"
+  },
+  "complete_input_archive": {
+    "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/colab-choice-job-002/coverage-input.zip",
+    "bytes": 1519744,
+    "sha256": "d9c8c4e92be486197499e98e70e054900960af83ced3063ff437d00800fcd9ac"
+  },
+  "input_only_declared_inherited_repairs": [
+    "tests/libslic3r/test_clipper_utils.cpp",
+    "tests/libslic3r/test_indexed_triangle_set.cpp",
+    "tests/libslic3r/test_marchingsquares.cpp",
+    "tests/libslic3r/test_png_io.cpp",
+    "tests/libslic3r/test_voronoi.cpp",
+    "tests/test_utils.hpp"
+  ],
+  "shared_assessor_validation": {
+    "path": "/workspace/scratch/2643395b34b0/choice-review/collected-002/assessor-receipt.json",
+    "bytes": 1646,
+    "sha256": "304238a506f33f779dee9f0ebe3d8c3af312b6b884226eaecd7671507160e04e"
+  },
+  "actual_saved_receipt": {
+    "path": "/workspace/scratch/2643395b34b0/choice-review/complete002-library-receipt.json",
+    "bytes": 1911,
+    "sha256": "285d64599334c59fbde1382cd5f7aece88c714fb9c8eaef560d8774b4e86f356"
+  },
+  "prior_source_review": {
+    "path": "/workspace/scratch/2643395b34b0/choice-review/gtk-subset/independent-review.json",
+    "bytes": 10487,
+    "sha256": "4d4d4fafc1ec11689082bc58c463da631415617cbda81660cfe2b1b1a31d7bcb"
+  },
+  "scope": {
+    "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/scope.json",
+    "bytes": 2959620,
+    "sha256": "16d2b47185a5b0b1c8dc2a2a19e91945060693219d5fe0915b5ebe0d87170734"
+  },
+  "review_script": {
+    "path": "/workspace/scratch/2643395b34b0/choice-review/collected-002/review_choice002.py",
+    "bytes": 40956,
+    "sha256": "54ea57a186e106de71ccc322161b74c5cf9e9f49f00156d1276a4942b2944b3c"
+  },
+  "review_implementation_history": [
+    {
+      "log": {
+        "path": "/workspace/scratch/2643395b34b0/choice-review/collected-002/review-run-001.log",
+        "bytes": 605,
+        "sha256": "eabda98a0d7e5b379722f9270779cb0d40e02102b4ffa3119f82c88c03d15389"
+      },
+      "reason": "The first review run correctly rejected seven unaccounted SHA fields on inactive-platform and unforced-path source obligations. The review resolver was completed for those fields; no evidence or canonical file was changed."
+    },
+    {
+      "log": {
+        "path": "/workspace/scratch/2643395b34b0/choice-review/collected-002/review-run-002.log",
+        "bytes": 484,
+        "sha256": "a58ef020ba285357269fa6cf1c6f483d8c0ee40236ba8e878086f3c344409b1b"
+      },
+      "reason": "The export contains all 286 flashforge overlay inputs but not the six separately declared inherited core-test repairs. The exact original input ZIP retains those unused repair files; the review now records this precise boundary without treating them as executed or exported choice artifacts."
+    }
+  ],
+  "limitations": [
+    "Three original RadioButton visual scenarios and eight controls remain unexecuted. Six active explicit bodies are emitted without execution; source-span candidates are not relabeled exact-symbol observations.",
+    "The 79 uncovered throw branches and all 16 uncovered nonthrow branches remain in the complete 181-branch denominator. There are no source or branch exclusions.",
+    "FFCheckBox.hpp is declaration-only in this active Linux profile and has no emitted lines; its empty denominator is not coverage success. Four inactive Windows/macOS definitions and three unforced paths remain outstanding.",
+    "The ScalableBitmap asset collaborator supplies exactly three documented dependency definitions and genuine wxBitmap payloads. It does not measure wxExtensions.cpp, production SVG/image loading, DPI scaling, theme pixels or external image caching.",
+    "Constructed native events and bitmap getters do not establish physical input delivery or the full application. This job requested no formal execution and establishes no new TurboLean claim.",
+    "The 350 SDK/tool/display/runtime identities were verified by the exporter on the runtime. Their bytes are not retained and were not locally re-executed or represented as a preserved SDK."
+  ],
+  "native_execution_during_review": false,
+  "native_compilation_during_review": false,
+  "new_AST_parse": false,
+  "remote_operations": false,
+  "production_source_modified": false,
+  "shared_metadata_modified": false,
+  "coverage_adopted": false,
+  "whole_custom_scope_coverage_claimed": false,
+  "eligible_for_rebase": false
+}

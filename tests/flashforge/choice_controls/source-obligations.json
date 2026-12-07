@@ -1,0 +1,881 @@
+{
+  "schema_version": 1,
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "platform": "linux",
+  "configuration": "C++17; real wx GTK Unicode; original application Unicode/I18N defines; no include overlay",
+  "generator_sha256": "9517049643e5df8517c1ed64015ea0326847d3f378576359ddd6a82d05f71321",
+  "libclang_package_version": "18.1.1",
+  "resource_directory": "/workspace/scratch/2643395b34b0/toggle-review/clang-resource",
+  "arguments": [
+    "-x",
+    "c++",
+    "-resource-dir=/workspace/scratch/2643395b34b0/toggle-review/clang-resource",
+    "-std=c++17",
+    "-O0",
+    "-g0",
+    "-pthread",
+    "-DwxUSE_UNICODE",
+    "-D_UNICODE",
+    "-DUNICODE",
+    "-DWXINTL_NO_GETTEXT_MACRO",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/choice_controls",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/Widgets",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+    "-I/workspace/scratch/2643395b34b0/toggle-review/headers/usr/include/wx-3.2",
+    "-I/workspace/scratch/2643395b34b0/toggle-review/headers/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+    "-D__WXGTK__",
+    "-include",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/choice_controls/prelude.hpp",
+    "-I/workspace/scratch/2643395b34b0/toggle-review/headers/usr/include",
+    "-I/workspace/scratch/2643395b34b0/toggle-review/headers/usr/include/eigen3"
+  ],
+  "complete_source_inventory": false,
+  "eligible_for_rebase": false,
+  "limitations": [
+    "Only active explicit bodies in this Linux/C++17 configuration are inventoried.",
+    "Every active bound lambda and inline enable wrapper is an independent explicit body. Inactive FFCheckBox definitions are separately retained as lexical obligations, not SDK-parsed bodies. Generated or uninstantiated methods are not credited from declarations.",
+    "Source-span ABI matches are execution observations, not equivalence proofs. Inactive platform code and all template instantiations are not established."
+  ],
+  "original_dependencies_sha256": {
+    "src/libslic3r/Color.hpp": "2e17e94e73b23736ea23c38d49701bea41dd58e1cc069928a8501b77f6242e2b",
+    "src/slic3r/GUI/BitmapCache.hpp": "bfa6131507d3ea74ba1035bd1df6608a59a0596d2279d6aa21fdd84fbd7e34c8",
+    "src/slic3r/GUI/Widgets/FFCheckBox.cpp": "cb1e6c20e877adb011b68ac70c6bd86e7a6a3972afaf5001664878fab8430fd7",
+    "src/slic3r/GUI/Widgets/FFCheckBox.hpp": "db6e090c66dc6b5a7c02b6f48a2c765bf7f746c4f1bdeaf31283aaa625ef022c",
+    "src/slic3r/GUI/Widgets/PopupWindow.hpp": "d08b691a6801a485f5fb5009b38786d040b80a996f77b395834a1296795468fa",
+    "src/slic3r/GUI/Widgets/RadioBox.cpp": "563a575ec32e72039c105726712af1ec9301f35c4c4479eeff5742071c14d136",
+    "src/slic3r/GUI/Widgets/RadioBox.hpp": "d379b524492fd1994bf74fbff40d0166ce646bd45592d4f4e9102db90d98dc5f",
+    "src/slic3r/GUI/wxExtensions.hpp": "54e17d3ab1584b9d6fec5db3100f10bf8593e326f8a62035621fe648d02afc3d"
+  },
+  "files": [
+    {
+      "path": "src/slic3r/GUI/Widgets/FFCheckBox.cpp",
+      "source_sha256": "cb1e6c20e877adb011b68ac70c6bd86e7a6a3972afaf5001664878fab8430fd7",
+      "parse_valid": true,
+      "diagnostics": [],
+      "explicit_bodies": 5,
+      "obligations": [
+        {
+          "name": "FFCheckBox::FFCheckBox(wxWindow *, int)",
+          "kind": "CONSTRUCTOR",
+          "usr": "c:@S@FFCheckBox@F@FFCheckBox#*$@S@wxWindow#I#",
+          "mangled_name": "_ZN10FFCheckBoxC1EP8wxWindowi",
+          "definition_extent": {
+            "start": {
+              "line": 5,
+              "column": 1
+            },
+            "end": {
+              "line": 28,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 13,
+                "column": 1
+              },
+              "end": {
+                "line": 28,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFCheckBox::FFCheckBox(wxWindow *, int)::<lambda@18:27>",
+          "kind": "LAMBDA_EXPR",
+          "usr": "",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 18,
+              "column": 27
+            },
+            "end": {
+              "line": 18,
+              "column": 66
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 18,
+                "column": 43
+              },
+              "end": {
+                "line": 18,
+                "column": 66
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFCheckBox::SetValue(bool)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFCheckBox@F@SetValue#b#",
+          "mangled_name": "_ZN10FFCheckBox8SetValueEb",
+          "definition_extent": {
+            "start": {
+              "line": 30,
+              "column": 1
+            },
+            "end": {
+              "line": 34,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 31,
+                "column": 1
+              },
+              "end": {
+                "line": 34,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFCheckBox::Rescale()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFCheckBox@F@Rescale#",
+          "mangled_name": "_ZN10FFCheckBox7RescaleEv",
+          "definition_extent": {
+            "start": {
+              "line": 36,
+              "column": 1
+            },
+            "end": {
+              "line": 46,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 37,
+                "column": 1
+              },
+              "end": {
+                "line": 46,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFCheckBox::update()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFCheckBox@F@update#",
+          "mangled_name": "_ZN10FFCheckBox6updateEv",
+          "definition_extent": {
+            "start": {
+              "line": 48,
+              "column": 1
+            },
+            "end": {
+              "line": 64,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 49,
+                "column": 1
+              },
+              "end": {
+                "line": 64,
+                "column": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/FFCheckBox.hpp",
+      "source_sha256": "db6e090c66dc6b5a7c02b6f48a2c765bf7f746c4f1bdeaf31283aaa625ef022c",
+      "parse_valid": true,
+      "diagnostics": [],
+      "explicit_bodies": 0,
+      "obligations": []
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/RadioBox.cpp",
+      "source_sha256": "563a575ec32e72039c105726712af1ec9301f35c4c4479eeff5742071c14d136",
+      "parse_valid": true,
+      "diagnostics": [],
+      "explicit_bodies": 13,
+      "obligations": [
+        {
+          "name": "Slic3r::GUI::RadioBox::RadioBox(wxWindow *)",
+          "kind": "CONSTRUCTOR",
+          "usr": "c:@N@Slic3r@N@GUI@S@RadioBox@F@RadioBox#*$@S@wxWindow#",
+          "mangled_name": "_ZN6Slic3r3GUI8RadioBoxC1EP8wxWindow",
+          "definition_extent": {
+            "start": {
+              "line": 7,
+              "column": 1
+            },
+            "end": {
+              "line": 16,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 9,
+                "column": 1
+              },
+              "end": {
+                "line": 16,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::RadioBox::SetValue(bool)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@RadioBox@F@SetValue#b#",
+          "mangled_name": "_ZN6Slic3r3GUI8RadioBox8SetValueEb",
+          "definition_extent": {
+            "start": {
+              "line": 18,
+              "column": 1
+            },
+            "end": {
+              "line": 22,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 19,
+                "column": 1
+              },
+              "end": {
+                "line": 22,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::RadioBox::GetValue()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@RadioBox@F@GetValue#",
+          "mangled_name": "_ZN6Slic3r3GUI8RadioBox8GetValueEv",
+          "definition_extent": {
+            "start": {
+              "line": 24,
+              "column": 1
+            },
+            "end": {
+              "line": 27,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 25,
+                "column": 1
+              },
+              "end": {
+                "line": 27,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::RadioBox::Rescale()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@RadioBox@F@Rescale#",
+          "mangled_name": "_ZN6Slic3r3GUI8RadioBox7RescaleEv",
+          "definition_extent": {
+            "start": {
+              "line": 30,
+              "column": 1
+            },
+            "end": {
+              "line": 36,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 31,
+                "column": 1
+              },
+              "end": {
+                "line": 36,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::RadioBox::update()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@RadioBox@F@update#",
+          "mangled_name": "_ZN6Slic3r3GUI8RadioBox6updateEv",
+          "definition_extent": {
+            "start": {
+              "line": 38,
+              "column": 1
+            },
+            "end": {
+              "line": 38,
+              "column": 74
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 38,
+                "column": 25
+              },
+              "end": {
+                "line": 38,
+                "column": 74
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::RadioButton::RadioButton(wxWindow *)",
+          "kind": "CONSTRUCTOR",
+          "usr": "c:@N@Slic3r@N@GUI@S@RadioButton@F@RadioButton#*$@S@wxWindow#",
+          "mangled_name": "_ZN6Slic3r3GUI11RadioButtonC1EP8wxWindow",
+          "definition_extent": {
+            "start": {
+              "line": 42,
+              "column": 1
+            },
+            "end": {
+              "line": 52,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 49,
+                "column": 1
+              },
+              "end": {
+                "line": 52,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::RadioButton::~RadioButton()",
+          "kind": "DESTRUCTOR",
+          "usr": "c:@N@Slic3r@N@GUI@S@RadioButton@F@~RadioButton#",
+          "mangled_name": "_ZN6Slic3r3GUI11RadioButtonD1Ev",
+          "definition_extent": {
+            "start": {
+              "line": 54,
+              "column": 1
+            },
+            "end": {
+              "line": 54,
+              "column": 31
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 54,
+                "column": 29
+              },
+              "end": {
+                "line": 54,
+                "column": 31
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::RadioButton::SetValue(bool)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@RadioButton@F@SetValue#b#",
+          "mangled_name": "_ZN6Slic3r3GUI11RadioButton8SetValueEb",
+          "definition_extent": {
+            "start": {
+              "line": 56,
+              "column": 1
+            },
+            "end": {
+              "line": 60,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 57,
+                "column": 1
+              },
+              "end": {
+                "line": 60,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::RadioButton::GetValue()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@RadioButton@F@GetValue#",
+          "mangled_name": "_ZN6Slic3r3GUI11RadioButton8GetValueEv",
+          "definition_extent": {
+            "start": {
+              "line": 62,
+              "column": 1
+            },
+            "end": {
+              "line": 66,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 63,
+                "column": 1
+              },
+              "end": {
+                "line": 66,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::RadioButton::paintEvent(wxPaintEvent &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@RadioButton@F@paintEvent#&$@S@wxPaintEvent#",
+          "mangled_name": "_ZN6Slic3r3GUI11RadioButton10paintEventER12wxPaintEvent",
+          "definition_extent": {
+            "start": {
+              "line": 68,
+              "column": 1
+            },
+            "end": {
+              "line": 90,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 69,
+                "column": 1
+              },
+              "end": {
+                "line": 90,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::RadioButton::OnMouseEnter(wxMouseEvent &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@RadioButton@F@OnMouseEnter#&$@S@wxMouseEvent#",
+          "mangled_name": "_ZN6Slic3r3GUI11RadioButton12OnMouseEnterER12wxMouseEvent",
+          "definition_extent": {
+            "start": {
+              "line": 92,
+              "column": 1
+            },
+            "end": {
+              "line": 96,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 93,
+                "column": 1
+              },
+              "end": {
+                "line": 96,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::RadioButton::OnMouseLeave(wxMouseEvent &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@RadioButton@F@OnMouseLeave#&$@S@wxMouseEvent#",
+          "mangled_name": "_ZN6Slic3r3GUI11RadioButton12OnMouseLeaveER12wxMouseEvent",
+          "definition_extent": {
+            "start": {
+              "line": 98,
+              "column": 1
+            },
+            "end": {
+              "line": 102,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 99,
+                "column": 1
+              },
+              "end": {
+                "line": 102,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::RadioButton::connectEvent()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@RadioButton@F@connectEvent#",
+          "mangled_name": "_ZN6Slic3r3GUI11RadioButton12connectEventEv",
+          "definition_extent": {
+            "start": {
+              "line": 104,
+              "column": 1
+            },
+            "end": {
+              "line": 109,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 105,
+                "column": 1
+              },
+              "end": {
+                "line": 109,
+                "column": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/RadioBox.hpp",
+      "source_sha256": "d379b524492fd1994bf74fbff40d0166ce646bd45592d4f4e9102db90d98dc5f",
+      "parse_valid": true,
+      "diagnostics": [],
+      "explicit_bodies": 4,
+      "obligations": [
+        {
+          "name": "Slic3r::GUI::RadioBox::Disable()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@RadioBox@F@Disable#",
+          "mangled_name": "_ZN6Slic3r3GUI8RadioBox7DisableEv",
+          "definition_extent": {
+            "start": {
+              "line": 20,
+              "column": 5
+            },
+            "end": {
+              "line": 22,
+              "column": 6
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 20,
+                "column": 20
+              },
+              "end": {
+                "line": 22,
+                "column": 6
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::RadioBox::Enable()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@RadioBox@F@Enable#",
+          "mangled_name": "_ZN6Slic3r3GUI8RadioBox6EnableEv",
+          "definition_extent": {
+            "start": {
+              "line": 23,
+              "column": 5
+            },
+            "end": {
+              "line": 25,
+              "column": 6
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 23,
+                "column": 19
+              },
+              "end": {
+                "line": 25,
+                "column": 6
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::RadioButton::Disable()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@RadioButton@F@Disable#",
+          "mangled_name": "_ZN6Slic3r3GUI11RadioButton7DisableEv",
+          "definition_extent": {
+            "start": {
+              "line": 42,
+              "column": 5
+            },
+            "end": {
+              "line": 42,
+              "column": 63
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 42,
+                "column": 20
+              },
+              "end": {
+                "line": 42,
+                "column": 63
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::RadioButton::Enable()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@RadioButton@F@Enable#",
+          "mangled_name": "_ZN6Slic3r3GUI11RadioButton6EnableEv",
+          "definition_extent": {
+            "start": {
+              "line": 43,
+              "column": 5
+            },
+            "end": {
+              "line": 43,
+              "column": 61
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 43,
+                "column": 19
+              },
+              "end": {
+                "line": 43,
+                "column": 61
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fixture_syntax_preflight": [
+    {
+      "path": "tests/flashforge/choice_controls/test_choice_controls.cpp",
+      "source_sha256": "d4ff9e12a5a6de2afe2adde06d9d915dc5ad58e75370861f7d1489dc64f29ae8",
+      "status": "syntax_parsed_only",
+      "diagnostics": [],
+      "native_execution": false
+    },
+    {
+      "path": "tests/flashforge/choice_controls/assets.cpp",
+      "source_sha256": "7892d565c3228c0d430c7613b38c17f29ef188304928c04e1c140445bc3ff499",
+      "status": "syntax_parsed_only",
+      "diagnostics": [],
+      "native_execution": false
+    }
+  ],
+  "inactive_platform_obligations": [
+    {
+      "path": "src/slic3r/GUI/Widgets/FFCheckBox.cpp",
+      "source_sha256": "cb1e6c20e877adb011b68ac70c6bd86e7a6a3972afaf5001664878fab8430fd7",
+      "name": "FFCheckBox::GetNormalState",
+      "kind": "inactive_explicit_definition",
+      "guard": "__WXMSW__",
+      "definition_extent": {
+        "start": {
+          "line": 68,
+          "column": 1
+        },
+        "end": {
+          "line": 68,
+          "column": 78
+        }
+      },
+      "body_extents": [
+        {
+          "start": {
+            "line": 68,
+            "column": 54
+          },
+          "end": {
+            "line": 68,
+            "column": 78
+          }
+        }
+      ],
+      "inventory_method": "lexical original-source definition and preprocessor guard",
+      "platform_sdk_parsed": false,
+      "active_in_linux_profile": false,
+      "execution_credit": false
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/FFCheckBox.cpp",
+      "source_sha256": "cb1e6c20e877adb011b68ac70c6bd86e7a6a3972afaf5001664878fab8430fd7",
+      "name": "FFCheckBox::Enable",
+      "kind": "inactive_explicit_definition",
+      "guard": "__WXOSX__",
+      "definition_extent": {
+        "start": {
+          "line": 75,
+          "column": 1
+        },
+        "end": {
+          "line": 84,
+          "column": 2
+        }
+      },
+      "body_extents": [
+        {
+          "start": {
+            "line": 76,
+            "column": 1
+          },
+          "end": {
+            "line": 84,
+            "column": 2
+          }
+        }
+      ],
+      "inventory_method": "lexical original-source definition and preprocessor guard",
+      "platform_sdk_parsed": false,
+      "active_in_linux_profile": false,
+      "execution_credit": false
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/FFCheckBox.cpp",
+      "source_sha256": "cb1e6c20e877adb011b68ac70c6bd86e7a6a3972afaf5001664878fab8430fd7",
+      "name": "FFCheckBox::DoGetBitmap",
+      "kind": "inactive_explicit_definition",
+      "guard": "__WXOSX__",
+      "definition_extent": {
+        "start": {
+          "line": 86,
+          "column": 1
+        },
+        "end": {
+          "line": 95,
+          "column": 2
+        }
+      },
+      "body_extents": [
+        {
+          "start": {
+            "line": 87,
+            "column": 1
+          },
+          "end": {
+            "line": 95,
+            "column": 2
+          }
+        }
+      ],
+      "inventory_method": "lexical original-source definition and preprocessor guard",
+      "platform_sdk_parsed": false,
+      "active_in_linux_profile": false,
+      "execution_credit": false
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/FFCheckBox.cpp",
+      "source_sha256": "cb1e6c20e877adb011b68ac70c6bd86e7a6a3972afaf5001664878fab8430fd7",
+      "name": "FFCheckBox::updateBitmap",
+      "kind": "inactive_explicit_definition",
+      "guard": "__WXOSX__",
+      "definition_extent": {
+        "start": {
+          "line": 97,
+          "column": 1
+        },
+        "end": {
+          "line": 116,
+          "column": 2
+        }
+      },
+      "body_extents": [
+        {
+          "start": {
+            "line": 98,
+            "column": 1
+          },
+          "end": {
+            "line": 116,
+            "column": 2
+          }
+        }
+      ],
+      "inventory_method": "lexical original-source definition and preprocessor guard",
+      "platform_sdk_parsed": false,
+      "active_in_linux_profile": false,
+      "execution_credit": false
+    }
+  ],
+  "unforced_paths": [
+    {
+      "path": "src/slic3r/GUI/Widgets/FFCheckBox.cpp",
+      "source_sha256": "cb1e6c20e877adb011b68ac70c6bd86e7a6a3972afaf5001664878fab8430fd7",
+      "line": 15,
+      "anchor": "if (parent)",
+      "reason": "A native child control requires a parent; the null-parent alternative is not a valid fixture construction.",
+      "excluded_from_raw_coverage": false,
+      "execution_credit": false
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/RadioBox.cpp",
+      "source_sha256": "563a575ec32e72039c105726712af1ec9301f35c4c4479eeff5742071c14d136",
+      "line": 11,
+      "anchor": "if (parent)",
+      "reason": "A native child control requires a parent; the null-parent alternative is not a valid fixture construction.",
+      "excluded_from_raw_coverage": false,
+      "execution_credit": false
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/RadioBox.cpp",
+      "source_sha256": "563a575ec32e72039c105726712af1ec9301f35c4c4479eeff5742071c14d136",
+      "line": 88,
+      "anchor": "default: break;",
+      "reason": "The private PaintMode has only Normal and Hover reachable through construction and public event dispatch. No invalid enum state is manufactured.",
+      "excluded_from_raw_coverage": false,
+      "execution_credit": false
+    }
+  ]
+}

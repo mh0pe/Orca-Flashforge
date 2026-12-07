@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "review_scope": "local Colab bootstrap interpreter selection plus existing transport regression suite",
+  "generated_utc": "2026-12-05T05:44:52.393586+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/colab/test_contracts.py"
+  ],
+  "exit_code": 0,
+  "test_cases": 49,
+  "test_seconds": 0.864,
+  "authentication_performed": false,
+  "colab_runtime_created": false,
+  "colab_execution_performed": false,
+  "production_tests_executed": false,
+  "coverage_claimed": false,
+  "source_sha256": {
+    "tests/flashforge/colab/remote.py": "634f49b78fbe21bc709580202882ace56317a77335425a21e7f84e4aab3f61cb",
+    "tests/flashforge/colab/test_contracts.py": "142a2dd2b8d669d260668f539ac915f95eca0ae2bba5cc1ccecd45c3b8fd1b8a",
+    "tests/flashforge/colab/README.md": "21d78f45d43d888c19923e634bdf65907d2e3f57fd477d80837b76a3e805b754",
+    "tests/flashforge/colab/cli.py": "319a8cb708cb34354f478cfb1b61f1b48f469514606cb2f279bedc9db49506ab",
+    "tests/flashforge/colab/bundle.py": "927c94cc9150132586ed8169df97debb124a7b58cc4ec1009b56dc85a98bb98a"
+  },
+  "log": "tests/flashforge/colab/venv-interpreter-review.log",
+  "log_sha256": "77c0f0b38fa747e19edc87a8b3652cb32230f5ec24b3c498d2497c76f7242ef0",
+  "verified_behaviors": [
+    "select installed python3-venv versioned dependency instead of Colab default Python",
+    "reject missing, malformed, duplicate or ambiguous versioned dependencies",
+    "reject missing or nonexecutable versioned interpreter without fallback",
+    "reject package/runtime version mismatch",
+    "retain actual ensurepip inspection failure",
+    "record package query and isolated interpreter probe outputs and byte identities",
+    "execute real host versioned Python and ensurepip probe",
+    "retain existing readiness, redaction and evidence-preservation checks"
+  ],
+  "test_scope_note": "The 3.13-default versus 3.12-distro case is an explicit unit fixture. A separate test executes the real local Python in isolated mode. No Colab or production coverage credit is implied."
+}

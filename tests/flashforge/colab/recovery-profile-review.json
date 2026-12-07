@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "tests/flashforge/colab/test_contracts.py"
+  ],
+  "exit_code": 0,
+  "reviewed_utc": "2026-12-06T17:41:32.023598+00:00",
+  "source_sha256": {
+    "tests/flashforge/colab/remote.py": "f4d34c6c19e9b79ef0e8589d7cd228b13ac81f55adfd3692f8a6245a87c48519",
+    "tests/flashforge/colab/bundle.py": "534f3837835e0ff52f0746875d45a06f28aef9db92e38f4ae5b2248fcbe4c225",
+    "tests/flashforge/colab/test_contracts.py": "e85c8cfa2026e3e848ffb2ab8be6b4b0a105871c57df45d5e0c4327dc4eec4fc"
+  },
+  "log": "build/colab-profile-recovery-001/tests.log",
+  "log_sha256": "7cc291dd674f6ea45e799e0006a0095cd4347d0a63c39a9c70b45e3c2912af57",
+  "native_execution_credit": false
+}

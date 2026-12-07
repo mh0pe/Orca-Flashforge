@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "review_kind": "local_transport_and_profile_contract_checks",
+  "started_utc": "2026-12-05T06:44:15.121640+00:00",
+  "finished_utc": "2026-12-05T06:44:16.253421+00:00",
+  "tests_passed": 59,
+  "new_component_profile_tests": 6,
+  "new_source_and_environment_export_tests": 4,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/colab/test_contracts.py"
+  ],
+  "exit_code": 0,
+  "log": "tests/flashforge/colab/component-profile-review.log",
+  "log_sha256": "58a23b98ca1d8a0a530642e1700157579c61733ba48c256809fc23895634197a",
+  "source_sha256": {
+    "tests/flashforge/colab/cli.py": "525edf7f81d7e2341d0053607b429421d68f33d73b99bfc46e4ea088d186a24f",
+    "tests/flashforge/colab/remote.py": "e5d462f272d4b39dc9c15a36327356f1628e758b0ebc4f6148baa8906db00e72",
+    "tests/flashforge/colab/bundle.py": "927c94cc9150132586ed8169df97debb124a7b58cc4ec1009b56dc85a98bb98a",
+    "tests/flashforge/colab/test_contracts.py": "acf4affddbd924afc26adb4e0e370780a02a3726e425eb5fe0a8a4ccd9170858",
+    "tests/flashforge/colab/README.md": "b6bea1bba63901edadeaef8987024416196b1f83dc94dd707e85c9600541e50c"
+  },
+  "source_hashes_unchanged_after_execution": true,
+  "native_execution_credit": false,
+  "remote_execution_performed": false,
+  "whole_source_coverage_claimed": false
+}

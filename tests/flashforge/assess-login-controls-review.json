@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "created_utc": "2026-12-06T17:41:57.165408+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "tests/flashforge/test_assess.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "tests": 96,
+  "seconds": 2.194,
+  "input_sha256_before": {
+    "tests/flashforge/assess.py": "33facca3f54894c2c38dc334f29c9c26eb89598c96dcec7dca4041c8f1c7b717",
+    "tests/flashforge/test_assess.py": "4e7675d9abc495e171fdafe6c2a55c737d4b73771dbe549769412acf8ec93dae",
+    "build/login-controls-colab-final/results.json": "f30c2566b9284c25ef6f53374a4ad0453ef2e1a2402ec230ad323aa4b399b96f"
+  },
+  "input_sha256_after": {
+    "tests/flashforge/assess.py": "33facca3f54894c2c38dc334f29c9c26eb89598c96dcec7dca4041c8f1c7b717",
+    "tests/flashforge/test_assess.py": "4e7675d9abc495e171fdafe6c2a55c737d4b73771dbe549769412acf8ec93dae",
+    "build/login-controls-colab-final/results.json": "f30c2566b9284c25ef6f53374a4ad0453ef2e1a2402ec230ad323aa4b399b96f"
+  },
+  "inputs_unchanged": true,
+  "log": "build/assess-review/recovery-exact-controls-tests-attempt-001.log",
+  "log_sha256": "0c3d4422e4395b64ce33d14e3e29b0a9fced3facd3ea0cfe0e4f0c49a9dd9bc7",
+  "native_execution_scope": "Only the existing small GCC/gcov gate fixture; no application or GUI suite execution",
+  "application_report_modified": false,
+  "coverage_credit": false
+}

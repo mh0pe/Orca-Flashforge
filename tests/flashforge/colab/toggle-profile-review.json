@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "reviewed_utc": "2026-12-06T21:15:28.331269+00:00",
+  "reviewer": "/root/toggle_integration; authored transport/gate change and ran its infrastructure checks",
+  "source_sha256": {
+    "tests/flashforge/colab/remote.py": "a5421515e27a47b73944d16f03e7bbe8645ec7ef4ef94fbcd7c84c46eb08ff45",
+    "tests/flashforge/colab/bundle.py": "534f3837835e0ff52f0746875d45a06f28aef9db92e38f4ae5b2248fcbe4c225",
+    "tests/flashforge/colab/test_contracts.py": "9561a92b009d39636e30a3153d491c971298317b0aa6b8327b68e3580cbc380b",
+    "tests/flashforge/colab/README.md": "d1b109b3b088f2f24ad1c4104414a0bfad1dd50875a283e8c742a1c0734628cc",
+    "tests/flashforge/assess.py": "7edf2f92f02efe127d953db7e8acafae464c46d3128eba5713126e12f2966b7b",
+    "tests/flashforge/test_assess.py": "4a056538ff87389e52c0d9a1f65e32016592988d323b42fae45b20c31501d588"
+  },
+  "toggle_runner_schema_reviewed": "tests/flashforge/toggle_controls/run.py",
+  "toggle_runner_schema_sha256": "78e918ccdc08a886ec6978fb7d3a25278525d07e28ccc31740ebb1df6cf4b49a",
+  "assessor_checks_passed": 98,
+  "transport_checks_passed": 68,
+  "test_skips": 0,
+  "test_failures": 0,
+  "test_errors": 0,
+  "contracts": [
+    "Fixed isolated component selectors are device_data, login_controls and toggle_controls; unknown/path-injection selectors are rejected.",
+    "Toggle execution requires actual GCC, gcov, Xvfb, xvfb-run and xauth; original suite command includes no skip-mutations flag.",
+    "GUI suites execute through the existing foreground launcher, display wrapper, hash-bound overlay and complete export path.",
+    "Missing display tools prevent suite execution; GUI assertion failures propagate.",
+    "Toggle and login suites require exact assertion rejection records, original CASE prefix, complete verification flags, distinct retained control artifacts and no mutant counters.",
+    "Existing three-repair legacy and explicit four-repair contracts remain limited to their original paths; current bundles declare six inherited test repairs.",
+    "All 17 accepted execution reports and both formal reports remain accepted, with every aggregate field except assessor identity unchanged."
+  ],
+  "checks": [
+    {
+      "name": "assessor",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tests/flashforge/test_assess.py"
+      ],
+      "exit_code": 0,
+      "seconds": 2.026,
+      "log": "build/toggle-integration-review/attempt-001/assessor.log",
+      "log_sha256": "1c119fba6910e0d86395f59a74e1fbf5484b986fd63d6a141f7839032f8bdca8"
+    },
+    {
+      "name": "transport",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tests/flashforge/colab/test_contracts.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.17,
+      "log": "build/toggle-integration-review/attempt-001/transport.log",
+      "log_sha256": "3357a7daa39b8582978d3d9725ee11daeb5ed8b4198313891329ef35156d00cf"
+    }
+  ],
+  "evidence_sha256": {
+    "build/toggle-integration-review/attempt-001/review.json": "533b37e3e974ef7b2ae8ed9f500f59f1d959851f373bd6a7691d117a184861f1",
+    "build/toggle-integration-review/accepted-17.json": "4b088d1e6f31eb4f8c9416547ab88b5d4a2713c90e903ed7f1e912d132f62c37",
+    "build/toggle-integration-review/accepted-17.log": "19e85d0f5128ba1aa170f66d4b5fcab891320b69c7f8d9b98675017c3c36c673",
+    "build/toggle-integration-review/accepted-17-review.json": "f734febdae8b077f9ecbe54422330bf7486bf0b191c04182d6466cef3b757f17"
+  },
+  "accepted_execution_reports": 17,
+  "accepted_formal_reports": 2,
+  "invalid_evidence": [],
+  "native_application_execution": false,
+  "remote_execution": false,
+  "toggle_runtime_evidence_available": false,
+  "coverage_credit": false,
+  "eligible_for_rebase": false,
+  "limits": [
+    "The assessor tests execute a tiny synthetic GCC gate fixture; this is infrastructure evidence only.",
+    "Transport tests use temporary fixtures and controlled subprocess substitutes. No package installation or Colab operation occurs.",
+    "The frozen toggle fixture requires independent source review and a successful real native run before its result can enter the aggregate."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "started_utc": "2026-12-05T06:56:30.535808+00:00",
+  "finished_utc": "2026-12-05T06:56:32.252763+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/test_assess.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "tests_passed": 74,
+  "source_sha256": {
+    "tests/flashforge/assess.py": "d3f135b6cf486453f2697a526ad97e8b1735c249739dcfa11952f673712b14d9",
+    "tests/flashforge/test_assess.py": "8023b3c09c8272f4da47d209ff8e4c0b71b589fb6d4643e1a7f8ecc447e4bed7"
+  },
+  "sources_unchanged": true,
+  "log": "build/assess-review/device-completion-flags-tests.log",
+  "log_sha256": "8f39d7f0a54a195282723f2099fbdf847dd9ca47263f1315ab27fcba0afba964",
+  "application_coverage_credit": false
+}

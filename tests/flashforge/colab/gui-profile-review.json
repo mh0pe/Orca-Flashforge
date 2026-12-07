@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "review_kind": "local_transport_and_fixed_component_profile_checks",
+  "started_utc": "2026-12-05T07:45:43.985931+00:00",
+  "finished_utc": "2026-12-05T07:45:45.233396+00:00",
+  "tests_passed": 67,
+  "exit_code": 0,
+  "log": "tests/flashforge/colab/gui-profile-review.log",
+  "log_sha256": "1b6f0fbe6f25ff0e895905590493564f555d925337e469eb6b76a22160cc960e",
+  "source_sha256": {
+    "tests/flashforge/colab/cli.py": "525edf7f81d7e2341d0053607b429421d68f33d73b99bfc46e4ea088d186a24f",
+    "tests/flashforge/colab/remote.py": "f7a0be8a717dde81189798c2c700d963c22fa6ba25727ec0ef9547ce6c3b8668",
+    "tests/flashforge/colab/bundle.py": "534f3837835e0ff52f0746875d45a06f28aef9db92e38f4ae5b2248fcbe4c225",
+    "tests/flashforge/colab/test_contracts.py": "73a931f2f82077e462f2865b4621cf66f2158d76f52cb858d1c2c34094251411",
+    "tests/flashforge/colab/README.md": "9bc6308d1156b24b7f1f80e45ef89ebe872f75a411437c4bf578dfdd7b93ab78",
+    "tests/flashforge/colab/resume_core.py": "db8544ea6337c3b7fcdb9e3490c20e3aa8b8ca3926bc3a619ace70609ef3156c",
+    "tests/test_utils.hpp": "4e8323bc7355dce85e1e79d12b9b809d3dd29cadef45678480f5f43f79df026d"
+  },
+  "source_hashes_unchanged_after_execution": true,
+  "native_execution_credit": false,
+  "remote_execution_performed": false,
+  "whole_source_coverage_claimed": false
+}

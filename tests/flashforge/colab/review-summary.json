@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "platform": "linux",
+  "checked_at_utc": "2026-12-05T01:53:53.662658+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "tests/flashforge/colab/test_contracts.py"
+  ],
+  "exit_code": 0,
+  "tests_executed": 28,
+  "seconds": 0.893,
+  "source_sha256": {
+    "bundle.py": "927c94cc9150132586ed8169df97debb124a7b58cc4ec1009b56dc85a98bb98a",
+    "cli.py": "f40980186026dd847d8c8f3f1819f7e7aa81b7608ac0e83db38be042cde81a1a",
+    "remote.py": "8ffb411f291f431294b8c5938c3d597a608fd99abaa330f8fb993602ad8f0507",
+    "test_contracts.py": "c96d1b679fa5006e220ef61ca46bf2b5af479ce2f1d31905fe0ea93a45073ee1"
+  },
+  "raw_log": "review.log",
+  "raw_log_sha256": "5d2eacda0045b80c3d8070a592dd13aa9d0bc7942e26b08e1582855e083cd509",
+  "scope": "Local adversarial archive, artifact-integrity, preparation-portability and process-lifecycle checks. Synthetic transport fixtures and mocked CLI requests do not represent native coverage or remote execution. Child exit, timeout and foreground launcher controls execute real local subprocesses.",
+  "colab_authentication_performed": false,
+  "colab_runtime_created": false,
+  "remote_build_executed": false,
+  "custom_cpp_coverage_claimed": false,
+  "eligible_for_rebase": false
+}

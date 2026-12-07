@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "review_scope": "local Colab CLI transport, readiness, diagnostic redaction and evidence preservation only",
+  "generated_utc": "2026-12-05T05:30:42.270077+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/colab/test_contracts.py"
+  ],
+  "exit_code": 0,
+  "test_cases": 44,
+  "test_seconds": 0.767,
+  "authentication_performed": false,
+  "colab_runtime_created": false,
+  "production_tests_executed": false,
+  "coverage_claimed": false,
+  "source_sha256": {
+    "tests/flashforge/colab/cli.py": "319a8cb708cb34354f478cfb1b61f1b48f469514606cb2f279bedc9db49506ab",
+    "tests/flashforge/colab/test_contracts.py": "0632316cd72987326b372eff6a0c178d59838510d29904c10d1ec98e0dcb16be",
+    "tests/flashforge/colab/README.md": "27fe5008b4b393eff144722dc4da624c82faa1379ae3cc1f677dd03e07faedcc",
+    "tests/flashforge/colab/remote.py": "8ffb411f291f431294b8c5938c3d597a608fd99abaa330f8fb993602ad8f0507",
+    "tests/flashforge/colab/bundle.py": "927c94cc9150132586ed8169df97debb124a7b58cc4ec1009b56dc85a98bb98a"
+  },
+  "log": "tests/flashforge/colab/readiness-collection-review.log",
+  "log_sha256": "c1515f97742eaa00a1c14790654b450cce68137844090504c48a6a3736c0196b",
+  "verified_behaviors": [
+    "one allocation with uncertain-allocation retry guard",
+    "300-second shared upload readiness budget",
+    "per-attempt timeout limited to remaining budget",
+    "same-session upload resume",
+    "actual child stdout/stderr and failures retained after credential redaction",
+    "auth and validation denial precedence over incidental retry text",
+    "recognizable HTTP-status context including installed CLI requests failure format",
+    "synthetic proxy-token values absent from retained logs and exception output",
+    "complete archive required before automatic stop",
+    "archive-only streaming payload validation",
+    "download and extraction space guards",
+    "missing or corrupt evidence and extraction failure retain runtime",
+    "CLI-zero/kernel-failure distinction retained"
+  ],
+  "live_output_redaction_helper": "cli.redact_sensitive(text)",
+  "live_output_note": "Caller wraps inherited CLI stdout/stderr with this helper before displaying or recording; readiness logs apply it internally."
+}

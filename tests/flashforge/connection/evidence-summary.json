@@ -1,0 +1,2566 @@
+{
+  "schema_version": 2,
+  "status": "passed",
+  "suite": "connection",
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "platform": "linux",
+  "coverage_mode": "gcov",
+  "reconstructed_after_host_reset": true,
+  "complete_application_instrumentation": false,
+  "eligible_for_rebase": false,
+  "scope_notes": [
+    "Real original worker, queue, scoped token and typed command implementations are used.",
+    "The public QueueEvent boundary is captured synchronously and every owned payload is consumed.",
+    "The LAN product allocation left unowned by failed detail initialization is measured, then explicitly reclaimed.",
+    "No private access, fabricated class lifetime or production edit is used. Constructor allocation failures and real retry/poll waits execute."
+  ],
+  "source_exclusions": [],
+  "branch_exclusions": [],
+  "production_source_modified": false,
+  "checkout_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "source_obligations": {
+    "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/connection/source-obligations.json",
+    "sha256": "6cb15dba26d9e7644841e0ce9174de34329977e1652b913aedec22e1b0aa1652"
+  },
+  "production_files_sha256": {
+    "src/slic3r/GUI/FlashForge/AmsMappingWidgets.cpp": "06ef4cff754d07a19c08b45abc385de0308d0a139edaf69ccda27a786b8b8598",
+    "src/slic3r/GUI/FlashForge/AmsMappingWidgets.hpp": "b198d3426532e83840a643705a949018f475884020cf7c677872257f03f5e140",
+    "src/slic3r/GUI/FlashForge/ComCommand.cpp": "99aea3e24ec91271f50bb391ffbf71731497c42cc095747fd595d85768339916",
+    "src/slic3r/GUI/FlashForge/ComCommand.hpp": "7f08be2d0989d8227212bf7e71d5516544da2d6f7f368c1d928e4dbf27c98969",
+    "src/slic3r/GUI/FlashForge/ComCommandQue.cpp": "39697c7ea3b2f46921b745175f4aeb98df44d6ee53a86ff0444245063ce4c342",
+    "src/slic3r/GUI/FlashForge/ComCommandQue.hpp": "2cf8f6cc27c99c6556ceed00742d7bde03058a334ee060b1aae47a1d3c4bdfb7",
+    "src/slic3r/GUI/FlashForge/ComConnection.cpp": "6ba3133e5e6faa5161e4760f310baf8cce577869c19a7efabcd6068005c5f4bf",
+    "src/slic3r/GUI/FlashForge/ComConnection.hpp": "7910022493f5a0cafd006d009248b4dbaf412889df8e307d9115b233cfcacfd7",
+    "src/slic3r/GUI/FlashForge/ComThreadPool.cpp": "ebd8edefcafba36b1254f4227b8a6c5cb37829112cea93406c5d792aec4c1a16",
+    "src/slic3r/GUI/FlashForge/ComThreadPool.hpp": "bdea8a74fd60484282edb0b7f1266c332b1ca353cd32020723f24288400c7126",
+    "src/slic3r/GUI/FlashForge/ComWanConn.cpp": "3465e730af1f7635d45e5ca1f0f925c19696a42e0dd225efe53a9b8f1d298363",
+    "src/slic3r/GUI/FlashForge/ComWanConn.hpp": "7433174b9a300b8bbed72a5aab67350a733e75c34f6aeb0911f84ca011bfeda8",
+    "src/slic3r/GUI/FlashForge/DeviceData.cpp": "a1f0ac3c0e0bb5d0a3cde01237cb7dea36c960c32dee5c774f3a067ccaaf73cf",
+    "src/slic3r/GUI/FlashForge/DeviceData.hpp": "446377ef084872337a60552132f163bb44fb13bb454244352fe06448d995f9c4",
+    "src/slic3r/GUI/FlashForge/DeviceFilterPopup.cpp": "bfebdd7d405845e4f6364e8f0297bce3dba70376fc779871ff2dfa12c876fb05",
+    "src/slic3r/GUI/FlashForge/DeviceFilterPopup.hpp": "19bee49b40e22de105cd3690a4cd202b7205340bec2b91c6160b82bf35b311b9",
+    "src/slic3r/GUI/FlashForge/DeviceListPanel.cpp": "a4dc15cab3261d852e7eea47928c1a269ba57f440b44ba2efa32dd4ccc4c825b",
+    "src/slic3r/GUI/FlashForge/DeviceListPanel.hpp": "b101371bdecc3ef1e470a12e7dd44277b1aa10a8eb8ce5be98f43911169075e1",
+    "src/slic3r/GUI/FlashForge/ExportLogs.cpp": "9a7772e0f10ddc76f58f70e4699b21ecffce65178659e4486dcaad33d162246f",
+    "src/slic3r/GUI/FlashForge/ExportLogs.hpp": "9c6854da23f08712c0036fe53918b0838b6bfb1c0bb33d8abf43dda4c4685613",
+    "src/slic3r/GUI/FlashForge/FFDownloadTool.cpp": "4f635809350e3cbbfc514a559a297f6f4a4a92ce61ce94ab3a197f8be650a69b",
+    "src/slic3r/GUI/FlashForge/FFDownloadTool.hpp": "fb2c7ffcd168a050047b8f4c2de0349afaa0234bf8b63a7844a040a48a3c3abe",
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": "22f138c41e74f62e7bc8d6722127b83faa3d15f571b7c87d51fc08632c765bc0",
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": "ef82cc13f8c55dbdc6878983d779de5354b3b52a662d1aba4ffe6691221ff2de",
+    "src/slic3r/GUI/FlashForge/FFTitleLessDialog.cpp": "753104e7b9b7fbcbd00d1b61414170b1e93c6cd590a2a35b27b44d81b46b4d17",
+    "src/slic3r/GUI/FlashForge/FFTitleLessDialog.hpp": "43b82b56917fc7af37155b8fedb21ea9fbe5139e3dd7518f55328b757441e31f",
+    "src/slic3r/GUI/FlashForge/FFTransientWindow.cpp": "54a30f9a8689c81947a1e0ce1963b0108e997a2f5dc7e995d3b8b22d528c41bd",
+    "src/slic3r/GUI/FlashForge/FFTransientWindow.hpp": "ff8837c2b15d30e882dea28c15a97feb6c4d92f1b477fd9fa93d2fc38aaa551f",
+    "src/slic3r/GUI/FlashForge/FFWebViewPanel.cpp": "3f76b0bfd3a523c5477fc41031779ff0e25b9370bd6ca1edbbadaa4593f8aa38",
+    "src/slic3r/GUI/FlashForge/FFWebViewPanel.hpp": "675f38f10fdd11b96b7a3050a2b16156960b19812aeb188001bc3ef6a55d0759",
+    "src/slic3r/GUI/FlashForge/FlashNetwork.h": "1277a9d97a798502c5391dd3e5984bacfb21e1ec40d6cd64ddcffbe53d16fe2e",
+    "src/slic3r/GUI/FlashForge/FlashNetworkIntfc.cpp": "69d022ec3cb5d21352a25f0101cd7ddda4d43ba5bd8354a41cdcbf15d6c24ad3",
+    "src/slic3r/GUI/FlashForge/FlashNetworkIntfc.h": "010f42b9911936d07c94dd56bb90d358586a09b0b4339ca061fca6a592510443",
+    "src/slic3r/GUI/FlashForge/FreeInDestructor.h": "89a19f9e186752dd5c3bf1aef59a647d32f534395d52585496b766dc891597b0",
+    "src/slic3r/GUI/FlashForge/GuideWebPanel.cpp": "b08b9c5872e4f95043e3ce2cb7eb1e5ea7b46a2fab51046130c9d9070833ec9b",
+    "src/slic3r/GUI/FlashForge/GuideWebPanel.h": "d6134a52311d48cca5356ba461942e5f0d611e7cdf87efd3c7e068acb0b96cba",
+    "src/slic3r/GUI/FlashForge/LoginDialog.cpp": "7a48f33d2ee56ec25e7cab7ad141b96a70f94728e6fca2e59ea2db4dc6260c9d",
+    "src/slic3r/GUI/FlashForge/LoginDialog.hpp": "f3799d195993a17be225348cf9a43993761df5779c3a172237298916d495a470",
+    "src/slic3r/GUI/FlashForge/MaterialStation.cpp": "019ba29879633ad1407362423c4f77d52e77c2159f68fbba9130ae0830b3ef2f",
+    "src/slic3r/GUI/FlashForge/MaterialStation.hpp": "a9c6ad027ff108f90654f62c139ce859b3e93d15dcc39b1f52286867198baf1d",
+    "src/slic3r/GUI/FlashForge/ModelApiDialog.cpp": "d121606ee88ef9dd3716a6381ab887556f0b2acf20f2eac28d2575eac66221b9",
+    "src/slic3r/GUI/FlashForge/ModelApiDialog.hpp": "38733b28b1b17d9d15b29ef1e356302bce8a744013e93a389c19e4e05b974afe",
+    "src/slic3r/GUI/FlashForge/MultiComDef.hpp": "82debde723d79c538c571fa5f3e5649ae643a1f539bda50e131e8dbc7a7a57fd",
+    "src/slic3r/GUI/FlashForge/MultiComEvent.cpp": "8e5cfd6cfd8eb5b02316128c10c1ecf929cce8e08b2cffe575296bb1520c4765",
+    "src/slic3r/GUI/FlashForge/MultiComEvent.hpp": "8753fe0b06754cfabc1784720cfb6010a51c7cf92860eb3b3f806b5af7ff278b",
+    "src/slic3r/GUI/FlashForge/MultiComHelper.cpp": "aa14aad8215e7488321e2985a5c855072bb7370c65eaaec63b60f0b6b80d2744",
+    "src/slic3r/GUI/FlashForge/MultiComHelper.hpp": "74e503bb19a92379d8d73f39ce2334d17f994ad12d268ffd21a5b610d5f943cb",
+    "src/slic3r/GUI/FlashForge/MultiComMgr.cpp": "bfa79b112d5f0c77dc8deca5added3f2a1a7f6d4e398d22acdeb4a6b0e5e5a9f",
+    "src/slic3r/GUI/FlashForge/MultiComMgr.hpp": "2226831fbe6d62caeda53163fa4ca0fc654815e82681aac7a631fee5cc1c075f",
+    "src/slic3r/GUI/FlashForge/MultiComUtils.cpp": "7b9235905ba14dea7637a4b2c586ba5dafe8e0cf203473dd869061561c7e441e",
+    "src/slic3r/GUI/FlashForge/MultiComUtils.hpp": "0cb17fdcfe3beb0634719c6c4b3e233b0d277456a342012200092d99d7fad3ba",
+    "src/slic3r/GUI/FlashForge/MultiSendMgr.cpp": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/slic3r/GUI/FlashForge/MultiSendMgr.hpp": "1288c9668a55a9b1afc9f12622e03d810dbc8f46124ead4e92f63eb7d40f33ca",
+    "src/slic3r/GUI/FlashForge/PasswordCtrl.cpp": "55cba6d6f88d2a7a5df586f5344d66003bbde12337165499565067715831799a",
+    "src/slic3r/GUI/FlashForge/PasswordCtrl.hpp": "af9cb75b6ee561d5ec360cf40094e0e9f024d5b6d5974ecdf160271013437620",
+    "src/slic3r/GUI/FlashForge/PrintDevLocalFileDlg.cpp": "7443696875582fe4b9a69afd699d698175965a5ce837b9a80304258b6216d5da",
+    "src/slic3r/GUI/FlashForge/PrintDevLocalFileDlg.hpp": "a02fefa8f9888835cba87ba297239461f06ff63b8fa923555ff9be611b3fd25e",
+    "src/slic3r/GUI/FlashForge/PrinterCameraPanel.cpp": "5ebdb5d79e12b9fc4faffeaa92b7dd718cfb10bd074a7b8a85f4ef2187c14c49",
+    "src/slic3r/GUI/FlashForge/PrinterCameraPanel.h": "ae1138fea9226d0332703ed803f471bf5b59be9355031e298764c3715ee063ad",
+    "src/slic3r/GUI/FlashForge/PrinterErrorMsgDlg.cpp": "9cb2aa4a10167e51542b28e99b3d1e3f71760acedebe836000e2cc5743651d80",
+    "src/slic3r/GUI/FlashForge/PrinterErrorMsgDlg.hpp": "8c051ba6f880317742190d523a24b0de8da1f2bd5925630e0338c7075d11b181",
+    "src/slic3r/GUI/FlashForge/PrinterModelPanel.cpp": "3e974456b636861b587d6c1f1d27972715537410ab32f16ddeeb7f0ffa03cc91",
+    "src/slic3r/GUI/FlashForge/PrinterModelPanel.hpp": "6cd5d9886a7cd718ee4a66e70ea4ab06784b30cdac9a6f918a88e1f282feec05",
+    "src/slic3r/GUI/FlashForge/PromoShareDlg.cpp": "a7186dd6756899ec80db88bbebb6a81b49134f31730b99b7846fc1b444ea0499",
+    "src/slic3r/GUI/FlashForge/PromoShareDlg.hpp": "17387b9385e3c9425ff01e8f592330b4c93a2003d7ddc1ce80f4ed7f5912c1c0",
+    "src/slic3r/GUI/FlashForge/ReLoginDialog.cpp": "95b54521e5fc1c070bca2cbd1047977c50567335cc4b6a8cecc9ec3ab1515ce8",
+    "src/slic3r/GUI/FlashForge/ReLoginDialog.hpp": "bb39167dc687831987eaf307aaad7e03ab6a3f4035e016bcefe7a80195d8dc93",
+    "src/slic3r/GUI/FlashForge/SingleDeviceState.cpp": "85f826a6af19197aff543fbe83265536eb45d7a115633cfc593a0386b1476356",
+    "src/slic3r/GUI/FlashForge/SingleDeviceState.hpp": "d18643ba532064577237bc9b0119d442d688c2bc35ef2fbcb5463eb175a62a10",
+    "src/slic3r/GUI/FlashForge/Singleton.hpp": "559cb711faf7138e6f2f92b96f387fe06b661033bbd8997213d530db9b01b6ce",
+    "src/slic3r/GUI/FlashForge/TimeLapseVideoPanel.cpp": "e4302333c4f9f40c7f4b2fd5ce5bc293ec32229bd21f2478916b4ee80dc78aac",
+    "src/slic3r/GUI/FlashForge/TimeLapseVideoPanel.hpp": "b9b081a28c156052e68fcaf80aef30ff5c6c1948a43eb920c9aeee9d5bbfb190",
+    "src/slic3r/GUI/FlashForge/TimeLapseVideoPlayDlg.cpp": "2bc444e145033c12dad1698eb7e751c9484aa81f629b825a80de696094fccaa1",
+    "src/slic3r/GUI/FlashForge/TimeLapseVideoPlayDlg.hpp": "c991fa1205964764a0e970ef547ac61c272d1a0f33076d57d3bc0057c1161c4f",
+    "src/slic3r/GUI/FlashForge/UserNameCtrl.cpp": "368b69d57ce4433d593186e79cb1962ac7315c2f5851e6aef67088a613cb4b14",
+    "src/slic3r/GUI/FlashForge/UserNameCtrl.hpp": "99f2435bd61f6550f76f077d33e635b1ecb0067f77305211872df761938ddb7c",
+    "src/slic3r/GUI/FlashForge/VerifyCodeCtrl.cpp": "5f85ef146bb332294ec3a8c9d5ae758010d59436c6e02183df88cfa14b7512a8",
+    "src/slic3r/GUI/FlashForge/VerifyCodeCtrl.hpp": "2c923c15b67b1ff0a8643c51dba524ad1f30e8454c1dde5d1f2a58b3d01e9b01",
+    "src/slic3r/GUI/FlashForge/VideoDownloadErrorDlg.cpp": "0e0b8349f916e83428e41b4952ace2e995a971edf4f3effa4e67de4fef6f0a38",
+    "src/slic3r/GUI/FlashForge/VideoDownloadErrorDlg.hpp": "635d744c77da03b63c5e79fcc49a63ae73f946a4543acea3fc51beefebcdf019",
+    "src/slic3r/GUI/FlashForge/VideoFileOperatorMsgDlg.cpp": "0538b0a2c27797b6e44f915d05f6539da92442612ced9f4e46d9c67edb5cae44",
+    "src/slic3r/GUI/FlashForge/VideoFileOperatorMsgDlg.hpp": "9143bcbc89eb19a3dbcb6b2b3a7dc37b94344de6fd440f0da98abe71671c57fa",
+    "src/slic3r/GUI/FlashForge/WaitEvent.cpp": "b84e36a9a39305fdc8ec0068165cad6db3c3fe23d3f446cddceb06281a70b53d",
+    "src/slic3r/GUI/FlashForge/WaitEvent.hpp": "96cf111fc3d6df746931ddb28fb2c477d84b083fbe161377e1ea3b88a38c9b33",
+    "src/slic3r/GUI/FlashForge/WanDevMaintainThd.cpp": "df7dc85f81e3a9d7591eb68c60ecf523279f790214ecbdc61dad9cd21a0e2cae",
+    "src/slic3r/GUI/FlashForge/WanDevMaintainThd.hpp": "9800396c06ace42d6fdf14ec43e2b46caa5699f90b34f55302451e5f0aedc470",
+    "src/slic3r/GUI/FlashForge/WanDevSendGcodeThd.cpp": "45a71d57bb129ff464dcd4b78e77a99dbba3d829ce01586347c14e1c6d7fc83a",
+    "src/slic3r/GUI/FlashForge/WanDevSendGcodeThd.hpp": "8ecefc8989ba6ed60f7ceda46a01c63db6ea0f4a826f328a827a1b1886127e33",
+    "src/slic3r/GUI/FlashForge/WanDevTokenMgr.cpp": "30d82cd3d2dc92e74ed231a4b2fb0f901cba10e64f69591d5c362f05b64e1b20",
+    "src/slic3r/GUI/FlashForge/WanDevTokenMgr.hpp": "e3c885225596fc870ea6aac4bb67308cfce81be04551dc826b3caaff2a2d9e45"
+  },
+  "fixture_files_sha256": {
+    "tests/flashforge/commands/allocation_fault.cpp": "6e11a0149c1005b4b7e784fd0007c6e95b0e43a20d2656462d090f9def31edcb",
+    "tests/flashforge/commands/allocation_fault.hpp": "8ef05914937f5c001e7584944c33469e11c119b3825dfc439e945e2a58388de2",
+    "tests/flashforge/commands/build_support.py": "e8e8a0d67b58764529343cf3503c627e401ffa3e5a928e79cd4c08bbdd655421",
+    "tests/flashforge/commands/collaborators.cpp": "ad4de07b721754b04bb53316662e8520834b8403374797e450de9353f4ddbcd2",
+    "tests/flashforge/commands/fixture.hpp": "df932cdd23f98f25305c04e3f85759fcc2ca5b085062b321d72f7b0576a4d276",
+    "tests/flashforge/commands/inventory.py": "fdba6eb725b18f01ed2d05ba8bbdb5a8f8fd1846f59d84a0bf50160c93a68c30",
+    "tests/flashforge/commands/run.py": "503925a85b4331f2cd64ba35e0069acfe2fc1f4cd636c8fda6857a608ce85fd4",
+    "tests/flashforge/connection/run.py": "bbe1a9e83f1202e628fa1c588886824e64249e032abdd69313bbc997fa8a9811",
+    "tests/flashforge/connection/test_connection.cpp": "d0b7866a430cccb126692a417363a50e82a0bea2c98aa4cee1a07501d7209ddb",
+    "tests/flashforge/multicom/run.py": "6b1bf75947d3b530ebfa786996b5b3e94873125ad9166a624913dcb2af143c41"
+  },
+  "compilation_units": [
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/connection/test_connection.cpp",
+      "instrumented": true,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/connection",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "--coverage",
+        "-fprofile-abs-path",
+        "-fprofile-update=atomic",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/connection/test_connection.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final/test_connection.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/ComConnection.cpp",
+      "instrumented": true,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/connection",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "--coverage",
+        "-fprofile-abs-path",
+        "-fprofile-update=atomic",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/ComConnection.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final/ComConnection.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/ComCommandQue.cpp",
+      "instrumented": true,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/connection",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "--coverage",
+        "-fprofile-abs-path",
+        "-fprofile-update=atomic",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/ComCommandQue.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final/ComCommandQue.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands/collaborators.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/connection",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands/collaborators.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final/collaborators.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands/allocation_fault.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/connection",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands/allocation_fault.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final/allocation_fault.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/ComCommand.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/connection",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/ComCommand.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final/ComCommand.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/MultiComUtils.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/connection",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/MultiComUtils.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final/MultiComUtils.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/MultiComEvent.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/connection",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/MultiComEvent.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final/MultiComEvent.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/WaitEvent.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/connection",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/WaitEvent.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final/WaitEvent.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/ComThreadPool.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/connection",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/ComThreadPool.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final/ComThreadPool.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/WanDevTokenMgr.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/connection",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/WanDevTokenMgr.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final/WanDevTokenMgr.o"
+      ]
+    }
+  ],
+  "cases_passed": 54,
+  "assertions_passed": 1030,
+  "binary": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final/test_connection",
+  "binary_sha256": "55cd4a2730bdc71b2f032727296c976b6e7e6c1cb3e172ecd547724d4d64441a",
+  "coverage": {
+    "src/slic3r/GUI/FlashForge/ComConnection.cpp": {
+      "physical_lines": 175,
+      "covered_physical_lines": 175,
+      "uncovered_physical_lines": [],
+      "raw_branches": 272,
+      "covered_raw_branches": 167,
+      "uncovered_throw_branches": 60,
+      "uncovered_branch_records": [
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 9,
+          "destination_block_id": 29,
+          "line": 14,
+          "function": "_ZN6Slic3r3GUI13ComConnectionC2EiRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERK17fnet_lan_dev_infoPN4fnet17FlashNetworkIntfcE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 16,
+          "destination_block_id": 34,
+          "line": 18,
+          "function": "_ZN6Slic3r3GUI13ComConnectionC2EiRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERK17fnet_lan_dev_infoPN4fnet17FlashNetworkIntfcE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 17,
+          "destination_block_id": 32,
+          "line": 18,
+          "function": "_ZN6Slic3r3GUI13ComConnectionC2EiRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERK17fnet_lan_dev_infoPN4fnet17FlashNetworkIntfcE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 10,
+          "destination_block_id": 22,
+          "line": 42,
+          "function": "_ZN6Slic3r3GUI13ComConnectionC2EiRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_S9_S9_PN4fnet17FlashNetworkIntfcE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 11,
+          "destination_block_id": 20,
+          "line": 42,
+          "function": "_ZN6Slic3r3GUI13ComConnectionC2EiRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_S9_S9_PN4fnet17FlashNetworkIntfcE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 3,
+          "destination_block_id": 9,
+          "line": 58,
+          "function": "_ZN6Slic3r3GUI13ComConnection7connectEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 4,
+          "destination_block_id": 9,
+          "line": 58,
+          "function": "_ZN6Slic3r3GUI13ComConnection7connectEv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 6,
+          "destination_block_id": 7,
+          "line": 58,
+          "function": "_ZN6Slic3r3GUI13ComConnection7connectEv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 10,
+          "destination_block_id": 11,
+          "line": 58,
+          "function": "_ZN6Slic3r3GUI13ComConnection7connectEv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 10,
+          "destination_block_id": 12,
+          "line": 58,
+          "function": "_ZN6Slic3r3GUI13ComConnection7connectEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 9,
+          "line": 65,
+          "function": "_ZN6Slic3r3GUI13ComConnection10disconnectEj"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 3,
+          "destination_block_id": 5,
+          "line": 77,
+          "function": "_ZN6Slic3r3GUI13ComConnection10putCommandERKSt10shared_ptrINS0_10ComCommandEEib"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 17,
+          "line": 86,
+          "function": "_ZN6Slic3r3GUI13ComConnection14abortSendGcodeEi"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 7,
+          "destination_block_id": 9,
+          "line": 90,
+          "function": "_ZN6Slic3r3GUI13ComConnection14abortSendGcodeEi"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 35,
+          "line": 102,
+          "function": "_ZN6Slic3r3GUI13ComConnection3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 4,
+          "destination_block_id": 35,
+          "line": 104,
+          "function": "_ZN6Slic3r3GUI13ComConnection3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 26,
+          "line": 104,
+          "function": "_ZN6Slic3r3GUI13ComConnection3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 7,
+          "destination_block_id": 26,
+          "line": 104,
+          "function": "_ZN6Slic3r3GUI13ComConnection3runEv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 8,
+          "destination_block_id": 9,
+          "line": 104,
+          "function": "_ZN6Slic3r3GUI13ComConnection3runEv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 26,
+          "destination_block_id": 27,
+          "line": 104,
+          "function": "_ZN6Slic3r3GUI13ComConnection3runEv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 26,
+          "destination_block_id": 28,
+          "line": 104,
+          "function": "_ZN6Slic3r3GUI13ComConnection3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 11,
+          "destination_block_id": 35,
+          "line": 107,
+          "function": "_ZN6Slic3r3GUI13ComConnection3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 13,
+          "destination_block_id": 29,
+          "line": 107,
+          "function": "_ZN6Slic3r3GUI13ComConnection3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 14,
+          "destination_block_id": 29,
+          "line": 107,
+          "function": "_ZN6Slic3r3GUI13ComConnection3runEv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 15,
+          "destination_block_id": 16,
+          "line": 107,
+          "function": "_ZN6Slic3r3GUI13ComConnection3runEv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 29,
+          "destination_block_id": 30,
+          "line": 107,
+          "function": "_ZN6Slic3r3GUI13ComConnection3runEv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 29,
+          "destination_block_id": 31,
+          "line": 107,
+          "function": "_ZN6Slic3r3GUI13ComConnection3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 17,
+          "destination_block_id": 35,
+          "line": 108,
+          "function": "_ZN6Slic3r3GUI13ComConnection3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 18,
+          "destination_block_id": 35,
+          "line": 109,
+          "function": "_ZN6Slic3r3GUI13ComConnection3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 20,
+          "destination_block_id": 32,
+          "line": 109,
+          "function": "_ZN6Slic3r3GUI13ComConnection3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 21,
+          "destination_block_id": 32,
+          "line": 109,
+          "function": "_ZN6Slic3r3GUI13ComConnection3runEv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 22,
+          "destination_block_id": 23,
+          "line": 109,
+          "function": "_ZN6Slic3r3GUI13ComConnection3runEv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 32,
+          "destination_block_id": 33,
+          "line": 109,
+          "function": "_ZN6Slic3r3GUI13ComConnection3runEv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 32,
+          "destination_block_id": 34,
+          "line": 109,
+          "function": "_ZN6Slic3r3GUI13ComConnection3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 3,
+          "destination_block_id": 86,
+          "line": 116,
+          "function": "_ZN6Slic3r3GUI13ComConnection11commandLoopEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 8,
+          "destination_block_id": 84,
+          "line": 120,
+          "function": "_ZN6Slic3r3GUI13ComConnection11commandLoopEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 10,
+          "destination_block_id": 71,
+          "line": 122,
+          "function": "_ZN6Slic3r3GUI13ComConnection11commandLoopEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 11,
+          "destination_block_id": 71,
+          "line": 122,
+          "function": "_ZN6Slic3r3GUI13ComConnection11commandLoopEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 15,
+          "destination_block_id": 69,
+          "line": 124,
+          "function": "_ZN6Slic3r3GUI13ComConnection11commandLoopEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 19,
+          "destination_block_id": 84,
+          "line": 126,
+          "function": "_ZN6Slic3r3GUI13ComConnection11commandLoopEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 34,
+          "destination_block_id": 84,
+          "line": 134,
+          "function": "_ZN6Slic3r3GUI13ComConnection11commandLoopEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 36,
+          "destination_block_id": 72,
+          "line": 134,
+          "function": "_ZN6Slic3r3GUI13ComConnection11commandLoopEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 37,
+          "destination_block_id": 72,
+          "line": 134,
+          "function": "_ZN6Slic3r3GUI13ComConnection11commandLoopEv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 38,
+          "destination_block_id": 39,
+          "line": 134,
+          "function": "_ZN6Slic3r3GUI13ComConnection11commandLoopEv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 72,
+          "destination_block_id": 73,
+          "line": 134,
+          "function": "_ZN6Slic3r3GUI13ComConnection11commandLoopEv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 72,
+          "destination_block_id": 74,
+          "line": 134,
+          "function": "_ZN6Slic3r3GUI13ComConnection11commandLoopEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 43,
+          "destination_block_id": 84,
+          "line": 138,
+          "function": "_ZN6Slic3r3GUI13ComConnection11commandLoopEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 46,
+          "destination_block_id": 75,
+          "line": 141,
+          "function": "_ZN6Slic3r3GUI13ComConnection11commandLoopEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 47,
+          "destination_block_id": 75,
+          "line": 141,
+          "function": "_ZN6Slic3r3GUI13ComConnection11commandLoopEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 50,
+          "destination_block_id": 82,
+          "line": 143,
+          "function": "_ZN6Slic3r3GUI13ComConnection11commandLoopEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 52,
+          "destination_block_id": 79,
+          "line": 143,
+          "function": "_ZN6Slic3r3GUI13ComConnection11commandLoopEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 53,
+          "destination_block_id": 77,
+          "line": 143,
+          "function": "_ZN6Slic3r3GUI13ComConnection11commandLoopEv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 55,
+          "destination_block_id": 56,
+          "line": 143,
+          "function": "_ZN6Slic3r3GUI13ComConnection11commandLoopEv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 79,
+          "destination_block_id": 80,
+          "line": 143,
+          "function": "_ZN6Slic3r3GUI13ComConnection11commandLoopEv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 79,
+          "destination_block_id": 81,
+          "line": 143,
+          "function": "_ZN6Slic3r3GUI13ComConnection11commandLoopEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 4,
+          "destination_block_id": 57,
+          "line": 156,
+          "function": "_ZN6Slic3r3GUI13ComConnection10initializeEPP16fnet_dev_productPP15fnet_dev_detail"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 8,
+          "destination_block_id": 54,
+          "line": 160,
+          "function": "_ZN6Slic3r3GUI13ComConnection10initializeEPP16fnet_dev_productPP15fnet_dev_detail"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 16,
+          "destination_block_id": 63,
+          "line": 167,
+          "function": "_ZN6Slic3r3GUI13ComConnection10initializeEPP16fnet_dev_productPP15fnet_dev_detail"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 17,
+          "destination_block_id": 63,
+          "line": 167,
+          "function": "_ZN6Slic3r3GUI13ComConnection10initializeEPP16fnet_dev_productPP15fnet_dev_detail"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 20,
+          "destination_block_id": 61,
+          "line": 169,
+          "function": "_ZN6Slic3r3GUI13ComConnection10initializeEPP16fnet_dev_productPP15fnet_dev_detail"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 21,
+          "destination_block_id": 61,
+          "line": 170,
+          "function": "_ZN6Slic3r3GUI13ComConnection10initializeEPP16fnet_dev_productPP15fnet_dev_detail"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 24,
+          "destination_block_id": 61,
+          "line": 171,
+          "function": "_ZN6Slic3r3GUI13ComConnection10initializeEPP16fnet_dev_productPP15fnet_dev_detail"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 31,
+          "destination_block_id": 60,
+          "line": 175,
+          "function": "_ZN6Slic3r3GUI13ComConnection10initializeEPP16fnet_dev_productPP15fnet_dev_detail"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 41,
+          "destination_block_id": 67,
+          "line": 179,
+          "function": "_ZN6Slic3r3GUI13ComConnection10initializeEPP16fnet_dev_productPP15fnet_dev_detail"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 43,
+          "destination_block_id": 64,
+          "line": 179,
+          "function": "_ZN6Slic3r3GUI13ComConnection10initializeEPP16fnet_dev_productPP15fnet_dev_detail"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 44,
+          "destination_block_id": 64,
+          "line": 179,
+          "function": "_ZN6Slic3r3GUI13ComConnection10initializeEPP16fnet_dev_productPP15fnet_dev_detail"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 45,
+          "destination_block_id": 46,
+          "line": 179,
+          "function": "_ZN6Slic3r3GUI13ComConnection10initializeEPP16fnet_dev_productPP15fnet_dev_detail"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 64,
+          "destination_block_id": 65,
+          "line": 179,
+          "function": "_ZN6Slic3r3GUI13ComConnection10initializeEPP16fnet_dev_productPP15fnet_dev_detail"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 64,
+          "destination_block_id": 66,
+          "line": 179,
+          "function": "_ZN6Slic3r3GUI13ComConnection10initializeEPP16fnet_dev_productPP15fnet_dev_detail"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 4,
+          "line": 189,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 13,
+          "destination_block_id": 88,
+          "line": 193,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 14,
+          "destination_block_id": 15,
+          "line": 193,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 88,
+          "destination_block_id": 89,
+          "line": 193,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 88,
+          "destination_block_id": 91,
+          "line": 193,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 12,
+          "destination_block_id": 88,
+          "line": 194,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 25,
+          "destination_block_id": 92,
+          "line": 199,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 26,
+          "destination_block_id": 27,
+          "line": 199,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 92,
+          "destination_block_id": 93,
+          "line": 199,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 92,
+          "destination_block_id": 95,
+          "line": 199,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 24,
+          "destination_block_id": 92,
+          "line": 200,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 37,
+          "destination_block_id": 96,
+          "line": 206,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 38,
+          "destination_block_id": 39,
+          "line": 206,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 96,
+          "destination_block_id": 97,
+          "line": 206,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 96,
+          "destination_block_id": 99,
+          "line": 206,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 36,
+          "destination_block_id": 96,
+          "line": 207,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 48,
+          "destination_block_id": 100,
+          "line": 211,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 49,
+          "destination_block_id": 50,
+          "line": 211,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 100,
+          "destination_block_id": 101,
+          "line": 211,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 100,
+          "destination_block_id": 103,
+          "line": 211,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 47,
+          "destination_block_id": 100,
+          "line": 212,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 58,
+          "destination_block_id": 104,
+          "line": 217,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 59,
+          "destination_block_id": 104,
+          "line": 217,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 60,
+          "destination_block_id": 61,
+          "line": 217,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 104,
+          "destination_block_id": 105,
+          "line": 217,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 104,
+          "destination_block_id": 106,
+          "line": 217,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 69,
+          "destination_block_id": 107,
+          "line": 222,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 70,
+          "destination_block_id": 71,
+          "line": 222,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 107,
+          "destination_block_id": 108,
+          "line": 222,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 107,
+          "destination_block_id": 110,
+          "line": 222,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 68,
+          "destination_block_id": 107,
+          "line": 223,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 82,
+          "destination_block_id": 111,
+          "line": 229,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 83,
+          "destination_block_id": 84,
+          "line": 229,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 111,
+          "destination_block_id": 112,
+          "line": 229,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 111,
+          "destination_block_id": 114,
+          "line": 229,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 81,
+          "destination_block_id": 111,
+          "line": 230,
+          "function": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE"
+        }
+      ],
+      "emitted_functions": 11,
+      "executed_functions": 11,
+      "function_records": [
+        {
+          "name": "_ZN6Slic3r3GUI13ComConnectionC2EiRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERK17fnet_lan_dev_infoPN4fnet17FlashNetworkIntfcE",
+          "demangled_name": "Slic3r::GUI::ComConnection::ComConnection(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, fnet_lan_dev_info const&, fnet::FlashNetworkIntfc*)",
+          "start_line": 9,
+          "start_column": 1,
+          "end_line": 30,
+          "end_column": 1,
+          "blocks": 46,
+          "blocks_executed": 33,
+          "execution_count": 34
+        },
+        {
+          "name": "_ZN6Slic3r3GUI13ComConnectionC2EiRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_S9_S9_PN4fnet17FlashNetworkIntfcE",
+          "demangled_name": "Slic3r::GUI::ComConnection::ComConnection(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, fnet::FlashNetworkIntfc*)",
+          "start_line": 32,
+          "start_column": 1,
+          "end_line": 54,
+          "end_column": 1,
+          "blocks": 34,
+          "blocks_executed": 30,
+          "execution_count": 28
+        },
+        {
+          "name": "_ZN6Slic3r3GUI13ComConnection7connectEv",
+          "demangled_name": "Slic3r::GUI::ComConnection::connect()",
+          "start_line": 56,
+          "start_column": 6,
+          "end_line": 59,
+          "end_column": 1,
+          "blocks": 11,
+          "blocks_executed": 7,
+          "execution_count": 53
+        },
+        {
+          "name": "_ZN6Slic3r3GUI13ComConnection10disconnectEj",
+          "demangled_name": "Slic3r::GUI::ComConnection::disconnect(unsigned int)",
+          "start_line": 61,
+          "start_column": 6,
+          "end_line": 67,
+          "end_column": 1,
+          "blocks": 8,
+          "blocks_executed": 8,
+          "execution_count": 44
+        },
+        {
+          "name": "_ZN6Slic3r3GUI13ComConnection10joinThreadEv",
+          "demangled_name": "Slic3r::GUI::ComConnection::joinThread()",
+          "start_line": 69,
+          "start_column": 6,
+          "end_line": 72,
+          "end_column": 1,
+          "blocks": 3,
+          "blocks_executed": 3,
+          "execution_count": 51
+        },
+        {
+          "name": "_ZN6Slic3r3GUI13ComConnection10putCommandERKSt10shared_ptrINS0_10ComCommandEEib",
+          "demangled_name": "Slic3r::GUI::ComConnection::putCommand(std::shared_ptr<Slic3r::GUI::ComCommand> const&, int, bool)",
+          "start_line": 74,
+          "start_column": 6,
+          "end_line": 82,
+          "end_column": 1,
+          "blocks": 8,
+          "blocks_executed": 7,
+          "execution_count": 151
+        },
+        {
+          "name": "_ZN6Slic3r3GUI13ComConnection14abortSendGcodeEi",
+          "demangled_name": "Slic3r::GUI::ComConnection::abortSendGcode(int)",
+          "start_line": 84,
+          "start_column": 6,
+          "end_line": 96,
+          "end_column": 1,
+          "blocks": 16,
+          "blocks_executed": 15,
+          "execution_count": 7
+        },
+        {
+          "name": "_ZN6Slic3r3GUI13ComConnection3runEv",
+          "demangled_name": "Slic3r::GUI::ComConnection::run()",
+          "start_line": 98,
+          "start_column": 6,
+          "end_line": 110,
+          "end_column": 1,
+          "blocks": 34,
+          "blocks_executed": 22,
+          "execution_count": 52
+        },
+        {
+          "name": "_ZN6Slic3r3GUI13ComConnection11commandLoopEv",
+          "demangled_name": "Slic3r::GUI::ComConnection::commandLoop()",
+          "start_line": 112,
+          "start_column": 10,
+          "end_line": 149,
+          "end_column": 1,
+          "blocks": 85,
+          "blocks_executed": 66,
+          "execution_count": 47
+        },
+        {
+          "name": "_ZN6Slic3r3GUI13ComConnection10initializeEPP16fnet_dev_productPP15fnet_dev_detail",
+          "demangled_name": "Slic3r::GUI::ComConnection::initialize(fnet_dev_product**, fnet_dev_detail**)",
+          "start_line": 151,
+          "start_column": 10,
+          "end_line": 185,
+          "end_column": 1,
+          "blocks": 68,
+          "blocks_executed": 52,
+          "execution_count": 52
+        },
+        {
+          "name": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE",
+          "demangled_name": "Slic3r::GUI::ComConnection::processCommand(Slic3r::GUI::ComCommand*, Slic3r::GUI::ComErrno)",
+          "start_line": 187,
+          "start_column": 6,
+          "end_line": 234,
+          "end_column": 1,
+          "blocks": 113,
+          "blocks_executed": 73,
+          "execution_count": 139
+        }
+      ],
+      "branch_exclusions": [],
+      "source_inventory_available": true,
+      "explicit_body_count": 11,
+      "body_observation_counts": {
+        "executed_source_span_candidate": 2,
+        "executed_exact_symbol": 9
+      },
+      "body_observations": [
+        {
+          "name": "Slic3r::GUI::ComConnection::ComConnection(com_id_t, const std::string &, const fnet_lan_dev_info_t &, fnet::FlashNetworkIntfc *)",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 9,
+              "column": 1
+            },
+            "end": {
+              "line": 30,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI13ComConnectionC2EiRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERK17fnet_lan_dev_infoPN4fnet17FlashNetworkIntfcE",
+              "demangled_name": "Slic3r::GUI::ComConnection::ComConnection(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, fnet_lan_dev_info const&, fnet::FlashNetworkIntfc*)",
+              "start_line": 9,
+              "start_column": 1,
+              "end_line": 30,
+              "end_column": 1,
+              "blocks": 46,
+              "blocks_executed": 33,
+              "execution_count": 34
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComConnection::ComConnection(com_id_t, const std::string &, const std::string &, const std::string &, const std::string &, fnet::FlashNetworkIntfc *)",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 32,
+              "column": 1
+            },
+            "end": {
+              "line": 54,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI13ComConnectionC2EiRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_S9_S9_PN4fnet17FlashNetworkIntfcE",
+              "demangled_name": "Slic3r::GUI::ComConnection::ComConnection(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, fnet::FlashNetworkIntfc*)",
+              "start_line": 32,
+              "start_column": 1,
+              "end_line": 54,
+              "end_column": 1,
+              "blocks": 34,
+              "blocks_executed": 30,
+              "execution_count": 28
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComConnection::connect()",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 56,
+              "column": 1
+            },
+            "end": {
+              "line": 59,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI13ComConnection7connectEv",
+              "demangled_name": "Slic3r::GUI::ComConnection::connect()",
+              "start_line": 56,
+              "start_column": 6,
+              "end_line": 59,
+              "end_column": 1,
+              "blocks": 11,
+              "blocks_executed": 7,
+              "execution_count": 53
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComConnection::disconnect(unsigned int)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 61,
+              "column": 1
+            },
+            "end": {
+              "line": 67,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI13ComConnection10disconnectEj",
+              "demangled_name": "Slic3r::GUI::ComConnection::disconnect(unsigned int)",
+              "start_line": 61,
+              "start_column": 6,
+              "end_line": 67,
+              "end_column": 1,
+              "blocks": 8,
+              "blocks_executed": 8,
+              "execution_count": 44
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComConnection::joinThread()",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 69,
+              "column": 1
+            },
+            "end": {
+              "line": 72,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI13ComConnection10joinThreadEv",
+              "demangled_name": "Slic3r::GUI::ComConnection::joinThread()",
+              "start_line": 69,
+              "start_column": 6,
+              "end_line": 72,
+              "end_column": 1,
+              "blocks": 3,
+              "blocks_executed": 3,
+              "execution_count": 51
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComConnection::putCommand(const ComCommandPtr &, int, bool)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 74,
+              "column": 1
+            },
+            "end": {
+              "line": 82,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI13ComConnection10putCommandERKSt10shared_ptrINS0_10ComCommandEEib",
+              "demangled_name": "Slic3r::GUI::ComConnection::putCommand(std::shared_ptr<Slic3r::GUI::ComCommand> const&, int, bool)",
+              "start_line": 74,
+              "start_column": 6,
+              "end_line": 82,
+              "end_column": 1,
+              "blocks": 8,
+              "blocks_executed": 7,
+              "execution_count": 151
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComConnection::abortSendGcode(int)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 84,
+              "column": 1
+            },
+            "end": {
+              "line": 96,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI13ComConnection14abortSendGcodeEi",
+              "demangled_name": "Slic3r::GUI::ComConnection::abortSendGcode(int)",
+              "start_line": 84,
+              "start_column": 6,
+              "end_line": 96,
+              "end_column": 1,
+              "blocks": 16,
+              "blocks_executed": 15,
+              "execution_count": 7
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComConnection::run()",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 98,
+              "column": 1
+            },
+            "end": {
+              "line": 110,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI13ComConnection3runEv",
+              "demangled_name": "Slic3r::GUI::ComConnection::run()",
+              "start_line": 98,
+              "start_column": 6,
+              "end_line": 110,
+              "end_column": 1,
+              "blocks": 34,
+              "blocks_executed": 22,
+              "execution_count": 52
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComConnection::commandLoop()",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 112,
+              "column": 1
+            },
+            "end": {
+              "line": 149,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI13ComConnection11commandLoopEv",
+              "demangled_name": "Slic3r::GUI::ComConnection::commandLoop()",
+              "start_line": 112,
+              "start_column": 10,
+              "end_line": 149,
+              "end_column": 1,
+              "blocks": 85,
+              "blocks_executed": 66,
+              "execution_count": 47
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComConnection::initialize(fnet_dev_product_t **, fnet_dev_detail_t **)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 151,
+              "column": 1
+            },
+            "end": {
+              "line": 185,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI13ComConnection10initializeEPP16fnet_dev_productPP15fnet_dev_detail",
+              "demangled_name": "Slic3r::GUI::ComConnection::initialize(fnet_dev_product**, fnet_dev_detail**)",
+              "start_line": 151,
+              "start_column": 10,
+              "end_line": 185,
+              "end_column": 1,
+              "blocks": 68,
+              "blocks_executed": 52,
+              "execution_count": 52
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComConnection::processCommand(ComCommand *, ComErrno)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 187,
+              "column": 1
+            },
+            "end": {
+              "line": 234,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI13ComConnection14processCommandEPNS0_10ComCommandENS0_8ComErrnoE",
+              "demangled_name": "Slic3r::GUI::ComConnection::processCommand(Slic3r::GUI::ComCommand*, Slic3r::GUI::ComErrno)",
+              "start_line": 187,
+              "start_column": 6,
+              "end_line": 234,
+              "end_column": 1,
+              "blocks": 113,
+              "blocks_executed": 73,
+              "execution_count": 139
+            }
+          ]
+        }
+      ]
+    },
+    "src/slic3r/GUI/FlashForge/ComConnection.hpp": {
+      "physical_lines": 11,
+      "covered_physical_lines": 11,
+      "uncovered_physical_lines": [],
+      "raw_branches": 0,
+      "covered_raw_branches": 0,
+      "uncovered_throw_branches": 0,
+      "uncovered_branch_records": [],
+      "emitted_functions": 7,
+      "executed_functions": 7,
+      "function_records": [
+        {
+          "name": "_ZN6Slic3r3GUI18CommandFailedEventC2EiNS0_8ComErrnoEb",
+          "demangled_name": "Slic3r::GUI::CommandFailedEvent::CommandFailedEvent(int, Slic3r::GUI::ComErrno, bool)",
+          "start_line": 17,
+          "start_column": 5,
+          "end_line": 21,
+          "end_column": 5,
+          "blocks": 2,
+          "blocks_executed": 2,
+          "execution_count": 7
+        },
+        {
+          "name": "_ZNK6Slic3r3GUI13ComConnection2idEv",
+          "demangled_name": "Slic3r::GUI::ComConnection::id() const",
+          "start_line": 36,
+          "start_column": 14,
+          "end_line": 36,
+          "end_column": 40,
+          "blocks": 2,
+          "blocks_executed": 2,
+          "execution_count": 131
+        },
+        {
+          "name": "_ZNK6Slic3r3GUI13ComConnection11connectModeEv",
+          "demangled_name": "Slic3r::GUI::ComConnection::connectMode() const",
+          "start_line": 38,
+          "start_column": 20,
+          "end_line": 38,
+          "end_column": 64,
+          "blocks": 2,
+          "blocks_executed": 2,
+          "execution_count": 2
+        },
+        {
+          "name": "_ZNK6Slic3r3GUI13ComConnection12serialNumberB5cxx11Ev",
+          "demangled_name": "Slic3r::GUI::ComConnection::serialNumber[abi:cxx11]() const",
+          "start_line": 40,
+          "start_column": 24,
+          "end_line": 40,
+          "end_column": 70,
+          "blocks": 2,
+          "blocks_executed": 2,
+          "execution_count": 2
+        },
+        {
+          "name": "_ZNK6Slic3r3GUI13ComConnection5devIdB5cxx11Ev",
+          "demangled_name": "Slic3r::GUI::ComConnection::devId[abi:cxx11]() const",
+          "start_line": 42,
+          "start_column": 24,
+          "end_line": 42,
+          "end_column": 56,
+          "blocks": 2,
+          "blocks_executed": 2,
+          "execution_count": 2
+        },
+        {
+          "name": "_ZNK6Slic3r3GUI13ComConnection8devTopicB5cxx11Ev",
+          "demangled_name": "Slic3r::GUI::ComConnection::devTopic[abi:cxx11]() const",
+          "start_line": 44,
+          "start_column": 24,
+          "end_line": 44,
+          "end_column": 62,
+          "blocks": 2,
+          "blocks_executed": 2,
+          "execution_count": 2
+        },
+        {
+          "name": "_ZN6Slic3r3GUI13ComConnection12isDisconnectEv",
+          "demangled_name": "Slic3r::GUI::ComConnection::isDisconnect()",
+          "start_line": 46,
+          "start_column": 10,
+          "end_line": 46,
+          "end_column": 59,
+          "blocks": 3,
+          "blocks_executed": 3,
+          "execution_count": 7
+        }
+      ],
+      "branch_exclusions": [],
+      "source_inventory_available": true,
+      "explicit_body_count": 7,
+      "body_observation_counts": {
+        "executed_source_span_candidate": 1,
+        "executed_exact_symbol": 6
+      },
+      "body_observations": [
+        {
+          "name": "Slic3r::GUI::CommandFailedEvent::CommandFailedEvent(wxEventType, ComErrno, bool)",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 17,
+              "column": 5
+            },
+            "end": {
+              "line": 21,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI18CommandFailedEventC2EiNS0_8ComErrnoEb",
+              "demangled_name": "Slic3r::GUI::CommandFailedEvent::CommandFailedEvent(int, Slic3r::GUI::ComErrno, bool)",
+              "start_line": 17,
+              "start_column": 5,
+              "end_line": 21,
+              "end_column": 5,
+              "blocks": 2,
+              "blocks_executed": 2,
+              "execution_count": 7
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComConnection::id()",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 36,
+              "column": 5
+            },
+            "end": {
+              "line": 36,
+              "column": 41
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZNK6Slic3r3GUI13ComConnection2idEv",
+              "demangled_name": "Slic3r::GUI::ComConnection::id() const",
+              "start_line": 36,
+              "start_column": 14,
+              "end_line": 36,
+              "end_column": 40,
+              "blocks": 2,
+              "blocks_executed": 2,
+              "execution_count": 131
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComConnection::connectMode()",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 38,
+              "column": 5
+            },
+            "end": {
+              "line": 38,
+              "column": 65
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZNK6Slic3r3GUI13ComConnection11connectModeEv",
+              "demangled_name": "Slic3r::GUI::ComConnection::connectMode() const",
+              "start_line": 38,
+              "start_column": 20,
+              "end_line": 38,
+              "end_column": 64,
+              "blocks": 2,
+              "blocks_executed": 2,
+              "execution_count": 2
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComConnection::serialNumber()",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 40,
+              "column": 5
+            },
+            "end": {
+              "line": 40,
+              "column": 71
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZNK6Slic3r3GUI13ComConnection12serialNumberB5cxx11Ev",
+              "demangled_name": "Slic3r::GUI::ComConnection::serialNumber[abi:cxx11]() const",
+              "start_line": 40,
+              "start_column": 24,
+              "end_line": 40,
+              "end_column": 70,
+              "blocks": 2,
+              "blocks_executed": 2,
+              "execution_count": 2
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComConnection::devId()",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 42,
+              "column": 5
+            },
+            "end": {
+              "line": 42,
+              "column": 57
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZNK6Slic3r3GUI13ComConnection5devIdB5cxx11Ev",
+              "demangled_name": "Slic3r::GUI::ComConnection::devId[abi:cxx11]() const",
+              "start_line": 42,
+              "start_column": 24,
+              "end_line": 42,
+              "end_column": 56,
+              "blocks": 2,
+              "blocks_executed": 2,
+              "execution_count": 2
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComConnection::devTopic()",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 44,
+              "column": 5
+            },
+            "end": {
+              "line": 44,
+              "column": 63
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZNK6Slic3r3GUI13ComConnection8devTopicB5cxx11Ev",
+              "demangled_name": "Slic3r::GUI::ComConnection::devTopic[abi:cxx11]() const",
+              "start_line": 44,
+              "start_column": 24,
+              "end_line": 44,
+              "end_column": 62,
+              "blocks": 2,
+              "blocks_executed": 2,
+              "execution_count": 2
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComConnection::isDisconnect()",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 46,
+              "column": 5
+            },
+            "end": {
+              "line": 46,
+              "column": 60
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI13ComConnection12isDisconnectEv",
+              "demangled_name": "Slic3r::GUI::ComConnection::isDisconnect()",
+              "start_line": 46,
+              "start_column": 10,
+              "end_line": 46,
+              "end_column": 59,
+              "blocks": 3,
+              "blocks_executed": 3,
+              "execution_count": 7
+            }
+          ]
+        }
+      ]
+    },
+    "src/slic3r/GUI/FlashForge/ComCommandQue.cpp": {
+      "physical_lines": 49,
+      "covered_physical_lines": 44,
+      "uncovered_physical_lines": [
+        6,
+        8,
+        9,
+        10,
+        76
+      ],
+      "raw_branches": 56,
+      "covered_raw_branches": 38,
+      "uncovered_throw_branches": 13,
+      "uncovered_branch_records": [
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 2,
+          "destination_block_id": 3,
+          "line": 8,
+          "function": "_ZN6Slic3r3GUI13ComCommandQue5clearEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 6,
+          "line": 8,
+          "function": "_ZN6Slic3r3GUI13ComCommandQue5clearEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 16,
+          "line": 24,
+          "function": "_ZN6Slic3r3GUI13ComCommandQue8getFrontEj"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 4,
+          "destination_block_id": 13,
+          "line": 25,
+          "function": "_ZN6Slic3r3GUI13ComCommandQue8getFrontEj"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 17,
+          "line": 35,
+          "function": "_ZN6Slic3r3GUI13ComCommandQue3popEi"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 14,
+          "destination_block_id": 15,
+          "line": 36,
+          "function": "_ZN6Slic3r3GUI13ComCommandQue3popEi"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 7,
+          "destination_block_id": 11,
+          "line": 37,
+          "function": "_ZN6Slic3r3GUI13ComCommandQue3popEi"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 47,
+          "line": 46,
+          "function": "_ZN6Slic3r3GUI13ComCommandQue8pushBackERKSt10shared_ptrINS0_10ComCommandEEib"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 8,
+          "destination_block_id": 39,
+          "line": 49,
+          "function": "_ZN6Slic3r3GUI13ComCommandQue8pushBackERKSt10shared_ptrINS0_10ComCommandEEib"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 10,
+          "destination_block_id": 39,
+          "line": 50,
+          "function": "_ZN6Slic3r3GUI13ComCommandQue8pushBackERKSt10shared_ptrINS0_10ComCommandEEib"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 24,
+          "destination_block_id": 40,
+          "line": 56,
+          "function": "_ZN6Slic3r3GUI13ComCommandQue8pushBackERKSt10shared_ptrINS0_10ComCommandEEib"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 19,
+          "destination_block_id": 45,
+          "line": 57,
+          "function": "_ZN6Slic3r3GUI13ComCommandQue8pushBackERKSt10shared_ptrINS0_10ComCommandEEib"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 29,
+          "destination_block_id": 41,
+          "line": 62,
+          "function": "_ZN6Slic3r3GUI13ComCommandQue8pushBackERKSt10shared_ptrINS0_10ComCommandEEib"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 14,
+          "destination_block_id": 25,
+          "line": 74,
+          "function": "_ZN6Slic3r3GUI13ComCommandQue16increasePriorityERKSt14_List_iteratorINS1_7QueItemEEi"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 9,
+          "destination_block_id": 26,
+          "line": 75,
+          "function": "_ZN6Slic3r3GUI13ComCommandQue16increasePriorityERKSt14_List_iteratorINS1_7QueItemEEi"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 10,
+          "destination_block_id": 11,
+          "line": 75,
+          "function": "_ZN6Slic3r3GUI13ComCommandQue16increasePriorityERKSt14_List_iteratorINS1_7QueItemEEi"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 16,
+          "destination_block_id": 26,
+          "line": 79,
+          "function": "_ZN6Slic3r3GUI13ComCommandQue16increasePriorityERKSt14_List_iteratorINS1_7QueItemEEi"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 17,
+          "destination_block_id": 23,
+          "line": 79,
+          "function": "_ZN6Slic3r3GUI13ComCommandQue16increasePriorityERKSt14_List_iteratorINS1_7QueItemEEi"
+        }
+      ],
+      "emitted_functions": 6,
+      "executed_functions": 5,
+      "function_records": [
+        {
+          "name": "_ZN6Slic3r3GUI13ComCommandQue5clearEv",
+          "demangled_name": "Slic3r::GUI::ComCommandQue::clear()",
+          "start_line": 6,
+          "start_column": 6,
+          "end_line": 10,
+          "end_column": 1,
+          "blocks": 5,
+          "blocks_executed": 0,
+          "execution_count": 0
+        },
+        {
+          "name": "_ZN6Slic3r3GUI13ComCommandQue3getEi",
+          "demangled_name": "Slic3r::GUI::ComCommandQue::get(int)",
+          "start_line": 12,
+          "start_column": 15,
+          "end_line": 20,
+          "end_column": 2,
+          "blocks": 13,
+          "blocks_executed": 13,
+          "execution_count": 7
+        },
+        {
+          "name": "_ZN6Slic3r3GUI13ComCommandQue8getFrontEj",
+          "demangled_name": "Slic3r::GUI::ComCommandQue::getFront(unsigned int)",
+          "start_line": 22,
+          "start_column": 15,
+          "end_line": 31,
+          "end_column": 1,
+          "blocks": 15,
+          "blocks_executed": 12,
+          "execution_count": 170
+        },
+        {
+          "name": "_ZN6Slic3r3GUI13ComCommandQue3popEi",
+          "demangled_name": "Slic3r::GUI::ComCommandQue::pop(int)",
+          "start_line": 33,
+          "start_column": 6,
+          "end_line": 42,
+          "end_column": 1,
+          "blocks": 16,
+          "blocks_executed": 15,
+          "execution_count": 135
+        },
+        {
+          "name": "_ZN6Slic3r3GUI13ComCommandQue8pushBackERKSt10shared_ptrINS0_10ComCommandEEib",
+          "demangled_name": "Slic3r::GUI::ComCommandQue::pushBack(std::shared_ptr<Slic3r::GUI::ComCommand> const&, int, bool)",
+          "start_line": 44,
+          "start_column": 6,
+          "end_line": 64,
+          "end_column": 1,
+          "blocks": 46,
+          "blocks_executed": 38,
+          "execution_count": 152
+        },
+        {
+          "name": "_ZN6Slic3r3GUI13ComCommandQue16increasePriorityERKSt14_List_iteratorINS1_7QueItemEEi",
+          "demangled_name": "Slic3r::GUI::ComCommandQue::increasePriority(std::_List_iterator<Slic3r::GUI::ComCommandQue::QueItem> const&, int)",
+          "start_line": 66,
+          "start_column": 6,
+          "end_line": 82,
+          "end_column": 1,
+          "blocks": 25,
+          "blocks_executed": 23,
+          "execution_count": 2
+        }
+      ],
+      "branch_exclusions": [],
+      "source_inventory_available": true,
+      "explicit_body_count": 6,
+      "body_observation_counts": {
+        "emitted_without_execution": 1,
+        "executed_exact_symbol": 5
+      },
+      "body_observations": [
+        {
+          "name": "Slic3r::GUI::ComCommandQue::clear()",
+          "status": "emitted_without_execution",
+          "definition_extent": {
+            "start": {
+              "line": 6,
+              "column": 1
+            },
+            "end": {
+              "line": 10,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI13ComCommandQue5clearEv",
+              "demangled_name": "Slic3r::GUI::ComCommandQue::clear()",
+              "start_line": 6,
+              "start_column": 6,
+              "end_line": 10,
+              "end_column": 1,
+              "blocks": 5,
+              "blocks_executed": 0,
+              "execution_count": 0
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComCommandQue::get(int)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 12,
+              "column": 1
+            },
+            "end": {
+              "line": 20,
+              "column": 3
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI13ComCommandQue3getEi",
+              "demangled_name": "Slic3r::GUI::ComCommandQue::get(int)",
+              "start_line": 12,
+              "start_column": 15,
+              "end_line": 20,
+              "end_column": 2,
+              "blocks": 13,
+              "blocks_executed": 13,
+              "execution_count": 7
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComCommandQue::getFront(unsigned int)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 22,
+              "column": 1
+            },
+            "end": {
+              "line": 31,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI13ComCommandQue8getFrontEj",
+              "demangled_name": "Slic3r::GUI::ComCommandQue::getFront(unsigned int)",
+              "start_line": 22,
+              "start_column": 15,
+              "end_line": 31,
+              "end_column": 1,
+              "blocks": 15,
+              "blocks_executed": 12,
+              "execution_count": 170
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComCommandQue::pop(int)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 33,
+              "column": 1
+            },
+            "end": {
+              "line": 42,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI13ComCommandQue3popEi",
+              "demangled_name": "Slic3r::GUI::ComCommandQue::pop(int)",
+              "start_line": 33,
+              "start_column": 6,
+              "end_line": 42,
+              "end_column": 1,
+              "blocks": 16,
+              "blocks_executed": 15,
+              "execution_count": 135
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComCommandQue::pushBack(const ComCommandPtr &, int, bool)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 44,
+              "column": 1
+            },
+            "end": {
+              "line": 64,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI13ComCommandQue8pushBackERKSt10shared_ptrINS0_10ComCommandEEib",
+              "demangled_name": "Slic3r::GUI::ComCommandQue::pushBack(std::shared_ptr<Slic3r::GUI::ComCommand> const&, int, bool)",
+              "start_line": 44,
+              "start_column": 6,
+              "end_line": 64,
+              "end_column": 1,
+              "blocks": 46,
+              "blocks_executed": 38,
+              "execution_count": 152
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComCommandQue::increasePriority(const std::list<QueItem>::iterator &, int)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 66,
+              "column": 1
+            },
+            "end": {
+              "line": 82,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI13ComCommandQue16increasePriorityERKSt14_List_iteratorINS1_7QueItemEEi",
+              "demangled_name": "Slic3r::GUI::ComCommandQue::increasePriority(std::_List_iterator<Slic3r::GUI::ComCommandQue::QueItem> const&, int)",
+              "start_line": 66,
+              "start_column": 6,
+              "end_line": 82,
+              "end_column": 1,
+              "blocks": 25,
+              "blocks_executed": 23,
+              "execution_count": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "raw_coverage_artifacts_sha256": {
+    "ComCommandQue.gcno": "0f4d23e8a0019291a613361f0fc306064a06f4b492ccd8c4279d9191323a1245",
+    "ComConnection.gcno": "ed8d0e75b48f8df7cb1fabc3d3f9bf3e57eda7e3a87b229c7b2c5a56cea0b50c",
+    "test_connection.gcno": "b750386e73a78907a3ec247684d7d33bfc88064e7137abe696c984e8b90d149e",
+    "ComCommandQue.gcda": "08d8c06d074134fe89ccbf288a4008d8237050549d519ce54655d3a66a4d499b",
+    "ComConnection.gcda": "7fa58fdc1f8e4365eb8010bcf84717f46370dadabe5fa6d0007e1465087f9fcd",
+    "test_connection.gcda": "4d0f39e02d346e0a44ddde29447220e0ac2096e25a1827a19f5a60316c2ebb1e",
+    "ComCommandQue.gcov.json.gz": "37a3ee036803045616fb46da2db8a17f800bb558bc467cb794c182a1ec90afe0",
+    "ComConnection.gcov.json.gz": "8d9df2f35ae4e9b9d872a46434f7a7a90bb6586b5d051fa755ccd2e650ad5458",
+    "test_connection.gcov.json.gz": "18372df7244690e26fe89d83ccaa849a2d803a20f68d78e73d68f70395497c92"
+  },
+  "mutation_checks_skipped": false,
+  "mutations": [
+    {
+      "name": "fifth_error_terminates_early",
+      "status": "rejected",
+      "reason": "FAIL connection: 179: executed.size()==count && stopped==stop",
+      "instrumented": false,
+      "run_log": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final/mutants/fifth_error_terminates_early/run.log",
+      "binary_sha256": "50fa21af747261e4b177c85424504e323325511f486c800ffd86039632b8cfca"
+    },
+    {
+      "name": "ready_event_wrong_connection",
+      "status": "rejected",
+      "reason": "FAIL connection: 101: e.id==conn.id()",
+      "instrumented": false,
+      "run_log": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final/mutants/ready_event_wrong_connection/run.log",
+      "binary_sha256": "801ed18305ad0232b9016a3e33531fc3d1893edef97856e189fd362a9908682b"
+    },
+    {
+      "name": "abort_does_not_cancel_callback",
+      "status": "rejected",
+      "reason": "FAIL connection: 245: sent.size()==1 && sent[0].ret==COM_ABORTED_BY_USER && sent[0].command==send->commandId()",
+      "instrumented": false,
+      "run_log": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/connection-final/mutants/abort_does_not_cancel_callback/run.log",
+      "binary_sha256": "23c9fd8c43fa6fc893d5fd1bdc5b6bab54326f379ce376b1c47109cdffb6829e"
+    }
+  ],
+  "evidence_sha256": "4cc000f555852d9eac1dd846717e6363da39110b33408620c07b2fb453dcc2a1",
+  "evidence_location": "build/connection-final/results.json"
+}

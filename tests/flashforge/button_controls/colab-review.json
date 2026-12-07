@@ -1,0 +1,2560 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/core_execution_review",
+  "reviewed_utc": "2026-12-06T23:52:11.790985+00:00",
+  "status": "collected_subset_independently_verified_and_strictly_validated_aggregate_adoption_pending",
+  "archive": {
+    "path": "/workspace/scratch/2643395b34b0/button-review/Orca-Flashforge-Button-Controls-Colab-004.zip",
+    "bytes": 8215364,
+    "sha256": "239a5eb3c580e398422537709c0b83f6c4e66dd2873f63363a9d46748f158e18"
+  },
+  "archive_integrity": {
+    "sha256": "239a5eb3c580e398422537709c0b83f6c4e66dd2873f63363a9d46748f158e18",
+    "bytes": 8215364,
+    "payloads": 806,
+    "expanded_payload_bytes": 38592876,
+    "manifest_bindings": 510,
+    "remote_status": "passed",
+    "integrity_errors": []
+  },
+  "report": {
+    "member": "Orca-Flashforge/build/colab-button_controls/results.json",
+    "sha256": "07effff68de8ec0c45de9c274ab5ad624e7c8bdfcbb63c4bade545f19bb58ad8"
+  },
+  "independent_bindings": {
+    "unique_retained_bindings": 510,
+    "binding_occurrences": 968,
+    "external_identity_occurrences": 355,
+    "retained_map_exact": true,
+    "external_reference_multiset_exact": true
+  },
+  "external_roles": {
+    "cxx_driver": 1,
+    "gcov_reader": 1,
+    "compiler_backend": 1,
+    "static_coverage_runtime": 1,
+    "display_server": 1,
+    "display_launcher": 1,
+    "display_auth_tool": 1,
+    "cairo_dependency_configuration": 1,
+    "third_party_compile_dependency": 263,
+    "loaded_shared_library": 84
+  },
+  "whole_job": {
+    "status": "passed",
+    "finished_utc": "2026-12-06T23:32:02.914012+00:00",
+    "steps": 16,
+    "all_step_exit_codes_zero": true,
+    "all_commands_logs_and_hashes_verified": true
+  },
+  "original_source_and_fixture_bindings": [
+    {
+      "kind": "source_sha256",
+      "path": "src/slic3r/GUI/Widgets/FFButton.cpp",
+      "sha256": "b07f116ded34190cd5973eca4ecd366983ae33c1bfd884282f206dc13873664f"
+    },
+    {
+      "kind": "source_sha256",
+      "path": "src/slic3r/GUI/Widgets/FFButton.hpp",
+      "sha256": "cf2f75317cbe2e7d2341e9e00ca8d972f1c98881902a1c7fd0c0b540a937ef2f"
+    },
+    {
+      "kind": "original_dependencies_sha256",
+      "path": "src/libslic3r/Color.hpp",
+      "sha256": "2e17e94e73b23736ea23c38d49701bea41dd58e1cc069928a8501b77f6242e2b"
+    },
+    {
+      "kind": "original_dependencies_sha256",
+      "path": "src/slic3r/GUI/BitmapCache.hpp",
+      "sha256": "bfa6131507d3ea74ba1035bd1df6608a59a0596d2279d6aa21fdd84fbd7e34c8"
+    },
+    {
+      "kind": "original_dependencies_sha256",
+      "path": "src/slic3r/GUI/Widgets/FFButton.cpp",
+      "sha256": "b07f116ded34190cd5973eca4ecd366983ae33c1bfd884282f206dc13873664f"
+    },
+    {
+      "kind": "original_dependencies_sha256",
+      "path": "src/slic3r/GUI/Widgets/FFButton.hpp",
+      "sha256": "cf2f75317cbe2e7d2341e9e00ca8d972f1c98881902a1c7fd0c0b540a937ef2f"
+    },
+    {
+      "kind": "original_dependencies_sha256",
+      "path": "src/slic3r/GUI/Widgets/PopupWindow.hpp",
+      "sha256": "d08b691a6801a485f5fb5009b38786d040b80a996f77b395834a1296795468fa"
+    },
+    {
+      "kind": "original_dependencies_sha256",
+      "path": "src/slic3r/GUI/wxExtensions.hpp",
+      "sha256": "54e17d3ab1584b9d6fec5db3100f10bf8593e326f8a62035621fe648d02afc3d"
+    },
+    {
+      "kind": "test_sha256",
+      "path": "tests/flashforge/button_controls/README.md",
+      "sha256": "2bad6bf5e13babc420575d0d23b94e3fa6780353022e6a95d913b456d8e1bfd7"
+    },
+    {
+      "kind": "test_sha256",
+      "path": "tests/flashforge/button_controls/controls.py",
+      "sha256": "0e61592333e885b40beda15a1843f2bb0f98e7248c322dbf0b7cf3df46c095f1"
+    },
+    {
+      "kind": "test_sha256",
+      "path": "tests/flashforge/button_controls/fixture.hpp",
+      "sha256": "f612bdbf5f9158eb08a444d9d1532af13d96f6f436a340c64b16248e4ea65492"
+    },
+    {
+      "kind": "test_sha256",
+      "path": "tests/flashforge/button_controls/icons.cpp",
+      "sha256": "c78b40ef6b6b96e90211694e3c9470ec4af9a0ec85dfb7d876023f3cf7b43589"
+    },
+    {
+      "kind": "test_sha256",
+      "path": "tests/flashforge/button_controls/inventory.py",
+      "sha256": "c026b9653716ba66f566429829934d88c2f58569fa7082ba27ccdfac74af8fbc"
+    },
+    {
+      "kind": "test_sha256",
+      "path": "tests/flashforge/button_controls/prelude.hpp",
+      "sha256": "01d6dd953c221e1dd4a0265746640db63340e23ea5ed07d87c522661834208c0"
+    },
+    {
+      "kind": "test_sha256",
+      "path": "tests/flashforge/button_controls/run.py",
+      "sha256": "1ac227444d810ba3387708be97cf4485cf25879b8ba5ece527262bac2d400cbd"
+    },
+    {
+      "kind": "test_sha256",
+      "path": "tests/flashforge/button_controls/source-obligations.json",
+      "sha256": "c2947cd066703d6a6759cd23b7e3361a1e24ff1759a596e6f46e7dde86be1e8a"
+    },
+    {
+      "kind": "test_sha256",
+      "path": "tests/flashforge/button_controls/support.py",
+      "sha256": "400d72ca15dc1f7e2f401afa0e5b850184b07a906cb6620d3ea6742ea7475310"
+    },
+    {
+      "kind": "test_sha256",
+      "path": "tests/flashforge/button_controls/test_button_controls.cpp",
+      "sha256": "83c87ff604e45b10ca723931b9efe61b976fe26e2cf2a3bda599b3a4858a0a0d"
+    },
+    {
+      "kind": "test_sha256",
+      "path": "tests/flashforge/commands/build_support.py",
+      "sha256": "e8e8a0d67b58764529343cf3503c627e401ffa3e5a928e79cd4c08bbdd655421"
+    },
+    {
+      "kind": "test_sha256",
+      "path": "tests/flashforge/multicom/run.py",
+      "sha256": "6b1bf75947d3b530ebfa786996b5b3e94873125ad9166a624913dcb2af143c41"
+    }
+  ],
+  "positive": {
+    "command": [
+      "/content/orca-coverage-d54889e3485e4dc0a2322bc9347ff09e/Orca-Flashforge/build/colab-button_controls/test_button_controls"
+    ],
+    "completed_cases": [
+      "constructors_forward_identity_background_and_icon_requests",
+      "label_overloads_preserve_text_and_apply_padding_and_minimum_clamps",
+      "real_frame_paints_normal_text_empty_rounded_and_borderless_controls",
+      "text_mouse_handlers_prioritize_press_clear_on_leave_and_propagate",
+      "native_and_soft_enable_preserve_return_values_and_disabled_precedence",
+      "uniform_color_setters_replace_all_four_visible_states",
+      "border_width_zero_removes_outline_and_explicit_width_changes_pixels",
+      "release_queues_command_identity_without_press_even_when_soft_disabled",
+      "text_focus_and_erase_handlers_propagate_original_events",
+      "native_parent_destruction_releases_all_controls_and_queued_paints"
+    ],
+    "native_environment": "NATIVE_ENV wx=wxWidgets 3.2.4 display=:99 screen=1280x1024 depth=24",
+    "failure": null,
+    "sha256": "3912910f6901b39b611d9413a9885b2c3af18a54ed5282dab4b9b3588c10ed87"
+  },
+  "assertion_census": {
+    "reported_actual_total": 272,
+    "source_derived_global_display_assertions": 1,
+    "source_derived_case_assertions": [
+      15,
+      7,
+      33,
+      62,
+      73,
+      46,
+      16,
+      10,
+      6,
+      3
+    ],
+    "source_derived_sum_with_global": 272,
+    "per_case_actual_assertion_counts_logged": false
+  },
+  "selected_profile": {
+    "name": "linux-text-subset",
+    "cases": 10,
+    "assertions": 272,
+    "exact_controls": 29,
+    "classifications": {
+      "injected_fault": 28,
+      "policy_change": 1
+    },
+    "selected_profile_complete": true,
+    "full_fixture_complete": false,
+    "original_cases_retained": 12,
+    "original_controls_retained": 33,
+    "original_body_obligations": 43,
+    "pending_scenarios": [
+      {
+        "name": "icon_handlers_select_real_bitmaps_and_retain_press_on_leave",
+        "status": "UNEXECUTED",
+        "coverage_credit": false,
+        "excluded_from_source_or_branch_denominator": false,
+        "reason": "The recorded wxGTK native wxButton backend does not dispatch an ordinary wxEVT_PAINT to FFPushButton. Its icon bitmap scenarios remain unexecuted; no direct OnPaint call or synthetic paint event substitutes for them."
+      },
+      {
+        "name": "icon_native_disable_and_focus_handlers_keep_expected_bitmap",
+        "status": "UNEXECUTED",
+        "coverage_credit": false,
+        "excluded_from_source_or_branch_denominator": false,
+        "reason": "The recorded wxGTK native wxButton backend does not dispatch an ordinary wxEVT_PAINT to FFPushButton. Its icon bitmap scenarios remain unexecuted; no direct OnPaint call or synthetic paint event substitutes for them."
+      }
+    ],
+    "pending_controls": [
+      {
+        "name": "icon_press_paints_hover_bitmap",
+        "status": "UNEXECUTED",
+        "coverage_credit": false,
+        "classification": "injected_fault",
+        "expected_assertion": "pixel(image,2,2)==expected && pixel(image,12,12)==expected",
+        "full_fixture_completed_cases_before_rejection": 9,
+        "excluded_from_source_or_branch_denominator": false,
+        "reason": "The recorded wxGTK native wxButton backend does not dispatch an ordinary wxEVT_PAINT to FFPushButton. Its icon bitmap scenarios remain unexecuted; no direct OnPaint call or synthetic paint event substitutes for them."
+      },
+      {
+        "name": "clear_icon_press_on_leave",
+        "status": "UNEXECUTED",
+        "coverage_credit": false,
+        "classification": "policy_change",
+        "expected_assertion": "pixel(image,2,2)==expected && pixel(image,12,12)==expected",
+        "full_fixture_completed_cases_before_rejection": 9,
+        "excluded_from_source_or_branch_denominator": false,
+        "reason": "The recorded wxGTK native wxButton backend does not dispatch an ordinary wxEVT_PAINT to FFPushButton. Its icon bitmap scenarios remain unexecuted; no direct OnPaint call or synthetic paint event substitutes for them."
+      },
+      {
+        "name": "icon_disabled_paints_normal_bitmap",
+        "status": "UNEXECUTED",
+        "coverage_credit": false,
+        "classification": "injected_fault",
+        "expected_assertion": "pixel(image,2,2)==expected && pixel(image,12,12)==expected",
+        "full_fixture_completed_cases_before_rejection": 10,
+        "excluded_from_source_or_branch_denominator": false,
+        "reason": "The recorded wxGTK native wxButton backend does not dispatch an ordinary wxEVT_PAINT to FFPushButton. Its icon bitmap scenarios remain unexecuted; no direct OnPaint call or synthetic paint event substitutes for them."
+      },
+      {
+        "name": "icon_focus_stops_parent_propagation",
+        "status": "UNEXECUTED",
+        "coverage_credit": false,
+        "classification": "injected_fault",
+        "expected_assertion": "probe.focus_count==before+1 && probe.object==&control && probe.type==type && probe.id==control.GetId()",
+        "full_fixture_completed_cases_before_rejection": 10,
+        "excluded_from_source_or_branch_denominator": false,
+        "reason": "The recorded wxGTK native wxButton backend does not dispatch an ordinary wxEVT_PAINT to FFPushButton. Its icon bitmap scenarios remain unexecuted; no direct OnPaint call or synthetic paint event substitutes for them."
+      }
+    ]
+  },
+  "controls": [
+    {
+      "name": "icon_constructor_requests_wrong_hover_asset",
+      "classification": "injected_fault",
+      "source_sha256": "4ca6540863bf284ea20e8cc14d26aa3a6bc731c2b345b025b5948f87b247c0e0",
+      "completed_cases": 0,
+      "failure": "FAIL button_controls: 205: call.name==names[i] && call.window==&icon && call.pixels==14",
+      "instrumented": false,
+      "retained_binary_sha256": "460fa653ef820100781f0d42522e97cc70ab0470a411db9abb95ff0ecc7a6742"
+    },
+    {
+      "name": "simple_label_omits_base_label",
+      "classification": "injected_fault",
+      "source_sha256": "4bbb1c78cfd95ed4e155369d5fe6a380228d731e60056e5018fd6c78b69fdabd",
+      "completed_cases": 0,
+      "failure": "FAIL button_controls: 196: text.GetId()==1001 && icon.GetId()==1004 && text.GetLabel()==unicode && icon.GetLabel().empty()",
+      "instrumented": false,
+      "retained_binary_sha256": "dc5ee41c3f73c034a6ea4c0f3e2e2be66a51cf7187564ce7eacdbcf18869e4f6"
+    },
+    {
+      "name": "minimum_label_ignores_width_clamp",
+      "classification": "injected_fault",
+      "source_sha256": "82add06c014e32c830487f4edf7840903865036ed6683fbf46d173d049f360d2",
+      "completed_cases": 1,
+      "failure": "FAIL button_controls: 215: text.GetMinSize()==wxSize(500,120)",
+      "instrumented": false,
+      "retained_binary_sha256": "3ef1ea1878f394d71e3742cd2acaf20cdfe0e6275b010e970d99fe40cd271cdf"
+    },
+    {
+      "name": "explicit_padding_omits_second_horizontal_side",
+      "classification": "injected_fault",
+      "source_sha256": "e434a26c3917d86066b7978a8dd676da93a318e7de5c50e7c482d6af3730c1eb",
+      "completed_cases": 1,
+      "failure": "FAIL button_controls: 218: text.GetMinSize()==extent+wxSize(26,14)",
+      "instrumented": false,
+      "retained_binary_sha256": "243ddd7d1d468d789d2ffa48388c64a968dc57e1d5b71ed639b5a44d32aede32"
+    },
+    {
+      "name": "normal_font_setter_omits_assignment",
+      "classification": "injected_fault",
+      "source_sha256": "fbd27149d493ab00a21ac0a778269904894a1ec82a5d810ff5419db5fdda60a7",
+      "completed_cases": 2,
+      "failure": "FAIL button_controls: 180: has_ink(image,state.font)",
+      "instrumented": false,
+      "retained_binary_sha256": "452c388e7c1540ee0cebe07f3324ee8c1a6eb404eb4c0c498de43b4eb2e838bd"
+    },
+    {
+      "name": "normal_border_setter_omits_assignment",
+      "classification": "injected_fault",
+      "source_sha256": "3491f4a8795ed032ebc9339c8a9e37decb882781b5dd40525f51c45dae1d5da2",
+      "completed_cases": 2,
+      "failure": "FAIL button_controls: 179: pixel(image,2,image.GetHeight()/2)==state.border",
+      "instrumented": false,
+      "retained_binary_sha256": "8bab063b45a2cb3a1cfdac6d9309ed46eb6fa32a28b5bb08c6a22755e806a69f"
+    },
+    {
+      "name": "normal_background_setter_omits_assignment",
+      "classification": "injected_fault",
+      "source_sha256": "c6108ed83afb80b6c002758f04ecc962be440fb2d00c09d2c7ae587e7ae0060e",
+      "completed_cases": 2,
+      "failure": "FAIL button_controls: 178: pixel(image,12,12)==state.background",
+      "instrumented": false,
+      "retained_binary_sha256": "e556871a944a6aee65978c7578b03abe20907f2be3ec19a615cd20db74e31c49"
+    },
+    {
+      "name": "hover_font_setter_copies_normal",
+      "classification": "injected_fault",
+      "source_sha256": "c716a4c18eefe5730b4c7476bc831412830372b3b94139569e13476bf1bc854e",
+      "completed_cases": 3,
+      "failure": "FAIL button_controls: 180: has_ink(image,state.font)",
+      "instrumented": false,
+      "retained_binary_sha256": "01dde57082f068924eb47df50156a37d4da5970a3f92ddc8a2e59fc347c8533a"
+    },
+    {
+      "name": "hover_border_setter_copies_normal",
+      "classification": "injected_fault",
+      "source_sha256": "4fe5a0109c9a9fa5aa3aab48a82c091fe32876272d27c5d4c77d6627519d4f60",
+      "completed_cases": 3,
+      "failure": "FAIL button_controls: 179: pixel(image,2,image.GetHeight()/2)==state.border",
+      "instrumented": false,
+      "retained_binary_sha256": "12887f5e649ba89d8f2510319d7d40fa02436cebc25ae0359314e688a53c462a"
+    },
+    {
+      "name": "hover_background_setter_copies_normal",
+      "classification": "injected_fault",
+      "source_sha256": "5c981de08f7e0ed076b4d38192c5a1f0280cceeea0f81fb2907b42b03f0030df",
+      "completed_cases": 3,
+      "failure": "FAIL button_controls: 178: pixel(image,12,12)==state.background",
+      "instrumented": false,
+      "retained_binary_sha256": "a6aac6cc89c0e48b97499dadaca8ce0f0a800601f20e0d088aad6f8a973149ac"
+    },
+    {
+      "name": "text_press_does_not_set_flag",
+      "classification": "injected_fault",
+      "source_sha256": "c9483511d940e7a6b9cb567461f18432154a420f1cf5c42a1a1d921f70e812c3",
+      "completed_cases": 3,
+      "failure": "FAIL button_controls: 178: pixel(image,12,12)==state.background",
+      "instrumented": false,
+      "retained_binary_sha256": "2a284cc6b7205269431aed4d013d9cd4c9119217d483cddd35ef3df2b199ea52"
+    },
+    {
+      "name": "text_leave_retains_press",
+      "classification": "injected_fault",
+      "source_sha256": "99019a8b49c26cbe3a8ef6bcdf18d9acb1932c8b47a1c688b13dd60f20dadc22",
+      "completed_cases": 3,
+      "failure": "FAIL button_controls: 178: pixel(image,12,12)==state.background",
+      "instrumented": false,
+      "retained_binary_sha256": "4731f9df64c6965be9b633a016c9407b556ac6975c428b8c5361d0b8b250ba47"
+    },
+    {
+      "name": "text_press_stops_parent_propagation",
+      "classification": "injected_fault",
+      "source_sha256": "8f66f73dbdf986d57a63f554e9398128cc961bd67eb49e2ae1880d0b36fb9ed3",
+      "completed_cases": 3,
+      "failure": "FAIL button_controls: 99: probe.mouse_count==before+1 && probe.object==&control && probe.type==type && probe.id==control.GetId()",
+      "instrumented": false,
+      "retained_binary_sha256": "3785858d46fd113636bdcb81780fb93c1a1eddad0e8bf233432840b46eb6233d"
+    },
+    {
+      "name": "pressed_font_setter_copies_normal",
+      "classification": "injected_fault",
+      "source_sha256": "f2db5a46b8e1a8c4ace97a8ff6655aa63cd5c08ed62e84d5385f545cb9580077",
+      "completed_cases": 3,
+      "failure": "FAIL button_controls: 180: has_ink(image,state.font)",
+      "instrumented": false,
+      "retained_binary_sha256": "5c50b716a3a8a43fa0949eedb8dcc7c6939b9a4729329b007298b696ea087f43"
+    },
+    {
+      "name": "pressed_border_setter_copies_normal",
+      "classification": "injected_fault",
+      "source_sha256": "b18a819e019d9ce55b0280d7267b722abd072e6f15211c38fb80ffa9a0f89bde",
+      "completed_cases": 3,
+      "failure": "FAIL button_controls: 179: pixel(image,2,image.GetHeight()/2)==state.border",
+      "instrumented": false,
+      "retained_binary_sha256": "9fb7688b3ba4d6163fdec8cadb4521b3e4819d872d7451a573acd1349551b26c"
+    },
+    {
+      "name": "pressed_background_setter_copies_normal",
+      "classification": "injected_fault",
+      "source_sha256": "59e6fa2354d3623085b59826873b21a092b47d77f63c7061c1a46187e57d0573",
+      "completed_cases": 3,
+      "failure": "FAIL button_controls: 178: pixel(image,12,12)==state.background",
+      "instrumented": false,
+      "retained_binary_sha256": "82ab894bfd11ff2afc0ba20f250be8757537137a94b3b69d5db8a19ff3c7b1dc"
+    },
+    {
+      "name": "soft_enable_flag_ignored",
+      "classification": "injected_fault",
+      "source_sha256": "0fb013516c86f2211a8521a2389d9a8149eef4779cdbe0633e085a25cf63adac",
+      "completed_cases": 4,
+      "failure": "FAIL button_controls: 178: pixel(image,12,12)==state.background",
+      "instrumented": false,
+      "retained_binary_sha256": "82572e2b7e71213e192794e9eb0eacbaba5014144bcbb8a77540020aee6152b9"
+    },
+    {
+      "name": "disabled_font_setter_copies_normal",
+      "classification": "injected_fault",
+      "source_sha256": "55909a1fa470f2ab130032dbd9229b774dc46ff476c1424989f4c086c8e44fe0",
+      "completed_cases": 4,
+      "failure": "FAIL button_controls: 180: has_ink(image,state.font)",
+      "instrumented": false,
+      "retained_binary_sha256": "26a886372e4ed28cb4ed7bef20f445cf5006dd0b316ca24d7f5614fc1af60518"
+    },
+    {
+      "name": "disabled_border_setter_copies_normal",
+      "classification": "injected_fault",
+      "source_sha256": "703c998bd8946d83eb93a41c405844461a822b60c3a543370769d62e8c891b2c",
+      "completed_cases": 4,
+      "failure": "FAIL button_controls: 179: pixel(image,2,image.GetHeight()/2)==state.border",
+      "instrumented": false,
+      "retained_binary_sha256": "bbdc0cdb22a3d080763870e31ac84dccf9a457af547f757b1c2dd75ff642b710"
+    },
+    {
+      "name": "disabled_background_setter_copies_normal",
+      "classification": "injected_fault",
+      "source_sha256": "42adfbe21e30d06bda7897cfc6d03ea23505d0dcec0b67abdad66dc31984976e",
+      "completed_cases": 4,
+      "failure": "FAIL button_controls: 178: pixel(image,12,12)==state.background",
+      "instrumented": false,
+      "retained_binary_sha256": "eacca866ddd5a3c452e163adbc46f72e714f7eb4c7d1f8e08ebec835092b407d"
+    },
+    {
+      "name": "uniform_font_omits_disabled_state",
+      "classification": "injected_fault",
+      "source_sha256": "ad24be34c0a5d7a74b9dc6f28a74ce98f7f18ecfb93ea6bc1457b7abe75d3067",
+      "completed_cases": 5,
+      "failure": "FAIL button_controls: 180: has_ink(image,state.font)",
+      "instrumented": false,
+      "retained_binary_sha256": "1682b8f30ea6d1765211a8c382d7e857061b603a466935552f6a59fd608db01c"
+    },
+    {
+      "name": "uniform_border_omits_hover_state",
+      "classification": "injected_fault",
+      "source_sha256": "71b94d224b55edb83d2e974664e959979a129a51ce7c5995b13548c3a6baafaa",
+      "completed_cases": 5,
+      "failure": "FAIL button_controls: 179: pixel(image,2,image.GetHeight()/2)==state.border",
+      "instrumented": false,
+      "retained_binary_sha256": "a2a46fa5a3497fcdd01a8aee85efc5f6453940670882909548f6825908d73dcb"
+    },
+    {
+      "name": "uniform_background_omits_pressed_state",
+      "classification": "injected_fault",
+      "source_sha256": "9aec43886d041238afe4424bcad2a0a4c4d7aa9adf7ef9c3f867456ce0269d35",
+      "completed_cases": 5,
+      "failure": "FAIL button_controls: 178: pixel(image,12,12)==state.background",
+      "instrumented": false,
+      "retained_binary_sha256": "f07474b2348e4ff9b1c228b613fe6a31186026759061b9c1cb01757cb907f78f"
+    },
+    {
+      "name": "border_width_zero_ignored",
+      "classification": "injected_fault",
+      "source_sha256": "2acc48d7cddf564fd6da8cde7c34f24398c2e184754af9c584476ff73e43fb34",
+      "completed_cases": 6,
+      "failure": "FAIL button_controls: 265: pixel(no_border,2,no_border.GetHeight()/2)==normal.background",
+      "instrumented": false,
+      "retained_binary_sha256": "c3e7c4e9bedb0172159a2617857935f7eb6078f2bb84b14845531fe0f67bd22e"
+    },
+    {
+      "name": "queued_click_omitted",
+      "classification": "injected_fault",
+      "source_sha256": "9db4a31b2528ffa30b6a2463466af59dd01c0073c400cf556c2cecbcb10654d5",
+      "completed_cases": 7,
+      "failure": "FAIL button_controls: 275: until([&]{return probe->commands==commands_before+1;})",
+      "instrumented": false,
+      "retained_binary_sha256": "ce4b819ed70c1a94eebbb9bf1139b4f7906bf9942f3f730c180d7577275d3fb0"
+    },
+    {
+      "name": "queued_click_made_synchronous",
+      "classification": "injected_fault",
+      "source_sha256": "34aec2d050079a20fa7c34babdbf0a39ed39ea272d1696c177f39ce8fba2bc6f",
+      "completed_cases": 7,
+      "failure": "FAIL button_controls: 274: probe->commands==commands_before",
+      "instrumented": false,
+      "retained_binary_sha256": "62659d56664e900f9135fa89a126da57c683bf5afb9a2d5d29fc3a07fa19ccf0"
+    },
+    {
+      "name": "queued_click_has_wrong_id",
+      "classification": "injected_fault",
+      "source_sha256": "60ce123994a31c382b6fbf1429138f64424b1602bd3be79717c4b006ab890105",
+      "completed_cases": 7,
+      "failure": "FAIL button_controls: 276: probe->command_object==&text && probe->command_id==text.GetId()",
+      "instrumented": false,
+      "retained_binary_sha256": "a78b0edd319f734edc98e01641927703235669d70ac02d4f6841a3b2d4fbd42d"
+    },
+    {
+      "name": "suppress_release_while_soft_disabled",
+      "classification": "policy_change",
+      "source_sha256": "28c89eb8cf2ece7b8280d553ca170ea2abcb0b3bb38c651b9c7692e81db576e8",
+      "completed_cases": 7,
+      "failure": "FAIL button_controls: 280: until([&]{return probe->commands==soft_before+1;})",
+      "instrumented": false,
+      "retained_binary_sha256": "c9cdc750c676b9b3007ca4479a7e14bd6cbe1de100a8e3c588d50750361bb180"
+    },
+    {
+      "name": "text_focus_stops_parent_propagation",
+      "classification": "injected_fault",
+      "source_sha256": "ef42cde78d5e4e97426db7fde0ad3ec23c6db1a9a385fbe18954a14c1d2b1e86",
+      "completed_cases": 8,
+      "failure": "FAIL button_controls: 106: probe.focus_count==before+1 && probe.object==&control && probe.type==type && probe.id==control.GetId()",
+      "instrumented": false,
+      "retained_binary_sha256": "27e529d0774e985c1579660a95d3c507c0585ca44c02eb2437faaf523a24c95b"
+    }
+  ],
+  "actual_retained_binaries": [
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/test_button_controls",
+      "bytes": 902712,
+      "sha256": "02f6096192c05497360268fd48932d799e3acc2bcbcfcdeb1a326a892503bba6",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/icon_constructor_requests_wrong_hover_asset/test_button_controls",
+      "bytes": 476800,
+      "sha256": "460fa653ef820100781f0d42522e97cc70ab0470a411db9abb95ff0ecc7a6742",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/simple_label_omits_base_label/test_button_controls",
+      "bytes": 476800,
+      "sha256": "dc5ee41c3f73c034a6ea4c0f3e2e2be66a51cf7187564ce7eacdbcf18869e4f6",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/minimum_label_ignores_width_clamp/test_button_controls",
+      "bytes": 476800,
+      "sha256": "3ef1ea1878f394d71e3742cd2acaf20cdfe0e6275b010e970d99fe40cd271cdf",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/explicit_padding_omits_second_horizontal_side/test_button_controls",
+      "bytes": 476800,
+      "sha256": "243ddd7d1d468d789d2ffa48388c64a968dc57e1d5b71ed639b5a44d32aede32",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/normal_font_setter_omits_assignment/test_button_controls",
+      "bytes": 476800,
+      "sha256": "452c388e7c1540ee0cebe07f3324ee8c1a6eb404eb4c0c498de43b4eb2e838bd",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/normal_border_setter_omits_assignment/test_button_controls",
+      "bytes": 476800,
+      "sha256": "8bab063b45a2cb3a1cfdac6d9309ed46eb6fa32a28b5bb08c6a22755e806a69f",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/normal_background_setter_omits_assignment/test_button_controls",
+      "bytes": 476800,
+      "sha256": "e556871a944a6aee65978c7578b03abe20907f2be3ec19a615cd20db74e31c49",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/hover_font_setter_copies_normal/test_button_controls",
+      "bytes": 476800,
+      "sha256": "01dde57082f068924eb47df50156a37d4da5970a3f92ddc8a2e59fc347c8533a",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/hover_border_setter_copies_normal/test_button_controls",
+      "bytes": 476800,
+      "sha256": "12887f5e649ba89d8f2510319d7d40fa02436cebc25ae0359314e688a53c462a",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/hover_background_setter_copies_normal/test_button_controls",
+      "bytes": 476800,
+      "sha256": "a6aac6cc89c0e48b97499dadaca8ce0f0a800601f20e0d088aad6f8a973149ac",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/text_press_does_not_set_flag/test_button_controls",
+      "bytes": 476800,
+      "sha256": "2a284cc6b7205269431aed4d013d9cd4c9119217d483cddd35ef3df2b199ea52",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/text_leave_retains_press/test_button_controls",
+      "bytes": 476800,
+      "sha256": "4731f9df64c6965be9b633a016c9407b556ac6975c428b8c5361d0b8b250ba47",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/text_press_stops_parent_propagation/test_button_controls",
+      "bytes": 476800,
+      "sha256": "3785858d46fd113636bdcb81780fb93c1a1eddad0e8bf233432840b46eb6233d",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/pressed_font_setter_copies_normal/test_button_controls",
+      "bytes": 476800,
+      "sha256": "5c50b716a3a8a43fa0949eedb8dcc7c6939b9a4729329b007298b696ea087f43",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/pressed_border_setter_copies_normal/test_button_controls",
+      "bytes": 476800,
+      "sha256": "9fb7688b3ba4d6163fdec8cadb4521b3e4819d872d7451a573acd1349551b26c",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/pressed_background_setter_copies_normal/test_button_controls",
+      "bytes": 476800,
+      "sha256": "82ab894bfd11ff2afc0ba20f250be8757537137a94b3b69d5db8a19ff3c7b1dc",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/soft_enable_flag_ignored/test_button_controls",
+      "bytes": 476800,
+      "sha256": "82572e2b7e71213e192794e9eb0eacbaba5014144bcbb8a77540020aee6152b9",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/disabled_font_setter_copies_normal/test_button_controls",
+      "bytes": 476800,
+      "sha256": "26a886372e4ed28cb4ed7bef20f445cf5006dd0b316ca24d7f5614fc1af60518",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/disabled_border_setter_copies_normal/test_button_controls",
+      "bytes": 476800,
+      "sha256": "bbdc0cdb22a3d080763870e31ac84dccf9a457af547f757b1c2dd75ff642b710",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/disabled_background_setter_copies_normal/test_button_controls",
+      "bytes": 476800,
+      "sha256": "eacca866ddd5a3c452e163adbc46f72e714f7eb4c7d1f8e08ebec835092b407d",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/test_button_controls",
+      "bytes": 476800,
+      "sha256": "1682b8f30ea6d1765211a8c382d7e857061b603a466935552f6a59fd608db01c",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/uniform_border_omits_hover_state/test_button_controls",
+      "bytes": 476800,
+      "sha256": "a2a46fa5a3497fcdd01a8aee85efc5f6453940670882909548f6825908d73dcb",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/uniform_background_omits_pressed_state/test_button_controls",
+      "bytes": 476800,
+      "sha256": "f07474b2348e4ff9b1c228b613fe6a31186026759061b9c1cb01757cb907f78f",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/test_button_controls",
+      "bytes": 476800,
+      "sha256": "c3e7c4e9bedb0172159a2617857935f7eb6078f2bb84b14845531fe0f67bd22e",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/test_button_controls",
+      "bytes": 476736,
+      "sha256": "ce4b819ed70c1a94eebbb9bf1139b4f7906bf9942f3f730c180d7577275d3fb0",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/test_button_controls",
+      "bytes": 476736,
+      "sha256": "62659d56664e900f9135fa89a126da57c683bf5afb9a2d5d29fc3a07fa19ccf0",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/test_button_controls",
+      "bytes": 476800,
+      "sha256": "a78b0edd319f734edc98e01641927703235669d70ac02d4f6841a3b2d4fbd42d",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/test_button_controls",
+      "bytes": 476800,
+      "sha256": "c9cdc750c676b9b3007ca4479a7e14bd6cbe1de100a8e3c588d50750361bb180",
+      "machine": "x86_64",
+      "ELF_class": 64
+    },
+    {
+      "member": "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/test_button_controls",
+      "bytes": 476800,
+      "sha256": "27e529d0774e985c1579660a95d3c507c0585ca44c02eb2437faaf523a24c95b",
+      "machine": "x86_64",
+      "ELF_class": 64
+    }
+  ],
+  "raw_coverage_review": {
+    "raw_counter_census": [
+      {
+        "member": "Orca-Flashforge/build/colab-button_controls/FFButton.gcov.json.gz",
+        "source_records": 56,
+        "line_records": 1138,
+        "branch_records": 716,
+        "function_records": 422,
+        "invalid_count_records": 0
+      },
+      {
+        "member": "Orca-Flashforge/build/colab-button_controls/test_button_controls.gcov.json.gz",
+        "source_records": 82,
+        "line_records": 2308,
+        "branch_records": 1604,
+        "function_records": 782,
+        "invalid_count_records": 0
+      }
+    ],
+    "notes_data_pairs": [
+      {
+        "stem": "FFButton",
+        "notes_sha256": "da30f66e5c6e59c9266e9208d7f15adc980bdcb8cf4d1627a44095d61f1b95ed",
+        "data_sha256": "96240d1a45b341f60feec24caf9d596ed6d7648d2bebc2f6e537b3b35eddbf55",
+        "version_bytes": "2a333342",
+        "stamp_bytes": "4802b04d"
+      },
+      {
+        "stem": "test_button_controls",
+        "notes_sha256": "e30c606d2f1019e40ec2249bbdba35f87368715436d48d903930cb22d144e400",
+        "data_sha256": "ff559a2d56c5e01bb81d113eb3d61d4e1b375bfe675536914aee9b67d42bba00",
+        "version_bytes": "2a333342",
+        "stamp_bytes": "4316b04d"
+      }
+    ],
+    "original_target_aggregates": {
+      "src/slic3r/GUI/Widgets/FFButton.cpp": {
+        "physical_lines": 242,
+        "covered_physical_lines": 221,
+        "uncovered_physical_lines": [
+          233,
+          268,
+          270,
+          271,
+          272,
+          273,
+          274,
+          275,
+          277,
+          279,
+          280,
+          320,
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          329,
+          332,
+          334
+        ],
+        "raw_branches": 300,
+        "covered_raw_branches": 152,
+        "uncovered_throw_branches": 123,
+        "emitted_functions": 35,
+        "executed_functions": 33,
+        "body_observation_counts": {
+          "executed_source_span_candidate": 9,
+          "executed_exact_symbol": 24,
+          "emitted_without_execution": 2
+        }
+      },
+      "src/slic3r/GUI/Widgets/FFButton.hpp": {
+        "physical_lines": 30,
+        "covered_physical_lines": 12,
+        "uncovered_physical_lines": [
+          71,
+          73,
+          74,
+          75,
+          76,
+          85,
+          87,
+          88,
+          89,
+          90,
+          99,
+          101,
+          102,
+          103,
+          105,
+          107,
+          108,
+          109
+        ],
+        "raw_branches": 0,
+        "covered_raw_branches": 0,
+        "uncovered_throw_branches": 0,
+        "emitted_functions": 10,
+        "executed_functions": 6,
+        "body_observation_counts": {
+          "executed_source_span_candidate": 2,
+          "emitted_without_execution": 4,
+          "executed_exact_symbol": 2
+        }
+      }
+    },
+    "all_43_body_observations": [
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::FFButton(wxWindow *, wxWindowID, const wxString &, int, bool)",
+        "status": "executed_source_span_candidate"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::FFButton(wxWindow *, wxWindowID, const wxString &, int, bool)::<lambda@32:27>",
+        "status": "executed_source_span_candidate"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::FFButton(wxWindow *, wxWindowID, const wxString &, int, bool)::<lambda@33:27>",
+        "status": "executed_source_span_candidate"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::FFButton(wxWindow *, wxWindowID, const wxString &, int, bool)::<lambda@34:24>",
+        "status": "executed_source_span_candidate"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::FFButton(wxWindow *, wxWindowID, const wxString &, int, bool)::<lambda@35:22>",
+        "status": "executed_source_span_candidate"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::FFButton(wxWindow *, wxWindowID, const wxString &, int, bool)::<lambda@36:24>",
+        "status": "executed_source_span_candidate"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::FFButton(wxWindow *, wxWindowID, const wxString &, int, bool)::<lambda@37:25>",
+        "status": "executed_source_span_candidate"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::FFButton(wxWindow *, wxWindowID, const wxString &, int, bool)::<lambda@39:31>",
+        "status": "executed_source_span_candidate"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::Enable(bool)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::SetEnable(bool)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::SetLabel(const wxString &)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::SetLabel(const wxString &, int, int)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::SetLabel(const wxString &, int, int, int, int)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::SetFontColor(const wxColour &)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::SetFontHoverColor(const wxColour &)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::SetFontPressColor(const wxColour &)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::SetFontDisableColor(const wxColour &)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::SetFontUniformColor(const wxColour &)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::SetBorderColor(const wxColour &)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::SetBorderHoverColor(const wxColour &)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::SetBorderPressColor(const wxColour &)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::SetBorderDisableColor(const wxColour &)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::SetBorderUniformColor(const wxColour &)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::SetBorderWidth(int)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::SetBGColor(const wxColour &)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::SetBGHoverColor(const wxColour &)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::SetBGPressColor(const wxColour &)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::SetBGDisableColor(const wxColour &)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::SetBGUniformColor(const wxColour &)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::OnPaint(wxPaintEvent &)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::render(wxPaintDC &)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::updateState()",
+        "status": "emitted_without_execution"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFButton::sendEvent()",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFPushButton::FFPushButton(wxWindow *, wxWindowID, const wxString &, const wxString &, const wxString &, const wxString &, const int)",
+        "status": "executed_source_span_candidate"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.cpp",
+        "name": "FFPushButton::OnPaint(wxPaintEvent &)",
+        "status": "emitted_without_execution"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.hpp",
+        "name": "FFButton::~FFButton()",
+        "status": "executed_source_span_candidate"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.hpp",
+        "name": "FFPushButton::~FFPushButton()",
+        "status": "executed_source_span_candidate"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.hpp",
+        "name": "FFPushButton::OnMousePress(wxMouseEvent &)",
+        "status": "emitted_without_execution"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.hpp",
+        "name": "FFPushButton::OnMouseRelease(wxMouseEvent &)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.hpp",
+        "name": "FFPushButton::OnMouseEnter(wxMouseEvent &)",
+        "status": "emitted_without_execution"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.hpp",
+        "name": "FFPushButton::OnMouseLeave(wxMouseEvent &)",
+        "status": "executed_exact_symbol"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.hpp",
+        "name": "FFPushButton::OnSetFocus(wxFocusEvent &)",
+        "status": "emitted_without_execution"
+      },
+      {
+        "source": "src/slic3r/GUI/Widgets/FFButton.hpp",
+        "name": "FFPushButton::OnKillFocus(wxFocusEvent &)",
+        "status": "emitted_without_execution"
+      }
+    ],
+    "invalid_counts_ignored": false,
+    "throw_branches_excluded": false,
+    "fixture_or_control_counts_included_in_original_totals": false
+  },
+  "positive_png_pixel_oracles": {
+    "screenshots": 20,
+    "text_state_screenshots": 16,
+    "exact_color_observations": 38,
+    "text_ink_oracles": 16,
+    "all_passed": true,
+    "native_reexecution": false,
+    "observations": [
+      {
+        "member": "Orca-Flashforge/build/colab-button_controls/screenshots/001-window-1001.png",
+        "sha256": "322ef9c709a43d018a3ae22108dd916ec1c8e5d9500c17df8c308497eeacfc38",
+        "size": [
+          240,
+          84
+        ],
+        "state": "normal",
+        "exact_color_checks": [
+          {
+            "point": [
+              12,
+              12
+            ],
+            "expected": [
+              245,
+              230,
+              210
+            ],
+            "observed": [
+              245,
+              230,
+              210
+            ]
+          },
+          {
+            "point": [
+              2,
+              42
+            ],
+            "expected": [
+              27,
+              41,
+              53
+            ],
+            "observed": [
+              27,
+              41,
+              53
+            ]
+          }
+        ],
+        "near_font_color_pixels": 640,
+        "minimum_font_pixels": 12
+      },
+      {
+        "member": "Orca-Flashforge/build/colab-button_controls/screenshots/002-window-1002.png",
+        "sha256": "1b2712aa138fbd3920fa8d27f75bdabb199e62135e34e6c19af6a30c262e5917",
+        "size": [
+          180,
+          84
+        ],
+        "state": "rounded",
+        "exact_color_checks": [
+          {
+            "point": [
+              0,
+              0
+            ],
+            "expected": [
+              17,
+              23,
+              31
+            ],
+            "observed": [
+              17,
+              23,
+              31
+            ]
+          },
+          {
+            "point": [
+              90,
+              42
+            ],
+            "expected": [
+              217,
+              157,
+              79
+            ],
+            "observed": [
+              217,
+              157,
+              79
+            ]
+          }
+        ],
+        "near_font_color_pixels": null,
+        "minimum_font_pixels": null
+      },
+      {
+        "member": "Orca-Flashforge/build/colab-button_controls/screenshots/003-window-1003.png",
+        "sha256": "87a0fa74169eabf228c37ad6d92861e364e668c12f333d8ffa931f4be5d55f05",
+        "size": [
+          180,
+          84
+        ],
+        "state": "borderless",
+        "exact_color_checks": [
+          {
+            "point": [
+              0,
+              42
+            ],
+            "expected": [
+              217,
+              157,
+              79
+            ],
+            "observed": [
+              217,
+              157,
+              79
+            ]
+          },
+          {
+            "point": [
+              90,
+              42
+            ],
+            "expected": [
+              217,
+              157,
+              79
+            ],
+            "observed": [
+              217,
+              157,
+              79
+            ]
+          }
+        ],
+        "near_font_color_pixels": null,
+        "minimum_font_pixels": null
+      },
+      {
+        "member": "Orca-Flashforge/build/colab-button_controls/screenshots/004-window-1001.png",
+        "sha256": "5b8766e4d029495c8e6545a40d357d4b18e9bcb1f1150d60751487472a83a6cf",
+        "size": [
+          240,
+          84
+        ],
+        "state": "hover",
+        "exact_color_checks": [
+          {
+            "point": [
+              12,
+              12
+            ],
+            "expected": [
+              215,
+              239,
+              225
+            ],
+            "observed": [
+              215,
+              239,
+              225
+            ]
+          },
+          {
+            "point": [
+              2,
+              42
+            ],
+            "expected": [
+              61,
+              79,
+              97
+            ],
+            "observed": [
+              61,
+              79,
+              97
+            ]
+          }
+        ],
+        "near_font_color_pixels": 640,
+        "minimum_font_pixels": 12
+      },
+      {
+        "member": "Orca-Flashforge/build/colab-button_controls/screenshots/005-window-1001.png",
+        "sha256": "866f54d7502a299e6416a7ff90fbe4a4472f5f7302ae0832dbd61c0ec14f6549",
+        "size": [
+          240,
+          84
+        ],
+        "state": "press",
+        "exact_color_checks": [
+          {
+            "point": [
+              12,
+              12
+            ],
+            "expected": [
+              223,
+              227,
+              249
+            ],
+            "observed": [
+              223,
+              227,
+              249
+            ]
+          },
+          {
+            "point": [
+              2,
+              42
+            ],
+            "expected": [
+              101,
+              119,
+              137
+            ],
+            "observed": [
+              101,
+              119,
+              137
+            ]
+          }
+        ],
+        "near_font_color_pixels": 644,
+        "minimum_font_pixels": 12
+      },
+      {
+        "member": "Orca-Flashforge/build/colab-button_controls/screenshots/006-window-1001.png",
+        "sha256": "866f54d7502a299e6416a7ff90fbe4a4472f5f7302ae0832dbd61c0ec14f6549",
+        "size": [
+          240,
+          84
+        ],
+        "state": "press",
+        "exact_color_checks": [
+          {
+            "point": [
+              12,
+              12
+            ],
+            "expected": [
+              223,
+              227,
+              249
+            ],
+            "observed": [
+              223,
+              227,
+              249
+            ]
+          },
+          {
+            "point": [
+              2,
+              42
+            ],
+            "expected": [
+              101,
+              119,
+              137
+            ],
+            "observed": [
+              101,
+              119,
+              137
+            ]
+          }
+        ],
+        "near_font_color_pixels": 644,
+        "minimum_font_pixels": 12
+      },
+      {
+        "member": "Orca-Flashforge/build/colab-button_controls/screenshots/007-window-1001.png",
+        "sha256": "5b8766e4d029495c8e6545a40d357d4b18e9bcb1f1150d60751487472a83a6cf",
+        "size": [
+          240,
+          84
+        ],
+        "state": "hover",
+        "exact_color_checks": [
+          {
+            "point": [
+              12,
+              12
+            ],
+            "expected": [
+              215,
+              239,
+              225
+            ],
+            "observed": [
+              215,
+              239,
+              225
+            ]
+          },
+          {
+            "point": [
+              2,
+              42
+            ],
+            "expected": [
+              61,
+              79,
+              97
+            ],
+            "observed": [
+              61,
+              79,
+              97
+            ]
+          }
+        ],
+        "near_font_color_pixels": 640,
+        "minimum_font_pixels": 12
+      },
+      {
+        "member": "Orca-Flashforge/build/colab-button_controls/screenshots/008-window-1001.png",
+        "sha256": "322ef9c709a43d018a3ae22108dd916ec1c8e5d9500c17df8c308497eeacfc38",
+        "size": [
+          240,
+          84
+        ],
+        "state": "normal",
+        "exact_color_checks": [
+          {
+            "point": [
+              12,
+              12
+            ],
+            "expected": [
+              245,
+              230,
+              210
+            ],
+            "observed": [
+              245,
+              230,
+              210
+            ]
+          },
+          {
+            "point": [
+              2,
+              42
+            ],
+            "expected": [
+              27,
+              41,
+              53
+            ],
+            "observed": [
+              27,
+              41,
+              53
+            ]
+          }
+        ],
+        "near_font_color_pixels": 640,
+        "minimum_font_pixels": 12
+      },
+      {
+        "member": "Orca-Flashforge/build/colab-button_controls/screenshots/009-window-1001.png",
+        "sha256": "037ba1d4d835cd4ce9cc0b8c22096c2ee743da84a264b62d12ae3ab317fa1309",
+        "size": [
+          240,
+          84
+        ],
+        "state": "disabled",
+        "exact_color_checks": [
+          {
+            "point": [
+              12,
+              12
+            ],
+            "expected": [
+              234,
+              221,
+              239
+            ],
+            "observed": [
+              234,
+              221,
+              239
+            ]
+          },
+          {
+            "point": [
+              2,
+              42
+            ],
+            "expected": [
+              141,
+              159,
+              177
+            ],
+            "observed": [
+              141,
+              159,
+              177
+            ]
+          }
+        ],
+        "near_font_color_pixels": 644,
+        "minimum_font_pixels": 12
+      },
+      {
+        "member": "Orca-Flashforge/build/colab-button_controls/screenshots/010-window-1001.png",
+        "sha256": "322ef9c709a43d018a3ae22108dd916ec1c8e5d9500c17df8c308497eeacfc38",
+        "size": [
+          240,
+          84
+        ],
+        "state": "normal",
+        "exact_color_checks": [
+          {
+            "point": [
+              12,
+              12
+            ],
+            "expected": [
+              245,
+              230,
+              210
+            ],
+            "observed": [
+              245,
+              230,
+              210
+            ]
+          },
+          {
+            "point": [
+              2,
+              42
+            ],
+            "expected": [
+              27,
+              41,
+              53
+            ],
+            "observed": [
+              27,
+              41,
+              53
+            ]
+          }
+        ],
+        "near_font_color_pixels": 640,
+        "minimum_font_pixels": 12
+      },
+      {
+        "member": "Orca-Flashforge/build/colab-button_controls/screenshots/011-window-1001.png",
+        "sha256": "037ba1d4d835cd4ce9cc0b8c22096c2ee743da84a264b62d12ae3ab317fa1309",
+        "size": [
+          240,
+          84
+        ],
+        "state": "disabled",
+        "exact_color_checks": [
+          {
+            "point": [
+              12,
+              12
+            ],
+            "expected": [
+              234,
+              221,
+              239
+            ],
+            "observed": [
+              234,
+              221,
+              239
+            ]
+          },
+          {
+            "point": [
+              2,
+              42
+            ],
+            "expected": [
+              141,
+              159,
+              177
+            ],
+            "observed": [
+              141,
+              159,
+              177
+            ]
+          }
+        ],
+        "near_font_color_pixels": 644,
+        "minimum_font_pixels": 12
+      },
+      {
+        "member": "Orca-Flashforge/build/colab-button_controls/screenshots/012-window-1001.png",
+        "sha256": "037ba1d4d835cd4ce9cc0b8c22096c2ee743da84a264b62d12ae3ab317fa1309",
+        "size": [
+          240,
+          84
+        ],
+        "state": "disabled",
+        "exact_color_checks": [
+          {
+            "point": [
+              12,
+              12
+            ],
+            "expected": [
+              234,
+              221,
+              239
+            ],
+            "observed": [
+              234,
+              221,
+              239
+            ]
+          },
+          {
+            "point": [
+              2,
+              42
+            ],
+            "expected": [
+              141,
+              159,
+              177
+            ],
+            "observed": [
+              141,
+              159,
+              177
+            ]
+          }
+        ],
+        "near_font_color_pixels": 644,
+        "minimum_font_pixels": 12
+      },
+      {
+        "member": "Orca-Flashforge/build/colab-button_controls/screenshots/013-window-1001.png",
+        "sha256": "866f54d7502a299e6416a7ff90fbe4a4472f5f7302ae0832dbd61c0ec14f6549",
+        "size": [
+          240,
+          84
+        ],
+        "state": "press",
+        "exact_color_checks": [
+          {
+            "point": [
+              12,
+              12
+            ],
+            "expected": [
+              223,
+              227,
+              249
+            ],
+            "observed": [
+              223,
+              227,
+              249
+            ]
+          },
+          {
+            "point": [
+              2,
+              42
+            ],
+            "expected": [
+              101,
+              119,
+              137
+            ],
+            "observed": [
+              101,
+              119,
+              137
+            ]
+          }
+        ],
+        "near_font_color_pixels": 644,
+        "minimum_font_pixels": 12
+      },
+      {
+        "member": "Orca-Flashforge/build/colab-button_controls/screenshots/014-window-1001.png",
+        "sha256": "322ef9c709a43d018a3ae22108dd916ec1c8e5d9500c17df8c308497eeacfc38",
+        "size": [
+          240,
+          84
+        ],
+        "state": "normal",
+        "exact_color_checks": [
+          {
+            "point": [
+              12,
+              12
+            ],
+            "expected": [
+              245,
+              230,
+              210
+            ],
+            "observed": [
+              245,
+              230,
+              210
+            ]
+          },
+          {
+            "point": [
+              2,
+              42
+            ],
+            "expected": [
+              27,
+              41,
+              53
+            ],
+            "observed": [
+              27,
+              41,
+              53
+            ]
+          }
+        ],
+        "near_font_color_pixels": 640,
+        "minimum_font_pixels": 12
+      },
+      {
+        "member": "Orca-Flashforge/build/colab-button_controls/screenshots/015-window-1001.png",
+        "sha256": "5e3777f1f56daa735bc3847a6aaee773436ebd2287e22f1b9fedd7f8aeaea173",
+        "size": [
+          240,
+          84
+        ],
+        "state": "uniform",
+        "exact_color_checks": [
+          {
+            "point": [
+              12,
+              12
+            ],
+            "expected": [
+              231,
+              237,
+              241
+            ],
+            "observed": [
+              231,
+              237,
+              241
+            ]
+          },
+          {
+            "point": [
+              2,
+              42
+            ],
+            "expected": [
+              17,
+              193,
+              181
+            ],
+            "observed": [
+              17,
+              193,
+              181
+            ]
+          }
+        ],
+        "near_font_color_pixels": 640,
+        "minimum_font_pixels": 12
+      },
+      {
+        "member": "Orca-Flashforge/build/colab-button_controls/screenshots/016-window-1001.png",
+        "sha256": "5e3777f1f56daa735bc3847a6aaee773436ebd2287e22f1b9fedd7f8aeaea173",
+        "size": [
+          240,
+          84
+        ],
+        "state": "uniform",
+        "exact_color_checks": [
+          {
+            "point": [
+              12,
+              12
+            ],
+            "expected": [
+              231,
+              237,
+              241
+            ],
+            "observed": [
+              231,
+              237,
+              241
+            ]
+          },
+          {
+            "point": [
+              2,
+              42
+            ],
+            "expected": [
+              17,
+              193,
+              181
+            ],
+            "observed": [
+              17,
+              193,
+              181
+            ]
+          }
+        ],
+        "near_font_color_pixels": 640,
+        "minimum_font_pixels": 12
+      },
+      {
+        "member": "Orca-Flashforge/build/colab-button_controls/screenshots/017-window-1001.png",
+        "sha256": "5e3777f1f56daa735bc3847a6aaee773436ebd2287e22f1b9fedd7f8aeaea173",
+        "size": [
+          240,
+          84
+        ],
+        "state": "uniform",
+        "exact_color_checks": [
+          {
+            "point": [
+              12,
+              12
+            ],
+            "expected": [
+              231,
+              237,
+              241
+            ],
+            "observed": [
+              231,
+              237,
+              241
+            ]
+          },
+          {
+            "point": [
+              2,
+              42
+            ],
+            "expected": [
+              17,
+              193,
+              181
+            ],
+            "observed": [
+              17,
+              193,
+              181
+            ]
+          }
+        ],
+        "near_font_color_pixels": 640,
+        "minimum_font_pixels": 12
+      },
+      {
+        "member": "Orca-Flashforge/build/colab-button_controls/screenshots/018-window-1001.png",
+        "sha256": "5e3777f1f56daa735bc3847a6aaee773436ebd2287e22f1b9fedd7f8aeaea173",
+        "size": [
+          240,
+          84
+        ],
+        "state": "uniform",
+        "exact_color_checks": [
+          {
+            "point": [
+              12,
+              12
+            ],
+            "expected": [
+              231,
+              237,
+              241
+            ],
+            "observed": [
+              231,
+              237,
+              241
+            ]
+          },
+          {
+            "point": [
+              2,
+              42
+            ],
+            "expected": [
+              17,
+              193,
+              181
+            ],
+            "observed": [
+              17,
+              193,
+              181
+            ]
+          }
+        ],
+        "near_font_color_pixels": 640,
+        "minimum_font_pixels": 12
+      },
+      {
+        "member": "Orca-Flashforge/build/colab-button_controls/screenshots/019-window-1001.png",
+        "sha256": "bab097b82dbea2e934111069a689397f21b23e0c5dfa97165036d64ab7c1ec36",
+        "size": [
+          240,
+          84
+        ],
+        "state": "no_border",
+        "exact_color_checks": [
+          {
+            "point": [
+              2,
+              42
+            ],
+            "expected": [
+              245,
+              230,
+              210
+            ],
+            "observed": [
+              245,
+              230,
+              210
+            ]
+          }
+        ],
+        "near_font_color_pixels": null,
+        "minimum_font_pixels": null
+      },
+      {
+        "member": "Orca-Flashforge/build/colab-button_controls/screenshots/020-window-1001.png",
+        "sha256": "1df192c0aa02e0bd72561cb77ce1852c70d33a104dbd682d34144ae7bf27e75a",
+        "size": [
+          240,
+          84
+        ],
+        "state": "wide_border",
+        "exact_color_checks": [
+          {
+            "point": [
+              6,
+              42
+            ],
+            "expected": [
+              27,
+              41,
+              53
+            ],
+            "observed": [
+              27,
+              41,
+              53
+            ]
+          }
+        ],
+        "near_font_color_pixels": null,
+        "minimum_font_pixels": null
+      }
+    ]
+  },
+  "mandatory_report_closure": {
+    "paths": [
+      "Orca-Flashforge/build/colab-button_controls/FFButton.compile.log",
+      "Orca-Flashforge/build/colab-button_controls/FFButton.d",
+      "Orca-Flashforge/build/colab-button_controls/FFButton.gcda",
+      "Orca-Flashforge/build/colab-button_controls/FFButton.gcno",
+      "Orca-Flashforge/build/colab-button_controls/FFButton.gcov.json.gz",
+      "Orca-Flashforge/build/colab-button_controls/FFButton.gcov.log",
+      "Orca-Flashforge/build/colab-button_controls/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/fixture/tests/flashforge/button_controls/README.md",
+      "Orca-Flashforge/build/colab-button_controls/fixture/tests/flashforge/button_controls/controls.py",
+      "Orca-Flashforge/build/colab-button_controls/fixture/tests/flashforge/button_controls/fixture.hpp",
+      "Orca-Flashforge/build/colab-button_controls/fixture/tests/flashforge/button_controls/icons.cpp",
+      "Orca-Flashforge/build/colab-button_controls/fixture/tests/flashforge/button_controls/inventory.py",
+      "Orca-Flashforge/build/colab-button_controls/fixture/tests/flashforge/button_controls/prelude.hpp",
+      "Orca-Flashforge/build/colab-button_controls/fixture/tests/flashforge/button_controls/run.py",
+      "Orca-Flashforge/build/colab-button_controls/fixture/tests/flashforge/button_controls/source-obligations.json",
+      "Orca-Flashforge/build/colab-button_controls/fixture/tests/flashforge/button_controls/support.py",
+      "Orca-Flashforge/build/colab-button_controls/fixture/tests/flashforge/button_controls/test_button_controls.cpp",
+      "Orca-Flashforge/build/colab-button_controls/fixture/tests/flashforge/commands/build_support.py",
+      "Orca-Flashforge/build/colab-button_controls/fixture/tests/flashforge/multicom/run.py",
+      "Orca-Flashforge/build/colab-button_controls/icons.compile.log",
+      "Orca-Flashforge/build/colab-button_controls/icons.d",
+      "Orca-Flashforge/build/colab-button_controls/icons.o",
+      "Orca-Flashforge/build/colab-button_controls/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/base/fixture.compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/base/icons.compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/base/icons.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/base/test_button_controls.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/screenshots/002-window-1002.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/screenshots/003-window-1003.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/screenshots/004-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/screenshots/005-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/screenshots/006-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/screenshots/007-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/screenshots/008-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/screenshots/009-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/screenshots/010-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/screenshots/011-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/screenshots/012-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/screenshots/013-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/screenshots/014-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/screenshots/015-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/screenshots/016-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/screenshots/017-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/screenshots/018-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/screenshots/019-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/border_width_zero_ignored/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_background_setter_copies_normal/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_background_setter_copies_normal/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_background_setter_copies_normal/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_background_setter_copies_normal/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_background_setter_copies_normal/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_background_setter_copies_normal/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_background_setter_copies_normal/screenshots/002-window-1002.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_background_setter_copies_normal/screenshots/003-window-1003.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_background_setter_copies_normal/screenshots/004-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_background_setter_copies_normal/screenshots/005-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_background_setter_copies_normal/screenshots/006-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_background_setter_copies_normal/screenshots/007-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_background_setter_copies_normal/screenshots/008-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_background_setter_copies_normal/screenshots/009-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_background_setter_copies_normal/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_border_setter_copies_normal/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_border_setter_copies_normal/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_border_setter_copies_normal/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_border_setter_copies_normal/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_border_setter_copies_normal/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_border_setter_copies_normal/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_border_setter_copies_normal/screenshots/002-window-1002.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_border_setter_copies_normal/screenshots/003-window-1003.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_border_setter_copies_normal/screenshots/004-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_border_setter_copies_normal/screenshots/005-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_border_setter_copies_normal/screenshots/006-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_border_setter_copies_normal/screenshots/007-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_border_setter_copies_normal/screenshots/008-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_border_setter_copies_normal/screenshots/009-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_border_setter_copies_normal/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_font_setter_copies_normal/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_font_setter_copies_normal/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_font_setter_copies_normal/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_font_setter_copies_normal/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_font_setter_copies_normal/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_font_setter_copies_normal/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_font_setter_copies_normal/screenshots/002-window-1002.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_font_setter_copies_normal/screenshots/003-window-1003.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_font_setter_copies_normal/screenshots/004-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_font_setter_copies_normal/screenshots/005-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_font_setter_copies_normal/screenshots/006-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_font_setter_copies_normal/screenshots/007-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_font_setter_copies_normal/screenshots/008-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_font_setter_copies_normal/screenshots/009-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/disabled_font_setter_copies_normal/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/explicit_padding_omits_second_horizontal_side/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/explicit_padding_omits_second_horizontal_side/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/explicit_padding_omits_second_horizontal_side/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/explicit_padding_omits_second_horizontal_side/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/explicit_padding_omits_second_horizontal_side/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/explicit_padding_omits_second_horizontal_side/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_background_setter_copies_normal/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_background_setter_copies_normal/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_background_setter_copies_normal/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_background_setter_copies_normal/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_background_setter_copies_normal/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_background_setter_copies_normal/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_background_setter_copies_normal/screenshots/002-window-1002.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_background_setter_copies_normal/screenshots/003-window-1003.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_background_setter_copies_normal/screenshots/004-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_background_setter_copies_normal/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_border_setter_copies_normal/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_border_setter_copies_normal/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_border_setter_copies_normal/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_border_setter_copies_normal/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_border_setter_copies_normal/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_border_setter_copies_normal/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_border_setter_copies_normal/screenshots/002-window-1002.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_border_setter_copies_normal/screenshots/003-window-1003.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_border_setter_copies_normal/screenshots/004-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_border_setter_copies_normal/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_font_setter_copies_normal/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_font_setter_copies_normal/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_font_setter_copies_normal/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_font_setter_copies_normal/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_font_setter_copies_normal/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_font_setter_copies_normal/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_font_setter_copies_normal/screenshots/002-window-1002.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_font_setter_copies_normal/screenshots/003-window-1003.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_font_setter_copies_normal/screenshots/004-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/hover_font_setter_copies_normal/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/icon_constructor_requests_wrong_hover_asset/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/icon_constructor_requests_wrong_hover_asset/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/icon_constructor_requests_wrong_hover_asset/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/icon_constructor_requests_wrong_hover_asset/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/icon_constructor_requests_wrong_hover_asset/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/icon_constructor_requests_wrong_hover_asset/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/minimum_label_ignores_width_clamp/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/minimum_label_ignores_width_clamp/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/minimum_label_ignores_width_clamp/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/minimum_label_ignores_width_clamp/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/minimum_label_ignores_width_clamp/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/minimum_label_ignores_width_clamp/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/normal_background_setter_omits_assignment/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/normal_background_setter_omits_assignment/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/normal_background_setter_omits_assignment/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/normal_background_setter_omits_assignment/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/normal_background_setter_omits_assignment/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/normal_background_setter_omits_assignment/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/normal_background_setter_omits_assignment/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/normal_border_setter_omits_assignment/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/normal_border_setter_omits_assignment/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/normal_border_setter_omits_assignment/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/normal_border_setter_omits_assignment/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/normal_border_setter_omits_assignment/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/normal_border_setter_omits_assignment/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/normal_border_setter_omits_assignment/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/normal_font_setter_omits_assignment/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/normal_font_setter_omits_assignment/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/normal_font_setter_omits_assignment/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/normal_font_setter_omits_assignment/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/normal_font_setter_omits_assignment/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/normal_font_setter_omits_assignment/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/normal_font_setter_omits_assignment/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_background_setter_copies_normal/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_background_setter_copies_normal/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_background_setter_copies_normal/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_background_setter_copies_normal/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_background_setter_copies_normal/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_background_setter_copies_normal/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_background_setter_copies_normal/screenshots/002-window-1002.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_background_setter_copies_normal/screenshots/003-window-1003.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_background_setter_copies_normal/screenshots/004-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_background_setter_copies_normal/screenshots/005-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_background_setter_copies_normal/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_border_setter_copies_normal/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_border_setter_copies_normal/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_border_setter_copies_normal/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_border_setter_copies_normal/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_border_setter_copies_normal/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_border_setter_copies_normal/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_border_setter_copies_normal/screenshots/002-window-1002.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_border_setter_copies_normal/screenshots/003-window-1003.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_border_setter_copies_normal/screenshots/004-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_border_setter_copies_normal/screenshots/005-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_border_setter_copies_normal/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_font_setter_copies_normal/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_font_setter_copies_normal/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_font_setter_copies_normal/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_font_setter_copies_normal/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_font_setter_copies_normal/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_font_setter_copies_normal/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_font_setter_copies_normal/screenshots/002-window-1002.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_font_setter_copies_normal/screenshots/003-window-1003.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_font_setter_copies_normal/screenshots/004-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_font_setter_copies_normal/screenshots/005-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/pressed_font_setter_copies_normal/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/screenshots/002-window-1002.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/screenshots/003-window-1003.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/screenshots/004-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/screenshots/005-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/screenshots/006-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/screenshots/007-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/screenshots/008-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/screenshots/009-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/screenshots/010-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/screenshots/011-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/screenshots/012-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/screenshots/013-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/screenshots/014-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/screenshots/015-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/screenshots/016-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/screenshots/017-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/screenshots/018-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/screenshots/019-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/screenshots/020-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_has_wrong_id/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/screenshots/002-window-1002.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/screenshots/003-window-1003.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/screenshots/004-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/screenshots/005-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/screenshots/006-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/screenshots/007-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/screenshots/008-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/screenshots/009-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/screenshots/010-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/screenshots/011-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/screenshots/012-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/screenshots/013-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/screenshots/014-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/screenshots/015-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/screenshots/016-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/screenshots/017-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/screenshots/018-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/screenshots/019-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/screenshots/020-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_made_synchronous/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/screenshots/002-window-1002.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/screenshots/003-window-1003.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/screenshots/004-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/screenshots/005-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/screenshots/006-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/screenshots/007-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/screenshots/008-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/screenshots/009-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/screenshots/010-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/screenshots/011-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/screenshots/012-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/screenshots/013-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/screenshots/014-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/screenshots/015-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/screenshots/016-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/screenshots/017-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/screenshots/018-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/screenshots/019-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/screenshots/020-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/queued_click_omitted/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/simple_label_omits_base_label/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/simple_label_omits_base_label/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/simple_label_omits_base_label/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/simple_label_omits_base_label/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/simple_label_omits_base_label/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/simple_label_omits_base_label/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/soft_enable_flag_ignored/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/soft_enable_flag_ignored/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/soft_enable_flag_ignored/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/soft_enable_flag_ignored/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/soft_enable_flag_ignored/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/soft_enable_flag_ignored/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/soft_enable_flag_ignored/screenshots/002-window-1002.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/soft_enable_flag_ignored/screenshots/003-window-1003.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/soft_enable_flag_ignored/screenshots/004-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/soft_enable_flag_ignored/screenshots/005-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/soft_enable_flag_ignored/screenshots/006-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/soft_enable_flag_ignored/screenshots/007-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/soft_enable_flag_ignored/screenshots/008-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/soft_enable_flag_ignored/screenshots/009-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/soft_enable_flag_ignored/screenshots/010-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/soft_enable_flag_ignored/screenshots/011-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/soft_enable_flag_ignored/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/screenshots/002-window-1002.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/screenshots/003-window-1003.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/screenshots/004-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/screenshots/005-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/screenshots/006-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/screenshots/007-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/screenshots/008-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/screenshots/009-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/screenshots/010-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/screenshots/011-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/screenshots/012-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/screenshots/013-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/screenshots/014-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/screenshots/015-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/screenshots/016-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/screenshots/017-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/screenshots/018-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/screenshots/019-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/screenshots/020-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/suppress_release_while_soft_disabled/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/screenshots/002-window-1002.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/screenshots/003-window-1003.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/screenshots/004-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/screenshots/005-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/screenshots/006-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/screenshots/007-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/screenshots/008-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/screenshots/009-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/screenshots/010-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/screenshots/011-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/screenshots/012-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/screenshots/013-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/screenshots/014-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/screenshots/015-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/screenshots/016-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/screenshots/017-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/screenshots/018-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/screenshots/019-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/screenshots/020-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_focus_stops_parent_propagation/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_leave_retains_press/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_leave_retains_press/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_leave_retains_press/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_leave_retains_press/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_leave_retains_press/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_leave_retains_press/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_leave_retains_press/screenshots/002-window-1002.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_leave_retains_press/screenshots/003-window-1003.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_leave_retains_press/screenshots/004-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_leave_retains_press/screenshots/005-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_leave_retains_press/screenshots/006-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_leave_retains_press/screenshots/007-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_leave_retains_press/screenshots/008-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_leave_retains_press/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_press_does_not_set_flag/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_press_does_not_set_flag/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_press_does_not_set_flag/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_press_does_not_set_flag/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_press_does_not_set_flag/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_press_does_not_set_flag/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_press_does_not_set_flag/screenshots/002-window-1002.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_press_does_not_set_flag/screenshots/003-window-1003.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_press_does_not_set_flag/screenshots/004-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_press_does_not_set_flag/screenshots/005-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_press_does_not_set_flag/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_press_stops_parent_propagation/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_press_stops_parent_propagation/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_press_stops_parent_propagation/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_press_stops_parent_propagation/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_press_stops_parent_propagation/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_press_stops_parent_propagation/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_press_stops_parent_propagation/screenshots/002-window-1002.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_press_stops_parent_propagation/screenshots/003-window-1003.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_press_stops_parent_propagation/screenshots/004-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/text_press_stops_parent_propagation/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_background_omits_pressed_state/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_background_omits_pressed_state/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_background_omits_pressed_state/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_background_omits_pressed_state/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_background_omits_pressed_state/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_background_omits_pressed_state/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_background_omits_pressed_state/screenshots/002-window-1002.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_background_omits_pressed_state/screenshots/003-window-1003.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_background_omits_pressed_state/screenshots/004-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_background_omits_pressed_state/screenshots/005-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_background_omits_pressed_state/screenshots/006-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_background_omits_pressed_state/screenshots/007-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_background_omits_pressed_state/screenshots/008-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_background_omits_pressed_state/screenshots/009-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_background_omits_pressed_state/screenshots/010-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_background_omits_pressed_state/screenshots/011-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_background_omits_pressed_state/screenshots/012-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_background_omits_pressed_state/screenshots/013-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_background_omits_pressed_state/screenshots/014-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_background_omits_pressed_state/screenshots/015-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_background_omits_pressed_state/screenshots/016-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_background_omits_pressed_state/screenshots/017-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_background_omits_pressed_state/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_border_omits_hover_state/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_border_omits_hover_state/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_border_omits_hover_state/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_border_omits_hover_state/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_border_omits_hover_state/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_border_omits_hover_state/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_border_omits_hover_state/screenshots/002-window-1002.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_border_omits_hover_state/screenshots/003-window-1003.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_border_omits_hover_state/screenshots/004-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_border_omits_hover_state/screenshots/005-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_border_omits_hover_state/screenshots/006-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_border_omits_hover_state/screenshots/007-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_border_omits_hover_state/screenshots/008-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_border_omits_hover_state/screenshots/009-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_border_omits_hover_state/screenshots/010-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_border_omits_hover_state/screenshots/011-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_border_omits_hover_state/screenshots/012-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_border_omits_hover_state/screenshots/013-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_border_omits_hover_state/screenshots/014-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_border_omits_hover_state/screenshots/015-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_border_omits_hover_state/screenshots/016-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_border_omits_hover_state/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/FFButton.o",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/compile.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/link.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/run.log",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/screenshots/002-window-1002.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/screenshots/003-window-1003.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/screenshots/004-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/screenshots/005-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/screenshots/006-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/screenshots/007-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/screenshots/008-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/screenshots/009-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/screenshots/010-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/screenshots/011-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/screenshots/012-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/screenshots/013-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/screenshots/014-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/screenshots/015-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/screenshots/016-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/screenshots/017-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/screenshots/018-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/mutants/uniform_font_omits_disabled_state/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/results.json",
+      "Orca-Flashforge/build/colab-button_controls/run.log",
+      "Orca-Flashforge/build/colab-button_controls/runtime-libraries.log",
+      "Orca-Flashforge/build/colab-button_controls/screenshots/001-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/screenshots/002-window-1002.png",
+      "Orca-Flashforge/build/colab-button_controls/screenshots/003-window-1003.png",
+      "Orca-Flashforge/build/colab-button_controls/screenshots/004-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/screenshots/005-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/screenshots/006-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/screenshots/007-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/screenshots/008-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/screenshots/009-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/screenshots/010-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/screenshots/011-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/screenshots/012-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/screenshots/013-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/screenshots/014-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/screenshots/015-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/screenshots/016-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/screenshots/017-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/screenshots/018-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/screenshots/019-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/screenshots/020-window-1001.png",
+      "Orca-Flashforge/build/colab-button_controls/source/src/libslic3r/Color.hpp",
+      "Orca-Flashforge/build/colab-button_controls/source/src/slic3r/GUI/BitmapCache.hpp",
+      "Orca-Flashforge/build/colab-button_controls/source/src/slic3r/GUI/Widgets/FFButton.cpp",
+      "Orca-Flashforge/build/colab-button_controls/source/src/slic3r/GUI/Widgets/FFButton.hpp",
+      "Orca-Flashforge/build/colab-button_controls/source/src/slic3r/GUI/Widgets/PopupWindow.hpp",
+      "Orca-Flashforge/build/colab-button_controls/source/src/slic3r/GUI/wxExtensions.hpp",
+      "Orca-Flashforge/build/colab-button_controls/test_button_controls",
+      "Orca-Flashforge/build/colab-button_controls/test_button_controls.compile.log",
+      "Orca-Flashforge/build/colab-button_controls/test_button_controls.d",
+      "Orca-Flashforge/build/colab-button_controls/test_button_controls.gcda",
+      "Orca-Flashforge/build/colab-button_controls/test_button_controls.gcno",
+      "Orca-Flashforge/build/colab-button_controls/test_button_controls.gcov.json.gz",
+      "Orca-Flashforge/build/colab-button_controls/test_button_controls.gcov.log",
+      "Orca-Flashforge/build/colab-button_controls/test_button_controls.o",
+      "Orca-Flashforge/src/libslic3r/Color.hpp",
+      "Orca-Flashforge/src/slic3r/GUI/BitmapCache.hpp",
+      "Orca-Flashforge/src/slic3r/GUI/Widgets/FFButton.cpp",
+      "Orca-Flashforge/src/slic3r/GUI/Widgets/FFButton.hpp",
+      "Orca-Flashforge/src/slic3r/GUI/Widgets/PopupWindow.hpp",
+      "Orca-Flashforge/src/slic3r/GUI/wxExtensions.hpp",
+      "Orca-Flashforge/tests/flashforge/button_controls/README.md",
+      "Orca-Flashforge/tests/flashforge/button_controls/controls.py",
+      "Orca-Flashforge/tests/flashforge/button_controls/fixture.hpp",
+      "Orca-Flashforge/tests/flashforge/button_controls/icons.cpp",
+      "Orca-Flashforge/tests/flashforge/button_controls/inventory.py",
+      "Orca-Flashforge/tests/flashforge/button_controls/prelude.hpp",
+      "Orca-Flashforge/tests/flashforge/button_controls/run.py",
+      "Orca-Flashforge/tests/flashforge/button_controls/source-obligations.json",
+      "Orca-Flashforge/tests/flashforge/button_controls/support.py",
+      "Orca-Flashforge/tests/flashforge/button_controls/test_button_controls.cpp",
+      "Orca-Flashforge/tests/flashforge/commands/build_support.py",
+      "Orca-Flashforge/tests/flashforge/multicom/run.py"
+    ],
+    "payload_count": 511,
+    "expanded_bytes": 29348072,
+    "compressed_member_bytes": 6441405,
+    "binding_occurrences": 974,
+    "missing_remote_reports": []
+  },
+  "previous_failed_attempt_retained": {
+    "review": {
+      "path": "/workspace/scratch/2643395b34b0/core-recovery/native-review-001/button-job003-failure-independent-review.json",
+      "bytes": 196168,
+      "sha256": "2e17b2cfe60a0bcc73aec5a8f15b062ff6dd88261e8d57d468377b13b680df04"
+    },
+    "archive_sha256": "ae1845473cd10e05be32c557a86c34b2794531935a381875aaeeedc0f9b6e3b7",
+    "status": "failed_unsupported_external_role_uncredited",
+    "failure_reinterpreted_as_pass": false
+  },
+  "save_receipt": {
+    "path": "/workspace/scratch/2643395b34b0/button-review/complete004-library-receipt.json",
+    "bytes": 1911,
+    "sha256": "6c305e1c5191d9c9b27d20b9580e449caaa90a127f63b2c6ad6b4e6cf26bde03"
+  },
+  "review_code": {
+    "path": "/workspace/scratch/2643395b34b0/core-recovery/native-review-001/review_button004.py",
+    "bytes": 30150,
+    "sha256": "e4d2fa64a572571d3fbcf5e931f98d2e37ff3bb722844e05f9d89209cae6d617"
+  },
+  "archive_helper": {
+    "path": "/workspace/scratch/2643395b34b0/core-recovery/native-review-001/review_archive.py",
+    "bytes": 16497,
+    "sha256": "01b680823bfd72dc0b7c972c6b45c1024810e26463513a89b8f82371938307dd"
+  },
+  "limitations": [
+    "Only the Linux text subset is complete: two icon scenarios and four controls remain unexecuted with all original body/branch obligations retained.",
+    "Source-span body matches remain candidates; exact-symbol observations and emitted-without-execution bodies remain distinct.",
+    "Original FFButton::updateState and FFPushButton::OnPaint remain uncovered. Missing source configurations, invalid-parent and unavailable graphics-context paths are not manufactured.",
+    "Constructed events exercise actual native dispatch and parent propagation, not physical hardware delivery. The fixture's icon boundary returns real wxBitmap objects, not application asset-loading coverage.",
+    "All 355 external SDK/tool identities are runtime-verified references; complete local SDK, system headers omitted by -MMD, font/theme and operating-system bytes are not retained or independently rehashed here.",
+    "Ordinary positive/control exit requirements are enforced by the exact captured runner and completed component status. Per-control run logs retain outputs but do not serialize a separate numeric exit field.",
+    "No native/compiler/parser/formal/remote execution occurred during this review. PNG checks read retained images without editing them."
+  ],
+  "native_execution_performed": false,
+  "cpp_compilation_or_parser_performed": false,
+  "remote_operations_performed": false,
+  "canonical_edits_performed": false,
+  "coverage_credit_granted_by_this_review": false,
+  "whole_custom_scope_coverage_claimed": false,
+  "eligible_for_rebase": false,
+  "original_independent_review": {
+    "path": "/workspace/scratch/2643395b34b0/core-recovery/native-review-001/button004-collected-review/review.json",
+    "bytes": 123360,
+    "sha256": "aec1531357be225e92c81639dd559acc23a81d6f8d24cd740c9fb16103a6840f"
+  },
+  "strict_single_run_validation": {
+    "receipt": {
+      "path": "/workspace/scratch/2643395b34b0/core-recovery/native-review-001/button004-acceptance/validate-run.json",
+      "bytes": 4796,
+      "sha256": "5af4bf0d2cc5fd34e6ab38aa41b5e082a887a940bb5ec4214491b2c79acda78c"
+    },
+    "assessor_sha256": "bb601d94390cba894ff66cd482a3dd6e528bd19d978f45916b88c713cbb8829a",
+    "metadata": {
+      "name": "button_controls",
+      "directory": "build/button-controls-colab-final",
+      "report_sha256": "07effff68de8ec0c45de9c274ab5ad624e7c8bdfcbb63c4bade545f19bb58ad8",
+      "raw_artifact_count": 492,
+      "raw_gcov_files": 2,
+      "cases": 10,
+      "assertions": 272,
+      "mutants_rejected": 29,
+      "current_fixture_changes": [],
+      "unresolved_fixture_bindings": [],
+      "platform": "linux",
+      "compiler_cohorts": [
+        {
+          "platform": "linux",
+          "gcc_version": "13.3.0",
+          "gcov_format": "1"
+        }
+      ],
+      "executed_binaries": [
+        {
+          "path": "test_button_controls",
+          "sha256": "02f6096192c05497360268fd48932d799e3acc2bcbcfcdeb1a326a892503bba6",
+          "recorded_path": "/content/orca-coverage-d54889e3485e4dc0a2322bc9347ff09e/Orca-Flashforge/build/colab-button_controls/test_button_controls"
+        }
+      ],
+      "status": "passed"
+    }
+  },
+  "relocation": {
+    "receipt": {
+      "path": "/workspace/scratch/2643395b34b0/core-recovery/native-review-001/button004-acceptance/relocation.json",
+      "bytes": 204865,
+      "sha256": "a936fb9ba83ac88a1d2465576f16ec1ab6cf186259d48ba2f30d7bd1ecf926a8"
+    },
+    "report": "build/button-controls-colab-final/results.json",
+    "report_sha256": "07effff68de8ec0c45de9c274ab5ad624e7c8bdfcbb63c4bade545f19bb58ad8",
+    "payloads": 511,
+    "expanded_bytes": 29348072,
+    "report_bytes_modified": false
+  },
+  "canonical_aggregate_modified": false
+}

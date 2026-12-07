@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "status": "passed_independent_source_review",
+  "reviewed_utc": "2026-12-06T21:12:51.949370+00:00",
+  "reviewer": "/root/core_recovery/core_environment",
+  "blockers": [],
+  "inputs": {
+    "Orca-Flashforge/tests/flashforge/colab/recover_core.py": {
+      "sha256": "ffd7982c252f88a0292b65afd2b3240d49cc3b671671a2909cfaba5fc50417d1",
+      "bytes": 43197
+    },
+    "core-recovery/interrupted-preflight-001/recover_core.py": {
+      "sha256": "845477d50d71390c4d919927f453ed9eb65431618e7884fd4ebb112233c58156",
+      "bytes": 42320
+    },
+    "core-recovery/frozen-bootstrap.py": {
+      "sha256": "634f49b78fbe21bc709580202882ace56317a77335425a21e7f84e4aab3f61cb",
+      "bytes": 35727
+    },
+    "core-recovery/recovery-preflight.json": {
+      "sha256": "5ea554b622c11dab589523a5e4fbdd8340b08d1643b09165df9de13e863e7758",
+      "bytes": 1335
+    },
+    "core-recovery/preflight_recovery.py": {
+      "sha256": "68ab30b73df76745c257315c25159fa50aed4fc22677be9186d003ea79adadc2",
+      "bytes": 19648
+    },
+    "core-recovery/core-recovery-preparation-manifest.json": {
+      "sha256": "851457fa561e5397c112aba5badad7dd9492f55df1d6beef407ea0019d5ac151",
+      "bytes": 7164
+    }
+  },
+  "delta": {
+    "changed_functions": [
+      "thin_members",
+      "cache_plan",
+      "environment_admission",
+      "replay_missing"
+    ],
+    "unchanged_functions": 16,
+    "added_imports": [
+      "io"
+    ],
+    "symbol_table_copy_removed": true,
+    "thin_archive_reads_use_archive_stream": true,
+    "sdk_linker_inputs_correctly_classified": true,
+    "replay_failure_audit_retains_attempt_before_execution": true,
+    "replay_failure_is_failed_compilation_and_reraised": true
+  },
+  "independently_executed_checks": {
+    "final_and_previous_source_hashes": true,
+    "exact_changed_function_census": true,
+    "frozen_continuation_ast_match": true,
+    "tail_statements": 14,
+    "tail_ast_sha256": "6784f16b0fe2359314c829547bb6d84739dec85868557c0aa7043e265be53ce2",
+    "original_matching_location": {
+      "node": "Try",
+      "field": "body",
+      "first_line": 507,
+      "last_line": 568
+    },
+    "preflight_receipt_and_source_identity_bindings": true,
+    "preparation_runner_identity": true
+  },
+  "author_preflight_reviewed_not_rerun": {
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "process_peak_resident_memory_kib": 45972,
+    "covers": [
+      "streamed_thin_table_bounds_and_malformed_archives",
+      "original_source_and_manifest_identity",
+      "path_escape_and_symlink_rejection",
+      "generated_command_identity",
+      "exact_package_versions_and_gcc_runtime_combo",
+      "cgal_header_identity_and_installation_modes",
+      "exact_six_inherited_test_repairs",
+      "missing_only_replay_and_no_compile_coverage_credit",
+      "failed_compile_or_missing_output_blocks_link",
+      "retained_cache_unchanged",
+      "strict_export_admission_and_repair_bindings"
+    ]
+  },
+  "launch_contract": {
+    "required_arguments": [
+      "--cache",
+      "--bundle",
+      "--turbo-binary",
+      "--runtime-session",
+      "--runtime-backend"
+    ],
+    "cache_sha256": "01b07790ab284c0f6497a3c1bf250985fc5a1c51c8f2c33c7c78b67d3d766751",
+    "cache_bytes": 413365950,
+    "overlay_sha256": "d13142308dd57ccbdde19ab1401d12bc0db235425348c5668755012a23612363",
+    "turbo_sha256": "09448f8b0733a90c5ce59971af2e44bff93d9854787af948b21705ed101dd9a5",
+    "work": "/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca",
+    "compiler_jobs": 1,
+    "components_optional": true,
+    "replacement_runtime_session_must_differ_from_cached_path_identity": true,
+    "upload_inputs_must_be_regular_files_outside_work": true,
+    "nonempty_existing_work_rejected": true,
+    "scope": "Runner argument and preparation-input contract only. Concrete official CLI session/backend selection and uploaded readback are performed by root, not by this review."
+  },
+  "cached_counter_isolation": {
+    "cache_admission_before_restore_and_replay": true,
+    "original_archive_and_object_bytes_bound": true,
+    "cached_source_units": 251,
+    "cached_static_objects": 229,
+    "retained_inherited_objects": 4,
+    "missing_inherited_objects": 18,
+    "missing_inherited_objects_have_no_old_notes": true,
+    "fresh_positive_profile_root": "build/colab-core/profiles",
+    "selected_positive_profile_root": "build/colab-core/selected-profiles",
+    "inherited_diagnostic_profile_root": "build/colab-full-core/inherited-uncredited-profiles",
+    "historical_profiles_not_selected_as_positive": true,
+    "cached_artifacts_rechecked_after_pipeline": true,
+    "compile_only_has_no_native_credit": true
+  },
+  "source_review_findings": [
+    "The streaming parser validates header extents and alignment padding, retains only the name table, and consumes unused symbol tables in bounded chunks.",
+    "Original source/object/note admissions and all16 other functions remain unchanged from the previously reviewed draft.",
+    "The revised replay audit records a pending outcome before a subprocess and writes failed_compilation before reraising failures.",
+    "Original failed reports remain historical; a new positive core report and new counters are required.",
+    "CGAL header identities remain exact while allowed installation-mode differences do not weaken content checks."
+  ],
+  "limits": [
+    "No native compilation, native test, formal proof or remote execution was performed by this review.",
+    "The13 author preflight checks were inspected and their receipt/source hashes verified; they were not rerun by this reviewer.",
+    "Pinned package availability and actual ABI admission remain runtime requirements.",
+    "Original SDK byte equality remains explicitly unestablished because the original SDK payload/hash census was not retained.",
+    "Concrete CLI allocation/session identity and remote input readback are outside this source-only review."
+  ],
+  "native_execution": false,
+  "formal_execution": false,
+  "remote_operations": false,
+  "production_source_modified": false,
+  "coverage_credit": false,
+  "whole_custom_scope_coverage_claimed": false
+}

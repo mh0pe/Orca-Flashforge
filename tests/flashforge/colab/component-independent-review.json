@@ -1,0 +1,114 @@
+{
+  "allocation_readiness_status_collection_and_stop_function_bodies_unchanged": true,
+  "bound_transport_test_count": 59,
+  "changed_cli_functions": [
+    "launcher",
+    "load_metadata",
+    "main",
+    "prepare"
+  ],
+  "component_execution": {
+    "complete_runner_invoked": true,
+    "default_core_disk_threshold_gib": 12,
+    "disk_threshold_gib": 4,
+    "gxx_and_gcov_required": true,
+    "package_review": "Static dependency audit supports the declared GCC, wx base/core, Boost thread/chrono and dl linkage. Actual installation/link/run acceptance remains the forthcoming remote execution.",
+    "packages": [
+      "build-essential",
+      "git",
+      "pkg-config",
+      "ca-certificates",
+      "python3-venv",
+      "libboost-thread-dev",
+      "libboost-chrono-dev",
+      "libwxgtk3.2-dev"
+    ],
+    "skip_mutations_flag_absent": true,
+    "step_failure_propagates": true
+  },
+  "coverage_credit": false,
+  "created_utc": "2026-12-05T06:46:00.651820+00:00",
+  "credentials_accessed": false,
+  "default_full_core_ast_identical_to_HEAD": true,
+  "device_data_source_readiness_receipt": {
+    "path": "checkpoints/device-data-independent-source-review.json",
+    "sha256": "695b39700e61c5d310c0580991cb35d6d440cde407e0c1161bbc706201d583aa"
+  },
+  "eligible_for_rebase": false,
+  "export_review": {
+    "allowed_external_roles": [
+      "cxx_driver",
+      "gcov_reader",
+      "compiler_backend",
+      "static_coverage_runtime",
+      "third_party_compile_dependency",
+      "loaded_shared_library"
+    ],
+    "byte_count_and_sha256_verified_on_runtime": true,
+    "classified_reference_records_retained_in_manifest": true,
+    "complete_sdk_preservation_claimed": false,
+    "exact_fields": [
+      "path",
+      "sha256",
+      "bytes",
+      "role",
+      "artifact_retained",
+      "coverage_credit"
+    ],
+    "existing_absolute_external_file_required": true,
+    "explicit_external_environment_schema_only": true,
+    "false_retention_and_coverage_flags_required": true,
+    "integrity_failures_mark_export_failed": true,
+    "job_artifact_reclassification_rejected": true,
+    "original_dependencies_sha256_maps_verified_and_retained": true,
+    "required_artifact_maps_retained": true,
+    "role_type_and_membership_checked": true,
+    "test_sha256_maps_verified_and_retained": true
+  },
+  "remaining_gate": "Fresh DeviceData Colab execution with complete mutations and verified collected evidence; this review supplies no execution coverage.",
+  "review_scope": "optional DeviceData Colab profile and explicit external-environment export classification",
+  "runtime_operations_performed": false,
+  "schema_version": 1,
+  "selector_guards": {
+    "allowed_component_names": [
+      "device_data"
+    ],
+    "default_execution_profile": "full_core",
+    "fresh_work_directory_required": true,
+    "isolated_profile": "component_only",
+    "mixed_component_and_core_or_formal_profiles_rejected_before_work_creation": true,
+    "production_git_pin_guard_retained": true,
+    "unknown_or_path_like_names_rejected": true
+  },
+  "source_files": {
+    "tests/flashforge/colab/bundle.py": {
+      "bytes": 3813,
+      "sha256": "927c94cc9150132586ed8169df97debb124a7b58cc4ec1009b56dc85a98bb98a"
+    },
+    "tests/flashforge/colab/cli.py": {
+      "bytes": 27970,
+      "sha256": "525edf7f81d7e2341d0053607b429421d68f33d73b99bfc46e4ea088d186a24f"
+    },
+    "tests/flashforge/colab/component-profile-review.json": {
+      "bytes": 1425,
+      "sha256": "78427c6608c994c02b89adb5f07f224f33cf1da057b7b7daa77031bc589dfac2"
+    },
+    "tests/flashforge/colab/component-profile-review.log": {
+      "bytes": 9272,
+      "sha256": "58a23b98ca1d8a0a530642e1700157579c61733ba48c256809fc23895634197a"
+    },
+    "tests/flashforge/colab/remote.py": {
+      "bytes": 40528,
+      "sha256": "e5d462f272d4b39dc9c15a36327356f1628e758b0ebc4f6148baa8906db00e72"
+    },
+    "tests/flashforge/colab/test_contracts.py": {
+      "bytes": 63180,
+      "sha256": "acf4affddbd924afc26adb4e0e370780a02a3726e425eb5fe0a8a4ccd9170858"
+    }
+  },
+  "source_test_or_report_files_modified": false,
+  "status": "reviewed_ready_for_component_launch",
+  "test_log_result_verified": true,
+  "transport_tests_rerun_by_reviewer": false,
+  "unchanged_default_pipeline_statements": 33
+}

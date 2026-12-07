@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "status": "scoped_source_review_passed_no_gui_blockers",
+  "reviewer": "colab_launch_review",
+  "scope": "Read-only GUI isolated selector, strict display roles, declared inherited repair contract and recorded transport checks",
+  "source_sha256": {
+    "tests/flashforge/colab/cli.py": "525edf7f81d7e2341d0053607b429421d68f33d73b99bfc46e4ea088d186a24f",
+    "tests/flashforge/colab/remote.py": "f7a0be8a717dde81189798c2c700d963c22fa6ba25727ec0ef9547ce6c3b8668",
+    "tests/flashforge/colab/bundle.py": "534f3837835e0ff52f0746875d45a06f28aef9db92e38f4ae5b2248fcbe4c225",
+    "tests/flashforge/colab/test_contracts.py": "73a931f2f82077e462f2865b4621cf66f2158d76f52cb858d1c2c34094251411",
+    "tests/flashforge/colab/README.md": "9bc6308d1156b24b7f1f80e45ef89ebe872f75a411437c4bf578dfdd7b93ab78",
+    "tests/test_utils.hpp": "4e8323bc7355dce85e1e79d12b9b809d3dd29cadef45678480f5f43f79df026d"
+  },
+  "transport_report": {
+    "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/colab-profile-review/gui-and-inherited-repair-tests.json",
+    "sha256": "235ae135e9783f4bcec0b2546bb8149ffc1b3a6b190415761d284cf60501632b"
+  },
+  "transport_log": {
+    "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/colab-profile-review/gui-and-inherited-repair-tests.log",
+    "sha256": "200ece59f93652dba582c38f8170806ab90245ce3defc23b779226592ae50317"
+  },
+  "recorded_test_result": {
+    "tests": 67,
+    "exit_code": 0,
+    "log_result": "OK",
+    "all_six_scoped_source_and_log_hashes_match": true,
+    "all_seven_original_record_source_hashes_match": false,
+    "tests_rerun_by_this_review": false
+  },
+  "out_of_scope_change": {
+    "path": "tests/flashforge/colab/resume_core.py",
+    "observation": "The test record binds an earlier resume_core.py identity. This file is neither imported nor referenced by test_contracts.py and is outside the requested GUI changes. The current resume_core.py is not approved by this review.",
+    "recorded_sha256": "341fd4cc5c8871fb1697d208203728861a364b25075208e8fc346dbd8ebdff51",
+    "current_sha256": "db8544ea6337c3b7fcdb9e3490c20e3aa8b8ca3926bc3a619ace70609ef3156c"
+  },
+  "default_core_else": {
+    "comparison_commit": "aeda5e3b3252fda7d2ee94b2898c28a19e10b37f",
+    "canonical_ast_unchanged": true,
+    "canonical_ast_sha256": "800eab3112b5bfeb377fd464ad6bf62ddaedb731aded84ff40814e08bcb37885",
+    "full_core_packages_unchanged": true
+  },
+  "device_data": {
+    "original_package_list_unchanged": true,
+    "command_and_failure_propagation_preserved": true,
+    "no_display_wrapper_added": true
+  },
+  "gui": {
+    "selector": "login_controls",
+    "fixed_name_allowlist": [
+      "device_data",
+      "login_controls"
+    ],
+    "whole_runner_prefix": [
+      "xvfb-run",
+      "-a",
+      "--server-args=-screen 0 1280x1024x24 -nolisten tcp"
+    ],
+    "runner": "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/login_controls/run.py",
+    "runner_sha256": "23aca75337ec76001fca1f7dd818c2620d4c35c2f9b404ebba08cc155d039451",
+    "build_directory_parameter": "build/colab-login_controls",
+    "cxx_and_gcov_explicit": true,
+    "mutation_skip_argument_absent": true,
+    "required_packages": [
+      "build-essential",
+      "ca-certificates",
+      "git",
+      "libboost-dev",
+      "libeigen3-dev",
+      "libwxgtk3.2-dev",
+      "pkg-config",
+      "python3-venv",
+      "xauth",
+      "xvfb"
+    ],
+    "all_display_tools_required_before_steps": true,
+    "native_failure_propagates": true,
+    "display_roles": [
+      "display_server",
+      "display_launcher",
+      "display_auth_tool"
+    ],
+    "exact_external_record_shape_hash_size_absolute_path_and_false_flags_preserved": true,
+    "internal_job_artifacts_cannot_be_reclassified": true,
+    "authentication_cookie_capture_found": false
+  },
+  "overlay": {
+    "new_contract": "tests_only_with_declared_inherited_test_repairs",
+    "exact_declared_repairs": [
+      "tests/libslic3r/test_indexed_triangle_set.cpp",
+      "tests/libslic3r/test_png_io.cpp",
+      "tests/libslic3r/test_voronoi.cpp",
+      "tests/test_utils.hpp"
+    ],
+    "legacy_three_repair_allowance_remains_narrow": true,
+    "bundle_creator_includes_all_four_repairs": true,
+    "test_utils_change_matches_original_ObjInfo_and_message_signature": true,
+    "production_and_other_inherited_paths_remain_rejected": true,
+    "note": "The validator constrains allowed repair paths; the creator includes all four. Contract tests intentionally also exercise small subset payloads."
+  },
+  "constraints": {
+    "code_or_fixture_changes": false,
+    "native_compilation": false,
+    "native_execution": false,
+    "remote_execution": false,
+    "credential_access": false,
+    "whole_source_coverage_claimed": false
+  },
+  "gui_profile_blockers": []
+}

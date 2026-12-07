@@ -1,0 +1,530 @@
+{
+  "schema_version": 1,
+  "status": "reviewed_with_corrections_verified",
+  "checked_at_utc": "2026-12-05T01:55:11.304662+00:00",
+  "scope": "Read-only compatibility review of the installed official CLI, its actual parser and local source. The sole written file is this report. No runtime or application coverage is credited.",
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "installed_cli": {
+    "distribution": "google-colab-cli",
+    "version": "0.8.0",
+    "executable": "/workspace/scratch/2643395b34b0/colab-cli-env/bin/colab",
+    "executable_sha256": "6ed4d5a7ddaf4c7fd5fba83168880c3e3236dd8f91efbbff4205ec0b9811f98a",
+    "module_root": "/workspace/scratch/2643395b34b0/colab-cli-env/lib/python3.12/site-packages/colab_cli",
+    "modules": {
+      "cli.py": {
+        "installed_sha256": "c9aaa8ce7d143cb03be2481e1d9c0092ab622d51627edf9d7ed5cb9db4385fad",
+        "checkout_sha256": "fa2b437528813e8487cf1631b2fa6bba740b30881cacb0f682a129a14490b048",
+        "identical": false
+      },
+      "common.py": {
+        "installed_sha256": "f42f499d2136e1b9a11bbcd1d3bf0aab69c9df9f37532ee33c59a203f4668acc",
+        "checkout_sha256": "6baa3b80d7399063ce3264232ad4b3d7890f2a072f33a57ec62b89ef4908d475",
+        "identical": false
+      },
+      "commands/session.py": {
+        "installed_sha256": "1232ea39c888cae1c00a599b3e36bc8eda1afd0260b0a036bcd8073fa8b5cc0b",
+        "checkout_sha256": "9e02c94c1681c336d200f509ccdda88740928e2787d9e15f6b7d35866ffe19a2",
+        "identical": false
+      },
+      "commands/execution.py": {
+        "installed_sha256": "1ecda352fb3a59f3a320fc28d4822c3c48bfe8423aa020d2c72382f7e4ebce20",
+        "checkout_sha256": "6456a99926c0617e7970ea36e36cedc57176f62196462666177da16c52f9fefa",
+        "identical": false
+      },
+      "commands/files.py": {
+        "installed_sha256": "ccd335e94e0c3345428e1ed50568e414f2b585564bdf2e59c5ded5d94f74ea8a",
+        "checkout_sha256": "ccd335e94e0c3345428e1ed50568e414f2b585564bdf2e59c5ded5d94f74ea8a",
+        "identical": true
+      },
+      "contents.py": {
+        "installed_sha256": "a28315a765d99df5f352108db34abc654bc6da2fe9ef3f8b530c6289b55bbde4",
+        "checkout_sha256": "fd18b5d061cc45726632226c5283ded02ee393068f27abe8cbb9ed4d1e2fc3fe",
+        "identical": false
+      },
+      "runtime.py": {
+        "installed_sha256": "33e3daf0e2ccef3cfa94a1283e631f7da45b4310e91dc55de82e4b3cc9f005d0",
+        "checkout_sha256": "33e3daf0e2ccef3cfa94a1283e631f7da45b4310e91dc55de82e4b3cc9f005d0",
+        "identical": true
+      },
+      "state.py": {
+        "installed_sha256": "4618f42cd86f54cbbb62d9f064d27ed303a49394b47d2d772b3f27c3978b37bf",
+        "checkout_sha256": "6b0260c55329dfe43029162e46168d1bf9b78419f0996458a3530e53050e6fd5",
+        "identical": false
+      }
+    }
+  },
+  "source_checkout": {
+    "path": "/workspace/scratch/2643395b34b0/colab-cli-source",
+    "commit": "e8c602a92302388b72ee2af14549ece191826757",
+    "matches_installed_package": false,
+    "authority_for_execution_semantics": "Installed package code takes precedence over newer checkout behavior."
+  },
+  "parser_validation": {
+    "method": "Actual installed Typer/Click command objects and make_context. Global and subcommand callbacks were never invoked. No mocked CLI transport or session fixtures were used.",
+    "checks": [
+      {
+        "argv": [
+          "--auth=oauth2",
+          "--config",
+          "/tmp/colab-check/cli-state/sessions.json",
+          "new",
+          "-s",
+          "orca-coverage-11111111111111111111111111111111"
+        ],
+        "command": "new",
+        "auth": "oauth2",
+        "parsed_subcommand_parameters": {
+          "session": "orca-coverage-11111111111111111111111111111111",
+          "tpu": null,
+          "gpu": null,
+          "high_mem": false
+        },
+        "status": "parsed_without_invocation"
+      },
+      {
+        "argv": [
+          "--auth=oauth2",
+          "--config",
+          "/tmp/colab-check/cli-state/sessions.json",
+          "upload",
+          "-s",
+          "orca-coverage-11111111111111111111111111111111",
+          "/tmp/coverage-input.zip",
+          "/content/orca-coverage-11111111111111111111111111111111-input.zip"
+        ],
+        "command": "upload",
+        "auth": "oauth2",
+        "parsed_subcommand_parameters": {
+          "session": "orca-coverage-11111111111111111111111111111111",
+          "local_path": "/tmp/coverage-input.zip",
+          "remote_path": "/content/orca-coverage-11111111111111111111111111111111-input.zip"
+        },
+        "status": "parsed_without_invocation"
+      },
+      {
+        "argv": [
+          "--auth=oauth2",
+          "--config",
+          "/tmp/colab-check/cli-state/sessions.json",
+          "exec",
+          "-s",
+          "orca-coverage-11111111111111111111111111111111",
+          "--timeout",
+          "0",
+          "-f",
+          "/tmp/start.py"
+        ],
+        "command": "exec",
+        "auth": "oauth2",
+        "parsed_subcommand_parameters": {
+          "session": "orca-coverage-11111111111111111111111111111111",
+          "timeout": 0.0,
+          "file": "/tmp/start.py",
+          "output_image": null,
+          "env": []
+        },
+        "status": "parsed_without_invocation"
+      },
+      {
+        "argv": [
+          "--auth=oauth2",
+          "--config",
+          "/tmp/colab-check/cli-state/sessions.json",
+          "status",
+          "-s",
+          "orca-coverage-11111111111111111111111111111111"
+        ],
+        "command": "status",
+        "auth": "oauth2",
+        "parsed_subcommand_parameters": {
+          "session": "orca-coverage-11111111111111111111111111111111"
+        },
+        "status": "parsed_without_invocation"
+      },
+      {
+        "argv": [
+          "--auth=oauth2",
+          "--config",
+          "/tmp/colab-check/cli-state/sessions.json",
+          "download",
+          "-s",
+          "orca-coverage-11111111111111111111111111111111",
+          "/content/orca-coverage-11111111111111111111111111111111/coverage-evidence.zip",
+          "/tmp/result.zip"
+        ],
+        "command": "download",
+        "auth": "oauth2",
+        "parsed_subcommand_parameters": {
+          "session": "orca-coverage-11111111111111111111111111111111",
+          "remote_path": "/content/orca-coverage-11111111111111111111111111111111/coverage-evidence.zip",
+          "local_path": "/tmp/result.zip"
+        },
+        "status": "parsed_without_invocation"
+      },
+      {
+        "argv": [
+          "--auth=oauth2",
+          "--config",
+          "/tmp/colab-check/cli-state/sessions.json",
+          "stop",
+          "-s",
+          "orca-coverage-11111111111111111111111111111111"
+        ],
+        "command": "stop",
+        "auth": "oauth2",
+        "parsed_subcommand_parameters": {
+          "session": "orca-coverage-11111111111111111111111111111111"
+        },
+        "status": "parsed_without_invocation"
+      },
+      {
+        "argv": [
+          "--auth=adc",
+          "--config",
+          "/tmp/colab-check/cli-state/sessions.json",
+          "new",
+          "-s",
+          "orca-coverage-11111111111111111111111111111111"
+        ],
+        "command": "new",
+        "auth": "adc",
+        "parsed_subcommand_parameters": {
+          "session": "orca-coverage-11111111111111111111111111111111",
+          "tpu": null,
+          "gpu": null,
+          "high_mem": false
+        },
+        "status": "parsed_without_invocation"
+      },
+      {
+        "argv": [
+          "--auth=adc",
+          "--config",
+          "/tmp/colab-check/cli-state/sessions.json",
+          "upload",
+          "-s",
+          "orca-coverage-11111111111111111111111111111111",
+          "/tmp/coverage-input.zip",
+          "/content/orca-coverage-11111111111111111111111111111111-input.zip"
+        ],
+        "command": "upload",
+        "auth": "adc",
+        "parsed_subcommand_parameters": {
+          "session": "orca-coverage-11111111111111111111111111111111",
+          "local_path": "/tmp/coverage-input.zip",
+          "remote_path": "/content/orca-coverage-11111111111111111111111111111111-input.zip"
+        },
+        "status": "parsed_without_invocation"
+      },
+      {
+        "argv": [
+          "--auth=adc",
+          "--config",
+          "/tmp/colab-check/cli-state/sessions.json",
+          "exec",
+          "-s",
+          "orca-coverage-11111111111111111111111111111111",
+          "--timeout",
+          "0",
+          "-f",
+          "/tmp/start.py"
+        ],
+        "command": "exec",
+        "auth": "adc",
+        "parsed_subcommand_parameters": {
+          "session": "orca-coverage-11111111111111111111111111111111",
+          "timeout": 0.0,
+          "file": "/tmp/start.py",
+          "output_image": null,
+          "env": []
+        },
+        "status": "parsed_without_invocation"
+      },
+      {
+        "argv": [
+          "--auth=adc",
+          "--config",
+          "/tmp/colab-check/cli-state/sessions.json",
+          "status",
+          "-s",
+          "orca-coverage-11111111111111111111111111111111"
+        ],
+        "command": "status",
+        "auth": "adc",
+        "parsed_subcommand_parameters": {
+          "session": "orca-coverage-11111111111111111111111111111111"
+        },
+        "status": "parsed_without_invocation"
+      },
+      {
+        "argv": [
+          "--auth=adc",
+          "--config",
+          "/tmp/colab-check/cli-state/sessions.json",
+          "download",
+          "-s",
+          "orca-coverage-11111111111111111111111111111111",
+          "/content/orca-coverage-11111111111111111111111111111111/coverage-evidence.zip",
+          "/tmp/result.zip"
+        ],
+        "command": "download",
+        "auth": "adc",
+        "parsed_subcommand_parameters": {
+          "session": "orca-coverage-11111111111111111111111111111111",
+          "remote_path": "/content/orca-coverage-11111111111111111111111111111111/coverage-evidence.zip",
+          "local_path": "/tmp/result.zip"
+        },
+        "status": "parsed_without_invocation"
+      },
+      {
+        "argv": [
+          "--auth=adc",
+          "--config",
+          "/tmp/colab-check/cli-state/sessions.json",
+          "stop",
+          "-s",
+          "orca-coverage-11111111111111111111111111111111"
+        ],
+        "command": "stop",
+        "auth": "adc",
+        "parsed_subcommand_parameters": {
+          "session": "orca-coverage-11111111111111111111111111111111"
+        },
+        "status": "parsed_without_invocation"
+      }
+    ],
+    "checks_passed": 12
+  },
+  "informational_cli_invocations": [
+    "colab --help",
+    "colab version",
+    "colab new --help",
+    "colab upload --help",
+    "colab exec --help",
+    "colab status --help",
+    "colab download --help",
+    "colab stop --help"
+  ],
+  "findings": [
+    {
+      "id": "exec-error-exit",
+      "status": "corrected",
+      "installed_behavior": "CLI 0.8.0 renders kernel error outputs but does not turn them into a nonzero CLI exit. The newer checkout does.",
+      "correction": "start downloads the saved launch record after exec returns, verifies work identity, finished status, a true integer bootstrap exit code of zero and absence of an error. It records the raw CLI exit separately and retains the owned session for collection on failure."
+    },
+    {
+      "id": "pressure-gcov-version",
+      "status": "corrected",
+      "observed_behavior": "core/debug_pressure.py defaults to gcov-14 while the remote bootstrap selects the actual g++ and gcov on the runtime.",
+      "correction": "core-pressure-control now receives --gcov with the detected gcov path."
+    },
+    {
+      "id": "file-transfer-timeout",
+      "status": "corrected",
+      "installed_behavior": "Installed ContentsClient._request passes no timeout to requests.request. The newer source checkout timeout is not present in the installed package.",
+      "correction": "The wrapper bounds every non-exec CLI process to 1800 seconds. Foreground exec remains unbounded at that layer and remote build steps retain their own deadlines."
+    },
+    {
+      "id": "missing-session-exit",
+      "status": "documented_semantic_limit",
+      "installed_behavior": "Installed status and stop return zero when the requested named session is missing.",
+      "handling": "Status is informational. Job success is established from validated saved launch and export records. Stop success remains CLI acknowledgement and cannot recover a lost local endpoint mapping."
+    },
+    {
+      "id": "helper-overlay",
+      "status": "verified",
+      "observed_behavior": "All direct bootstrap helper files and all fourteen optional component runners exist and are included in the inspected prepared overlay, including full-build/install_cgal_headers.py.",
+      "correction": "No additional helper-path correction required by this review."
+    }
+  ],
+  "corrected_current_files_sha256": {
+    "tests/flashforge/colab/cli.py": "f40980186026dd847d8c8f3f1819f7e7aa81b7608ac0e83db38be042cde81a1a",
+    "tests/flashforge/colab/remote.py": "8ffb411f291f431294b8c5938c3d597a608fd99abaa330f8fb993602ad8f0507",
+    "tests/flashforge/colab/bundle.py": "927c94cc9150132586ed8169df97debb124a7b58cc4ec1009b56dc85a98bb98a",
+    "tests/flashforge/colab/test_contracts.py": "c96d1b679fa5006e220ef61ca46bf2b5af479ce2f1d31905fe0ea93a45073ee1"
+  },
+  "transport_contract_evidence": {
+    "path": "tests/flashforge/colab/review-summary.json",
+    "sha256": "f9c799b4ccfb87d0b15718351a85c708e89e143b8649eb743a626c511964c7d4",
+    "tests_executed": 28,
+    "raw_log_sha256": "5d2eacda0045b80c3d8070a592dd13aa9d0bc7942e26b08e1582855e083cd509",
+    "validation": "Existing passing record, log and current file hashes independently checked. Its synthetic transport checks are distinct from this installed-parser review."
+  },
+  "overlay_check": {
+    "path": "build/colab-job/coverage-input.zip",
+    "sha256": "7003135d24a86e2b1444d6d2dd0943c3b92fdaaf8cee94e84f2bab940e8d4620",
+    "files": 140,
+    "helpers": {
+      "tests/flashforge/commands/run.py": {
+        "local_file_exists": true,
+        "included_in_prepared_bundle": true,
+        "current_sha256": "503925a85b4331f2cd64ba35e0069acfe2fc1f4cd636c8fda6857a608ce85fd4",
+        "prepared_sha256": "503925a85b4331f2cd64ba35e0069acfe2fc1f4cd636c8fda6857a608ce85fd4"
+      },
+      "tests/flashforge/communication_helper/run.py": {
+        "local_file_exists": true,
+        "included_in_prepared_bundle": true,
+        "current_sha256": "4aafd66354dbcb890bdf2a3241daae5f2680a08fa3414ea15a73fceea9d20fe8",
+        "prepared_sha256": "4aafd66354dbcb890bdf2a3241daae5f2680a08fa3414ea15a73fceea9d20fe8"
+      },
+      "tests/flashforge/connection/run.py": {
+        "local_file_exists": true,
+        "included_in_prepared_bundle": true,
+        "current_sha256": "bbe1a9e83f1202e628fa1c588886824e64249e032abdd69313bbc997fa8a9811",
+        "prepared_sha256": "bbe1a9e83f1202e628fa1c588886824e64249e032abdd69313bbc997fa8a9811"
+      },
+      "tests/flashforge/conversion/formal.py": {
+        "local_file_exists": true,
+        "included_in_prepared_bundle": true,
+        "current_sha256": "f9cfdc91ed5916c9b70872c85a1fdd7bf28cef9b680b8e74f0b3c4ab15761bde",
+        "prepared_sha256": "f9cfdc91ed5916c9b70872c85a1fdd7bf28cef9b680b8e74f0b3c4ab15761bde"
+      },
+      "tests/flashforge/conversion/run.py": {
+        "local_file_exists": true,
+        "included_in_prepared_bundle": true,
+        "current_sha256": "72effb23cd1d888a3cea26193dfbd8d9c5915c47cc75007cc65d7c8763ed5c7b",
+        "prepared_sha256": "72effb23cd1d888a3cea26193dfbd8d9c5915c47cc75007cc65d7c8763ed5c7b"
+      },
+      "tests/flashforge/core/contracts/run.py": {
+        "local_file_exists": true,
+        "included_in_prepared_bundle": true,
+        "current_sha256": "9ba20918a697e6b6f9a1730515a53d4a285043d26fcfb614499af955a6ed6529",
+        "prepared_sha256": "21dd8e5acc30ddbc6baa320509336801f0676dd22c46f41c44e174e24f80bc61"
+      },
+      "tests/flashforge/core/debug_pressure.py": {
+        "local_file_exists": true,
+        "included_in_prepared_bundle": true,
+        "current_sha256": "0e60414f672b4b3a75a4562ec5535962c42b4c038cd6a6f37049f7c685be35f4",
+        "prepared_sha256": "0e60414f672b4b3a75a4562ec5535962c42b4c038cd6a6f37049f7c685be35f4"
+      },
+      "tests/flashforge/core/negative_controls.py": {
+        "local_file_exists": true,
+        "included_in_prepared_bundle": true,
+        "current_sha256": "ffb31b6900bec20d6abbd3e47fa66681dfd453ba1aac5c34864c55f1fc73c104",
+        "prepared_sha256": "70eb45d7ec5280e760d94792d4d4a1ed7a39a4b6ebeaf405d844951e4d185356"
+      },
+      "tests/flashforge/core/run.py": {
+        "local_file_exists": true,
+        "included_in_prepared_bundle": true,
+        "current_sha256": "7ce0f31a740a57fd2983d8118e4aa658691c8f456d2ca748774be4c69169e626",
+        "prepared_sha256": "b39878f6a05a42c427e0edee147faccf7dd32cf9251b09377668c8c372657d96"
+      },
+      "tests/flashforge/download_tool/run.py": {
+        "local_file_exists": true,
+        "included_in_prepared_bundle": true,
+        "current_sha256": "03bb410119babd29d45a270c9919a8fac4c8f0cd17d77af44adb841cee5fab8a",
+        "prepared_sha256": "03bb410119babd29d45a270c9919a8fac4c8f0cd17d77af44adb841cee5fab8a"
+      },
+      "tests/flashforge/full-build/install_cgal_headers.py": {
+        "local_file_exists": true,
+        "included_in_prepared_bundle": true,
+        "current_sha256": "d93e95c46cbbccacde679c9e7e4eeb667b93ca5ee9b9d41bd96112bc720cb4fa",
+        "prepared_sha256": "d93e95c46cbbccacde679c9e7e4eeb667b93ca5ee9b9d41bd96112bc720cb4fa"
+      },
+      "tests/flashforge/full-build/probe.py": {
+        "local_file_exists": true,
+        "included_in_prepared_bundle": true,
+        "current_sha256": "d2e41688828b5438e9afbcf7e33f4f4778d0a7878914acdcbc6d5a4403c2cb6a",
+        "prepared_sha256": "42e0cc9512a3c0f8334f7b54ba23904333c551900cb60cdac06894936170522f"
+      },
+      "tests/flashforge/localization/run.py": {
+        "local_file_exists": true,
+        "included_in_prepared_bundle": true,
+        "current_sha256": "1df0bd38ff7724f709bba4d6df2e88bb0710d8331f993832d4e824ad031dbede",
+        "prepared_sha256": "1df0bd38ff7724f709bba4d6df2e88bb0710d8331f993832d4e824ad031dbede"
+      },
+      "tests/flashforge/multicom/run.py": {
+        "local_file_exists": true,
+        "included_in_prepared_bundle": true,
+        "current_sha256": "6b1bf75947d3b530ebfa786996b5b3e94873125ad9166a624913dcb2af143c41",
+        "prepared_sha256": "6b1bf75947d3b530ebfa786996b5b3e94873125ad9166a624913dcb2af143c41"
+      },
+      "tests/flashforge/multicom/run_suite.py": {
+        "local_file_exists": true,
+        "included_in_prepared_bundle": true,
+        "current_sha256": "6ae02f456d2140372f35cdd5c4d955c0c911d5eb44f8df24674aef97b2c84924",
+        "prepared_sha256": "6ae02f456d2140372f35cdd5c4d955c0c911d5eb44f8df24674aef97b2c84924"
+      },
+      "tests/flashforge/nanosvg/run.py": {
+        "local_file_exists": true,
+        "included_in_prepared_bundle": true,
+        "current_sha256": "b2794f0e164e0f8f6e9f1599db8d6aff38a31456e0d72c78c32eb620a0b92623",
+        "prepared_sha256": "b2794f0e164e0f8f6e9f1599db8d6aff38a31456e0d72c78c32eb620a0b92623"
+      },
+      "tests/flashforge/native/run.py": {
+        "local_file_exists": true,
+        "included_in_prepared_bundle": true,
+        "current_sha256": "1016b612a8e8df9fa91f18e838f387cd97307a41c9145fd46ac1559ad7f5ea11",
+        "prepared_sha256": "1016b612a8e8df9fa91f18e838f387cd97307a41c9145fd46ac1559ad7f5ea11"
+      },
+      "tests/flashforge/native_support.py": {
+        "local_file_exists": true,
+        "included_in_prepared_bundle": true,
+        "current_sha256": "3dc2672eac4bc29fae0ea8d97767ba20a0052c2e59842a1a69cbee0f5ced0e33",
+        "prepared_sha256": "3dc2672eac4bc29fae0ea8d97767ba20a0052c2e59842a1a69cbee0f5ced0e33"
+      },
+      "tests/flashforge/network/run.py": {
+        "local_file_exists": true,
+        "included_in_prepared_bundle": true,
+        "current_sha256": "1288e1b95c982bc73f080cfb1f67046f3b1ba9dc02dd10d70d033534f5a887d0",
+        "prepared_sha256": "1288e1b95c982bc73f080cfb1f67046f3b1ba9dc02dd10d70d033534f5a887d0"
+      },
+      "tests/flashforge/protocol/run.py": {
+        "local_file_exists": true,
+        "included_in_prepared_bundle": true,
+        "current_sha256": "b1e61934f994a96407807859939a360b6b2ccad1bc4220a4b0ce94af79a6aa85",
+        "prepared_sha256": "b1e61934f994a96407807859939a360b6b2ccad1bc4220a4b0ce94af79a6aa85"
+      },
+      "tests/flashforge/token_manager/run.py": {
+        "local_file_exists": true,
+        "included_in_prepared_bundle": true,
+        "current_sha256": "c1f4ec05ef3a8fb716b6a49f24a0c0af59d6ac6dbc3c44ecc0409e63a363065e",
+        "prepared_sha256": "c1f4ec05ef3a8fb716b6a49f24a0c0af59d6ac6dbc3c44ecc0409e63a363065e"
+      },
+      "tests/flashforge/translation_conversion/run.py": {
+        "local_file_exists": true,
+        "included_in_prepared_bundle": true,
+        "current_sha256": "2b0c7b05ba6d468f2013b21629502b17f07ecdb2da0027e2675d3d5b4600c73a",
+        "prepared_sha256": "2b0c7b05ba6d468f2013b21629502b17f07ecdb2da0027e2675d3d5b4600c73a"
+      },
+      "tests/flashforge/wan_connection/run.py": {
+        "local_file_exists": true,
+        "included_in_prepared_bundle": true,
+        "current_sha256": "eb5c3b284511126dc89f1482134567674f51c1e4b952217f6db157ba825e2973",
+        "prepared_sha256": "eb5c3b284511126dc89f1482134567674f51c1e4b952217f6db157ba825e2973"
+      },
+      "tests/flashforge/wan_workers/run.py": {
+        "local_file_exists": true,
+        "included_in_prepared_bundle": true,
+        "current_sha256": "d660d47671b624a847d3814e5d286f30da8d9d801cf3c7f0e161a2f626e830f7",
+        "prepared_sha256": "d660d47671b624a847d3814e5d286f30da8d9d801cf3c7f0e161a2f626e830f7"
+      }
+    },
+    "prepared_driver_sha256": {
+      "tests/flashforge/colab/cli.py": "74376eb24e3172bde5d6445a9408c0fab5fffa1e03eec290eb96d8939d120112",
+      "tests/flashforge/colab/remote.py": "d06cec28f42f669bce373d0efc8b0e594a556cd02385dc11d38058cd4b646023",
+      "tests/flashforge/colab/bundle.py": "8eaedd7282403d9e1af83359de952d1dcfde35f9f6d64063c6556ad162d9a834",
+      "tests/flashforge/colab/test_contracts.py": "8cfa39eaadc7ff37a71c2c9d87e8f03b1108d397e4afcfc060d9edef7d9c3729"
+    },
+    "current_driver_matches_prepared": {
+      "tests/flashforge/colab/cli.py": false,
+      "tests/flashforge/colab/remote.py": false,
+      "tests/flashforge/colab/bundle.py": false,
+      "tests/flashforge/colab/test_contracts.py": false
+    },
+    "scope": "The inspected prepared bundle predates these review corrections. Prepare a fresh bundle before running the corrected driver."
+  },
+  "runtime_gates": [
+    "Actual remote architecture, Python, operating system and libc are recorded before building.",
+    "The uploaded pinned TurboLean executable must pass an actual remote --version probe. No remote binary compatibility was exercised here.",
+    "Colab entitlement, allocation, package availability, networking and long-running build success remain unexecuted."
+  ],
+  "colab_authentication_performed": false,
+  "colab_runtime_created": false,
+  "remote_upload_performed": false,
+  "remote_code_executed": false,
+  "remote_download_performed": false,
+  "remote_stop_performed": false,
+  "custom_cpp_coverage_claimed": false,
+  "eligible_for_rebase": false
+}

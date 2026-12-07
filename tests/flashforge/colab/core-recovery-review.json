@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "status": "preflight_passed_pending_final_independent_source_review",
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "runner": "tests/flashforge/colab/recover_core.py",
+  "runner_sha256": "ffd7982c252f88a0292b65afd2b3240d49cc3b671671a2909cfaba5fc50417d1",
+  "preflight": {
+    "path": "core-recovery/preflight_recovery.py",
+    "sha256": "68ab30b73df76745c257315c25159fa50aed4fc22677be9186d003ea79adadc2",
+    "receipt": "core-recovery/recovery-preflight.json",
+    "receipt_sha256": "5ea554b622c11dab589523a5e4fbdd8340b08d1643b09165df9de13e863e7758",
+    "tests_run": 13,
+    "failures": 0,
+    "errors": 0,
+    "process_peak_resident_memory_kib": 45972,
+    "native_execution_credit": false
+  },
+  "validated_saved_cache": {
+    "payloads": 863,
+    "report_artifact_bindings": 207,
+    "thin_archives": 12,
+    "static_archive_objects": 229,
+    "main_archive_objects": 191,
+    "cgal_archive_objects": 5,
+    "retained_inherited_objects": 4,
+    "missing_inherited_objects": 18,
+    "production_and_inherited_source_units": 251,
+    "original_continuation_ast_statements_unchanged": 14,
+    "original_main_archive_manifest_regenerates_byte_identically": true
+  },
+  "independent_review": {
+    "reviewed_prior_draft_sha256": "845477d50d71390c4d919927f453ed9eb65431618e7884fd4ebb112233c58156",
+    "prior_source_review_conclusion": "No blocking correctness defect; reviewer completed source and archive inspection before executor outage.",
+    "prior_independent_receipt_written": false,
+    "final_source_review_status": "pending_root_review",
+    "fixed_delta": [
+      "Stream GNU thin archive symbol tables in at most 1 MiB chunks instead of copying the unused 93 MB symbol table.",
+      "Classify shared libraries, compiler linker scripts and libgcov.a as linker_input.",
+      "Persist failed_compilation for failed or interrupted inherited replay, including the attempted original command."
+    ],
+    "review_against": "core-recovery/interrupted-preflight-001/recover_core.py"
+  },
+  "interrupted_attempt": {
+    "receipt": "core-recovery/interrupted-preflight-001/attempt.json",
+    "receipt_sha256": "2663f115bdf07582f94df9813ab6367eada2c14dc74735fb988ad46d6907266b",
+    "observed_exit_code": 137,
+    "completed_test_count": null,
+    "cause": "Not established; shared executor subsequently went offline.",
+    "native_execution_credit": false
+  },
+  "required_inputs": [
+    {
+      "role": "saved_failed_core_cache",
+      "filename": "Orca-Flashforge-Colab-core-resume-001.zip",
+      "bytes": 413365950,
+      "sha256": "01b07790ab284c0f6497a3c1bf250985fc5a1c51c8f2c33c7c78b67d3d766751",
+      "library_file_id": "libfile_fde3_f-5a5e61698cb88191a7125ec50db1b15e_c44702440d7481919f3597ef8fe106b6",
+      "library_version": 0,
+      "included_in_preparation_archive": false
+    },
+    {
+      "role": "original_test_overlay",
+      "filename": "coverage-input.zip",
+      "bytes": 1077940,
+      "sha256": "d13142308dd57ccbdde19ab1401d12bc0db235425348c5668755012a23612363",
+      "included_in_preparation_archive": false
+    },
+    {
+      "role": "pinned_turbolean_executable",
+      "filename": "turbo-lean",
+      "bytes": 22880616,
+      "sha256": "09448f8b0733a90c5ce59971af2e44bff93d9854787af948b21705ed101dd9a5",
+      "source_commit": "cf2b536909b0c2ef1ee006dcea66e55e3e287d3a",
+      "included_in_preparation_archive": false
+    }
+  ],
+  "remote_plan": {
+    "work_root": "/content/orca-coverage-0119b11a507b4650a06d84f0e5f947ca",
+    "work_tree_must_be_fresh": true,
+    "runtime_identity": "Replacement official CLI session and backend must be supplied separately; runtime hostname and boot ID are recorded.",
+    "jobs": 1,
+    "default_scope": "core only; optional --components reexecutes smaller suites",
+    "ordered_steps": [
+      "Validate exact input archive, overlay and TurboLean identities.",
+      "Validate all payloads, all thin archive members, original commands and coverage-note format.",
+      "Reconstruct original package versions, original Git source and exact approved test-only repairs.",
+      "Reinstall and verify all 3424 pinned CGAL headers; admit GCC/gcov13.3 and required ABI package identities.",
+      "Restore original cached objects, notes, generated headers and retained build metadata at the original absolute paths.",
+      "Replay only the18 missing inherited test compilation commands; require complete inherited link inputs.",
+      "Run original headless support, original link and only failure-supported system-module adaptation.",
+      "Execute original40 core cases, negative controls, pressure assertion control and TurboLean native/model contracts.",
+      "Recheck admitted cached build artifacts and export new results with explicit original cache reference."
+    ],
+    "allocation_authentication_launch_and_stop": "Performed separately by root using the official Colab CLI; no such operation has occurred in this preparation."
+  },
+  "limitations": [
+    "Original compiler and complete system SDK bytes were not retained; matching versions do not establish original SDK byte equality.",
+    "Exact apt versions may no longer be available. The runner fails before cache reuse if reconstruction cannot satisfy admission.",
+    "Top-level CMake graph is absent. Missing inherited objects are compiled with the preserved generated commands instead of rerunning cmake --build.",
+    "The preparation archive contains source and review evidence; the original runtime inputs are referenced by exact identities and are not embedded.",
+    "This preparation does not establish native coverage, formal coverage or eligibility for rebase."
+  ],
+  "native_compilation": false,
+  "native_test_execution": false,
+  "formal_execution": false,
+  "remote_operations": false,
+  "coverage_credit": false,
+  "whole_custom_scope_coverage_claimed": false,
+  "eligible_for_rebase": false
+}

@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+.lake/
+!colab/review.log
+!full-build/install_cgal_headers.py

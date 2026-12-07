@@ -1,0 +1,3107 @@
+{
+  "schema_version": 2,
+  "status": "passed",
+  "suite": "commands",
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "platform": "linux",
+  "coverage_mode": "gcov",
+  "reconstructed_after_host_reset": true,
+  "complete_application_instrumentation": false,
+  "eligible_for_rebase": false,
+  "scope_notes": [
+    "Original command bodies are compiled through the driver; network, manager and WAN boundaries are typed uninstrumented doubles.",
+    "Original utility, event, wait and thread-pool support is linked unchanged and uninstrumented.",
+    "Reconstructed tests do not inherit historical execution counts. Raw branches and missing source inventory remain visible."
+  ],
+  "source_exclusions": [],
+  "branch_exclusions": [],
+  "production_source_modified": false,
+  "checkout_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "source_obligations": {
+    "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands/source-obligations.json",
+    "sha256": "337421e239d109feb0352022233524c050b0df212d9acfa3f43e6792befad941"
+  },
+  "production_files_sha256": {
+    "src/slic3r/GUI/FlashForge/AmsMappingWidgets.cpp": "06ef4cff754d07a19c08b45abc385de0308d0a139edaf69ccda27a786b8b8598",
+    "src/slic3r/GUI/FlashForge/AmsMappingWidgets.hpp": "b198d3426532e83840a643705a949018f475884020cf7c677872257f03f5e140",
+    "src/slic3r/GUI/FlashForge/ComCommand.cpp": "99aea3e24ec91271f50bb391ffbf71731497c42cc095747fd595d85768339916",
+    "src/slic3r/GUI/FlashForge/ComCommand.hpp": "7f08be2d0989d8227212bf7e71d5516544da2d6f7f368c1d928e4dbf27c98969",
+    "src/slic3r/GUI/FlashForge/ComCommandQue.cpp": "39697c7ea3b2f46921b745175f4aeb98df44d6ee53a86ff0444245063ce4c342",
+    "src/slic3r/GUI/FlashForge/ComCommandQue.hpp": "2cf8f6cc27c99c6556ceed00742d7bde03058a334ee060b1aae47a1d3c4bdfb7",
+    "src/slic3r/GUI/FlashForge/ComConnection.cpp": "6ba3133e5e6faa5161e4760f310baf8cce577869c19a7efabcd6068005c5f4bf",
+    "src/slic3r/GUI/FlashForge/ComConnection.hpp": "7910022493f5a0cafd006d009248b4dbaf412889df8e307d9115b233cfcacfd7",
+    "src/slic3r/GUI/FlashForge/ComThreadPool.cpp": "ebd8edefcafba36b1254f4227b8a6c5cb37829112cea93406c5d792aec4c1a16",
+    "src/slic3r/GUI/FlashForge/ComThreadPool.hpp": "bdea8a74fd60484282edb0b7f1266c332b1ca353cd32020723f24288400c7126",
+    "src/slic3r/GUI/FlashForge/ComWanConn.cpp": "3465e730af1f7635d45e5ca1f0f925c19696a42e0dd225efe53a9b8f1d298363",
+    "src/slic3r/GUI/FlashForge/ComWanConn.hpp": "7433174b9a300b8bbed72a5aab67350a733e75c34f6aeb0911f84ca011bfeda8",
+    "src/slic3r/GUI/FlashForge/DeviceData.cpp": "a1f0ac3c0e0bb5d0a3cde01237cb7dea36c960c32dee5c774f3a067ccaaf73cf",
+    "src/slic3r/GUI/FlashForge/DeviceData.hpp": "446377ef084872337a60552132f163bb44fb13bb454244352fe06448d995f9c4",
+    "src/slic3r/GUI/FlashForge/DeviceFilterPopup.cpp": "bfebdd7d405845e4f6364e8f0297bce3dba70376fc779871ff2dfa12c876fb05",
+    "src/slic3r/GUI/FlashForge/DeviceFilterPopup.hpp": "19bee49b40e22de105cd3690a4cd202b7205340bec2b91c6160b82bf35b311b9",
+    "src/slic3r/GUI/FlashForge/DeviceListPanel.cpp": "a4dc15cab3261d852e7eea47928c1a269ba57f440b44ba2efa32dd4ccc4c825b",
+    "src/slic3r/GUI/FlashForge/DeviceListPanel.hpp": "b101371bdecc3ef1e470a12e7dd44277b1aa10a8eb8ce5be98f43911169075e1",
+    "src/slic3r/GUI/FlashForge/ExportLogs.cpp": "9a7772e0f10ddc76f58f70e4699b21ecffce65178659e4486dcaad33d162246f",
+    "src/slic3r/GUI/FlashForge/ExportLogs.hpp": "9c6854da23f08712c0036fe53918b0838b6bfb1c0bb33d8abf43dda4c4685613",
+    "src/slic3r/GUI/FlashForge/FFDownloadTool.cpp": "4f635809350e3cbbfc514a559a297f6f4a4a92ce61ce94ab3a197f8be650a69b",
+    "src/slic3r/GUI/FlashForge/FFDownloadTool.hpp": "fb2c7ffcd168a050047b8f4c2de0349afaa0234bf8b63a7844a040a48a3c3abe",
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": "22f138c41e74f62e7bc8d6722127b83faa3d15f571b7c87d51fc08632c765bc0",
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": "ef82cc13f8c55dbdc6878983d779de5354b3b52a662d1aba4ffe6691221ff2de",
+    "src/slic3r/GUI/FlashForge/FFTitleLessDialog.cpp": "753104e7b9b7fbcbd00d1b61414170b1e93c6cd590a2a35b27b44d81b46b4d17",
+    "src/slic3r/GUI/FlashForge/FFTitleLessDialog.hpp": "43b82b56917fc7af37155b8fedb21ea9fbe5139e3dd7518f55328b757441e31f",
+    "src/slic3r/GUI/FlashForge/FFTransientWindow.cpp": "54a30f9a8689c81947a1e0ce1963b0108e997a2f5dc7e995d3b8b22d528c41bd",
+    "src/slic3r/GUI/FlashForge/FFTransientWindow.hpp": "ff8837c2b15d30e882dea28c15a97feb6c4d92f1b477fd9fa93d2fc38aaa551f",
+    "src/slic3r/GUI/FlashForge/FFWebViewPanel.cpp": "3f76b0bfd3a523c5477fc41031779ff0e25b9370bd6ca1edbbadaa4593f8aa38",
+    "src/slic3r/GUI/FlashForge/FFWebViewPanel.hpp": "675f38f10fdd11b96b7a3050a2b16156960b19812aeb188001bc3ef6a55d0759",
+    "src/slic3r/GUI/FlashForge/FlashNetwork.h": "1277a9d97a798502c5391dd3e5984bacfb21e1ec40d6cd64ddcffbe53d16fe2e",
+    "src/slic3r/GUI/FlashForge/FlashNetworkIntfc.cpp": "69d022ec3cb5d21352a25f0101cd7ddda4d43ba5bd8354a41cdcbf15d6c24ad3",
+    "src/slic3r/GUI/FlashForge/FlashNetworkIntfc.h": "010f42b9911936d07c94dd56bb90d358586a09b0b4339ca061fca6a592510443",
+    "src/slic3r/GUI/FlashForge/FreeInDestructor.h": "89a19f9e186752dd5c3bf1aef59a647d32f534395d52585496b766dc891597b0",
+    "src/slic3r/GUI/FlashForge/GuideWebPanel.cpp": "b08b9c5872e4f95043e3ce2cb7eb1e5ea7b46a2fab51046130c9d9070833ec9b",
+    "src/slic3r/GUI/FlashForge/GuideWebPanel.h": "d6134a52311d48cca5356ba461942e5f0d611e7cdf87efd3c7e068acb0b96cba",
+    "src/slic3r/GUI/FlashForge/LoginDialog.cpp": "7a48f33d2ee56ec25e7cab7ad141b96a70f94728e6fca2e59ea2db4dc6260c9d",
+    "src/slic3r/GUI/FlashForge/LoginDialog.hpp": "f3799d195993a17be225348cf9a43993761df5779c3a172237298916d495a470",
+    "src/slic3r/GUI/FlashForge/MaterialStation.cpp": "019ba29879633ad1407362423c4f77d52e77c2159f68fbba9130ae0830b3ef2f",
+    "src/slic3r/GUI/FlashForge/MaterialStation.hpp": "a9c6ad027ff108f90654f62c139ce859b3e93d15dcc39b1f52286867198baf1d",
+    "src/slic3r/GUI/FlashForge/ModelApiDialog.cpp": "d121606ee88ef9dd3716a6381ab887556f0b2acf20f2eac28d2575eac66221b9",
+    "src/slic3r/GUI/FlashForge/ModelApiDialog.hpp": "38733b28b1b17d9d15b29ef1e356302bce8a744013e93a389c19e4e05b974afe",
+    "src/slic3r/GUI/FlashForge/MultiComDef.hpp": "82debde723d79c538c571fa5f3e5649ae643a1f539bda50e131e8dbc7a7a57fd",
+    "src/slic3r/GUI/FlashForge/MultiComEvent.cpp": "8e5cfd6cfd8eb5b02316128c10c1ecf929cce8e08b2cffe575296bb1520c4765",
+    "src/slic3r/GUI/FlashForge/MultiComEvent.hpp": "8753fe0b06754cfabc1784720cfb6010a51c7cf92860eb3b3f806b5af7ff278b",
+    "src/slic3r/GUI/FlashForge/MultiComHelper.cpp": "aa14aad8215e7488321e2985a5c855072bb7370c65eaaec63b60f0b6b80d2744",
+    "src/slic3r/GUI/FlashForge/MultiComHelper.hpp": "74e503bb19a92379d8d73f39ce2334d17f994ad12d268ffd21a5b610d5f943cb",
+    "src/slic3r/GUI/FlashForge/MultiComMgr.cpp": "bfa79b112d5f0c77dc8deca5added3f2a1a7f6d4e398d22acdeb4a6b0e5e5a9f",
+    "src/slic3r/GUI/FlashForge/MultiComMgr.hpp": "2226831fbe6d62caeda53163fa4ca0fc654815e82681aac7a631fee5cc1c075f",
+    "src/slic3r/GUI/FlashForge/MultiComUtils.cpp": "7b9235905ba14dea7637a4b2c586ba5dafe8e0cf203473dd869061561c7e441e",
+    "src/slic3r/GUI/FlashForge/MultiComUtils.hpp": "0cb17fdcfe3beb0634719c6c4b3e233b0d277456a342012200092d99d7fad3ba",
+    "src/slic3r/GUI/FlashForge/MultiSendMgr.cpp": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/slic3r/GUI/FlashForge/MultiSendMgr.hpp": "1288c9668a55a9b1afc9f12622e03d810dbc8f46124ead4e92f63eb7d40f33ca",
+    "src/slic3r/GUI/FlashForge/PasswordCtrl.cpp": "55cba6d6f88d2a7a5df586f5344d66003bbde12337165499565067715831799a",
+    "src/slic3r/GUI/FlashForge/PasswordCtrl.hpp": "af9cb75b6ee561d5ec360cf40094e0e9f024d5b6d5974ecdf160271013437620",
+    "src/slic3r/GUI/FlashForge/PrintDevLocalFileDlg.cpp": "7443696875582fe4b9a69afd699d698175965a5ce837b9a80304258b6216d5da",
+    "src/slic3r/GUI/FlashForge/PrintDevLocalFileDlg.hpp": "a02fefa8f9888835cba87ba297239461f06ff63b8fa923555ff9be611b3fd25e",
+    "src/slic3r/GUI/FlashForge/PrinterCameraPanel.cpp": "5ebdb5d79e12b9fc4faffeaa92b7dd718cfb10bd074a7b8a85f4ef2187c14c49",
+    "src/slic3r/GUI/FlashForge/PrinterCameraPanel.h": "ae1138fea9226d0332703ed803f471bf5b59be9355031e298764c3715ee063ad",
+    "src/slic3r/GUI/FlashForge/PrinterErrorMsgDlg.cpp": "9cb2aa4a10167e51542b28e99b3d1e3f71760acedebe836000e2cc5743651d80",
+    "src/slic3r/GUI/FlashForge/PrinterErrorMsgDlg.hpp": "8c051ba6f880317742190d523a24b0de8da1f2bd5925630e0338c7075d11b181",
+    "src/slic3r/GUI/FlashForge/PrinterModelPanel.cpp": "3e974456b636861b587d6c1f1d27972715537410ab32f16ddeeb7f0ffa03cc91",
+    "src/slic3r/GUI/FlashForge/PrinterModelPanel.hpp": "6cd5d9886a7cd718ee4a66e70ea4ab06784b30cdac9a6f918a88e1f282feec05",
+    "src/slic3r/GUI/FlashForge/PromoShareDlg.cpp": "a7186dd6756899ec80db88bbebb6a81b49134f31730b99b7846fc1b444ea0499",
+    "src/slic3r/GUI/FlashForge/PromoShareDlg.hpp": "17387b9385e3c9425ff01e8f592330b4c93a2003d7ddc1ce80f4ed7f5912c1c0",
+    "src/slic3r/GUI/FlashForge/ReLoginDialog.cpp": "95b54521e5fc1c070bca2cbd1047977c50567335cc4b6a8cecc9ec3ab1515ce8",
+    "src/slic3r/GUI/FlashForge/ReLoginDialog.hpp": "bb39167dc687831987eaf307aaad7e03ab6a3f4035e016bcefe7a80195d8dc93",
+    "src/slic3r/GUI/FlashForge/SingleDeviceState.cpp": "85f826a6af19197aff543fbe83265536eb45d7a115633cfc593a0386b1476356",
+    "src/slic3r/GUI/FlashForge/SingleDeviceState.hpp": "d18643ba532064577237bc9b0119d442d688c2bc35ef2fbcb5463eb175a62a10",
+    "src/slic3r/GUI/FlashForge/Singleton.hpp": "559cb711faf7138e6f2f92b96f387fe06b661033bbd8997213d530db9b01b6ce",
+    "src/slic3r/GUI/FlashForge/TimeLapseVideoPanel.cpp": "e4302333c4f9f40c7f4b2fd5ce5bc293ec32229bd21f2478916b4ee80dc78aac",
+    "src/slic3r/GUI/FlashForge/TimeLapseVideoPanel.hpp": "b9b081a28c156052e68fcaf80aef30ff5c6c1948a43eb920c9aeee9d5bbfb190",
+    "src/slic3r/GUI/FlashForge/TimeLapseVideoPlayDlg.cpp": "2bc444e145033c12dad1698eb7e751c9484aa81f629b825a80de696094fccaa1",
+    "src/slic3r/GUI/FlashForge/TimeLapseVideoPlayDlg.hpp": "c991fa1205964764a0e970ef547ac61c272d1a0f33076d57d3bc0057c1161c4f",
+    "src/slic3r/GUI/FlashForge/UserNameCtrl.cpp": "368b69d57ce4433d593186e79cb1962ac7315c2f5851e6aef67088a613cb4b14",
+    "src/slic3r/GUI/FlashForge/UserNameCtrl.hpp": "99f2435bd61f6550f76f077d33e635b1ecb0067f77305211872df761938ddb7c",
+    "src/slic3r/GUI/FlashForge/VerifyCodeCtrl.cpp": "5f85ef146bb332294ec3a8c9d5ae758010d59436c6e02183df88cfa14b7512a8",
+    "src/slic3r/GUI/FlashForge/VerifyCodeCtrl.hpp": "2c923c15b67b1ff0a8643c51dba524ad1f30e8454c1dde5d1f2a58b3d01e9b01",
+    "src/slic3r/GUI/FlashForge/VideoDownloadErrorDlg.cpp": "0e0b8349f916e83428e41b4952ace2e995a971edf4f3effa4e67de4fef6f0a38",
+    "src/slic3r/GUI/FlashForge/VideoDownloadErrorDlg.hpp": "635d744c77da03b63c5e79fcc49a63ae73f946a4543acea3fc51beefebcdf019",
+    "src/slic3r/GUI/FlashForge/VideoFileOperatorMsgDlg.cpp": "0538b0a2c27797b6e44f915d05f6539da92442612ced9f4e46d9c67edb5cae44",
+    "src/slic3r/GUI/FlashForge/VideoFileOperatorMsgDlg.hpp": "9143bcbc89eb19a3dbcb6b2b3a7dc37b94344de6fd440f0da98abe71671c57fa",
+    "src/slic3r/GUI/FlashForge/WaitEvent.cpp": "b84e36a9a39305fdc8ec0068165cad6db3c3fe23d3f446cddceb06281a70b53d",
+    "src/slic3r/GUI/FlashForge/WaitEvent.hpp": "96cf111fc3d6df746931ddb28fb2c477d84b083fbe161377e1ea3b88a38c9b33",
+    "src/slic3r/GUI/FlashForge/WanDevMaintainThd.cpp": "df7dc85f81e3a9d7591eb68c60ecf523279f790214ecbdc61dad9cd21a0e2cae",
+    "src/slic3r/GUI/FlashForge/WanDevMaintainThd.hpp": "9800396c06ace42d6fdf14ec43e2b46caa5699f90b34f55302451e5f0aedc470",
+    "src/slic3r/GUI/FlashForge/WanDevSendGcodeThd.cpp": "45a71d57bb129ff464dcd4b78e77a99dbba3d829ce01586347c14e1c6d7fc83a",
+    "src/slic3r/GUI/FlashForge/WanDevSendGcodeThd.hpp": "8ecefc8989ba6ed60f7ceda46a01c63db6ea0f4a826f328a827a1b1886127e33",
+    "src/slic3r/GUI/FlashForge/WanDevTokenMgr.cpp": "30d82cd3d2dc92e74ed231a4b2fb0f901cba10e64f69591d5c362f05b64e1b20",
+    "src/slic3r/GUI/FlashForge/WanDevTokenMgr.hpp": "e3c885225596fc870ea6aac4bb67308cfce81be04551dc826b3caaff2a2d9e45"
+  },
+  "fixture_files_sha256": {
+    "tests/flashforge/commands/allocation_fault.cpp": "6e11a0149c1005b4b7e784fd0007c6e95b0e43a20d2656462d090f9def31edcb",
+    "tests/flashforge/commands/allocation_fault.hpp": "8ef05914937f5c001e7584944c33469e11c119b3825dfc439e945e2a58388de2",
+    "tests/flashforge/commands/build_support.py": "e8e8a0d67b58764529343cf3503c627e401ffa3e5a928e79cd4c08bbdd655421",
+    "tests/flashforge/commands/collaborators.cpp": "ad4de07b721754b04bb53316662e8520834b8403374797e450de9353f4ddbcd2",
+    "tests/flashforge/commands/fixture.hpp": "df932cdd23f98f25305c04e3f85759fcc2ca5b085062b321d72f7b0576a4d276",
+    "tests/flashforge/commands/inventory.py": "fdba6eb725b18f01ed2d05ba8bbdb5a8f8fd1846f59d84a0bf50160c93a68c30",
+    "tests/flashforge/commands/run.py": "503925a85b4331f2cd64ba35e0069acfe2fc1f4cd636c8fda6857a608ce85fd4",
+    "tests/flashforge/commands/test_commands.cpp": "be4de58ccdf70da2144d09deadef76610f06d324b313f45c74a3a406755329af",
+    "tests/flashforge/multicom/run.py": "6b1bf75947d3b530ebfa786996b5b3e94873125ad9166a624913dcb2af143c41"
+  },
+  "compilation_units": [
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands/test_commands.cpp",
+      "instrumented": true,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "--coverage",
+        "-fprofile-abs-path",
+        "-fprofile-update=atomic",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands/test_commands.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final/test_commands.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/ComCommand.cpp",
+      "instrumented": true,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "--coverage",
+        "-fprofile-abs-path",
+        "-fprofile-update=atomic",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/ComCommand.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final/ComCommand.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands/collaborators.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands/collaborators.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final/collaborators.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands/allocation_fault.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands/allocation_fault.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final/allocation_fault.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/MultiComUtils.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/MultiComUtils.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final/MultiComUtils.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/MultiComEvent.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/MultiComEvent.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final/MultiComEvent.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/WaitEvent.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/WaitEvent.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final/WaitEvent.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/ComThreadPool.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/ComThreadPool.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final/ComThreadPool.o"
+      ]
+    }
+  ],
+  "cases_passed": 1063,
+  "assertions_passed": 8219,
+  "binary": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final/test_commands",
+  "binary_sha256": "a9f37667dab7eef6c84a9754e329a1b701976154cf6af13989fb6194fd070f63",
+  "coverage": {
+    "src/slic3r/GUI/FlashForge/ComCommand.hpp": {
+      "physical_lines": 382,
+      "covered_physical_lines": 382,
+      "uncovered_physical_lines": [],
+      "raw_branches": 142,
+      "covered_raw_branches": 137,
+      "uncovered_throw_branches": 3,
+      "uncovered_branch_records": [
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 17,
+          "line": 190,
+          "function": "_ZN6Slic3r3GUI16ComGetGcodeThumb4execERKNS0_23com_command_exec_data_tE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 8,
+          "destination_block_id": 19,
+          "line": 296,
+          "function": "_ZN6Slic3r3GUI11ComStartJob4execERKNS0_23com_command_exec_data_tE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 9,
+          "destination_block_id": 10,
+          "line": 364,
+          "function": "_ZN6Slic3r3GUI12ComSendGcode8callbackExxPv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 15,
+          "destination_block_id": 16,
+          "line": 364,
+          "function": "_ZN6Slic3r3GUI12ComSendGcode8callbackExxPv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 7,
+          "destination_block_id": 15,
+          "line": 365,
+          "function": "_ZN6Slic3r3GUI12ComSendGcode8callbackExxPv"
+        }
+      ],
+      "emitted_functions": 70,
+      "executed_functions": 69,
+      "function_records": [
+        {
+          "name": "_ZN6Slic3r3GUI10ComCommandC2Ev",
+          "demangled_name": "Slic3r::GUI::ComCommand::ComCommand()",
+          "start_line": 31,
+          "start_column": 5,
+          "end_line": 34,
+          "end_column": 5,
+          "blocks": 1,
+          "blocks_executed": 1,
+          "execution_count": 1095
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComCommandD2Ev",
+          "demangled_name": "Slic3r::GUI::ComCommand::~ComCommand()",
+          "start_line": 35,
+          "start_column": 13,
+          "end_line": 37,
+          "end_column": 5,
+          "blocks": 1,
+          "blocks_executed": 1,
+          "execution_count": 1095
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComCommandD0Ev",
+          "demangled_name": "Slic3r::GUI::ComCommand::~ComCommand()",
+          "start_line": 35,
+          "start_column": 13,
+          "end_line": 37,
+          "end_column": 5,
+          "blocks": 3,
+          "blocks_executed": 0,
+          "execution_count": 0
+        },
+        {
+          "name": "_ZNK6Slic3r3GUI10ComCommand9commandIdEv",
+          "demangled_name": "Slic3r::GUI::ComCommand::commandId() const",
+          "start_line": 38,
+          "start_column": 9,
+          "end_line": 41,
+          "end_column": 5,
+          "blocks": 2,
+          "blocks_executed": 2,
+          "execution_count": 5
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComCommand5isDupEPKS1_",
+          "demangled_name": "Slic3r::GUI::ComCommand::isDup(Slic3r::GUI::ComCommand const*)",
+          "start_line": 42,
+          "start_column": 18,
+          "end_line": 45,
+          "end_column": 5,
+          "blocks": 5,
+          "blocks_executed": 5,
+          "execution_count": 3
+        },
+        {
+          "name": "_ZN6Slic3r3GUI16ComGetDevProductC2Ev",
+          "demangled_name": "Slic3r::GUI::ComGetDevProduct::ComGetDevProduct()",
+          "start_line": 56,
+          "start_column": 5,
+          "end_line": 59,
+          "end_column": 5,
+          "blocks": 2,
+          "blocks_executed": 2,
+          "execution_count": 33
+        },
+        {
+          "name": "_ZN6Slic3r3GUI16ComGetDevProduct4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComGetDevProduct::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 60,
+          "start_column": 14,
+          "end_line": 70,
+          "end_column": 5,
+          "blocks": 7,
+          "blocks_executed": 7,
+          "execution_count": 32
+        },
+        {
+          "name": "_ZN6Slic3r3GUI16ComGetDevProduct10devProductEv",
+          "demangled_name": "Slic3r::GUI::ComGetDevProduct::devProduct()",
+          "start_line": 71,
+          "start_column": 25,
+          "end_line": 74,
+          "end_column": 5,
+          "blocks": 2,
+          "blocks_executed": 2,
+          "execution_count": 35
+        },
+        {
+          "name": "_ZN6Slic3r3GUI15ComGetDevDetailC2Ev",
+          "demangled_name": "Slic3r::GUI::ComGetDevDetail::ComGetDevDetail()",
+          "start_line": 83,
+          "start_column": 5,
+          "end_line": 86,
+          "end_column": 5,
+          "blocks": 2,
+          "blocks_executed": 2,
+          "execution_count": 33
+        },
+        {
+          "name": "_ZN6Slic3r3GUI15ComGetDevDetail4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComGetDevDetail::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 87,
+          "start_column": 14,
+          "end_line": 97,
+          "end_column": 5,
+          "blocks": 7,
+          "blocks_executed": 7,
+          "execution_count": 32
+        },
+        {
+          "name": "_ZN6Slic3r3GUI15ComGetDevDetail9devDetailEv",
+          "demangled_name": "Slic3r::GUI::ComGetDevDetail::devDetail()",
+          "start_line": 98,
+          "start_column": 24,
+          "end_line": 101,
+          "end_column": 5,
+          "blocks": 2,
+          "blocks_executed": 2,
+          "execution_count": 35
+        },
+        {
+          "name": "_ZN6Slic3r3GUI22ComGetDevProductDetailC2Ev",
+          "demangled_name": "Slic3r::GUI::ComGetDevProductDetail::ComGetDevProductDetail()",
+          "start_line": 110,
+          "start_column": 5,
+          "end_line": 114,
+          "end_column": 5,
+          "blocks": 2,
+          "blocks_executed": 2,
+          "execution_count": 33
+        },
+        {
+          "name": "_ZN6Slic3r3GUI22ComGetDevProductDetail4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComGetDevProductDetail::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 115,
+          "start_column": 14,
+          "end_line": 125,
+          "end_column": 5,
+          "blocks": 6,
+          "blocks_executed": 6,
+          "execution_count": 32
+        },
+        {
+          "name": "_ZN6Slic3r3GUI22ComGetDevProductDetail10devProductEv",
+          "demangled_name": "Slic3r::GUI::ComGetDevProductDetail::devProduct()",
+          "start_line": 126,
+          "start_column": 25,
+          "end_line": 129,
+          "end_column": 5,
+          "blocks": 2,
+          "blocks_executed": 2,
+          "execution_count": 34
+        },
+        {
+          "name": "_ZN6Slic3r3GUI22ComGetDevProductDetail9devDetailEv",
+          "demangled_name": "Slic3r::GUI::ComGetDevProductDetail::devDetail()",
+          "start_line": 130,
+          "start_column": 24,
+          "end_line": 133,
+          "end_column": 5,
+          "blocks": 2,
+          "blocks_executed": 2,
+          "execution_count": 34
+        },
+        {
+          "name": "_ZN6Slic3r3GUI18ComGetDevGcodeListC2Ev",
+          "demangled_name": "Slic3r::GUI::ComGetDevGcodeList::ComGetDevGcodeList()",
+          "start_line": 143,
+          "start_column": 5,
+          "end_line": 149,
+          "end_column": 5,
+          "blocks": 2,
+          "blocks_executed": 2,
+          "execution_count": 65
+        },
+        {
+          "name": "_ZN6Slic3r3GUI18ComGetDevGcodeList4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComGetDevGcodeList::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 150,
+          "start_column": 14,
+          "end_line": 161,
+          "end_column": 5,
+          "blocks": 8,
+          "blocks_executed": 8,
+          "execution_count": 64
+        },
+        {
+          "name": "_ZN6Slic3r3GUI18ComGetDevGcodeList12lanGcodeListEv",
+          "demangled_name": "Slic3r::GUI::ComGetDevGcodeList::lanGcodeList()",
+          "start_line": 162,
+          "start_column": 29,
+          "end_line": 165,
+          "end_column": 5,
+          "blocks": 2,
+          "blocks_executed": 2,
+          "execution_count": 128
+        },
+        {
+          "name": "_ZN6Slic3r3GUI18ComGetDevGcodeList12wanGcodeListEv",
+          "demangled_name": "Slic3r::GUI::ComGetDevGcodeList::wanGcodeList()",
+          "start_line": 166,
+          "start_column": 29,
+          "end_line": 169,
+          "end_column": 5,
+          "blocks": 2,
+          "blocks_executed": 2,
+          "execution_count": 128
+        },
+        {
+          "name": "_ZN6Slic3r3GUI16ComGetGcodeThumbC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+          "demangled_name": "Slic3r::GUI::ComGetGcodeThumb::ComGetGcodeThumb(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+          "start_line": 179,
+          "start_column": 5,
+          "end_line": 182,
+          "end_column": 5,
+          "blocks": 6,
+          "blocks_executed": 6,
+          "execution_count": 68
+        },
+        {
+          "name": "_ZN6Slic3r3GUI16ComGetGcodeThumb4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComGetGcodeThumb::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 183,
+          "start_column": 14,
+          "end_line": 199,
+          "end_column": 5,
+          "blocks": 16,
+          "blocks_executed": 16,
+          "execution_count": 66
+        },
+        {
+          "name": "_ZN6Slic3r3GUI16ComGetGcodeThumb9thumbDataEv",
+          "demangled_name": "Slic3r::GUI::ComGetGcodeThumb::thumbData()",
+          "start_line": 200,
+          "start_column": 24,
+          "end_line": 203,
+          "end_column": 5,
+          "blocks": 2,
+          "blocks_executed": 2,
+          "execution_count": 128
+        },
+        {
+          "name": "_ZN6Slic3r3GUI24ComGetTimeLapseVideoListC2Ev",
+          "demangled_name": "Slic3r::GUI::ComGetTimeLapseVideoList::ComGetTimeLapseVideoList()",
+          "start_line": 213,
+          "start_column": 5,
+          "end_line": 217,
+          "end_column": 5,
+          "blocks": 2,
+          "blocks_executed": 2,
+          "execution_count": 65
+        },
+        {
+          "name": "_ZN6Slic3r3GUI24ComGetTimeLapseVideoList4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComGetTimeLapseVideoList::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 218,
+          "start_column": 14,
+          "end_line": 229,
+          "end_column": 5,
+          "blocks": 6,
+          "blocks_executed": 6,
+          "execution_count": 64
+        },
+        {
+          "name": "_ZN6Slic3r3GUI24ComGetTimeLapseVideoList21wanTimeLapseVideoListEv",
+          "demangled_name": "Slic3r::GUI::ComGetTimeLapseVideoList::wanTimeLapseVideoList()",
+          "start_line": 230,
+          "start_column": 40,
+          "end_line": 233,
+          "end_column": 5,
+          "blocks": 2,
+          "blocks_executed": 2,
+          "execution_count": 160
+        },
+        {
+          "name": "_ZN6Slic3r3GUI23ComDeleteTimeLapseVideoC2ERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EE",
+          "demangled_name": "Slic3r::GUI::ComDeleteTimeLapseVideo::ComDeleteTimeLapseVideo(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)",
+          "start_line": 242,
+          "start_column": 5,
+          "end_line": 245,
+          "end_column": 5,
+          "blocks": 5,
+          "blocks_executed": 5,
+          "execution_count": 69
+        },
+        {
+          "name": "_ZN6Slic3r3GUI23ComDeleteTimeLapseVideo4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComDeleteTimeLapseVideo::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 246,
+          "start_column": 14,
+          "end_line": 260,
+          "end_column": 5,
+          "blocks": 27,
+          "blocks_executed": 27,
+          "execution_count": 66
+        },
+        {
+          "name": "_ZN6Slic3r3GUI11ComStartJobC2ERKNS0_20com_local_job_data_tE",
+          "demangled_name": "Slic3r::GUI::ComStartJob::ComStartJob(Slic3r::GUI::com_local_job_data_t const&)",
+          "start_line": 269,
+          "start_column": 5,
+          "end_line": 284,
+          "end_column": 5,
+          "blocks": 17,
+          "blocks_executed": 17,
+          "execution_count": 39
+        },
+        {
+          "name": "_ZN6Slic3r3GUI11ComStartJob4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComStartJob::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 285,
+          "start_column": 14,
+          "end_line": 303,
+          "end_column": 5,
+          "blocks": 18,
+          "blocks_executed": 18,
+          "execution_count": 35
+        },
+        {
+          "name": "_ZN6Slic3r3GUI12ComSendGcodeC2ERKNS0_21com_send_gcode_data_tE",
+          "demangled_name": "Slic3r::GUI::ComSendGcode::ComSendGcode(Slic3r::GUI::com_send_gcode_data_t const&)",
+          "start_line": 314,
+          "start_column": 5,
+          "end_line": 335,
+          "end_column": 5,
+          "blocks": 20,
+          "blocks_executed": 20,
+          "execution_count": 41
+        },
+        {
+          "name": "_ZN6Slic3r3GUI12ComSendGcode4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComSendGcode::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 336,
+          "start_column": 14,
+          "end_line": 346,
+          "end_column": 5,
+          "blocks": 7,
+          "blocks_executed": 7,
+          "execution_count": 35
+        },
+        {
+          "name": "_ZN6Slic3r3GUI12ComSendGcode5abortEv",
+          "demangled_name": "Slic3r::GUI::ComSendGcode::abort()",
+          "start_line": 347,
+          "start_column": 10,
+          "end_line": 350,
+          "end_column": 5,
+          "blocks": 2,
+          "blocks_executed": 2,
+          "execution_count": 2
+        },
+        {
+          "name": "_ZN6Slic3r3GUI12ComSendGcode16setConectionDataEiP12wxEvtHandler",
+          "demangled_name": "Slic3r::GUI::ComSendGcode::setConectionData(int, wxEvtHandler*)",
+          "start_line": 351,
+          "start_column": 10,
+          "end_line": 355,
+          "end_column": 5,
+          "blocks": 1,
+          "blocks_executed": 1,
+          "execution_count": 35
+        },
+        {
+          "name": "_ZN6Slic3r3GUI12ComSendGcode8callbackExxPv",
+          "demangled_name": "Slic3r::GUI::ComSendGcode::callback(long long, long long, void*)",
+          "start_line": 358,
+          "start_column": 16,
+          "end_line": 370,
+          "end_column": 5,
+          "blocks": 17,
+          "blocks_executed": 13,
+          "execution_count": 15
+        },
+        {
+          "name": "_ZN6Slic3r3GUI11ComTempCtrlC2Edddd",
+          "demangled_name": "Slic3r::GUI::ComTempCtrl::ComTempCtrl(double, double, double, double)",
+          "start_line": 385,
+          "start_column": 5,
+          "end_line": 393,
+          "end_column": 5,
+          "blocks": 3,
+          "blocks_executed": 3,
+          "execution_count": 66
+        },
+        {
+          "name": "_ZN6Slic3r3GUI11ComTempCtrl14addNozzlesTempERKSt6vectorIdSaIdEE",
+          "demangled_name": "Slic3r::GUI::ComTempCtrl::addNozzlesTemp(std::vector<double, std::allocator<double> > const&)",
+          "start_line": 394,
+          "start_column": 10,
+          "end_line": 399,
+          "end_column": 5,
+          "blocks": 4,
+          "blocks_executed": 4,
+          "execution_count": 33
+        },
+        {
+          "name": "_ZN6Slic3r3GUI11ComTempCtrl4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComTempCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 400,
+          "start_column": 14,
+          "end_line": 409,
+          "end_column": 5,
+          "blocks": 8,
+          "blocks_executed": 8,
+          "execution_count": 65
+        },
+        {
+          "name": "_ZN6Slic3r3GUI12ComLightCtrlC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+          "demangled_name": "Slic3r::GUI::ComLightCtrl::ComLightCtrl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+          "start_line": 419,
+          "start_column": 5,
+          "end_line": 423,
+          "end_column": 5,
+          "blocks": 6,
+          "blocks_executed": 6,
+          "execution_count": 34
+        },
+        {
+          "name": "_ZN6Slic3r3GUI12ComLightCtrl4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComLightCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 424,
+          "start_column": 14,
+          "end_line": 433,
+          "end_column": 5,
+          "blocks": 8,
+          "blocks_executed": 8,
+          "execution_count": 32
+        },
+        {
+          "name": "_ZN6Slic3r3GUI16ComAirFilterCtrlC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_",
+          "demangled_name": "Slic3r::GUI::ComAirFilterCtrl::ComAirFilterCtrl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+          "start_line": 443,
+          "start_column": 5,
+          "end_line": 449,
+          "end_column": 5,
+          "blocks": 10,
+          "blocks_executed": 10,
+          "execution_count": 35
+        },
+        {
+          "name": "_ZN6Slic3r3GUI16ComAirFilterCtrl4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComAirFilterCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 450,
+          "start_column": 14,
+          "end_line": 459,
+          "end_column": 5,
+          "blocks": 8,
+          "blocks_executed": 8,
+          "execution_count": 32
+        },
+        {
+          "name": "_ZN6Slic3r3GUI15ComClearFanCtrlC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+          "demangled_name": "Slic3r::GUI::ComClearFanCtrl::ComClearFanCtrl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+          "start_line": 470,
+          "start_column": 5,
+          "end_line": 474,
+          "end_column": 5,
+          "blocks": 6,
+          "blocks_executed": 6,
+          "execution_count": 34
+        },
+        {
+          "name": "_ZN6Slic3r3GUI15ComClearFanCtrl4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComClearFanCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 475,
+          "start_column": 14,
+          "end_line": 484,
+          "end_column": 5,
+          "blocks": 8,
+          "blocks_executed": 8,
+          "execution_count": 32
+        },
+        {
+          "name": "_ZN6Slic3r3GUI11ComMoveCtrlC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEd",
+          "demangled_name": "Slic3r::GUI::ComMoveCtrl::ComMoveCtrl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double)",
+          "start_line": 494,
+          "start_column": 5,
+          "end_line": 499,
+          "end_column": 5,
+          "blocks": 6,
+          "blocks_executed": 6,
+          "execution_count": 35
+        },
+        {
+          "name": "_ZN6Slic3r3GUI11ComMoveCtrl4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComMoveCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 500,
+          "start_column": 14,
+          "end_line": 509,
+          "end_column": 5,
+          "blocks": 8,
+          "blocks_executed": 8,
+          "execution_count": 32
+        },
+        {
+          "name": "_ZN6Slic3r3GUI14ComExtrudeCtrlC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEd",
+          "demangled_name": "Slic3r::GUI::ComExtrudeCtrl::ComExtrudeCtrl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double)",
+          "start_line": 519,
+          "start_column": 5,
+          "end_line": 524,
+          "end_column": 5,
+          "blocks": 6,
+          "blocks_executed": 6,
+          "execution_count": 34
+        },
+        {
+          "name": "_ZN6Slic3r3GUI14ComExtrudeCtrl4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComExtrudeCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 525,
+          "start_column": 14,
+          "end_line": 534,
+          "end_column": 5,
+          "blocks": 8,
+          "blocks_executed": 8,
+          "execution_count": 32
+        },
+        {
+          "name": "_ZN6Slic3r3GUI13ComHomingCtrl4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComHomingCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 544,
+          "start_column": 14,
+          "end_line": 553,
+          "end_column": 5,
+          "blocks": 8,
+          "blocks_executed": 8,
+          "execution_count": 32
+        },
+        {
+          "name": "_ZN6Slic3r3GUI18ComMatlStationCtrlC2Eii",
+          "demangled_name": "Slic3r::GUI::ComMatlStationCtrl::ComMatlStationCtrl(int, int)",
+          "start_line": 559,
+          "start_column": 5,
+          "end_line": 563,
+          "end_column": 5,
+          "blocks": 2,
+          "blocks_executed": 2,
+          "execution_count": 33
+        },
+        {
+          "name": "_ZN6Slic3r3GUI18ComMatlStationCtrl4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComMatlStationCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 564,
+          "start_column": 14,
+          "end_line": 573,
+          "end_column": 5,
+          "blocks": 8,
+          "blocks_executed": 8,
+          "execution_count": 32
+        },
+        {
+          "name": "_ZN6Slic3r3GUI16ComIndepMatlCtrlC2Ei",
+          "demangled_name": "Slic3r::GUI::ComIndepMatlCtrl::ComIndepMatlCtrl(int)",
+          "start_line": 582,
+          "start_column": 5,
+          "end_line": 585,
+          "end_column": 5,
+          "blocks": 2,
+          "blocks_executed": 2,
+          "execution_count": 33
+        },
+        {
+          "name": "_ZN6Slic3r3GUI16ComIndepMatlCtrl4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComIndepMatlCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 586,
+          "start_column": 14,
+          "end_line": 595,
+          "end_column": 5,
+          "blocks": 8,
+          "blocks_executed": 8,
+          "execution_count": 32
+        },
+        {
+          "name": "_ZN6Slic3r3GUI12ComPrintCtrlC2Eddddd",
+          "demangled_name": "Slic3r::GUI::ComPrintCtrl::ComPrintCtrl(double, double, double, double, double)",
+          "start_line": 604,
+          "start_column": 5,
+          "end_line": 612,
+          "end_column": 5,
+          "blocks": 2,
+          "blocks_executed": 2,
+          "execution_count": 33
+        },
+        {
+          "name": "_ZN6Slic3r3GUI12ComPrintCtrl4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComPrintCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 613,
+          "start_column": 14,
+          "end_line": 622,
+          "end_column": 5,
+          "blocks": 8,
+          "blocks_executed": 8,
+          "execution_count": 32
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComJobCtrlC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_",
+          "demangled_name": "Slic3r::GUI::ComJobCtrl::ComJobCtrl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+          "start_line": 631,
+          "start_column": 5,
+          "end_line": 637,
+          "end_column": 5,
+          "blocks": 10,
+          "blocks_executed": 10,
+          "execution_count": 35
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComJobCtrl4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComJobCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 638,
+          "start_column": 14,
+          "end_line": 647,
+          "end_column": 5,
+          "blocks": 8,
+          "blocks_executed": 8,
+          "execution_count": 32
+        },
+        {
+          "name": "_ZN6Slic3r3GUI12ComStateCtrlC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+          "demangled_name": "Slic3r::GUI::ComStateCtrl::ComStateCtrl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+          "start_line": 658,
+          "start_column": 5,
+          "end_line": 662,
+          "end_column": 5,
+          "blocks": 6,
+          "blocks_executed": 6,
+          "execution_count": 34
+        },
+        {
+          "name": "_ZN6Slic3r3GUI12ComStateCtrl4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComStateCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 663,
+          "start_column": 14,
+          "end_line": 672,
+          "end_column": 5,
+          "blocks": 8,
+          "blocks_executed": 8,
+          "execution_count": 32
+        },
+        {
+          "name": "_ZN6Slic3r3GUI16ComErrorCodeCtrlC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_",
+          "demangled_name": "Slic3r::GUI::ComErrorCodeCtrl::ComErrorCodeCtrl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+          "start_line": 682,
+          "start_column": 5,
+          "end_line": 688,
+          "end_column": 5,
+          "blocks": 10,
+          "blocks_executed": 10,
+          "execution_count": 35
+        },
+        {
+          "name": "_ZN6Slic3r3GUI16ComErrorCodeCtrl4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComErrorCodeCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 689,
+          "start_column": 14,
+          "end_line": 698,
+          "end_column": 5,
+          "blocks": 8,
+          "blocks_executed": 8,
+          "execution_count": 32
+        },
+        {
+          "name": "_ZN6Slic3r3GUI18ComPlateDetectCtrlC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+          "demangled_name": "Slic3r::GUI::ComPlateDetectCtrl::ComPlateDetectCtrl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+          "start_line": 709,
+          "start_column": 5,
+          "end_line": 713,
+          "end_column": 5,
+          "blocks": 6,
+          "blocks_executed": 6,
+          "execution_count": 34
+        },
+        {
+          "name": "_ZN6Slic3r3GUI18ComPlateDetectCtrl4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComPlateDetectCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 714,
+          "start_column": 14,
+          "end_line": 723,
+          "end_column": 5,
+          "blocks": 8,
+          "blocks_executed": 8,
+          "execution_count": 32
+        },
+        {
+          "name": "_ZN6Slic3r3GUI23ComFirstLayerDetectCtrlC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+          "demangled_name": "Slic3r::GUI::ComFirstLayerDetectCtrl::ComFirstLayerDetectCtrl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+          "start_line": 733,
+          "start_column": 5,
+          "end_line": 737,
+          "end_column": 5,
+          "blocks": 6,
+          "blocks_executed": 6,
+          "execution_count": 34
+        },
+        {
+          "name": "_ZN6Slic3r3GUI23ComFirstLayerDetectCtrl4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComFirstLayerDetectCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 738,
+          "start_column": 14,
+          "end_line": 747,
+          "end_column": 5,
+          "blocks": 8,
+          "blocks_executed": 8,
+          "execution_count": 32
+        },
+        {
+          "name": "_ZN6Slic3r3GUI19ComCameraStreamCtrlC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+          "demangled_name": "Slic3r::GUI::ComCameraStreamCtrl::ComCameraStreamCtrl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+          "start_line": 757,
+          "start_column": 5,
+          "end_line": 761,
+          "end_column": 5,
+          "blocks": 6,
+          "blocks_executed": 6,
+          "execution_count": 34
+        },
+        {
+          "name": "_ZN6Slic3r3GUI19ComCameraStreamCtrl4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComCameraStreamCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 762,
+          "start_column": 14,
+          "end_line": 769,
+          "end_column": 5,
+          "blocks": 6,
+          "blocks_executed": 6,
+          "execution_count": 32
+        },
+        {
+          "name": "_ZN6Slic3r3GUI20ComMatlStationConfigC2EiRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_",
+          "demangled_name": "Slic3r::GUI::ComMatlStationConfig::ComMatlStationConfig(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+          "start_line": 779,
+          "start_column": 5,
+          "end_line": 786,
+          "end_column": 5,
+          "blocks": 10,
+          "blocks_executed": 10,
+          "execution_count": 35
+        },
+        {
+          "name": "_ZN6Slic3r3GUI20ComMatlStationConfig4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComMatlStationConfig::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 787,
+          "start_column": 14,
+          "end_line": 796,
+          "end_column": 5,
+          "blocks": 8,
+          "blocks_executed": 8,
+          "execution_count": 32
+        },
+        {
+          "name": "_ZN6Slic3r3GUI18ComIndepMatlConfigC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_",
+          "demangled_name": "Slic3r::GUI::ComIndepMatlConfig::ComIndepMatlConfig(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+          "start_line": 807,
+          "start_column": 5,
+          "end_line": 813,
+          "end_column": 5,
+          "blocks": 10,
+          "blocks_executed": 10,
+          "execution_count": 35
+        },
+        {
+          "name": "_ZN6Slic3r3GUI18ComIndepMatlConfig4execERKNS0_23com_command_exec_data_tE",
+          "demangled_name": "Slic3r::GUI::ComIndepMatlConfig::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+          "start_line": 814,
+          "start_column": 14,
+          "end_line": 824,
+          "end_column": 5,
+          "blocks": 8,
+          "blocks_executed": 8,
+          "execution_count": 32
+        }
+      ],
+      "branch_exclusions": [],
+      "source_inventory_available": true,
+      "explicit_body_count": 69,
+      "body_observation_counts": {
+        "executed_source_span_candidate": 28,
+        "executed_exact_symbol": 41
+      },
+      "body_observations": [
+        {
+          "name": "Slic3r::GUI::ComCommand::ComCommand()",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 31,
+              "column": 5
+            },
+            "end": {
+              "line": 34,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComCommandC2Ev",
+              "demangled_name": "Slic3r::GUI::ComCommand::ComCommand()",
+              "start_line": 31,
+              "start_column": 5,
+              "end_line": 34,
+              "end_column": 5,
+              "blocks": 1,
+              "blocks_executed": 1,
+              "execution_count": 1095
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComCommand::~ComCommand()",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 35,
+              "column": 5
+            },
+            "end": {
+              "line": 37,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComCommandD2Ev",
+              "demangled_name": "Slic3r::GUI::ComCommand::~ComCommand()",
+              "start_line": 35,
+              "start_column": 13,
+              "end_line": 37,
+              "end_column": 5,
+              "blocks": 1,
+              "blocks_executed": 1,
+              "execution_count": 1095
+            },
+            {
+              "name": "_ZN6Slic3r3GUI10ComCommandD0Ev",
+              "demangled_name": "Slic3r::GUI::ComCommand::~ComCommand()",
+              "start_line": 35,
+              "start_column": 13,
+              "end_line": 37,
+              "end_column": 5,
+              "blocks": 3,
+              "blocks_executed": 0,
+              "execution_count": 0
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComCommand::commandId()",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 38,
+              "column": 5
+            },
+            "end": {
+              "line": 41,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZNK6Slic3r3GUI10ComCommand9commandIdEv",
+              "demangled_name": "Slic3r::GUI::ComCommand::commandId() const",
+              "start_line": 38,
+              "start_column": 9,
+              "end_line": 41,
+              "end_column": 5,
+              "blocks": 2,
+              "blocks_executed": 2,
+              "execution_count": 5
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComCommand::isDup(const ComCommand *)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 42,
+              "column": 5
+            },
+            "end": {
+              "line": 45,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComCommand5isDupEPKS1_",
+              "demangled_name": "Slic3r::GUI::ComCommand::isDup(Slic3r::GUI::ComCommand const*)",
+              "start_line": 42,
+              "start_column": 18,
+              "end_line": 45,
+              "end_column": 5,
+              "blocks": 5,
+              "blocks_executed": 5,
+              "execution_count": 3
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComGetDevProduct::ComGetDevProduct()",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 56,
+              "column": 5
+            },
+            "end": {
+              "line": 59,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI16ComGetDevProductC2Ev",
+              "demangled_name": "Slic3r::GUI::ComGetDevProduct::ComGetDevProduct()",
+              "start_line": 56,
+              "start_column": 5,
+              "end_line": 59,
+              "end_column": 5,
+              "blocks": 2,
+              "blocks_executed": 2,
+              "execution_count": 33
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComGetDevProduct::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 60,
+              "column": 5
+            },
+            "end": {
+              "line": 70,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI16ComGetDevProduct4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComGetDevProduct::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 60,
+              "start_column": 14,
+              "end_line": 70,
+              "end_column": 5,
+              "blocks": 7,
+              "blocks_executed": 7,
+              "execution_count": 32
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComGetDevProduct::devProduct()",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 71,
+              "column": 5
+            },
+            "end": {
+              "line": 74,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI16ComGetDevProduct10devProductEv",
+              "demangled_name": "Slic3r::GUI::ComGetDevProduct::devProduct()",
+              "start_line": 71,
+              "start_column": 25,
+              "end_line": 74,
+              "end_column": 5,
+              "blocks": 2,
+              "blocks_executed": 2,
+              "execution_count": 35
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComGetDevDetail::ComGetDevDetail()",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 83,
+              "column": 5
+            },
+            "end": {
+              "line": 86,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI15ComGetDevDetailC2Ev",
+              "demangled_name": "Slic3r::GUI::ComGetDevDetail::ComGetDevDetail()",
+              "start_line": 83,
+              "start_column": 5,
+              "end_line": 86,
+              "end_column": 5,
+              "blocks": 2,
+              "blocks_executed": 2,
+              "execution_count": 33
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComGetDevDetail::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 87,
+              "column": 5
+            },
+            "end": {
+              "line": 97,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI15ComGetDevDetail4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComGetDevDetail::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 87,
+              "start_column": 14,
+              "end_line": 97,
+              "end_column": 5,
+              "blocks": 7,
+              "blocks_executed": 7,
+              "execution_count": 32
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComGetDevDetail::devDetail()",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 98,
+              "column": 5
+            },
+            "end": {
+              "line": 101,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI15ComGetDevDetail9devDetailEv",
+              "demangled_name": "Slic3r::GUI::ComGetDevDetail::devDetail()",
+              "start_line": 98,
+              "start_column": 24,
+              "end_line": 101,
+              "end_column": 5,
+              "blocks": 2,
+              "blocks_executed": 2,
+              "execution_count": 35
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComGetDevProductDetail::ComGetDevProductDetail()",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 110,
+              "column": 5
+            },
+            "end": {
+              "line": 114,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI22ComGetDevProductDetailC2Ev",
+              "demangled_name": "Slic3r::GUI::ComGetDevProductDetail::ComGetDevProductDetail()",
+              "start_line": 110,
+              "start_column": 5,
+              "end_line": 114,
+              "end_column": 5,
+              "blocks": 2,
+              "blocks_executed": 2,
+              "execution_count": 33
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComGetDevProductDetail::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 115,
+              "column": 5
+            },
+            "end": {
+              "line": 125,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI22ComGetDevProductDetail4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComGetDevProductDetail::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 115,
+              "start_column": 14,
+              "end_line": 125,
+              "end_column": 5,
+              "blocks": 6,
+              "blocks_executed": 6,
+              "execution_count": 32
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComGetDevProductDetail::devProduct()",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 126,
+              "column": 5
+            },
+            "end": {
+              "line": 129,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI22ComGetDevProductDetail10devProductEv",
+              "demangled_name": "Slic3r::GUI::ComGetDevProductDetail::devProduct()",
+              "start_line": 126,
+              "start_column": 25,
+              "end_line": 129,
+              "end_column": 5,
+              "blocks": 2,
+              "blocks_executed": 2,
+              "execution_count": 34
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComGetDevProductDetail::devDetail()",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 130,
+              "column": 5
+            },
+            "end": {
+              "line": 133,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI22ComGetDevProductDetail9devDetailEv",
+              "demangled_name": "Slic3r::GUI::ComGetDevProductDetail::devDetail()",
+              "start_line": 130,
+              "start_column": 24,
+              "end_line": 133,
+              "end_column": 5,
+              "blocks": 2,
+              "blocks_executed": 2,
+              "execution_count": 34
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComGetDevGcodeList::ComGetDevGcodeList()",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 143,
+              "column": 5
+            },
+            "end": {
+              "line": 149,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI18ComGetDevGcodeListC2Ev",
+              "demangled_name": "Slic3r::GUI::ComGetDevGcodeList::ComGetDevGcodeList()",
+              "start_line": 143,
+              "start_column": 5,
+              "end_line": 149,
+              "end_column": 5,
+              "blocks": 2,
+              "blocks_executed": 2,
+              "execution_count": 65
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComGetDevGcodeList::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 150,
+              "column": 5
+            },
+            "end": {
+              "line": 161,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI18ComGetDevGcodeList4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComGetDevGcodeList::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 150,
+              "start_column": 14,
+              "end_line": 161,
+              "end_column": 5,
+              "blocks": 8,
+              "blocks_executed": 8,
+              "execution_count": 64
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComGetDevGcodeList::lanGcodeList()",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 162,
+              "column": 5
+            },
+            "end": {
+              "line": 165,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI18ComGetDevGcodeList12lanGcodeListEv",
+              "demangled_name": "Slic3r::GUI::ComGetDevGcodeList::lanGcodeList()",
+              "start_line": 162,
+              "start_column": 29,
+              "end_line": 165,
+              "end_column": 5,
+              "blocks": 2,
+              "blocks_executed": 2,
+              "execution_count": 128
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComGetDevGcodeList::wanGcodeList()",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 166,
+              "column": 5
+            },
+            "end": {
+              "line": 169,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI18ComGetDevGcodeList12wanGcodeListEv",
+              "demangled_name": "Slic3r::GUI::ComGetDevGcodeList::wanGcodeList()",
+              "start_line": 166,
+              "start_column": 29,
+              "end_line": 169,
+              "end_column": 5,
+              "blocks": 2,
+              "blocks_executed": 2,
+              "execution_count": 128
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComGetGcodeThumb::ComGetGcodeThumb(const std::string &)",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 179,
+              "column": 5
+            },
+            "end": {
+              "line": 182,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI16ComGetGcodeThumbC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+              "demangled_name": "Slic3r::GUI::ComGetGcodeThumb::ComGetGcodeThumb(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+              "start_line": 179,
+              "start_column": 5,
+              "end_line": 182,
+              "end_column": 5,
+              "blocks": 6,
+              "blocks_executed": 6,
+              "execution_count": 68
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComGetGcodeThumb::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 183,
+              "column": 5
+            },
+            "end": {
+              "line": 199,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI16ComGetGcodeThumb4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComGetGcodeThumb::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 183,
+              "start_column": 14,
+              "end_line": 199,
+              "end_column": 5,
+              "blocks": 16,
+              "blocks_executed": 16,
+              "execution_count": 66
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComGetGcodeThumb::thumbData()",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 200,
+              "column": 5
+            },
+            "end": {
+              "line": 203,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI16ComGetGcodeThumb9thumbDataEv",
+              "demangled_name": "Slic3r::GUI::ComGetGcodeThumb::thumbData()",
+              "start_line": 200,
+              "start_column": 24,
+              "end_line": 203,
+              "end_column": 5,
+              "blocks": 2,
+              "blocks_executed": 2,
+              "execution_count": 128
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComGetTimeLapseVideoList::ComGetTimeLapseVideoList()",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 213,
+              "column": 5
+            },
+            "end": {
+              "line": 217,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI24ComGetTimeLapseVideoListC2Ev",
+              "demangled_name": "Slic3r::GUI::ComGetTimeLapseVideoList::ComGetTimeLapseVideoList()",
+              "start_line": 213,
+              "start_column": 5,
+              "end_line": 217,
+              "end_column": 5,
+              "blocks": 2,
+              "blocks_executed": 2,
+              "execution_count": 65
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComGetTimeLapseVideoList::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 218,
+              "column": 5
+            },
+            "end": {
+              "line": 229,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI24ComGetTimeLapseVideoList4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComGetTimeLapseVideoList::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 218,
+              "start_column": 14,
+              "end_line": 229,
+              "end_column": 5,
+              "blocks": 6,
+              "blocks_executed": 6,
+              "execution_count": 64
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComGetTimeLapseVideoList::wanTimeLapseVideoList()",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 230,
+              "column": 5
+            },
+            "end": {
+              "line": 233,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI24ComGetTimeLapseVideoList21wanTimeLapseVideoListEv",
+              "demangled_name": "Slic3r::GUI::ComGetTimeLapseVideoList::wanTimeLapseVideoList()",
+              "start_line": 230,
+              "start_column": 40,
+              "end_line": 233,
+              "end_column": 5,
+              "blocks": 2,
+              "blocks_executed": 2,
+              "execution_count": 160
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComDeleteTimeLapseVideo::ComDeleteTimeLapseVideo(const std::vector<std::string> &)",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 242,
+              "column": 5
+            },
+            "end": {
+              "line": 245,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI23ComDeleteTimeLapseVideoC2ERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EE",
+              "demangled_name": "Slic3r::GUI::ComDeleteTimeLapseVideo::ComDeleteTimeLapseVideo(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)",
+              "start_line": 242,
+              "start_column": 5,
+              "end_line": 245,
+              "end_column": 5,
+              "blocks": 5,
+              "blocks_executed": 5,
+              "execution_count": 69
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComDeleteTimeLapseVideo::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 246,
+              "column": 5
+            },
+            "end": {
+              "line": 260,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI23ComDeleteTimeLapseVideo4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComDeleteTimeLapseVideo::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 246,
+              "start_column": 14,
+              "end_line": 260,
+              "end_column": 5,
+              "blocks": 27,
+              "blocks_executed": 27,
+              "execution_count": 66
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComStartJob::ComStartJob(const com_local_job_data_t &)",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 269,
+              "column": 5
+            },
+            "end": {
+              "line": 284,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI11ComStartJobC2ERKNS0_20com_local_job_data_tE",
+              "demangled_name": "Slic3r::GUI::ComStartJob::ComStartJob(Slic3r::GUI::com_local_job_data_t const&)",
+              "start_line": 269,
+              "start_column": 5,
+              "end_line": 284,
+              "end_column": 5,
+              "blocks": 17,
+              "blocks_executed": 17,
+              "execution_count": 39
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComStartJob::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 285,
+              "column": 5
+            },
+            "end": {
+              "line": 303,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI11ComStartJob4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComStartJob::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 285,
+              "start_column": 14,
+              "end_line": 303,
+              "end_column": 5,
+              "blocks": 18,
+              "blocks_executed": 18,
+              "execution_count": 35
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComSendGcode::ComSendGcode(const com_send_gcode_data_t &)",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 314,
+              "column": 5
+            },
+            "end": {
+              "line": 335,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI12ComSendGcodeC2ERKNS0_21com_send_gcode_data_tE",
+              "demangled_name": "Slic3r::GUI::ComSendGcode::ComSendGcode(Slic3r::GUI::com_send_gcode_data_t const&)",
+              "start_line": 314,
+              "start_column": 5,
+              "end_line": 335,
+              "end_column": 5,
+              "blocks": 20,
+              "blocks_executed": 20,
+              "execution_count": 41
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComSendGcode::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 336,
+              "column": 5
+            },
+            "end": {
+              "line": 346,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI12ComSendGcode4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComSendGcode::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 336,
+              "start_column": 14,
+              "end_line": 346,
+              "end_column": 5,
+              "blocks": 7,
+              "blocks_executed": 7,
+              "execution_count": 35
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComSendGcode::abort()",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 347,
+              "column": 5
+            },
+            "end": {
+              "line": 350,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI12ComSendGcode5abortEv",
+              "demangled_name": "Slic3r::GUI::ComSendGcode::abort()",
+              "start_line": 347,
+              "start_column": 10,
+              "end_line": 350,
+              "end_column": 5,
+              "blocks": 2,
+              "blocks_executed": 2,
+              "execution_count": 2
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComSendGcode::setConectionData(com_id_t, wxEvtHandler *)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 351,
+              "column": 5
+            },
+            "end": {
+              "line": 355,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI12ComSendGcode16setConectionDataEiP12wxEvtHandler",
+              "demangled_name": "Slic3r::GUI::ComSendGcode::setConectionData(int, wxEvtHandler*)",
+              "start_line": 351,
+              "start_column": 10,
+              "end_line": 355,
+              "end_column": 5,
+              "blocks": 1,
+              "blocks_executed": 1,
+              "execution_count": 35
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComSendGcode::callback(long long, long long, void *)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 358,
+              "column": 5
+            },
+            "end": {
+              "line": 370,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI12ComSendGcode8callbackExxPv",
+              "demangled_name": "Slic3r::GUI::ComSendGcode::callback(long long, long long, void*)",
+              "start_line": 358,
+              "start_column": 16,
+              "end_line": 370,
+              "end_column": 5,
+              "blocks": 17,
+              "blocks_executed": 13,
+              "execution_count": 15
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComTempCtrl::ComTempCtrl(double, double, double, double)",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 385,
+              "column": 5
+            },
+            "end": {
+              "line": 393,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI11ComTempCtrlC2Edddd",
+              "demangled_name": "Slic3r::GUI::ComTempCtrl::ComTempCtrl(double, double, double, double)",
+              "start_line": 385,
+              "start_column": 5,
+              "end_line": 393,
+              "end_column": 5,
+              "blocks": 3,
+              "blocks_executed": 3,
+              "execution_count": 66
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComTempCtrl::addNozzlesTemp(const std::vector<double> &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 394,
+              "column": 5
+            },
+            "end": {
+              "line": 399,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI11ComTempCtrl14addNozzlesTempERKSt6vectorIdSaIdEE",
+              "demangled_name": "Slic3r::GUI::ComTempCtrl::addNozzlesTemp(std::vector<double, std::allocator<double> > const&)",
+              "start_line": 394,
+              "start_column": 10,
+              "end_line": 399,
+              "end_column": 5,
+              "blocks": 4,
+              "blocks_executed": 4,
+              "execution_count": 33
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComTempCtrl::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 400,
+              "column": 5
+            },
+            "end": {
+              "line": 409,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI11ComTempCtrl4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComTempCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 400,
+              "start_column": 14,
+              "end_line": 409,
+              "end_column": 5,
+              "blocks": 8,
+              "blocks_executed": 8,
+              "execution_count": 65
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComLightCtrl::ComLightCtrl(const std::string &)",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 419,
+              "column": 5
+            },
+            "end": {
+              "line": 423,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI12ComLightCtrlC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+              "demangled_name": "Slic3r::GUI::ComLightCtrl::ComLightCtrl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+              "start_line": 419,
+              "start_column": 5,
+              "end_line": 423,
+              "end_column": 5,
+              "blocks": 6,
+              "blocks_executed": 6,
+              "execution_count": 34
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComLightCtrl::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 424,
+              "column": 5
+            },
+            "end": {
+              "line": 433,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI12ComLightCtrl4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComLightCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 424,
+              "start_column": 14,
+              "end_line": 433,
+              "end_column": 5,
+              "blocks": 8,
+              "blocks_executed": 8,
+              "execution_count": 32
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComAirFilterCtrl::ComAirFilterCtrl(const std::string &, const std::string &)",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 443,
+              "column": 5
+            },
+            "end": {
+              "line": 449,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI16ComAirFilterCtrlC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_",
+              "demangled_name": "Slic3r::GUI::ComAirFilterCtrl::ComAirFilterCtrl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+              "start_line": 443,
+              "start_column": 5,
+              "end_line": 449,
+              "end_column": 5,
+              "blocks": 10,
+              "blocks_executed": 10,
+              "execution_count": 35
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComAirFilterCtrl::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 450,
+              "column": 5
+            },
+            "end": {
+              "line": 459,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI16ComAirFilterCtrl4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComAirFilterCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 450,
+              "start_column": 14,
+              "end_line": 459,
+              "end_column": 5,
+              "blocks": 8,
+              "blocks_executed": 8,
+              "execution_count": 32
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComClearFanCtrl::ComClearFanCtrl(const std::string &)",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 470,
+              "column": 5
+            },
+            "end": {
+              "line": 474,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI15ComClearFanCtrlC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+              "demangled_name": "Slic3r::GUI::ComClearFanCtrl::ComClearFanCtrl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+              "start_line": 470,
+              "start_column": 5,
+              "end_line": 474,
+              "end_column": 5,
+              "blocks": 6,
+              "blocks_executed": 6,
+              "execution_count": 34
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComClearFanCtrl::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 475,
+              "column": 5
+            },
+            "end": {
+              "line": 484,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI15ComClearFanCtrl4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComClearFanCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 475,
+              "start_column": 14,
+              "end_line": 484,
+              "end_column": 5,
+              "blocks": 8,
+              "blocks_executed": 8,
+              "execution_count": 32
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComMoveCtrl::ComMoveCtrl(const std::string &, double)",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 494,
+              "column": 5
+            },
+            "end": {
+              "line": 499,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI11ComMoveCtrlC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEd",
+              "demangled_name": "Slic3r::GUI::ComMoveCtrl::ComMoveCtrl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double)",
+              "start_line": 494,
+              "start_column": 5,
+              "end_line": 499,
+              "end_column": 5,
+              "blocks": 6,
+              "blocks_executed": 6,
+              "execution_count": 35
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComMoveCtrl::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 500,
+              "column": 5
+            },
+            "end": {
+              "line": 509,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI11ComMoveCtrl4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComMoveCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 500,
+              "start_column": 14,
+              "end_line": 509,
+              "end_column": 5,
+              "blocks": 8,
+              "blocks_executed": 8,
+              "execution_count": 32
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComExtrudeCtrl::ComExtrudeCtrl(const std::string &, double)",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 519,
+              "column": 5
+            },
+            "end": {
+              "line": 524,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI14ComExtrudeCtrlC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEd",
+              "demangled_name": "Slic3r::GUI::ComExtrudeCtrl::ComExtrudeCtrl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double)",
+              "start_line": 519,
+              "start_column": 5,
+              "end_line": 524,
+              "end_column": 5,
+              "blocks": 6,
+              "blocks_executed": 6,
+              "execution_count": 34
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComExtrudeCtrl::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 525,
+              "column": 5
+            },
+            "end": {
+              "line": 534,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI14ComExtrudeCtrl4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComExtrudeCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 525,
+              "start_column": 14,
+              "end_line": 534,
+              "end_column": 5,
+              "blocks": 8,
+              "blocks_executed": 8,
+              "execution_count": 32
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComHomingCtrl::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 544,
+              "column": 5
+            },
+            "end": {
+              "line": 553,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI13ComHomingCtrl4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComHomingCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 544,
+              "start_column": 14,
+              "end_line": 553,
+              "end_column": 5,
+              "blocks": 8,
+              "blocks_executed": 8,
+              "execution_count": 32
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComMatlStationCtrl::ComMatlStationCtrl(int, int)",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 559,
+              "column": 5
+            },
+            "end": {
+              "line": 563,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI18ComMatlStationCtrlC2Eii",
+              "demangled_name": "Slic3r::GUI::ComMatlStationCtrl::ComMatlStationCtrl(int, int)",
+              "start_line": 559,
+              "start_column": 5,
+              "end_line": 563,
+              "end_column": 5,
+              "blocks": 2,
+              "blocks_executed": 2,
+              "execution_count": 33
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComMatlStationCtrl::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 564,
+              "column": 5
+            },
+            "end": {
+              "line": 573,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI18ComMatlStationCtrl4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComMatlStationCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 564,
+              "start_column": 14,
+              "end_line": 573,
+              "end_column": 5,
+              "blocks": 8,
+              "blocks_executed": 8,
+              "execution_count": 32
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComIndepMatlCtrl::ComIndepMatlCtrl(int)",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 582,
+              "column": 5
+            },
+            "end": {
+              "line": 585,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI16ComIndepMatlCtrlC2Ei",
+              "demangled_name": "Slic3r::GUI::ComIndepMatlCtrl::ComIndepMatlCtrl(int)",
+              "start_line": 582,
+              "start_column": 5,
+              "end_line": 585,
+              "end_column": 5,
+              "blocks": 2,
+              "blocks_executed": 2,
+              "execution_count": 33
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComIndepMatlCtrl::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 586,
+              "column": 5
+            },
+            "end": {
+              "line": 595,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI16ComIndepMatlCtrl4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComIndepMatlCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 586,
+              "start_column": 14,
+              "end_line": 595,
+              "end_column": 5,
+              "blocks": 8,
+              "blocks_executed": 8,
+              "execution_count": 32
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComPrintCtrl::ComPrintCtrl(double, double, double, double, double)",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 604,
+              "column": 5
+            },
+            "end": {
+              "line": 612,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI12ComPrintCtrlC2Eddddd",
+              "demangled_name": "Slic3r::GUI::ComPrintCtrl::ComPrintCtrl(double, double, double, double, double)",
+              "start_line": 604,
+              "start_column": 5,
+              "end_line": 612,
+              "end_column": 5,
+              "blocks": 2,
+              "blocks_executed": 2,
+              "execution_count": 33
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComPrintCtrl::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 613,
+              "column": 5
+            },
+            "end": {
+              "line": 622,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI12ComPrintCtrl4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComPrintCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 613,
+              "start_column": 14,
+              "end_line": 622,
+              "end_column": 5,
+              "blocks": 8,
+              "blocks_executed": 8,
+              "execution_count": 32
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComJobCtrl::ComJobCtrl(const std::string &, const std::string &)",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 631,
+              "column": 5
+            },
+            "end": {
+              "line": 637,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComJobCtrlC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_",
+              "demangled_name": "Slic3r::GUI::ComJobCtrl::ComJobCtrl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+              "start_line": 631,
+              "start_column": 5,
+              "end_line": 637,
+              "end_column": 5,
+              "blocks": 10,
+              "blocks_executed": 10,
+              "execution_count": 35
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComJobCtrl::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 638,
+              "column": 5
+            },
+            "end": {
+              "line": 647,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComJobCtrl4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComJobCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 638,
+              "start_column": 14,
+              "end_line": 647,
+              "end_column": 5,
+              "blocks": 8,
+              "blocks_executed": 8,
+              "execution_count": 32
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComStateCtrl::ComStateCtrl(const std::string &)",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 658,
+              "column": 5
+            },
+            "end": {
+              "line": 662,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI12ComStateCtrlC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+              "demangled_name": "Slic3r::GUI::ComStateCtrl::ComStateCtrl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+              "start_line": 658,
+              "start_column": 5,
+              "end_line": 662,
+              "end_column": 5,
+              "blocks": 6,
+              "blocks_executed": 6,
+              "execution_count": 34
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComStateCtrl::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 663,
+              "column": 5
+            },
+            "end": {
+              "line": 672,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI12ComStateCtrl4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComStateCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 663,
+              "start_column": 14,
+              "end_line": 672,
+              "end_column": 5,
+              "blocks": 8,
+              "blocks_executed": 8,
+              "execution_count": 32
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComErrorCodeCtrl::ComErrorCodeCtrl(const std::string &, const std::string &)",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 682,
+              "column": 5
+            },
+            "end": {
+              "line": 688,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI16ComErrorCodeCtrlC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_",
+              "demangled_name": "Slic3r::GUI::ComErrorCodeCtrl::ComErrorCodeCtrl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+              "start_line": 682,
+              "start_column": 5,
+              "end_line": 688,
+              "end_column": 5,
+              "blocks": 10,
+              "blocks_executed": 10,
+              "execution_count": 35
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComErrorCodeCtrl::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 689,
+              "column": 5
+            },
+            "end": {
+              "line": 698,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI16ComErrorCodeCtrl4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComErrorCodeCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 689,
+              "start_column": 14,
+              "end_line": 698,
+              "end_column": 5,
+              "blocks": 8,
+              "blocks_executed": 8,
+              "execution_count": 32
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComPlateDetectCtrl::ComPlateDetectCtrl(const std::string &)",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 709,
+              "column": 5
+            },
+            "end": {
+              "line": 713,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI18ComPlateDetectCtrlC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+              "demangled_name": "Slic3r::GUI::ComPlateDetectCtrl::ComPlateDetectCtrl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+              "start_line": 709,
+              "start_column": 5,
+              "end_line": 713,
+              "end_column": 5,
+              "blocks": 6,
+              "blocks_executed": 6,
+              "execution_count": 34
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComPlateDetectCtrl::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 714,
+              "column": 5
+            },
+            "end": {
+              "line": 723,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI18ComPlateDetectCtrl4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComPlateDetectCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 714,
+              "start_column": 14,
+              "end_line": 723,
+              "end_column": 5,
+              "blocks": 8,
+              "blocks_executed": 8,
+              "execution_count": 32
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComFirstLayerDetectCtrl::ComFirstLayerDetectCtrl(const std::string &)",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 733,
+              "column": 5
+            },
+            "end": {
+              "line": 737,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI23ComFirstLayerDetectCtrlC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+              "demangled_name": "Slic3r::GUI::ComFirstLayerDetectCtrl::ComFirstLayerDetectCtrl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+              "start_line": 733,
+              "start_column": 5,
+              "end_line": 737,
+              "end_column": 5,
+              "blocks": 6,
+              "blocks_executed": 6,
+              "execution_count": 34
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComFirstLayerDetectCtrl::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 738,
+              "column": 5
+            },
+            "end": {
+              "line": 747,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI23ComFirstLayerDetectCtrl4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComFirstLayerDetectCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 738,
+              "start_column": 14,
+              "end_line": 747,
+              "end_column": 5,
+              "blocks": 8,
+              "blocks_executed": 8,
+              "execution_count": 32
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComCameraStreamCtrl::ComCameraStreamCtrl(const std::string &)",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 757,
+              "column": 5
+            },
+            "end": {
+              "line": 761,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI19ComCameraStreamCtrlC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+              "demangled_name": "Slic3r::GUI::ComCameraStreamCtrl::ComCameraStreamCtrl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+              "start_line": 757,
+              "start_column": 5,
+              "end_line": 761,
+              "end_column": 5,
+              "blocks": 6,
+              "blocks_executed": 6,
+              "execution_count": 34
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComCameraStreamCtrl::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 762,
+              "column": 5
+            },
+            "end": {
+              "line": 769,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI19ComCameraStreamCtrl4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComCameraStreamCtrl::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 762,
+              "start_column": 14,
+              "end_line": 769,
+              "end_column": 5,
+              "blocks": 6,
+              "blocks_executed": 6,
+              "execution_count": 32
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComMatlStationConfig::ComMatlStationConfig(int, const std::string &, const std::string &)",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 779,
+              "column": 5
+            },
+            "end": {
+              "line": 786,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI20ComMatlStationConfigC2EiRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_",
+              "demangled_name": "Slic3r::GUI::ComMatlStationConfig::ComMatlStationConfig(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+              "start_line": 779,
+              "start_column": 5,
+              "end_line": 786,
+              "end_column": 5,
+              "blocks": 10,
+              "blocks_executed": 10,
+              "execution_count": 35
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComMatlStationConfig::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 787,
+              "column": 5
+            },
+            "end": {
+              "line": 796,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI20ComMatlStationConfig4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComMatlStationConfig::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 787,
+              "start_column": 14,
+              "end_line": 796,
+              "end_column": 5,
+              "blocks": 8,
+              "blocks_executed": 8,
+              "execution_count": 32
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComIndepMatlConfig::ComIndepMatlConfig(const std::string &, const std::string &)",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 807,
+              "column": 5
+            },
+            "end": {
+              "line": 813,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI18ComIndepMatlConfigC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_",
+              "demangled_name": "Slic3r::GUI::ComIndepMatlConfig::ComIndepMatlConfig(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+              "start_line": 807,
+              "start_column": 5,
+              "end_line": 813,
+              "end_column": 5,
+              "blocks": 10,
+              "blocks_executed": 10,
+              "execution_count": 35
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComIndepMatlConfig::exec(const com_command_exec_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 814,
+              "column": 5
+            },
+            "end": {
+              "line": 824,
+              "column": 6
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI18ComIndepMatlConfig4execERKNS0_23com_command_exec_data_tE",
+              "demangled_name": "Slic3r::GUI::ComIndepMatlConfig::exec(Slic3r::GUI::com_command_exec_data_t const&)",
+              "start_line": 814,
+              "start_column": 14,
+              "end_line": 824,
+              "end_column": 5,
+              "blocks": 8,
+              "blocks_executed": 8,
+              "execution_count": 32
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "raw_coverage_artifacts_sha256": {
+    "ComCommand.gcno": "f4166067e804048eff67083afb599ba20267720bf37294ad7a2a85d717c92aa4",
+    "test_commands.gcno": "3409499720d57670827f4469f5f1cfd0243f7b68d5d8c7adb7f605f6008b4327",
+    "ComCommand.gcda": "21be8e577c8b930b2688dd39d550db89c9c729140054b428febc261f229d7078",
+    "test_commands.gcda": "4b35a974fe4ad50f0ff571fce4d2ea130fa370f47348bb6ce1ebc747e47cc3e6",
+    "ComCommand.gcov.json.gz": "9933dd7c70288fc94c64aae0417b503236cc6fb3dee80afede02432d4b95d4e9",
+    "test_commands.gcov.json.gz": "5460e816f4802839c646279fb4e8e9875adc06382b560db2cd6c66870da31a3a"
+  },
+  "mutation_checks_skipped": false,
+  "mutations": [
+    {
+      "name": "progress_threshold_inclusive",
+      "status": "rejected",
+      "reason": "FAIL commands: 244: sink.events.size()==2",
+      "instrumented": false,
+      "run_log": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final/mutants/progress_threshold_inclusive/run.log",
+      "binary_sha256": "5e490cefc0b5c5c019c1e3040151afb2ede4e4980f5925b24bcf31137aae6c6d"
+    },
+    {
+      "name": "send_flag_from_wrong_field",
+      "status": "rejected",
+      "reason": "FAIL commands: 241: v.printNow && !v.levelingBeforePrint && v.flowCalibration && !v.firstLayerInspection && v.timeLapseVideo && !v.useMatlStation",
+      "instrumented": false,
+      "run_log": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final/mutants/send_flag_from_wrong_field/run.log",
+      "binary_sha256": "522093791d8769cd87e118afd428047df26a8c75427271b420a4c1b47283250b"
+    },
+    {
+      "name": "video_result_limit_changed",
+      "status": "rejected",
+      "reason": "FAIL commands: 184: state.limit==15",
+      "instrumented": false,
+      "run_log": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final/mutants/video_result_limit_changed/run.log",
+      "binary_sha256": "6cf60b85a6e726206d4a9b8638e555c3945a5939435d6fde72730ca963197536"
+    },
+    {
+      "name": "progress_advanced_before_event_delivery",
+      "status": "rejected",
+      "reason": "FAIL commands: 254: wire.callback(1,2,wire.callbackData)==0 && sink.events.size()==1",
+      "instrumented": false,
+      "run_log": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/commands-final/mutants/progress_advanced_before_event_delivery/run.log",
+      "binary_sha256": "3e15d823b56757a5083866460317605f36e7def702b294faf1c7670fc069e92a"
+    }
+  ],
+  "evidence_sha256": "1873e1317e971234f09e5c09d6548e1d8bd54d0c0863fe0e32935f687df913e0",
+  "evidence_location": "build/commands-final/results.json"
+}
