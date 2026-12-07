@@ -1,0 +1,1999 @@
+{
+  "schema_version": 1,
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "generator_sha256": "3e355a35c4c3989c769bbd97f9c30ac88690020eebebdb23c2a6fe910c8e8de8",
+  "inventory_kind": "pinned_lexical_source_inventory_not_native_ast",
+  "files": [
+    {
+      "path": "src/slic3r/GUI/Widgets/StaticBox.cpp",
+      "source_sha256": "8890f716cc8bda6b71ab914e7e4cc945c87e7d22c027150a7a3c8ded192df5b0",
+      "parse_valid": null,
+      "inventory_method": "pinned_source_lexical_body_inventory",
+      "explicit_bodies": 15,
+      "obligations": [
+        {
+          "name": "StaticBox::StaticBox() : state_handler(this) , radius(8)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 20,
+              "column": 1
+            },
+            "end": {
+              "line": 27,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 23,
+                "column": 1
+              },
+              "end": {
+                "line": 27,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "52d5772d4b4ba614706bed2ec5cce533dd4ecfbef75332ae8307b19281843324",
+          "body_sha256": "ccbfe417664beace5856f6324d47206f390bb2bda2631abc6e32b610b163c43d",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "StaticBox::StaticBox(wxWindow* parent, wxWindowID id, const wxPoint & pos, const wxSize & size, long style) : StaticBox()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 29,
+              "column": 1
+            },
+            "end": {
+              "line": 36,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 34,
+                "column": 1
+              },
+              "end": {
+                "line": 36,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "d7013941cf9c5a7c5b3091901f13464072134be84c4e8f7aad4e1983113ff116",
+          "body_sha256": "e8ceb9c2e7e650f644dc0ed96d379ca259b4e992b68bc0a85dfd426887a20f11",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "bool StaticBox::Create(wxWindow* parent, wxWindowID id, const wxPoint& pos, const wxSize& size, long style)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 38,
+              "column": 1
+            },
+            "end": {
+              "line": 47,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 39,
+                "column": 1
+              },
+              "end": {
+                "line": 47,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "f59844700e1b38a4bf4736e26807974d525545e2b8b7e8a3fcde523e0a678063",
+          "body_sha256": "608d51c80263a736a06b120073ac7a26932af19c691cb92a1d1594df7dc1011e",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StaticBox::SetCornerRadius(double radius)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 49,
+              "column": 1
+            },
+            "end": {
+              "line": 53,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 50,
+                "column": 1
+              },
+              "end": {
+                "line": 53,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "4c7561e63c99f8286cfe6e7489868b73581d90c0edf0470b057891c9229023b7",
+          "body_sha256": "9dc9a0e05027372cd949755c0f89e52b7231215a6006e538bed722cd237ddd06",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StaticBox::SetBorderWidth(int width)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 55,
+              "column": 1
+            },
+            "end": {
+              "line": 59,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 56,
+                "column": 1
+              },
+              "end": {
+                "line": 59,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "bf08e0ef158a96fdb34df8f8289fb981f704411a9c0a08825b21d260258f0759",
+          "body_sha256": "af7914144daed72a69371ffcb4e4421e1b4bdcc5d3b3060ddefcc94857bd0891",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StaticBox::SetBorderColor(StateColor const &color)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 61,
+              "column": 1
+            },
+            "end": {
+              "line": 66,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 62,
+                "column": 1
+              },
+              "end": {
+                "line": 66,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "3d6392093053f3aef55dff639c6a04d435243f6b08e56607ab3676f13176ff39",
+          "body_sha256": "d57fd962ab3271097740ff10a31c88481e7d6af827d86d02e4807f470eec3abf",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StaticBox::SetBorderColorNormal(wxColor const &color)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 68,
+              "column": 1
+            },
+            "end": {
+              "line": 72,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 69,
+                "column": 1
+              },
+              "end": {
+                "line": 72,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "ef7893b236621e533f6f20c9e79f10c0d708313ca0c5ba5dfd862a1832a79285",
+          "body_sha256": "17875fdbecc86f233b81e6f865af355c685db1309b4df6a224e9866cdabc7af3",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StaticBox::SetBackgroundColor(StateColor const &color)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 74,
+              "column": 1
+            },
+            "end": {
+              "line": 79,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 75,
+                "column": 1
+              },
+              "end": {
+                "line": 79,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "cad28e0f99ef10aa09376b9b195f8ab9c70bbec6a3bb59079d1c2aa65dfdbb9a",
+          "body_sha256": "0181dd78775a485c74033faed404d8ffc683acae246e5fadddbb25129ccb902c",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StaticBox::SetBackgroundColorNormal(wxColor const &color)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 81,
+              "column": 1
+            },
+            "end": {
+              "line": 85,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 82,
+                "column": 1
+              },
+              "end": {
+                "line": 85,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "6693fb456c33625eb3b97f93a0ee7633c3c2c80ef9db73ac73f41ae8bc108d0d",
+          "body_sha256": "6965298d1fc381a362d79dfcee32e9ac2362dc8bf7d7adcdca34ea3d67803b55",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StaticBox::SetBackgroundColor2(StateColor const &color)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 87,
+              "column": 1
+            },
+            "end": {
+              "line": 92,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 88,
+                "column": 1
+              },
+              "end": {
+                "line": 92,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "2ff3c7d09e17111d85865c4fb70d579edab2f8158d97d36af5d97b21df3370bb",
+          "body_sha256": "0afd39954617d2c267f84cb25cf94e60f8293fee7e9390d41231b6e680d138a5",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxColor StaticBox::GetParentBackgroundColor(wxWindow* parent)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 94,
+              "column": 1
+            },
+            "end": {
+              "line": 111,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 95,
+                "column": 1
+              },
+              "end": {
+                "line": 111,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "5c0c4cb991de50c9b64ac6a405603f146f94befa732278c5eb43ac6de61c7dfc",
+          "body_sha256": "30ae0c757a54af9aab0fc0475cfe59fd0bb2dbafde183bdea2d22be11aabf45f",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StaticBox::eraseEvent(wxEraseEvent& evt)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 113,
+              "column": 1
+            },
+            "end": {
+              "line": 122,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 114,
+                "column": 1
+              },
+              "end": {
+                "line": 122,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "b2978d8a3ddeeab5e4a82b0a34f833abb34e41b3008d976aed62dc781eccfb01",
+          "body_sha256": "6191879ebed22237416ea95261d98761d7bb883a32e4b00be7f5b72233cbec1b",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StaticBox::paintEvent(wxPaintEvent& evt)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 124,
+              "column": 1
+            },
+            "end": {
+              "line": 129,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 125,
+                "column": 1
+              },
+              "end": {
+                "line": 129,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "4c1a20f0d6d14a4e314ac186da1de9613c0b1940f4d4b2fd87f72a4d9b2a8b82",
+          "body_sha256": "aacdc3f3f0d666f72ac3c240a1c918c3beefcc0b26d957e588d54d1b1e7ab08d",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StaticBox::render(wxDC& dc)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 136,
+              "column": 1
+            },
+            "end": {
+              "line": 168,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 137,
+                "column": 1
+              },
+              "end": {
+                "line": 168,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "aecbb5c8a44741a50bbc89e67cf07621f37831a215e6f1bfede680683e032637",
+          "body_sha256": "d433ac1241d49e2f0b8419fe5f77df787b33fcd561d09afbfc53677371f8701a",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StaticBox::doRender(wxDC& dc)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 170,
+              "column": 1
+            },
+            "end": {
+              "line": 222,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 171,
+                "column": 1
+              },
+              "end": {
+                "line": 222,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "fc0b7b084ab772e9d85f0f76fdfe2b9d4c63df276a841817f255432ef52b79e6",
+          "body_sha256": "6cdbd1f31d7669df3106c2912a21a7ff5887d743579118818c26ad0bb656cb51",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        }
+      ],
+      "generated_obligations": [
+        {
+          "name": "StaticBox::GetEventTable",
+          "kind": "WX_EVENT_TABLE_GENERATED_FUNCTION",
+          "start_line": 6,
+          "end_line": 12,
+          "status": "pending_actual_compiler_emission",
+          "coverage_credit": false,
+          "excluded_from_source_or_branch_denominator": false
+        },
+        {
+          "name": "StaticBox::GetEventHashTable",
+          "kind": "WX_EVENT_TABLE_GENERATED_FUNCTION",
+          "start_line": 6,
+          "end_line": 12,
+          "status": "pending_actual_compiler_emission",
+          "coverage_credit": false,
+          "excluded_from_source_or_branch_denominator": false
+        }
+      ],
+      "custom_scope_candidate": true
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/StaticBox.hpp",
+      "source_sha256": "bcf483c678174520307c2f9f197954df8000a1bec2a4c26f1709cb8806eb222d",
+      "parse_valid": null,
+      "inventory_method": "pinned_source_lexical_body_inventory",
+      "explicit_bodies": 0,
+      "obligations": [],
+      "generated_obligations": [],
+      "custom_scope_candidate": false
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/StateHandler.cpp",
+      "source_sha256": "90fe1e53a02cb38434e8774ad61bcb83defac153e3924fdcb99a5e27f10bef10",
+      "parse_valid": null,
+      "inventory_method": "pinned_source_lexical_body_inventory",
+      "explicit_bodies": 12,
+      "obligations": [
+        {
+          "name": "StateHandler::StateHandler(wxWindow * owner) : owner_(owner)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 6,
+              "column": 1
+            },
+            "end": {
+              "line": 14,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 8,
+                "column": 1
+              },
+              "end": {
+                "line": 14,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "2a611b6b87e1814386edff17a7727cbe3b75895ff7ea1de72262dc3158f515f5",
+          "body_sha256": "3b9eb1cedfe2d99436daa279bb2a28661560c2b68440f7d6c7df27cbc5a28ce9",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "StateHandler::~StateHandler()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 16,
+              "column": 1
+            },
+            "end": {
+              "line": 16,
+              "column": 68
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 16,
+                "column": 31
+              },
+              "end": {
+                "line": 16,
+                "column": 68
+              }
+            }
+          ],
+          "definition_sha256": "a1f644dc550a10ceaa6b9647bdefd8a18cbcd9d6ba7f10ed9f7ca17a5d2cb2bf",
+          "body_sha256": "8739f48098a583e89114b9b380b6849aa582fe0950551f8b7d9c424555718cdb",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StateHandler::attach(StateColor const &color)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 18,
+              "column": 1
+            },
+            "end": {
+              "line": 21,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 19,
+                "column": 1
+              },
+              "end": {
+                "line": 21,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "aefb606f52cf13e06bf9f3a0483f1a43b8c45d2b6b857bd0b532014bee95b888",
+          "body_sha256": "539f16e15beb26ea5b7ab2db368bf6eb2a143f37cff9e970edf7a0d313bec1bd",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StateHandler::attach(std::vector<StateColor const *> const & colors)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 23,
+              "column": 1
+            },
+            "end": {
+              "line": 26,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 24,
+                "column": 1
+              },
+              "end": {
+                "line": 26,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "2b0a01b44787b13f4d90ab185cb44e8118e153826e7ca7de43ff9656ae0ed484",
+          "body_sha256": "4cb0ab53902080a8e7b695d50d3ce7d9edb749a320407ba2575900668e9f2c6c",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StateHandler::attach_child(wxWindow *child)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 28,
+              "column": 1
+            },
+            "end": {
+              "line": 34,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 29,
+                "column": 1
+              },
+              "end": {
+                "line": 34,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "42fd2cdded35953fe0170019962609312afee1d5de1e4c3a697c08448e38a8ef",
+          "body_sha256": "a611d078fe2b83515be8ff56a3763d42013c198bc5dfda915c9f0ccbea79d775",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StateHandler::remove_child(wxWindow *child)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 36,
+              "column": 1
+            },
+            "end": {
+              "line": 42,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 37,
+                "column": 1
+              },
+              "end": {
+                "line": 42,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "cff19e8593e69bdfc34c747a2f04ede0c3bac523c019d973a5c397eb71394fd5",
+          "body_sha256": "e9a92cdae0fbd58451cf7fc374a254c34f18ff6eed0d0e96d9777e23b051dd36",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "StateHandler::remove_child::<lambda>",
+          "kind": "LAMBDA",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 39,
+              "column": 13
+            },
+            "end": {
+              "line": 39,
+              "column": 60
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 39,
+                "column": 30
+              },
+              "end": {
+                "line": 39,
+                "column": 60
+              }
+            }
+          ],
+          "definition_sha256": "74651c563b5855edac85e061d0efe96c621e6a0fc750df98da32cc2ab6ce741b",
+          "body_sha256": "11a35d2d7562e41176dbba42dd7d1503a86725b2db1cc0ee889db47e84e1461c",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StateHandler::update_binds()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 44,
+              "column": 1
+            },
+            "end": {
+              "line": 71,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 45,
+                "column": 1
+              },
+              "end": {
+                "line": 71,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "f6e9517f5e0ea475f3d1fb7062dab3e46111914155b84384ecc57e16752fe549",
+          "body_sha256": "98d94f85a54973908c714647b3b08b5306eaadaa563278fe4a6c4e038a738a60",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StateHandler::set_state(int state, int mask)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 73,
+              "column": 1
+            },
+            "end": {
+              "line": 84,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 74,
+                "column": 1
+              },
+              "end": {
+                "line": 84,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "f0ba038847281004319da49d56cbf81527f6f24787c478d71004f811e77758db",
+          "body_sha256": "bd0392731a4e2cb815525eb492d73ff8e140f3d2d5c023f425feace0abf216de",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "StateHandler::StateHandler(StateHandler *parent, wxWindow *owner) : StateHandler(owner)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 86,
+              "column": 1
+            },
+            "end": {
+              "line": 91,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 88,
+                "column": 1
+              },
+              "end": {
+                "line": 91,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "dec25da57b3f450fc90542b909916720e0e27a8ff905d0a9794fe064739d6bf7",
+          "body_sha256": "eebdf0b8214bd4893e77e177d862b487dc449683b95e9e1a90b656dc6197c9be",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StateHandler::changed(wxEvent &event)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 93,
+              "column": 1
+            },
+            "end": {
+              "line": 123,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 94,
+                "column": 1
+              },
+              "end": {
+                "line": 123,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "4ab6f3227cf07702f621bc95ccb6b6b46ae41e346c1c402c6a294ef0057d2bfd",
+          "body_sha256": "a3cab4d336d1dafb042a991d5418e6be9e03cd76a016f440df33c86808a8d68d",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StateHandler::changed(int)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 125,
+              "column": 1
+            },
+            "end": {
+              "line": 136,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 126,
+                "column": 1
+              },
+              "end": {
+                "line": 136,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "bdf7ebe5b70519e86528443199c94451c9063a378f6b55d6e1460ba419751d82",
+          "body_sha256": "1b7298f0eea0ce8e85db29b609176f047a42807c248aaad1b3ab792b85ac0fd3",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        }
+      ],
+      "generated_obligations": [],
+      "custom_scope_candidate": false
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/StateHandler.hpp",
+      "source_sha256": "4cc3bbe7f65830c145c27d32809ace2998c74e9303d2da8a5fc269daedff5358",
+      "parse_valid": null,
+      "inventory_method": "pinned_source_lexical_body_inventory",
+      "explicit_bodies": 1,
+      "obligations": [
+        {
+          "name": "StateHandler::states() const",
+          "kind": "INLINE_OR_TEMPLATE_BODY",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 43,
+              "column": 9
+            },
+            "end": {
+              "line": 43,
+              "column": 54
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 43,
+                "column": 24
+              },
+              "end": {
+                "line": 43,
+                "column": 54
+              }
+            }
+          ],
+          "definition_sha256": "6492909a4d1ca5b86098d821f143171f6cb1871f0ca1832f893b52d02b818006",
+          "body_sha256": "37cd567acd0e9b5668e36ecc90479da1d18b41abcb7aec3d90f13120b577e163",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        }
+      ],
+      "generated_obligations": [],
+      "custom_scope_candidate": false
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/StateColor.cpp",
+      "source_sha256": "4c4fac85851148159768aa9e189538aa0f9627aac570fb8534c35af1daa329b9",
+      "parse_valid": null,
+      "inventory_method": "pinned_source_lexical_body_inventory",
+      "explicit_bodies": 27,
+      "obligations": [
+        {
+          "name": "static bool operator<(wxColour const &l, wxColour const &r)",
+          "kind": "FREE_FUNCTION",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 6,
+              "column": 1
+            },
+            "end": {
+              "line": 6,
+              "column": 98
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 6,
+                "column": 61
+              },
+              "end": {
+                "line": 6,
+                "column": 98
+              }
+            }
+          ],
+          "definition_sha256": "24ffbbf9116943262d86f5a7220a65f4b40c371be85ee2a3be15d1409317db70",
+          "body_sha256": "9f194c914f1a5a5d579b02bb1336ff46cd7e615134721d1414b0f12657a16348",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "std::tuple<double, double, double> StateColor::GetLAB(const wxColour& color)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 48,
+              "column": 1
+            },
+            "end": {
+              "line": 76,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 48,
+                "column": 78
+              },
+              "end": {
+                "line": 76,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "2c95dc6aab103e89d268a1a8d1b3e4aafd650847afa8d1ec2fedbd01303b04d5",
+          "body_sha256": "e4844270e62fa8cde4fcf500264140c092b986f9c6e29761337b59110c91aabb",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "double StateColor::LAB_Delta_E(const wxColour& color1, const wxColour& color2)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 78,
+              "column": 1
+            },
+            "end": {
+              "line": 82,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 78,
+                "column": 80
+              },
+              "end": {
+                "line": 82,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "458335671fd6a2bdc6dcd92fb99c8fc321fd48f745b34262c8d5c64d45a56992",
+          "body_sha256": "a3f2ee0ed8cb98c371ba803843ba3dde4f7bc7b755b073aab9097cfcc981d435",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "double StateColor::GetColorDifference(const wxColour& color1, const wxColour& color2)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 84,
+              "column": 1
+            },
+            "end": {
+              "line": 86,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 84,
+                "column": 87
+              },
+              "end": {
+                "line": 86,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "7c3ac4245b69d6c8c957d4f9d212e0f9f33c6a89d0f51cb001d72cab76862c93",
+          "body_sha256": "7b0517aa5039e6ddc37d0336116c126903f8339d2002f426156feee324afdf6c",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "double StateColor::GetLightness(const wxColour& color)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 88,
+              "column": 1
+            },
+            "end": {
+              "line": 91,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 88,
+                "column": 56
+              },
+              "end": {
+                "line": 91,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "40fd0b50ede7ea838e96097e2e1f3ac1495e86074aef35754ded18336b4467a3",
+          "body_sha256": "0bedc89a753e63cbad5c1b77ff6a33c9089037317f29e863dbf0e4bc72a66fd7",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxColour StateColor::SetLightness(const wxColour& color, double lightness)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 94,
+              "column": 1
+            },
+            "end": {
+              "line": 132,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 94,
+                "column": 76
+              },
+              "end": {
+                "line": 132,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "64ae469319e0530fe2b3a21b06904313a6b48fee98c8cb1389af9785548043de",
+          "body_sha256": "ca49f798a560dd21874b94da3e4615cf2357393932bc457cb1f185d60304d3d6",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxColour StateColor::LightenDarkenColor(const wxColour& color, int amount)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 134,
+              "column": 1
+            },
+            "end": {
+              "line": 175,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 134,
+                "column": 76
+              },
+              "end": {
+                "line": 175,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "f7ed6f0c047afdafcbc54949f25c922d759267de127ac3eaa89c56eaf6ede676",
+          "body_sha256": "f6ca458e6b272a7ee323266fee39c2df84cb2473f52bd272464c3ccd10a3019a",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "std::map<wxColour, wxColour> const & StateColor::GetDarkMap()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 177,
+              "column": 1
+            },
+            "end": {
+              "line": 180,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 178,
+                "column": 1
+              },
+              "end": {
+                "line": 180,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "c708ab6946fe88eb45e6ce1763982130c6d021badc7022427b700b5faa0c9558",
+          "body_sha256": "21154c47fa30da7331724216e106b046b7eaa5cccb053840461f4fa1ea185377",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StateColor::SetDarkMode(bool dark)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 182,
+              "column": 1
+            },
+            "end": {
+              "line": 182,
+              "column": 62
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 182,
+                "column": 41
+              },
+              "end": {
+                "line": 182,
+                "column": 62
+              }
+            }
+          ],
+          "definition_sha256": "dc5457fe8295d974526df43ff6f6874bf3ba2d921d540f61507d5fdf30c2262f",
+          "body_sha256": "9d708368f6660baeaba5f00f5b6fac4bcfc4d3f22461d6efc5c2d61f83798875",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "inline wxColour darkModeColorFor2(wxColour const &color)",
+          "kind": "FREE_FUNCTION",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 184,
+              "column": 1
+            },
+            "end": {
+              "line": 192,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 185,
+                "column": 1
+              },
+              "end": {
+                "line": 192,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "b61adf997869dabaabea1acc6f4fa3c6579545086fdcbb5e837b09fcfbfaa956",
+          "body_sha256": "648982045174b94bcdb4ae557e7a27b8eabdac6cb854cd07297aa521e6bfd7c7",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "std::map<wxColour, wxColour> revert(std::map<wxColour, wxColour> const & map)",
+          "kind": "FREE_FUNCTION",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 194,
+              "column": 1
+            },
+            "end": {
+              "line": 199,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 195,
+                "column": 1
+              },
+              "end": {
+                "line": 199,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "baf32bf83ff32440d4de5d0ea7e80551b18c8a1f5c166bc077b073d5adb233c3",
+          "body_sha256": "7e50cb5e0b7050939dd4dd76cc2a4281d34dcb810166ec5573e9e7cb1ef5edb8",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxColour StateColor::lightModeColorFor(wxColour const &color)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 201,
+              "column": 1
+            },
+            "end": {
+              "line": 208,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 202,
+                "column": 1
+              },
+              "end": {
+                "line": 208,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "1a16d56b6ea9ea27902dfb10929d8530d4200e77d585ca59f9b71fe55b2d94e9",
+          "body_sha256": "878ac06d1ecfd7d3f368a601dd664c515cb3e2ad7786df580ed3d522635ffe72",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxColour StateColor::darkModeColorFor(wxColour const &color)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 210,
+              "column": 1
+            },
+            "end": {
+              "line": 210,
+              "column": 98
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 210,
+                "column": 62
+              },
+              "end": {
+                "line": 210,
+                "column": 98
+              }
+            }
+          ],
+          "definition_sha256": "6405a1afa5709933599bac486bb4295ce01970e94d2f27792c5012c4481711d5",
+          "body_sha256": "488a1df550e3a9c8ede76554014fcb6836bcf5c877bd427af26f288a222f422c",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "StateColor::StateColor(wxColour const &color)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 212,
+              "column": 1
+            },
+            "end": {
+              "line": 212,
+              "column": 68
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 212,
+                "column": 47
+              },
+              "end": {
+                "line": 212,
+                "column": 68
+              }
+            }
+          ],
+          "definition_sha256": "eef2071827c5eb2b1da076b2061fe3453db579125afeb59cae4e606c4c1283a0",
+          "body_sha256": "d46dbbe236c0bd0ca4690281f9185a49d9a5148c9ae9dce26011860b5275419a",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "StateColor::StateColor(wxString const &color)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 214,
+              "column": 1
+            },
+            "end": {
+              "line": 214,
+              "column": 68
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 214,
+                "column": 47
+              },
+              "end": {
+                "line": 214,
+                "column": 68
+              }
+            }
+          ],
+          "definition_sha256": "328d40cdb4958ae12736214414818cee5301d3507096d90506dbe5763b779ff8",
+          "body_sha256": "d46dbbe236c0bd0ca4690281f9185a49d9a5148c9ae9dce26011860b5275419a",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "StateColor::StateColor(unsigned long color)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 216,
+              "column": 1
+            },
+            "end": {
+              "line": 216,
+              "column": 66
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 216,
+                "column": 45
+              },
+              "end": {
+                "line": 216,
+                "column": 66
+              }
+            }
+          ],
+          "definition_sha256": "82a63f72aca077e6e0022d44da8b300c6cb7a26d8ba48af006d6a3d0d132596e",
+          "body_sha256": "d46dbbe236c0bd0ca4690281f9185a49d9a5148c9ae9dce26011860b5275419a",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StateColor::append(wxColour const & color, int states)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 218,
+              "column": 1
+            },
+            "end": {
+              "line": 222,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 219,
+                "column": 1
+              },
+              "end": {
+                "line": 222,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "2f609722838095be7f525ce7b1d22a829c1625a8cb0dc9a5896a9bf6fe6f6397",
+          "body_sha256": "16195693265d4a844530ea84af75b2a530502574f399244cf0db664ad4f62c4e",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StateColor::append(wxString const & color, int states)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 224,
+              "column": 1
+            },
+            "end": {
+              "line": 228,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 225,
+                "column": 1
+              },
+              "end": {
+                "line": 228,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "3c32b442c7ef0f0103034f21cb1c1ef0df2c4ee25612175ae12f886299bf8df3",
+          "body_sha256": "a05aa0992f1ff85dee44e227b255dbe033a5d55e14816f4d0aa145d40c419073",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StateColor::append(unsigned long color, int states)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 230,
+              "column": 1
+            },
+            "end": {
+              "line": 236,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 231,
+                "column": 1
+              },
+              "end": {
+                "line": 236,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "77e809dd42aa0212128962a62a2ec248e98d551487344bcaaf75ddb2af36a985",
+          "body_sha256": "ed45054cae1ed81e23baaed28202bbaa966bb368d8826f804022a05ecaee8bcd",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StateColor::clear()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 238,
+              "column": 1
+            },
+            "end": {
+              "line": 242,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 239,
+                "column": 1
+              },
+              "end": {
+                "line": 242,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "50784dab46eb1f671817de6d3d6873b1fc8b0b93505c203fb2562c01cc9f7db9",
+          "body_sha256": "229b03d05ab77a1dd7fec2f982d02c9195e84701b4d2b43ff4a03cd8aad319e9",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "int StateColor::states() const",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 244,
+              "column": 1
+            },
+            "end": {
+              "line": 252,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 245,
+                "column": 1
+              },
+              "end": {
+                "line": 252,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "04eefe7d1f8df43f7167484fc656faf81c3b03ba4b68b5153458cf94df8d409f",
+          "body_sha256": "b1e12180905e9b70767c0558c3ea9bda5e0bcc84df5f3687830dffed1d086073",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxColour StateColor::defaultColor()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 254,
+              "column": 1
+            },
+            "end": {
+              "line": 256,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 254,
+                "column": 37
+              },
+              "end": {
+                "line": 256,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "be072082812df6c41100c359406705d1d188dfada7b7e42e24285af2e3215a0a",
+          "body_sha256": "6e5e71ecb33fdd312a35d86b539a7053e6243a5e460ed2ac9558fb9170b3fa80",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxColour StateColor::colorForStates(int states)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 258,
+              "column": 1
+            },
+            "end": {
+              "line": 277,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 259,
+                "column": 1
+              },
+              "end": {
+                "line": 277,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "1d49dda9d5cc4686639912bdebc3b36a6e75f17ebe812765060b21b49558b1f2",
+          "body_sha256": "1f396d9a5e37efaad3ee781a6ba83005f7b0b3f36a8eaa99d2de8fcac45d31c7",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxColour StateColor::colorForStatesNoDark(int states)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 279,
+              "column": 1
+            },
+            "end": {
+              "line": 298,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 280,
+                "column": 1
+              },
+              "end": {
+                "line": 298,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "46adf4d196add1b17e5d7442555ca336a3d471c02bd59957fce689fb10bb8762",
+          "body_sha256": "37138cf34dec7f4a4aeb5db4d6dabd697e039ffbdd7e3b57ac48044a9f58e277",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "int StateColor::colorIndexForStates(int states)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 300,
+              "column": 1
+            },
+            "end": {
+              "line": 309,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 301,
+                "column": 1
+              },
+              "end": {
+                "line": 309,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "a67b7091df77006bbd036ffef74c35ecec42a93c6178ff9f593c6fd6894a1c67",
+          "body_sha256": "003b0ec3909e4c3f1b110fc6f83c1fa63f9af6d96d67e26a75d1f78317afcba2",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "bool StateColor::setColorForStates(wxColour const &color, int states)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 311,
+              "column": 1
+            },
+            "end": {
+              "line": 320,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 312,
+                "column": 1
+              },
+              "end": {
+                "line": 320,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "f804bfb41be458902d1bc2efde14f82940a16a152c5eb035e25054052cee3e80",
+          "body_sha256": "0d71a72338f236db4a0b56e3c46fd65456e44c7f9934fdef78556eb90367a7e2",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void StateColor::setTakeFocusedAsHovered(bool set)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 322,
+              "column": 1
+            },
+            "end": {
+              "line": 322,
+              "column": 84
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 322,
+                "column": 52
+              },
+              "end": {
+                "line": 322,
+                "column": 84
+              }
+            }
+          ],
+          "definition_sha256": "fc743f73a5adafa09f3ac550830f52ae2280f0a3ba0697bc75d8247848da4f8b",
+          "body_sha256": "6299ad58c0d8375b31ca99f43db63ad4411f51365a68e88cbb36bc662a68ea36",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        }
+      ],
+      "generated_obligations": [],
+      "custom_scope_candidate": false
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/StateColor.hpp",
+      "source_sha256": "7ff39b976a6bdce09c8b31a54537c293543d1f44f04853f9feb15ba10eae2b70",
+      "parse_valid": null,
+      "inventory_method": "pinned_source_lexical_body_inventory",
+      "explicit_bodies": 5,
+      "obligations": [
+        {
+          "name": "StateColor::StateColor(std::pair<Colors, int>... colors)",
+          "kind": "INLINE_OR_TEMPLATE_BODY",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 41,
+              "column": 5
+            },
+            "end": {
+              "line": 43,
+              "column": 6
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 41,
+                "column": 50
+              },
+              "end": {
+                "line": 43,
+                "column": 6
+              }
+            }
+          ],
+          "definition_sha256": "c5cbb6ec3c6805d4a7173e850aa80ea4b912cca21886aaa9d9979d3980373190",
+          "body_sha256": "695fb8cfdd7fa27094f08fc0b32c8b5acb2d7ccb84105230f0bfd9d0acca55de",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "StateColor::count() const",
+          "kind": "INLINE_OR_TEMPLATE_BODY",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 64,
+              "column": 9
+            },
+            "end": {
+              "line": 64,
+              "column": 53
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 64,
+                "column": 23
+              },
+              "end": {
+                "line": 64,
+                "column": 53
+              }
+            }
+          ],
+          "definition_sha256": "8ca4dd01204c956bb90825130e383649280aea174b8a319581ee504fb790ae95",
+          "body_sha256": "8d65e566b2d3655e90ec26356c20d8ac97d01dbe0bcc8017b1f4e41fbf8d9082",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "StateColor::fill(std::pair<Color, int> color, std::pair<Colors, int>... colors)",
+          "kind": "INLINE_OR_TEMPLATE_BODY",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 83,
+              "column": 10
+            },
+            "end": {
+              "line": 86,
+              "column": 6
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 83,
+                "column": 78
+              },
+              "end": {
+                "line": 86,
+                "column": 6
+              }
+            }
+          ],
+          "definition_sha256": "d75576bc9301a0d0f50ca87341e359c329d51cda03cbe425aa9be960ab1e59d3",
+          "body_sha256": "a9ed96db1f814740ceee076c3957dd3286d914f80701fb30bb261ccfaa25f700",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "StateColor::fillOne(std::pair<Color, int> color)",
+          "kind": "INLINE_OR_TEMPLATE_BODY",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 89,
+              "column": 10
+            },
+            "end": {
+              "line": 91,
+              "column": 6
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 89,
+                "column": 47
+              },
+              "end": {
+                "line": 91,
+                "column": 6
+              }
+            }
+          ],
+          "definition_sha256": "85440c4378ed3b1e634b03d74ffef80703002d8e9cdf6c96c24f2abddb313c04",
+          "body_sha256": "08b1a1696af17f620f4bbbdbea4a06fd5a30ec1fc6e86c8ea9011513d046f0ea",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "StateColor::fill()",
+          "kind": "INLINE_OR_TEMPLATE_BODY",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 93,
+              "column": 10
+            },
+            "end": {
+              "line": 94,
+              "column": 6
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 93,
+                "column": 17
+              },
+              "end": {
+                "line": 94,
+                "column": 6
+              }
+            }
+          ],
+          "definition_sha256": "4a6be00bca215f97ffeea9d719ae8956f8963a5b62ce2ccc583d952a44005d2b",
+          "body_sha256": "9265619237dc049c9efd5c01a5c74a7e99db1a67aa7ef3e2e396e54563e1bc57",
+          "planned_lane": "original_body_retained_no_execution_inferred",
+          "execution_status": "not_executed"
+        }
+      ],
+      "generated_obligations": [],
+      "custom_scope_candidate": false
+    }
+  ],
+  "explicit_body_census": {
+    "src/slic3r/GUI/Widgets/StaticBox.cpp": 15,
+    "src/slic3r/GUI/Widgets/StaticBox.hpp": 0,
+    "src/slic3r/GUI/Widgets/StateHandler.cpp": 12,
+    "src/slic3r/GUI/Widgets/StateHandler.hpp": 1,
+    "src/slic3r/GUI/Widgets/StateColor.cpp": 27,
+    "src/slic3r/GUI/Widgets/StateColor.hpp": 5
+  },
+  "generated_obligation_count": 2,
+  "complete_source_inventory": false,
+  "eligible_for_rebase": false,
+  "native_compilation": false,
+  "native_execution": false,
+  "coverage_credit": false,
+  "source_exclusions": [],
+  "branch_exclusions": [],
+  "platform_obligations": [
+    {
+      "path": "src/slic3r/GUI/Widgets/StaticBox.cpp",
+      "start_line": 116,
+      "end_line": 122,
+      "condition": "__WXMSW__",
+      "status": "unexecuted"
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/StaticBox.cpp",
+      "start_line": 138,
+      "end_line": 157,
+      "condition": "__WXMSW__",
+      "status": "unexecuted",
+      "custom_changed_line": 156,
+      "excluded_from_source_or_branch_denominator": false
+    }
+  ],
+  "unexecuted_state_obligations": [
+    "StaticBox::eraseEvent is unbound in the original event table and is not invoked directly.",
+    "Non-unit DC content scale, zero or negative native dimensions, negative radius/width, failed Create and allocation failures remain unforced.",
+    "StateHandler child attachment/removal, direct set_state and borrowed-color misuse are not replaced or inferred from ordinary StaticBox use.",
+    "The original second-edge Unbind uses owner_ rather than the handler; this profile makes no symmetric-unbind guarantee.",
+    "StateColor LAB/color-science and unrelated public helper bodies remain in the denominator regardless of emission or execution.",
+    "Other platforms, compiler-generated ABI bodies, template instantiations and inactive branches remain unresolved."
+  ],
+  "limitations": [
+    "Lexical spans are not an AST, compiler-emission proof or complete application inventory.",
+    "All six original files remain bound. StateHandler/StateColor are unchanged upstream dependencies, not extra custom-file credit.",
+    "Native emitted function, line and branch records will be retained separately without deleting missing or zero-count source obligations."
+  ]
+}

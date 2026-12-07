@@ -1,0 +1,909 @@
+{
+  "schema_version": 1,
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "platform": "linux",
+  "configuration": "C++17; real wx GTK Unicode; original application Unicode/I18N defines; no include overlay",
+  "generator_sha256": "0b3a7ac206422ea37eb81fb9fd4be0c05e3a5c1eb6be1bd6a16302503019920c",
+  "libclang_package_version": "18.1.1",
+  "resource_directory": "/workspace/scratch/2643395b34b0/toggle-review/clang-resource",
+  "arguments": [
+    "-x",
+    "c++",
+    "-resource-dir=/workspace/scratch/2643395b34b0/toggle-review/clang-resource",
+    "-std=c++17",
+    "-O0",
+    "-g0",
+    "-pthread",
+    "-DwxUSE_UNICODE",
+    "-D_UNICODE",
+    "-DUNICODE",
+    "-DWXINTL_NO_GETTEXT_MACRO",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/toggle_controls",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/Widgets",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+    "-I/workspace/scratch/2643395b34b0/toggle-review/headers/usr/include/wx-3.2",
+    "-I/workspace/scratch/2643395b34b0/toggle-review/headers/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+    "-D__WXGTK__",
+    "-I/workspace/scratch/2643395b34b0/toggle-review/headers/usr/include"
+  ],
+  "complete_source_inventory": false,
+  "eligible_for_rebase": false,
+  "limitations": [
+    "Only active explicit bodies in this Linux/C++17 configuration are inventoried.",
+    "All ten bound event lambdas and both inline destructors are independent explicit bodies. Generated or uninstantiated methods are not credited from declarations.",
+    "Source-span ABI matches are execution observations, not equivalence proofs. Inactive platform code and all template instantiations are not established."
+  ],
+  "original_dependencies_sha256": {
+    "src/slic3r/GUI/Widgets/FFToggleButton.cpp": "1869516fd7f981d348be35619f20f452a831c0305f551c97a6829d916ec1814c",
+    "src/slic3r/GUI/Widgets/FFToggleButton.hpp": "98e139dc622eea9fe032d81875b3f1ecb13b80d1da2e6177e1fd2532c4d830ef"
+  },
+  "files": [
+    {
+      "path": "src/slic3r/GUI/Widgets/FFToggleButton.cpp",
+      "source_sha256": "1869516fd7f981d348be35619f20f452a831c0305f551c97a6829d916ec1814c",
+      "parse_valid": true,
+      "diagnostics": [],
+      "explicit_bodies": 28,
+      "obligations": [
+        {
+          "name": "FFToggleButton::FFToggleButton(wxWindow *, const wxString &, wxWindowID)",
+          "kind": "CONSTRUCTOR",
+          "usr": "c:@S@FFToggleButton@F@FFToggleButton#*$@S@wxWindow#&1$@S@wxString#I#",
+          "mangled_name": "_ZN14FFToggleButtonC1EP8wxWindowRK8wxStringi",
+          "definition_extent": {
+            "start": {
+              "line": 4,
+              "column": 1
+            },
+            "end": {
+              "line": 16,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 6,
+                "column": 1
+              },
+              "end": {
+                "line": 16,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFToggleButton::FFToggleButton(wxWindow *, const wxString &, wxWindowID)::<lambda@10:27>",
+          "kind": "LAMBDA_EXPR",
+          "usr": "",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 10,
+              "column": 27
+            },
+            "end": {
+              "line": 10,
+              "column": 99
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 10,
+                "column": 51
+              },
+              "end": {
+                "line": 10,
+                "column": 99
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFToggleButton::FFToggleButton(wxWindow *, const wxString &, wxWindowID)::<lambda@11:27>",
+          "kind": "LAMBDA_EXPR",
+          "usr": "",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 11,
+              "column": 27
+            },
+            "end": {
+              "line": 11,
+              "column": 121
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 11,
+                "column": 51
+              },
+              "end": {
+                "line": 11,
+                "column": 121
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFToggleButton::FFToggleButton(wxWindow *, const wxString &, wxWindowID)::<lambda@12:24>",
+          "kind": "LAMBDA_EXPR",
+          "usr": "",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 12,
+              "column": 24
+            },
+            "end": {
+              "line": 12,
+              "column": 96
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 12,
+                "column": 48
+              },
+              "end": {
+                "line": 12,
+                "column": 96
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFToggleButton::FFToggleButton(wxWindow *, const wxString &, wxWindowID)::<lambda@13:22>",
+          "kind": "LAMBDA_EXPR",
+          "usr": "",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 13,
+              "column": 22
+            },
+            "end": {
+              "line": 13,
+              "column": 95
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 13,
+                "column": 46
+              },
+              "end": {
+                "line": 13,
+                "column": 95
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFToggleButton::FFToggleButton(wxWindow *, const wxString &, wxWindowID)::<lambda@14:27>",
+          "kind": "LAMBDA_EXPR",
+          "usr": "",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 14,
+              "column": 27
+            },
+            "end": {
+              "line": 14,
+              "column": 81
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 14,
+                "column": 53
+              },
+              "end": {
+                "line": 14,
+                "column": 81
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFToggleButton::SetValue(bool)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFToggleButton@F@SetValue#b#",
+          "mangled_name": "_ZN14FFToggleButton8SetValueEb",
+          "definition_extent": {
+            "start": {
+              "line": 18,
+              "column": 1
+            },
+            "end": {
+              "line": 22,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 19,
+                "column": 1
+              },
+              "end": {
+                "line": 22,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFToggleButton::setNormalColor(const wxColour &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFToggleButton@F@setNormalColor#&1$@S@wxColour#",
+          "mangled_name": "_ZN14FFToggleButton14setNormalColorERK8wxColour",
+          "definition_extent": {
+            "start": {
+              "line": 24,
+              "column": 1
+            },
+            "end": {
+              "line": 27,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 25,
+                "column": 1
+              },
+              "end": {
+                "line": 27,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFToggleButton::setNormalHoverColor(const wxColour &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFToggleButton@F@setNormalHoverColor#&1$@S@wxColour#",
+          "mangled_name": "_ZN14FFToggleButton19setNormalHoverColorERK8wxColour",
+          "definition_extent": {
+            "start": {
+              "line": 29,
+              "column": 1
+            },
+            "end": {
+              "line": 32,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 30,
+                "column": 1
+              },
+              "end": {
+                "line": 32,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFToggleButton::setNormalPressColor(const wxColour &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFToggleButton@F@setNormalPressColor#&1$@S@wxColour#",
+          "mangled_name": "_ZN14FFToggleButton19setNormalPressColorERK8wxColour",
+          "definition_extent": {
+            "start": {
+              "line": 34,
+              "column": 1
+            },
+            "end": {
+              "line": 37,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 35,
+                "column": 1
+              },
+              "end": {
+                "line": 37,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFToggleButton::setSelectColor(const wxColour &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFToggleButton@F@setSelectColor#&1$@S@wxColour#",
+          "mangled_name": "_ZN14FFToggleButton14setSelectColorERK8wxColour",
+          "definition_extent": {
+            "start": {
+              "line": 39,
+              "column": 1
+            },
+            "end": {
+              "line": 42,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 40,
+                "column": 1
+              },
+              "end": {
+                "line": 42,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFToggleButton::setSelectHoverColor(const wxColour &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFToggleButton@F@setSelectHoverColor#&1$@S@wxColour#",
+          "mangled_name": "_ZN14FFToggleButton19setSelectHoverColorERK8wxColour",
+          "definition_extent": {
+            "start": {
+              "line": 44,
+              "column": 1
+            },
+            "end": {
+              "line": 47,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 45,
+                "column": 1
+              },
+              "end": {
+                "line": 47,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFToggleButton::setSelectPressColor(const wxColour &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFToggleButton@F@setSelectPressColor#&1$@S@wxColour#",
+          "mangled_name": "_ZN14FFToggleButton19setSelectPressColorERK8wxColour",
+          "definition_extent": {
+            "start": {
+              "line": 49,
+              "column": 1
+            },
+            "end": {
+              "line": 52,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 50,
+                "column": 1
+              },
+              "end": {
+                "line": 52,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFToggleButton::updateState()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFToggleButton@F@updateState#",
+          "mangled_name": "_ZN14FFToggleButton11updateStateEv",
+          "definition_extent": {
+            "start": {
+              "line": 54,
+              "column": 1
+            },
+            "end": {
+              "line": 74,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 55,
+                "column": 1
+              },
+              "end": {
+                "line": 74,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFBitmapToggleButton::FFBitmapToggleButton(wxWindow *, wxWindowID, const wxPoint &, const wxSize &)",
+          "kind": "CONSTRUCTOR",
+          "usr": "c:@S@FFBitmapToggleButton@F@FFBitmapToggleButton#*$@S@wxWindow#I#&1$@S@wxPoint#&1$@S@wxSize#",
+          "mangled_name": "_ZN20FFBitmapToggleButtonC1EP8wxWindowiRK7wxPointRK6wxSize",
+          "definition_extent": {
+            "start": {
+              "line": 77,
+              "column": 1
+            },
+            "end": {
+              "line": 89,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 80,
+                "column": 1
+              },
+              "end": {
+                "line": 89,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFBitmapToggleButton::FFBitmapToggleButton(wxWindow *, wxWindowID, const wxPoint &, const wxSize &)::<lambda@84:27>",
+          "kind": "LAMBDA_EXPR",
+          "usr": "",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 84,
+              "column": 27
+            },
+            "end": {
+              "line": 84,
+              "column": 99
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 84,
+                "column": 51
+              },
+              "end": {
+                "line": 84,
+                "column": 99
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFBitmapToggleButton::FFBitmapToggleButton(wxWindow *, wxWindowID, const wxPoint &, const wxSize &)::<lambda@85:27>",
+          "kind": "LAMBDA_EXPR",
+          "usr": "",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 85,
+              "column": 27
+            },
+            "end": {
+              "line": 85,
+              "column": 121
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 85,
+                "column": 51
+              },
+              "end": {
+                "line": 85,
+                "column": 121
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFBitmapToggleButton::FFBitmapToggleButton(wxWindow *, wxWindowID, const wxPoint &, const wxSize &)::<lambda@86:24>",
+          "kind": "LAMBDA_EXPR",
+          "usr": "",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 86,
+              "column": 24
+            },
+            "end": {
+              "line": 86,
+              "column": 96
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 86,
+                "column": 48
+              },
+              "end": {
+                "line": 86,
+                "column": 96
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFBitmapToggleButton::FFBitmapToggleButton(wxWindow *, wxWindowID, const wxPoint &, const wxSize &)::<lambda@87:22>",
+          "kind": "LAMBDA_EXPR",
+          "usr": "",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 87,
+              "column": 22
+            },
+            "end": {
+              "line": 87,
+              "column": 95
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 87,
+                "column": 46
+              },
+              "end": {
+                "line": 87,
+                "column": 95
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFBitmapToggleButton::FFBitmapToggleButton(wxWindow *, wxWindowID, const wxPoint &, const wxSize &)::<lambda@88:27>",
+          "kind": "LAMBDA_EXPR",
+          "usr": "",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 88,
+              "column": 27
+            },
+            "end": {
+              "line": 88,
+              "column": 81
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 88,
+                "column": 53
+              },
+              "end": {
+                "line": 88,
+                "column": 81
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFBitmapToggleButton::SetValue(bool)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFBitmapToggleButton@F@SetValue#b#",
+          "mangled_name": "_ZN20FFBitmapToggleButton8SetValueEb",
+          "definition_extent": {
+            "start": {
+              "line": 91,
+              "column": 1
+            },
+            "end": {
+              "line": 95,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 92,
+                "column": 1
+              },
+              "end": {
+                "line": 95,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFBitmapToggleButton::setNormalBitmap(const wxBitmap &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFBitmapToggleButton@F@setNormalBitmap#&1$@S@wxBitmap#",
+          "mangled_name": "_ZN20FFBitmapToggleButton15setNormalBitmapERK8wxBitmap",
+          "definition_extent": {
+            "start": {
+              "line": 97,
+              "column": 1
+            },
+            "end": {
+              "line": 100,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 98,
+                "column": 1
+              },
+              "end": {
+                "line": 100,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFBitmapToggleButton::setNormalHoverBitmap(const wxBitmap &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFBitmapToggleButton@F@setNormalHoverBitmap#&1$@S@wxBitmap#",
+          "mangled_name": "_ZN20FFBitmapToggleButton20setNormalHoverBitmapERK8wxBitmap",
+          "definition_extent": {
+            "start": {
+              "line": 102,
+              "column": 1
+            },
+            "end": {
+              "line": 105,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 103,
+                "column": 1
+              },
+              "end": {
+                "line": 105,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFBitmapToggleButton::setNormalPressBitmap(const wxBitmap &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFBitmapToggleButton@F@setNormalPressBitmap#&1$@S@wxBitmap#",
+          "mangled_name": "_ZN20FFBitmapToggleButton20setNormalPressBitmapERK8wxBitmap",
+          "definition_extent": {
+            "start": {
+              "line": 107,
+              "column": 1
+            },
+            "end": {
+              "line": 110,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 108,
+                "column": 1
+              },
+              "end": {
+                "line": 110,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFBitmapToggleButton::setSelectBitmap(const wxBitmap &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFBitmapToggleButton@F@setSelectBitmap#&1$@S@wxBitmap#",
+          "mangled_name": "_ZN20FFBitmapToggleButton15setSelectBitmapERK8wxBitmap",
+          "definition_extent": {
+            "start": {
+              "line": 112,
+              "column": 1
+            },
+            "end": {
+              "line": 115,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 113,
+                "column": 1
+              },
+              "end": {
+                "line": 115,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFBitmapToggleButton::setSelectHoverBitmap(const wxBitmap &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFBitmapToggleButton@F@setSelectHoverBitmap#&1$@S@wxBitmap#",
+          "mangled_name": "_ZN20FFBitmapToggleButton20setSelectHoverBitmapERK8wxBitmap",
+          "definition_extent": {
+            "start": {
+              "line": 117,
+              "column": 1
+            },
+            "end": {
+              "line": 120,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 118,
+                "column": 1
+              },
+              "end": {
+                "line": 120,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFBitmapToggleButton::setSelectPressBitmap(const wxBitmap &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFBitmapToggleButton@F@setSelectPressBitmap#&1$@S@wxBitmap#",
+          "mangled_name": "_ZN20FFBitmapToggleButton20setSelectPressBitmapERK8wxBitmap",
+          "definition_extent": {
+            "start": {
+              "line": 122,
+              "column": 1
+            },
+            "end": {
+              "line": 125,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 123,
+                "column": 1
+              },
+              "end": {
+                "line": 125,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFBitmapToggleButton::updateState()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFBitmapToggleButton@F@updateState#",
+          "mangled_name": "_ZN20FFBitmapToggleButton11updateStateEv",
+          "definition_extent": {
+            "start": {
+              "line": 127,
+              "column": 1
+            },
+            "end": {
+              "line": 147,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 128,
+                "column": 1
+              },
+              "end": {
+                "line": 147,
+                "column": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/FFToggleButton.hpp",
+      "source_sha256": "98e139dc622eea9fe032d81875b3f1ecb13b80d1da2e6177e1fd2532c4d830ef",
+      "parse_valid": true,
+      "diagnostics": [],
+      "explicit_bodies": 2,
+      "obligations": [
+        {
+          "name": "FFToggleButton::~FFToggleButton()",
+          "kind": "DESTRUCTOR",
+          "usr": "c:@S@FFToggleButton@F@~FFToggleButton#",
+          "mangled_name": "_ZN14FFToggleButtonD1Ev",
+          "definition_extent": {
+            "start": {
+              "line": 10,
+              "column": 2
+            },
+            "end": {
+              "line": 10,
+              "column": 22
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 10,
+                "column": 20
+              },
+              "end": {
+                "line": 10,
+                "column": 22
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFBitmapToggleButton::~FFBitmapToggleButton()",
+          "kind": "DESTRUCTOR",
+          "usr": "c:@S@FFBitmapToggleButton@F@~FFBitmapToggleButton#",
+          "mangled_name": "_ZN20FFBitmapToggleButtonD1Ev",
+          "definition_extent": {
+            "start": {
+              "line": 40,
+              "column": 2
+            },
+            "end": {
+              "line": 40,
+              "column": 28
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 40,
+                "column": 26
+              },
+              "end": {
+                "line": 40,
+                "column": 28
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fixture_syntax_preflight": [
+    {
+      "path": "tests/flashforge/toggle_controls/test_toggle_controls.cpp",
+      "source_sha256": "24a5a92b52f3cfcc02c9cf1acd5ef38e7aab4b9762e62a95032698c573488329",
+      "status": "syntax_parsed_only",
+      "diagnostics": [],
+      "native_execution": false
+    }
+  ]
+}

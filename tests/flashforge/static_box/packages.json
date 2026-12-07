@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "purpose": "source_derived_original_static_box_selected_profile",
+  "native_build_closure_proven_for_this_suite": false,
+  "packages": [
+    "build-essential", "git", "pkg-config", "python3",
+    "libwxgtk3.2-dev", "libgtk-3-dev", "libcairo2-dev",
+    "libboost-dev", "libboost-log-dev", "libboost-thread-dev",
+    "libeigen3-dev", "libtbb-dev", "libcereal-dev", "libssl-dev",
+    "xvfb", "xauth"
+  ],
+  "notes": [
+    "The actual wx-config version must be 3.2.4 and the fixture must observe genuine enabled wx assertion support.",
+    "The original application PCH, real wx/GTK/Cairo and retained version header are compiled without compatibility declarations.",
+    "The earlier uncredited constructor diagnostic compiled the original three TUs but did not run this fixture or prove this link without section garbage collection.",
+    "No GUI_App, target widget, paint, asset-loading or state-handler implementation is replaced.",
+    "The future compiler dependency files, full linker trace and loaded-library identities establish actual build inputs."
+  ]
+}

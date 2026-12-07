@@ -1,0 +1,804 @@
+{
+  "schema_version": 1,
+  "suite": "flashforge_web_bridge",
+  "status": "passed",
+  "coverage_kind": "v8_precise",
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "platform": "linux",
+  "report": "build/web-bridge-final/RESULT.json",
+  "report_sha256": "c649e010aefbe766072811b286a606ce7853f4485f78a7a3b0ddd460f3918914",
+  "artifact_paths_relative_to": "build/web-bridge-final",
+  "source": "source/globalapi.js",
+  "source_sha256": "d3f5d07fc7ef8d5a1864fc13712cb0c05c93498ddf1692f556f20091c5d68037",
+  "source_binding": {
+    "original_path": "resources/web/orca/js/globalapi.js",
+    "git_blob": "f0ea1b675c452e8580af03752a32639ef08625f1",
+    "bytes": 6794,
+    "utf16_code_units": 6458,
+    "whole_original_file_loaded": true,
+    "custom_functions_replaced": false
+  },
+  "runtime": {
+    "executable": "node-runtime",
+    "executable_sha256": "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa",
+    "node": "v24.22.3",
+    "v8": "13.6.233.17-node.63",
+    "platform": "linux",
+    "arch": "x64",
+    "timezone": "UTC",
+    "flags": []
+  },
+  "parser": {
+    "name": "Acorn",
+    "version": "8.18.0",
+    "bundled_module": "internal/deps/acorn/acorn/dist/acorn",
+    "source": "parser-source.cjs",
+    "source_sha256": "fc3ed7b81e58464715d0291402892f22c3d86ea75302645a330390f85d8015c9",
+    "supplied_by_node_version": "v24.22.3",
+    "mechanism": "Node bundled source extracted through process.binding(natives); exact source snapshot retained",
+    "uses_undocumented_node_exposure": true,
+    "ecma_version": 2024,
+    "source_type": "script"
+  },
+  "fixture_files_sha256": {
+    "fixture-snapshot/run.py": "a50171fbc1281c5262e307fc40cd09670ea4ec916a746bf1620ae8c5339f08f4",
+    "fixture-snapshot/harness.cjs": "55e3c68ac6f79fdffb0f15fe661b043183d5c79cc88aaca6deed71cb1915d056",
+    "fixture-snapshot/collaborators.cjs": "0f8be57d272b1a620d651436d105f3a8261c9d68fe04b5f798df8f6a5071eb2c",
+    "fixture-snapshot/inventory.cjs": "de68be94ca60dfb4061c651546796b684d0a05c691d1f710b25c9c570bc83d43",
+    "fixture-snapshot/baseline.json": "c77b4f21fc216193536a98f1df1f5c437d7b2ca4a7fd34147e4f22722a6592c0"
+  },
+  "independent_inventory": {
+    "path": "source-body-inventory.json",
+    "sha256": "3b0fe28684fa00721f73152920ccd18081a2e440af861c1a733a06678024c628",
+    "explicit_function_bodies": 22,
+    "complete_explicit_function_inventory_for_this_file": true,
+    "includes_dynamic_generated_functions": false
+  },
+  "positive_execution": {
+    "path": "positive-result.json",
+    "sha256": "266a87118c97efefbedd8cdedb21a0ccbb5b3b2c7592158ae43a4a3bfe99efb8",
+    "cases": 75,
+    "cases_passed": 75,
+    "assertions_passed": 151
+  },
+  "coverage": {
+    "format": "Node Inspector Profiler.takePreciseCoverage raw protocol result",
+    "target_source_url": "flashforge-frozen://c45cc8216c184574c36873314ae7caea67c7a1ad/resources/web/orca/js/globalapi.js",
+    "raw": "v8-precise-raw.json",
+    "raw_sha256": "ced3ba0ce3e064f3b57cd298a6f9e75d9f51f6f713eefb6c5c014d3b2b2ab4c2",
+    "observations": "coverage-observations.json",
+    "observations_sha256": "bcd8975f0b0231714bdf75258774e9c4349f9567ff8b783a66fd3f8c1fbd4796",
+    "source_v8_function_records": 23,
+    "explicit_ast_function_bodies": 22,
+    "explicit_bodies_with_positive_execution_count": 22,
+    "unexecuted_explicit_bodies": [],
+    "observed_v8_range_records": 58,
+    "observed_v8_range_records_with_positive_count": 58,
+    "zero_count_v8_range_records": [],
+    "range_counts_are_cfg_branch_coverage": false,
+    "range_counts_are_line_or_statement_coverage": false
+  },
+  "function_bodies": [
+    {
+      "name": "GetFullToday",
+      "definition_location": {
+        "start": {
+          "line": 3,
+          "column": 0
+        },
+        "end": {
+          "line": 20,
+          "column": 1
+        }
+      },
+      "body_location": {
+        "start": {
+          "line": 4,
+          "column": 0
+        },
+        "end": {
+          "line": 20,
+          "column": 1
+        }
+      },
+      "start_offset": 63,
+      "end_offset": 347,
+      "execution_count": 3,
+      "join": "exact UTF-16 definition start and exclusive end offsets"
+    },
+    {
+      "name": "GetFullDate",
+      "definition_location": {
+        "start": {
+          "line": 22,
+          "column": 0
+        },
+        "end": {
+          "line": 63,
+          "column": 1
+        }
+      },
+      "body_location": {
+        "start": {
+          "line": 23,
+          "column": 0
+        },
+        "end": {
+          "line": 63,
+          "column": 1
+        }
+      },
+      "start_offset": 349,
+      "end_offset": 1168,
+      "execution_count": 5,
+      "join": "exact UTF-16 definition start and exclusive end offsets"
+    },
+    {
+      "name": "Unixtimestamp2Date",
+      "definition_location": {
+        "start": {
+          "line": 66,
+          "column": 0
+        },
+        "end": {
+          "line": 94,
+          "column": 1
+        }
+      },
+      "body_location": {
+        "start": {
+          "line": 67,
+          "column": 0
+        },
+        "end": {
+          "line": 94,
+          "column": 1
+        }
+      },
+      "start_offset": 1171,
+      "end_offset": 1725,
+      "execution_count": 7,
+      "join": "exact UTF-16 definition start and exclusive end offsets"
+    },
+    {
+      "name": "Array.prototype.in_array",
+      "definition_location": {
+        "start": {
+          "line": 98,
+          "column": 27
+        },
+        "end": {
+          "line": 106,
+          "column": 2
+        }
+      },
+      "body_location": {
+        "start": {
+          "line": 98,
+          "column": 40
+        },
+        "end": {
+          "line": 106,
+          "column": 2
+        }
+      },
+      "start_offset": 1797,
+      "end_offset": 1950,
+      "execution_count": 11,
+      "join": "exact UTF-16 definition start and exclusive end offsets"
+    },
+    {
+      "name": "String.prototype.trim",
+      "definition_location": {
+        "start": {
+          "line": 114,
+          "column": 22
+        },
+        "end": {
+          "line": 117,
+          "column": 1
+        }
+      },
+      "body_location": {
+        "start": {
+          "line": 115,
+          "column": 0
+        },
+        "end": {
+          "line": 117,
+          "column": 1
+        }
+      },
+      "start_offset": 2062,
+      "end_offset": 2124,
+      "execution_count": 6,
+      "join": "exact UTF-16 definition start and exclusive end offsets"
+    },
+    {
+      "name": "String.prototype.ltrim",
+      "definition_location": {
+        "start": {
+          "line": 121,
+          "column": 23
+        },
+        "end": {
+          "line": 124,
+          "column": 1
+        }
+      },
+      "body_location": {
+        "start": {
+          "line": 122,
+          "column": 0
+        },
+        "end": {
+          "line": 124,
+          "column": 1
+        }
+      },
+      "start_offset": 2180,
+      "end_offset": 2234,
+      "execution_count": 5,
+      "join": "exact UTF-16 definition start and exclusive end offsets"
+    },
+    {
+      "name": "String.prototype.rtrim",
+      "definition_location": {
+        "start": {
+          "line": 128,
+          "column": 23
+        },
+        "end": {
+          "line": 131,
+          "column": 1
+        }
+      },
+      "body_location": {
+        "start": {
+          "line": 129,
+          "column": 0
+        },
+        "end": {
+          "line": 131,
+          "column": 1
+        }
+      },
+      "start_offset": 2291,
+      "end_offset": 2345,
+      "execution_count": 5,
+      "join": "exact UTF-16 definition start and exclusive end offsets"
+    },
+    {
+      "name": "GetQueryString",
+      "definition_location": {
+        "start": {
+          "line": 135,
+          "column": 0
+        },
+        "end": {
+          "line": 147,
+          "column": 1
+        }
+      },
+      "body_location": {
+        "start": {
+          "line": 136,
+          "column": 0
+        },
+        "end": {
+          "line": 147,
+          "column": 1
+        }
+      },
+      "start_offset": 2389,
+      "end_offset": 2619,
+      "execution_count": 10,
+      "join": "exact UTF-16 definition start and exclusive end offsets"
+    },
+    {
+      "name": "GetGetStr",
+      "definition_location": {
+        "start": {
+          "line": 149,
+          "column": 0
+        },
+        "end": {
+          "line": 164,
+          "column": 1
+        }
+      },
+      "body_location": {
+        "start": {
+          "line": 150,
+          "column": 0
+        },
+        "end": {
+          "line": 164,
+          "column": 1
+        }
+      },
+      "start_offset": 2622,
+      "end_offset": 2865,
+      "execution_count": 3,
+      "join": "exact UTF-16 definition start and exclusive end offsets"
+    },
+    {
+      "name": "IsJson",
+      "definition_location": {
+        "start": {
+          "line": 175,
+          "column": 0
+        },
+        "end": {
+          "line": 188,
+          "column": 1
+        }
+      },
+      "body_location": {
+        "start": {
+          "line": 176,
+          "column": 0
+        },
+        "end": {
+          "line": 188,
+          "column": 1
+        }
+      },
+      "start_offset": 3043,
+      "end_offset": 3190,
+      "execution_count": 10,
+      "join": "exact UTF-16 definition start and exclusive end offsets"
+    },
+    {
+      "name": "HttpReq",
+      "definition_location": {
+        "start": {
+          "line": 198,
+          "column": 0
+        },
+        "end": {
+          "line": 210,
+          "column": 1
+        }
+      },
+      "body_location": {
+        "start": {
+          "line": 199,
+          "column": 0
+        },
+        "end": {
+          "line": 210,
+          "column": 1
+        }
+      },
+      "start_offset": 3384,
+      "end_offset": 3605,
+      "execution_count": 5,
+      "join": "exact UTF-16 definition start and exclusive end offsets"
+    },
+    {
+      "name": "setCookie",
+      "definition_location": {
+        "start": {
+          "line": 213,
+          "column": 0
+        },
+        "end": {
+          "line": 229,
+          "column": 1
+        }
+      },
+      "body_location": {
+        "start": {
+          "line": 213,
+          "column": 49
+        },
+        "end": {
+          "line": 229,
+          "column": 1
+        }
+      },
+      "start_offset": 3662,
+      "end_offset": 4335,
+      "execution_count": 7,
+      "join": "exact UTF-16 definition start and exclusive end offsets"
+    },
+    {
+      "name": "getCookie",
+      "definition_location": {
+        "start": {
+          "line": 231,
+          "column": 0
+        },
+        "end": {
+          "line": 244,
+          "column": 1
+        }
+      },
+      "body_location": {
+        "start": {
+          "line": 232,
+          "column": 0
+        },
+        "end": {
+          "line": 244,
+          "column": 1
+        }
+      },
+      "start_offset": 4337,
+      "end_offset": 4769,
+      "execution_count": 9,
+      "join": "exact UTF-16 definition start and exclusive end offsets"
+    },
+    {
+      "name": "checkCookie",
+      "definition_location": {
+        "start": {
+          "line": 246,
+          "column": 0
+        },
+        "end": {
+          "line": 253,
+          "column": 1
+        }
+      },
+      "body_location": {
+        "start": {
+          "line": 246,
+          "column": 29
+        },
+        "end": {
+          "line": 253,
+          "column": 1
+        }
+      },
+      "start_offset": 4771,
+      "end_offset": 4991,
+      "execution_count": 2,
+      "join": "exact UTF-16 definition start and exclusive end offsets"
+    },
+    {
+      "name": "clearCookie",
+      "definition_location": {
+        "start": {
+          "line": 255,
+          "column": 0
+        },
+        "end": {
+          "line": 257,
+          "column": 1
+        }
+      },
+      "body_location": {
+        "start": {
+          "line": 255,
+          "column": 27
+        },
+        "end": {
+          "line": 257,
+          "column": 1
+        }
+      },
+      "start_offset": 4993,
+      "end_offset": 5058,
+      "execution_count": 1,
+      "join": "exact UTF-16 definition start and exclusive end offsets"
+    },
+    {
+      "name": "IsInSlicer",
+      "definition_location": {
+        "start": {
+          "line": 261,
+          "column": 0
+        },
+        "end": {
+          "line": 266,
+          "column": 1
+        }
+      },
+      "body_location": {
+        "start": {
+          "line": 262,
+          "column": 0
+        },
+        "end": {
+          "line": 266,
+          "column": 1
+        }
+      },
+      "start_offset": 5098,
+      "end_offset": 5209,
+      "execution_count": 8,
+      "join": "exact UTF-16 definition start and exclusive end offsets"
+    },
+    {
+      "name": "SendWXMessage",
+      "definition_location": {
+        "start": {
+          "line": 270,
+          "column": 0
+        },
+        "end": {
+          "line": 280,
+          "column": 1
+        }
+      },
+      "body_location": {
+        "start": {
+          "line": 271,
+          "column": 0
+        },
+        "end": {
+          "line": 280,
+          "column": 1
+        }
+      },
+      "start_offset": 5213,
+      "end_offset": 5356,
+      "execution_count": 6,
+      "join": "exact UTF-16 definition start and exclusive end offsets"
+    },
+    {
+      "name": "RemoveCssLink",
+      "definition_location": {
+        "start": {
+          "line": 284,
+          "column": 0
+        },
+        "end": {
+          "line": 293,
+          "column": 1
+        }
+      },
+      "body_location": {
+        "start": {
+          "line": 285,
+          "column": 0
+        },
+        "end": {
+          "line": 293,
+          "column": 1
+        }
+      },
+      "start_offset": 5390,
+      "end_offset": 5561,
+      "execution_count": 4,
+      "join": "exact UTF-16 definition start and exclusive end offsets"
+    },
+    {
+      "name": "AddCssLink",
+      "definition_location": {
+        "start": {
+          "line": 295,
+          "column": 0
+        },
+        "end": {
+          "line": 303,
+          "column": 1
+        }
+      },
+      "body_location": {
+        "start": {
+          "line": 296,
+          "column": 0
+        },
+        "end": {
+          "line": 303,
+          "column": 1
+        }
+      },
+      "start_offset": 5563,
+      "end_offset": 5796,
+      "execution_count": 5,
+      "join": "exact UTF-16 definition start and exclusive end offsets"
+    },
+    {
+      "name": "CheckCssLinkExist",
+      "definition_location": {
+        "start": {
+          "line": 305,
+          "column": 0
+        },
+        "end": {
+          "line": 311,
+          "column": 1
+        }
+      },
+      "body_location": {
+        "start": {
+          "line": 306,
+          "column": 0
+        },
+        "end": {
+          "line": 311,
+          "column": 1
+        }
+      },
+      "start_offset": 5798,
+      "end_offset": 5930,
+      "execution_count": 24,
+      "join": "exact UTF-16 definition start and exclusive end offsets"
+    },
+    {
+      "name": "SwitchDarkMode",
+      "definition_location": {
+        "start": {
+          "line": 316,
+          "column": 0
+        },
+        "end": {
+          "line": 320,
+          "column": 1
+        }
+      },
+      "body_location": {
+        "start": {
+          "line": 317,
+          "column": 0
+        },
+        "end": {
+          "line": 320,
+          "column": 1
+        }
+      },
+      "start_offset": 5960,
+      "end_offset": 6098,
+      "execution_count": 4,
+      "join": "exact UTF-16 definition start and exclusive end offsets"
+    },
+    {
+      "name": "ExecuteDarkMode",
+      "definition_location": {
+        "start": {
+          "line": 322,
+          "column": 0
+        },
+        "end": {
+          "line": 340,
+          "column": 1
+        }
+      },
+      "body_location": {
+        "start": {
+          "line": 323,
+          "column": 0
+        },
+        "end": {
+          "line": 340,
+          "column": 1
+        }
+      },
+      "start_offset": 6100,
+      "end_offset": 6425,
+      "execution_count": 13,
+      "join": "exact UTF-16 definition start and exclusive end offsets"
+    }
+  ],
+  "mutation_controls_rejected": 11,
+  "mutations": [
+    {
+      "name": "missing_month_padding",
+      "expected_failing_case": "today_padded",
+      "expected_assertion_observed": true,
+      "rejected": true,
+      "counts_toward_positive_coverage": false
+    },
+    {
+      "name": "array_substring_membership",
+      "expected_failing_case": "array_element_boundaries",
+      "expected_assertion_observed": true,
+      "rejected": true,
+      "counts_toward_positive_coverage": false
+    },
+    {
+      "name": "query_decoding_removed",
+      "expected_failing_case": "query_percent_decoding",
+      "expected_assertion_observed": true,
+      "rejected": true,
+      "counts_toward_positive_coverage": false
+    },
+    {
+      "name": "json_failure_becomes_object",
+      "expected_failing_case": "json_invalid_is_null",
+      "expected_assertion_observed": true,
+      "rejected": true,
+      "counts_toward_positive_coverage": false
+    },
+    {
+      "name": "get_forwards_unexpected_payload",
+      "expected_failing_case": "get_forwards_only_url_and_callback",
+      "expected_assertion_observed": true,
+      "rejected": true,
+      "counts_toward_positive_coverage": false
+    },
+    {
+      "name": "cookie_seconds_treated_as_milliseconds",
+      "expected_failing_case": "cookie_expiry_and_path",
+      "expected_assertion_observed": true,
+      "rejected": true,
+      "counts_toward_positive_coverage": false
+    },
+    {
+      "name": "wx_guard_reversed",
+      "expected_failing_case": "wx_without_slicer_logs_but_does_not_dispatch",
+      "expected_assertion_observed": true,
+      "rejected": true,
+      "counts_toward_positive_coverage": false
+    },
+    {
+      "name": "css_removal_skips_last_match",
+      "expected_failing_case": "remove_multiple_css_links",
+      "expected_assertion_observed": true,
+      "rejected": true,
+      "counts_toward_positive_coverage": false
+    },
+    {
+      "name": "dark_mode_duplicates_links",
+      "expected_failing_case": "dark_mode_idempotent",
+      "expected_assertion_observed": true,
+      "rejected": true,
+      "counts_toward_positive_coverage": false
+    },
+    {
+      "name": "light_mode_keeps_dark_stylesheet",
+      "expected_failing_case": "light_mode_removes_matching_links",
+      "expected_assertion_observed": true,
+      "rejected": true,
+      "counts_toward_positive_coverage": false
+    },
+    {
+      "name": "theme_poll_interval_halved",
+      "expected_failing_case": "startup_light_theme_and_interval",
+      "expected_assertion_observed": true,
+      "rejected": true,
+      "counts_toward_positive_coverage": false
+    }
+  ],
+  "unexecuted_sources": [
+    {
+      "original_path": "resources/web/orca/js/home.js",
+      "git_blob": "644c28d7dd345c24cd35ceb1e2d1c57f3fe6cf5a",
+      "source": "source/home.js",
+      "source_sha256": "aedf5a5b9c5a6efd9f195daf1b4fc35b16787acee8443209839bf000ae0659be",
+      "executed": false
+    }
+  ],
+  "scope": {
+    "whole_file_executed": "resources/web/orca/js/globalapi.js",
+    "positive_execution_uses_unmodified_original_bytes": true,
+    "profile": "Node isolated VM; UTC controlled clock; manually dispatched captured string timers",
+    "external_collaborator_doubles": [
+      "DOM head/link operations",
+      "literal jQuery selector collection and HTTP methods",
+      "navigator userAgent",
+      "WX postMessage",
+      "cookie header getter and write recorder",
+      "clock and timer registration"
+    ],
+    "actual_dependencies_used": [
+      "Node V8",
+      "Node vm and inspector",
+      "real ECMAScript Date operations with controlled no-argument time",
+      "real RegExp, JSON, arrays, strings, escape/unescape/decodeURI",
+      "Node URL for supplied location values"
+    ],
+    "not_measured": [
+      "actual browser DOM or layout",
+      "jQuery implementation and selector escaping",
+      "real HTTP/network",
+      "native WX host",
+      "browser cookie persistence, path rules and expiry",
+      "real timer scheduling or CSP",
+      "non-UTC date profiles",
+      "homepage home.js",
+      "other custom JavaScript",
+      "Windows and macOS"
+    ],
+    "no_line_statement_or_cfg_branch_percentage_claim": true,
+    "no_formal_javascript_import_or_equivalence_claim": true
+  },
+  "whole_custom_source_inventory_complete": false,
+  "whole_custom_source_100_percent_coverage": false,
+  "universal_javascript_equivalence_proved": false,
+  "eligible_for_rebase": false
+}

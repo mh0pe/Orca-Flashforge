@@ -1,0 +1,2734 @@
+{
+  "schema_version": 2,
+  "status": "passed",
+  "suite": "wan_connection",
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "platform": "linux",
+  "coverage_mode": "gcov",
+  "reconstructed_after_host_reset": true,
+  "complete_application_instrumentation": false,
+  "eligible_for_rebase": false,
+  "scope_notes": [
+    "Original ComWanConn, thread pool, wait, token, utility and event code run with typed network boundaries.",
+    "Only ComWanConn.cpp is instrumented. Atomic GCC counters support actual concurrent callbacks.",
+    "Actual wx queued events transfer payload ownership; worker shutdown is controlled through callback barriers.",
+    "The null allocation success bug is characterized. Passing an invalid output pointer to reach the subsequent check is not attempted.",
+    "Disconnected async execution is measured after a scheduling opportunity, not asserted as a scheduling-completeness proof."
+  ],
+  "source_exclusions": [],
+  "branch_exclusions": [],
+  "production_source_modified": false,
+  "checkout_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "source_obligations": {
+    "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/wan_connection/source-obligations.json",
+    "sha256": "e1ac3a218922558da19198d5044ac2dc3a2023e950f1b9782807286a8dfa8b98"
+  },
+  "production_files_sha256": {
+    "src/slic3r/GUI/FlashForge/AmsMappingWidgets.cpp": "06ef4cff754d07a19c08b45abc385de0308d0a139edaf69ccda27a786b8b8598",
+    "src/slic3r/GUI/FlashForge/AmsMappingWidgets.hpp": "b198d3426532e83840a643705a949018f475884020cf7c677872257f03f5e140",
+    "src/slic3r/GUI/FlashForge/ComCommand.cpp": "99aea3e24ec91271f50bb391ffbf71731497c42cc095747fd595d85768339916",
+    "src/slic3r/GUI/FlashForge/ComCommand.hpp": "7f08be2d0989d8227212bf7e71d5516544da2d6f7f368c1d928e4dbf27c98969",
+    "src/slic3r/GUI/FlashForge/ComCommandQue.cpp": "39697c7ea3b2f46921b745175f4aeb98df44d6ee53a86ff0444245063ce4c342",
+    "src/slic3r/GUI/FlashForge/ComCommandQue.hpp": "2cf8f6cc27c99c6556ceed00742d7bde03058a334ee060b1aae47a1d3c4bdfb7",
+    "src/slic3r/GUI/FlashForge/ComConnection.cpp": "6ba3133e5e6faa5161e4760f310baf8cce577869c19a7efabcd6068005c5f4bf",
+    "src/slic3r/GUI/FlashForge/ComConnection.hpp": "7910022493f5a0cafd006d009248b4dbaf412889df8e307d9115b233cfcacfd7",
+    "src/slic3r/GUI/FlashForge/ComThreadPool.cpp": "ebd8edefcafba36b1254f4227b8a6c5cb37829112cea93406c5d792aec4c1a16",
+    "src/slic3r/GUI/FlashForge/ComThreadPool.hpp": "bdea8a74fd60484282edb0b7f1266c332b1ca353cd32020723f24288400c7126",
+    "src/slic3r/GUI/FlashForge/ComWanConn.cpp": "3465e730af1f7635d45e5ca1f0f925c19696a42e0dd225efe53a9b8f1d298363",
+    "src/slic3r/GUI/FlashForge/ComWanConn.hpp": "7433174b9a300b8bbed72a5aab67350a733e75c34f6aeb0911f84ca011bfeda8",
+    "src/slic3r/GUI/FlashForge/DeviceData.cpp": "a1f0ac3c0e0bb5d0a3cde01237cb7dea36c960c32dee5c774f3a067ccaaf73cf",
+    "src/slic3r/GUI/FlashForge/DeviceData.hpp": "446377ef084872337a60552132f163bb44fb13bb454244352fe06448d995f9c4",
+    "src/slic3r/GUI/FlashForge/DeviceFilterPopup.cpp": "bfebdd7d405845e4f6364e8f0297bce3dba70376fc779871ff2dfa12c876fb05",
+    "src/slic3r/GUI/FlashForge/DeviceFilterPopup.hpp": "19bee49b40e22de105cd3690a4cd202b7205340bec2b91c6160b82bf35b311b9",
+    "src/slic3r/GUI/FlashForge/DeviceListPanel.cpp": "a4dc15cab3261d852e7eea47928c1a269ba57f440b44ba2efa32dd4ccc4c825b",
+    "src/slic3r/GUI/FlashForge/DeviceListPanel.hpp": "b101371bdecc3ef1e470a12e7dd44277b1aa10a8eb8ce5be98f43911169075e1",
+    "src/slic3r/GUI/FlashForge/ExportLogs.cpp": "9a7772e0f10ddc76f58f70e4699b21ecffce65178659e4486dcaad33d162246f",
+    "src/slic3r/GUI/FlashForge/ExportLogs.hpp": "9c6854da23f08712c0036fe53918b0838b6bfb1c0bb33d8abf43dda4c4685613",
+    "src/slic3r/GUI/FlashForge/FFDownloadTool.cpp": "4f635809350e3cbbfc514a559a297f6f4a4a92ce61ce94ab3a197f8be650a69b",
+    "src/slic3r/GUI/FlashForge/FFDownloadTool.hpp": "fb2c7ffcd168a050047b8f4c2de0349afaa0234bf8b63a7844a040a48a3c3abe",
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": "22f138c41e74f62e7bc8d6722127b83faa3d15f571b7c87d51fc08632c765bc0",
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": "ef82cc13f8c55dbdc6878983d779de5354b3b52a662d1aba4ffe6691221ff2de",
+    "src/slic3r/GUI/FlashForge/FFTitleLessDialog.cpp": "753104e7b9b7fbcbd00d1b61414170b1e93c6cd590a2a35b27b44d81b46b4d17",
+    "src/slic3r/GUI/FlashForge/FFTitleLessDialog.hpp": "43b82b56917fc7af37155b8fedb21ea9fbe5139e3dd7518f55328b757441e31f",
+    "src/slic3r/GUI/FlashForge/FFTransientWindow.cpp": "54a30f9a8689c81947a1e0ce1963b0108e997a2f5dc7e995d3b8b22d528c41bd",
+    "src/slic3r/GUI/FlashForge/FFTransientWindow.hpp": "ff8837c2b15d30e882dea28c15a97feb6c4d92f1b477fd9fa93d2fc38aaa551f",
+    "src/slic3r/GUI/FlashForge/FFWebViewPanel.cpp": "3f76b0bfd3a523c5477fc41031779ff0e25b9370bd6ca1edbbadaa4593f8aa38",
+    "src/slic3r/GUI/FlashForge/FFWebViewPanel.hpp": "675f38f10fdd11b96b7a3050a2b16156960b19812aeb188001bc3ef6a55d0759",
+    "src/slic3r/GUI/FlashForge/FlashNetwork.h": "1277a9d97a798502c5391dd3e5984bacfb21e1ec40d6cd64ddcffbe53d16fe2e",
+    "src/slic3r/GUI/FlashForge/FlashNetworkIntfc.cpp": "69d022ec3cb5d21352a25f0101cd7ddda4d43ba5bd8354a41cdcbf15d6c24ad3",
+    "src/slic3r/GUI/FlashForge/FlashNetworkIntfc.h": "010f42b9911936d07c94dd56bb90d358586a09b0b4339ca061fca6a592510443",
+    "src/slic3r/GUI/FlashForge/FreeInDestructor.h": "89a19f9e186752dd5c3bf1aef59a647d32f534395d52585496b766dc891597b0",
+    "src/slic3r/GUI/FlashForge/GuideWebPanel.cpp": "b08b9c5872e4f95043e3ce2cb7eb1e5ea7b46a2fab51046130c9d9070833ec9b",
+    "src/slic3r/GUI/FlashForge/GuideWebPanel.h": "d6134a52311d48cca5356ba461942e5f0d611e7cdf87efd3c7e068acb0b96cba",
+    "src/slic3r/GUI/FlashForge/LoginDialog.cpp": "7a48f33d2ee56ec25e7cab7ad141b96a70f94728e6fca2e59ea2db4dc6260c9d",
+    "src/slic3r/GUI/FlashForge/LoginDialog.hpp": "f3799d195993a17be225348cf9a43993761df5779c3a172237298916d495a470",
+    "src/slic3r/GUI/FlashForge/MaterialStation.cpp": "019ba29879633ad1407362423c4f77d52e77c2159f68fbba9130ae0830b3ef2f",
+    "src/slic3r/GUI/FlashForge/MaterialStation.hpp": "a9c6ad027ff108f90654f62c139ce859b3e93d15dcc39b1f52286867198baf1d",
+    "src/slic3r/GUI/FlashForge/ModelApiDialog.cpp": "d121606ee88ef9dd3716a6381ab887556f0b2acf20f2eac28d2575eac66221b9",
+    "src/slic3r/GUI/FlashForge/ModelApiDialog.hpp": "38733b28b1b17d9d15b29ef1e356302bce8a744013e93a389c19e4e05b974afe",
+    "src/slic3r/GUI/FlashForge/MultiComDef.hpp": "82debde723d79c538c571fa5f3e5649ae643a1f539bda50e131e8dbc7a7a57fd",
+    "src/slic3r/GUI/FlashForge/MultiComEvent.cpp": "8e5cfd6cfd8eb5b02316128c10c1ecf929cce8e08b2cffe575296bb1520c4765",
+    "src/slic3r/GUI/FlashForge/MultiComEvent.hpp": "8753fe0b06754cfabc1784720cfb6010a51c7cf92860eb3b3f806b5af7ff278b",
+    "src/slic3r/GUI/FlashForge/MultiComHelper.cpp": "aa14aad8215e7488321e2985a5c855072bb7370c65eaaec63b60f0b6b80d2744",
+    "src/slic3r/GUI/FlashForge/MultiComHelper.hpp": "74e503bb19a92379d8d73f39ce2334d17f994ad12d268ffd21a5b610d5f943cb",
+    "src/slic3r/GUI/FlashForge/MultiComMgr.cpp": "bfa79b112d5f0c77dc8deca5added3f2a1a7f6d4e398d22acdeb4a6b0e5e5a9f",
+    "src/slic3r/GUI/FlashForge/MultiComMgr.hpp": "2226831fbe6d62caeda53163fa4ca0fc654815e82681aac7a631fee5cc1c075f",
+    "src/slic3r/GUI/FlashForge/MultiComUtils.cpp": "7b9235905ba14dea7637a4b2c586ba5dafe8e0cf203473dd869061561c7e441e",
+    "src/slic3r/GUI/FlashForge/MultiComUtils.hpp": "0cb17fdcfe3beb0634719c6c4b3e233b0d277456a342012200092d99d7fad3ba",
+    "src/slic3r/GUI/FlashForge/MultiSendMgr.cpp": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/slic3r/GUI/FlashForge/MultiSendMgr.hpp": "1288c9668a55a9b1afc9f12622e03d810dbc8f46124ead4e92f63eb7d40f33ca",
+    "src/slic3r/GUI/FlashForge/PasswordCtrl.cpp": "55cba6d6f88d2a7a5df586f5344d66003bbde12337165499565067715831799a",
+    "src/slic3r/GUI/FlashForge/PasswordCtrl.hpp": "af9cb75b6ee561d5ec360cf40094e0e9f024d5b6d5974ecdf160271013437620",
+    "src/slic3r/GUI/FlashForge/PrintDevLocalFileDlg.cpp": "7443696875582fe4b9a69afd699d698175965a5ce837b9a80304258b6216d5da",
+    "src/slic3r/GUI/FlashForge/PrintDevLocalFileDlg.hpp": "a02fefa8f9888835cba87ba297239461f06ff63b8fa923555ff9be611b3fd25e",
+    "src/slic3r/GUI/FlashForge/PrinterCameraPanel.cpp": "5ebdb5d79e12b9fc4faffeaa92b7dd718cfb10bd074a7b8a85f4ef2187c14c49",
+    "src/slic3r/GUI/FlashForge/PrinterCameraPanel.h": "ae1138fea9226d0332703ed803f471bf5b59be9355031e298764c3715ee063ad",
+    "src/slic3r/GUI/FlashForge/PrinterErrorMsgDlg.cpp": "9cb2aa4a10167e51542b28e99b3d1e3f71760acedebe836000e2cc5743651d80",
+    "src/slic3r/GUI/FlashForge/PrinterErrorMsgDlg.hpp": "8c051ba6f880317742190d523a24b0de8da1f2bd5925630e0338c7075d11b181",
+    "src/slic3r/GUI/FlashForge/PrinterModelPanel.cpp": "3e974456b636861b587d6c1f1d27972715537410ab32f16ddeeb7f0ffa03cc91",
+    "src/slic3r/GUI/FlashForge/PrinterModelPanel.hpp": "6cd5d9886a7cd718ee4a66e70ea4ab06784b30cdac9a6f918a88e1f282feec05",
+    "src/slic3r/GUI/FlashForge/PromoShareDlg.cpp": "a7186dd6756899ec80db88bbebb6a81b49134f31730b99b7846fc1b444ea0499",
+    "src/slic3r/GUI/FlashForge/PromoShareDlg.hpp": "17387b9385e3c9425ff01e8f592330b4c93a2003d7ddc1ce80f4ed7f5912c1c0",
+    "src/slic3r/GUI/FlashForge/ReLoginDialog.cpp": "95b54521e5fc1c070bca2cbd1047977c50567335cc4b6a8cecc9ec3ab1515ce8",
+    "src/slic3r/GUI/FlashForge/ReLoginDialog.hpp": "bb39167dc687831987eaf307aaad7e03ab6a3f4035e016bcefe7a80195d8dc93",
+    "src/slic3r/GUI/FlashForge/SingleDeviceState.cpp": "85f826a6af19197aff543fbe83265536eb45d7a115633cfc593a0386b1476356",
+    "src/slic3r/GUI/FlashForge/SingleDeviceState.hpp": "d18643ba532064577237bc9b0119d442d688c2bc35ef2fbcb5463eb175a62a10",
+    "src/slic3r/GUI/FlashForge/Singleton.hpp": "559cb711faf7138e6f2f92b96f387fe06b661033bbd8997213d530db9b01b6ce",
+    "src/slic3r/GUI/FlashForge/TimeLapseVideoPanel.cpp": "e4302333c4f9f40c7f4b2fd5ce5bc293ec32229bd21f2478916b4ee80dc78aac",
+    "src/slic3r/GUI/FlashForge/TimeLapseVideoPanel.hpp": "b9b081a28c156052e68fcaf80aef30ff5c6c1948a43eb920c9aeee9d5bbfb190",
+    "src/slic3r/GUI/FlashForge/TimeLapseVideoPlayDlg.cpp": "2bc444e145033c12dad1698eb7e751c9484aa81f629b825a80de696094fccaa1",
+    "src/slic3r/GUI/FlashForge/TimeLapseVideoPlayDlg.hpp": "c991fa1205964764a0e970ef547ac61c272d1a0f33076d57d3bc0057c1161c4f",
+    "src/slic3r/GUI/FlashForge/UserNameCtrl.cpp": "368b69d57ce4433d593186e79cb1962ac7315c2f5851e6aef67088a613cb4b14",
+    "src/slic3r/GUI/FlashForge/UserNameCtrl.hpp": "99f2435bd61f6550f76f077d33e635b1ecb0067f77305211872df761938ddb7c",
+    "src/slic3r/GUI/FlashForge/VerifyCodeCtrl.cpp": "5f85ef146bb332294ec3a8c9d5ae758010d59436c6e02183df88cfa14b7512a8",
+    "src/slic3r/GUI/FlashForge/VerifyCodeCtrl.hpp": "2c923c15b67b1ff0a8643c51dba524ad1f30e8454c1dde5d1f2a58b3d01e9b01",
+    "src/slic3r/GUI/FlashForge/VideoDownloadErrorDlg.cpp": "0e0b8349f916e83428e41b4952ace2e995a971edf4f3effa4e67de4fef6f0a38",
+    "src/slic3r/GUI/FlashForge/VideoDownloadErrorDlg.hpp": "635d744c77da03b63c5e79fcc49a63ae73f946a4543acea3fc51beefebcdf019",
+    "src/slic3r/GUI/FlashForge/VideoFileOperatorMsgDlg.cpp": "0538b0a2c27797b6e44f915d05f6539da92442612ced9f4e46d9c67edb5cae44",
+    "src/slic3r/GUI/FlashForge/VideoFileOperatorMsgDlg.hpp": "9143bcbc89eb19a3dbcb6b2b3a7dc37b94344de6fd440f0da98abe71671c57fa",
+    "src/slic3r/GUI/FlashForge/WaitEvent.cpp": "b84e36a9a39305fdc8ec0068165cad6db3c3fe23d3f446cddceb06281a70b53d",
+    "src/slic3r/GUI/FlashForge/WaitEvent.hpp": "96cf111fc3d6df746931ddb28fb2c477d84b083fbe161377e1ea3b88a38c9b33",
+    "src/slic3r/GUI/FlashForge/WanDevMaintainThd.cpp": "df7dc85f81e3a9d7591eb68c60ecf523279f790214ecbdc61dad9cd21a0e2cae",
+    "src/slic3r/GUI/FlashForge/WanDevMaintainThd.hpp": "9800396c06ace42d6fdf14ec43e2b46caa5699f90b34f55302451e5f0aedc470",
+    "src/slic3r/GUI/FlashForge/WanDevSendGcodeThd.cpp": "45a71d57bb129ff464dcd4b78e77a99dbba3d829ce01586347c14e1c6d7fc83a",
+    "src/slic3r/GUI/FlashForge/WanDevSendGcodeThd.hpp": "8ecefc8989ba6ed60f7ceda46a01c63db6ea0f4a826f328a827a1b1886127e33",
+    "src/slic3r/GUI/FlashForge/WanDevTokenMgr.cpp": "30d82cd3d2dc92e74ed231a4b2fb0f901cba10e64f69591d5c362f05b64e1b20",
+    "src/slic3r/GUI/FlashForge/WanDevTokenMgr.hpp": "e3c885225596fc870ea6aac4bb67308cfce81be04551dc826b3caaff2a2d9e45"
+  },
+  "fixture_files_sha256": {
+    "tests/flashforge/commands/allocation_fault.cpp": "6e11a0149c1005b4b7e784fd0007c6e95b0e43a20d2656462d090f9def31edcb",
+    "tests/flashforge/commands/allocation_fault.hpp": "8ef05914937f5c001e7584944c33469e11c119b3825dfc439e945e2a58388de2",
+    "tests/flashforge/commands/build_support.py": "e8e8a0d67b58764529343cf3503c627e401ffa3e5a928e79cd4c08bbdd655421",
+    "tests/flashforge/commands/fixture.hpp": "df932cdd23f98f25305c04e3f85759fcc2ca5b085062b321d72f7b0576a4d276",
+    "tests/flashforge/commands/inventory.py": "fdba6eb725b18f01ed2d05ba8bbdb5a8f8fd1846f59d84a0bf50160c93a68c30",
+    "tests/flashforge/commands/run.py": "503925a85b4331f2cd64ba35e0069acfe2fc1f4cd636c8fda6857a608ce85fd4",
+    "tests/flashforge/multicom/run.py": "6b1bf75947d3b530ebfa786996b5b3e94873125ad9166a624913dcb2af143c41",
+    "tests/flashforge/wan_connection/collaborators.cpp": "56304bfc15c253f38c42feb2743a56ddf75b892ac9b6b9af6876ad544c844de7",
+    "tests/flashforge/wan_connection/fixture.hpp": "3ec1a123947c85c34d055fcb341a788cf7fa224dbac2fe55857a6c712276f101",
+    "tests/flashforge/wan_connection/run.py": "eb5c3b284511126dc89f1482134567674f51c1e4b952217f6db157ba825e2973",
+    "tests/flashforge/wan_connection/test_wan_connection.cpp": "bbb8d89389593f008633fc20eaa3d73fa3ebf448f3972100e473c8808fcd427e"
+  },
+  "compilation_units": [
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/ComWanConn.cpp",
+      "instrumented": true,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/wan_connection",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "--coverage",
+        "-fprofile-abs-path",
+        "-fprofile-update=atomic",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/ComWanConn.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final/ComWanConn.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/wan_connection/test_wan_connection.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/wan_connection",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/wan_connection/test_wan_connection.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final/test_wan_connection.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/wan_connection/collaborators.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/wan_connection",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/wan_connection/collaborators.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final/collaborators.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands/allocation_fault.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/wan_connection",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands/allocation_fault.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final/allocation_fault.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/ComThreadPool.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/wan_connection",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/ComThreadPool.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final/ComThreadPool.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/WaitEvent.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/wan_connection",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/WaitEvent.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final/WaitEvent.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/WanDevTokenMgr.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/wan_connection",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/WanDevTokenMgr.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final/WanDevTokenMgr.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/MultiComUtils.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/wan_connection",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/MultiComUtils.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final/MultiComUtils.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/MultiComEvent.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g0",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/wan_connection",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/MultiComEvent.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final/MultiComEvent.o"
+      ]
+    }
+  ],
+  "cases_passed": 37,
+  "assertions_passed": 545,
+  "binary": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final/test_wan_connection",
+  "binary_sha256": "52dd651877418d1356c4d0a62acf93ab0ac12fc68a63c0b4e7a287392c5ff61a",
+  "coverage": {
+    "src/slic3r/GUI/FlashForge/ComWanConn.cpp": {
+      "physical_lines": 286,
+      "covered_physical_lines": 285,
+      "uncovered_physical_lines": [
+        397
+      ],
+      "raw_branches": 338,
+      "covered_raw_branches": 220,
+      "uncovered_throw_branches": 111,
+      "uncovered_branch_records": [
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 4,
+          "destination_block_id": 12,
+          "line": 14,
+          "function": "_ZN6Slic3r3GUI10ComWanConnC2Ev"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 5,
+          "destination_block_id": 10,
+          "line": 14,
+          "function": "_ZN6Slic3r3GUI10ComWanConnC2Ev"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 8,
+          "line": 14,
+          "function": "_ZN6Slic3r3GUI10ComWanConnC2Ev"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 17,
+          "line": 20,
+          "function": "_ZN6Slic3r3GUI10ComWanConn10createConnEPN4fnet17FlashNetworkIntfcEPKc"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 5,
+          "destination_block_id": 15,
+          "line": 33,
+          "function": "_ZN6Slic3r3GUI10ComWanConn10createConnEPN4fnet17FlashNetworkIntfcEPKc"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 15,
+          "line": 33,
+          "function": "_ZN6Slic3r3GUI10ComWanConn10createConnEPN4fnet17FlashNetworkIntfcEPKc"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 9,
+          "destination_block_id": 15,
+          "line": 38,
+          "function": "_ZN6Slic3r3GUI10ComWanConn10createConnEPN4fnet17FlashNetworkIntfcEPKc"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 10,
+          "destination_block_id": 15,
+          "line": 40,
+          "function": "_ZN6Slic3r3GUI10ComWanConn10createConnEPN4fnet17FlashNetworkIntfcEPKc"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 24,
+          "line": 46,
+          "function": "_ZN6Slic3r3GUI10ComWanConn8freeConnEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 5,
+          "destination_block_id": 22,
+          "line": 50,
+          "function": "_ZN6Slic3r3GUI10ComWanConn8freeConnEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 22,
+          "line": 51,
+          "function": "_ZN6Slic3r3GUI10ComWanConn8freeConnEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 7,
+          "destination_block_id": 22,
+          "line": 52,
+          "function": "_ZN6Slic3r3GUI10ComWanConn8freeConnEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 8,
+          "destination_block_id": 22,
+          "line": 53,
+          "function": "_ZN6Slic3r3GUI10ComWanConn8freeConnEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 9,
+          "destination_block_id": 22,
+          "line": 54,
+          "function": "_ZN6Slic3r3GUI10ComWanConn8freeConnEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 10,
+          "destination_block_id": 22,
+          "line": 56,
+          "function": "_ZN6Slic3r3GUI10ComWanConn8freeConnEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 11,
+          "destination_block_id": 20,
+          "line": 57,
+          "function": "_ZN6Slic3r3GUI10ComWanConn8freeConnEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 12,
+          "line": 63,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn9syncLoginERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 3,
+          "destination_block_id": 10,
+          "line": 63,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn9syncLoginERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 4,
+          "destination_block_id": 8,
+          "line": 63,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn9syncLoginERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 19,
+          "line": 64,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn9syncLoginERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 7,
+          "destination_block_id": 17,
+          "line": 73,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn9syncLoginERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 12,
+          "line": 81,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn12updateDetailERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 3,
+          "destination_block_id": 10,
+          "line": 81,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn12updateDetailERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 4,
+          "destination_block_id": 8,
+          "line": 81,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn12updateDetailERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 42,
+          "line": 82,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn12updateDetailERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 8,
+          "destination_block_id": 35,
+          "line": 87,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn12updateDetailERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 19,
+          "destination_block_id": 38,
+          "line": 99,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn12updateDetailERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 12,
+          "line": 108,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn9subscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 3,
+          "destination_block_id": 10,
+          "line": 108,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn9subscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 4,
+          "destination_block_id": 8,
+          "line": 108,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn9subscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 51,
+          "line": 109,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn9subscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 13,
+          "destination_block_id": 44,
+          "line": 113,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn9subscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 31,
+          "destination_block_id": 47,
+          "line": 120,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn9subscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 25,
+          "destination_block_id": 47,
+          "line": 121,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn9subscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 28,
+          "destination_block_id": 47,
+          "line": 124,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn9subscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 12,
+          "line": 131,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn11unsubscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 3,
+          "destination_block_id": 10,
+          "line": 131,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn11unsubscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 4,
+          "destination_block_id": 8,
+          "line": 131,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn11unsubscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 46,
+          "line": 132,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn11unsubscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 8,
+          "destination_block_id": 39,
+          "line": 136,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn11unsubscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 26,
+          "destination_block_id": 42,
+          "line": 143,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn11unsubscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 20,
+          "destination_block_id": 42,
+          "line": 144,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn11unsubscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 23,
+          "destination_block_id": 42,
+          "line": 147,
+          "function": "_ZZN6Slic3r3GUI10ComWanConn11unsubscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 13,
+          "line": 154,
+          "function": "_ZN6Slic3r3GUI10ComWanConn12sendStartJobEPKcRK19fnet_local_job_data"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 5,
+          "destination_block_id": 11,
+          "line": 159,
+          "function": "_ZN6Slic3r3GUI10ComWanConn12sendStartJobEPKcRK19fnet_local_job_data"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 11,
+          "line": 159,
+          "function": "_ZN6Slic3r3GUI10ComWanConn12sendStartJobEPKcRK19fnet_local_job_data"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 71,
+          "line": 165,
+          "function": "_ZN6Slic3r3GUI10ComWanConn18sendStartCloundJobERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EERK20fnet_clound_job_dataRSt3setIiSt4lessIiESaIiEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 8,
+          "destination_block_id": 52,
+          "line": 169,
+          "function": "_ZN6Slic3r3GUI10ComWanConn18sendStartCloundJobERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EERK20fnet_clound_job_dataRSt3setIiSt4lessIiESaIiEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 13,
+          "destination_block_id": 55,
+          "line": 170,
+          "function": "_ZN6Slic3r3GUI10ComWanConn18sendStartCloundJobERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EERK20fnet_clound_job_dataRSt3setIiSt4lessIiESaIiEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 18,
+          "destination_block_id": 58,
+          "line": 171,
+          "function": "_ZN6Slic3r3GUI10ComWanConn18sendStartCloundJobERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EERK20fnet_clound_job_dataRSt3setIiSt4lessIiESaIiEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 37,
+          "destination_block_id": 63,
+          "line": 188,
+          "function": "_ZN6Slic3r3GUI10ComWanConn18sendStartCloundJobERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EERK20fnet_clound_job_dataRSt3setIiSt4lessIiESaIiEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 13,
+          "line": 200,
+          "function": "_ZN6Slic3r3GUI10ComWanConn12sendTempCtrlEPKcRK14fnet_temp_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 5,
+          "destination_block_id": 11,
+          "line": 205,
+          "function": "_ZN6Slic3r3GUI10ComWanConn12sendTempCtrlEPKcRK14fnet_temp_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 11,
+          "line": 205,
+          "function": "_ZN6Slic3r3GUI10ComWanConn12sendTempCtrlEPKcRK14fnet_temp_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 13,
+          "line": 210,
+          "function": "_ZN6Slic3r3GUI10ComWanConn13sendLightCtrlEPKcRK15fnet_light_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 5,
+          "destination_block_id": 11,
+          "line": 215,
+          "function": "_ZN6Slic3r3GUI10ComWanConn13sendLightCtrlEPKcRK15fnet_light_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 11,
+          "line": 215,
+          "function": "_ZN6Slic3r3GUI10ComWanConn13sendLightCtrlEPKcRK15fnet_light_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 13,
+          "line": 220,
+          "function": "_ZN6Slic3r3GUI10ComWanConn17sendAirFilterCtrlEPKcRK20fnet_air_filter_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 5,
+          "destination_block_id": 11,
+          "line": 225,
+          "function": "_ZN6Slic3r3GUI10ComWanConn17sendAirFilterCtrlEPKcRK20fnet_air_filter_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 11,
+          "line": 225,
+          "function": "_ZN6Slic3r3GUI10ComWanConn17sendAirFilterCtrlEPKcRK20fnet_air_filter_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 13,
+          "line": 230,
+          "function": "_ZN6Slic3r3GUI10ComWanConn16sendClearFanCtrlEPKcRK19fnet_clear_fan_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 5,
+          "destination_block_id": 11,
+          "line": 235,
+          "function": "_ZN6Slic3r3GUI10ComWanConn16sendClearFanCtrlEPKcRK19fnet_clear_fan_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 11,
+          "line": 235,
+          "function": "_ZN6Slic3r3GUI10ComWanConn16sendClearFanCtrlEPKcRK19fnet_clear_fan_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 13,
+          "line": 240,
+          "function": "_ZN6Slic3r3GUI10ComWanConn12sendMoveCtrlEPKcRK14fnet_move_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 5,
+          "destination_block_id": 11,
+          "line": 245,
+          "function": "_ZN6Slic3r3GUI10ComWanConn12sendMoveCtrlEPKcRK14fnet_move_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 11,
+          "line": 245,
+          "function": "_ZN6Slic3r3GUI10ComWanConn12sendMoveCtrlEPKcRK14fnet_move_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 13,
+          "line": 250,
+          "function": "_ZN6Slic3r3GUI10ComWanConn15sendExtrudeCtrlEPKcRK16fnet_extrue_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 5,
+          "destination_block_id": 11,
+          "line": 255,
+          "function": "_ZN6Slic3r3GUI10ComWanConn15sendExtrudeCtrlEPKcRK16fnet_extrue_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 11,
+          "line": 255,
+          "function": "_ZN6Slic3r3GUI10ComWanConn15sendExtrudeCtrlEPKcRK16fnet_extrue_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 13,
+          "line": 260,
+          "function": "_ZN6Slic3r3GUI10ComWanConn14sendHomingCtrlEPKc"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 5,
+          "destination_block_id": 11,
+          "line": 265,
+          "function": "_ZN6Slic3r3GUI10ComWanConn14sendHomingCtrlEPKc"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 11,
+          "line": 265,
+          "function": "_ZN6Slic3r3GUI10ComWanConn14sendHomingCtrlEPKc"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 13,
+          "line": 270,
+          "function": "_ZN6Slic3r3GUI10ComWanConn19sendMatlStationCtrlEPKcRK22fnet_matl_station_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 5,
+          "destination_block_id": 11,
+          "line": 275,
+          "function": "_ZN6Slic3r3GUI10ComWanConn19sendMatlStationCtrlEPKcRK22fnet_matl_station_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 11,
+          "line": 275,
+          "function": "_ZN6Slic3r3GUI10ComWanConn19sendMatlStationCtrlEPKcRK22fnet_matl_station_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 13,
+          "line": 280,
+          "function": "_ZN6Slic3r3GUI10ComWanConn17sendIndepMatlCtrlEPKcRK20fnet_indep_matl_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 5,
+          "destination_block_id": 11,
+          "line": 285,
+          "function": "_ZN6Slic3r3GUI10ComWanConn17sendIndepMatlCtrlEPKcRK20fnet_indep_matl_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 11,
+          "line": 285,
+          "function": "_ZN6Slic3r3GUI10ComWanConn17sendIndepMatlCtrlEPKcRK20fnet_indep_matl_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 13,
+          "line": 290,
+          "function": "_ZN6Slic3r3GUI10ComWanConn13sendPrintCtrlEPKcRK15fnet_print_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 5,
+          "destination_block_id": 11,
+          "line": 295,
+          "function": "_ZN6Slic3r3GUI10ComWanConn13sendPrintCtrlEPKcRK15fnet_print_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 11,
+          "line": 295,
+          "function": "_ZN6Slic3r3GUI10ComWanConn13sendPrintCtrlEPKcRK15fnet_print_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 13,
+          "line": 300,
+          "function": "_ZN6Slic3r3GUI10ComWanConn11sendJobCtrlEPKcRK13fnet_job_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 5,
+          "destination_block_id": 11,
+          "line": 305,
+          "function": "_ZN6Slic3r3GUI10ComWanConn11sendJobCtrlEPKcRK13fnet_job_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 11,
+          "line": 305,
+          "function": "_ZN6Slic3r3GUI10ComWanConn11sendJobCtrlEPKcRK13fnet_job_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 13,
+          "line": 310,
+          "function": "_ZN6Slic3r3GUI10ComWanConn13sendStateCtrlEPKcRK15fnet_state_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 5,
+          "destination_block_id": 11,
+          "line": 315,
+          "function": "_ZN6Slic3r3GUI10ComWanConn13sendStateCtrlEPKcRK15fnet_state_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 11,
+          "line": 315,
+          "function": "_ZN6Slic3r3GUI10ComWanConn13sendStateCtrlEPKcRK15fnet_state_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 13,
+          "line": 320,
+          "function": "_ZN6Slic3r3GUI10ComWanConn17sendErrorCodeCtrlEPKcRK20fnet_error_code_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 5,
+          "destination_block_id": 11,
+          "line": 325,
+          "function": "_ZN6Slic3r3GUI10ComWanConn17sendErrorCodeCtrlEPKcRK20fnet_error_code_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 11,
+          "line": 325,
+          "function": "_ZN6Slic3r3GUI10ComWanConn17sendErrorCodeCtrlEPKcRK20fnet_error_code_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 13,
+          "line": 330,
+          "function": "_ZN6Slic3r3GUI10ComWanConn19sendPlateDetectCtrlEPKcRK22fnet_plate_detect_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 5,
+          "destination_block_id": 11,
+          "line": 335,
+          "function": "_ZN6Slic3r3GUI10ComWanConn19sendPlateDetectCtrlEPKcRK22fnet_plate_detect_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 11,
+          "line": 335,
+          "function": "_ZN6Slic3r3GUI10ComWanConn19sendPlateDetectCtrlEPKcRK22fnet_plate_detect_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 13,
+          "line": 341,
+          "function": "_ZN6Slic3r3GUI10ComWanConn24sendFirstLayerDetectCtrlEPKcRK28fnet_first_layer_detect_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 5,
+          "destination_block_id": 11,
+          "line": 346,
+          "function": "_ZN6Slic3r3GUI10ComWanConn24sendFirstLayerDetectCtrlEPKcRK28fnet_first_layer_detect_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 11,
+          "line": 346,
+          "function": "_ZN6Slic3r3GUI10ComWanConn24sendFirstLayerDetectCtrlEPKcRK28fnet_first_layer_detect_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 13,
+          "line": 351,
+          "function": "_ZN6Slic3r3GUI10ComWanConn20sendCameraStreamCtrlEPKcRK23fnet_camera_stream_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 5,
+          "destination_block_id": 11,
+          "line": 356,
+          "function": "_ZN6Slic3r3GUI10ComWanConn20sendCameraStreamCtrlEPKcRK23fnet_camera_stream_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 11,
+          "line": 356,
+          "function": "_ZN6Slic3r3GUI10ComWanConn20sendCameraStreamCtrlEPKcRK23fnet_camera_stream_ctrl"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 13,
+          "line": 361,
+          "function": "_ZN6Slic3r3GUI10ComWanConn21sendMatlStationConfigEPKcRK24fnet_matl_station_config"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 5,
+          "destination_block_id": 11,
+          "line": 366,
+          "function": "_ZN6Slic3r3GUI10ComWanConn21sendMatlStationConfigEPKcRK24fnet_matl_station_config"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 11,
+          "line": 366,
+          "function": "_ZN6Slic3r3GUI10ComWanConn21sendMatlStationConfigEPKcRK24fnet_matl_station_config"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 13,
+          "line": 371,
+          "function": "_ZN6Slic3r3GUI10ComWanConn19sendIndepMatlConfigEPKcRK22fnet_indep_matl_config"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 5,
+          "destination_block_id": 11,
+          "line": 376,
+          "function": "_ZN6Slic3r3GUI10ComWanConn19sendIndepMatlConfigEPKcRK22fnet_indep_matl_config"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 11,
+          "line": 376,
+          "function": "_ZN6Slic3r3GUI10ComWanConn19sendIndepMatlConfigEPKcRK22fnet_indep_matl_config"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 3,
+          "destination_block_id": 10,
+          "line": 381,
+          "function": "_ZN6Slic3r3GUI10ComWanConn14statusCallbackE16fnet_conn_statusPv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 4,
+          "destination_block_id": 5,
+          "line": 381,
+          "function": "_ZN6Slic3r3GUI10ComWanConn14statusCallbackE16fnet_conn_statusPv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 10,
+          "destination_block_id": 11,
+          "line": 381,
+          "function": "_ZN6Slic3r3GUI10ComWanConn14statusCallbackE16fnet_conn_statusPv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 10,
+          "destination_block_id": 12,
+          "line": 381,
+          "function": "_ZN6Slic3r3GUI10ComWanConn14statusCallbackE16fnet_conn_statusPv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 23,
+          "line": 390,
+          "function": "_ZN6Slic3r3GUI10ComWanConn14updateCallbackEPPKcPv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 3,
+          "destination_block_id": 23,
+          "line": 390,
+          "function": "_ZN6Slic3r3GUI10ComWanConn14updateCallbackEPPKcPv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 19,
+          "line": 392,
+          "function": "_ZN6Slic3r3GUI10ComWanConn14updateCallbackEPPKcPv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 11,
+          "destination_block_id": 19,
+          "line": 395,
+          "function": "_ZN6Slic3r3GUI10ComWanConn14updateCallbackEPPKcPv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 12,
+          "destination_block_id": 13,
+          "line": 396,
+          "function": "_ZN6Slic3r3GUI10ComWanConn14updateCallbackEPPKcPv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 3,
+          "destination_block_id": 10,
+          "line": 404,
+          "function": "_ZN6Slic3r3GUI10ComWanConn12readCallbackEP19fnet_conn_read_dataPv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 4,
+          "destination_block_id": 5,
+          "line": 404,
+          "function": "_ZN6Slic3r3GUI10ComWanConn12readCallbackEP19fnet_conn_read_dataPv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 10,
+          "destination_block_id": 11,
+          "line": 404,
+          "function": "_ZN6Slic3r3GUI10ComWanConn12readCallbackEP19fnet_conn_read_dataPv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 10,
+          "destination_block_id": 12,
+          "line": 404,
+          "function": "_ZN6Slic3r3GUI10ComWanConn12readCallbackEP19fnet_conn_read_dataPv"
+        }
+      ],
+      "emitted_functions": 34,
+      "executed_functions": 34,
+      "function_records": [
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConnC2Ev",
+          "demangled_name": "Slic3r::GUI::ComWanConn::ComWanConn()",
+          "start_line": 11,
+          "start_column": 1,
+          "end_line": 16,
+          "end_column": 1,
+          "blocks": 14,
+          "blocks_executed": 7,
+          "execution_count": 37
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn10createConnEPN4fnet17FlashNetworkIntfcEPKc",
+          "demangled_name": "Slic3r::GUI::ComWanConn::createConn(fnet::FlashNetworkIntfc*, char const*)",
+          "start_line": 18,
+          "start_column": 10,
+          "end_line": 42,
+          "end_column": 1,
+          "blocks": 16,
+          "blocks_executed": 14,
+          "execution_count": 37
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn8freeConnEv",
+          "demangled_name": "Slic3r::GUI::ComWanConn::freeConn()",
+          "start_line": 44,
+          "start_column": 6,
+          "end_line": 59,
+          "end_column": 1,
+          "blocks": 23,
+          "blocks_executed": 19,
+          "execution_count": 77
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn9syncLoginERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+          "demangled_name": "Slic3r::GUI::ComWanConn::syncLogin(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+          "start_line": 61,
+          "start_column": 6,
+          "end_line": 77,
+          "end_column": 1,
+          "blocks": 12,
+          "blocks_executed": 7,
+          "execution_count": 8
+        },
+        {
+          "name": "_ZZN6Slic3r3GUI10ComWanConn9syncLoginERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEENKUlvE_clEv",
+          "demangled_name": "Slic3r::GUI::ComWanConn::syncLogin(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda()#1}::operator()() const",
+          "start_line": 63,
+          "start_column": 23,
+          "end_line": 76,
+          "end_column": 5,
+          "blocks": 18,
+          "blocks_executed": 16,
+          "execution_count": 8
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn12updateDetailERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EE",
+          "demangled_name": "Slic3r::GUI::ComWanConn::updateDetail(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)",
+          "start_line": 79,
+          "start_column": 6,
+          "end_line": 104,
+          "end_column": 1,
+          "blocks": 12,
+          "blocks_executed": 7,
+          "execution_count": 4
+        },
+        {
+          "name": "_ZZN6Slic3r3GUI10ComWanConn12updateDetailERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv",
+          "demangled_name": "Slic3r::GUI::ComWanConn::updateDetail(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)::{lambda()#1}::operator()() const",
+          "start_line": 81,
+          "start_column": 23,
+          "end_line": 103,
+          "end_column": 5,
+          "blocks": 41,
+          "blocks_executed": 34,
+          "execution_count": 4
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn9subscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EE",
+          "demangled_name": "Slic3r::GUI::ComWanConn::subscribe(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)",
+          "start_line": 106,
+          "start_column": 6,
+          "end_line": 127,
+          "end_column": 1,
+          "blocks": 12,
+          "blocks_executed": 7,
+          "execution_count": 6
+        },
+        {
+          "name": "_ZZN6Slic3r3GUI10ComWanConn9subscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv",
+          "demangled_name": "Slic3r::GUI::ComWanConn::subscribe(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)::{lambda()#1}::operator()() const",
+          "start_line": 108,
+          "start_column": 23,
+          "end_line": 126,
+          "end_column": 5,
+          "blocks": 50,
+          "blocks_executed": 43,
+          "execution_count": 6
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn11unsubscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EE",
+          "demangled_name": "Slic3r::GUI::ComWanConn::unsubscribe(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)",
+          "start_line": 129,
+          "start_column": 6,
+          "end_line": 150,
+          "end_column": 1,
+          "blocks": 12,
+          "blocks_executed": 7,
+          "execution_count": 6
+        },
+        {
+          "name": "_ZZN6Slic3r3GUI10ComWanConn11unsubscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv",
+          "demangled_name": "Slic3r::GUI::ComWanConn::unsubscribe(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)::{lambda()#1}::operator()() const",
+          "start_line": 131,
+          "start_column": 23,
+          "end_line": 149,
+          "end_column": 5,
+          "blocks": 45,
+          "blocks_executed": 38,
+          "execution_count": 6
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn12sendStartJobEPKcRK19fnet_local_job_data",
+          "demangled_name": "Slic3r::GUI::ComWanConn::sendStartJob(char const*, fnet_local_job_data const&)",
+          "start_line": 152,
+          "start_column": 10,
+          "end_line": 160,
+          "end_column": 1,
+          "blocks": 12,
+          "blocks_executed": 10,
+          "execution_count": 7
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn18sendStartCloundJobERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EERK20fnet_clound_job_dataRSt3setIiSt4lessIiESaIiEE",
+          "demangled_name": "Slic3r::GUI::ComWanConn::sendStartCloundJob(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, fnet_clound_job_data const&, std::set<int, std::less<int>, std::allocator<int> >&)",
+          "start_line": 162,
+          "start_column": 10,
+          "end_line": 196,
+          "end_column": 1,
+          "blocks": 70,
+          "blocks_executed": 61,
+          "execution_count": 5
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn12sendTempCtrlEPKcRK14fnet_temp_ctrl",
+          "demangled_name": "Slic3r::GUI::ComWanConn::sendTempCtrl(char const*, fnet_temp_ctrl const&)",
+          "start_line": 198,
+          "start_column": 10,
+          "end_line": 206,
+          "end_column": 1,
+          "blocks": 12,
+          "blocks_executed": 10,
+          "execution_count": 7
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn13sendLightCtrlEPKcRK15fnet_light_ctrl",
+          "demangled_name": "Slic3r::GUI::ComWanConn::sendLightCtrl(char const*, fnet_light_ctrl const&)",
+          "start_line": 208,
+          "start_column": 10,
+          "end_line": 216,
+          "end_column": 1,
+          "blocks": 12,
+          "blocks_executed": 10,
+          "execution_count": 7
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn17sendAirFilterCtrlEPKcRK20fnet_air_filter_ctrl",
+          "demangled_name": "Slic3r::GUI::ComWanConn::sendAirFilterCtrl(char const*, fnet_air_filter_ctrl const&)",
+          "start_line": 218,
+          "start_column": 10,
+          "end_line": 226,
+          "end_column": 1,
+          "blocks": 12,
+          "blocks_executed": 10,
+          "execution_count": 7
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn16sendClearFanCtrlEPKcRK19fnet_clear_fan_ctrl",
+          "demangled_name": "Slic3r::GUI::ComWanConn::sendClearFanCtrl(char const*, fnet_clear_fan_ctrl const&)",
+          "start_line": 228,
+          "start_column": 10,
+          "end_line": 236,
+          "end_column": 1,
+          "blocks": 12,
+          "blocks_executed": 10,
+          "execution_count": 7
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn12sendMoveCtrlEPKcRK14fnet_move_ctrl",
+          "demangled_name": "Slic3r::GUI::ComWanConn::sendMoveCtrl(char const*, fnet_move_ctrl const&)",
+          "start_line": 238,
+          "start_column": 10,
+          "end_line": 246,
+          "end_column": 1,
+          "blocks": 12,
+          "blocks_executed": 10,
+          "execution_count": 7
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn15sendExtrudeCtrlEPKcRK16fnet_extrue_ctrl",
+          "demangled_name": "Slic3r::GUI::ComWanConn::sendExtrudeCtrl(char const*, fnet_extrue_ctrl const&)",
+          "start_line": 248,
+          "start_column": 10,
+          "end_line": 256,
+          "end_column": 1,
+          "blocks": 12,
+          "blocks_executed": 10,
+          "execution_count": 7
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn14sendHomingCtrlEPKc",
+          "demangled_name": "Slic3r::GUI::ComWanConn::sendHomingCtrl(char const*)",
+          "start_line": 258,
+          "start_column": 10,
+          "end_line": 266,
+          "end_column": 1,
+          "blocks": 12,
+          "blocks_executed": 10,
+          "execution_count": 8
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn19sendMatlStationCtrlEPKcRK22fnet_matl_station_ctrl",
+          "demangled_name": "Slic3r::GUI::ComWanConn::sendMatlStationCtrl(char const*, fnet_matl_station_ctrl const&)",
+          "start_line": 268,
+          "start_column": 10,
+          "end_line": 276,
+          "end_column": 1,
+          "blocks": 12,
+          "blocks_executed": 10,
+          "execution_count": 7
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn17sendIndepMatlCtrlEPKcRK20fnet_indep_matl_ctrl",
+          "demangled_name": "Slic3r::GUI::ComWanConn::sendIndepMatlCtrl(char const*, fnet_indep_matl_ctrl const&)",
+          "start_line": 278,
+          "start_column": 10,
+          "end_line": 286,
+          "end_column": 1,
+          "blocks": 12,
+          "blocks_executed": 10,
+          "execution_count": 7
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn13sendPrintCtrlEPKcRK15fnet_print_ctrl",
+          "demangled_name": "Slic3r::GUI::ComWanConn::sendPrintCtrl(char const*, fnet_print_ctrl const&)",
+          "start_line": 288,
+          "start_column": 10,
+          "end_line": 296,
+          "end_column": 1,
+          "blocks": 12,
+          "blocks_executed": 10,
+          "execution_count": 7
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn11sendJobCtrlEPKcRK13fnet_job_ctrl",
+          "demangled_name": "Slic3r::GUI::ComWanConn::sendJobCtrl(char const*, fnet_job_ctrl const&)",
+          "start_line": 298,
+          "start_column": 10,
+          "end_line": 306,
+          "end_column": 1,
+          "blocks": 12,
+          "blocks_executed": 10,
+          "execution_count": 7
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn13sendStateCtrlEPKcRK15fnet_state_ctrl",
+          "demangled_name": "Slic3r::GUI::ComWanConn::sendStateCtrl(char const*, fnet_state_ctrl const&)",
+          "start_line": 308,
+          "start_column": 10,
+          "end_line": 316,
+          "end_column": 1,
+          "blocks": 12,
+          "blocks_executed": 10,
+          "execution_count": 7
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn17sendErrorCodeCtrlEPKcRK20fnet_error_code_ctrl",
+          "demangled_name": "Slic3r::GUI::ComWanConn::sendErrorCodeCtrl(char const*, fnet_error_code_ctrl const&)",
+          "start_line": 318,
+          "start_column": 10,
+          "end_line": 326,
+          "end_column": 1,
+          "blocks": 12,
+          "blocks_executed": 10,
+          "execution_count": 7
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn19sendPlateDetectCtrlEPKcRK22fnet_plate_detect_ctrl",
+          "demangled_name": "Slic3r::GUI::ComWanConn::sendPlateDetectCtrl(char const*, fnet_plate_detect_ctrl const&)",
+          "start_line": 328,
+          "start_column": 10,
+          "end_line": 336,
+          "end_column": 1,
+          "blocks": 12,
+          "blocks_executed": 10,
+          "execution_count": 7
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn24sendFirstLayerDetectCtrlEPKcRK28fnet_first_layer_detect_ctrl",
+          "demangled_name": "Slic3r::GUI::ComWanConn::sendFirstLayerDetectCtrl(char const*, fnet_first_layer_detect_ctrl const&)",
+          "start_line": 338,
+          "start_column": 10,
+          "end_line": 347,
+          "end_column": 1,
+          "blocks": 12,
+          "blocks_executed": 10,
+          "execution_count": 7
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn20sendCameraStreamCtrlEPKcRK23fnet_camera_stream_ctrl",
+          "demangled_name": "Slic3r::GUI::ComWanConn::sendCameraStreamCtrl(char const*, fnet_camera_stream_ctrl const&)",
+          "start_line": 349,
+          "start_column": 10,
+          "end_line": 357,
+          "end_column": 1,
+          "blocks": 12,
+          "blocks_executed": 10,
+          "execution_count": 7
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn21sendMatlStationConfigEPKcRK24fnet_matl_station_config",
+          "demangled_name": "Slic3r::GUI::ComWanConn::sendMatlStationConfig(char const*, fnet_matl_station_config const&)",
+          "start_line": 359,
+          "start_column": 10,
+          "end_line": 367,
+          "end_column": 1,
+          "blocks": 12,
+          "blocks_executed": 10,
+          "execution_count": 7
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn19sendIndepMatlConfigEPKcRK22fnet_indep_matl_config",
+          "demangled_name": "Slic3r::GUI::ComWanConn::sendIndepMatlConfig(char const*, fnet_indep_matl_config const&)",
+          "start_line": 369,
+          "start_column": 10,
+          "end_line": 377,
+          "end_column": 1,
+          "blocks": 12,
+          "blocks_executed": 10,
+          "execution_count": 7
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn14statusCallbackE16fnet_conn_statusPv",
+          "demangled_name": "Slic3r::GUI::ComWanConn::statusCallback(fnet_conn_status, void*)",
+          "start_line": 379,
+          "start_column": 6,
+          "end_line": 385,
+          "end_column": 1,
+          "blocks": 11,
+          "blocks_executed": 8,
+          "execution_count": 2
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn14updateCallbackEPPKcPv",
+          "demangled_name": "Slic3r::GUI::ComWanConn::updateCallback(char const**, void*)",
+          "start_line": 387,
+          "start_column": 5,
+          "end_line": 400,
+          "end_column": 1,
+          "blocks": 22,
+          "blocks_executed": 17,
+          "execution_count": 3
+        },
+        {
+          "name": "_ZN6Slic3r3GUI10ComWanConn12readCallbackEP19fnet_conn_read_dataPv",
+          "demangled_name": "Slic3r::GUI::ComWanConn::readCallback(fnet_conn_read_data*, void*)",
+          "start_line": 402,
+          "start_column": 6,
+          "end_line": 408,
+          "end_column": 1,
+          "blocks": 11,
+          "blocks_executed": 8,
+          "execution_count": 1
+        }
+      ],
+      "branch_exclusions": [],
+      "source_inventory_available": true,
+      "explicit_body_count": 30,
+      "body_observation_counts": {
+        "executed_source_span_candidate": 1,
+        "executed_exact_symbol": 29
+      },
+      "body_observations": [
+        {
+          "name": "Slic3r::GUI::ComWanConn::ComWanConn()",
+          "status": "executed_source_span_candidate",
+          "definition_extent": {
+            "start": {
+              "line": 11,
+              "column": 1
+            },
+            "end": {
+              "line": 16,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConnC2Ev",
+              "demangled_name": "Slic3r::GUI::ComWanConn::ComWanConn()",
+              "start_line": 11,
+              "start_column": 1,
+              "end_line": 16,
+              "end_column": 1,
+              "blocks": 14,
+              "blocks_executed": 7,
+              "execution_count": 37
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::createConn(fnet::FlashNetworkIntfc *, const char *)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 18,
+              "column": 1
+            },
+            "end": {
+              "line": 42,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn10createConnEPN4fnet17FlashNetworkIntfcEPKc",
+              "demangled_name": "Slic3r::GUI::ComWanConn::createConn(fnet::FlashNetworkIntfc*, char const*)",
+              "start_line": 18,
+              "start_column": 10,
+              "end_line": 42,
+              "end_column": 1,
+              "blocks": 16,
+              "blocks_executed": 14,
+              "execution_count": 37
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::freeConn()",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 44,
+              "column": 1
+            },
+            "end": {
+              "line": 59,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn8freeConnEv",
+              "demangled_name": "Slic3r::GUI::ComWanConn::freeConn()",
+              "start_line": 44,
+              "start_column": 6,
+              "end_line": 59,
+              "end_column": 1,
+              "blocks": 23,
+              "blocks_executed": 19,
+              "execution_count": 77
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::syncLogin(const std::string &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 61,
+              "column": 1
+            },
+            "end": {
+              "line": 77,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn9syncLoginERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+              "demangled_name": "Slic3r::GUI::ComWanConn::syncLogin(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+              "start_line": 61,
+              "start_column": 6,
+              "end_line": 77,
+              "end_column": 1,
+              "blocks": 12,
+              "blocks_executed": 7,
+              "execution_count": 8
+            },
+            {
+              "name": "_ZZN6Slic3r3GUI10ComWanConn9syncLoginERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEENKUlvE_clEv",
+              "demangled_name": "Slic3r::GUI::ComWanConn::syncLogin(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda()#1}::operator()() const",
+              "start_line": 63,
+              "start_column": 23,
+              "end_line": 76,
+              "end_column": 5,
+              "blocks": 18,
+              "blocks_executed": 16,
+              "execution_count": 8
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::updateDetail(const std::vector<std::string> &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 79,
+              "column": 1
+            },
+            "end": {
+              "line": 104,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn12updateDetailERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EE",
+              "demangled_name": "Slic3r::GUI::ComWanConn::updateDetail(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)",
+              "start_line": 79,
+              "start_column": 6,
+              "end_line": 104,
+              "end_column": 1,
+              "blocks": 12,
+              "blocks_executed": 7,
+              "execution_count": 4
+            },
+            {
+              "name": "_ZZN6Slic3r3GUI10ComWanConn12updateDetailERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv",
+              "demangled_name": "Slic3r::GUI::ComWanConn::updateDetail(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)::{lambda()#1}::operator()() const",
+              "start_line": 81,
+              "start_column": 23,
+              "end_line": 103,
+              "end_column": 5,
+              "blocks": 41,
+              "blocks_executed": 34,
+              "execution_count": 4
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::subscribe(const std::vector<std::string> &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 106,
+              "column": 1
+            },
+            "end": {
+              "line": 127,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn9subscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EE",
+              "demangled_name": "Slic3r::GUI::ComWanConn::subscribe(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)",
+              "start_line": 106,
+              "start_column": 6,
+              "end_line": 127,
+              "end_column": 1,
+              "blocks": 12,
+              "blocks_executed": 7,
+              "execution_count": 6
+            },
+            {
+              "name": "_ZZN6Slic3r3GUI10ComWanConn9subscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv",
+              "demangled_name": "Slic3r::GUI::ComWanConn::subscribe(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)::{lambda()#1}::operator()() const",
+              "start_line": 108,
+              "start_column": 23,
+              "end_line": 126,
+              "end_column": 5,
+              "blocks": 50,
+              "blocks_executed": 43,
+              "execution_count": 6
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::unsubscribe(const std::vector<std::string> &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 129,
+              "column": 1
+            },
+            "end": {
+              "line": 150,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn11unsubscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EE",
+              "demangled_name": "Slic3r::GUI::ComWanConn::unsubscribe(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)",
+              "start_line": 129,
+              "start_column": 6,
+              "end_line": 150,
+              "end_column": 1,
+              "blocks": 12,
+              "blocks_executed": 7,
+              "execution_count": 6
+            },
+            {
+              "name": "_ZZN6Slic3r3GUI10ComWanConn11unsubscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEENKUlvE_clEv",
+              "demangled_name": "Slic3r::GUI::ComWanConn::unsubscribe(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)::{lambda()#1}::operator()() const",
+              "start_line": 131,
+              "start_column": 23,
+              "end_line": 149,
+              "end_column": 5,
+              "blocks": 45,
+              "blocks_executed": 38,
+              "execution_count": 6
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendStartJob(const char *, const fnet_local_job_data_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 152,
+              "column": 1
+            },
+            "end": {
+              "line": 160,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn12sendStartJobEPKcRK19fnet_local_job_data",
+              "demangled_name": "Slic3r::GUI::ComWanConn::sendStartJob(char const*, fnet_local_job_data const&)",
+              "start_line": 152,
+              "start_column": 10,
+              "end_line": 160,
+              "end_column": 1,
+              "blocks": 12,
+              "blocks_executed": 10,
+              "execution_count": 7
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendStartCloundJob(const std::vector<std::string> &, const fnet_clound_job_data_t &, std::set<int> &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 162,
+              "column": 1
+            },
+            "end": {
+              "line": 196,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn18sendStartCloundJobERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EERK20fnet_clound_job_dataRSt3setIiSt4lessIiESaIiEE",
+              "demangled_name": "Slic3r::GUI::ComWanConn::sendStartCloundJob(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, fnet_clound_job_data const&, std::set<int, std::less<int>, std::allocator<int> >&)",
+              "start_line": 162,
+              "start_column": 10,
+              "end_line": 196,
+              "end_column": 1,
+              "blocks": 70,
+              "blocks_executed": 61,
+              "execution_count": 5
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendTempCtrl(const char *, const fnet_temp_ctrl_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 198,
+              "column": 1
+            },
+            "end": {
+              "line": 206,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn12sendTempCtrlEPKcRK14fnet_temp_ctrl",
+              "demangled_name": "Slic3r::GUI::ComWanConn::sendTempCtrl(char const*, fnet_temp_ctrl const&)",
+              "start_line": 198,
+              "start_column": 10,
+              "end_line": 206,
+              "end_column": 1,
+              "blocks": 12,
+              "blocks_executed": 10,
+              "execution_count": 7
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendLightCtrl(const char *, const fnet_light_ctrl_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 208,
+              "column": 1
+            },
+            "end": {
+              "line": 216,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn13sendLightCtrlEPKcRK15fnet_light_ctrl",
+              "demangled_name": "Slic3r::GUI::ComWanConn::sendLightCtrl(char const*, fnet_light_ctrl const&)",
+              "start_line": 208,
+              "start_column": 10,
+              "end_line": 216,
+              "end_column": 1,
+              "blocks": 12,
+              "blocks_executed": 10,
+              "execution_count": 7
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendAirFilterCtrl(const char *, const fnet_air_filter_ctrl_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 218,
+              "column": 1
+            },
+            "end": {
+              "line": 226,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn17sendAirFilterCtrlEPKcRK20fnet_air_filter_ctrl",
+              "demangled_name": "Slic3r::GUI::ComWanConn::sendAirFilterCtrl(char const*, fnet_air_filter_ctrl const&)",
+              "start_line": 218,
+              "start_column": 10,
+              "end_line": 226,
+              "end_column": 1,
+              "blocks": 12,
+              "blocks_executed": 10,
+              "execution_count": 7
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendClearFanCtrl(const char *, const fnet_clear_fan_ctrl_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 228,
+              "column": 1
+            },
+            "end": {
+              "line": 236,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn16sendClearFanCtrlEPKcRK19fnet_clear_fan_ctrl",
+              "demangled_name": "Slic3r::GUI::ComWanConn::sendClearFanCtrl(char const*, fnet_clear_fan_ctrl const&)",
+              "start_line": 228,
+              "start_column": 10,
+              "end_line": 236,
+              "end_column": 1,
+              "blocks": 12,
+              "blocks_executed": 10,
+              "execution_count": 7
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendMoveCtrl(const char *, const fnet_move_ctrl_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 238,
+              "column": 1
+            },
+            "end": {
+              "line": 246,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn12sendMoveCtrlEPKcRK14fnet_move_ctrl",
+              "demangled_name": "Slic3r::GUI::ComWanConn::sendMoveCtrl(char const*, fnet_move_ctrl const&)",
+              "start_line": 238,
+              "start_column": 10,
+              "end_line": 246,
+              "end_column": 1,
+              "blocks": 12,
+              "blocks_executed": 10,
+              "execution_count": 7
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendExtrudeCtrl(const char *, const fnet_extrude_ctrl_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 248,
+              "column": 1
+            },
+            "end": {
+              "line": 256,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn15sendExtrudeCtrlEPKcRK16fnet_extrue_ctrl",
+              "demangled_name": "Slic3r::GUI::ComWanConn::sendExtrudeCtrl(char const*, fnet_extrue_ctrl const&)",
+              "start_line": 248,
+              "start_column": 10,
+              "end_line": 256,
+              "end_column": 1,
+              "blocks": 12,
+              "blocks_executed": 10,
+              "execution_count": 7
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendHomingCtrl(const char *)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 258,
+              "column": 1
+            },
+            "end": {
+              "line": 266,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn14sendHomingCtrlEPKc",
+              "demangled_name": "Slic3r::GUI::ComWanConn::sendHomingCtrl(char const*)",
+              "start_line": 258,
+              "start_column": 10,
+              "end_line": 266,
+              "end_column": 1,
+              "blocks": 12,
+              "blocks_executed": 10,
+              "execution_count": 8
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendMatlStationCtrl(const char *, const fnet_matl_station_ctrl_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 268,
+              "column": 1
+            },
+            "end": {
+              "line": 276,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn19sendMatlStationCtrlEPKcRK22fnet_matl_station_ctrl",
+              "demangled_name": "Slic3r::GUI::ComWanConn::sendMatlStationCtrl(char const*, fnet_matl_station_ctrl const&)",
+              "start_line": 268,
+              "start_column": 10,
+              "end_line": 276,
+              "end_column": 1,
+              "blocks": 12,
+              "blocks_executed": 10,
+              "execution_count": 7
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendIndepMatlCtrl(const char *, const fnet_indep_matl_ctrl_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 278,
+              "column": 1
+            },
+            "end": {
+              "line": 286,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn17sendIndepMatlCtrlEPKcRK20fnet_indep_matl_ctrl",
+              "demangled_name": "Slic3r::GUI::ComWanConn::sendIndepMatlCtrl(char const*, fnet_indep_matl_ctrl const&)",
+              "start_line": 278,
+              "start_column": 10,
+              "end_line": 286,
+              "end_column": 1,
+              "blocks": 12,
+              "blocks_executed": 10,
+              "execution_count": 7
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendPrintCtrl(const char *, const fnet_print_ctrl_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 288,
+              "column": 1
+            },
+            "end": {
+              "line": 296,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn13sendPrintCtrlEPKcRK15fnet_print_ctrl",
+              "demangled_name": "Slic3r::GUI::ComWanConn::sendPrintCtrl(char const*, fnet_print_ctrl const&)",
+              "start_line": 288,
+              "start_column": 10,
+              "end_line": 296,
+              "end_column": 1,
+              "blocks": 12,
+              "blocks_executed": 10,
+              "execution_count": 7
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendJobCtrl(const char *, const fnet_job_ctrl_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 298,
+              "column": 1
+            },
+            "end": {
+              "line": 306,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn11sendJobCtrlEPKcRK13fnet_job_ctrl",
+              "demangled_name": "Slic3r::GUI::ComWanConn::sendJobCtrl(char const*, fnet_job_ctrl const&)",
+              "start_line": 298,
+              "start_column": 10,
+              "end_line": 306,
+              "end_column": 1,
+              "blocks": 12,
+              "blocks_executed": 10,
+              "execution_count": 7
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendStateCtrl(const char *, const fnet_state_ctrl_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 308,
+              "column": 1
+            },
+            "end": {
+              "line": 316,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn13sendStateCtrlEPKcRK15fnet_state_ctrl",
+              "demangled_name": "Slic3r::GUI::ComWanConn::sendStateCtrl(char const*, fnet_state_ctrl const&)",
+              "start_line": 308,
+              "start_column": 10,
+              "end_line": 316,
+              "end_column": 1,
+              "blocks": 12,
+              "blocks_executed": 10,
+              "execution_count": 7
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendErrorCodeCtrl(const char *, const fnet_error_code_ctrl_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 318,
+              "column": 1
+            },
+            "end": {
+              "line": 326,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn17sendErrorCodeCtrlEPKcRK20fnet_error_code_ctrl",
+              "demangled_name": "Slic3r::GUI::ComWanConn::sendErrorCodeCtrl(char const*, fnet_error_code_ctrl const&)",
+              "start_line": 318,
+              "start_column": 10,
+              "end_line": 326,
+              "end_column": 1,
+              "blocks": 12,
+              "blocks_executed": 10,
+              "execution_count": 7
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendPlateDetectCtrl(const char *, const fnet_plate_detect_ctrl &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 328,
+              "column": 1
+            },
+            "end": {
+              "line": 336,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn19sendPlateDetectCtrlEPKcRK22fnet_plate_detect_ctrl",
+              "demangled_name": "Slic3r::GUI::ComWanConn::sendPlateDetectCtrl(char const*, fnet_plate_detect_ctrl const&)",
+              "start_line": 328,
+              "start_column": 10,
+              "end_line": 336,
+              "end_column": 1,
+              "blocks": 12,
+              "blocks_executed": 10,
+              "execution_count": 7
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendFirstLayerDetectCtrl(const char *, const fnet_first_layer_detect_ctrl_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 338,
+              "column": 1
+            },
+            "end": {
+              "line": 347,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn24sendFirstLayerDetectCtrlEPKcRK28fnet_first_layer_detect_ctrl",
+              "demangled_name": "Slic3r::GUI::ComWanConn::sendFirstLayerDetectCtrl(char const*, fnet_first_layer_detect_ctrl const&)",
+              "start_line": 338,
+              "start_column": 10,
+              "end_line": 347,
+              "end_column": 1,
+              "blocks": 12,
+              "blocks_executed": 10,
+              "execution_count": 7
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendCameraStreamCtrl(const char *, const fnet_camera_stream_ctrl_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 349,
+              "column": 1
+            },
+            "end": {
+              "line": 357,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn20sendCameraStreamCtrlEPKcRK23fnet_camera_stream_ctrl",
+              "demangled_name": "Slic3r::GUI::ComWanConn::sendCameraStreamCtrl(char const*, fnet_camera_stream_ctrl const&)",
+              "start_line": 349,
+              "start_column": 10,
+              "end_line": 357,
+              "end_column": 1,
+              "blocks": 12,
+              "blocks_executed": 10,
+              "execution_count": 7
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendMatlStationConfig(const char *, const fnet_matl_station_config_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 359,
+              "column": 1
+            },
+            "end": {
+              "line": 367,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn21sendMatlStationConfigEPKcRK24fnet_matl_station_config",
+              "demangled_name": "Slic3r::GUI::ComWanConn::sendMatlStationConfig(char const*, fnet_matl_station_config const&)",
+              "start_line": 359,
+              "start_column": 10,
+              "end_line": 367,
+              "end_column": 1,
+              "blocks": 12,
+              "blocks_executed": 10,
+              "execution_count": 7
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendIndepMatlConfig(const char *, const fnet_indep_matl_config_t &)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 369,
+              "column": 1
+            },
+            "end": {
+              "line": 377,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn19sendIndepMatlConfigEPKcRK22fnet_indep_matl_config",
+              "demangled_name": "Slic3r::GUI::ComWanConn::sendIndepMatlConfig(char const*, fnet_indep_matl_config const&)",
+              "start_line": 369,
+              "start_column": 10,
+              "end_line": 377,
+              "end_column": 1,
+              "blocks": 12,
+              "blocks_executed": 10,
+              "execution_count": 7
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::statusCallback(fnet_conn_status_t, void *)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 379,
+              "column": 1
+            },
+            "end": {
+              "line": 385,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn14statusCallbackE16fnet_conn_statusPv",
+              "demangled_name": "Slic3r::GUI::ComWanConn::statusCallback(fnet_conn_status, void*)",
+              "start_line": 379,
+              "start_column": 6,
+              "end_line": 385,
+              "end_column": 1,
+              "blocks": 11,
+              "blocks_executed": 8,
+              "execution_count": 2
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::updateCallback(const char **, void *)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 387,
+              "column": 1
+            },
+            "end": {
+              "line": 400,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn14updateCallbackEPPKcPv",
+              "demangled_name": "Slic3r::GUI::ComWanConn::updateCallback(char const**, void*)",
+              "start_line": 387,
+              "start_column": 5,
+              "end_line": 400,
+              "end_column": 1,
+              "blocks": 22,
+              "blocks_executed": 17,
+              "execution_count": 3
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::readCallback(fnet_conn_read_data_t *, void *)",
+          "status": "executed_exact_symbol",
+          "definition_extent": {
+            "start": {
+              "line": 402,
+              "column": 1
+            },
+            "end": {
+              "line": 408,
+              "column": 2
+            }
+          },
+          "candidates": [
+            {
+              "name": "_ZN6Slic3r3GUI10ComWanConn12readCallbackEP19fnet_conn_read_dataPv",
+              "demangled_name": "Slic3r::GUI::ComWanConn::readCallback(fnet_conn_read_data*, void*)",
+              "start_line": 402,
+              "start_column": 6,
+              "end_line": 408,
+              "end_column": 1,
+              "blocks": 11,
+              "blocks_executed": 8,
+              "execution_count": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "raw_coverage_artifacts_sha256": {
+    "ComWanConn.gcno": "fbd8b45aa86b23ba499fd7c34997ddefaa5e077c645c946d4d0e630f7b700949",
+    "ComWanConn.gcda": "ddee55ac53c19e5aee33bca352ab886ae3c3d92f5d23a60a0865400a0626a2a2",
+    "ComWanConn.gcov.json.gz": "c2730f7716f619cee91ad3d1c0a77b611553ccd5cbcba505c0abefd8ff672c16"
+  },
+  "mutation_checks_skipped": false,
+  "mutations": [
+    {
+      "name": "temperature_sent_as_light",
+      "status": "rejected",
+      "reason": "FAIL wan_connection: 62: sent.type==type && sent.qos==1 && sent.topic==topic",
+      "instrumented": false,
+      "run_log": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final/mutants/temperature_sent_as_light/run.log",
+      "binary_sha256": "da3e9280024dd4e0141feaa46cef17ffc0a73988e4951058b6730e893e50ad43"
+    },
+    {
+      "name": "cloud_devices_all_use_first_identifier",
+      "status": "rejected",
+      "reason": "FAIL wan_connection: 109: sent.deviceIds==std::vector<std::string>({\"dev-a\",\"dev-b\",\"dev-c\"})",
+      "instrumented": false,
+      "run_log": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final/mutants/cloud_devices_all_use_first_identifier/run.log",
+      "binary_sha256": "2f99a7d47ffb2adc39c91231c41c2c506c7c032a8da5f2dc27d73efaa72aa54a"
+    },
+    {
+      "name": "login_wrong_qos",
+      "status": "rejected",
+      "reason": "FAIL wan_connection: 135: state.writes[0].type==FNET_CONN_WRITE_SYNC_LOGIN && state.writes[0].qos==1 && state.writes[0].topic==\"original-topic\" && state.writes[0].text==\"async-client\"",
+      "instrumented": false,
+      "run_log": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final/mutants/login_wrong_qos/run.log",
+      "binary_sha256": "627276ccc3379482fdabf651436a03f46e6545c74a607b21b7bfe934c5f09d19"
+    },
+    {
+      "name": "subscribe_only_two_attempts",
+      "status": "rejected",
+      "reason": "FAIL wan_connection: 161: observed && state.subscriptions.size()==results.size()",
+      "instrumented": false,
+      "run_log": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/wan-connection-final/mutants/subscribe_only_two_attempts/run.log",
+      "binary_sha256": "bbbcba30cb73899a6b9ce241e24730601c779c12f26fe4e78673f89291f0a219"
+    }
+  ],
+  "evidence_sha256": "db7a4b63d02aa831ee28268fc3e72f87836ec110026d6be735cecd03360df1a3",
+  "evidence_location": "build/wan-connection-final/results.json"
+}

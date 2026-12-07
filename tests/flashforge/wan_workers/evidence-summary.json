@@ -1,0 +1,1900 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "platform": "linux",
+  "eligible_for_rebase": false,
+  "whole_source_complete": false,
+  "coverage_exclusions": [],
+  "scope": "Two complete original WAN worker translation units with genuine object and dependency lifetimes.",
+  "scope_notes": [
+    "Only complete original WanDevMaintainThd.cpp and WanDevSendGcodeThd.cpp are instrumented. No source rewriting, dead-section removal, fake framework types or production branch exclusions are used.",
+    "Original MultiComUtils, WanDevTokenMgr, MultiComEvent, WaitEvent and ComThreadPool units are linked uninstrumented.",
+    "Actual FlashNetworkIntfc, MultiComMgr and ComWanConn class objects use explicit uninstrumented local collaborators. All network responses, ownership and typed request arguments are controlled and checked without contacting a service.",
+    "Boost workers, synchronization, wx pending-event dispatch, filesystem operations and OpenSSL hashing run with genuine dependencies.",
+    "The pthread timed-wait observer forwards unchanged arguments and deadlines. One idle timeout lasts the real five seconds; retry cases use real one- and three-second delays.",
+    "An OpenSSL MD5_Init link wrapper forwards normal calls and supplies one documented failure result for the original error branch.",
+    "Explicit-instantiation member access invokes original private hash/error helpers and exited-state update helpers, and observes atomic exit and wait readiness. Class definitions, layout and access specifiers remain unchanged.",
+    "Callback barriers establish happens-before ordering for abort flag writes. Concurrent unsynchronized abort and progress-callback access are not claimed race-free.",
+    "Headers and SDK error outputs are initialized according to fixture contracts. Untouched SDK error outputs and mismatched parallel device arrays are not claimed safe.",
+    "Successful token refresh executes the original token manager and helper. Real refresh failure is omitted because the original manager copies uninitialized scalar fields from its failure output.",
+    "Both success and malformed-result log paths use real Boost.Log. The forced includes supply the real application precompiled-header dependencies.",
+    "All mutation controls are uninstrumented and must fail the intended semantic assertion; original compiler profile hashes must remain unchanged."
+  ],
+  "source_findings": [
+    {
+      "status": "characterized_original_behavior",
+      "path": "src/slic3r/GUI/FlashForge/WanDevMaintainThd.cpp",
+      "finding": "stop clears pending flags, but an in-flight update still publishes its result. exit suppresses that update result and releases device lists."
+    },
+    {
+      "status": "characterized_original_behavior",
+      "path": "src/slic3r/GUI/FlashForge/WanDevSendGcodeThd.cpp",
+      "finding": "abort relies on a subsequent upload callback. If the SDK returns success without another callback, cloud jobs still start."
+    },
+    {
+      "status": "source_inspection",
+      "path": "src/slic3r/GUI/FlashForge/WanDevSendGcodeThd.cpp",
+      "finding": "m_callbackRet is a plain int shared by abort and the worker callback. Fixture barriers avoid its unsynchronized race rather than proving general thread safety."
+    },
+    {
+      "status": "source_inspection",
+      "path": "src/slic3r/GUI/FlashForge/WanDevSendGcodeThd.cpp",
+      "finding": "Upload output is uninitialized before the SDK call and is always passed to its cleanup guard. An SDK failure that leaves it untouched is unsafe; fixture failures explicitly write null."
+    },
+    {
+      "status": "source_inspection",
+      "path": "src/slic3r/GUI/FlashForge/WanDevSendGcodeThd.cpp",
+      "finding": "startSendGcode indexes serial-number and topic arrays by device count without checking matching lengths."
+    },
+    {
+      "status": "source_inspection",
+      "path": "src/slic3r/GUI/FlashForge/WanDevMaintainThd.cpp",
+      "finding": "Request app/platform scalars require setReqHeaders before scheduling work; they are not initialized by the constructor."
+    },
+    {
+      "status": "source_inspection",
+      "path": "src/slic3r/GUI/FlashForge/WanDevTokenMgr.cpp",
+      "finding": "Real refresh errors leave scalar temporary token fields uninitialized before event construction, so that path is not credited as defined behavior."
+    }
+  ],
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "checkout_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "production_source_modified": false,
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "source_sha256": {
+    "src/slic3r/GUI/FlashForge/WanDevMaintainThd.cpp": "df7dc85f81e3a9d7591eb68c60ecf523279f790214ecbdc61dad9cd21a0e2cae",
+    "src/slic3r/GUI/FlashForge/WanDevSendGcodeThd.cpp": "45a71d57bb129ff464dcd4b78e77a99dbba3d829ce01586347c14e1c6d7fc83a",
+    "src/slic3r/GUI/FlashForge/MultiComUtils.cpp": "7b9235905ba14dea7637a4b2c586ba5dafe8e0cf203473dd869061561c7e441e",
+    "src/slic3r/GUI/FlashForge/MultiComEvent.cpp": "8e5cfd6cfd8eb5b02316128c10c1ecf929cce8e08b2cffe575296bb1520c4765",
+    "src/slic3r/GUI/FlashForge/WaitEvent.cpp": "b84e36a9a39305fdc8ec0068165cad6db3c3fe23d3f446cddceb06281a70b53d",
+    "src/slic3r/GUI/FlashForge/ComThreadPool.cpp": "ebd8edefcafba36b1254f4227b8a6c5cb37829112cea93406c5d792aec4c1a16",
+    "src/slic3r/GUI/FlashForge/WanDevTokenMgr.cpp": "30d82cd3d2dc92e74ed231a4b2fb0f901cba10e64f69591d5c362f05b64e1b20"
+  },
+  "test_sha256": {
+    "tests/flashforge/wan_workers/run.py": "d660d47671b624a847d3814e5d286f30da8d9d801cf3c7f0e161a2f626e830f7",
+    "tests/flashforge/wan_workers/test_wan_workers.cpp": "27f608f34060efbafa93042b17913fe8ad3e34af5338a6c8ac4f5000f4e22268",
+    "tests/flashforge/multicom/run.py": "6b1bf75947d3b530ebfa786996b5b3e94873125ad9166a624913dcb2af143c41"
+  },
+  "compilation_units": [
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/WanDevMaintainThd.cpp",
+      "instrumented": true,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-include",
+        "boost/filesystem.hpp",
+        "-include",
+        "boost/log/trivial.hpp",
+        "-DBOOST_LOG_DYN_LINK",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "--coverage",
+        "-fprofile-abs-path",
+        "-fprofile-update=atomic",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/WanDevMaintainThd.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered/WanDevMaintainThd.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/WanDevSendGcodeThd.cpp",
+      "instrumented": true,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-include",
+        "boost/filesystem.hpp",
+        "-include",
+        "boost/log/trivial.hpp",
+        "-DBOOST_LOG_DYN_LINK",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "--coverage",
+        "-fprofile-abs-path",
+        "-fprofile-update=atomic",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/WanDevSendGcodeThd.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered/WanDevSendGcodeThd.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/MultiComUtils.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-include",
+        "boost/filesystem.hpp",
+        "-include",
+        "boost/log/trivial.hpp",
+        "-DBOOST_LOG_DYN_LINK",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/MultiComUtils.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered/MultiComUtils.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/MultiComEvent.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-include",
+        "boost/filesystem.hpp",
+        "-include",
+        "boost/log/trivial.hpp",
+        "-DBOOST_LOG_DYN_LINK",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/MultiComEvent.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered/MultiComEvent.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/WaitEvent.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-include",
+        "boost/filesystem.hpp",
+        "-include",
+        "boost/log/trivial.hpp",
+        "-DBOOST_LOG_DYN_LINK",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/WaitEvent.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered/WaitEvent.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/ComThreadPool.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-include",
+        "boost/filesystem.hpp",
+        "-include",
+        "boost/log/trivial.hpp",
+        "-DBOOST_LOG_DYN_LINK",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/ComThreadPool.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered/ComThreadPool.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/WanDevTokenMgr.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-include",
+        "boost/filesystem.hpp",
+        "-include",
+        "boost/log/trivial.hpp",
+        "-DBOOST_LOG_DYN_LINK",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/WanDevTokenMgr.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered/WanDevTokenMgr.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/wan_workers/test_wan_workers.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-include",
+        "boost/filesystem.hpp",
+        "-include",
+        "boost/log/trivial.hpp",
+        "-DBOOST_LOG_DYN_LINK",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/wan_workers/test_wan_workers.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered/test_wan_workers.o"
+      ]
+    }
+  ],
+  "link_command": [
+    "g++",
+    "-std=c++17",
+    "-O0",
+    "-g",
+    "-pthread",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered",
+    "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+    "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+    "-D__WXGTK__",
+    "-include",
+    "wx/string.h",
+    "-include",
+    "boost/filesystem.hpp",
+    "-include",
+    "boost/log/trivial.hpp",
+    "-DBOOST_LOG_DYN_LINK",
+    "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+    "--coverage",
+    "-fprofile-abs-path",
+    "-fprofile-update=atomic",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered/WanDevMaintainThd.o",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered/WanDevSendGcodeThd.o",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered/MultiComUtils.o",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered/MultiComEvent.o",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered/WaitEvent.o",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered/ComThreadPool.o",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered/WanDevTokenMgr.o",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered/test_wan_workers.o",
+    "-lwx_baseu-3.2",
+    "-lwx_gtk3u_core-3.2",
+    "-L/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu",
+    "-Wl,-rpath,/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu",
+    "-lboost_thread",
+    "-lboost_chrono",
+    "-lboost_filesystem",
+    "-lboost_log",
+    "-lcrypto",
+    "-Wl,--wrap=MD5_Init",
+    "-Wl,--wrap=pthread_cond_timedwait",
+    "-o",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-workers-recovered/test_wan_workers"
+  ],
+  "cases_passed": 36,
+  "assertions_passed": 521,
+  "coverage": {
+    "src/slic3r/GUI/FlashForge/WanDevMaintainThd.cpp": {
+      "lines": 129,
+      "covered_lines": 129,
+      "uncovered_lines": [],
+      "branches": 174,
+      "covered_branches": 120,
+      "uncovered_throw_branches": 44,
+      "uncovered_nonthrow_branches": 10,
+      "functions": 12,
+      "covered_functions": 12,
+      "function_records": [
+        {
+          "name": "_ZN6Slic3r3GUI17WanDevMaintainThdC2EPN4fnet17FlashNetworkIntfcE",
+          "demangled_name": "Slic3r::GUI::WanDevMaintainThd::WanDevMaintainThd(fnet::FlashNetworkIntfc*)",
+          "start_line": 13,
+          "start_column": 1,
+          "end_line": 21,
+          "end_column": 1,
+          "blocks": 20,
+          "blocks_executed": 12,
+          "execution_count": 22
+        },
+        {
+          "name": "_ZN6Slic3r3GUI17WanDevMaintainThd4exitEv",
+          "demangled_name": "Slic3r::GUI::WanDevMaintainThd::exit()",
+          "start_line": 23,
+          "start_column": 6,
+          "end_line": 29,
+          "end_column": 1,
+          "blocks": 5,
+          "blocks_executed": 5,
+          "execution_count": 22
+        },
+        {
+          "name": "_ZN6Slic3r3GUI17WanDevMaintainThd13setReqHeadersERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEll",
+          "demangled_name": "Slic3r::GUI::WanDevMaintainThd::setReqHeaders(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, long, long)",
+          "start_line": 31,
+          "start_column": 6,
+          "end_line": 37,
+          "end_column": 1,
+          "blocks": 7,
+          "blocks_executed": 5,
+          "execution_count": 22
+        },
+        {
+          "name": "_ZN6Slic3r3GUI17WanDevMaintainThd14setReloginHttpEv",
+          "demangled_name": "Slic3r::GUI::WanDevMaintainThd::setReloginHttp()",
+          "start_line": 39,
+          "start_column": 6,
+          "end_line": 43,
+          "end_column": 1,
+          "blocks": 3,
+          "blocks_executed": 3,
+          "execution_count": 8
+        },
+        {
+          "name": "_ZN6Slic3r3GUI17WanDevMaintainThd20setUpdateUserProfileEv",
+          "demangled_name": "Slic3r::GUI::WanDevMaintainThd::setUpdateUserProfile()",
+          "start_line": 45,
+          "start_column": 6,
+          "end_line": 49,
+          "end_column": 1,
+          "blocks": 3,
+          "blocks_executed": 3,
+          "execution_count": 8
+        },
+        {
+          "name": "_ZN6Slic3r3GUI17WanDevMaintainThd15setUpdateWanDevEv",
+          "demangled_name": "Slic3r::GUI::WanDevMaintainThd::setUpdateWanDev()",
+          "start_line": 51,
+          "start_column": 6,
+          "end_line": 55,
+          "end_column": 1,
+          "blocks": 3,
+          "blocks_executed": 3,
+          "execution_count": 7
+        },
+        {
+          "name": "_ZN6Slic3r3GUI17WanDevMaintainThd4stopEv",
+          "demangled_name": "Slic3r::GUI::WanDevMaintainThd::stop()",
+          "start_line": 57,
+          "start_column": 6,
+          "end_line": 62,
+          "end_column": 1,
+          "blocks": 4,
+          "blocks_executed": 4,
+          "execution_count": 29
+        },
+        {
+          "name": "_ZN6Slic3r3GUI17WanDevMaintainThd3runEv",
+          "demangled_name": "Slic3r::GUI::WanDevMaintainThd::run()",
+          "start_line": 64,
+          "start_column": 6,
+          "end_line": 92,
+          "end_column": 1,
+          "blocks": 52,
+          "blocks_executed": 44,
+          "execution_count": 22
+        },
+        {
+          "name": "_ZN6Slic3r3GUI17WanDevMaintainThd13getReqHeadersERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlS9_",
+          "demangled_name": "Slic3r::GUI::WanDevMaintainThd::getReqHeaders(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, long&, long&)",
+          "start_line": 94,
+          "start_column": 6,
+          "end_line": 100,
+          "end_column": 1,
+          "blocks": 7,
+          "blocks_executed": 5,
+          "execution_count": 22
+        },
+        {
+          "name": "_ZN6Slic3r3GUI17WanDevMaintainThd11reloginHttpERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_RNS0_17ScopedWanDevTokenE",
+          "demangled_name": "Slic3r::GUI::WanDevMaintainThd::reloginHttp(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, long&, long&, Slic3r::GUI::ScopedWanDevToken&)",
+          "start_line": 102,
+          "start_column": 6,
+          "end_line": 134,
+          "end_column": 1,
+          "blocks": 57,
+          "blocks_executed": 51,
+          "execution_count": 8
+        },
+        {
+          "name": "_ZN6Slic3r3GUI17WanDevMaintainThd12updateWanDevERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_S9_",
+          "demangled_name": "Slic3r::GUI::WanDevMaintainThd::updateWanDev(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, long&, long&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+          "start_line": 136,
+          "start_column": 6,
+          "end_line": 165,
+          "end_column": 1,
+          "blocks": 42,
+          "blocks_executed": 36,
+          "execution_count": 8
+        },
+        {
+          "name": "_ZN6Slic3r3GUI17WanDevMaintainThd17updateUserProfileERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+          "demangled_name": "Slic3r::GUI::WanDevMaintainThd::updateUserProfile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+          "start_line": 167,
+          "start_column": 6,
+          "end_line": 184,
+          "end_column": 1,
+          "blocks": 41,
+          "blocks_executed": 33,
+          "execution_count": 9
+        }
+      ],
+      "uncovered_branch_records": [
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 10,
+          "destination_block_id": 13,
+          "line": 18,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThdC2EPN4fnet17FlashNetworkIntfcE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 11,
+          "destination_block_id": 13,
+          "line": 18,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThdC2EPN4fnet17FlashNetworkIntfcE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 4,
+          "destination_block_id": 18,
+          "line": 19,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThdC2EPN4fnet17FlashNetworkIntfcE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 5,
+          "destination_block_id": 16,
+          "line": 19,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThdC2EPN4fnet17FlashNetworkIntfcE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 8,
+          "line": 33,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd13setReqHeadersERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEll"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 3,
+          "destination_block_id": 6,
+          "line": 34,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd13setReqHeadersERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEll"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 3,
+          "destination_block_id": 53,
+          "line": 67,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 4,
+          "destination_block_id": 53,
+          "line": 68,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 16,
+          "destination_block_id": 51,
+          "line": 74,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 19,
+          "destination_block_id": 47,
+          "line": 76,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 20,
+          "destination_block_id": 47,
+          "line": 76,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 21,
+          "destination_block_id": 45,
+          "line": 77,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 26,
+          "destination_block_id": 50,
+          "line": 81,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 27,
+          "destination_block_id": 50,
+          "line": 81,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 32,
+          "destination_block_id": 48,
+          "line": 84,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 37,
+          "destination_block_id": 48,
+          "line": 88,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 8,
+          "line": 96,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd13getReqHeadersERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlS9_"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 3,
+          "destination_block_id": 6,
+          "line": 97,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd13getReqHeadersERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlS9_"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 4,
+          "destination_block_id": 56,
+          "line": 106,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd11reloginHttpERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_RNS0_17ScopedWanDevTokenE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 11,
+          "destination_block_id": 56,
+          "line": 108,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd11reloginHttpERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_RNS0_17ScopedWanDevTokenE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 12,
+          "destination_block_id": 56,
+          "line": 108,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd11reloginHttpERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_RNS0_17ScopedWanDevTokenE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 15,
+          "destination_block_id": 17,
+          "line": 109,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd11reloginHttpERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_RNS0_17ScopedWanDevTokenE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 20,
+          "destination_block_id": 56,
+          "line": 110,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd11reloginHttpERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_RNS0_17ScopedWanDevTokenE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 31,
+          "destination_block_id": 56,
+          "line": 116,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd11reloginHttpERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_RNS0_17ScopedWanDevTokenE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 32,
+          "destination_block_id": 56,
+          "line": 116,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd11reloginHttpERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_RNS0_17ScopedWanDevTokenE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 36,
+          "destination_block_id": 56,
+          "line": 120,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd11reloginHttpERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_RNS0_17ScopedWanDevTokenE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 37,
+          "destination_block_id": 53,
+          "line": 120,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd11reloginHttpERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_RNS0_17ScopedWanDevTokenE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 38,
+          "destination_block_id": 39,
+          "line": 120,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd11reloginHttpERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_RNS0_17ScopedWanDevTokenE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 53,
+          "destination_block_id": 54,
+          "line": 120,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd11reloginHttpERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_RNS0_17ScopedWanDevTokenE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 53,
+          "destination_block_id": 55,
+          "line": 120,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd11reloginHttpERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_RNS0_17ScopedWanDevTokenE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 42,
+          "destination_block_id": 56,
+          "line": 123,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd11reloginHttpERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_RNS0_17ScopedWanDevTokenE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 44,
+          "destination_block_id": 56,
+          "line": 124,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd11reloginHttpERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_RNS0_17ScopedWanDevTokenE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 45,
+          "destination_block_id": 56,
+          "line": 125,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd11reloginHttpERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_RNS0_17ScopedWanDevTokenE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 46,
+          "destination_block_id": 56,
+          "line": 128,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd11reloginHttpERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_RNS0_17ScopedWanDevTokenE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 48,
+          "destination_block_id": 56,
+          "line": 131,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd11reloginHttpERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_RNS0_17ScopedWanDevTokenE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 5,
+          "destination_block_id": 43,
+          "line": 145,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd12updateWanDevERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_S9_"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 16,
+          "destination_block_id": 38,
+          "line": 151,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd12updateWanDevERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_S9_"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 27,
+          "destination_block_id": 43,
+          "line": 155,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd12updateWanDevERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_S9_"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 28,
+          "destination_block_id": 40,
+          "line": 155,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd12updateWanDevERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_S9_"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 29,
+          "destination_block_id": 30,
+          "line": 155,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd12updateWanDevERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_S9_"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 40,
+          "destination_block_id": 41,
+          "line": 155,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd12updateWanDevERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_S9_"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 40,
+          "destination_block_id": 42,
+          "line": 155,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd12updateWanDevERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_S9_"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 33,
+          "destination_block_id": 43,
+          "line": 157,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd12updateWanDevERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_S9_"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 34,
+          "destination_block_id": 43,
+          "line": 158,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd12updateWanDevERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_S9_"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 35,
+          "destination_block_id": 43,
+          "line": 161,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd12updateWanDevERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_S9_"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 36,
+          "destination_block_id": 43,
+          "line": 163,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd12updateWanDevERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERlSA_S9_"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 4,
+          "destination_block_id": 40,
+          "line": 173,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd17updateUserProfileERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 15,
+          "destination_block_id": 35,
+          "line": 178,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd17updateUserProfileERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 26,
+          "destination_block_id": 40,
+          "line": 182,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd17updateUserProfileERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 28,
+          "destination_block_id": 37,
+          "line": 182,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd17updateUserProfileERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 29,
+          "destination_block_id": 37,
+          "line": 182,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd17updateUserProfileERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 30,
+          "destination_block_id": 31,
+          "line": 182,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd17updateUserProfileERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 37,
+          "destination_block_id": 38,
+          "line": 182,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd17updateUserProfileERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 37,
+          "destination_block_id": 39,
+          "line": 182,
+          "function": "_ZN6Slic3r3GUI17WanDevMaintainThd17updateUserProfileERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+        }
+      ],
+      "branch_exclusions": []
+    },
+    "src/slic3r/GUI/FlashForge/WanDevSendGcodeThd.cpp": {
+      "lines": 176,
+      "covered_lines": 176,
+      "uncovered_lines": [],
+      "branches": 217,
+      "covered_branches": 136,
+      "uncovered_throw_branches": 75,
+      "uncovered_nonthrow_branches": 6,
+      "functions": 10,
+      "covered_functions": 10,
+      "function_records": [
+        {
+          "name": "_ZN6Slic3r3GUI18WanDevSendGcodeThdC2EPN4fnet17FlashNetworkIntfcE",
+          "demangled_name": "Slic3r::GUI::WanDevSendGcodeThd::WanDevSendGcodeThd(fnet::FlashNetworkIntfc*)",
+          "start_line": 15,
+          "start_column": 1,
+          "end_line": 20,
+          "end_column": 1,
+          "blocks": 27,
+          "blocks_executed": 13,
+          "execution_count": 14
+        },
+        {
+          "name": "_ZN6Slic3r3GUI18WanDevSendGcodeThd4exitEv",
+          "demangled_name": "Slic3r::GUI::WanDevSendGcodeThd::exit()",
+          "start_line": 22,
+          "start_column": 6,
+          "end_line": 28,
+          "end_column": 1,
+          "blocks": 5,
+          "blocks_executed": 5,
+          "execution_count": 14
+        },
+        {
+          "name": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startSendGcodeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorIS7_SaIS7_EESE_SE_RKNS0_21com_send_gcode_data_tE",
+          "demangled_name": "Slic3r::GUI::WanDevSendGcodeThd::startSendGcode(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, Slic3r::GUI::com_send_gcode_data_t const&)",
+          "start_line": 30,
+          "start_column": 6,
+          "end_line": 64,
+          "end_column": 1,
+          "blocks": 30,
+          "blocks_executed": 30,
+          "execution_count": 14
+        },
+        {
+          "name": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14abortSendGcodeEv",
+          "demangled_name": "Slic3r::GUI::WanDevSendGcodeThd::abortSendGcode()",
+          "start_line": 66,
+          "start_column": 6,
+          "end_line": 73,
+          "end_column": 1,
+          "blocks": 5,
+          "blocks_executed": 5,
+          "execution_count": 18
+        },
+        {
+          "name": "_ZN6Slic3r3GUI18WanDevSendGcodeThd3runEv",
+          "demangled_name": "Slic3r::GUI::WanDevSendGcodeThd::run()",
+          "start_line": 75,
+          "start_column": 6,
+          "end_line": 98,
+          "end_column": 1,
+          "blocks": 40,
+          "blocks_executed": 30,
+          "execution_count": 14
+        },
+        {
+          "name": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE",
+          "demangled_name": "Slic3r::GUI::WanDevSendGcodeThd::startCloundJob(char const*, fnet_clound_gcode_data const*, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Slic3r::GUI::ComCloundJobErrno, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Slic3r::GUI::ComCloundJobErrno> > >&)",
+          "start_line": 100,
+          "start_column": 5,
+          "end_line": 164,
+          "end_column": 1,
+          "blocks": 182,
+          "blocks_executed": 115,
+          "execution_count": 10
+        },
+        {
+          "name": "_ZN6Slic3r3GUI18WanDevSendGcodeThd10getFileMd5B5cxx11EPKc",
+          "demangled_name": "Slic3r::GUI::WanDevSendGcodeThd::getFileMd5[abi:cxx11](char const*)",
+          "start_line": 166,
+          "start_column": 13,
+          "end_line": 191,
+          "end_column": 1,
+          "blocks": 47,
+          "blocks_executed": 38,
+          "execution_count": 25
+        },
+        {
+          "name": "_ZN6Slic3r3GUI18WanDevSendGcodeThd18sendStartCloundJobEPK26fnet_add_clound_job_resultiR20fnet_clound_job_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE",
+          "demangled_name": "Slic3r::GUI::WanDevSendGcodeThd::sendStartCloundJob(fnet_add_clound_job_result const*, int, fnet_clound_job_data&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, Slic3r::GUI::ComCloundJobErrno, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Slic3r::GUI::ComCloundJobErrno> > >&)",
+          "start_line": 193,
+          "start_column": 6,
+          "end_line": 225,
+          "end_column": 1,
+          "blocks": 93,
+          "blocks_executed": 64,
+          "execution_count": 7
+        },
+        {
+          "name": "_ZN6Slic3r3GUI18WanDevSendGcodeThd12convertErrorE25fnet_add_clound_job_error",
+          "demangled_name": "Slic3r::GUI::WanDevSendGcodeThd::convertError(fnet_add_clound_job_error)",
+          "start_line": 227,
+          "start_column": 19,
+          "end_line": 241,
+          "end_column": 1,
+          "blocks": 7,
+          "blocks_executed": 7,
+          "execution_count": 5
+        },
+        {
+          "name": "_ZN6Slic3r3GUI18WanDevSendGcodeThd8callbackExxPv",
+          "demangled_name": "Slic3r::GUI::WanDevSendGcodeThd::callback(long long, long long, void*)",
+          "start_line": 243,
+          "start_column": 5,
+          "end_line": 254,
+          "end_column": 1,
+          "blocks": 14,
+          "blocks_executed": 11,
+          "execution_count": 9
+        }
+      ],
+      "uncovered_branch_records": [
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 10,
+          "destination_block_id": 14,
+          "line": 17,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThdC2EPN4fnet17FlashNetworkIntfcE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 11,
+          "destination_block_id": 14,
+          "line": 17,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThdC2EPN4fnet17FlashNetworkIntfcE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 3,
+          "destination_block_id": 27,
+          "line": 18,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThdC2EPN4fnet17FlashNetworkIntfcE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 20,
+          "destination_block_id": 31,
+          "line": 46,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startSendGcodeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorIS7_SaIS7_EESE_SE_RKNS0_21com_send_gcode_data_tE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 41,
+          "line": 80,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 7,
+          "destination_block_id": 41,
+          "line": 80,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 11,
+          "destination_block_id": 39,
+          "line": 84,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 15,
+          "destination_block_id": 35,
+          "line": 91,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 17,
+          "destination_block_id": 35,
+          "line": 93,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 18,
+          "destination_block_id": 35,
+          "line": 94,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 20,
+          "destination_block_id": 32,
+          "line": 94,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 21,
+          "destination_block_id": 32,
+          "line": 94,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd3runEv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 22,
+          "destination_block_id": 23,
+          "line": 94,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd3runEv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 32,
+          "destination_block_id": 33,
+          "line": 94,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd3runEv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 32,
+          "destination_block_id": 34,
+          "line": 94,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd3runEv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 7,
+          "destination_block_id": 122,
+          "line": 105,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 11,
+          "destination_block_id": 181,
+          "line": 107,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 12,
+          "destination_block_id": 179,
+          "line": 108,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 13,
+          "destination_block_id": 177,
+          "line": 109,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 17,
+          "destination_block_id": 124,
+          "line": 110,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 19,
+          "destination_block_id": 173,
+          "line": 111,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 20,
+          "destination_block_id": 129,
+          "line": 112,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 25,
+          "destination_block_id": 127,
+          "line": 112,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 27,
+          "destination_block_id": 132,
+          "line": 112,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 30,
+          "destination_block_id": 130,
+          "line": 113,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 32,
+          "destination_block_id": 167,
+          "line": 114,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 37,
+          "destination_block_id": 135,
+          "line": 124,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 38,
+          "destination_block_id": 133,
+          "line": 124,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 43,
+          "destination_block_id": 138,
+          "line": 128,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 44,
+          "destination_block_id": 136,
+          "line": 128,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 47,
+          "destination_block_id": 165,
+          "line": 146,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 53,
+          "destination_block_id": 146,
+          "line": 153,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 54,
+          "destination_block_id": 139,
+          "line": 153,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 55,
+          "destination_block_id": 139,
+          "line": 153,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 57,
+          "destination_block_id": 143,
+          "line": 153,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 58,
+          "destination_block_id": 61,
+          "line": 153,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 65,
+          "destination_block_id": 141,
+          "line": 153,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 66,
+          "destination_block_id": 141,
+          "line": 153,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 67,
+          "destination_block_id": 141,
+          "line": 153,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 69,
+          "destination_block_id": 141,
+          "line": 153,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 70,
+          "destination_block_id": 143,
+          "line": 153,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 80,
+          "destination_block_id": 149,
+          "line": 157,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 81,
+          "destination_block_id": 147,
+          "line": 157,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 86,
+          "destination_block_id": 162,
+          "line": 158,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 87,
+          "destination_block_id": 155,
+          "line": 158,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 88,
+          "destination_block_id": 155,
+          "line": 158,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 90,
+          "destination_block_id": 159,
+          "line": 158,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 91,
+          "destination_block_id": 94,
+          "line": 158,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 98,
+          "destination_block_id": 157,
+          "line": 158,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 99,
+          "destination_block_id": 157,
+          "line": 158,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 100,
+          "destination_block_id": 159,
+          "line": 158,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 108,
+          "destination_block_id": 163,
+          "line": 162,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd14startCloundJobEPKcPK22fnet_clound_gcode_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 2,
+          "destination_block_id": 48,
+          "line": 168,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd10getFileMd5B5cxx11EPKc"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 3,
+          "destination_block_id": 46,
+          "line": 169,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd10getFileMd5B5cxx11EPKc"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 7,
+          "destination_block_id": 46,
+          "line": 174,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd10getFileMd5B5cxx11EPKc"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 12,
+          "destination_block_id": 39,
+          "line": 177,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd10getFileMd5B5cxx11EPKc"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 17,
+          "destination_block_id": 44,
+          "line": 179,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd10getFileMd5B5cxx11EPKc"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 22,
+          "destination_block_id": 44,
+          "line": 181,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd10getFileMd5B5cxx11EPKc"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 23,
+          "destination_block_id": 44,
+          "line": 183,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd10getFileMd5B5cxx11EPKc"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 25,
+          "destination_block_id": 44,
+          "line": 186,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd10getFileMd5B5cxx11EPKc"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 27,
+          "destination_block_id": 42,
+          "line": 189,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd10getFileMd5B5cxx11EPKc"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 32,
+          "destination_block_id": 42,
+          "line": 189,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd10getFileMd5B5cxx11EPKc"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 11,
+          "destination_block_id": 67,
+          "line": 203,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd18sendStartCloundJobEPK26fnet_add_clound_job_resultiR20fnet_clound_job_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 12,
+          "destination_block_id": 65,
+          "line": 203,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd18sendStartCloundJobEPK26fnet_add_clound_job_resultiR20fnet_clound_job_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 13,
+          "destination_block_id": 65,
+          "line": 203,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd18sendStartCloundJobEPK26fnet_add_clound_job_resultiR20fnet_clound_job_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 16,
+          "destination_block_id": 86,
+          "line": 204,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd18sendStartCloundJobEPK26fnet_add_clound_job_resultiR20fnet_clound_job_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 19,
+          "destination_block_id": 73,
+          "line": 205,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd18sendStartCloundJobEPK26fnet_add_clound_job_resultiR20fnet_clound_job_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 20,
+          "destination_block_id": 71,
+          "line": 205,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd18sendStartCloundJobEPK26fnet_add_clound_job_resultiR20fnet_clound_job_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 22,
+          "destination_block_id": 71,
+          "line": 205,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd18sendStartCloundJobEPK26fnet_add_clound_job_resultiR20fnet_clound_job_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 25,
+          "destination_block_id": 86,
+          "line": 206,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd18sendStartCloundJobEPK26fnet_add_clound_job_resultiR20fnet_clound_job_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 27,
+          "destination_block_id": 78,
+          "line": 208,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd18sendStartCloundJobEPK26fnet_add_clound_job_resultiR20fnet_clound_job_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 37,
+          "destination_block_id": 84,
+          "line": 216,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd18sendStartCloundJobEPK26fnet_add_clound_job_resultiR20fnet_clound_job_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 38,
+          "destination_block_id": 84,
+          "line": 216,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd18sendStartCloundJobEPK26fnet_add_clound_job_resultiR20fnet_clound_job_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 42,
+          "destination_block_id": 79,
+          "line": 218,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd18sendStartCloundJobEPK26fnet_add_clound_job_resultiR20fnet_clound_job_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 49,
+          "destination_block_id": 82,
+          "line": 219,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd18sendStartCloundJobEPK26fnet_add_clound_job_resultiR20fnet_clound_job_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 52,
+          "destination_block_id": 83,
+          "line": 221,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd18sendStartCloundJobEPK26fnet_add_clound_job_resultiR20fnet_clound_job_dataRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_17ComCloundJobErrnoESt4lessISD_ESaISt4pairIKSD_SE_EEE"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 6,
+          "destination_block_id": 13,
+          "line": 249,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd8callbackExxPv"
+        },
+        {
+          "count": 0,
+          "throw": true,
+          "fallthrough": false,
+          "source_block_id": 7,
+          "destination_block_id": 13,
+          "line": 249,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd8callbackExxPv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 8,
+          "destination_block_id": 9,
+          "line": 249,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd8callbackExxPv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": true,
+          "source_block_id": 13,
+          "destination_block_id": 14,
+          "line": 249,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd8callbackExxPv"
+        },
+        {
+          "count": 0,
+          "throw": false,
+          "fallthrough": false,
+          "source_block_id": 13,
+          "destination_block_id": 15,
+          "line": 249,
+          "function": "_ZN6Slic3r3GUI18WanDevSendGcodeThd8callbackExxPv"
+        }
+      ],
+      "branch_exclusions": []
+    }
+  },
+  "artifact_sha256": {
+    "WanDevSendGcodeThd.gcda": "dd83878d0e7852ee278be35d1a4db6cdabe2d1e5292b744358467010b0128fb0",
+    "test_wan_workers": "df60fc19f8f436b4c56a41d37ed1b2ec7b73eb8974b83cd28e9b410e99edce0f",
+    "WanDevSendGcodeThd.gcov.json.gz": "93b51783660ebfa75d24f91950469e308bce5e8e42bcef00019719e8922df444",
+    "WanDevSendGcodeThd.gcno": "8b0bdb500d376721c1511ac691cb923ac90dd08a7f751dbc4a776235a50aea5c",
+    "WanDevMaintainThd.gcda": "bf585306f9ebf541cbc83af3d738b91bab0d236788a00898bc69c0d2ad9d4ea7",
+    "WanDevMaintainThd.gcov.json.gz": "818149763ebb67e6f3bd567d7893010c513a3c4e4bddb9121e5ec60655db21ad",
+    "WanDevMaintainThd.gcno": "52f7a755d79fbedbbbde46b6348cf5bf84a30e3c91f8cc398f2fb16b36b34f07",
+    "run.log": "1c81b96c571d76e69d533b1e0f18a7957d0dde0d7c39b97d05ae177f13e6824f"
+  },
+  "mutation_controls": [
+    {
+      "name": "wrong_app_header",
+      "status": "rejected_by_assertion",
+      "reason": "FAIL wan_workers: 320: state.headers==std::vector<std::pair<int64_t,int64_t>>({{11,22},{33,44}})",
+      "instrumented": false,
+      "source_sha256": "ee47a563285e7f36243bda214aee60e6065b6338c18c0841d31a832789e5ef55",
+      "run_log_sha256": "60cb305a25dad09274c4d117467dfb9e158a07b867e5b508c1e19b1009782b61"
+    },
+    {
+      "name": "progress_includes_exact_threshold",
+      "status": "rejected_by_assertion",
+      "reason": "FAIL wan_workers: 455: events.progress==std::vector<std::pair<double,double>>({{26,1000},{60,1000},{1000,1000}})",
+      "instrumented": false,
+      "source_sha256": "a9f9d233699c6c9466910628c06bc905d91ebe36663d8d12ad3283003905afa5",
+      "run_log_sha256": "c1a3735ed3ca55abf469a482b1fe48d76d382f001592d7ac5594c1b3f8cd13be"
+    },
+    {
+      "name": "batch_skips_device",
+      "status": "rejected_by_assertion",
+      "reason": "FAIL wan_workers: 500: events.finishes[0]==COM_OK && events.errors.size()==65",
+      "instrumented": false,
+      "source_sha256": "700c37509d8024df280464f3615358c1193fe9e085c61473bd63ac69b6c95391",
+      "run_log_sha256": "138c3915dbf39cbf2e6eea98d655edf2fd2dcf92e0e3d82d83db195c5d7577ef"
+    },
+    {
+      "name": "wrong_leveling_flag",
+      "status": "rejected_by_assertion",
+      "reason": "FAIL wan_workers: 457: state.uploadFlags==std::vector<int>({1,0,1,0,1,0})",
+      "instrumented": false,
+      "source_sha256": "4eca79c17e0e2158e65b354a280275c1b7723196b42cb1b3b7dcea7670dfece9",
+      "run_log_sha256": "d87be3f80d7611c005b31ebacdff6d8dc2f245e9fcb2dd1d1221bf8ce1b77c0b"
+    }
+  ]
+}

@@ -1,0 +1,880 @@
+{
+  "schema_version": 1,
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "platform": "linux",
+  "configuration": "C++17, real wx GTK Unicode headers",
+  "generator_sha256": "ed49adb31798b843755c0ec5b60dd9ca4f2960d18ecf9c0e90294a0e4eb0eb72",
+  "libclang_package_version": "18.1.1",
+  "resource_directory": "/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/llvm-18/lib/clang/18",
+  "arguments": [
+    "-x",
+    "c++",
+    "-std=c++17",
+    "-resource-dir=/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/llvm-18/lib/clang/18",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+    "-include",
+    "wx/string.h",
+    "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+    "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+    "-D__WXGTK__",
+    "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include"
+  ],
+  "complete_source_inventory": false,
+  "eligible_for_rebase": false,
+  "limitations": [
+    "Only active explicit source bodies in these files and this configuration are inventoried.",
+    "GCC source-span ABI matches are observations, not equivalence proofs.",
+    "Implicit generated bodies, other platforms and all template instantiations are not established."
+  ],
+  "files": [
+    {
+      "path": "src/slic3r/GUI/FlashForge/ComWanConn.cpp",
+      "source_sha256": "3465e730af1f7635d45e5ca1f0f925c19696a42e0dd225efe53a9b8f1d298363",
+      "parse_valid": true,
+      "diagnostics": [],
+      "explicit_bodies": 30,
+      "obligations": [
+        {
+          "name": "Slic3r::GUI::ComWanConn::ComWanConn()",
+          "kind": "CONSTRUCTOR",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@ComWanConn#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConnC1Ev",
+          "definition_extent": {
+            "start": {
+              "line": 11,
+              "column": 1
+            },
+            "end": {
+              "line": 16,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 15,
+                "column": 1
+              },
+              "end": {
+                "line": 16,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::createConn(fnet::FlashNetworkIntfc *, const char *)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@createConn#*$@N@fnet@S@FlashNetworkIntfc#*1C#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn10createConnEPN4fnet17FlashNetworkIntfcEPKc",
+          "definition_extent": {
+            "start": {
+              "line": 18,
+              "column": 1
+            },
+            "end": {
+              "line": 42,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 19,
+                "column": 1
+              },
+              "end": {
+                "line": 42,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::freeConn()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@freeConn#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn8freeConnEv",
+          "definition_extent": {
+            "start": {
+              "line": 44,
+              "column": 1
+            },
+            "end": {
+              "line": 59,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 45,
+                "column": 1
+              },
+              "end": {
+                "line": 59,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::syncLogin(const std::string &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@syncLogin#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn9syncLoginERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+          "definition_extent": {
+            "start": {
+              "line": 61,
+              "column": 1
+            },
+            "end": {
+              "line": 77,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 62,
+                "column": 1
+              },
+              "end": {
+                "line": 77,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::updateDetail(const std::vector<std::string> &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@updateDetail#&1$@N@std@S@vector>#$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#$@N@std@S@allocator>#S2_#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn12updateDetailERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EE",
+          "definition_extent": {
+            "start": {
+              "line": 79,
+              "column": 1
+            },
+            "end": {
+              "line": 104,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 80,
+                "column": 1
+              },
+              "end": {
+                "line": 104,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::subscribe(const std::vector<std::string> &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@subscribe#&1$@N@std@S@vector>#$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#$@N@std@S@allocator>#S2_#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn9subscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EE",
+          "definition_extent": {
+            "start": {
+              "line": 106,
+              "column": 1
+            },
+            "end": {
+              "line": 127,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 107,
+                "column": 1
+              },
+              "end": {
+                "line": 127,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::unsubscribe(const std::vector<std::string> &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@unsubscribe#&1$@N@std@S@vector>#$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#$@N@std@S@allocator>#S2_#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn11unsubscribeERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EE",
+          "definition_extent": {
+            "start": {
+              "line": 129,
+              "column": 1
+            },
+            "end": {
+              "line": 150,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 130,
+                "column": 1
+              },
+              "end": {
+                "line": 150,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendStartJob(const char *, const fnet_local_job_data_t &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@sendStartJob#*1C#&1$@S@fnet_local_job_data#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn12sendStartJobEPKcRK19fnet_local_job_data",
+          "definition_extent": {
+            "start": {
+              "line": 152,
+              "column": 1
+            },
+            "end": {
+              "line": 160,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 153,
+                "column": 1
+              },
+              "end": {
+                "line": 160,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendStartCloundJob(const std::vector<std::string> &, const fnet_clound_job_data_t &, std::set<int> &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@sendStartCloundJob#&1$@N@std@S@vector>#$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#$@N@std@S@allocator>#S2_#&1$@S@fnet_clound_job_data#&$@N@std@S@set>#I#$@N@std@S@less>#I#$@N@std@S@allocator>#I#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn18sendStartCloundJobERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EERK20fnet_clound_job_dataRSt3setIiSt4lessIiESaIiEE",
+          "definition_extent": {
+            "start": {
+              "line": 162,
+              "column": 1
+            },
+            "end": {
+              "line": 196,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 164,
+                "column": 1
+              },
+              "end": {
+                "line": 196,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendTempCtrl(const char *, const fnet_temp_ctrl_t &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@sendTempCtrl#*1C#&1$@S@fnet_temp_ctrl#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn12sendTempCtrlEPKcRK14fnet_temp_ctrl",
+          "definition_extent": {
+            "start": {
+              "line": 198,
+              "column": 1
+            },
+            "end": {
+              "line": 206,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 199,
+                "column": 1
+              },
+              "end": {
+                "line": 206,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendLightCtrl(const char *, const fnet_light_ctrl_t &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@sendLightCtrl#*1C#&1$@S@fnet_light_ctrl#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn13sendLightCtrlEPKcRK15fnet_light_ctrl",
+          "definition_extent": {
+            "start": {
+              "line": 208,
+              "column": 1
+            },
+            "end": {
+              "line": 216,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 209,
+                "column": 1
+              },
+              "end": {
+                "line": 216,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendAirFilterCtrl(const char *, const fnet_air_filter_ctrl_t &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@sendAirFilterCtrl#*1C#&1$@S@fnet_air_filter_ctrl#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn17sendAirFilterCtrlEPKcRK20fnet_air_filter_ctrl",
+          "definition_extent": {
+            "start": {
+              "line": 218,
+              "column": 1
+            },
+            "end": {
+              "line": 226,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 219,
+                "column": 1
+              },
+              "end": {
+                "line": 226,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendClearFanCtrl(const char *, const fnet_clear_fan_ctrl_t &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@sendClearFanCtrl#*1C#&1$@S@fnet_clear_fan_ctrl#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn16sendClearFanCtrlEPKcRK19fnet_clear_fan_ctrl",
+          "definition_extent": {
+            "start": {
+              "line": 228,
+              "column": 1
+            },
+            "end": {
+              "line": 236,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 229,
+                "column": 1
+              },
+              "end": {
+                "line": 236,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendMoveCtrl(const char *, const fnet_move_ctrl_t &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@sendMoveCtrl#*1C#&1$@S@fnet_move_ctrl#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn12sendMoveCtrlEPKcRK14fnet_move_ctrl",
+          "definition_extent": {
+            "start": {
+              "line": 238,
+              "column": 1
+            },
+            "end": {
+              "line": 246,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 239,
+                "column": 1
+              },
+              "end": {
+                "line": 246,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendExtrudeCtrl(const char *, const fnet_extrude_ctrl_t &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@sendExtrudeCtrl#*1C#&1$@S@fnet_extrue_ctrl#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn15sendExtrudeCtrlEPKcRK16fnet_extrue_ctrl",
+          "definition_extent": {
+            "start": {
+              "line": 248,
+              "column": 1
+            },
+            "end": {
+              "line": 256,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 249,
+                "column": 1
+              },
+              "end": {
+                "line": 256,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendHomingCtrl(const char *)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@sendHomingCtrl#*1C#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn14sendHomingCtrlEPKc",
+          "definition_extent": {
+            "start": {
+              "line": 258,
+              "column": 1
+            },
+            "end": {
+              "line": 266,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 259,
+                "column": 1
+              },
+              "end": {
+                "line": 266,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendMatlStationCtrl(const char *, const fnet_matl_station_ctrl_t &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@sendMatlStationCtrl#*1C#&1$@S@fnet_matl_station_ctrl#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn19sendMatlStationCtrlEPKcRK22fnet_matl_station_ctrl",
+          "definition_extent": {
+            "start": {
+              "line": 268,
+              "column": 1
+            },
+            "end": {
+              "line": 276,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 269,
+                "column": 1
+              },
+              "end": {
+                "line": 276,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendIndepMatlCtrl(const char *, const fnet_indep_matl_ctrl_t &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@sendIndepMatlCtrl#*1C#&1$@S@fnet_indep_matl_ctrl#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn17sendIndepMatlCtrlEPKcRK20fnet_indep_matl_ctrl",
+          "definition_extent": {
+            "start": {
+              "line": 278,
+              "column": 1
+            },
+            "end": {
+              "line": 286,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 279,
+                "column": 1
+              },
+              "end": {
+                "line": 286,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendPrintCtrl(const char *, const fnet_print_ctrl_t &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@sendPrintCtrl#*1C#&1$@S@fnet_print_ctrl#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn13sendPrintCtrlEPKcRK15fnet_print_ctrl",
+          "definition_extent": {
+            "start": {
+              "line": 288,
+              "column": 1
+            },
+            "end": {
+              "line": 296,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 289,
+                "column": 1
+              },
+              "end": {
+                "line": 296,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendJobCtrl(const char *, const fnet_job_ctrl_t &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@sendJobCtrl#*1C#&1$@S@fnet_job_ctrl#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn11sendJobCtrlEPKcRK13fnet_job_ctrl",
+          "definition_extent": {
+            "start": {
+              "line": 298,
+              "column": 1
+            },
+            "end": {
+              "line": 306,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 299,
+                "column": 1
+              },
+              "end": {
+                "line": 306,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendStateCtrl(const char *, const fnet_state_ctrl_t &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@sendStateCtrl#*1C#&1$@S@fnet_state_ctrl#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn13sendStateCtrlEPKcRK15fnet_state_ctrl",
+          "definition_extent": {
+            "start": {
+              "line": 308,
+              "column": 1
+            },
+            "end": {
+              "line": 316,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 309,
+                "column": 1
+              },
+              "end": {
+                "line": 316,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendErrorCodeCtrl(const char *, const fnet_error_code_ctrl_t &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@sendErrorCodeCtrl#*1C#&1$@S@fnet_error_code_ctrl#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn17sendErrorCodeCtrlEPKcRK20fnet_error_code_ctrl",
+          "definition_extent": {
+            "start": {
+              "line": 318,
+              "column": 1
+            },
+            "end": {
+              "line": 326,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 319,
+                "column": 1
+              },
+              "end": {
+                "line": 326,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendPlateDetectCtrl(const char *, const fnet_plate_detect_ctrl &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@sendPlateDetectCtrl#*1C#&1$@S@fnet_plate_detect_ctrl#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn19sendPlateDetectCtrlEPKcRK22fnet_plate_detect_ctrl",
+          "definition_extent": {
+            "start": {
+              "line": 328,
+              "column": 1
+            },
+            "end": {
+              "line": 336,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 329,
+                "column": 1
+              },
+              "end": {
+                "line": 336,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendFirstLayerDetectCtrl(const char *, const fnet_first_layer_detect_ctrl_t &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@sendFirstLayerDetectCtrl#*1C#&1$@S@fnet_first_layer_detect_ctrl#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn24sendFirstLayerDetectCtrlEPKcRK28fnet_first_layer_detect_ctrl",
+          "definition_extent": {
+            "start": {
+              "line": 338,
+              "column": 1
+            },
+            "end": {
+              "line": 347,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 340,
+                "column": 1
+              },
+              "end": {
+                "line": 347,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendCameraStreamCtrl(const char *, const fnet_camera_stream_ctrl_t &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@sendCameraStreamCtrl#*1C#&1$@S@fnet_camera_stream_ctrl#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn20sendCameraStreamCtrlEPKcRK23fnet_camera_stream_ctrl",
+          "definition_extent": {
+            "start": {
+              "line": 349,
+              "column": 1
+            },
+            "end": {
+              "line": 357,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 350,
+                "column": 1
+              },
+              "end": {
+                "line": 357,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendMatlStationConfig(const char *, const fnet_matl_station_config_t &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@sendMatlStationConfig#*1C#&1$@S@fnet_matl_station_config#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn21sendMatlStationConfigEPKcRK24fnet_matl_station_config",
+          "definition_extent": {
+            "start": {
+              "line": 359,
+              "column": 1
+            },
+            "end": {
+              "line": 367,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 360,
+                "column": 1
+              },
+              "end": {
+                "line": 367,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::sendIndepMatlConfig(const char *, const fnet_indep_matl_config_t &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@sendIndepMatlConfig#*1C#&1$@S@fnet_indep_matl_config#",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn19sendIndepMatlConfigEPKcRK22fnet_indep_matl_config",
+          "definition_extent": {
+            "start": {
+              "line": 369,
+              "column": 1
+            },
+            "end": {
+              "line": 377,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 370,
+                "column": 1
+              },
+              "end": {
+                "line": 377,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::statusCallback(fnet_conn_status_t, void *)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@statusCallback#$@E@fnet_conn_status#*v#S",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn14statusCallbackE16fnet_conn_statusPv",
+          "definition_extent": {
+            "start": {
+              "line": 379,
+              "column": 1
+            },
+            "end": {
+              "line": 385,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 380,
+                "column": 1
+              },
+              "end": {
+                "line": 385,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::updateCallback(const char **, void *)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@updateCallback#**1C#*v#S",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn14updateCallbackEPPKcPv",
+          "definition_extent": {
+            "start": {
+              "line": 387,
+              "column": 1
+            },
+            "end": {
+              "line": 400,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 388,
+                "column": 1
+              },
+              "end": {
+                "line": 400,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::ComWanConn::readCallback(fnet_conn_read_data_t *, void *)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@ComWanConn@F@readCallback#*$@S@fnet_conn_read_data#*v#S",
+          "mangled_name": "_ZN6Slic3r3GUI10ComWanConn12readCallbackEP19fnet_conn_read_dataPv",
+          "definition_extent": {
+            "start": {
+              "line": 402,
+              "column": 1
+            },
+            "end": {
+              "line": 408,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 403,
+                "column": 1
+              },
+              "end": {
+                "line": 408,
+                "column": 2
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

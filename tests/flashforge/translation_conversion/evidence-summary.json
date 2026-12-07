@@ -1,0 +1,783 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "platform": "linux",
+  "source_sha256": {
+    "tools/convertionTrasnlate/convertion.py": "07244ccd834085dbeca6c3f192abc2f41ee85cdac737c1e63398c5cd3ae529fa"
+  },
+  "fixture_files_sha256": {
+    "tests/flashforge/translation_conversion/test_conversion.py": "2db8340e870ab21df126d20c1e75358f43aafe943e5db07bc4f2ced59a96c16d",
+    "tests/flashforge/translation_conversion/run.py": "2b0c7b05ba6d468f2013b21629502b17f07ecdb2da0027e2675d3d5b4600c73a"
+  },
+  "production_source_modified": false,
+  "coverage_exclusions": [],
+  "eligible_for_rebase": false,
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/../coverage-env/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--rcfile=/dev/null",
+        "--branch",
+        "--data-file",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/translation-conversion-final/.coverage",
+        "--include",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/tools/convertionTrasnlate/convertion.py",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/translation_conversion",
+        "-p",
+        "test_conversion.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log_sha256": "05ae245ed52b955968a5f18a67996986a601bc68fae3cf617b9e059e591276fc"
+    },
+    {
+      "name": "coverage",
+      "command": [
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/../coverage-env/bin/python",
+        "-m",
+        "coverage",
+        "json",
+        "--rcfile=/dev/null",
+        "--data-file",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/translation-conversion-final/.coverage",
+        "--include",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/tools/convertionTrasnlate/convertion.py",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/translation-conversion-final/coverage.json"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e34ee1439d52be9645d473ddf442cb327e9da5f7e8111262ea74df310a28b1c2"
+    },
+    {
+      "name": "mutant-obsolete-filter-inverted",
+      "command": [
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/../coverage-env/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/translation_conversion",
+        "-p",
+        "test_conversion.py",
+        "-v"
+      ],
+      "exit_code": 1,
+      "log_sha256": "ea11d56298d76170d816caeb25866d6e5482bde89a9e88e0e4203b4c9f670e69"
+    },
+    {
+      "name": "mutant-blank-translation-default",
+      "command": [
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/../coverage-env/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/translation_conversion",
+        "-p",
+        "test_conversion.py",
+        "-v"
+      ],
+      "exit_code": 1,
+      "log_sha256": "ed032fd31ad52c89d4ad29227914959801089efdff4d794dedc1e977793fd034"
+    },
+    {
+      "name": "mutant-first-data-row-skipped",
+      "command": [
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/../coverage-env/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/translation_conversion",
+        "-p",
+        "test_conversion.py",
+        "-v"
+      ],
+      "exit_code": 1,
+      "log_sha256": "9a28f1954ba58bac6a7a35bd7358dd47906ab96110484525a3d506c8921b173a"
+    },
+    {
+      "name": "mutant-comment-replaced-with-translation",
+      "command": [
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/../coverage-env/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/translation_conversion",
+        "-p",
+        "test_conversion.py",
+        "-v"
+      ],
+      "exit_code": 1,
+      "log_sha256": "cde7ff75559931f5b41a4298d840ee5b768ca57fe896d1c6933b47986ca13e39"
+    }
+  ],
+  "mutations": [
+    {
+      "name": "obsolete-filter-inverted",
+      "rejected": true,
+      "source_sha256": "4124343a768d819c064d60571558e3b3117038daa235fe00d6879f6fa140387b",
+      "log_sha256": "ea11d56298d76170d816caeb25866d6e5482bde89a9e88e0e4203b4c9f670e69"
+    },
+    {
+      "name": "blank-translation-default",
+      "rejected": true,
+      "source_sha256": "14297487b8cf0ab8b9716a3869b4df02d16592dc569d6575769d4400eb92fced",
+      "log_sha256": "ed032fd31ad52c89d4ad29227914959801089efdff4d794dedc1e977793fd034"
+    },
+    {
+      "name": "first-data-row-skipped",
+      "rejected": true,
+      "source_sha256": "c72f24d8a081051ea9f08f6998cf2bdac4591a8589e9c35a40904c48f2dc0e06",
+      "log_sha256": "9a28f1954ba58bac6a7a35bd7358dd47906ab96110484525a3d506c8921b173a"
+    },
+    {
+      "name": "comment-replaced-with-translation",
+      "rejected": true,
+      "source_sha256": "623d4f578737353f60f04d24b52e703863fa77f7716f5a2d0608c3d42812ad33",
+      "log_sha256": "cde7ff75559931f5b41a4298d840ee5b768ca57fe896d1c6933b47986ca13e39"
+    }
+  ],
+  "whole_source_complete": true,
+  "cases_run": 10,
+  "coverage": {
+    "covered_lines": 52,
+    "num_statements": 52,
+    "percent_covered": 100.0,
+    "percent_covered_display": "100",
+    "missing_lines": 0,
+    "excluded_lines": 0,
+    "num_branches": 26,
+    "num_partial_branches": 0,
+    "covered_branches": 26,
+    "missing_branches": 0
+  },
+  "files": {
+    "tools/convertionTrasnlate/convertion.py": {
+      "executed_lines": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        18,
+        20,
+        22,
+        24,
+        25,
+        28,
+        29,
+        30,
+        33,
+        34,
+        35,
+        38,
+        39,
+        40,
+        41,
+        44,
+        45,
+        46,
+        48,
+        50,
+        52,
+        53,
+        55,
+        57,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        73,
+        80,
+        82,
+        84,
+        88
+      ],
+      "summary": {
+        "covered_lines": 52,
+        "num_statements": 52,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "num_branches": 26,
+        "num_partial_branches": 0,
+        "covered_branches": 26,
+        "missing_branches": 0
+      },
+      "missing_lines": [],
+      "excluded_lines": [],
+      "executed_branches": [
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          13,
+          -6
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          38,
+          44
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          44,
+          48
+        ],
+        [
+          45,
+          44
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          57,
+          58
+        ],
+        [
+          57,
+          82
+        ],
+        [
+          62,
+          63
+        ],
+        [
+          62,
+          64
+        ],
+        [
+          64,
+          65
+        ],
+        [
+          64,
+          66
+        ],
+        [
+          66,
+          67
+        ],
+        [
+          66,
+          73
+        ],
+        [
+          84,
+          -1
+        ],
+        [
+          84,
+          88
+        ]
+      ],
+      "missing_branches": [],
+      "functions": {
+        "preprocess_po": {
+          "executed_lines": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "summary": {
+            "covered_lines": 9,
+            "num_statements": 9,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "num_branches": 10,
+            "num_partial_branches": 0,
+            "covered_branches": 10,
+            "missing_branches": 0
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "executed_branches": [
+            [
+              8,
+              9
+            ],
+            [
+              8,
+              13
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              13,
+              -6
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              14,
+              13
+            ],
+            [
+              14,
+              15
+            ]
+          ],
+          "missing_branches": []
+        },
+        "po_to_xlsx": {
+          "executed_lines": [
+            20,
+            22,
+            24,
+            25,
+            28,
+            29,
+            30,
+            33,
+            34,
+            35,
+            38,
+            39,
+            40,
+            41,
+            44,
+            45,
+            46,
+            48
+          ],
+          "summary": {
+            "covered_lines": 18,
+            "num_statements": 18,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "num_branches": 6,
+            "num_partial_branches": 0,
+            "covered_branches": 6,
+            "missing_branches": 0
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "executed_branches": [
+            [
+              38,
+              39
+            ],
+            [
+              38,
+              44
+            ],
+            [
+              44,
+              45
+            ],
+            [
+              44,
+              48
+            ],
+            [
+              45,
+              44
+            ],
+            [
+              45,
+              46
+            ]
+          ],
+          "missing_branches": []
+        },
+        "xlsx_to_po": {
+          "executed_lines": [
+            52,
+            53,
+            55,
+            57,
+            58,
+            59,
+            60,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            73,
+            80,
+            82
+          ],
+          "summary": {
+            "covered_lines": 16,
+            "num_statements": 16,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "num_branches": 8,
+            "num_partial_branches": 0,
+            "covered_branches": 8,
+            "missing_branches": 0
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "executed_branches": [
+            [
+              57,
+              58
+            ],
+            [
+              57,
+              82
+            ],
+            [
+              62,
+              63
+            ],
+            [
+              62,
+              64
+            ],
+            [
+              64,
+              65
+            ],
+            [
+              64,
+              66
+            ],
+            [
+              66,
+              67
+            ],
+            [
+              66,
+              73
+            ]
+          ],
+          "missing_branches": []
+        },
+        "": {
+          "executed_lines": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            18,
+            50,
+            84,
+            88
+          ],
+          "summary": {
+            "covered_lines": 9,
+            "num_statements": 9,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "num_branches": 2,
+            "num_partial_branches": 0,
+            "covered_branches": 2,
+            "missing_branches": 0
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "executed_branches": [
+            [
+              84,
+              -1
+            ],
+            [
+              84,
+              88
+            ]
+          ],
+          "missing_branches": []
+        }
+      },
+      "classes": {
+        "": {
+          "executed_lines": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            18,
+            20,
+            22,
+            24,
+            25,
+            28,
+            29,
+            30,
+            33,
+            34,
+            35,
+            38,
+            39,
+            40,
+            41,
+            44,
+            45,
+            46,
+            48,
+            50,
+            52,
+            53,
+            55,
+            57,
+            58,
+            59,
+            60,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            73,
+            80,
+            82,
+            84,
+            88
+          ],
+          "summary": {
+            "covered_lines": 52,
+            "num_statements": 52,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "num_branches": 26,
+            "num_partial_branches": 0,
+            "covered_branches": 26,
+            "missing_branches": 0
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "executed_branches": [
+            [
+              8,
+              9
+            ],
+            [
+              8,
+              13
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              13,
+              -6
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              14,
+              13
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              38,
+              44
+            ],
+            [
+              44,
+              45
+            ],
+            [
+              44,
+              48
+            ],
+            [
+              45,
+              44
+            ],
+            [
+              45,
+              46
+            ],
+            [
+              57,
+              58
+            ],
+            [
+              57,
+              82
+            ],
+            [
+              62,
+              63
+            ],
+            [
+              62,
+              64
+            ],
+            [
+              64,
+              65
+            ],
+            [
+              64,
+              66
+            ],
+            [
+              66,
+              67
+            ],
+            [
+              66,
+              73
+            ],
+            [
+              84,
+              -1
+            ],
+            [
+              84,
+              88
+            ]
+          ],
+          "missing_branches": []
+        }
+      }
+    }
+  },
+  "artifact_sha256": {
+    "tests.log": "05ae245ed52b955968a5f18a67996986a601bc68fae3cf617b9e059e591276fc",
+    "coverage.json": "d0d5d96f8899f38f20268a8133d3f2554f38639a3b808b02cd8bc436ef5b1157",
+    "mutant-comment-replaced-with-translation.log": "cde7ff75559931f5b41a4298d840ee5b768ca57fe896d1c6933b47986ca13e39",
+    "mutant-first-data-row-skipped.log": "9a28f1954ba58bac6a7a35bd7358dd47906ab96110484525a3d506c8921b173a",
+    "coverage.log": "e34ee1439d52be9645d473ddf442cb327e9da5f7e8111262ea74df310a28b1c2",
+    "test_conversion.py": "2db8340e870ab21df126d20c1e75358f43aafe943e5db07bc4f2ced59a96c16d",
+    "run.py": "2b0c7b05ba6d468f2013b21629502b17f07ecdb2da0027e2675d3d5b4600c73a",
+    ".coverage": "429bd0009dd7632ff4bf847eff3d11fb5c0206563a8809d43f61105ff6daa0f2",
+    "mutant-blank-translation-default.log": "ed032fd31ad52c89d4ad29227914959801089efdff4d794dedc1e977793fd034",
+    "mutant-obsolete-filter-inverted.log": "ea11d56298d76170d816caeb25866d6e5482bde89a9e88e0e4203b4c9f670e69",
+    "mutants/obsolete-filter-inverted/convertion.py": "4124343a768d819c064d60571558e3b3117038daa235fe00d6879f6fa140387b",
+    "mutants/blank-translation-default/convertion.py": "14297487b8cf0ab8b9716a3869b4df02d16592dc569d6575769d4400eb92fced",
+    "mutants/first-data-row-skipped/convertion.py": "c72f24d8a081051ea9f08f6998cf2bdac4591a8589e9c35a40904c48f2dc0e06",
+    "mutants/comment-replaced-with-translation/convertion.py": "623d4f578737353f60f04d24b52e703863fa77f7716f5a2d0608c3d42812ad33"
+  },
+  "evidence_sha256": "a4c61006cea32692f2d22eb389dfa66f989662c06296a5d17cec9efba7fc992c",
+  "evidence_location": "build/translation-conversion-final/results.json"
+}

@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "status": "passed_with_declared_scope_limits",
+  "checked_at_utc": "2026-12-05T02:03:12.691920+00:00",
+  "reviewed_report": "build/web-bridge-final/RESULT.json",
+  "reviewed_report_sha256": "c649e010aefbe766072811b286a606ce7853f4485f78a7a3b0ddd460f3918914",
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "valid_separate_javascript_execution_measurement": true,
+  "native_or_python_aggregate_modified": false,
+  "production_or_fixture_files_modified_by_review": false,
+  "source_identity": {
+    "original_path": "resources/web/orca/js/globalapi.js",
+    "git_blob": "f0ea1b675c452e8580af03752a32639ef08625f1",
+    "sha256": "d3f5d07fc7ef8d5a1864fc13712cb0c05c93498ddf1692f556f20091c5d68037",
+    "bytes": 6794,
+    "utf16_code_units": 6458,
+    "whole_frozen_blob_equal_to_executed_snapshot": true,
+    "sparse_worktree_source_not_required": true
+  },
+  "runtime_identity": {
+    "executable": "node-runtime",
+    "executable_sha256": "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa",
+    "node": "v24.22.3",
+    "v8": "13.6.233.17-node.63",
+    "platform": "linux",
+    "arch": "x64",
+    "flags": [],
+    "timezone": "UTC",
+    "preservation_method": "hardlink to supplied regular executable; no symlink"
+  },
+  "parser_identity": {
+    "name": "Acorn",
+    "version": "8.18.0",
+    "bundled_module": "internal/deps/acorn/acorn/dist/acorn",
+    "source": "parser-source.cjs",
+    "source_sha256": "fc3ed7b81e58464715d0291402892f22c3d86ea75302645a330390f85d8015c9",
+    "supplied_by_node_version": "v24.22.3",
+    "mechanism": "Node bundled source extracted through process.binding(natives); exact source snapshot retained",
+    "uses_undocumented_node_exposure": true,
+    "ecma_version": 2024,
+    "source_type": "script"
+  },
+  "current_fixture_files_sha256": {
+    "tests/flashforge/web_bridge/run.py": "a50171fbc1281c5262e307fc40cd09670ea4ec916a746bf1620ae8c5339f08f4",
+    "tests/flashforge/web_bridge/harness.cjs": "55e3c68ac6f79fdffb0f15fe661b043183d5c79cc88aaca6deed71cb1915d056",
+    "tests/flashforge/web_bridge/collaborators.cjs": "0f8be57d272b1a620d651436d105f3a8261c9d68fe04b5f798df8f6a5071eb2c",
+    "tests/flashforge/web_bridge/inventory.cjs": "de68be94ca60dfb4061c651546796b684d0a05c691d1f710b25c9c570bc83d43",
+    "tests/flashforge/baseline.json": "c77b4f21fc216193536a98f1df1f5c437d7b2ca4a7fd34147e4f22722a6592c0"
+  },
+  "verification": {
+    "all_report_artifact_hashes_verified": true,
+    "artifact_count": 83,
+    "exact_artifact_file_census_verified": true,
+    "step_stdout_stderr_hashes_verified": 26,
+    "positive_case_census_and_assertion_sum_verified": true,
+    "all_fixture_snapshots_match_current_files": true,
+    "runtime_copy_matches_supplied_executable": true,
+    "saved_parser_matches_source_embedded_in_executed_node": true,
+    "source_reparsed_independently_of_recorded_inventory": true,
+    "source_slice_hashes_verified": 22,
+    "ast_to_v8_exact_unique_extent_joins_verified": 22,
+    "raw_target_ranges_retained_without_exclusion": true,
+    "zero_count_ranges_recomputed_and_retained": [],
+    "all_mutant_source_replacements_recomputed": true,
+    "all_mutants_rejected_by_named_semantic_assertions": true,
+    "mutants_excluded_from_positive_profile": true,
+    "portable_summary_matches_final_report": true
+  },
+  "independent_parser_check": {
+    "method": "The retained Node executable loaded the separately hash-verified Acorn source and reparsed the original snapshot in a new reviewer traversal, without executing the target JavaScript or reusing the inventory runner.",
+    "script": "const fs=require('node:fs'),crypto=require('node:crypto');\nconst [sourceFile,parserFile]=process.argv.slice(1);\nconst source=fs.readFileSync(sourceFile,'utf8'),parser=require(parserFile),functions=[];\nfunction visit(node,parent){\n if(!node||typeof node!=='object')return;\n if(['FunctionDeclaration','FunctionExpression','ArrowFunctionExpression'].includes(node.type)){\n  const name=node.id?node.id.name:parent.type==='AssignmentExpression'?source.slice(parent.left.start,parent.left.end):'<anonymous>';\n  functions.push({name,syntax_kind:node.type,start_offset:node.start,end_offset:node.end,body_start_offset:node.body.start,body_end_offset:node.body.end,definition_location:node.loc,body_location:node.body.loc});\n }\n for(const value of Object.values(node)){\n  if(Array.isArray(value))value.forEach(child=>visit(child,node));\n  else if(value&&typeof value==='object'&&typeof value.type==='string')visit(value,node);\n }\n}\nvisit(parser.parse(source,{ecmaVersion:2024,sourceType:'script',locations:true}),null);\nconsole.log(JSON.stringify({node:process.version,v8:process.versions.v8,parser:parser.version,source_utf16_units:source.length,parser_sha256:crypto.createHash('sha256').update(process.binding('natives')['internal/deps/acorn/acorn/dist/acorn']).digest('hex'),functions}));",
+    "stdout_sha256": "4bc0e8309d6cd19bb7848a03578ec88d6871ce95e19cb92a0fef460840850422",
+    "exit_code": 0,
+    "recomputed_explicit_bodies": 22
+  },
+  "observed_measurements": {
+    "cases_passed": 75,
+    "assertions_passed": 151,
+    "explicit_ast_function_bodies": 22,
+    "explicit_bodies_with_positive_execution_count": 22,
+    "source_v8_function_records_including_script_entry": 23,
+    "observed_v8_range_records": 58,
+    "observed_positive_v8_range_records": 58,
+    "observed_zero_count_v8_range_records": 0,
+    "semantic_mutants_rejected": 11
+  },
+  "function_extents_and_execution_counts": [
+    {
+      "name": "GetFullToday",
+      "start_offset": 63,
+      "end_offset": 347,
+      "execution_count": 3
+    },
+    {
+      "name": "GetFullDate",
+      "start_offset": 349,
+      "end_offset": 1168,
+      "execution_count": 5
+    },
+    {
+      "name": "Unixtimestamp2Date",
+      "start_offset": 1171,
+      "end_offset": 1725,
+      "execution_count": 7
+    },
+    {
+      "name": "Array.prototype.in_array",
+      "start_offset": 1797,
+      "end_offset": 1950,
+      "execution_count": 11
+    },
+    {
+      "name": "String.prototype.trim",
+      "start_offset": 2062,
+      "end_offset": 2124,
+      "execution_count": 6
+    },
+    {
+      "name": "String.prototype.ltrim",
+      "start_offset": 2180,
+      "end_offset": 2234,
+      "execution_count": 5
+    },
+    {
+      "name": "String.prototype.rtrim",
+      "start_offset": 2291,
+      "end_offset": 2345,
+      "execution_count": 5
+    },
+    {
+      "name": "GetQueryString",
+      "start_offset": 2389,
+      "end_offset": 2619,
+      "execution_count": 10
+    },
+    {
+      "name": "GetGetStr",
+      "start_offset": 2622,
+      "end_offset": 2865,
+      "execution_count": 3
+    },
+    {
+      "name": "IsJson",
+      "start_offset": 3043,
+      "end_offset": 3190,
+      "execution_count": 10
+    },
+    {
+      "name": "HttpReq",
+      "start_offset": 3384,
+      "end_offset": 3605,
+      "execution_count": 5
+    },
+    {
+      "name": "setCookie",
+      "start_offset": 3662,
+      "end_offset": 4335,
+      "execution_count": 7
+    },
+    {
+      "name": "getCookie",
+      "start_offset": 4337,
+      "end_offset": 4769,
+      "execution_count": 9
+    },
+    {
+      "name": "checkCookie",
+      "start_offset": 4771,
+      "end_offset": 4991,
+      "execution_count": 2
+    },
+    {
+      "name": "clearCookie",
+      "start_offset": 4993,
+      "end_offset": 5058,
+      "execution_count": 1
+    },
+    {
+      "name": "IsInSlicer",
+      "start_offset": 5098,
+      "end_offset": 5209,
+      "execution_count": 8
+    },
+    {
+      "name": "SendWXMessage",
+      "start_offset": 5213,
+      "end_offset": 5356,
+      "execution_count": 6
+    },
+    {
+      "name": "RemoveCssLink",
+      "start_offset": 5390,
+      "end_offset": 5561,
+      "execution_count": 4
+    },
+    {
+      "name": "AddCssLink",
+      "start_offset": 5563,
+      "end_offset": 5796,
+      "execution_count": 5
+    },
+    {
+      "name": "CheckCssLinkExist",
+      "start_offset": 5798,
+      "end_offset": 5930,
+      "execution_count": 24
+    },
+    {
+      "name": "SwitchDarkMode",
+      "start_offset": 5960,
+      "end_offset": 6098,
+      "execution_count": 4
+    },
+    {
+      "name": "ExecuteDarkMode",
+      "start_offset": 6100,
+      "end_offset": 6425,
+      "execution_count": 13
+    }
+  ],
+  "mutation_review": [
+    {
+      "name": "missing_month_padding",
+      "expected_failing_case": "today_padded",
+      "observed_error_code": "ERR_ASSERTION",
+      "observed_message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '2024-1-02'\n- '2024-01-02'\n        ^\n",
+      "mutant_sha256": "91f337862287c43c9cba3c6349f4802012aba876a310dcbd3997e36fdbb07ffa",
+      "result_sha256": "0e4f37ea0a2a2831beb0608c5bd3f4ca4cef902e051afa767db45bf75c50e96f",
+      "source_change_recomputed": true,
+      "counts_toward_positive_coverage": false
+    },
+    {
+      "name": "array_substring_membership",
+      "expected_failing_case": "array_element_boundaries",
+      "observed_error_code": "ERR_ASSERTION",
+      "observed_message": "Expected values to be strictly equal:\n\ntrue !== false\n",
+      "mutant_sha256": "fe3ec0ab8ad1abef21c61e09a6fb3cf893969d84022cdee9c7e3dda7fd0f0378",
+      "result_sha256": "2131cf6961290ab0663bd0cfaea761825ae3fd1ae719d8726006d970be0cb9e6",
+      "source_change_recomputed": true,
+      "counts_toward_positive_coverage": false
+    },
+    {
+      "name": "query_decoding_removed",
+      "expected_failing_case": "query_percent_decoding",
+      "observed_error_code": "ERR_ASSERTION",
+      "observed_message": "Expected values to be strictly equal:\n\n'a%20b' !== 'a b'\n",
+      "mutant_sha256": "e1bc982e88c3efc5f0d458f6c2bce34398f18c37ceff60c7344e974f79b79b5a",
+      "result_sha256": "e65723e281c21987913ff69efc6077a38c7d19865f11062691e9f1ad1c23b166",
+      "source_change_recomputed": true,
+      "counts_toward_positive_coverage": false
+    },
+    {
+      "name": "json_failure_becomes_object",
+      "expected_failing_case": "json_invalid_is_null",
+      "observed_error_code": "ERR_ASSERTION",
+      "observed_message": "Expected values to be strictly equal:\n\n{} !== null\n",
+      "mutant_sha256": "006346bede6b700fb56ec0051e86b8219e2d1963eb3b3be3f386d10d38742968",
+      "result_sha256": "e97ebbff675405cf9644d498b5693e545cfde52be16c779d16a5ba2fea150e92",
+      "source_change_recomputed": true,
+      "counts_toward_positive_coverage": false
+    },
+    {
+      "name": "get_forwards_unexpected_payload",
+      "expected_failing_case": "get_forwards_only_url_and_callback",
+      "observed_error_code": "ERR_ASSERTION",
+      "observed_message": "Expected values to be strictly equal:\n\n3 !== 2\n",
+      "mutant_sha256": "df749afed4a684921d43a8f6d1e9f73ca22b321eafd16daef4d6143d34efce72",
+      "result_sha256": "9964350b01a8356dcf529719961d2747edda7873b180ea737cf35065a724c767",
+      "source_change_recomputed": true,
+      "counts_toward_positive_coverage": false
+    },
+    {
+      "name": "cookie_seconds_treated_as_milliseconds",
+      "expected_failing_case": "cookie_expiry_and_path",
+      "observed_error_code": "ERR_ASSERTION",
+      "observed_message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'name=a%20b;expires=Tue, 02 Jan 2024 03:04:05 GMT;path=/app'\n-   'name=a%20b;expires=Tue, 02 Jan 2024 03:05:05 GMT;path=/app'\n  ]\n",
+      "mutant_sha256": "2ccb07d42fa82c33e392e5402b53044b6a5c450720cee3b9e5bf19bc0e2c5e67",
+      "result_sha256": "53056262387adc1983e5935e083789de6f3c15c598f4fc84ce47bc47e3b4df3d",
+      "source_change_recomputed": true,
+      "counts_toward_positive_coverage": false
+    },
+    {
+      "name": "wx_guard_reversed",
+      "expected_failing_case": "wx_without_slicer_logs_but_does_not_dispatch",
+      "observed_error_code": "ERR_ASSERTION",
+      "observed_message": "Expected values to be strictly equal:\n\n1 !== 0\n",
+      "mutant_sha256": "0626d7da995edb2d9e37b3441c285d5034cc034126b2159c9186d957ff33931b",
+      "result_sha256": "17eda8223f6e8d8562e24b34ef75819d10791d1a2b7c986aae1d225f3c575de0",
+      "source_change_recomputed": true,
+      "counts_toward_positive_coverage": false
+    },
+    {
+      "name": "css_removal_skips_last_match",
+      "expected_failing_case": "remove_multiple_css_links",
+      "observed_error_code": "ERR_ASSERTION",
+      "observed_message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'other.css',\n+   'theme.css'\n  ]\n",
+      "mutant_sha256": "b1a2ac3b27c3185ea8ee0f919eabfc56901a7c3dbe74f3ad3eabc056f35ab2bf",
+      "result_sha256": "1e88fe6f1c7002cb5f718dd130b2d9b80fd836b289f6e6ee327aa3fba8ba1d07",
+      "source_change_recomputed": true,
+      "counts_toward_positive_coverage": false
+    },
+    {
+      "name": "dark_mode_duplicates_links",
+      "expected_failing_case": "dark_mode_idempotent",
+      "observed_error_code": "ERR_ASSERTION",
+      "observed_message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'other.css',\n    'theme.css',\n+   'theme.css'\n  ]\n",
+      "mutant_sha256": "7bbeaef4945793e23ed04302bce7579a0ebf924b6cc191f6c0795e27aa57aa95",
+      "result_sha256": "f6f7ac12369787dda34364562704bffc034e847ee6e19c4baf116177a1f08c40",
+      "source_change_recomputed": true,
+      "counts_toward_positive_coverage": false
+    },
+    {
+      "name": "light_mode_keeps_dark_stylesheet",
+      "expected_failing_case": "light_mode_removes_matching_links",
+      "observed_error_code": "ERR_ASSERTION",
+      "observed_message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'theme.css',\n    'other.css',\n+   'theme.css'\n  ]\n",
+      "mutant_sha256": "aadc43abb36e3b00b305493395a97719285b80ee10090b8652285c127425a264",
+      "result_sha256": "7a28b8e143690dccc57e38e6ca06f2427f780df5b6ef75d9ced1fd7fc70e130a",
+      "source_change_recomputed": true,
+      "counts_toward_positive_coverage": false
+    },
+    {
+      "name": "theme_poll_interval_halved",
+      "expected_failing_case": "startup_light_theme_and_interval",
+      "observed_error_code": "ERR_ASSERTION",
+      "observed_message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    {\n      code: \"ExecuteDarkMode('css/dark.css')\",\n      id: 1,\n+     milliseconds: 500\n-     milliseconds: 1000\n    }\n  ]\n",
+      "mutant_sha256": "87d6f2801699e698ce0e67a299ee80ad744a5fb8cacae85cef8207f79f2a60d9",
+      "result_sha256": "ba8cd42ba19dd49ff267f89db684c9c93d021c0cc5341953dbb23bc09f79c893",
+      "source_change_recomputed": true,
+      "counts_toward_positive_coverage": false
+    }
+  ],
+  "behavior_review": [
+    {
+      "area": "dates",
+      "assessment": "Expected calendar strings and fields are constants for controlled UTC inputs. Real Date arithmetic and formatting execute in the selected runtime; no second target implementation supplies expected values."
+    },
+    {
+      "area": "arrays_strings_queries_json",
+      "assessment": "Boundary, coercion, Unicode, regex, decoding and error results are asserted against explicit expectations, including surprising original delimiter and regex behavior."
+    },
+    {
+      "area": "HTTP_WX",
+      "assessment": "The external doubles record arguments, identity and ordering. Original dispatch and guard functions remain active, with meaningful tests for GET argument count, exact callbacks/payloads, log ordering and external exceptions."
+    },
+    {
+      "area": "cookies",
+      "assessment": "Tests check strings produced by the original functions and read results from explicit cookie headers. The collaborator does not implement storage, expiry or path semantics. Original partial-name and escape/decodeURI quirks are preserved."
+    },
+    {
+      "area": "CSS_and_timers",
+      "assessment": "Original source performs insertion, removal, counts and mode transitions against a declared minimal link collection. Captured original interval strings are manually dispatched. Expected state transitions and duplicate counts are not computed by copied target logic."
+    },
+    {
+      "area": "function_identity",
+      "assessment": "Eighteen global and four prototype function identities are checked after the behavior cases; the harness does not substitute target implementations."
+    }
+  ],
+  "blocking_findings": [],
+  "measurement_limits": [
+    "The complete inventory is only the explicit function syntax of this one source file.",
+    "All 58 emitted ranges have positive counts, but V8 hierarchical ranges are not an independent CFG-branch, statement or physical-line denominator.",
+    "An invocation of each explicit body does not establish every input behavior, exception outcome, generated function or browser integration path.",
+    "The DOM, jQuery-facing operations, cookie header/write surface, WX, clock and timers are explicit external collaborators. Real browser layout, cookie storage, networking, native WX and asynchronous scheduling remain unmeasured.",
+    "Only Linux x64 and the controlled UTC profile were executed.",
+    "home.js is retained and explicitly unexecuted; other custom JavaScript remains outside this result.",
+    "No TurboLean JavaScript import, universal JavaScript equivalence or complete custom-code coverage is established."
+  ],
+  "unexecuted_sources": [
+    {
+      "original_path": "resources/web/orca/js/home.js",
+      "git_blob": "644c28d7dd345c24cd35ceb1e2d1c57f3fe6cf5a",
+      "source": "source/home.js",
+      "source_sha256": "aedf5a5b9c5a6efd9f195daf1b4fc35b16787acee8443209839bf000ae0659be",
+      "executed": false
+    }
+  ],
+  "scope": {
+    "whole_file_executed": "resources/web/orca/js/globalapi.js",
+    "positive_execution_uses_unmodified_original_bytes": true,
+    "profile": "Node isolated VM; UTC controlled clock; manually dispatched captured string timers",
+    "external_collaborator_doubles": [
+      "DOM head/link operations",
+      "literal jQuery selector collection and HTTP methods",
+      "navigator userAgent",
+      "WX postMessage",
+      "cookie header getter and write recorder",
+      "clock and timer registration"
+    ],
+    "actual_dependencies_used": [
+      "Node V8",
+      "Node vm and inspector",
+      "real ECMAScript Date operations with controlled no-argument time",
+      "real RegExp, JSON, arrays, strings, escape/unescape/decodeURI",
+      "Node URL for supplied location values"
+    ],
+    "not_measured": [
+      "actual browser DOM or layout",
+      "jQuery implementation and selector escaping",
+      "real HTTP/network",
+      "native WX host",
+      "browser cookie persistence, path rules and expiry",
+      "real timer scheduling or CSP",
+      "non-UTC date profiles",
+      "homepage home.js",
+      "other custom JavaScript",
+      "Windows and macOS"
+    ],
+    "no_line_statement_or_cfg_branch_percentage_claim": true,
+    "no_formal_javascript_import_or_equivalence_claim": true
+  },
+  "whole_custom_source_100_percent_coverage": false,
+  "cfg_branch_coverage_percentage": null,
+  "line_or_statement_coverage_percentage": null,
+  "eligible_for_rebase": false
+}

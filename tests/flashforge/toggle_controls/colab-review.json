@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/toggle_review",
+  "reviewed_utc": "2026-12-06T21:32:01.860815+00:00",
+  "status": "passed_independent_native_evidence_review",
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "report": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/colab-toggle-job-001/collection-a257b8751fc9/evidence/Orca-Flashforge/build/colab-toggle_controls/results.json",
+  "report_sha256": "8f2e4241529dfe56e2b6657e6cd432818273bd16e9959b6e06391031f20e7857",
+  "archive": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/colab-toggle-job-001/collection-a257b8751fc9/coverage-evidence.zip",
+  "archive_sha256": "335f9799f77693e50c00afc5b13b9267a26c1212e76e44c9c8f8e110624c38d6",
+  "archive_bytes": 4762849,
+  "export_manifest_sha256": "09360047231049cdcbc7c00f346166cf6abb8c9cd087b42cde7bfd61ab487f5c",
+  "export_payloads_verified": 441,
+  "export_report_bindings_verified": 174,
+  "component_artifacts_verified": 163,
+  "original_git_dependencies_verified": 2,
+  "frozen_inputs_verified": 9,
+  "prior_independent_source_review_sha256": "022600bb841ba9adb8cba9cf78a9f553a7963bf27366e36768ebf3f5d54717a9",
+  "cases": 10,
+  "assertions": 218,
+  "controls": [
+    {
+      "name": "text_constructor_omits_initial_refresh",
+      "classification": "injected_fault",
+      "failure": "FAIL toggle_controls: 149: text.GetForegroundColour()==wxColour(\"#999999\")",
+      "completed_case_count": 0,
+      "log_sha256": "7775068a5d265f0a07202aded5db7dc291a185c06004d46fb2d8f7b723b44fc1"
+    },
+    {
+      "name": "text_normal_setter_writes_selected",
+      "classification": "injected_fault",
+      "failure": "FAIL toggle_controls: 165: !text.GetValue() && text.GetForegroundColour()==normal",
+      "completed_case_count": 1,
+      "log_sha256": "6869bda727ecdb8bccb2a27e584c930343ed92a394379f6770733427d87ee51f"
+    },
+    {
+      "name": "text_normal_setter_refreshes_early",
+      "classification": "injected_fault",
+      "failure": "FAIL toggle_controls: 158: text.GetForegroundColour()==original_foreground",
+      "completed_case_count": 1,
+      "log_sha256": "1b9e7946e9f0f24c41c101d1df090cafc4ce184bdf2ea9ecde4d024363be3e85"
+    },
+    {
+      "name": "text_setvalue_omits_refresh",
+      "classification": "injected_fault",
+      "failure": "FAIL toggle_controls: 165: !text.GetValue() && text.GetForegroundColour()==normal",
+      "completed_case_count": 1,
+      "log_sha256": "e3312cf5a8fbfd962d60c727f0d57c1a28d80d566f6b875b485d7351bcb71d7e"
+    },
+    {
+      "name": "text_enter_omits_hover_flag",
+      "classification": "injected_fault",
+      "failure": "FAIL toggle_controls: 187: text.GetForegroundColour()==normal_hover",
+      "completed_case_count": 3,
+      "log_sha256": "99fd086ff15eeefacb4656ad5fb0c66b1c28e9618a8843bc357f2acb43685c2e"
+    },
+    {
+      "name": "text_down_omits_press_flag",
+      "classification": "injected_fault",
+      "failure": "FAIL toggle_controls: 188: text.GetForegroundColour()==normal_press",
+      "completed_case_count": 3,
+      "log_sha256": "c03b23b23d57cebeb6ad1effb8d4299ec4094232712471286ae2ee739bfd6af1"
+    },
+    {
+      "name": "text_release_retains_press",
+      "classification": "injected_fault",
+      "failure": "FAIL toggle_controls: 190: text.GetForegroundColour()==normal_hover",
+      "completed_case_count": 3,
+      "log_sha256": "651628d12b8ba9547ef0e3045f37af0280a728c7c4f3e2224554deb7bfb3af2a"
+    },
+    {
+      "name": "text_leave_retains_press",
+      "classification": "injected_fault",
+      "failure": "FAIL toggle_controls: 192: text.GetForegroundColour()==normal",
+      "completed_case_count": 3,
+      "log_sha256": "905950c0bbc491b4542aa9e3b7c2a599a2d809eda92b718e44a1538b4182a368"
+    },
+    {
+      "name": "text_down_stops_propagation",
+      "classification": "injected_fault",
+      "failure": "FAIL toggle_controls: 108: probe.mouse_count==before+1 && probe.last_object==&control && probe.last_type==type && probe.last_id==control.GetId()",
+      "completed_case_count": 3,
+      "log_sha256": "8fb505ea0a0fd81207ea48abda5ae2b843f90f62a15db97bedbbc3b6b492e433"
+    },
+    {
+      "name": "text_selected_press_uses_hover_color",
+      "classification": "injected_fault",
+      "failure": "FAIL toggle_controls: 199: text.GetForegroundColour()==selected_press",
+      "completed_case_count": 4,
+      "log_sha256": "7c99e1209c29681fe95042a107de5174326c37b999ad786a09c830221020f60e"
+    },
+    {
+      "name": "text_toggle_omits_refresh",
+      "classification": "injected_fault",
+      "failure": "FAIL toggle_controls: 213: text.GetValue() && text.GetForegroundColour()==changed_selected",
+      "completed_case_count": 5,
+      "log_sha256": "6eb46d9af5b24ed89871243cb30c5499b28a11223640acccfdd7798c92d02679"
+    },
+    {
+      "name": "bitmap_idle_uses_hover_image",
+      "classification": "injected_fault",
+      "failure": "FAIL toggle_controls: 179: !bitmap.GetValue() && bitmap_color(bitmap)==normal",
+      "completed_case_count": 2,
+      "log_sha256": "ef34a34bf88eb6ea2c15d34f8f8f2db4cc441803a37984fa34f5ab22f06baa0b"
+    },
+    {
+      "name": "bitmap_setvalue_omits_refresh",
+      "classification": "injected_fault",
+      "failure": "FAIL toggle_controls: 125: bitmap.IsOk()",
+      "completed_case_count": 2,
+      "log_sha256": "9dd0197256ea365a4121081bf6dbc73d95847e53c9666b209b72a3e23d6f3949"
+    },
+    {
+      "name": "bitmap_selected_press_setter_refreshes_early",
+      "classification": "injected_fault",
+      "failure": "FAIL toggle_controls: 177: !bitmap.GetBitmap().IsOk()",
+      "completed_case_count": 2,
+      "log_sha256": "9bbdeb091cf008ad8da8a8986ef0ea336fd5f255ba88ca88f1d47bea66359b06"
+    },
+    {
+      "name": "bitmap_enter_omits_hover_flag",
+      "classification": "injected_fault",
+      "failure": "FAIL toggle_controls: 219: bitmap_color(bitmap)==normal_hover",
+      "completed_case_count": 6,
+      "log_sha256": "37f5497daedc4007feac0be8de5a524a1fde8c43f7dc5ce84fe2e776d56a815e"
+    },
+    {
+      "name": "bitmap_down_omits_press_flag",
+      "classification": "injected_fault",
+      "failure": "FAIL toggle_controls: 220: bitmap_color(bitmap)==normal_press",
+      "completed_case_count": 6,
+      "log_sha256": "e325cc7bff79f6bfdb1bc503d5ef246ec01d3f41dc612337cb1afa566a2acbd4"
+    },
+    {
+      "name": "bitmap_release_retains_press",
+      "classification": "injected_fault",
+      "failure": "FAIL toggle_controls: 222: bitmap_color(bitmap)==normal_hover",
+      "completed_case_count": 6,
+      "log_sha256": "ba1cc60b987007b8a1e0ced7960b60255c5f206732224c8f9318aed775c0c576"
+    },
+    {
+      "name": "bitmap_leave_retains_press",
+      "classification": "injected_fault",
+      "failure": "FAIL toggle_controls: 224: bitmap_color(bitmap)==normal",
+      "completed_case_count": 6,
+      "log_sha256": "9e7a640b1c3f107a206f307420f02a6ba37b00a21098df8602262e6b51344f87"
+    },
+    {
+      "name": "bitmap_selected_hover_uses_idle",
+      "classification": "injected_fault",
+      "failure": "FAIL toggle_controls: 230: bitmap_color(bitmap)==selected_hover",
+      "completed_case_count": 7,
+      "log_sha256": "f6a37863bcac5fc1e7edeb7238454f5109cb218a0e41f9e2b84bdb4d1f74c400"
+    },
+    {
+      "name": "use_configured_selected_press_bitmap",
+      "classification": "policy_change",
+      "failure": "FAIL toggle_controls: 232: bitmap_color(bitmap)==selected",
+      "completed_case_count": 7,
+      "log_sha256": "61d4971543cd244e5f208320e1d7849d031c05fc8410d49bafcf551711005884"
+    },
+    {
+      "name": "bitmap_toggle_omits_refresh",
+      "classification": "injected_fault",
+      "failure": "FAIL toggle_controls: 244: bitmap.GetValue() && bitmap_color(bitmap)==changed_selected",
+      "completed_case_count": 8,
+      "log_sha256": "15fac37a4fb57a1a433bf09056688a360a79c43e9c3b7ffbfa11205c434e9568"
+    },
+    {
+      "name": "bitmap_toggle_stops_propagation",
+      "classification": "injected_fault",
+      "failure": "FAIL toggle_controls: 115: probe.command_count==before+1 && probe.last_object==&control && probe.last_type==wxEVT_TOGGLEBUTTON && probe.last_id==control.GetId() && probe.last_int==payload",
+      "completed_case_count": 8,
+      "log_sha256": "391ee655e080d1d8048b1cca85c2fb3a05d2167bc210b7d11dc2f5b6ef2969ff"
+    }
+  ],
+  "control_classifications": {
+    "injected_fault": 21,
+    "policy_change": 1
+  },
+  "raw_profile_triples": [
+    {
+      "object": "FFToggleButton.o",
+      "notes": "FFToggleButton.gcno",
+      "counters": "FFToggleButton.gcda",
+      "raw_json": "FFToggleButton.gcov.json.gz",
+      "version_bytes": "2a333342",
+      "matching_stamp_bytes": "d40e3e4d"
+    },
+    {
+      "object": "test_toggle_controls.o",
+      "notes": "test_toggle_controls.gcno",
+      "counters": "test_toggle_controls.gcda",
+      "raw_json": "test_toggle_controls.gcov.json.gz",
+      "version_bytes": "2a333342",
+      "matching_stamp_bytes": "1f1d3e4d"
+    }
+  ],
+  "coverage": {
+    "src/slic3r/GUI/Widgets/FFToggleButton.cpp": {
+      "physical_lines": 94,
+      "covered_physical_lines": 94,
+      "raw_branches": 100,
+      "covered_raw_branches": 60,
+      "emitted_functions": 28,
+      "executed_functions": 28,
+      "explicit_bodies_observed": 28,
+      "body_statuses": {
+        "executed_source_span_candidate": 12,
+        "executed_exact_symbol": 16
+      }
+    },
+    "src/slic3r/GUI/Widgets/FFToggleButton.hpp": {
+      "physical_lines": 2,
+      "covered_physical_lines": 2,
+      "raw_branches": 0,
+      "covered_raw_branches": 0,
+      "emitted_functions": 4,
+      "executed_functions": 4,
+      "explicit_bodies_observed": 2,
+      "body_statuses": {
+        "executed_source_span_candidate": 2
+      }
+    }
+  },
+  "source_body_statuses": {
+    "executed_source_span_candidate": 14,
+    "executed_exact_symbol": 16
+  },
+  "uncovered_throw_edges": 38,
+  "uncovered_other_edges": 2,
+  "uncovered_other_records": [
+    {
+      "count": 0,
+      "throw": false,
+      "fallthrough": false,
+      "line": 7,
+      "function": "_ZN14FFToggleButtonC2EP8wxWindowRK8wxStringi",
+      "source": "src/slic3r/GUI/Widgets/FFToggleButton.cpp"
+    },
+    {
+      "count": 0,
+      "throw": false,
+      "fallthrough": false,
+      "line": 81,
+      "function": "_ZN20FFBitmapToggleButtonC2EP8wxWindowiRK7wxPointRK6wxSize",
+      "source": "src/slic3r/GUI/Widgets/FFToggleButton.cpp"
+    }
+  ],
+  "positive_run_log_sha256": "efdcfa8b2dc91e639ad4af73ec0703f20d38b4a7d747511bce5bb0c8d20f3774",
+  "native_environment": {
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "gcov": "gcov (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "wx": "3.2.4",
+    "screen": "1280x1024",
+    "depth": 24
+  },
+  "job_steps_verified": 16,
+  "job_final_production_guard_passed": true,
+  "native_component_seconds": 96.543,
+  "external_environment_references_verified": 231,
+  "external_environment_roles": {
+    "cxx_driver": 1,
+    "gcov_reader": 1,
+    "compiler_backend": 1,
+    "static_coverage_runtime": 1,
+    "display_server": 1,
+    "display_launcher": 1,
+    "display_auth_tool": 1,
+    "third_party_compile_dependency": 140,
+    "loaded_shared_library": 84
+  },
+  "environment_bytes_rechecked_locally": false,
+  "new_AST_parse_performed": false,
+  "new_native_execution_performed_by_reviewer": false,
+  "canonical_aggregate_modified": false,
+  "provisional_assessment_sha256": "2161a5bfaeff3e28d60575f9f66ce71ec6f56dc67c5cc770e97b3557cf06e0e7",
+  "provisional_assessment_receipt_sha256": "0d77ead8857baa11ce36a04dfe81ae790ed732518ec8e682591361e26b76e382",
+  "aggregate": {
+    "accepted_runs": 18,
+    "invalid_evidence": [],
+    "measured_native_files": 58,
+    "candidate_native_files": 264,
+    "changed_lines": {
+      "covered": 5104,
+      "total": 5122,
+      "missing": 18
+    },
+    "changed_branches": {
+      "covered": 4354,
+      "total": 6664,
+      "missing": 2310
+    },
+    "unmeasured_nonempty_files": 205
+  },
+  "execution_findings": [
+    "All ten real-widget scenarios passed. Both propagation controls failed the designated parent-observation assertion.",
+    "Both missing-toggle-refresh controls failed the designated state assertion, confirming the selected base-setter/event boundary in this wxGTK execution.",
+    "The omitted-constructor-refresh control failed the designated #999999 foreground assertion in this environment; the earlier theme assumption did not cause a surviving control.",
+    "The alternate selected-press bitmap remains a rejected policy change, not proof of a product defect."
+  ],
+  "limits": [
+    "The two false null-parent branch alternatives remain uncovered because native child controls require a valid parent.",
+    "All 38 uncovered compiler exception alternatives remain in the denominator.",
+    "Fourteen explicit bodies have executed source-span candidates, distinct from exact symbol identification; ABI destructor variants contribute four emitted functions for two explicit destructor bodies.",
+    "Constructed real wx events and public bitmap state do not establish physical input, final theme pixels, Windows/macOS or complete application execution.",
+    "Compiler, runtime, display and library identities were verified on the original runtime and bound by its export, but SDK bytes are not retained or rehashed locally.",
+    "The strict aggregate is provisional and incomplete. No whole-custom-source percentage or rebase readiness is established."
+  ],
+  "whole_custom_scope_coverage_claimed": false,
+  "eligible_for_rebase": false,
+  "review_script_sha256": "df2099fcf5a4df4755929062c8b811b96eb594af48b4c1d3d4cbb6afe60ab7d2"
+}

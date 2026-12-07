@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/toggle_review",
+  "reviewed_utc": "2026-12-06T21:14:04.487385+00:00",
+  "status": "source_review_passed_ready_for_native_execution",
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "blocking_findings": [],
+  "archive": "/workspace/scratch/2643395b34b0/toggle-review/toggle-controls-input.tar.gz",
+  "archive_sha256": "0980705763c112115e14d58fa5ef2cf6d721d0e2b4abf08326d43653129bf022",
+  "archive_bytes": 1213089,
+  "manifest_sha256": "da0239a997c004004d52acef0c7fecc4111a4210e01d432afc3b872d9a859fc9",
+  "archive_payloads_verified": 66,
+  "repository_input_sha256": {
+    "tests/flashforge/toggle_controls/README.md": "804b6f26f53315d44e019fccee2899b08a9efb15e446b1c02962ef6ce636363a",
+    "tests/flashforge/toggle_controls/test_toggle_controls.cpp": "24a5a92b52f3cfcc02c9cf1acd5ef38e7aab4b9762e62a95032698c573488329",
+    "tests/flashforge/toggle_controls/controls.py": "76e067a911c15743dd40516ed6006609010c8c713216187963054a1ada41cfea",
+    "tests/flashforge/toggle_controls/support.py": "39afe5108b4bc0530e047e9b077a095cc9b1c47a15e5cf296448f960b3fd4f90",
+    "tests/flashforge/toggle_controls/run.py": "78e918ccdc08a886ec6978fb7d3a25278525d07e28ccc31740ebb1df6cf4b49a",
+    "tests/flashforge/toggle_controls/inventory.py": "0b3a7ac206422ea37eb81fb9fd4be0c05e3a5c1eb6be1bd6a16302503019920c",
+    "tests/flashforge/toggle_controls/source-obligations.json": "93fa861872c42eff22d8867ec549cf2c8bfa6bbcda5b38bb0f9960ccea83485f",
+    "src/slic3r/GUI/Widgets/FFToggleButton.cpp": "1869516fd7f981d348be35619f20f452a831c0305f551c97a6829d916ec1814c",
+    "src/slic3r/GUI/Widgets/FFToggleButton.hpp": "98e139dc622eea9fe032d81875b3f1ecb13b80d1da2e6177e1fd2532c4d830ef",
+    "tests/flashforge/commands/build_support.py": "e8e8a0d67b58764529343cf3503c627e401ffa3e5a928e79cd4c08bbdd655421",
+    "tests/flashforge/multicom/run.py": "6b1bf75947d3b530ebfa786996b5b3e94873125ad9166a624913dcb2af143c41"
+  },
+  "genuine_header_bytes_compared_to_package": {
+    "toggle-review/headers/usr/include/wx-3.2/wx/event.h": "4dbf6611feb7ac663fb30f2a2c1213ccc870a4afcfa6e08ffa70ee17ae4f166e",
+    "toggle-review/headers/usr/include/wx-3.2/wx/tglbtn.h": "c89acb14a5528c2d52c712618911fb745837ed55e70e8f5bccca3d399b59fb73",
+    "toggle-review/headers/usr/include/wx-3.2/wx/gtk/tglbtn.h": "d680c5a30a4737fbb373bacd07e95b7eb8eb91923c09b85a585ea86bcc8819fd",
+    "toggle-review/headers/usr/include/wx-3.2/wx/window.h": "2679e73d6fd965cc3c477c2d2ae9824c3acd057d69a0cabf7693e728bbb3f020"
+  },
+  "header_package_sha256": "1f4ccebc9d412310076844429235c714dfb3d3378341ac1e4b7f18f366df3d8d",
+  "retained_inventory_rechecked": true,
+  "new_clang_parse_performed": false,
+  "explicit_bodies": 30,
+  "bound_lambdas": 10,
+  "scenarios": [
+    "constructors_forward_identity_label_geometry_and_parent_background",
+    "color_setters_defer_visible_changes_until_setvalue_refresh",
+    "bitmap_setters_defer_visible_changes_and_real_frame_is_shown",
+    "text_mouse_handlers_prioritize_press_reset_on_leave_and_propagate",
+    "text_selected_states_and_setvalue_refresh_preserve_mouse_flags",
+    "text_toggle_handler_refreshes_actual_value_and_propagates_payload",
+    "bitmap_mouse_handlers_prioritize_press_reset_on_leave_and_propagate",
+    "bitmap_selected_press_uses_selected_bitmap_and_setvalue_preserves_flags",
+    "bitmap_toggle_handler_refreshes_actual_value_and_propagates_payload",
+    "native_parent_destruction_releases_both_controls_and_queued_paints"
+  ],
+  "controls": [
+    {
+      "name": "text_constructor_omits_initial_refresh",
+      "classification": "injected_fault",
+      "expected_assertion": "text.GetForegroundColour()==wxColour(\"#999999\")",
+      "completed_case_prefix": []
+    },
+    {
+      "name": "text_normal_setter_writes_selected",
+      "classification": "injected_fault",
+      "expected_assertion": "!text.GetValue() && text.GetForegroundColour()==normal",
+      "completed_case_prefix": [
+        "constructors_forward_identity_label_geometry_and_parent_background"
+      ]
+    },
+    {
+      "name": "text_normal_setter_refreshes_early",
+      "classification": "injected_fault",
+      "expected_assertion": "text.GetForegroundColour()==original_foreground",
+      "completed_case_prefix": [
+        "constructors_forward_identity_label_geometry_and_parent_background"
+      ]
+    },
+    {
+      "name": "text_setvalue_omits_refresh",
+      "classification": "injected_fault",
+      "expected_assertion": "!text.GetValue() && text.GetForegroundColour()==normal",
+      "completed_case_prefix": [
+        "constructors_forward_identity_label_geometry_and_parent_background"
+      ]
+    },
+    {
+      "name": "text_enter_omits_hover_flag",
+      "classification": "injected_fault",
+      "expected_assertion": "text.GetForegroundColour()==normal_hover",
+      "completed_case_prefix": [
+        "constructors_forward_identity_label_geometry_and_parent_background",
+        "color_setters_defer_visible_changes_until_setvalue_refresh",
+        "bitmap_setters_defer_visible_changes_and_real_frame_is_shown"
+      ]
+    },
+    {
+      "name": "text_down_omits_press_flag",
+      "classification": "injected_fault",
+      "expected_assertion": "text.GetForegroundColour()==normal_press",
+      "completed_case_prefix": [
+        "constructors_forward_identity_label_geometry_and_parent_background",
+        "color_setters_defer_visible_changes_until_setvalue_refresh",
+        "bitmap_setters_defer_visible_changes_and_real_frame_is_shown"
+      ]
+    },
+    {
+      "name": "text_release_retains_press",
+      "classification": "injected_fault",
+      "expected_assertion": "text.GetForegroundColour()==normal_hover",
+      "completed_case_prefix": [
+        "constructors_forward_identity_label_geometry_and_parent_background",
+        "color_setters_defer_visible_changes_until_setvalue_refresh",
+        "bitmap_setters_defer_visible_changes_and_real_frame_is_shown"
+      ]
+    },
+    {
+      "name": "text_leave_retains_press",
+      "classification": "injected_fault",
+      "expected_assertion": "text.GetForegroundColour()==normal",
+      "completed_case_prefix": [
+        "constructors_forward_identity_label_geometry_and_parent_background",
+        "color_setters_defer_visible_changes_until_setvalue_refresh",
+        "bitmap_setters_defer_visible_changes_and_real_frame_is_shown"
+      ]
+    },
+    {
+      "name": "text_down_stops_propagation",
+      "classification": "injected_fault",
+      "expected_assertion": "probe.mouse_count==before+1 && probe.last_object==&control && probe.last_type==type && probe.last_id==control.GetId()",
+      "completed_case_prefix": [
+        "constructors_forward_identity_label_geometry_and_parent_background",
+        "color_setters_defer_visible_changes_until_setvalue_refresh",
+        "bitmap_setters_defer_visible_changes_and_real_frame_is_shown"
+      ]
+    },
+    {
+      "name": "text_selected_press_uses_hover_color",
+      "classification": "injected_fault",
+      "expected_assertion": "text.GetForegroundColour()==selected_press",
+      "completed_case_prefix": [
+        "constructors_forward_identity_label_geometry_and_parent_background",
+        "color_setters_defer_visible_changes_until_setvalue_refresh",
+        "bitmap_setters_defer_visible_changes_and_real_frame_is_shown",
+        "text_mouse_handlers_prioritize_press_reset_on_leave_and_propagate"
+      ]
+    },
+    {
+      "name": "text_toggle_omits_refresh",
+      "classification": "injected_fault",
+      "expected_assertion": "text.GetValue() && text.GetForegroundColour()==changed_selected",
+      "completed_case_prefix": [
+        "constructors_forward_identity_label_geometry_and_parent_background",
+        "color_setters_defer_visible_changes_until_setvalue_refresh",
+        "bitmap_setters_defer_visible_changes_and_real_frame_is_shown",
+        "text_mouse_handlers_prioritize_press_reset_on_leave_and_propagate",
+        "text_selected_states_and_setvalue_refresh_preserve_mouse_flags"
+      ]
+    },
+    {
+      "name": "bitmap_idle_uses_hover_image",
+      "classification": "injected_fault",
+      "expected_assertion": "!bitmap.GetValue() && bitmap_color(bitmap)==normal",
+      "completed_case_prefix": [
+        "constructors_forward_identity_label_geometry_and_parent_background",
+        "color_setters_defer_visible_changes_until_setvalue_refresh"
+      ]
+    },
+    {
+      "name": "bitmap_setvalue_omits_refresh",
+      "classification": "injected_fault",
+      "expected_assertion": "bitmap.IsOk()",
+      "completed_case_prefix": [
+        "constructors_forward_identity_label_geometry_and_parent_background",
+        "color_setters_defer_visible_changes_until_setvalue_refresh"
+      ]
+    },
+    {
+      "name": "bitmap_selected_press_setter_refreshes_early",
+      "classification": "injected_fault",
+      "expected_assertion": "!bitmap.GetBitmap().IsOk()",
+      "completed_case_prefix": [
+        "constructors_forward_identity_label_geometry_and_parent_background",
+        "color_setters_defer_visible_changes_until_setvalue_refresh"
+      ]
+    },
+    {
+      "name": "bitmap_enter_omits_hover_flag",
+      "classification": "injected_fault",
+      "expected_assertion": "bitmap_color(bitmap)==normal_hover",
+      "completed_case_prefix": [
+        "constructors_forward_identity_label_geometry_and_parent_background",
+        "color_setters_defer_visible_changes_until_setvalue_refresh",
+        "bitmap_setters_defer_visible_changes_and_real_frame_is_shown",
+        "text_mouse_handlers_prioritize_press_reset_on_leave_and_propagate",
+        "text_selected_states_and_setvalue_refresh_preserve_mouse_flags",
+        "text_toggle_handler_refreshes_actual_value_and_propagates_payload"
+      ]
+    },
+    {
+      "name": "bitmap_down_omits_press_flag",
+      "classification": "injected_fault",
+      "expected_assertion": "bitmap_color(bitmap)==normal_press",
+      "completed_case_prefix": [
+        "constructors_forward_identity_label_geometry_and_parent_background",
+        "color_setters_defer_visible_changes_until_setvalue_refresh",
+        "bitmap_setters_defer_visible_changes_and_real_frame_is_shown",
+        "text_mouse_handlers_prioritize_press_reset_on_leave_and_propagate",
+        "text_selected_states_and_setvalue_refresh_preserve_mouse_flags",
+        "text_toggle_handler_refreshes_actual_value_and_propagates_payload"
+      ]
+    },
+    {
+      "name": "bitmap_release_retains_press",
+      "classification": "injected_fault",
+      "expected_assertion": "bitmap_color(bitmap)==normal_hover",
+      "completed_case_prefix": [
+        "constructors_forward_identity_label_geometry_and_parent_background",
+        "color_setters_defer_visible_changes_until_setvalue_refresh",
+        "bitmap_setters_defer_visible_changes_and_real_frame_is_shown",
+        "text_mouse_handlers_prioritize_press_reset_on_leave_and_propagate",
+        "text_selected_states_and_setvalue_refresh_preserve_mouse_flags",
+        "text_toggle_handler_refreshes_actual_value_and_propagates_payload"
+      ]
+    },
+    {
+      "name": "bitmap_leave_retains_press",
+      "classification": "injected_fault",
+      "expected_assertion": "bitmap_color(bitmap)==normal",
+      "completed_case_prefix": [
+        "constructors_forward_identity_label_geometry_and_parent_background",
+        "color_setters_defer_visible_changes_until_setvalue_refresh",
+        "bitmap_setters_defer_visible_changes_and_real_frame_is_shown",
+        "text_mouse_handlers_prioritize_press_reset_on_leave_and_propagate",
+        "text_selected_states_and_setvalue_refresh_preserve_mouse_flags",
+        "text_toggle_handler_refreshes_actual_value_and_propagates_payload"
+      ]
+    },
+    {
+      "name": "bitmap_selected_hover_uses_idle",
+      "classification": "injected_fault",
+      "expected_assertion": "bitmap_color(bitmap)==selected_hover",
+      "completed_case_prefix": [
+        "constructors_forward_identity_label_geometry_and_parent_background",
+        "color_setters_defer_visible_changes_until_setvalue_refresh",
+        "bitmap_setters_defer_visible_changes_and_real_frame_is_shown",
+        "text_mouse_handlers_prioritize_press_reset_on_leave_and_propagate",
+        "text_selected_states_and_setvalue_refresh_preserve_mouse_flags",
+        "text_toggle_handler_refreshes_actual_value_and_propagates_payload",
+        "bitmap_mouse_handlers_prioritize_press_reset_on_leave_and_propagate"
+      ]
+    },
+    {
+      "name": "use_configured_selected_press_bitmap",
+      "classification": "policy_change",
+      "expected_assertion": "bitmap_color(bitmap)==selected",
+      "completed_case_prefix": [
+        "constructors_forward_identity_label_geometry_and_parent_background",
+        "color_setters_defer_visible_changes_until_setvalue_refresh",
+        "bitmap_setters_defer_visible_changes_and_real_frame_is_shown",
+        "text_mouse_handlers_prioritize_press_reset_on_leave_and_propagate",
+        "text_selected_states_and_setvalue_refresh_preserve_mouse_flags",
+        "text_toggle_handler_refreshes_actual_value_and_propagates_payload",
+        "bitmap_mouse_handlers_prioritize_press_reset_on_leave_and_propagate"
+      ]
+    },
+    {
+      "name": "bitmap_toggle_omits_refresh",
+      "classification": "injected_fault",
+      "expected_assertion": "bitmap.GetValue() && bitmap_color(bitmap)==changed_selected",
+      "completed_case_prefix": [
+        "constructors_forward_identity_label_geometry_and_parent_background",
+        "color_setters_defer_visible_changes_until_setvalue_refresh",
+        "bitmap_setters_defer_visible_changes_and_real_frame_is_shown",
+        "text_mouse_handlers_prioritize_press_reset_on_leave_and_propagate",
+        "text_selected_states_and_setvalue_refresh_preserve_mouse_flags",
+        "text_toggle_handler_refreshes_actual_value_and_propagates_payload",
+        "bitmap_mouse_handlers_prioritize_press_reset_on_leave_and_propagate",
+        "bitmap_selected_press_uses_selected_bitmap_and_setvalue_preserves_flags"
+      ]
+    },
+    {
+      "name": "bitmap_toggle_stops_propagation",
+      "classification": "injected_fault",
+      "expected_assertion": "probe.command_count==before+1 && probe.last_object==&control && probe.last_type==wxEVT_TOGGLEBUTTON && probe.last_id==control.GetId() && probe.last_int==payload",
+      "completed_case_prefix": [
+        "constructors_forward_identity_label_geometry_and_parent_background",
+        "color_setters_defer_visible_changes_until_setvalue_refresh",
+        "bitmap_setters_defer_visible_changes_and_real_frame_is_shown",
+        "text_mouse_handlers_prioritize_press_reset_on_leave_and_propagate",
+        "text_selected_states_and_setvalue_refresh_preserve_mouse_flags",
+        "text_toggle_handler_refreshes_actual_value_and_propagates_payload",
+        "bitmap_mouse_handlers_prioritize_press_reset_on_leave_and_propagate",
+        "bitmap_selected_press_uses_selected_bitmap_and_setvalue_preserves_flags"
+      ]
+    }
+  ],
+  "source_only_variant_reports_verified": 22,
+  "variant_preflight_sha256": "f95b62b91ec3fc1a174ce93f856ab5ae6aa99d399df86994adcc552c5b607185",
+  "source_and_oracle_findings": [
+    "Positive compilation uses the complete original translation unit, unchanged original header and a genuine wxGTK widget. No original body or collaborator is copied into a substitute.",
+    "The ten original bound lambdas remain the actual event handlers. Marked real wx events use parent handlers to observe propagation; explicit mouse propagation and command default propagation match the genuine wx event header contract.",
+    "Qualified wxToggleButton::SetValue calls are public and bypass the custom override only for setup. Opposed command payloads test that the original refresh follows native GetValue rather than event payload.",
+    "The state oracle independently matches both selected/unselected idle, hover and press branches, press priority, leave reset, deferred setters and SetValue flag preservation.",
+    "All 22 predicted assertion failures and completed-scenario prefixes match the fixture order and the one-edit source paths. Wrong assertions, wrong prefixes, crashes, timeouts and native framework errors are rejected.",
+    "The alternate selected-press bitmap is correctly a policy change. The stored selected-press bitmap has no production read path, so its storage is not independently observed through public getters.",
+    "Fresh or empty build output is required. Negative controls are uninstrumented, their profiles are forbidden, and original profiles are hashed before and after all controls.",
+    "The coverage helper includes all emitted raw branch alternatives, including throw edges, and distinguishes exact body symbols, source-span candidates and missing emissions. Both invalid-null-parent edges remain uncovered."
+  ],
+  "native_verification_obligations": [
+    "Observe actual wxGTK parent dispatch after Skip, with both missing-Skip controls rejected at their specified count assertion.",
+    "Observe native base setters and both missing-toggle-refresh controls. Public declaration validity does not substitute for actual runtime behavior.",
+    "The omitted-constructor-refresh control assumes the native default foreground differs from #999999. A matching theme color would cause the control to survive and make the run incomplete; no successful result may be inferred in that case.",
+    "Require all ten scenarios and all 22 exact control rejections, no framework failure, complete original compiler profiles and a final unchanged-source guard."
+  ],
+  "aggregation_integration_requirement": "The generic assessor recognizes exact rejection records, but toggle_controls must also be a mandatory strict suite before credit so missing or downgraded controls cannot bypass the nonempty requirement. Root has assigned this integration separately.",
+  "native_compilation_performed": false,
+  "native_execution_performed": false,
+  "runtime_coverage_credit": false,
+  "whole_source_coverage_percent": null,
+  "eligible_for_rebase": false,
+  "review_script_sha256": "0ae2595de6a45c3aee7978df79e1af39aac76f393e76f401ffb7dd3ecec13f5a"
+}

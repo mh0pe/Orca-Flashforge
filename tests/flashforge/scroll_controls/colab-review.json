@@ -1,0 +1,468 @@
+{
+  "FFButton_destructor_summary_limitation": {
+    "explanation": "Execution counts are summed across translation units, but the summary keeps the first blocks/blocks_executed fields. The second original raw group supports one execution with 15 executed blocks. The merged 15/0/1 summary is not aggregate block coverage and is not rewritten.",
+    "raw_instances": [
+      {
+        "blocks": 15,
+        "blocks_executed": 0,
+        "demangled_name": "FFButton::~FFButton()",
+        "end_column": 15,
+        "end_line": 11,
+        "execution_count": 0,
+        "name": "_ZN8FFButtonD2Ev",
+        "raw_member": "Orca-Flashforge/build/colab-scroll_controls/FFButton.gcov.json.gz",
+        "start_column": 2,
+        "start_line": 11
+      },
+      {
+        "blocks": 15,
+        "blocks_executed": 15,
+        "demangled_name": "FFButton::~FFButton()",
+        "end_column": 15,
+        "end_line": 11,
+        "execution_count": 1,
+        "name": "_ZN8FFButtonD2Ev",
+        "raw_member": "Orca-Flashforge/build/colab-scroll_controls/FFScrollButton.gcov.json.gz",
+        "start_column": 2,
+        "start_line": 11
+      }
+    ],
+    "reported": {
+      "blocks": 15,
+      "blocks_executed": 0,
+      "demangled_name": "FFButton::~FFButton()",
+      "end_column": 15,
+      "end_line": 11,
+      "execution_count": 1,
+      "name": "_ZN8FFButtonD2Ev",
+      "start_column": 2,
+      "start_line": 11
+    },
+    "source": "src/slic3r/GUI/Widgets/FFButton.hpp",
+    "symbol": "_ZN8FFButtonD2Ev"
+  },
+  "aggregate_adoption_performed": false,
+  "aggregate_assessor_run": false,
+  "all_controls_classification": "injected_fault",
+  "archive": {
+    "bytes": 9255480,
+    "path": "/workspace/scratch/2643395b34b0/scroll-review/Orca-Flashforge-Scroll-Controls-Colab-003.zip",
+    "sha256": "b12103958737d03aaaceec10ff2aea838b2a34f80346df5645f74ca9f0bb2a9e"
+  },
+  "archive_integrity": {
+    "all_payload_bytes_verified": true,
+    "expanded_payload_bytes": 39079781,
+    "integrity_errors": [],
+    "payloads": 939,
+    "remote_job_status": "passed"
+  },
+  "assertions": 406,
+  "author_handoff": {
+    "bytes": 1171816,
+    "path": "/workspace/scratch/2643395b34b0/scroll-review/collected-003/review.json",
+    "sha256": "cd4b97923ea546e2aa4e120a3ede561d45ec8fad7b4ae21f9357998fee3a66b7"
+  },
+  "bindings": {
+    "bytes": 597123,
+    "path": "/workspace/scratch/2643395b34b0/scroll-review/collected-003/independent/bindings.json",
+    "sha256": "546595cdb8ce9e76070b74bfb85c924d13b1b0709d96c6770016e4a9ddacffbc"
+  },
+  "blocking_integrity_findings": [],
+  "branch_exclusions": [],
+  "canonical_main_HEAD_at_preparation": "da02dc9a1ea4d913da7b805506235427b8c7f649",
+  "canonical_main_metadata_unchanged": true,
+  "canonical_metadata_before": {
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/README.md": "4548d7c4d0296ba82ff80759f724e5bd3490d27d32dc27aa3a42c1ac6a1c3d52",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/STATUS.md": "60fe40002ba909e704e16f9bba90c39332d8c5e88e155c7ce0576013053bbfab",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/coverage-assessment.json": "e7cefee9d50ad114f14b66d060ea10b862fffe05a6ebda4da5d96008e8e2fdfa",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/latest-runs.json": "acf735339dd91d8a708d725373fbb44fbf425edebc26465de610cd95d628beed"
+  },
+  "case_assertions": [
+    18,
+    57,
+    40,
+    56,
+    25,
+    32,
+    26,
+    105,
+    43,
+    4
+  ],
+  "cases": 10,
+  "complete_source_inventory": false,
+  "controls": {
+    "bytes": 112049,
+    "path": "/workspace/scratch/2643395b34b0/scroll-review/collected-003/independent/controls.json",
+    "sha256": "0fd982003174f373fcdd5dc2eb28c62bd739003d840f91f03369477bdca2c017"
+  },
+  "eligible_for_rebase": false,
+  "emitted_unexecuted_body_obligations": 28,
+  "evidence_review": {
+    "bytes": 15262,
+    "path": "/workspace/scratch/2643395b34b0/scroll-review/collected-003/independent/review.json",
+    "sha256": "7658be05092f9c0aa8d9095f0e1e75110475cf36fcd1fd98bc7cf2588e11b361"
+  },
+  "exact_mutants_rejected": 32,
+  "executed_body_candidates": 23,
+  "explicit_active_body_obligations": 51,
+  "external_reference_only_occurrences": 355,
+  "fixture_inputs": [
+    {
+      "bytes": 14068,
+      "path": "tests/flashforge/commands/build_support.py",
+      "sha256": "e8e8a0d67b58764529343cf3503c627e401ffa3e5a928e79cd4c08bbdd655421"
+    },
+    {
+      "bytes": 3589,
+      "path": "tests/flashforge/multicom/run.py",
+      "sha256": "6b1bf75947d3b530ebfa786996b5b3e94873125ad9166a624913dcb2af143c41"
+    },
+    {
+      "bytes": 12913,
+      "path": "tests/flashforge/scroll_controls/README.md",
+      "sha256": "be803683a768f6c27916e915483125966ce1acacaeb5a87bc4aad1f907a48ff5"
+    },
+    {
+      "bytes": 2842,
+      "path": "tests/flashforge/scroll_controls/capture.hpp",
+      "sha256": "8ff194d1de3007b2bb38107f3ddc434c90d26b0462a8aa08009bedffebb71b36"
+    },
+    {
+      "bytes": 7687,
+      "path": "tests/flashforge/scroll_controls/controls.py",
+      "sha256": "82abfbfb371ce2c2c727d653bc3970b17cefb961d34af48c285064b759e817e3"
+    },
+    {
+      "bytes": 648,
+      "path": "tests/flashforge/scroll_controls/fixture.hpp",
+      "sha256": "f612bdbf5f9158eb08a444d9d1532af13d96f6f436a340c64b16248e4ea65492"
+    },
+    {
+      "bytes": 1369,
+      "path": "tests/flashforge/scroll_controls/icons.cpp",
+      "sha256": "c78b40ef6b6b96e90211694e3c9470ec4af9a0ec85dfb7d876023f3cf7b43589"
+    },
+    {
+      "bytes": 8151,
+      "path": "tests/flashforge/scroll_controls/inventory.py",
+      "sha256": "f794ae2f8fa7cc93b962f6e501a280964b0304ebeca3e30eae800b6aced24f96"
+    },
+    {
+      "bytes": 273,
+      "path": "tests/flashforge/scroll_controls/prelude.hpp",
+      "sha256": "01d6dd953c221e1dd4a0265746640db63340e23ea5ed07d87c522661834208c0"
+    },
+    {
+      "bytes": 20268,
+      "path": "tests/flashforge/scroll_controls/run.py",
+      "sha256": "080af491220ee5f4cad0860623d44bdefe9e025439505b4d569ebcf1ebd0f91e"
+    },
+    {
+      "bytes": 45852,
+      "path": "tests/flashforge/scroll_controls/source-obligations.json",
+      "sha256": "f64d9283c46d0a9db834f0fb7995594469d366db386c716454c44b3f3a07ee12"
+    },
+    {
+      "bytes": 8903,
+      "path": "tests/flashforge/scroll_controls/support.py",
+      "sha256": "f53a9fc5b86d9ad770ed026b82157504fef8547d5edf9fec0af8d0a8afb55224"
+    },
+    {
+      "bytes": 21946,
+      "path": "tests/flashforge/scroll_controls/test_scroll_controls.cpp",
+      "sha256": "a8daa3390e540461d30c36bc7f39760e10edb996a9c66129ea10fd59f7f980e0"
+    }
+  ],
+  "full_source_state_coverage_complete": false,
+  "manifest": {
+    "bytes": 529722,
+    "member": "EVIDENCE_MANIFEST.json",
+    "sha256": "bf694bf943e5350ffa38bb14c6468ebd634141a7025e7eaae6e52b3c9e978c22"
+  },
+  "native_or_remote_rerun": false,
+  "original_13_fixture_inputs_unchanged": true,
+  "planned_23_run_adoption_includes_scroll": false,
+  "positive_pixel_review": {
+    "bytes": 5980,
+    "path": "/workspace/scratch/2643395b34b0/scroll-review/collected-003/independent/pixels.json",
+    "sha256": "e147aca8f2041717bc666dc7bc38e169aaad72c740e7675c3848d61fa7d49094"
+  },
+  "positive_visual": {
+    "blank_images": 3,
+    "captures": 31,
+    "color_channel_tolerance": 3,
+    "color_checks": 13,
+    "color_minimum": 12,
+    "compared_pixels": 194628,
+    "exact_patterns": 13,
+    "mismatching_pixels": 0,
+    "native_font_reference_captures": 3,
+    "pattern_channel_tolerance": 0,
+    "paused_pairs": 4,
+    "target_captures": 28
+  },
+  "prepared_commit": "b2977292048cbe0f1d792cd6305343c95085edb7",
+  "process_count": 109,
+  "raw_coverage": {
+    "bytes": 64803,
+    "path": "/workspace/scratch/2643395b34b0/scroll-review/collected-003/independent/raw-and-bodies.json",
+    "sha256": "ad31c96639d1747ba33b1b21d1bf13764110bdd79c914c1188e3df506df9d4f1"
+  },
+  "relocation": {
+    "bytes": 224844,
+    "path": "/workspace/scratch/2643395b34b0/scroll-review/collected-003/independent/relocation.json",
+    "sha256": "5ea764d6dc864d94990e8c718e09f617f6ea33b537c63f5ac2e1d1181e791cb7"
+  },
+  "relocation_driver": {
+    "bytes": 15699,
+    "path": "/workspace/scratch/2643395b34b0/scroll-review/collected-003/independent/prepare_relocation.py",
+    "sha256": "320b5af801274f9449e2c57731de92e16e002b65306c68708b0b7666687f5af5"
+  },
+  "remaining_gaps": {
+    "SDK_boundary": "355 external file identities are retained as references. System headers omitted by -MMD and full font/theme/OS bytes are not captured.",
+    "base_overlap": "FFButton.cpp/.hpp already overlap other suites. These per-run totals must not be added directly to the accepted aggregate.",
+    "constructor_before_public_SetLabel": "UNEXECUTED; m_should_scroll is uninitialized until the public state-setting call.",
+    "formal_scope": "No theorem execution or formal/native comparison is added by this suite.",
+    "required_platforms_missing": [
+      "windows",
+      "macos"
+    ],
+    "scroll_header": "Zero explicit bodies and no emitted raw record. It has no available line denominator and receives no coverage-success claim.",
+    "uncovered_scroll_cpp_branches": 33,
+    "uncovered_scroll_cpp_other_branches": 4,
+    "uncovered_scroll_cpp_throw_branches": 29,
+    "unexecuted_body_names": [
+      "FFButton::FFButton(wxWindow *, wxWindowID, const wxString &, int, bool)::<lambda@35:22>",
+      "FFButton::FFButton(wxWindow *, wxWindowID, const wxString &, int, bool)::<lambda@36:24>",
+      "FFButton::FFButton(wxWindow *, wxWindowID, const wxString &, int, bool)::<lambda@37:25>",
+      "FFButton::SetLabel(const wxString &, int, int)",
+      "FFButton::SetLabel(const wxString &, int, int, int, int)",
+      "FFButton::SetFontUniformColor(const wxColour &)",
+      "FFButton::SetBorderColor(const wxColour &)",
+      "FFButton::SetBorderHoverColor(const wxColour &)",
+      "FFButton::SetBorderPressColor(const wxColour &)",
+      "FFButton::SetBorderDisableColor(const wxColour &)",
+      "FFButton::SetBorderUniformColor(const wxColour &)",
+      "FFButton::SetBorderWidth(int)",
+      "FFButton::SetBGColor(const wxColour &)",
+      "FFButton::SetBGHoverColor(const wxColour &)",
+      "FFButton::SetBGPressColor(const wxColour &)",
+      "FFButton::SetBGDisableColor(const wxColour &)",
+      "FFButton::OnPaint(wxPaintEvent &)",
+      "FFButton::updateState()",
+      "FFButton::sendEvent()",
+      "FFPushButton::FFPushButton(wxWindow *, wxWindowID, const wxString &, const wxString &, const wxString &, const wxString &, const int)",
+      "FFPushButton::OnPaint(wxPaintEvent &)",
+      "FFPushButton::~FFPushButton()",
+      "FFPushButton::OnMousePress(wxMouseEvent &)",
+      "FFPushButton::OnMouseRelease(wxMouseEvent &)",
+      "FFPushButton::OnMouseEnter(wxMouseEvent &)",
+      "FFPushButton::OnMouseLeave(wxMouseEvent &)",
+      "FFPushButton::OnSetFocus(wxFocusEvent &)",
+      "FFPushButton::OnKillFocus(wxFocusEvent &)"
+    ],
+    "unforced_paths": [
+      "null timer alternative in destruction",
+      "failed graphics-context allocation",
+      "null-parent base constructor"
+    ]
+  },
+  "report_closure": {
+    "bytes": 136844,
+    "path": "/workspace/scratch/2643395b34b0/scroll-review/collected-003/independent/report-closure.json",
+    "sha256": "4c528057c091f642d9fb99668001c985ba13e4770c837a86ac3d82515285b0fe"
+  },
+  "result": {
+    "bytes": 537095,
+    "member": "Orca-Flashforge/build/colab-scroll_controls/results.json",
+    "sha256": "d7d5fd5f1e7680d06b78684003ccfa045c67de5eddde5f4f0a7835a63037b172"
+  },
+  "retained_binding_occurrences": 843,
+  "retained_unique_bindings": 612,
+  "review_driver": {
+    "bytes": 37202,
+    "path": "/workspace/scratch/2643395b34b0/scroll-review/collected-003/independent/review_evidence.py",
+    "sha256": "0868c2fd43abf9503b097272bcba9e7ce370fc93b4b6f74831d6b5c518ffb3cb"
+  },
+  "reviewer": "/root/choice_review",
+  "reviewer_attempt_note": "The initial independent binding-count assertion compared retained-only counts with the author total including external references and a second inventoried JSON. It was corrected to visit both build JSON records and distinguish 843 retained occurrences plus 355 external references. Original attempt/source/log are preserved. No native or application test was rerun.",
+  "saved_complete_archive_identity": {
+    "bytes": 9255480,
+    "file_id": "file_00000000528881f4b351e02e816623f9",
+    "library_file_id": "libfile_fde3_f-42fa84c67e1c8191b93f5d0679a9cb9d_c44702440d7481919f3597ef8fe106b6",
+    "sha256": "b12103958737d03aaaceec10ff2aea838b2a34f80346df5645f74ca9f0bb2a9e",
+    "version": 0
+  },
+  "saved_complete_archive_receipt": {
+    "bytes": 1911,
+    "path": "/workspace/scratch/2643395b34b0/scroll-review/complete003-library-receipt.json",
+    "sha256": "09a0324b12fbbb320401ca6a25d4794d1270478d2c01aab5537e024953d53610"
+  },
+  "schema_version": 1,
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "source_exclusions": [],
+  "source_inputs": [
+    {
+      "bytes": 8409,
+      "path": "src/libslic3r/Color.hpp",
+      "sha256": "2e17e94e73b23736ea23c38d49701bea41dd58e1cc069928a8501b77f6242e2b"
+    },
+    {
+      "bytes": 4088,
+      "path": "src/slic3r/GUI/BitmapCache.hpp",
+      "sha256": "bfa6131507d3ea74ba1035bd1df6608a59a0596d2279d6aa21fdd84fbd7e34c8"
+    },
+    {
+      "bytes": 8697,
+      "path": "src/slic3r/GUI/Widgets/FFButton.cpp",
+      "sha256": "b07f116ded34190cd5973eca4ecd366983ae33c1bfd884282f206dc13873664f"
+    },
+    {
+      "bytes": 3285,
+      "path": "src/slic3r/GUI/Widgets/FFButton.hpp",
+      "sha256": "cf2f75317cbe2e7d2341e9e00ca8d972f1c98881902a1c7fd0c0b540a937ef2f"
+    },
+    {
+      "bytes": 2695,
+      "path": "src/slic3r/GUI/Widgets/FFScrollButton.cpp",
+      "sha256": "ae530187bc43c3440e00625b13de9d9efba693456238989fecc1561d81be6b99"
+    },
+    {
+      "bytes": 762,
+      "path": "src/slic3r/GUI/Widgets/FFScrollButton.hpp",
+      "sha256": "5462c120948e9b02fb2dc67b3422663f4f6314bee7ab16c1242d30e3bc628cf3"
+    },
+    {
+      "bytes": 495,
+      "path": "src/slic3r/GUI/Widgets/PopupWindow.hpp",
+      "sha256": "d08b691a6801a485f5fb5009b38786d040b80a996f77b395834a1296795468fa"
+    },
+    {
+      "bytes": 15254,
+      "path": "src/slic3r/GUI/wxExtensions.hpp",
+      "sha256": "54e17d3ab1584b9d6fec5db3100f10bf8593e326f8a62035621fe648d02afc3d"
+    }
+  ],
+  "status": "native_selected_profile_and_relocated_strict_gate_independently_verified_not_aggregate_adopted",
+  "strict_single_run_validation": {
+    "bytes": 2883,
+    "path": "/workspace/scratch/2643395b34b0/scroll-review/collected-003/independent/strict-single-run-validation.json",
+    "sha256": "1d64636b059f06dcc8737b56715bcde76300c4211bb1a2b5ed884287513a3fba"
+  },
+  "timer": {
+    "basis": "Real wxTimerEvent observer records the actual timer and stops it at requested deliveries, then Skip reaches unchanged production OnTimer. Captures require stopped timer and unchanged delivery counts. Mouse transition events are constructed wx events, not physical input.",
+    "destruction_delivery_counts": [
+      119,
+      119,
+      119
+    ],
+    "observed_deliveries": 119,
+    "original_OnTimer_execution_count": 119,
+    "records": [
+      {
+        "after": 4,
+        "before": 1,
+        "paints_after": 8,
+        "paints_before": 8,
+        "requested": 3
+      },
+      {
+        "after": 5,
+        "before": 4,
+        "paints_after": 12,
+        "paints_before": 11,
+        "requested": 1
+      },
+      {
+        "after": 53,
+        "before": 5,
+        "paints_after": 61,
+        "paints_before": 13,
+        "requested": 48
+      },
+      {
+        "after": 101,
+        "before": 53,
+        "paints_after": 110,
+        "paints_before": 62,
+        "requested": 48
+      },
+      {
+        "after": 102,
+        "before": 101,
+        "paints_after": 112,
+        "paints_before": 111,
+        "requested": 1
+      },
+      {
+        "after": 103,
+        "before": 102,
+        "paints_after": 114,
+        "paints_before": 113,
+        "requested": 1
+      },
+      {
+        "after": 104,
+        "before": 103,
+        "paints_after": 116,
+        "paints_before": 115,
+        "requested": 1
+      },
+      {
+        "after": 107,
+        "before": 104,
+        "paints_after": 119,
+        "paints_before": 119,
+        "requested": 3
+      },
+      {
+        "after": 109,
+        "before": 107,
+        "paints_after": 123,
+        "paints_before": 121,
+        "requested": 2
+      },
+      {
+        "after": 112,
+        "before": 109,
+        "paints_after": 124,
+        "paints_before": 124,
+        "requested": 3
+      },
+      {
+        "after": 115,
+        "before": 112,
+        "paints_after": 127,
+        "paints_before": 127,
+        "requested": 3
+      },
+      {
+        "after": 118,
+        "before": 115,
+        "paints_after": 144,
+        "paints_before": 141,
+        "requested": 3
+      },
+      {
+        "after": 119,
+        "before": 118,
+        "paints_after": 147,
+        "paints_before": 146,
+        "requested": 1
+      }
+    ]
+  },
+  "total_binding_occurrences_including_external_references": 1198,
+  "totals_of_available_original_source_records": {
+    "covered_physical_lines": 170,
+    "covered_raw_branches": 121,
+    "emitted_functions": 54,
+    "executed_functions": 24,
+    "physical_lines": 339,
+    "raw_branches": 384,
+    "uncovered_other_branches": 111,
+    "uncovered_throw_branches": 152
+  },
+  "whole_component_coverage_complete": false
+}

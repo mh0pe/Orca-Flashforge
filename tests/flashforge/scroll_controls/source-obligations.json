@@ -1,0 +1,1574 @@
+{
+  "schema_version": 1,
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "platform": "linux",
+  "configuration": "C++17; real wx GTK Unicode; original application Unicode/I18N defines; no include overlay",
+  "generator_sha256": "f794ae2f8fa7cc93b962f6e501a280964b0304ebeca3e30eae800b6aced24f96",
+  "libclang_package_version": "18.1.1",
+  "resource_directory": "/workspace/scratch/2643395b34b0/toggle-review/clang-resource",
+  "arguments": [
+    "-x",
+    "c++",
+    "-resource-dir=/workspace/scratch/2643395b34b0/toggle-review/clang-resource",
+    "-std=c++17",
+    "-O0",
+    "-g0",
+    "-pthread",
+    "-DwxUSE_UNICODE",
+    "-D_UNICODE",
+    "-DUNICODE",
+    "-DWXINTL_NO_GETTEXT_MACRO",
+    "-I/workspace/scratch/2643395b34b0/scroll-review/proposed/tests/flashforge/scroll_controls",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/Widgets",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+    "-I/workspace/scratch/2643395b34b0/toggle-review/headers/usr/include/wx-3.2",
+    "-I/workspace/scratch/2643395b34b0/toggle-review/headers/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+    "-D__WXGTK__",
+    "-include",
+    "/workspace/scratch/2643395b34b0/scroll-review/proposed/tests/flashforge/scroll_controls/prelude.hpp",
+    "-I/workspace/scratch/2643395b34b0/toggle-review/headers/usr/include",
+    "-I/workspace/scratch/2643395b34b0/toggle-review/headers/usr/include/eigen3",
+    "-I/workspace/scratch/2643395b34b0/button-review/cairo-headers-004/usr/include/cairo"
+  ],
+  "complete_source_inventory": false,
+  "eligible_for_rebase": false,
+  "limitations": [
+    "Only active explicit bodies in this Linux/C++17 configuration are inventoried.",
+    "The original constructor does not initialize m_should_scroll; execution before the public SetLabel initialization remains UNEXECUTED.",
+    "The null-timer destruction branch, failed graphics-context allocation and Windows/macOS execution remain explicit unforced or platform obligations.",
+    "All eight scroll definitions and every explicit base-button body are retained independently. Empty declaration-only headers keep their integration obligation; generated or uninstantiated bodies receive no inferred credit.",
+    "Source-span ABI matches are execution observations, not equivalence proofs. Inactive platform code and all template instantiations are not established."
+  ],
+  "original_dependencies_sha256": {
+    "src/libslic3r/Color.hpp": "2e17e94e73b23736ea23c38d49701bea41dd58e1cc069928a8501b77f6242e2b",
+    "src/slic3r/GUI/BitmapCache.hpp": "bfa6131507d3ea74ba1035bd1df6608a59a0596d2279d6aa21fdd84fbd7e34c8",
+    "src/slic3r/GUI/Widgets/FFButton.cpp": "b07f116ded34190cd5973eca4ecd366983ae33c1bfd884282f206dc13873664f",
+    "src/slic3r/GUI/Widgets/FFButton.hpp": "cf2f75317cbe2e7d2341e9e00ca8d972f1c98881902a1c7fd0c0b540a937ef2f",
+    "src/slic3r/GUI/Widgets/FFScrollButton.cpp": "ae530187bc43c3440e00625b13de9d9efba693456238989fecc1561d81be6b99",
+    "src/slic3r/GUI/Widgets/FFScrollButton.hpp": "5462c120948e9b02fb2dc67b3422663f4f6314bee7ab16c1242d30e3bc628cf3",
+    "src/slic3r/GUI/Widgets/PopupWindow.hpp": "d08b691a6801a485f5fb5009b38786d040b80a996f77b395834a1296795468fa",
+    "src/slic3r/GUI/wxExtensions.hpp": "54e17d3ab1584b9d6fec5db3100f10bf8593e326f8a62035621fe648d02afc3d"
+  },
+  "files": [
+    {
+      "path": "src/slic3r/GUI/Widgets/FFScrollButton.cpp",
+      "source_sha256": "ae530187bc43c3440e00625b13de9d9efba693456238989fecc1561d81be6b99",
+      "parse_valid": true,
+      "diagnostics": [],
+      "explicit_bodies": 8,
+      "obligations": [
+        {
+          "name": "FFScrollButton::FFScrollButton(wxWindow *, wxWindowID, const wxString &, int, bool)",
+          "kind": "CONSTRUCTOR",
+          "usr": "c:@S@FFScrollButton@F@FFScrollButton#*$@S@wxWindow#I#&1$@S@wxString#I#b#",
+          "mangled_name": "_ZN14FFScrollButtonC1EP8wxWindowiRK8wxStringib",
+          "definition_extent": {
+            "start": {
+              "line": 5,
+              "column": 1
+            },
+            "end": {
+              "line": 14,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 7,
+                "column": 1
+              },
+              "end": {
+                "line": 14,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFScrollButton::~FFScrollButton()",
+          "kind": "DESTRUCTOR",
+          "usr": "c:@S@FFScrollButton@F@~FFScrollButton#",
+          "mangled_name": "_ZN14FFScrollButtonD1Ev",
+          "definition_extent": {
+            "start": {
+              "line": 16,
+              "column": 1
+            },
+            "end": {
+              "line": 23,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 17,
+                "column": 1
+              },
+              "end": {
+                "line": 23,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFScrollButton::SetLabel(const wxString &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFScrollButton@F@SetLabel#&1$@S@wxString#",
+          "mangled_name": "_ZN14FFScrollButton8SetLabelERK8wxString",
+          "definition_extent": {
+            "start": {
+              "line": 25,
+              "column": 1
+            },
+            "end": {
+              "line": 31,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 26,
+                "column": 1
+              },
+              "end": {
+                "line": 31,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFScrollButton::OnTimer(wxTimerEvent &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFScrollButton@F@OnTimer#&$@S@wxTimerEvent#",
+          "mangled_name": "_ZN14FFScrollButton7OnTimerER12wxTimerEvent",
+          "definition_extent": {
+            "start": {
+              "line": 33,
+              "column": 1
+            },
+            "end": {
+              "line": 43,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 34,
+                "column": 1
+              },
+              "end": {
+                "line": 43,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFScrollButton::OnPaint(wxPaintEvent &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFScrollButton@F@OnPaint#&$@S@wxPaintEvent#",
+          "mangled_name": "_ZN14FFScrollButton7OnPaintER12wxPaintEvent",
+          "definition_extent": {
+            "start": {
+              "line": 45,
+              "column": 1
+            },
+            "end": {
+              "line": 76,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 46,
+                "column": 1
+              },
+              "end": {
+                "line": 76,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFScrollButton::OnSize(wxSizeEvent &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFScrollButton@F@OnSize#&$@S@wxSizeEvent#",
+          "mangled_name": "_ZN14FFScrollButton6OnSizeER11wxSizeEvent",
+          "definition_extent": {
+            "start": {
+              "line": 78,
+              "column": 1
+            },
+            "end": {
+              "line": 82,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 79,
+                "column": 1
+              },
+              "end": {
+                "line": 82,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFScrollButton::CheckIfScrollNeeded()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFScrollButton@F@CheckIfScrollNeeded#",
+          "mangled_name": "_ZN14FFScrollButton19CheckIfScrollNeededEv",
+          "definition_extent": {
+            "start": {
+              "line": 84,
+              "column": 1
+            },
+            "end": {
+              "line": 95,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 85,
+                "column": 1
+              },
+              "end": {
+                "line": 95,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFScrollButton::GetTextWidth()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFScrollButton@F@GetTextWidth#",
+          "mangled_name": "_ZN14FFScrollButton12GetTextWidthEv",
+          "definition_extent": {
+            "start": {
+              "line": 97,
+              "column": 1
+            },
+            "end": {
+              "line": 102,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 98,
+                "column": 1
+              },
+              "end": {
+                "line": 102,
+                "column": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/FFScrollButton.hpp",
+      "source_sha256": "5462c120948e9b02fb2dc67b3422663f4f6314bee7ab16c1242d30e3bc628cf3",
+      "parse_valid": true,
+      "diagnostics": [],
+      "explicit_bodies": 0,
+      "obligations": []
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/FFButton.cpp",
+      "source_sha256": "b07f116ded34190cd5973eca4ecd366983ae33c1bfd884282f206dc13873664f",
+      "parse_valid": true,
+      "diagnostics": [],
+      "explicit_bodies": 35,
+      "obligations": [
+        {
+          "name": "FFButton::FFButton(wxWindow *, wxWindowID, const wxString &, int, bool)",
+          "kind": "CONSTRUCTOR",
+          "usr": "c:@S@FFButton@F@FFButton#*$@S@wxWindow#I#&1$@S@wxString#I#b#",
+          "mangled_name": "_ZN8FFButtonC1EP8wxWindowiRK8wxStringib",
+          "definition_extent": {
+            "start": {
+              "line": 6,
+              "column": 1
+            },
+            "end": {
+              "line": 44,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 27,
+                "column": 1
+              },
+              "end": {
+                "line": 44,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::FFButton(wxWindow *, wxWindowID, const wxString &, int, bool)::<lambda@32:27>",
+          "kind": "LAMBDA_EXPR",
+          "usr": "",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 32,
+              "column": 27
+            },
+            "end": {
+              "line": 32,
+              "column": 95
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 32,
+                "column": 51
+              },
+              "end": {
+                "line": 32,
+                "column": 95
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::FFButton(wxWindow *, wxWindowID, const wxString &, int, bool)::<lambda@33:27>",
+          "kind": "LAMBDA_EXPR",
+          "usr": "",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 33,
+              "column": 27
+            },
+            "end": {
+              "line": 33,
+              "column": 117
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 33,
+                "column": 51
+              },
+              "end": {
+                "line": 33,
+                "column": 117
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::FFButton(wxWindow *, wxWindowID, const wxString &, int, bool)::<lambda@34:24>",
+          "kind": "LAMBDA_EXPR",
+          "usr": "",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 34,
+              "column": 24
+            },
+            "end": {
+              "line": 34,
+              "column": 92
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 34,
+                "column": 48
+              },
+              "end": {
+                "line": 34,
+                "column": 92
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::FFButton(wxWindow *, wxWindowID, const wxString &, int, bool)::<lambda@35:22>",
+          "kind": "LAMBDA_EXPR",
+          "usr": "",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 35,
+              "column": 22
+            },
+            "end": {
+              "line": 35,
+              "column": 104
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 35,
+                "column": 46
+              },
+              "end": {
+                "line": 35,
+                "column": 104
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::FFButton(wxWindow *, wxWindowID, const wxString &, int, bool)::<lambda@36:24>",
+          "kind": "LAMBDA_EXPR",
+          "usr": "",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 36,
+              "column": 24
+            },
+            "end": {
+              "line": 36,
+              "column": 72
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 36,
+                "column": 48
+              },
+              "end": {
+                "line": 36,
+                "column": 72
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::FFButton(wxWindow *, wxWindowID, const wxString &, int, bool)::<lambda@37:25>",
+          "kind": "LAMBDA_EXPR",
+          "usr": "",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 37,
+              "column": 25
+            },
+            "end": {
+              "line": 37,
+              "column": 73
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 37,
+                "column": 49
+              },
+              "end": {
+                "line": 37,
+                "column": 73
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::FFButton(wxWindow *, wxWindowID, const wxString &, int, bool)::<lambda@39:31>",
+          "kind": "LAMBDA_EXPR",
+          "usr": "",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 39,
+              "column": 31
+            },
+            "end": {
+              "line": 41,
+              "column": 3
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 39,
+                "column": 44
+              },
+              "end": {
+                "line": 41,
+                "column": 3
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::Enable(bool)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@Enable#b#",
+          "mangled_name": "_ZN8FFButton6EnableEb",
+          "definition_extent": {
+            "start": {
+              "line": 46,
+              "column": 1
+            },
+            "end": {
+              "line": 53,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 47,
+                "column": 1
+              },
+              "end": {
+                "line": 53,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::SetEnable(bool)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@SetEnable#b#",
+          "mangled_name": "_ZN8FFButton9SetEnableEb",
+          "definition_extent": {
+            "start": {
+              "line": 56,
+              "column": 1
+            },
+            "end": {
+              "line": 60,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 57,
+                "column": 1
+              },
+              "end": {
+                "line": 60,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::SetLabel(const wxString &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@SetLabel#&1$@S@wxString#",
+          "mangled_name": "_ZN8FFButton8SetLabelERK8wxString",
+          "definition_extent": {
+            "start": {
+              "line": 62,
+              "column": 1
+            },
+            "end": {
+              "line": 71,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 63,
+                "column": 1
+              },
+              "end": {
+                "line": 71,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::SetLabel(const wxString &, int, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@SetLabel#&1$@S@wxString#I#I#",
+          "mangled_name": "_ZN8FFButton8SetLabelERK8wxStringii",
+          "definition_extent": {
+            "start": {
+              "line": 73,
+              "column": 1
+            },
+            "end": {
+              "line": 84,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 74,
+                "column": 1
+              },
+              "end": {
+                "line": 84,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::SetLabel(const wxString &, int, int, int, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@SetLabel#&1$@S@wxString#I#I#I#I#",
+          "mangled_name": "_ZN8FFButton8SetLabelERK8wxStringiiii",
+          "definition_extent": {
+            "start": {
+              "line": 86,
+              "column": 1
+            },
+            "end": {
+              "line": 97,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 87,
+                "column": 1
+              },
+              "end": {
+                "line": 97,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::SetFontColor(const wxColour &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@SetFontColor#&1$@S@wxColour#",
+          "mangled_name": "_ZN8FFButton12SetFontColorERK8wxColour",
+          "definition_extent": {
+            "start": {
+              "line": 99,
+              "column": 1
+            },
+            "end": {
+              "line": 103,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 100,
+                "column": 1
+              },
+              "end": {
+                "line": 103,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::SetFontHoverColor(const wxColour &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@SetFontHoverColor#&1$@S@wxColour#",
+          "mangled_name": "_ZN8FFButton17SetFontHoverColorERK8wxColour",
+          "definition_extent": {
+            "start": {
+              "line": 105,
+              "column": 1
+            },
+            "end": {
+              "line": 109,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 106,
+                "column": 1
+              },
+              "end": {
+                "line": 109,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::SetFontPressColor(const wxColour &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@SetFontPressColor#&1$@S@wxColour#",
+          "mangled_name": "_ZN8FFButton17SetFontPressColorERK8wxColour",
+          "definition_extent": {
+            "start": {
+              "line": 111,
+              "column": 1
+            },
+            "end": {
+              "line": 115,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 112,
+                "column": 1
+              },
+              "end": {
+                "line": 115,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::SetFontDisableColor(const wxColour &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@SetFontDisableColor#&1$@S@wxColour#",
+          "mangled_name": "_ZN8FFButton19SetFontDisableColorERK8wxColour",
+          "definition_extent": {
+            "start": {
+              "line": 117,
+              "column": 1
+            },
+            "end": {
+              "line": 121,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 118,
+                "column": 1
+              },
+              "end": {
+                "line": 121,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::SetFontUniformColor(const wxColour &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@SetFontUniformColor#&1$@S@wxColour#",
+          "mangled_name": "_ZN8FFButton19SetFontUniformColorERK8wxColour",
+          "definition_extent": {
+            "start": {
+              "line": 123,
+              "column": 1
+            },
+            "end": {
+              "line": 130,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 124,
+                "column": 1
+              },
+              "end": {
+                "line": 130,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::SetBorderColor(const wxColour &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@SetBorderColor#&1$@S@wxColour#",
+          "mangled_name": "_ZN8FFButton14SetBorderColorERK8wxColour",
+          "definition_extent": {
+            "start": {
+              "line": 132,
+              "column": 1
+            },
+            "end": {
+              "line": 136,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 133,
+                "column": 1
+              },
+              "end": {
+                "line": 136,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::SetBorderHoverColor(const wxColour &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@SetBorderHoverColor#&1$@S@wxColour#",
+          "mangled_name": "_ZN8FFButton19SetBorderHoverColorERK8wxColour",
+          "definition_extent": {
+            "start": {
+              "line": 138,
+              "column": 1
+            },
+            "end": {
+              "line": 142,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 139,
+                "column": 1
+              },
+              "end": {
+                "line": 142,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::SetBorderPressColor(const wxColour &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@SetBorderPressColor#&1$@S@wxColour#",
+          "mangled_name": "_ZN8FFButton19SetBorderPressColorERK8wxColour",
+          "definition_extent": {
+            "start": {
+              "line": 144,
+              "column": 1
+            },
+            "end": {
+              "line": 148,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 145,
+                "column": 1
+              },
+              "end": {
+                "line": 148,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::SetBorderDisableColor(const wxColour &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@SetBorderDisableColor#&1$@S@wxColour#",
+          "mangled_name": "_ZN8FFButton21SetBorderDisableColorERK8wxColour",
+          "definition_extent": {
+            "start": {
+              "line": 150,
+              "column": 1
+            },
+            "end": {
+              "line": 154,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 151,
+                "column": 1
+              },
+              "end": {
+                "line": 154,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::SetBorderUniformColor(const wxColour &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@SetBorderUniformColor#&1$@S@wxColour#",
+          "mangled_name": "_ZN8FFButton21SetBorderUniformColorERK8wxColour",
+          "definition_extent": {
+            "start": {
+              "line": 156,
+              "column": 1
+            },
+            "end": {
+              "line": 163,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 157,
+                "column": 1
+              },
+              "end": {
+                "line": 163,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::SetBorderWidth(int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@SetBorderWidth#I#",
+          "mangled_name": "_ZN8FFButton14SetBorderWidthEi",
+          "definition_extent": {
+            "start": {
+              "line": 165,
+              "column": 1
+            },
+            "end": {
+              "line": 169,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 166,
+                "column": 1
+              },
+              "end": {
+                "line": 169,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::SetBGColor(const wxColour &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@SetBGColor#&1$@S@wxColour#",
+          "mangled_name": "_ZN8FFButton10SetBGColorERK8wxColour",
+          "definition_extent": {
+            "start": {
+              "line": 171,
+              "column": 1
+            },
+            "end": {
+              "line": 175,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 172,
+                "column": 1
+              },
+              "end": {
+                "line": 175,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::SetBGHoverColor(const wxColour &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@SetBGHoverColor#&1$@S@wxColour#",
+          "mangled_name": "_ZN8FFButton15SetBGHoverColorERK8wxColour",
+          "definition_extent": {
+            "start": {
+              "line": 177,
+              "column": 1
+            },
+            "end": {
+              "line": 181,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 178,
+                "column": 1
+              },
+              "end": {
+                "line": 181,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::SetBGPressColor(const wxColour &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@SetBGPressColor#&1$@S@wxColour#",
+          "mangled_name": "_ZN8FFButton15SetBGPressColorERK8wxColour",
+          "definition_extent": {
+            "start": {
+              "line": 183,
+              "column": 1
+            },
+            "end": {
+              "line": 187,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 184,
+                "column": 1
+              },
+              "end": {
+                "line": 187,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::SetBGDisableColor(const wxColour &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@SetBGDisableColor#&1$@S@wxColour#",
+          "mangled_name": "_ZN8FFButton17SetBGDisableColorERK8wxColour",
+          "definition_extent": {
+            "start": {
+              "line": 189,
+              "column": 1
+            },
+            "end": {
+              "line": 193,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 190,
+                "column": 1
+              },
+              "end": {
+                "line": 193,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::SetBGUniformColor(const wxColour &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@SetBGUniformColor#&1$@S@wxColour#",
+          "mangled_name": "_ZN8FFButton17SetBGUniformColorERK8wxColour",
+          "definition_extent": {
+            "start": {
+              "line": 195,
+              "column": 1
+            },
+            "end": {
+              "line": 202,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 196,
+                "column": 1
+              },
+              "end": {
+                "line": 202,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::OnPaint(wxPaintEvent &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@OnPaint#&$@S@wxPaintEvent#",
+          "mangled_name": "_ZN8FFButton7OnPaintER12wxPaintEvent",
+          "definition_extent": {
+            "start": {
+              "line": 204,
+              "column": 1
+            },
+            "end": {
+              "line": 227,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 205,
+                "column": 1
+              },
+              "end": {
+                "line": 227,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::render(wxPaintDC &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@render#&$@S@wxPaintDC#",
+          "mangled_name": "_ZN8FFButton6renderER9wxPaintDC",
+          "definition_extent": {
+            "start": {
+              "line": 229,
+              "column": 1
+            },
+            "end": {
+              "line": 266,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 230,
+                "column": 1
+              },
+              "end": {
+                "line": 266,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::updateState()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@updateState#",
+          "mangled_name": "_ZN8FFButton11updateStateEv",
+          "definition_extent": {
+            "start": {
+              "line": 268,
+              "column": 1
+            },
+            "end": {
+              "line": 280,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 269,
+                "column": 1
+              },
+              "end": {
+                "line": 280,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFButton::sendEvent()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFButton@F@sendEvent#",
+          "mangled_name": "_ZN8FFButton9sendEventEv",
+          "definition_extent": {
+            "start": {
+              "line": 282,
+              "column": 1
+            },
+            "end": {
+              "line": 288,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 283,
+                "column": 1
+              },
+              "end": {
+                "line": 288,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFPushButton::FFPushButton(wxWindow *, wxWindowID, const wxString &, const wxString &, const wxString &, const wxString &, const int)",
+          "kind": "CONSTRUCTOR",
+          "usr": "c:@S@FFPushButton@F@FFPushButton#*$@S@wxWindow#I#&1$@S@wxString#S2_#S2_#S2_#1I#",
+          "mangled_name": "_ZN12FFPushButtonC1EP8wxWindowiRK8wxStringS4_S4_S4_i",
+          "definition_extent": {
+            "start": {
+              "line": 291,
+              "column": 1
+            },
+            "end": {
+              "line": 318,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 303,
+                "column": 1
+              },
+              "end": {
+                "line": 318,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFPushButton::OnPaint(wxPaintEvent &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFPushButton@F@OnPaint#&$@S@wxPaintEvent#",
+          "mangled_name": "_ZN12FFPushButton7OnPaintER12wxPaintEvent",
+          "definition_extent": {
+            "start": {
+              "line": 320,
+              "column": 1
+            },
+            "end": {
+              "line": 334,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 321,
+                "column": 1
+              },
+              "end": {
+                "line": 334,
+                "column": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/FFButton.hpp",
+      "source_sha256": "cf2f75317cbe2e7d2341e9e00ca8d972f1c98881902a1c7fd0c0b540a937ef2f",
+      "parse_valid": true,
+      "diagnostics": [],
+      "explicit_bodies": 8,
+      "obligations": [
+        {
+          "name": "FFButton::~FFButton()",
+          "kind": "DESTRUCTOR",
+          "usr": "c:@S@FFButton@F@~FFButton#",
+          "mangled_name": "_ZN8FFButtonD1Ev",
+          "definition_extent": {
+            "start": {
+              "line": 11,
+              "column": 2
+            },
+            "end": {
+              "line": 11,
+              "column": 16
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 11,
+                "column": 14
+              },
+              "end": {
+                "line": 11,
+                "column": 16
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFPushButton::~FFPushButton()",
+          "kind": "DESTRUCTOR",
+          "usr": "c:@S@FFPushButton@F@~FFPushButton#",
+          "mangled_name": "_ZN12FFPushButtonD1Ev",
+          "definition_extent": {
+            "start": {
+              "line": 69,
+              "column": 5
+            },
+            "end": {
+              "line": 69,
+              "column": 22
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 69,
+                "column": 20
+              },
+              "end": {
+                "line": 69,
+                "column": 22
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFPushButton::OnMousePress(wxMouseEvent &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFPushButton@F@OnMousePress#&$@S@wxMouseEvent#",
+          "mangled_name": "_ZN12FFPushButton12OnMousePressER12wxMouseEvent",
+          "definition_extent": {
+            "start": {
+              "line": 71,
+              "column": 2
+            },
+            "end": {
+              "line": 76,
+              "column": 6
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 72,
+                "column": 5
+              },
+              "end": {
+                "line": 76,
+                "column": 6
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFPushButton::OnMouseRelease(wxMouseEvent &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFPushButton@F@OnMouseRelease#&$@S@wxMouseEvent#",
+          "mangled_name": "_ZN12FFPushButton14OnMouseReleaseER12wxMouseEvent",
+          "definition_extent": {
+            "start": {
+              "line": 78,
+              "column": 5
+            },
+            "end": {
+              "line": 83,
+              "column": 6
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 79,
+                "column": 5
+              },
+              "end": {
+                "line": 83,
+                "column": 6
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFPushButton::OnMouseEnter(wxMouseEvent &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFPushButton@F@OnMouseEnter#&$@S@wxMouseEvent#",
+          "mangled_name": "_ZN12FFPushButton12OnMouseEnterER12wxMouseEvent",
+          "definition_extent": {
+            "start": {
+              "line": 85,
+              "column": 5
+            },
+            "end": {
+              "line": 90,
+              "column": 6
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 86,
+                "column": 5
+              },
+              "end": {
+                "line": 90,
+                "column": 6
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFPushButton::OnMouseLeave(wxMouseEvent &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFPushButton@F@OnMouseLeave#&$@S@wxMouseEvent#",
+          "mangled_name": "_ZN12FFPushButton12OnMouseLeaveER12wxMouseEvent",
+          "definition_extent": {
+            "start": {
+              "line": 92,
+              "column": 5
+            },
+            "end": {
+              "line": 97,
+              "column": 6
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 93,
+                "column": 5
+              },
+              "end": {
+                "line": 97,
+                "column": 6
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFPushButton::OnSetFocus(wxFocusEvent &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFPushButton@F@OnSetFocus#&$@S@wxFocusEvent#",
+          "mangled_name": "_ZN12FFPushButton10OnSetFocusER12wxFocusEvent",
+          "definition_extent": {
+            "start": {
+              "line": 99,
+              "column": 2
+            },
+            "end": {
+              "line": 103,
+              "column": 3
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 100,
+                "column": 2
+              },
+              "end": {
+                "line": 103,
+                "column": 3
+              }
+            }
+          ]
+        },
+        {
+          "name": "FFPushButton::OnKillFocus(wxFocusEvent &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@S@FFPushButton@F@OnKillFocus#&$@S@wxFocusEvent#",
+          "mangled_name": "_ZN12FFPushButton11OnKillFocusER12wxFocusEvent",
+          "definition_extent": {
+            "start": {
+              "line": 105,
+              "column": 5
+            },
+            "end": {
+              "line": 109,
+              "column": 6
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 106,
+                "column": 5
+              },
+              "end": {
+                "line": 109,
+                "column": 6
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fixture_syntax_preflight": [
+    {
+      "path": "tests/flashforge/scroll_controls/test_scroll_controls.cpp",
+      "source_sha256": "a8daa3390e540461d30c36bc7f39760e10edb996a9c66129ea10fd59f7f980e0",
+      "status": "syntax_parsed_only",
+      "diagnostics": [],
+      "native_execution": false
+    },
+    {
+      "path": "tests/flashforge/scroll_controls/icons.cpp",
+      "source_sha256": "c78b40ef6b6b96e90211694e3c9470ec4af9a0ec85dfb7d876023f3cf7b43589",
+      "status": "syntax_parsed_only",
+      "diagnostics": [],
+      "native_execution": false
+    }
+  ],
+  "unexecuted_state_obligations": [
+    {
+      "name": "constructor_state_before_public_SetLabel",
+      "source": "src/slic3r/GUI/Widgets/FFScrollButton.hpp",
+      "reason": "m_should_scroll has no in-class or constructor initializer",
+      "status": "UNEXECUTED",
+      "coverage_credit": false
+    }
+  ],
+  "unforced_paths": [
+    "FFScrollButton destructor null-timer alternative",
+    "FFButton::render failed graphics-context alternative",
+    "FFButton null-parent constructor alternative"
+  ],
+  "required_platforms_missing": [
+    "windows",
+    "macos"
+  ],
+  "cairo_header_preflight": {
+    "source_only": true,
+    "native_execution": false,
+    "prefix": "/workspace/scratch/2643395b34b0/button-review/cairo-headers-004",
+    "headers_sha256": {
+      "/workspace/scratch/2643395b34b0/button-review/cairo-headers-004/usr/include/cairo/cairo-deprecated.h": "873654913917ec9623c0d6f4a940f8ea638c0954cd2c01471df570046bea2bbf",
+      "/workspace/scratch/2643395b34b0/button-review/cairo-headers-004/usr/include/cairo/cairo-features.h": "f30ea10f44544970ad8ce2d1be53ceccd2d8272853dec4856d6e3e8cfb590d63",
+      "/workspace/scratch/2643395b34b0/button-review/cairo-headers-004/usr/include/cairo/cairo-ft.h": "12052b31eb03c101bbc05681d9a360b6f314ecb435281edddada02b7a209f48a",
+      "/workspace/scratch/2643395b34b0/button-review/cairo-headers-004/usr/include/cairo/cairo-gobject.h": "b991fec459ac2ffee2b731a8d740649d89cce3806db837ac7eed5ba7292ac4c9",
+      "/workspace/scratch/2643395b34b0/button-review/cairo-headers-004/usr/include/cairo/cairo-pdf.h": "3c1beeb914e1742428d6991b1c629965d7583ee218e131159df5e203c050c0bc",
+      "/workspace/scratch/2643395b34b0/button-review/cairo-headers-004/usr/include/cairo/cairo-ps.h": "2ca71c761c807eb16fb97099ef0f8c6b877c61f49e3f568075eb762837b2f610",
+      "/workspace/scratch/2643395b34b0/button-review/cairo-headers-004/usr/include/cairo/cairo-script-interpreter.h": "611668b45019a603304188280cb52a3ba1c8deb8c9802bc400c2da49ce3a5d06",
+      "/workspace/scratch/2643395b34b0/button-review/cairo-headers-004/usr/include/cairo/cairo-script.h": "03d8abe5e374e9b8b51598f1e1db29cc1f42cc5a52722338acaffe0218d9b6f2",
+      "/workspace/scratch/2643395b34b0/button-review/cairo-headers-004/usr/include/cairo/cairo-svg.h": "0557cca0fd5ccb4712bc344e83d32eb59381d56206ba0622806bb708ea64e5e6",
+      "/workspace/scratch/2643395b34b0/button-review/cairo-headers-004/usr/include/cairo/cairo-tee.h": "137b1dd27971f2bd67dfbcd8e27d403e0fe4760d1296c044b075c8848d91bcfc",
+      "/workspace/scratch/2643395b34b0/button-review/cairo-headers-004/usr/include/cairo/cairo-version.h": "da80c3d42734d1e97885973b81cc2f09b2661091086ba7a9ba823284aba8cf2f",
+      "/workspace/scratch/2643395b34b0/button-review/cairo-headers-004/usr/include/cairo/cairo-xcb.h": "1941b977fe51808745a2242430ded7a07818ff2e27b6dc16fdf87f7c411bd37c",
+      "/workspace/scratch/2643395b34b0/button-review/cairo-headers-004/usr/include/cairo/cairo-xlib-xrender.h": "db5bf4c3c9db852bac533df54979e6b7cc7527324f348582cb669d940c834f93",
+      "/workspace/scratch/2643395b34b0/button-review/cairo-headers-004/usr/include/cairo/cairo-xlib.h": "c2dc8111eb4325a439d91192c66827e1e9c9ada4974d453f242dcd30abad6a05",
+      "/workspace/scratch/2643395b34b0/button-review/cairo-headers-004/usr/include/cairo/cairo.h": "2648b182afef057343b789551ccb4a0d44398278a7e0a63aaf65246cc7d13e80"
+    },
+    "native_runtime_uses_pkg_config": true
+  }
+}

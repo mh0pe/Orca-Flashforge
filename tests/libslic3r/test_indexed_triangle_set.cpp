@@ -110,7 +110,7 @@ static float triangle_area(const Vec3f &v0, const Vec3f &v1, const Vec3f &v2)
     return ab.cross(ac).norm() / 2.f;
 }
 
-static float triangle_area(const Vec3crd &triangle_inices, const std::vector<Vec3f> &vertices)
+static float triangle_area(const Vec3i32 &triangle_inices, const std::vector<Vec3f> &vertices)
 {
     return triangle_area(vertices[triangle_inices[0]],
                          vertices[triangle_inices[1]],

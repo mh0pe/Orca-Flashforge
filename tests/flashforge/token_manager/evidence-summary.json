@@ -1,0 +1,420 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "platform": "linux",
+  "coverage_mode": "gcov",
+  "recovered_after_workspace_reset": true,
+  "eligible_for_rebase": false,
+  "complete_source_inventory": false,
+  "coverage_exclusions": [],
+  "production_source_modified": false,
+  "scope_notes": [
+    "The previous full fixture was unavailable after workspace reset. This suite was reconstructed from retained source fragments and behavior descriptions and is independently rerun.",
+    "The complete original WanDevTokenMgr.cpp is compiled unchanged with no dead-section removal. Original WaitEvent.cpp and MultiComEvent.cpp are uninstrumented support.",
+    "Real Boost worker threads, shared locks and wx pending-event dispatch are used. MultiComUtils::refreshToken is an explicit uninstrumented link-time collaborator.",
+    "The refresh collaborator initializes all output fields, including on failure. This is a defined fixture contract and does not establish safety of the real helper's untouched failure output.",
+    "Controlled libc time samples establish threshold cases. pthread timed waits are forwarded unchanged, including one real three-second ETIMEDOUT.",
+    "A replaceable C++ operator new injects scoped-copy, thread-construction, cache-assignment, event-construction and token-reacquisition allocation failures.",
+    "The derived fixture forwards wx QueueEvent to the real framework while pausing allocation injection inside wx. No wx allocation-failure safety is claimed.",
+    "No token copy runs concurrently with replacement. General data-race freedom is not established.",
+    "Mutants are separate uninstrumented whole-source copies, and original profiles are checked for contamination afterward."
+  ],
+  "source_findings": [
+    "ScopedWanDevToken copies the token string before acquiring the shared lock.",
+    "Real MultiComUtils refresh failure leaves temporary token scalars uninitialized before event copying.",
+    "The worker reads lifetime metadata without its token mutex, so concurrent explicit refresh is not established safe."
+  ],
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "checkout_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "source_sha256": {
+    "src/slic3r/GUI/FlashForge/WanDevTokenMgr.cpp": "30d82cd3d2dc92e74ed231a4b2fb0f901cba10e64f69591d5c362f05b64e1b20",
+    "src/slic3r/GUI/FlashForge/WanDevTokenMgr.hpp": "e3c885225596fc870ea6aac4bb67308cfce81be04551dc826b3caaff2a2d9e45",
+    "src/slic3r/GUI/FlashForge/MultiComDef.hpp": "82debde723d79c538c571fa5f3e5649ae643a1f539bda50e131e8dbc7a7a57fd",
+    "src/slic3r/GUI/FlashForge/WaitEvent.cpp": "b84e36a9a39305fdc8ec0068165cad6db3c3fe23d3f446cddceb06281a70b53d",
+    "src/slic3r/GUI/FlashForge/WaitEvent.hpp": "96cf111fc3d6df746931ddb28fb2c477d84b083fbe161377e1ea3b88a38c9b33",
+    "src/slic3r/GUI/FlashForge/MultiComEvent.cpp": "8e5cfd6cfd8eb5b02316128c10c1ecf929cce8e08b2cffe575296bb1520c4765",
+    "src/slic3r/GUI/FlashForge/MultiComEvent.hpp": "8753fe0b06754cfabc1784720cfb6010a51c7cf92860eb3b3f806b5af7ff278b",
+    "src/slic3r/GUI/FlashForge/MultiComUtils.hpp": "0cb17fdcfe3beb0634719c6c4b3e233b0d277456a342012200092d99d7fad3ba",
+    "src/slic3r/GUI/FlashForge/Singleton.hpp": "559cb711faf7138e6f2f92b96f387fe06b661033bbd8997213d530db9b01b6ce"
+  },
+  "test_sha256": {
+    "tests/flashforge/token_manager/run.py": "c1f4ec05ef3a8fb716b6a49f24a0c0af59d6ac6dbc3c44ecc0409e63a363065e",
+    "tests/flashforge/token_manager/test_token_manager.cpp": "59ec7851ebd287279aff4064c08197afa83fa524615e3eee8800c4beff98aee6",
+    "tests/flashforge/multicom/run.py": "6b1bf75947d3b530ebfa786996b5b3e94873125ad9166a624913dcb2af143c41"
+  },
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "compilation_units": [
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/WanDevTokenMgr.cpp",
+      "instrumented": true,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "--coverage",
+        "-fprofile-abs-path",
+        "-fprofile-update=atomic",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/WanDevTokenMgr.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-manager-recovered/WanDevTokenMgr.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/WaitEvent.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/WaitEvent.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-manager-recovered/WaitEvent.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/MultiComEvent.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/MultiComEvent.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-manager-recovered/MultiComEvent.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/token_manager/test_token_manager.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/token_manager/test_token_manager.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-manager-recovered/test_token_manager.o"
+      ]
+    }
+  ],
+  "link_command": [
+    "g++",
+    "-std=c++17",
+    "-O0",
+    "-g",
+    "-pthread",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+    "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+    "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+    "-D__WXGTK__",
+    "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+    "--coverage",
+    "-fprofile-abs-path",
+    "-fprofile-update=atomic",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-manager-recovered/WanDevTokenMgr.o",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-manager-recovered/WaitEvent.o",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-manager-recovered/MultiComEvent.o",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-manager-recovered/test_token_manager.o",
+    "-lwx_baseu-3.2",
+    "-lwx_gtk3u_core-3.2",
+    "-L/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu",
+    "-Wl,-rpath,/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu",
+    "-lboost_thread",
+    "-lboost_chrono",
+    "-Wl,--wrap=time",
+    "-Wl,--wrap=pthread_cond_timedwait",
+    "-o",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/token-manager-recovered/test_token_manager"
+  ],
+  "cases_passed": 25,
+  "assertions_passed": 179,
+  "coverage": {
+    "lines": 41,
+    "covered_lines": 41,
+    "uncovered_lines": [],
+    "branches": 34,
+    "covered_branches": 27,
+    "uncovered_throw_branches": 3,
+    "functions": 7,
+    "covered_functions": 7,
+    "function_records": [
+      {
+        "name": "_ZN6Slic3r3GUI14WanDevTokenMgr9initalizeERKNS0_16com_token_data_tEPN4fnet17FlashNetworkIntfcE",
+        "demangled_name": "Slic3r::GUI::WanDevTokenMgr::initalize(Slic3r::GUI::com_token_data_t const&, fnet::FlashNetworkIntfc*)",
+        "start_line": 7,
+        "start_column": 6,
+        "end_line": 13,
+        "end_column": 1,
+        "blocks": 4,
+        "blocks_executed": 4,
+        "execution_count": 27
+      },
+      {
+        "name": "_ZN6Slic3r3GUI14WanDevTokenMgr5startEv",
+        "demangled_name": "Slic3r::GUI::WanDevTokenMgr::start()",
+        "start_line": 15,
+        "start_column": 6,
+        "end_line": 18,
+        "end_column": 1,
+        "blocks": 11,
+        "blocks_executed": 10,
+        "execution_count": 13
+      },
+      {
+        "name": "_ZN6Slic3r3GUI14WanDevTokenMgr4exitEv",
+        "demangled_name": "Slic3r::GUI::WanDevTokenMgr::exit()",
+        "start_line": 20,
+        "start_column": 6,
+        "end_line": 26,
+        "end_column": 1,
+        "blocks": 6,
+        "blocks_executed": 6,
+        "execution_count": 11
+      },
+      {
+        "name": "_ZN6Slic3r3GUI14WanDevTokenMgr14getScopedTokenEv",
+        "demangled_name": "Slic3r::GUI::WanDevTokenMgr::getScopedToken()",
+        "start_line": 28,
+        "start_column": 19,
+        "end_line": 31,
+        "end_column": 1,
+        "blocks": 2,
+        "blocks_executed": 2,
+        "execution_count": 54
+      },
+      {
+        "name": "_ZN6Slic3r3GUI14WanDevTokenMgr12refreshTokenERNS0_17ScopedWanDevTokenE",
+        "demangled_name": "Slic3r::GUI::WanDevTokenMgr::refreshToken(Slic3r::GUI::ScopedWanDevToken&)",
+        "start_line": 33,
+        "start_column": 10,
+        "end_line": 41,
+        "end_column": 1,
+        "blocks": 10,
+        "blocks_executed": 10,
+        "execution_count": 23
+      },
+      {
+        "name": "_ZN6Slic3r3GUI14WanDevTokenMgr3runEv",
+        "demangled_name": "Slic3r::GUI::WanDevTokenMgr::run()",
+        "start_line": 43,
+        "start_column": 6,
+        "end_line": 54,
+        "end_column": 1,
+        "blocks": 10,
+        "blocks_executed": 10,
+        "execution_count": 11
+      },
+      {
+        "name": "_ZN6Slic3r3GUI14WanDevTokenMgr14doRefreshTokenEv",
+        "demangled_name": "Slic3r::GUI::WanDevTokenMgr::doRefreshToken()",
+        "start_line": 56,
+        "start_column": 10,
+        "end_line": 66,
+        "end_column": 1,
+        "blocks": 23,
+        "blocks_executed": 22,
+        "execution_count": 29
+      }
+    ],
+    "uncovered_branch_records": [
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 3,
+        "destination_block_id": 9,
+        "line": 17,
+        "function": "_ZN6Slic3r3GUI14WanDevTokenMgr5startEv"
+      },
+      {
+        "count": 0,
+        "throw": false,
+        "fallthrough": true,
+        "source_block_id": 6,
+        "destination_block_id": 7,
+        "line": 17,
+        "function": "_ZN6Slic3r3GUI14WanDevTokenMgr5startEv"
+      },
+      {
+        "count": 0,
+        "throw": false,
+        "fallthrough": false,
+        "source_block_id": 10,
+        "destination_block_id": 12,
+        "line": 17,
+        "function": "_ZN6Slic3r3GUI14WanDevTokenMgr5startEv"
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 2,
+        "destination_block_id": 24,
+        "line": 58,
+        "function": "_ZN6Slic3r3GUI14WanDevTokenMgr14doRefreshTokenEv"
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 10,
+        "destination_block_id": 17,
+        "line": 64,
+        "function": "_ZN6Slic3r3GUI14WanDevTokenMgr14doRefreshTokenEv"
+      },
+      {
+        "count": 0,
+        "throw": false,
+        "fallthrough": true,
+        "source_block_id": 11,
+        "destination_block_id": 12,
+        "line": 64,
+        "function": "_ZN6Slic3r3GUI14WanDevTokenMgr14doRefreshTokenEv"
+      },
+      {
+        "count": 0,
+        "throw": false,
+        "fallthrough": false,
+        "source_block_id": 17,
+        "destination_block_id": 19,
+        "line": 64,
+        "function": "_ZN6Slic3r3GUI14WanDevTokenMgr14doRefreshTokenEv"
+      }
+    ],
+    "branch_exclusions": []
+  },
+  "header_emission_coverage": {
+    "lines": 11,
+    "covered_lines": 11,
+    "uncovered_lines": [],
+    "branches": 2,
+    "covered_branches": 1,
+    "uncovered_throw_branches": 1,
+    "functions": 3,
+    "covered_functions": 3,
+    "function_records": [
+      {
+        "name": "_ZN6Slic3r3GUI17ScopedWanDevTokenC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERN5boost12shared_mutexE",
+        "demangled_name": "Slic3r::GUI::ScopedWanDevToken::ScopedWanDevToken(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, boost::shared_mutex&)",
+        "start_line": 18,
+        "start_column": 14,
+        "end_line": 22,
+        "end_column": 5,
+        "blocks": 5,
+        "blocks_executed": 4,
+        "execution_count": 54
+      },
+      {
+        "name": "_ZN6Slic3r3GUI17ScopedWanDevToken11unlockTokenEv",
+        "demangled_name": "Slic3r::GUI::ScopedWanDevToken::unlockToken()",
+        "start_line": 28,
+        "start_column": 10,
+        "end_line": 31,
+        "end_column": 5,
+        "blocks": 2,
+        "blocks_executed": 2,
+        "execution_count": 26
+      },
+      {
+        "name": "_ZN6Slic3r3GUI17ScopedWanDevTokenaSEOS1_",
+        "demangled_name": "Slic3r::GUI::ScopedWanDevToken::operator=(Slic3r::GUI::ScopedWanDevToken&&)",
+        "start_line": 36,
+        "start_column": 24,
+        "end_line": 41,
+        "end_column": 5,
+        "blocks": 6,
+        "blocks_executed": 6,
+        "execution_count": 13
+      }
+    ],
+    "uncovered_branch_records": [
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 3,
+        "destination_block_id": 5,
+        "line": 20,
+        "function": "_ZN6Slic3r3GUI17ScopedWanDevTokenC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERN5boost12shared_mutexE"
+      }
+    ],
+    "branch_exclusions": []
+  },
+  "artifact_sha256": {
+    "WanDevTokenMgr.gcno": "5b0242a44953ca05f7d75001c1f7c77e411231dfa0701bdd7f2a371919d5578e",
+    "WanDevTokenMgr.gcov.json.gz": "e8ef0f6ecffd74e824a4a50a0ea2b1739b44af958b9263a56d0716c8aa0cab63",
+    "WanDevTokenMgr.gcda": "b72153b2e8e04265725e0336d7d78cb977e9ac8a5413371098c3782cb46f7c62",
+    "test_token_manager": "7c7ee42b7e87bb2cb1e9c2de45631fdc120f67881b810a45db08a73430650b8e",
+    "run.log": "10d8e7a18e042c28a1c8805ae2606ef4433b1134b25ab6cdd3e0c7b5f90281d3"
+  },
+  "mutation_controls": [
+    {
+      "name": "refresh_skips_exact_boundary",
+      "status": "rejected_by_assertion",
+      "reason": "FAIL token_manager: 302: pump([&]{return events.values.size()==1;})",
+      "instrumented": false,
+      "source_sha256": "84ad06c6a9dd8f7328e6a144e39613a34eced92dc0906228ac890ffd1d610365",
+      "run_log_sha256": "3743c254e334596181d5b81f567001cf1b4e457aefdd469bf4ffae23cfd04227"
+    },
+    {
+      "name": "success_does_not_replace_cached_token",
+      "status": "rejected_by_assertion",
+      "reason": "FAIL token_manager: 201: token.accessToken()==\"new-access\"",
+      "instrumented": false,
+      "source_sha256": "58b79b83364c0cb7b893117064b7a885b91ec1a66426dcf9fe1f38641ceae922",
+      "run_log_sha256": "819bdd468338dbc5fdb9ce3ad1d67410c2c1ff0f62658d081a627fef22f06959"
+    },
+    {
+      "name": "success_does_not_reacquire_scoped_token",
+      "status": "rejected_by_assertion",
+      "reason": "FAIL token_manager: 201: token.accessToken()==\"new-access\"",
+      "instrumented": false,
+      "source_sha256": "9cb46122a2a08af69614e0c4d137560852868021a77ee33524d70ab1a86e4f15",
+      "run_log_sha256": "cb1d8cadd68b36169bd34b47279bd56946cbf22007e00d9dbdff2e9311e9c842"
+    },
+    {
+      "name": "refresh_error_changed_to_success",
+      "status": "rejected_by_assertion",
+      "reason": "FAIL token_manager: 212: manager.refreshToken(token)==result",
+      "instrumented": false,
+      "source_sha256": "17119ce71f88a2c2f377c92de9f039cd422c6f08d6b67bfc07703ea6f192dca8",
+      "run_log_sha256": "2274724a7444ec4e1912d96c03c166214e6c2404d231cab6a68837a4ade89588"
+    }
+  ]
+}
