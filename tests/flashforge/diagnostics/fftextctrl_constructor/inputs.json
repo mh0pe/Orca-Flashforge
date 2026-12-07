@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "preparation_base": "b2977292048cbe0f1d792cd6305343c95085edb7",
+  "diagnostic_only": true,
+  "native_execution": false,
+  "coverage_credit": false,
+  "source_sha256": {
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": "22f138c41e74f62e7bc8d6722127b83faa3d15f571b7c87d51fc08632c765bc0",
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": "ef82cc13f8c55dbdc6878983d779de5354b3b52a662d1aba4ffe6691221ff2de",
+    "src/slic3r/GUI/Widgets/Label.cpp": "31a6878dae440f170e24b0b5b6046d94ce8f4a380dfab8bca51ed1cc503e0d4d",
+    "src/slic3r/GUI/Widgets/Label.hpp": "fb56302dd6166126e90c51ea1a935b6b9b86e0c723b1bf1bfbb50b5ca619f44b",
+    "src/slic3r/GUI/Widgets/StaticBox.cpp": "8890f716cc8bda6b71ab914e7e4cc945c87e7d22c027150a7a3c8ded192df5b0",
+    "src/slic3r/GUI/Widgets/StaticBox.hpp": "bcf483c678174520307c2f9f197954df8000a1bec2a4c26f1709cb8806eb222d",
+    "src/slic3r/GUI/Widgets/StateHandler.cpp": "90fe1e53a02cb38434e8774ad61bcb83defac153e3924fdcb99a5e27f10bef10",
+    "src/slic3r/GUI/Widgets/StateHandler.hpp": "4cc3bbe7f65830c145c27d32809ace2998c74e9303d2da8a5fc269daedff5358",
+    "src/slic3r/GUI/Widgets/StateColor.cpp": "4c4fac85851148159768aa9e189538aa0f9627aac570fb8534c35af1daa329b9",
+    "src/slic3r/GUI/Widgets/StateColor.hpp": "7ff39b976a6bdce09c8b31a54537c293543d1f44f04853f9feb15ba10eae2b70",
+    "src/slic3r/pchheader.hpp": "1f852003f25376b006b5d3e6c20f1fad6700c63e40345ac04787ee0633f4df38"
+  },
+  "test_sha256": {
+    "tests/flashforge/diagnostics/fftextctrl_constructor/witness.cpp": "a2206a5ffcc8b3cebcce84f97a79c81484c822bee223fc1f38e632f83db824a5",
+    "tests/flashforge/diagnostics/fftextctrl_constructor/run.py": "ff539f5142a572e2ec99b66b2abc1c631ee36a1c60022b7595c433d0f9dc80c7",
+    "tests/flashforge/diagnostics/fftextctrl_constructor/README.md": "f773d850278a3b04e1b4ce9ae5254ba636a977e7bf48d66e6978783236e10c73",
+    "tests/flashforge/diagnostics/fftextctrl_constructor/packages.json": "9a49349358ae252bc2e94093a9ad88664f9d8d24ec716ef393edc8ae16065765",
+    "tests/flashforge/ffutils/support.py": "b60efd83ad1c461ea41b6aad4fd05fa5d0520fd98ea91a5cc2dfdc4f5c3f6f18",
+    "tests/flashforge/ffutils/inputs/libslic3r_version.h": "45bcb9fba6aa95bc764bddea6738ba05cd5823b11e8f88401a15b7b88baa276b",
+    "tests/flashforge/ffutils/inputs/generated-header-origin.json": "a0f54e00c31b9ef540a01af0cfb6d0d4c15b7ae4dd391bb62e7170512168a006"
+  }
+}

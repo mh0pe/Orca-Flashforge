@@ -1,0 +1,3226 @@
+{
+  "schema_version": 1,
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "generator_sha256": "26c412b4670857877f78d3d36c2f2b370d814cf0115377c9df10bf4883268767",
+  "dependency_inventory_generator": {
+    "path": "tests/flashforge/ffutils/inventory.py",
+    "sha256": "c6b7d271b1d9f7e8977569527728ea1c87b0717b8602c3d6f5440065ef0dcfeb"
+  },
+  "inventory_kind": "pinned_lexical_source_inventory_not_native_ast",
+  "files": [
+    {
+      "path": "src/slic3r/GUI/FlashForge/DeviceFilterPopup.cpp",
+      "source_sha256": "bfebdd7d405845e4f6364e8f0297bce3dba70376fc779871ff2dfa12c876fb05",
+      "parse_valid": null,
+      "inventory_method": "pinned_source_lexical_body_inventory",
+      "explicit_bodies": 48,
+      "obligations": [
+        {
+          "name": "DeviceFilterItem::DeviceFilterItem(wxWindow* parent, const wxString& label, bool top_corner_round/*=false*/, bool bottom_corner_round/*=false*/) : wxWindow(parent, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxNO_BORDER) , m_top_corner_round(top_corner_round) , m_bottom_corner_round(bottom_corner_round)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 17,
+              "column": 1
+            },
+            "end": {
+              "line": 50,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 21,
+                "column": 1
+              },
+              "end": {
+                "line": 50,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "aa44f3bf2c8b5e5ffce39f3c1ce978bf2e072038c75af7e7c1b5bf205702849a",
+          "body_sha256": "9bf7cbe93a79b40f7f9121efa8415717427f3da88d851c0020e3e3e8575e8f59",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "DeviceFilterItem::DeviceFilterItem::<show-lambda>",
+          "kind": "LAMBDA",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 37,
+              "column": 22
+            },
+            "end": {
+              "line": 39,
+              "column": 10
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 37,
+                "column": 38
+              },
+              "end": {
+                "line": 39,
+                "column": 10
+              }
+            }
+          ],
+          "definition_sha256": "c588b30feed063f730d0af5f1146998b24cdbec2c8c7f21b587bf6083e92fcd7",
+          "body_sha256": "b9f5403311ae0bcedc8d4809ef777ab757294a751c0a310f3c21c341248f9779",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "DeviceFilterItem::~DeviceFilterItem()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 52,
+              "column": 1
+            },
+            "end": {
+              "line": 54,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 53,
+                "column": 1
+              },
+              "end": {
+                "line": 54,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "860df02c655088f97ed8ffebe2221916fd229a20e4c63a16a3f2b6128dee34e8",
+          "body_sha256": "8eb95bcbc154530931e15fc418c8b1fe991095671409552099ea1aa596999ede",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterItem::SetLabel(const wxString& label)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 56,
+              "column": 1
+            },
+            "end": {
+              "line": 64,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 57,
+                "column": 1
+              },
+              "end": {
+                "line": 64,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "1ceb3f888e5612980de4421141d57bbd1f75c2afdef20f29e9e2f368d6ed92ac",
+          "body_sha256": "0ba314f3fda53d54b1e8c5a5596a1d928a1c6921d4740487abda74bf7a891b2e",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterItem::messureSize()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 66,
+              "column": 1
+            },
+            "end": {
+              "line": 74,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 67,
+                "column": 1
+              },
+              "end": {
+                "line": 74,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "d071cebb0d14aa86e9a38811ae79d5686ece507dd1c52ea509344e3945151425",
+          "body_sha256": "81b3fe10b33dc6ace268ad8b3cf848303c262c7e468ad3702cc4cbef8421e172",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterItem::SetSelect(bool select)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 76,
+              "column": 1
+            },
+            "end": {
+              "line": 82,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 77,
+                "column": 1
+              },
+              "end": {
+                "line": 82,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "6cb73f6151c2406525cc87a4ae23efd1a2812b42fe42e9c1c79013b559beadb8",
+          "body_sha256": "1859b00adc065b492612bebddd9c3b544f787fcdd6e210aaacdc6ac7986e51b3",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterItem::SetHover(bool hover)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 84,
+              "column": 1
+            },
+            "end": {
+              "line": 90,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 85,
+                "column": 1
+              },
+              "end": {
+                "line": 90,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "a3f0d9c29ef4d57c4a9282ab336666fc912c828b2a650b7d134b9148ebd85515",
+          "body_sha256": "6268cd21f40b16f01c5fc84c6a0131e3c7bcc4083558ea94ff868c64a2b0c7a4",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterItem::SetPressed(bool pressed, bool hit)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 92,
+              "column": 1
+            },
+            "end": {
+              "line": 105,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 93,
+                "column": 1
+              },
+              "end": {
+                "line": 105,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "29555b8d09df0a1cb0b4548bbfe6bc70aa4f8f7a1ec525d457d64f3f5d6c09d6",
+          "body_sha256": "d5c090b6f9d39c6050619a809c264d07ec7de4f2c26440a2c61005f5c667a39e",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterItem::SetTopCornerRound(bool round)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 107,
+              "column": 1
+            },
+            "end": {
+              "line": 113,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 108,
+                "column": 1
+              },
+              "end": {
+                "line": 113,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "da85b083364e431227310bc371b20938d5796a587aff5c119895b893e3d790b0",
+          "body_sha256": "4b48ef1c110382814c9eeb3b13433a3ecf164dddd9133232d139111189449316",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterItem::SetBottomCornerRound(bool round)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 115,
+              "column": 1
+            },
+            "end": {
+              "line": 121,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 116,
+                "column": 1
+              },
+              "end": {
+                "line": 121,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "6dd20595421403e8b4aec2e6cf9dc42ae0eeb111ccd009dd0a52bc70768a4e82",
+          "body_sha256": "03fdc7496e0b92a91c53697ba38bf2acaa69067e62157cef6926882bfc479404",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterItem::onPaint(wxPaintEvent& event)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 123,
+              "column": 1
+            },
+            "end": {
+              "line": 158,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 124,
+                "column": 1
+              },
+              "end": {
+                "line": 158,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "f5d901687c79e34024ac69ef0e4cb2a4716d39b6b6afbc6961e943c41e099f1c",
+          "body_sha256": "2c79aab56a6ea704b20b18638a2bd732e27f7a165486a203ddc99b19f763822b",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxPoint DeviceFilterItem::convertEventPoint(const wxMouseEvent& event)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 161,
+              "column": 1
+            },
+            "end": {
+              "line": 168,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 162,
+                "column": 1
+              },
+              "end": {
+                "line": 168,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "e475e1bc468443633249bd5d855bcc46d93146e9a01bbb1af37e489c706612c8",
+          "body_sha256": "61c0f1696446cb202f86f6d3ddbae62ca5424991dfcb6c7ebd95f308dc274240",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterItem::onEnter(wxMouseEvent& event)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 170,
+              "column": 1
+            },
+            "end": {
+              "line": 174,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 171,
+                "column": 1
+              },
+              "end": {
+                "line": 174,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "5801acb3629ff64264df216bbdf3b0ceb331cb5b4303d43223fbf62d0eb324ef",
+          "body_sha256": "9835aa0e676e4fea8950e2666c061c7a0c00d2c0013c6085d9b1bea7aa2d5108",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterItem::onLeave(wxMouseEvent& event)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 176,
+              "column": 1
+            },
+            "end": {
+              "line": 184,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 177,
+                "column": 1
+              },
+              "end": {
+                "line": 184,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "9c4d95e398fcef9dea6dbe68b6634fb6ea9ba6ca62d255d792cdd6eb5d64591d",
+          "body_sha256": "95cb81ea03b4eac1838cc8deba97c49deb5bd6a7dab15179e9200ce5c8e1ffde",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterItem::onMouseDown(wxMouseEvent& event)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 186,
+              "column": 1
+            },
+            "end": {
+              "line": 192,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 187,
+                "column": 1
+              },
+              "end": {
+                "line": 192,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "572a389e8b0e4953aacc8c82e85b94d92d6c19c04bb4ab5a75f8dc6c822a705b",
+          "body_sha256": "84ef3100814e1687f2bd7860115a751c28d87951dea5d63b958d4420d539b964",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterItem::onMouseUp(wxMouseEvent& event)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 194,
+              "column": 1
+            },
+            "end": {
+              "line": 204,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 195,
+                "column": 1
+              },
+              "end": {
+                "line": 204,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "76e975de06f5c42d6e34d069724be87798a5ccccde1c424a1b23242c1d7287af",
+          "body_sha256": "533304808d8a7d0fc110952c5973e4014ae59e1bb2c17f0b50f8ce2dbb590baf",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterItem::updateChildrenBackground(const wxColour& color)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 207,
+              "column": 1
+            },
+            "end": {
+              "line": 210,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 208,
+                "column": 1
+              },
+              "end": {
+                "line": 210,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "9b3e80febfb07da212cd338e1a8cd0a8cac48caba8ae4016a6d613de75fa49ec",
+          "body_sha256": "14eeae2c0749181617044050e91d53142f18148d7312be09923f1c9e589280d5",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterItem::sendEvent(const wxString& full_data, const wxString& trim_data, int int_data)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 212,
+              "column": 1
+            },
+            "end": {
+              "line": 217,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 213,
+                "column": 1
+              },
+              "end": {
+                "line": 217,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "34a5f6970deddef1ea61c53cf5b8b0da4617617c06c0c2efe10027885f62110c",
+          "body_sha256": "9186830bfaada2d4fb49f38278001b28354c43800a3553067c0d435da2016fbf",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterItem::mouseUpEvent()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 219,
+              "column": 1
+            },
+            "end": {
+              "line": 222,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 220,
+                "column": 1
+              },
+              "end": {
+                "line": 222,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "edf9d162facbe907e66eef85a942f1ff4abc57237884cbda5b9d45c3d6b9da95",
+          "body_sha256": "6ff5bfb17095da4b29e2ea93dee2b1dc51cecb1d9651deb1db7e94543f23c621",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "DeviceStatusFilterItem::DeviceStatusFilterItem(wxWindow* parent, const wxString& status, bool top_corner_round/* = false*/, bool bottom_corner_round/* = false*/) : DeviceFilterItem(parent, wxEmptyString, top_corner_round, bottom_corner_round) , m_status(status)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 225,
+              "column": 1
+            },
+            "end": {
+              "line": 231,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 229,
+                "column": 1
+              },
+              "end": {
+                "line": 231,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "7143424969adcd4e1fc16ecc366eb416fce3acceed1df3a983d1e79a5877515b",
+          "body_sha256": "59038a8681dd0d3d86552f896e2698d106a21c2841dd3abc2ddff4c423912c5c",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceStatusFilterItem::mouseUpEvent()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 234,
+              "column": 1
+            },
+            "end": {
+              "line": 237,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 235,
+                "column": 1
+              },
+              "end": {
+                "line": 237,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "67454adc1f18e6065d7a149584c64aa2c0c38a60c9ea1827ff4a549f3b8b8563",
+          "body_sha256": "f68a636d374934983a9ee3020a78a6357c4bac13cfcb8bda2695ed572693aa65",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceStatusFilterItem::SetStatus(const wxString& status)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 239,
+              "column": 1
+            },
+            "end": {
+              "line": 243,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 240,
+                "column": 1
+              },
+              "end": {
+                "line": 243,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "cbb85a8ec350907121b35f1e3d459fa0d7aac783d4c57ae68ea80ba0019272a0",
+          "body_sha256": "2de177a04dc0600c72159ccc96fda027419759d4fe1aeb628f06e5b9f659528d",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "DeviceTypeFilterItem::DeviceTypeFilterItem(wxWindow* parent, unsigned short pid, bool checked/* = false*/, bool top_corner_round/* = false*/, bool bottom_corner_round/* = false*/) : DeviceFilterItem(parent, wxEmptyString, top_corner_round, bottom_corner_round) , m_pid(pid)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 246,
+              "column": 1
+            },
+            "end": {
+              "line": 269,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 249,
+                "column": 1
+              },
+              "end": {
+                "line": 269,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "1c2daf66738cfd4959033ad4206766a58e6d8e0f43f2506e493653700598b47a",
+          "body_sha256": "e477f52bccf9e543eb38d892f330ab038091e04cb0b4cff22b9e29f45dce5c09",
+          "planned_lane": "unexecuted_icon_class_dependency",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "bool DeviceTypeFilterItem::IsChecked() const",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 271,
+              "column": 1
+            },
+            "end": {
+              "line": 275,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 272,
+                "column": 1
+              },
+              "end": {
+                "line": 275,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "3b6a4c94dca0af279a34360389a5bdd2fac3743ecd061777a47ebebe9868313d",
+          "body_sha256": "352e73ab3e558350d4bdb124987b787c99d2b9c567885256dc70100cea82b1c7",
+          "planned_lane": "unexecuted_icon_class_dependency",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceTypeFilterItem::SetChecked(bool checked)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 277,
+              "column": 1
+            },
+            "end": {
+              "line": 284,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 278,
+                "column": 1
+              },
+              "end": {
+                "line": 284,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "f1c84362cb27559958fab798b000865c8634df0a66062f5cb23a47a00c1775d3",
+          "body_sha256": "827c9d71826a8cbd484795b8b5b88573098a2e308995516d6707d1f3a6d14466",
+          "planned_lane": "unexecuted_icon_class_dependency",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceTypeFilterItem::updateChildrenBackground(const wxColour& color)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 286,
+              "column": 1
+            },
+            "end": {
+              "line": 290,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 287,
+                "column": 1
+              },
+              "end": {
+                "line": 290,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "3276588042ff96f89e5f248cda1954b95411eec57937daffdce8ebc26d4288e6",
+          "body_sha256": "1077ee9d1c29726fe47413f95b09d1fdeac83fa788937a276c6f9375af6156a5",
+          "planned_lane": "unexecuted_icon_class_dependency",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceTypeFilterItem::mouseDownEvent()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 292,
+              "column": 1
+            },
+            "end": {
+              "line": 297,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 293,
+                "column": 1
+              },
+              "end": {
+                "line": 297,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "e9a1d7852127621f1b429d8959236743c28af5b418332f163f79c5a3ddf7347a",
+          "body_sha256": "6bf8ba8e7bc37b2600851bc94588f1e2235e644809c705a9bc6067544cc0f74a",
+          "planned_lane": "unexecuted_icon_class_dependency",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceTypeFilterItem::messureSize()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 299,
+              "column": 1
+            },
+            "end": {
+              "line": 305,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 300,
+                "column": 1
+              },
+              "end": {
+                "line": 305,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "cb03a6317b0965cdc42cc5950e84ac839407bc3230b6111f09866b592aa90ebc",
+          "body_sha256": "b684718f423c8ea216e89cfd569c135a5e88171095969b697fbaefb29f0c64a3",
+          "planned_lane": "unexecuted_icon_class_dependency",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceTypeFilterItem::updateBitmap()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 307,
+              "column": 1
+            },
+            "end": {
+              "line": 314,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 308,
+                "column": 1
+              },
+              "end": {
+                "line": 314,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "446d930f39ac64a49722c49c60f888cecbe176bb1680e5c423cd4c408486f37c",
+          "body_sha256": "3e96464fcbf60a94714006911af8ba480e5d9b2563c96ddee0b39f2f2d78badc",
+          "planned_lane": "unexecuted_icon_class_dependency",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "DeviceFilterPopupWindow::DeviceFilterPopupWindow(wxWindow* parent) : FFPopupWindow(parent) , m_sizer(new wxBoxSizer(wxVERTICAL))",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 317,
+              "column": 1
+            },
+            "end": {
+              "line": 328,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 320,
+                "column": 1
+              },
+              "end": {
+                "line": 328,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "d33171d5712a21774a82ede87db34b77496af5801e3f36655da711a5ca43b27c",
+          "body_sha256": "a1db0de0d37da256461767c777365c21093baff9cf273843a0b96102ef83633c",
+          "planned_lane": "unexecuted_macos_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "DeviceFilterPopupWindow::~DeviceFilterPopupWindow()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 330,
+              "column": 1
+            },
+            "end": {
+              "line": 332,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 331,
+                "column": 1
+              },
+              "end": {
+                "line": 332,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "24e882119124c930044d722b6eae4ff70ad8c76beaabfaf0255c3584819f1d4d",
+          "body_sha256": "8eb95bcbc154530931e15fc418c8b1fe991095671409552099ea1aa596999ede",
+          "planned_lane": "unexecuted_macos_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterPopupWindow::Create()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 334,
+              "column": 1
+            },
+            "end": {
+              "line": 351,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 335,
+                "column": 1
+              },
+              "end": {
+                "line": 351,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "5d24a0d18a979c36fc5f584ba0b0a173587be457cf9f5697defedb468f9e861d",
+          "body_sha256": "8c00845d42f2b6dd058e8756d813e9b706a7ca0f4b9746b9486565d4f5f03d66",
+          "planned_lane": "unexecuted_macos_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterPopupWindow::Popup(wxWindow* focus/*=nullptr*/)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 353,
+              "column": 1
+            },
+            "end": {
+              "line": 361,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 354,
+                "column": 1
+              },
+              "end": {
+                "line": 361,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "3f709f77920d5bc7b0635dd4e1b30b8e0d8f74f10bd74ffc0c0cf007e1ac4d17",
+          "body_sha256": "7e0ce8952a400662d49b6d32f00a4f046be935b8c89e608681ce82e921f2f2da",
+          "planned_lane": "unexecuted_macos_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterPopupWindow::OnDismiss()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 363,
+              "column": 1
+            },
+            "end": {
+              "line": 367,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 364,
+                "column": 1
+              },
+              "end": {
+                "line": 367,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "60e24885c25e2a2605b415eed63b3a87e5798a33bcc4a68837d9398bd256e811",
+          "body_sha256": "4dc2309ea7bc9d50f1e96096b9ead94cd74924e4260adc0e9ea7d9577964dfcd",
+          "planned_lane": "unexecuted_macos_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterPopupWindow::AddItem(DeviceFilterItem* item)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 369,
+              "column": 1
+            },
+            "end": {
+              "line": 373,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 370,
+                "column": 1
+              },
+              "end": {
+                "line": 373,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "e7561301b2af0380e1d19c6d990757b9af2f978f823924f91a215108a03082be",
+          "body_sha256": "55305c1ef474e9d87eabca533c5e2c640d62ab5624de3383d9de570a72b6f831",
+          "planned_lane": "unexecuted_macos_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterPopupWindow::ClearItems()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 375,
+              "column": 1
+            },
+            "end": {
+              "line": 382,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 376,
+                "column": 1
+              },
+              "end": {
+                "line": 382,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "6947bb04517e65f2bbf684de9be4e1cfb1336a645b3dbbcb0fc14dfad88325eb",
+          "body_sha256": "dbd6167282f5bd3cb81854739b846a89a193d256abca6dc91bb867d0b1639a3e",
+          "planned_lane": "unexecuted_macos_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterPopupWindow::ProcessLeftDown(const wxPoint& pnt)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 384,
+              "column": 1
+            },
+            "end": {
+              "line": 396,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 385,
+                "column": 1
+              },
+              "end": {
+                "line": 396,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "2c2f2868d29042f8a1ffb587d316916a32957cb2603b86673f688faae9523d06",
+          "body_sha256": "01788b20dada83db95ff9fc7642c7154393a2464637b2688108b636896ca27b0",
+          "planned_lane": "unexecuted_macos_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterPopupWindow::ProcessLeftUp(const wxPoint& pnt)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 398,
+              "column": 1
+            },
+            "end": {
+              "line": 408,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 399,
+                "column": 1
+              },
+              "end": {
+                "line": 408,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "9721f48db574340dab40da210c98f1c30ff4f3c061868115112694c460333c58",
+          "body_sha256": "f5b310bc3a4d844450744dae986f9e278145566ecdc652e0965e2cc3e82712e7",
+          "planned_lane": "unexecuted_macos_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterPopupWindow::ProcessMotion(const wxPoint& pnt)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 410,
+              "column": 1
+            },
+            "end": {
+              "line": 421,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 411,
+                "column": 1
+              },
+              "end": {
+                "line": 421,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "19a1b5d652391e158b4725c5e1997e32ced04aba775ff0dc6a42fe030c154111",
+          "body_sha256": "010ef5138a40f0e5401285bafe8176e95983c70c3d92d0d6220a64251035ec17",
+          "planned_lane": "unexecuted_macos_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "DeviceFilterPopupWindow::DeviceFilterPopupWindow(wxWindow* parent) : PopupWindow(parent, wxBORDER_NONE | wxPU_CONTAINS_CONTROLS | wxFRAME_SHAPED) , m_sizer(new wxBoxSizer(wxVERTICAL))",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 424,
+              "column": 1
+            },
+            "end": {
+              "line": 435,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 427,
+                "column": 1
+              },
+              "end": {
+                "line": 435,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "e1ae00a0fa6a9ee4e1ae62a7f3952a86bed4a420a70c297789fc3222cf3ce549",
+          "body_sha256": "1e0f83c3b417b16a40e625b28fa8c837679c529f9cfffcc1698cb36f2a1e2dc9",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "DeviceFilterPopupWindow::~DeviceFilterPopupWindow()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 437,
+              "column": 1
+            },
+            "end": {
+              "line": 439,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 438,
+                "column": 1
+              },
+              "end": {
+                "line": 439,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "3f12dedcc1ffa4c8d9ff10420668b6586c11ff90929378d72aebebc6dd257a13",
+          "body_sha256": "354d3f3be58b4a2b91f5cf0053719259218fb15a7a66d51e752f9075b5eb8db4",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterPopupWindow::Create()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 441,
+              "column": 1
+            },
+            "end": {
+              "line": 458,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 442,
+                "column": 1
+              },
+              "end": {
+                "line": 458,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "5d24a0d18a979c36fc5f584ba0b0a173587be457cf9f5697defedb468f9e861d",
+          "body_sha256": "8c00845d42f2b6dd058e8756d813e9b706a7ca0f4b9746b9486565d4f5f03d66",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterPopupWindow::Popup(wxWindow* focus/* = nullptr*/)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 460,
+              "column": 1
+            },
+            "end": {
+              "line": 472,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 461,
+                "column": 1
+              },
+              "end": {
+                "line": 472,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "a5c134743a830a15dece832865060114ea1648993a0a021d83ae9a80d2bcec6a",
+          "body_sha256": "f18f31e3c1ad1cdf91ec2941b2ae11b299066d511c0bbf26e99c6c2647b32543",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterPopupWindow::OnDismiss()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 474,
+              "column": 1
+            },
+            "end": {
+              "line": 477,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 475,
+                "column": 1
+              },
+              "end": {
+                "line": 477,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "c7415a1b55ceb3f0e28c1df5078cbbcab110b95b19a29c08eb21b13a28c404c1",
+          "body_sha256": "003d2707a8ecceb26ef6db9dc7ee8a1d25ec4cee4e1a5ec08d3d63343a9e938f",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterPopupWindow::AddItem(DeviceFilterItem* item)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 479,
+              "column": 1
+            },
+            "end": {
+              "line": 483,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 480,
+                "column": 1
+              },
+              "end": {
+                "line": 483,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "e7561301b2af0380e1d19c6d990757b9af2f978f823924f91a215108a03082be",
+          "body_sha256": "55305c1ef474e9d87eabca533c5e2c640d62ab5624de3383d9de570a72b6f831",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterPopupWindow::ClearItems()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 485,
+              "column": 1
+            },
+            "end": {
+              "line": 492,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 486,
+                "column": 1
+              },
+              "end": {
+                "line": 492,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "6947bb04517e65f2bbf684de9be4e1cfb1336a645b3dbbcb0fc14dfad88325eb",
+          "body_sha256": "dbd6167282f5bd3cb81854739b846a89a193d256abca6dc91bb867d0b1639a3e",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void DeviceFilterPopupWindow::onPaint(wxPaintEvent& event)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 494,
+              "column": 1
+            },
+            "end": {
+              "line": 501,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 495,
+                "column": 1
+              },
+              "end": {
+                "line": 501,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "8bb26411ed12612cbd3c24ddc78c7d6adfcd90f86a34616915910d5ee27c8910",
+          "body_sha256": "79a5775e52cc487414c22138a312a2c786217d5e1c0b2ac8d2a3f614d3609533",
+          "planned_lane": "unexecuted_original_unbound_handler",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "bool DeviceFilterPopupWindow::ProcessLeftDown(wxMouseEvent &event)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 503,
+              "column": 1
+            },
+            "end": {
+              "line": 506,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 504,
+                "column": 1
+              },
+              "end": {
+                "line": 506,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "edbe44731f4afe05163d3a975e62abd2cfe490b994d61080efe52a6ac8379e37",
+          "body_sha256": "d1dd0089228739c085733c280fdc120d579cd1af0cc4de8f5037e142f9386a3a",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        }
+      ],
+      "generated_obligations": [],
+      "custom_scope_candidate": true
+    },
+    {
+      "path": "src/slic3r/GUI/FlashForge/DeviceFilterPopup.hpp",
+      "source_sha256": "19bee49b40e22de105cd3690a4cd202b7205340bec2b91c6160b82bf35b311b9",
+      "parse_valid": null,
+      "inventory_method": "pinned_source_lexical_body_inventory",
+      "explicit_bodies": 10,
+      "obligations": [
+        {
+          "name": "DeviceFilterEvent(wxEventType type, int id, const wxString& full, const wxString& elide, int int_value, wxWindow* object) : wxCommandEvent(type, id), eventObject(object), fullStringValue(full), elidedStringValue(elide), intValue(int_value)",
+          "kind": "INLINE_BODY",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 20,
+              "column": 5
+            },
+            "end": {
+              "line": 22,
+              "column": 7
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 22,
+                "column": 5
+              },
+              "end": {
+                "line": 22,
+                "column": 7
+              }
+            }
+          ],
+          "definition_sha256": "976d637f104580c3ddbdd65e0c58e095928e701628c60d7587b45e50cbde2cfc",
+          "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "Clone() const",
+          "kind": "INLINE_BODY",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 24,
+              "column": 14
+            },
+            "end": {
+              "line": 26,
+              "column": 6
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 24,
+                "column": 28
+              },
+              "end": {
+                "line": 26,
+                "column": 6
+              }
+            }
+          ],
+          "definition_sha256": "1ef31c91303bf5bea3c8ee57b8ccaff58e41fc74e055ebe287703ca1512cbbd0",
+          "body_sha256": "eb01302bbf699581afa39add04042670fb6e7dc39cdc1aa2a7472d1b11e24998",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "SetValid(bool valid)",
+          "kind": "INLINE_BODY",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 41,
+              "column": 10
+            },
+            "end": {
+              "line": 41,
+              "column": 56
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 41,
+                "column": 31
+              },
+              "end": {
+                "line": 41,
+                "column": 56
+              }
+            }
+          ],
+          "definition_sha256": "e70c6dcef855682b5ce429ff4f30167336e0503a5177a76f6f1d08ab7bcc8ccb",
+          "body_sha256": "cc261c2f3f30e332ce18d73160d6cb79c89b08a344a9617a8c5886800dea3cef",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "IsValid() const",
+          "kind": "INLINE_BODY",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 42,
+              "column": 10
+            },
+            "end": {
+              "line": 42,
+              "column": 50
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 42,
+                "column": 26
+              },
+              "end": {
+                "line": 42,
+                "column": 50
+              }
+            }
+          ],
+          "definition_sha256": "e1bd1f036697876fabc32ebbc547409ef57b5c5c3c5d5f44dbe0bfe461981f44",
+          "body_sha256": "2a00c6ccaf6dbab10234476973d6d41412cdd6e98e63a6e7bafd80a3326eaa5d",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "IsSelect() const",
+          "kind": "INLINE_BODY",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 44,
+              "column": 10
+            },
+            "end": {
+              "line": 44,
+              "column": 52
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 44,
+                "column": 27
+              },
+              "end": {
+                "line": 44,
+                "column": 52
+              }
+            }
+          ],
+          "definition_sha256": "ee5229a11a0ffcb1d7d2ef858edd8deb33699c86b42f9e0ddb89cf871209d64f",
+          "body_sha256": "afbb62250a45be22427c947b342c9a8680d4a2190c04158e83c19f374e1247e6",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "IsPressed() const",
+          "kind": "INLINE_BODY",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 47,
+              "column": 10
+            },
+            "end": {
+              "line": 47,
+              "column": 52
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 47,
+                "column": 28
+              },
+              "end": {
+                "line": 47,
+                "column": 52
+              }
+            }
+          ],
+          "definition_sha256": "85848a7de177d841b20fcf7399b379e3084e960622d72db28eff549e3e76a137",
+          "body_sha256": "eadcb751895031f7dc845f363b6ff32d9a8c846e0f01a80d5fc7f209b998397d",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "mouseDownEvent()",
+          "kind": "INLINE_BODY",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 57,
+              "column": 18
+            },
+            "end": {
+              "line": 57,
+              "column": 37
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 57,
+                "column": 35
+              },
+              "end": {
+                "line": 57,
+                "column": 37
+              }
+            }
+          ],
+          "definition_sha256": "54dab87f6725927ecc4732286a5f9d298fca89e8fe86ed4903078ec8c1032496",
+          "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "GetStatus() const",
+          "kind": "INLINE_BODY",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 84,
+              "column": 21
+            },
+            "end": {
+              "line": 84,
+              "column": 59
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 84,
+                "column": 39
+              },
+              "end": {
+                "line": 84,
+                "column": 59
+              }
+            }
+          ],
+          "definition_sha256": "f802b79d0d1da0162e8711bbd200bf20fd4efaa961bc80b3827e6205064ea962",
+          "body_sha256": "8c7e2c5671bdf7959e61ed7c0cb3a1d2d1bfd504ce74f807e01388590deaa4cc",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "mouseDownEvent() override",
+          "kind": "INLINE_BODY",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 88,
+              "column": 10
+            },
+            "end": {
+              "line": 88,
+              "column": 38
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 88,
+                "column": 36
+              },
+              "end": {
+                "line": 88,
+                "column": 38
+              }
+            }
+          ],
+          "definition_sha256": "8a055acb24dd3caccee400c09cf951e4eccbdc3a968629904f08166d8efb0411",
+          "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "planned_lane": "public_base_status_or_linux_popup_behavior",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "mouseUpEvent() override",
+          "kind": "INLINE_BODY",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 106,
+              "column": 10
+            },
+            "end": {
+              "line": 106,
+              "column": 36
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 106,
+                "column": 34
+              },
+              "end": {
+                "line": 106,
+                "column": 36
+              }
+            }
+          ],
+          "definition_sha256": "5d15cb7f5b7aecca82acdf905d10654c4e98acdd1f4348c5a693fd871c5780c9",
+          "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "planned_lane": "unexecuted_icon_class_dependency",
+          "execution_status": "not_executed"
+        }
+      ],
+      "generated_obligations": [],
+      "custom_scope_candidate": true
+    },
+    {
+      "path": "src/slic3r/GUI/FFUtils.cpp",
+      "source_sha256": "64e4a705e9a5ab5874eac74759ea25a278d1e6f36ab7ee0e1443a92441f92896",
+      "inventory_method": "pinned_source_lexical_body_inventory",
+      "parse_valid": null,
+      "explicit_bodies": 33,
+      "obligations": [
+        {
+          "name": "wxString FFUtils::getBitmapFileName(unsigned short pid)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 32,
+              "column": 1
+            },
+            "end": {
+              "line": 38,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 33,
+                "column": 1
+              },
+              "end": {
+                "line": 38,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "7a5038ff7f5dcea99cfb7baf458edeec581e8c0df0523b768e180f3ec3fd4565",
+          "body_sha256": "d22ab26a353e0d7743403ee1e2c9de83a807bae23011185f9113f69cc0cda17a",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "std::string FFUtils::getPrinterName(unsigned short pid)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 40,
+              "column": 1
+            },
+            "end": {
+              "line": 46,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 41,
+                "column": 1
+              },
+              "end": {
+                "line": 46,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "98d74d65bf10311f286ff68f3329de4ae3e6433a551544d524c78baa76f50512",
+          "body_sha256": "cb6c0d340dfe4d37057ccb174ab8bfede7b6fc4e444be07750ca5cac01e865be",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "std::string FFUtils::getPrinterModelId(unsigned short pid)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 48,
+              "column": 1
+            },
+            "end": {
+              "line": 54,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 49,
+                "column": 1
+              },
+              "end": {
+                "line": 54,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "05b682427a30faed6f893c9271ac9f5eb7a63c4cc9eac13874bf760dc1a1782e",
+          "body_sha256": "152b337913047624cd8cb6785120b124c0e6c2ab0abbc51a150ac974f6914a2e",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "unsigned short FFUtils::getPid(int curId)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 56,
+              "column": 1
+            },
+            "end": {
+              "line": 70,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 57,
+                "column": 1
+              },
+              "end": {
+                "line": 70,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "61c4280e05307b0176e8cd82b44334806db40fee94b67ca2d1111883a14f182a",
+          "body_sha256": "ad5f82fc601955ab803ac26290d20f2211df59b4dd6a516f3bf48d76177b3910",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "bool FFUtils::isPrinterSupportAms(unsigned short pid)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 72,
+              "column": 1
+            },
+            "end": {
+              "line": 78,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 73,
+                "column": 1
+              },
+              "end": {
+                "line": 78,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "f12055cd4ffce798784ac3f4294700a3e3546e5f385604e9d6fe22a1367212fb",
+          "body_sha256": "5a9f31129e70cd4a3946b013491b10b73c43d4a9317b9aaf8cff42a48961f5e9",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "bool FFUtils::isPrinterSupportCoolingFan(unsigned short pid)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 80,
+              "column": 1
+            },
+            "end": {
+              "line": 86,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 81,
+                "column": 1
+              },
+              "end": {
+                "line": 86,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "0d5bd065711a36556891bacb64f9ee7b41746b95bbd56de615fa5839290867ba",
+          "body_sha256": "30466a8aec5357e7b95a9e0d943bd4bf72dc9eb9fd597aec9836b81726d9d22a",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "bool FFUtils::isPrinterSupportDeviceFilter(unsigned short pid)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 88,
+              "column": 1
+            },
+            "end": {
+              "line": 94,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 89,
+                "column": 1
+              },
+              "end": {
+                "line": 94,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "2ed84ed4343e053eb33ac56e74054c3edfab2f4dbff1a71122230965429b368e",
+          "body_sha256": "f11b550d6016b8df79e43bd5f10930dd14c92756f71bcd107cea234669f33231",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "bool FFUtils::isNozzlesPrinter(unsigned short pid)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 96,
+              "column": 1
+            },
+            "end": {
+              "line": 103,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 97,
+                "column": 1
+              },
+              "end": {
+                "line": 103,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "cf38d6c9d120c2ed9285365bc373bfc072b1ad875c7f88c20240b41a239e4e0e",
+          "body_sha256": "0109033d60f6f46680297d3d5228f29f9d711c23b90178dada912d3685cfc6c8",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::convertStatus(const std::string& status)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 105,
+              "column": 1
+            },
+            "end": {
+              "line": 132,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 106,
+                "column": 1
+              },
+              "end": {
+                "line": 132,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "2f77a0c824b39d10cf83736416d0b5f10db8e6b4d48f881deafde38d4c9a2eac",
+          "body_sha256": "fe0c709478917c4e1f05bca4e4b314375f99d62051e622ae5f06f03541aaba42",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::convertStatus(const std::string& status, wxColour& color)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 134,
+              "column": 1
+            },
+            "end": {
+              "line": 168,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 135,
+                "column": 1
+              },
+              "end": {
+                "line": 168,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "f82105054976cae70dc28be5929d45aad2226050ae890a84b6d64fc2290de7b6",
+          "body_sha256": "70bbc9d72833401257a955987c82c851f03262e3df46100af4b403f1ebb9eb2f",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::converDeviceError(const std::string &error)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 170,
+              "column": 1
+            },
+            "end": {
+              "line": 213,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 171,
+                "column": 1
+              },
+              "end": {
+                "line": 213,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "67f1f297f514396594dca3f3aea5479c06f87720f1fae4cdeb2cbf431e38c107",
+          "body_sha256": "af15d462cf82e19406fafdb97a1ef11c5e69a4d3df243c92ac11125f5c709716",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "std::string FFUtils::utf8Substr(const std::string &str, int start, int length)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 215,
+              "column": 1
+            },
+            "end": {
+              "line": 225,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 216,
+                "column": 1
+              },
+              "end": {
+                "line": 225,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "5cbf705aa53a6e20152163f5e26614dd74639111c5862ffae257dbb9bffac2bf",
+          "body_sha256": "fa726be8c647d2d355668eb41f0209560ec2e0dab2afde9233a08204510d36ba",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "std::string FFUtils::truncateString(const std::string &s, size_t length)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 227,
+              "column": 1
+            },
+            "end": {
+              "line": 236,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 228,
+                "column": 1
+              },
+              "end": {
+                "line": 236,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "b1beb5655137c2300e5b40cf67d01714338d17c95d1041627612dc8dbf2d00fa",
+          "body_sha256": "73297c88f36dd5798ee6a7cf8cc6e571436b3049d01208a767c53e87861ef142",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "std::string FFUtils::wxString2StdString(const wxString& str)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 238,
+              "column": 1
+            },
+            "end": {
+              "line": 241,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 239,
+                "column": 1
+              },
+              "end": {
+                "line": 241,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "e732fb0f751583a0a8ae5f0a5c94c6a0ff4c6937382df4051213a8bb4f6b03db",
+          "body_sha256": "4f120e51842885ee3f4fd61adca85c346d309a45ad2ca086aa02d730bb27c730",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::trimString(wxDC &dc, const wxString &str, int width)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 243,
+              "column": 1
+            },
+            "end": {
+              "line": 257,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 244,
+                "column": 1
+              },
+              "end": {
+                "line": 257,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "7f491656fcefcf3dd7b718d7e4027e6099fc90c9996f8a767bbf68caac9e1e2e",
+          "body_sha256": "47a91d25d099ce77f5982d801cdbfd57e9f1439cc7f19d2e6ffef7b891559a9b",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::elideString(wxWindow* wnd, const wxString& str, int width)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 259,
+              "column": 1
+            },
+            "end": {
+              "line": 274,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 260,
+                "column": 1
+              },
+              "end": {
+                "line": 274,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "c30f14f524ff434a83df9b2d09da2dcd84896343f5c99e5cc9ec8a4a55bbb431",
+          "body_sha256": "d7f4d676bf13f9d6e2f056a47bc4d7cb3f8f8d7f60e7c8e249b469f81fcab047",
+          "planned_lane": "original_native_window_elision_dependency",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::elideString(wxWindow* wnd, const wxString& str, int width, int lines)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 276,
+              "column": 1
+            },
+            "end": {
+              "line": 312,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 277,
+                "column": 1
+              },
+              "end": {
+                "line": 312,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "0e5a86b497eab9a81095ee8244a441745714343b3a3be33fa229ac8dc03b40ee",
+          "body_sha256": "68b89c2fe3f67e4bcef7307cd6b39ebe9d588ab2a779eec18dad6ea66fe6676a",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::wrapString(wxWindow* wnd, const wxString& str, int width)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 314,
+              "column": 1
+            },
+            "end": {
+              "line": 337,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 315,
+                "column": 1
+              },
+              "end": {
+                "line": 337,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "7021f149eb4e0d887934a2fa249a289aa332a25c00861870bb6d8a1460c282ff",
+          "body_sha256": "02a8931339392ce60c9506e6b4b55f7c582241205b2b87c1c61466dcfb42e3e9",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::wrapString(wxDC &dc, const wxString &str, int width)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 339,
+              "column": 1
+            },
+            "end": {
+              "line": 361,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 340,
+                "column": 1
+              },
+              "end": {
+                "line": 361,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "44a79559d2bcdb053ac027e2c2b6a46a2dd82654a7d0472e5f5fddaf715f5167",
+          "body_sha256": "618752426c7ff8747203b1bf89e22cf5cedd7b9c9408daab67cff63d59c258f7",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::wrapString(wxDC &dc, const wxString &str, int width)::<lambda@341:29>",
+          "kind": "LAMBDA",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 341,
+              "column": 29
+            },
+            "end": {
+              "line": 348,
+              "column": 6
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 341,
+                "column": 67
+              },
+              "end": {
+                "line": 348,
+                "column": 6
+              }
+            }
+          ],
+          "definition_sha256": "572e0aaa6a9bc99d7e9ec3dfbe8b83cdf36a1cec09f7e45a4b09c11a623e3198",
+          "body_sha256": "f7514ae2949cb048e5721d0aea60dd89d51cf67a1135106cfa628d282acfabc3",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "int FFUtils::getStringLines(const wxString& str)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 363,
+              "column": 1
+            },
+            "end": {
+              "line": 372,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 364,
+                "column": 1
+              },
+              "end": {
+                "line": 372,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "1280a66917b46b2a58ac68f3687e00726e88c3c8e098161f8025964804724fbe",
+          "body_sha256": "0e734591d1a2efbc3842fa29d9779a02279d177ba035ccc9c49ebbf067a7fb9e",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "std::string FFUtils::flashforgeWebsite()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 374,
+              "column": 1
+            },
+            "end": {
+              "line": 381,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 375,
+                "column": 1
+              },
+              "end": {
+                "line": 381,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "a9de24fb86e4007c68bea3ef67797a3107cd24e54f8a97fbf5c0c311c8bdf46d",
+          "body_sha256": "ea39d1989036858dbaca2e20c4fa8c9f1ce8e5264e761cb7fcc6166f5fdc1ed6",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::privacyPolicy()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 383,
+              "column": 1
+            },
+            "end": {
+              "line": 390,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 384,
+                "column": 1
+              },
+              "end": {
+                "line": 390,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "fc693aabb8f20019c6356e0c7ebd3269db32696877e505124a09d83641b2fa78",
+          "body_sha256": "a5434a0bb1ab67f32b8f7bca7d7beb265c2818effc4e688713abe4ab7998cc7d",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::userAgreement()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 392,
+              "column": 1
+            },
+            "end": {
+              "line": 399,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 393,
+                "column": 1
+              },
+              "end": {
+                "line": 399,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "113b017125525077d7893cf3ad9e4075d47b5dc5ef7e9f3f384a533d81daf8af",
+          "body_sha256": "37e52b7e68557d605fad64cafeda7f00517422a9fb06b8088a928e87d50d404f",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::userRegister()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 401,
+              "column": 1
+            },
+            "end": {
+              "line": 420,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 402,
+                "column": 1
+              },
+              "end": {
+                "line": 420,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "2c553f1a24266d09b11202841395ca2232b1834fbc846aaadb51cec7dc491d3e",
+          "body_sha256": "7117db615eb6720c5235abbd2456c8fccf610edaebc71942ecb54eff1336151d",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::passwordForget()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 422,
+              "column": 1
+            },
+            "end": {
+              "line": 441,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 423,
+                "column": 1
+              },
+              "end": {
+                "line": 441,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "9732ba19a37b09fb3b7f5a3e804aa908dccb6ea579affcd35d2d88c259e0b82b",
+          "body_sha256": "8a587ba19b3438ed7738b02692e449578646ff7e54711e358708eb829495e96f",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxRect FFUtils::calcContainedRect(const wxSize &containerSize, const wxSize &imgSize, bool enlarge)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 443,
+              "column": 1
+            },
+            "end": {
+              "line": 466,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 444,
+                "column": 1
+              },
+              "end": {
+                "line": 466,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "ef06d200bf7c6192ed257f8ad9284d87c726b70fe9aacab8236813595ab20e4c",
+          "body_sha256": "1dc092ea71ac4ad16ad6b2ec068683e884fd5af79b6600a3e15dc491b0081452",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "std::string FFUtils::getTimestampMsStr()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 468,
+              "column": 1
+            },
+            "end": {
+              "line": 473,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 469,
+                "column": 1
+              },
+              "end": {
+                "line": 473,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "7bc258e15b3a90d5bb51a3a26888687a4183b591224992470ac1dc87fb2ef94c",
+          "body_sha256": "48a5f1900e26fd8d697474561be0128ea4573dce98a7785a7af1b5ef96b0f66e",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "std::string FFUtils::urlUnescape(const std::string &str)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 475,
+              "column": 1
+            },
+            "end": {
+              "line": 489,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 476,
+                "column": 1
+              },
+              "end": {
+                "line": 489,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "5001f79e22930113b215eb9c33f95124440e0d69cf5196ceb07c46fcdd86ada6",
+          "body_sha256": "12ae50971edf658611009d5b7e8171f16a10f4add83cd2c0bb14d89191ac4fe3",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "long FFUtils::getHttpHeaders(const std::string &url, const std::vector<std::string> &keys, const std::string &userAgent, std::map<std::string, std::string> &headerMap, int msTimeout)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 491,
+              "column": 1
+            },
+            "end": {
+              "line": 538,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 493,
+                "column": 1
+              },
+              "end": {
+                "line": 538,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "a06163faf9d52c9a1424fbc9ddffad10c572e042caf3d21bf1d4ca2dbf9a6bd1",
+          "body_sha256": "0a5f9ed737c972a0663d6f53856079619deb048a5877952ef49f7941781d993d",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "long FFUtils::getHttpHeaders(const std::string &url, const std::vector<std::string> &keys, const std::string &userAgent, std::map<std::string, std::string> &headerMap, int msTimeout)::<lambda@496:9>",
+          "kind": "LAMBDA",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 496,
+              "column": 9
+            },
+            "end": {
+              "line": 513,
+              "column": 10
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 496,
+                "column": 79
+              },
+              "end": {
+                "line": 513,
+                "column": 10
+              }
+            }
+          ],
+          "definition_sha256": "3e9cd918483ce614b0ec5e22ff8d4210cbcc2296a279cc9e91281e9598383c28",
+          "body_sha256": "500568e100e0114a5db7ca925dc91d26291104a1b1dc558fe69066a412fd8555",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "long FFUtils::getHttpHeaders(const std::string &url, const std::vector<std::string> &keys, const std::string &userAgent, std::map<std::string, std::string> &headerMap, int msTimeout)::<lambda@515:9>",
+          "kind": "LAMBDA",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 515,
+              "column": 9
+            },
+            "end": {
+              "line": 517,
+              "column": 10
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 515,
+                "column": 66
+              },
+              "end": {
+                "line": 517,
+                "column": 10
+              }
+            }
+          ],
+          "definition_sha256": "92cc96ee66ab1ef4f09ba4a1e0c773b83ae31bfe6d39b3593c3b48be6aae1483",
+          "body_sha256": "5225dfddfe7948d2615b771d0ab21b3a8f36cafcbce53c1d7eb93086fb91787c",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxWebView *FFUtils::CreateWebView(wxWindow *parent)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 540,
+              "column": 1
+            },
+            "end": {
+              "line": 549,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 541,
+                "column": 1
+              },
+              "end": {
+                "line": 549,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "64946af92ef763894d1904a1a343cc0043caaf5a897a90474175e27f5ebe602b",
+          "body_sha256": "e0d54c72f1cdb4b353ed0da71e64a46f3bb0ac133c6f7a889382ca496d90d9ce",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        }
+      ],
+      "generated_obligations": [],
+      "custom_scope_candidate": true
+    },
+    {
+      "path": "src/slic3r/GUI/FFUtils.hpp",
+      "source_sha256": "95296bf0aaa0b334eb41d4c1550c4b6eb36544e63cdcb0a06397c29f244ec8fa",
+      "inventory_method": "pinned_source_lexical_body_inventory",
+      "parse_valid": null,
+      "explicit_bodies": 2,
+      "obligations": [
+        {
+          "name": "Slic3r::GUI::FFPrinterPreset()",
+          "kind": "INLINE_CONSTRUCTOR",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 31,
+              "column": 5
+            },
+            "end": {
+              "line": 31,
+              "column": 25
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 31,
+                "column": 23
+              },
+              "end": {
+                "line": 31,
+                "column": 25
+              }
+            }
+          ],
+          "definition_sha256": "716a89530e9a7c184402a76b47f09e48d7a48ed39e394f3aaa33c53759df337b",
+          "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "Slic3r::GUI::FFPrinterPreset(std::string bmp_file_name, std::string name, std::string model_id) : bmp_file_name(bmp_file_name), name(name), model_id(model_id)",
+          "kind": "INLINE_CONSTRUCTOR",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 32,
+              "column": 5
+            },
+            "end": {
+              "line": 33,
+              "column": 68
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 33,
+                "column": 66
+              },
+              "end": {
+                "line": 33,
+                "column": 68
+              }
+            }
+          ],
+          "definition_sha256": "9ac37241c57994eaa9ff999bf7a711973fd9da772cd514fa9fe2530d4a705270",
+          "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "planned_lane": "retained_unexecuted_dependency_body",
+          "execution_status": "not_executed"
+        }
+      ],
+      "generated_obligations": [],
+      "custom_scope_candidate": true
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/PopupWindow.cpp",
+      "source_sha256": "e1458e717240cdd659d7919058d69104dbfb6596a812793a64eb266873492dbc",
+      "parse_valid": null,
+      "inventory_method": "pinned_source_lexical_body_inventory",
+      "explicit_bodies": 4,
+      "obligations": [
+        {
+          "name": "static wxWindow *GetTopParent(wxWindow *pWindow)",
+          "kind": "ORIGINAL_CONTEXT_BODY",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 3,
+              "column": 1
+            },
+            "end": {
+              "line": 12,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 4,
+                "column": 1
+              },
+              "end": {
+                "line": 12,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "06c2a590b02e055d7526dffa12d607485241982c8967bf6996904493ae495cd2",
+          "body_sha256": "a28f362f74ce68224a33dc953438a24f627f33818df9285fbc11ed09f87fd50b",
+          "planned_lane": "unchanged_context_no_custom_file_credit",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "bool PopupWindow::Create(wxWindow *parent, int style)",
+          "kind": "ORIGINAL_CONTEXT_BODY",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 14,
+              "column": 1
+            },
+            "end": {
+              "line": 22,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 15,
+                "column": 1
+              },
+              "end": {
+                "line": 22,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "b15c629fae0b71171645f75f98080314bca1c6388f43b960e32bdf6c71a1ef1e",
+          "body_sha256": "752fd0d51903f15724c522badf1f2fbbc97b59a1f679b7d7df78bca4f20022f0",
+          "planned_lane": "unchanged_context_no_custom_file_credit",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "PopupWindow::~PopupWindow()",
+          "kind": "ORIGINAL_CONTEXT_BODY",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 24,
+              "column": 1
+            },
+            "end": {
+              "line": 29,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 25,
+                "column": 1
+              },
+              "end": {
+                "line": 29,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "c1d13347351c5ce437c522fad11364de2176ee2d6e747b90aba622ea5cd1f9e5",
+          "body_sha256": "14bb84087ffa9035432c481885108e3cd84146017365fbb11aa2a21a4d8f5836",
+          "planned_lane": "unchanged_context_no_custom_file_credit",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "void PopupWindow::topWindowActiavate(wxActivateEvent &event)",
+          "kind": "ORIGINAL_CONTEXT_BODY",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 32,
+              "column": 1
+            },
+            "end": {
+              "line": 36,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 33,
+                "column": 1
+              },
+              "end": {
+                "line": 36,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "0139df41e5590c1a993c25b5a42ac7fff90eac4f1d5cd100eb87d220b725ca6c",
+          "body_sha256": "ae88027cbe560f7994496228301f91824d8f5e9b104d8d42e7f901f7cc1250f6",
+          "planned_lane": "unchanged_context_no_custom_file_credit",
+          "execution_status": "not_executed"
+        }
+      ],
+      "generated_obligations": [],
+      "custom_scope_candidate": false
+    },
+    {
+      "path": "src/slic3r/GUI/Widgets/PopupWindow.hpp",
+      "source_sha256": "d08b691a6801a485f5fb5009b38786d040b80a996f77b395834a1296795468fa",
+      "parse_valid": null,
+      "inventory_method": "pinned_source_lexical_body_inventory",
+      "explicit_bodies": 2,
+      "obligations": [
+        {
+          "name": "PopupWindow()",
+          "kind": "ORIGINAL_CONTEXT_INLINE_BODY",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 9,
+              "column": 5
+            },
+            "end": {
+              "line": 9,
+              "column": 21
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 9,
+                "column": 19
+              },
+              "end": {
+                "line": 9,
+                "column": 21
+              }
+            }
+          ],
+          "definition_sha256": "f166e3985cdc877210bc3604fd3e874c5a501858855a930e6bd723624703aeff",
+          "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "planned_lane": "unchanged_context_no_custom_file_credit",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "PopupWindow(wxWindow *parent, int style = wxBORDER_NONE)",
+          "kind": "ORIGINAL_CONTEXT_INLINE_BODY",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 13,
+              "column": 5
+            },
+            "end": {
+              "line": 14,
+              "column": 35
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 14,
+                "column": 9
+              },
+              "end": {
+                "line": 14,
+                "column": 35
+              }
+            }
+          ],
+          "definition_sha256": "b74da72226e8c08afcd19e827e8d39866f7c0f1f23cac6561468a105dce6fc9f",
+          "body_sha256": "6087ad287d636580597436fbb9e324418c9feb5481041205fcf3a5bb71a9c717",
+          "planned_lane": "unchanged_context_no_custom_file_credit",
+          "execution_status": "not_executed"
+        }
+      ],
+      "generated_obligations": [],
+      "custom_scope_candidate": false
+    }
+  ],
+  "explicit_body_census": {
+    "src/slic3r/GUI/FlashForge/DeviceFilterPopup.cpp": 48,
+    "src/slic3r/GUI/FlashForge/DeviceFilterPopup.hpp": 10,
+    "src/slic3r/GUI/FFUtils.cpp": 33,
+    "src/slic3r/GUI/FFUtils.hpp": 2,
+    "src/slic3r/GUI/Widgets/PopupWindow.cpp": 4,
+    "src/slic3r/GUI/Widgets/PopupWindow.hpp": 2
+  },
+  "generated_obligation_count": 0,
+  "complete_source_inventory": false,
+  "eligible_for_rebase": false,
+  "native_compilation": false,
+  "native_execution": false,
+  "coverage_credit": false,
+  "source_exclusions": [],
+  "branch_exclusions": [],
+  "platform_obligations": [
+    {
+      "path": "src/slic3r/GUI/FlashForge/DeviceFilterPopup.cpp",
+      "start_line": 317,
+      "end_line": 421,
+      "condition": "__WXMAC__",
+      "status": "unexecuted"
+    },
+    {
+      "path": "src/slic3r/GUI/FlashForge/DeviceFilterPopup.cpp",
+      "start_line": 428,
+      "end_line": 430,
+      "condition": "__WINDOWS__",
+      "status": "unexecuted"
+    },
+    {
+      "path": "src/slic3r/GUI/FFUtils.cpp",
+      "start_line": 12,
+      "end_line": 16,
+      "kind": "conditional_sdk_imports",
+      "status": "retained_not_executed"
+    },
+    {
+      "path": "src/slic3r/GUI/FFUtils.cpp",
+      "start_line": 542,
+      "end_line": 543,
+      "platform": "windows",
+      "condition": "__WIN32__",
+      "status": "unmeasured"
+    },
+    {
+      "path": "src/slic3r/GUI/FFUtils.cpp",
+      "start_line": 544,
+      "end_line": 545,
+      "platform": "macos",
+      "condition": "__WXOSX__",
+      "status": "unmeasured"
+    },
+    {
+      "path": "src/slic3r/GUI/FFUtils.cpp",
+      "start_line": 546,
+      "end_line": 547,
+      "platform": "linux_other",
+      "condition": "else",
+      "status": "unmeasured"
+    }
+  ],
+  "unexecuted_state_obligations": [
+    "Every DeviceTypeFilterItem/icon body stays unexecuted. The whole original TU is compiled; genuine icon/application sections are explicitly eligible for linker section garbage collection, without substitute symbols.",
+    "The original Linux DeviceFilterPopupWindow::onPaint has no event binding; this fixture does not bind or invoke it.",
+    "macOS popup mouse dispatch and Windows double buffering stay unexecuted.",
+    "Physical inside-item pointer/capture paths, capture loss, invalid parents, duplicate/foreign/dangling/null row pointers and failed native Create remain unforced. Incidental emitted counters never imply exhaustive state coverage.",
+    "The custom eventObject field is borrowed. Sender destruction before queue delivery and malformed event types are outside this valid lifetime profile.",
+    "Genuine PopupWindow context is unchanged upstream code; its record cannot add custom-file coverage.",
+    "Only native wxWindow elision is intentionally used from FFUtils. All 35 FFUtils explicit bodies remain in the inventory, with no duplicate aggregate credit inferred.",
+    "Non-unit DPI, other wx/platform versions, font substitutions, integer-overflow dimensions, allocation failures and exceptional branches remain unresolved.",
+    "The show/hide, native outside-click and raster admissions require actual execution. Source-only preparation does not prove them."
+  ],
+  "limitations": [
+    "Lexical spans retain every explicit body in these six pinned files but are not AST or complete application inventories.",
+    "Compiler-generated methods, ABI destructors, instantiations, missing emissions and all zero/throw branches remain uncredited until raw evidence exists.",
+    "Lean proves only the independent transition/layout definitions when executed later; finite native comparisons do not prove universal C++ refinement."
+  ]
+}

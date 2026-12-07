@@ -1,0 +1,187 @@
+diff --git a/tests/libslic3r/test_indexed_triangle_set.cpp b/tests/libslic3r/test_indexed_triangle_set.cpp
+index 1e6e5a8ca..18c1fbb7b 100644
+--- a/tests/libslic3r/test_indexed_triangle_set.cpp
++++ b/tests/libslic3r/test_indexed_triangle_set.cpp
+@@ -110,7 +110,7 @@ static float triangle_area(const Vec3f &v0, const Vec3f &v1, const Vec3f &v2)
+     return ab.cross(ac).norm() / 2.f;
+ }
+ 
+-static float triangle_area(const Vec3crd &triangle_inices, const std::vector<Vec3f> &vertices)
++static float triangle_area(const Vec3i32 &triangle_inices, const std::vector<Vec3f> &vertices)
+ {
+     return triangle_area(vertices[triangle_inices[0]],
+                          vertices[triangle_inices[1]],
+diff --git a/tests/libslic3r/test_png_io.cpp b/tests/libslic3r/test_png_io.cpp
+index b4fcd6255..e8229b716 100644
+--- a/tests/libslic3r/test_png_io.cpp
++++ b/tests/libslic3r/test_png_io.cpp
+@@ -9,9 +9,9 @@
+ 
+ using namespace Slic3r;
+ 
+-static sla::RasterGrayscaleAA create_raster(const sla::RasterBase::Resolution &res)
++static sla::RasterGrayscaleAA create_raster(const sla::Resolution &res)
+ {
+-    sla::RasterBase::PixelDim pixdim{1., 1.};
++    sla::PixelDim pixdim{1., 1.};
+ 
+     auto bb = BoundingBox({0, 0}, {scaled(1.), scaled(1.)});
+     sla::RasterBase::Trafo trafo;
+diff --git a/tests/libslic3r/test_voronoi.cpp b/tests/libslic3r/test_voronoi.cpp
+index db12e2fec..4bc6e61c6 100644
+--- a/tests/libslic3r/test_voronoi.cpp
++++ b/tests/libslic3r/test_voronoi.cpp
+@@ -24,6 +24,9 @@ using namespace Slic3r;
+ 
+ using VD = Geometry::VoronoiDiagram;
+ 
++// These inherited cases intentionally test raw Boost diagrams. Keep the
++// wrapper's automatic repairs disabled when adapting to its current API.
++
+ // https://svn.boost.org/trac10/ticket/12067
+ // This bug seems to be confirmed.
+ // Vojtech supposes that there may be no Voronoi edges produced for
+@@ -61,7 +64,7 @@ TEST_CASE("Voronoi missing edges - points 12067", "[Voronoi]")
+ 
+     // Construction of the Voronoi Diagram.
+     VD vd;
+-    construct_voronoi(pts.begin(), pts.end(), &vd);
++    vd.construct_voronoi(pts.begin(), pts.end());
+ 
+ #ifdef VORONOI_DEBUG_OUT
+     dump_voronoi_to_svg(debug_out_path("voronoi-pts.svg").c_str(),
+@@ -189,7 +192,7 @@ TEST_CASE("Voronoi missing edges - Alessandro gapfill 12707", "[Voronoi]")
+ 
+     Lines lines = to_lines(poly);
+     VD vd;
+-    construct_voronoi(lines.begin(), lines.end(), &vd);
++    vd.construct_voronoi(lines.begin(), lines.end(), false);
+ 
+ #ifdef VORONOI_DEBUG_OUT
+     dump_voronoi_to_svg(debug_out_path("voronoi-lines.svg").c_str(),
+@@ -297,7 +300,7 @@ TEST_CASE("Voronoi weirdness", "[Voronoi]")
+ 
+     VD vd;
+     Lines lines = to_lines(poly);
+-    construct_voronoi(lines.begin(), lines.end(), &vd);
++    vd.construct_voronoi(lines.begin(), lines.end(), false);
+ 
+ #ifdef VORONOI_DEBUG_OUT
+     dump_voronoi_to_svg(debug_out_path("voronoi-weirdness.svg").c_str(),
+@@ -321,7 +324,7 @@ TEST_CASE("Voronoi division by zero 12903", "[Voronoi]")
+     }
+ 
+     VD vd;
+-    construct_voronoi(pts.begin(), pts.end(), &vd);
++    vd.construct_voronoi(pts.begin(), pts.end());
+ 
+ #ifdef VORONOI_DEBUG_OUT
+     // Scale the voronoi vertices and input points, so that the dump_voronoi_to_svg will display them correctly.
+@@ -1318,7 +1321,7 @@ TEST_CASE("Voronoi NaN coordinates 12139", "[Voronoi][!hide][!mayfail]")
+ #endif
+ 
+     VD vd;
+-    construct_voronoi(lines.begin(), lines.end(), &vd);
++    vd.construct_voronoi(lines.begin(), lines.end(), false);
+ 
+     for (const auto& edge : vd.edges())
+         if (edge.is_finite()) {
+@@ -1359,7 +1362,7 @@ TEST_CASE("Voronoi offset", "[VoronoiOffset]")
+ 
+   VD vd;
+   Lines lines = to_lines(poly_with_hole);
+-  construct_voronoi(lines.begin(), lines.end(), &vd);
++  vd.construct_voronoi(lines.begin(), lines.end(), false);
+ 
+   for (const OffsetTest &ot : {
+             OffsetTest { scale_(0.2), 1, 1 },
+@@ -1425,7 +1428,7 @@ TEST_CASE("Voronoi offset 2", "[VoronoiOffset]")
+ 
+   VD vd;
+   Lines lines = to_lines(poly);
+-  construct_voronoi(lines.begin(), lines.end(), &vd);
++  vd.construct_voronoi(lines.begin(), lines.end(), false);
+ 
+   for (const OffsetTest &ot : {
+             OffsetTest { scale_(0.2), 2, 2 },
+@@ -1495,7 +1498,7 @@ TEST_CASE("Voronoi offset 3", "[VoronoiOffset]")
+ 
+   VD vd;
+   Lines lines = to_lines(poly);
+-  construct_voronoi(lines.begin(), lines.end(), &vd);  
++  vd.construct_voronoi(lines.begin(), lines.end(), false);
+ 
+   for (const OffsetTest &ot : {
+             OffsetTest { scale_(0.2), 2, 2 },
+@@ -1746,7 +1749,7 @@ TEST_CASE("Voronoi offset with edge collapse", "[VoronoiOffset4]")
+ 
+   VD vd;
+   Lines lines = to_lines(poly);
+-  construct_voronoi(lines.begin(), lines.end(), &vd);
++  vd.construct_voronoi(lines.begin(), lines.end(), false);
+ 
+   for (const OffsetTest &ot : {
+             OffsetTest { scale_(0.2), 2, 2 },
+@@ -1857,7 +1860,7 @@ TEST_CASE("Voronoi offset 5", "[VoronoiOffset5]")
+ 
+     VD vd;
+     Lines lines = to_lines(poly);
+-    construct_voronoi(lines.begin(), lines.end(), &vd);
++    vd.construct_voronoi(lines.begin(), lines.end(), false);
+ 
+     for (const OffsetTest &ot : {
+             OffsetTest { scale_(2.8), 1, 1 },
+@@ -1915,7 +1918,7 @@ TEST_CASE("Voronoi skeleton", "[VoronoiSkeleton]")
+ 
+     VD vd;
+     Lines lines = to_lines(poly);
+-    construct_voronoi(lines.begin(), lines.end(), &vd);
++    vd.construct_voronoi(lines.begin(), lines.end(), false);
+     Slic3r::Voronoi::annotate_inside_outside(vd, lines);
+     Slic3r::Voronoi::annotate_inside_outside(vd, lines);
+     static constexpr double threshold_alpha = M_PI / 12.; // 30 degrees
+@@ -1966,7 +1969,7 @@ TEST_CASE("Voronoi missing vertex 1", "[VoronoiMissingVertex1]")
+ 
+     VD    vd;
+     Lines lines = to_lines(poly);
+-    construct_voronoi(lines.begin(), lines.end(), &vd);
++    vd.construct_voronoi(lines.begin(), lines.end(), false);
+ #ifdef VORONOI_DEBUG_OUT
+     dump_voronoi_to_svg(debug_out_path("voronoi-missing-vertex1-out.svg").c_str(), vd, Points(), lines);
+ #endif
+@@ -2006,7 +2009,7 @@ TEST_CASE("Voronoi missing vertex 2", "[VoronoiMissingVertex2]")
+ 
+     VD    vd;
+     Lines lines = to_lines(poly);
+-    construct_voronoi(lines.begin(), lines.end(), &vd);
++    vd.construct_voronoi(lines.begin(), lines.end(), false);
+ #ifdef VORONOI_DEBUG_OUT
+     dump_voronoi_to_svg(debug_out_path("voronoi-missing-vertex2-out.svg").c_str(), vd, Points(), lines);
+ #endif
+@@ -2047,7 +2050,7 @@ TEST_CASE("Voronoi missing vertex 3", "[VoronoiMissingVertex3]")
+ 
+     VD vd;
+     Lines lines = to_lines(poly);
+-    construct_voronoi(lines.begin(), lines.end(), &vd);
++    vd.construct_voronoi(lines.begin(), lines.end(), false);
+ #ifdef VORONOI_DEBUG_OUT
+     dump_voronoi_to_svg(debug_out_path("voronoi-missing-vertex3-out.svg").c_str(), vd, Points(), lines);
+ #endif
+@@ -2080,7 +2083,7 @@ TEST_CASE("Duplicate Voronoi vertices", "[Voronoi]")
+ 
+     VD    vd;
+     Lines lines = to_lines(poly);
+-    construct_voronoi(lines.begin(), lines.end(), &vd);
++    vd.construct_voronoi(lines.begin(), lines.end(), false);
+ #ifdef VORONOI_DEBUG_OUT
+     dump_voronoi_to_svg(debug_out_path("voronoi-duplicate-vertices-out.svg").c_str(), vd, Points(), lines);
+ #endif
+@@ -2120,7 +2123,7 @@ TEST_CASE("Intersecting Voronoi edges", "[Voronoi]")
+ 
+     VD    vd;
+     Lines lines = to_lines(poly);
+-    construct_voronoi(lines.begin(), lines.end(), &vd);
++    vd.construct_voronoi(lines.begin(), lines.end(), false);
+ #ifdef VORONOI_DEBUG_OUT
+     dump_voronoi_to_svg(debug_out_path("voronoi-intersecting-edges-out.svg").c_str(), vd, Points(), lines);
+ #endif

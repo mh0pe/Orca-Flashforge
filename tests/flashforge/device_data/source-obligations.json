@@ -1,0 +1,2267 @@
+{
+  "schema_version": 1,
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "platform": "linux",
+  "configuration": "C++17, actual wx GTK Unicode and original FlashForge headers; three GUI boundary adapters",
+  "generator_sha256": "b2f539ef668f776e83b307801a430f9392a807ec5bbc83d580f0cb83f678588b",
+  "libclang_package_version": "18.1.1",
+  "resource_directory": "/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/llvm-18/lib/clang/18",
+  "arguments": [
+    "-x",
+    "c++",
+    "-resource-dir=/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/llvm-18/lib/clang/18",
+    "-std=c++17",
+    "-O0",
+    "-g0",
+    "-pthread",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/device_data/overlay",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/device_data",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+    "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+    "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+    "-D__WXGTK__",
+    "-include",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/device_data/prelude.hpp",
+    "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include"
+  ],
+  "complete_source_inventory": false,
+  "eligible_for_rebase": false,
+  "limitations": [
+    "Only active explicit bodies in these two source files and this preprocessing configuration are inventoried.",
+    "Implicit generated bodies, other platforms and all template instantiations are not established.",
+    "A compiler source-span match is an observation, not proof of equivalence or assertion quality."
+  ],
+  "files": [
+    {
+      "path": "src/slic3r/GUI/FlashForge/DeviceData.cpp",
+      "source_sha256": "a1f0ac3c0e0bb5d0a3cde01237cb7dea36c960c32dee5c774f3a067ccaaf73cf",
+      "parse_valid": true,
+      "diagnostics": [],
+      "explicit_bodies": 68,
+      "obligations": [
+        {
+          "name": "Slic3r::GUI::DeviceObject::DeviceObject(const std::string &, const std::string &)",
+          "kind": "CONSTRUCTOR",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@DeviceObject#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#S0_#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObjectC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_",
+          "definition_extent": {
+            "start": {
+              "line": 12,
+              "column": 1
+            },
+            "end": {
+              "line": 20,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 17,
+                "column": 1
+              },
+              "end": {
+                "line": 20,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::DeviceObject(const fnet_lan_dev_info &)",
+          "kind": "CONSTRUCTOR",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@DeviceObject#&1$@S@fnet_lan_dev_info#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObjectC1ERK17fnet_lan_dev_info",
+          "definition_extent": {
+            "start": {
+              "line": 22,
+              "column": 1
+            },
+            "end": {
+              "line": 30,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 24,
+                "column": 1
+              },
+              "end": {
+                "line": 30,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::DeviceObject(const device_wan_info &)",
+          "kind": "CONSTRUCTOR",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@DeviceObject#&1$@N@Slic3r@N@GUI@S@device_wan_info#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObjectC1ERKNS0_15device_wan_infoE",
+          "definition_extent": {
+            "start": {
+              "line": 32,
+              "column": 1
+            },
+            "end": {
+              "line": 41,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 35,
+                "column": 1
+              },
+              "end": {
+                "line": 41,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::~DeviceObject()",
+          "kind": "DESTRUCTOR",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@~DeviceObject#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObjectD1Ev",
+          "definition_extent": {
+            "start": {
+              "line": 43,
+              "column": 1
+            },
+            "end": {
+              "line": 54,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 44,
+                "column": 1
+              },
+              "end": {
+                "line": 54,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::is_lan_mode_in_scan_print()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@is_lan_mode_in_scan_print#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject25is_lan_mode_in_scan_printEv",
+          "definition_extent": {
+            "start": {
+              "line": 56,
+              "column": 1
+            },
+            "end": {
+              "line": 65,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 57,
+                "column": 1
+              },
+              "end": {
+                "line": 65,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::is_lan_mode_printer()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@is_lan_mode_printer#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject19is_lan_mode_printerEv",
+          "definition_extent": {
+            "start": {
+              "line": 67,
+              "column": 1
+            },
+            "end": {
+              "line": 76,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 68,
+                "column": 1
+              },
+              "end": {
+                "line": 76,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::has_access_right()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@has_access_right#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject16has_access_rightEv",
+          "definition_extent": {
+            "start": {
+              "line": 78,
+              "column": 1
+            },
+            "end": {
+              "line": 81,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 79,
+                "column": 1
+              },
+              "end": {
+                "line": 81,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::set_user_access_code(const std::string &, bool)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@set_user_access_code#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#b#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject20set_user_access_codeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEb",
+          "definition_extent": {
+            "start": {
+              "line": 83,
+              "column": 1
+            },
+            "end": {
+              "line": 96,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 84,
+                "column": 1
+              },
+              "end": {
+                "line": 96,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::get_user_access_code(bool)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@get_user_access_code#b#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject20get_user_access_codeB5cxx11Eb",
+          "definition_extent": {
+            "start": {
+              "line": 98,
+              "column": 1
+            },
+            "end": {
+              "line": 108,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 99,
+                "column": 1
+              },
+              "end": {
+                "line": 108,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::erase_user_access_code()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@erase_user_access_code#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject22erase_user_access_codeEv",
+          "definition_extent": {
+            "start": {
+              "line": 110,
+              "column": 1
+            },
+            "end": {
+              "line": 118,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 111,
+                "column": 1
+              },
+              "end": {
+                "line": 118,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::is_avaliable()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@is_avaliable#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject12is_avaliableEv",
+          "definition_extent": {
+            "start": {
+              "line": 120,
+              "column": 1
+            },
+            "end": {
+              "line": 123,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 121,
+                "column": 1
+              },
+              "end": {
+                "line": 123,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::set_online_state(bool)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@set_online_state#b#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject16set_online_stateEb",
+          "definition_extent": {
+            "start": {
+              "line": 125,
+              "column": 1
+            },
+            "end": {
+              "line": 130,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 126,
+                "column": 1
+              },
+              "end": {
+                "line": 130,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::is_online()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@is_online#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject9is_onlineEv",
+          "definition_extent": {
+            "start": {
+              "line": 132,
+              "column": 1
+            },
+            "end": {
+              "line": 135,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 133,
+                "column": 1
+              },
+              "end": {
+                "line": 135,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::set_active_state(ActiveState)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@set_active_state#$@N@Slic3r@N@GUI@E@ActiveState#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject16set_active_stateENS0_11ActiveStateE",
+          "definition_extent": {
+            "start": {
+              "line": 137,
+              "column": 1
+            },
+            "end": {
+              "line": 140,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 138,
+                "column": 1
+              },
+              "end": {
+                "line": 140,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::get_active_state()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@get_active_state#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject16get_active_stateEv",
+          "definition_extent": {
+            "start": {
+              "line": 142,
+              "column": 1
+            },
+            "end": {
+              "line": 145,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 143,
+                "column": 1
+              },
+              "end": {
+                "line": 145,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::set_connection_type(const std::string &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@set_connection_type#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject19set_connection_typeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+          "definition_extent": {
+            "start": {
+              "line": 147,
+              "column": 1
+            },
+            "end": {
+              "line": 149,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 147,
+                "column": 72
+              },
+              "end": {
+                "line": 149,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::connection_type()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@connection_type#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject15connection_typeB5cxx11Ev",
+          "definition_extent": {
+            "start": {
+              "line": 151,
+              "column": 1
+            },
+            "end": {
+              "line": 153,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 151,
+                "column": 45
+              },
+              "end": {
+                "line": 153,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::reset_update_time()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@reset_update_time#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject17reset_update_timeEv",
+          "definition_extent": {
+            "start": {
+              "line": 155,
+              "column": 1
+            },
+            "end": {
+              "line": 159,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 156,
+                "column": 1
+              },
+              "end": {
+                "line": 159,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::get_lan_dev_info()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@get_lan_dev_info#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject16get_lan_dev_infoEv",
+          "definition_extent": {
+            "start": {
+              "line": 161,
+              "column": 1
+            },
+            "end": {
+              "line": 164,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 162,
+                "column": 1
+              },
+              "end": {
+                "line": 164,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::set_lan_dev_info(const fnet_lan_dev_info &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@set_lan_dev_info#&1$@S@fnet_lan_dev_info#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject16set_lan_dev_infoERK17fnet_lan_dev_info",
+          "definition_extent": {
+            "start": {
+              "line": 171,
+              "column": 1
+            },
+            "end": {
+              "line": 187,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 172,
+                "column": 1
+              },
+              "end": {
+                "line": 187,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::set_wan_dev_info(const device_wan_info &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@set_wan_dev_info#&1$@N@Slic3r@N@GUI@S@device_wan_info#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject16set_wan_dev_infoERKNS0_15device_wan_infoE",
+          "definition_extent": {
+            "start": {
+              "line": 189,
+              "column": 1
+            },
+            "end": {
+              "line": 200,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 190,
+                "column": 1
+              },
+              "end": {
+                "line": 200,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::init_lan_obj()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@init_lan_obj#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject12init_lan_objEv",
+          "definition_extent": {
+            "start": {
+              "line": 202,
+              "column": 1
+            },
+            "end": {
+              "line": 210,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 203,
+                "column": 1
+              },
+              "end": {
+                "line": 210,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::init_wan_obj()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@init_wan_obj#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject12init_wan_objEv",
+          "definition_extent": {
+            "start": {
+              "line": 212,
+              "column": 1
+            },
+            "end": {
+              "line": 220,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 213,
+                "column": 1
+              },
+              "end": {
+                "line": 220,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::get_dev_name()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@get_dev_name#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject12get_dev_nameB5cxx11Ev",
+          "definition_extent": {
+            "start": {
+              "line": 222,
+              "column": 1
+            },
+            "end": {
+              "line": 224,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 222,
+                "column": 42
+              },
+              "end": {
+                "line": 224,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::set_dev_name(const std::string &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@set_dev_name#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject12set_dev_nameERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+          "definition_extent": {
+            "start": {
+              "line": 226,
+              "column": 1
+            },
+            "end": {
+              "line": 228,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 226,
+                "column": 58
+              },
+              "end": {
+                "line": 228,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::get_dev_ip()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@get_dev_ip#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject10get_dev_ipB5cxx11Ev",
+          "definition_extent": {
+            "start": {
+              "line": 230,
+              "column": 1
+            },
+            "end": {
+              "line": 235,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 230,
+                "column": 40
+              },
+              "end": {
+                "line": 235,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::get_dev_port()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@get_dev_port#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject12get_dev_portEv",
+          "definition_extent": {
+            "start": {
+              "line": 237,
+              "column": 1
+            },
+            "end": {
+              "line": 242,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 237,
+                "column": 45
+              },
+              "end": {
+                "line": 242,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::get_dev_id()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@get_dev_id#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject10get_dev_idB5cxx11Ev",
+          "definition_extent": {
+            "start": {
+              "line": 244,
+              "column": 1
+            },
+            "end": {
+              "line": 246,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 244,
+                "column": 40
+              },
+              "end": {
+                "line": 246,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::get_dev_pid()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@get_dev_pid#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject11get_dev_pidEv",
+          "definition_extent": {
+            "start": {
+              "line": 248,
+              "column": 1
+            },
+            "end": {
+              "line": 255,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 249,
+                "column": 1
+              },
+              "end": {
+                "line": 255,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::get_dev_bind_type()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@get_dev_bind_type#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject17get_dev_bind_typeEv",
+          "definition_extent": {
+            "start": {
+              "line": 257,
+              "column": 1
+            },
+            "end": {
+              "line": 262,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 258,
+                "column": 1
+              },
+              "end": {
+                "line": 262,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::get_wan_dev_id()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@get_wan_dev_id#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject14get_wan_dev_idB5cxx11Ev",
+          "definition_extent": {
+            "start": {
+              "line": 264,
+              "column": 1
+            },
+            "end": {
+              "line": 269,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 265,
+                "column": 1
+              },
+              "end": {
+                "line": 269,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::get_wan_dev_topic()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@get_wan_dev_topic#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject17get_wan_dev_topicB5cxx11Ev",
+          "definition_extent": {
+            "start": {
+              "line": 271,
+              "column": 1
+            },
+            "end": {
+              "line": 277,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 272,
+                "column": 1
+              },
+              "end": {
+                "line": 277,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::is_in_printing_status(const std::string &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@is_in_printing_status#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#S",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject21is_in_printing_statusERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+          "definition_extent": {
+            "start": {
+              "line": 279,
+              "column": 1
+            },
+            "end": {
+              "line": 285,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 280,
+                "column": 1
+              },
+              "end": {
+                "line": 285,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::set_print_state(const std::string &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@set_print_state#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject15set_print_stateERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+          "definition_extent": {
+            "start": {
+              "line": 287,
+              "column": 1
+            },
+            "end": {
+              "line": 289,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 287,
+                "column": 63
+              },
+              "end": {
+                "line": 289,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::is_in_printing()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@is_in_printing#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject14is_in_printingEv",
+          "definition_extent": {
+            "start": {
+              "line": 291,
+              "column": 1
+            },
+            "end": {
+              "line": 300,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 292,
+                "column": 1
+              },
+              "end": {
+                "line": 300,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::set_connecting(bool)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@set_connecting#b#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject14set_connectingEb",
+          "definition_extent": {
+            "start": {
+              "line": 302,
+              "column": 1
+            },
+            "end": {
+              "line": 305,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 303,
+                "column": 1
+              },
+              "end": {
+                "line": 305,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::is_connecting()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@is_connecting#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject13is_connectingEv",
+          "definition_extent": {
+            "start": {
+              "line": 307,
+              "column": 1
+            },
+            "end": {
+              "line": 310,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 308,
+                "column": 1
+              },
+              "end": {
+                "line": 310,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::set_connected_ready(bool)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@set_connected_ready#b#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject19set_connected_readyEb",
+          "definition_extent": {
+            "start": {
+              "line": 312,
+              "column": 1
+            },
+            "end": {
+              "line": 315,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 313,
+                "column": 1
+              },
+              "end": {
+                "line": 315,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::is_connected_ready()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@is_connected_ready#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject18is_connected_readyEv",
+          "definition_extent": {
+            "start": {
+              "line": 317,
+              "column": 1
+            },
+            "end": {
+              "line": 320,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 318,
+                "column": 1
+              },
+              "end": {
+                "line": 320,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::get_printer_thumbnail_img_str()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@get_printer_thumbnail_img_str#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject29get_printer_thumbnail_img_strB5cxx11Ev",
+          "definition_extent": {
+            "start": {
+              "line": 322,
+              "column": 1
+            },
+            "end": {
+              "line": 324,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 322,
+                "column": 59
+              },
+              "end": {
+                "line": 324,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::set_device_type(DeviceType)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@set_device_type#$@N@Slic3r@N@GUI@E@DeviceType#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject15set_device_typeENS0_10DeviceTypeE",
+          "definition_extent": {
+            "start": {
+              "line": 326,
+              "column": 1
+            },
+            "end": {
+              "line": 329,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 327,
+                "column": 1
+              },
+              "end": {
+                "line": 329,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::device_type()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@device_type#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject11device_typeEv",
+          "definition_extent": {
+            "start": {
+              "line": 331,
+              "column": 1
+            },
+            "end": {
+              "line": 334,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 332,
+                "column": 1
+              },
+              "end": {
+                "line": 334,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::connectMode()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@connectMode#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject11connectModeEv",
+          "definition_extent": {
+            "start": {
+              "line": 336,
+              "column": 1
+            },
+            "end": {
+              "line": 341,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 337,
+                "column": 1
+              },
+              "end": {
+                "line": 341,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObject::get_bind_info()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObject@F@get_bind_info#",
+          "mangled_name": "_ZN6Slic3r3GUI12DeviceObject13get_bind_infoEv",
+          "definition_extent": {
+            "start": {
+              "line": 343,
+              "column": 1
+            },
+            "end": {
+              "line": 356,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 344,
+                "column": 1
+              },
+              "end": {
+                "line": 356,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObjectOpr::DeviceObjectOpr()",
+          "kind": "CONSTRUCTOR",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObjectOpr@F@DeviceObjectOpr#",
+          "mangled_name": "_ZN6Slic3r3GUI15DeviceObjectOprC1Ev",
+          "definition_extent": {
+            "start": {
+              "line": 361,
+              "column": 1
+            },
+            "end": {
+              "line": 367,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 362,
+                "column": 1
+              },
+              "end": {
+                "line": 367,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObjectOpr::~DeviceObjectOpr()",
+          "kind": "DESTRUCTOR",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObjectOpr@F@~DeviceObjectOpr#",
+          "mangled_name": "_ZN6Slic3r3GUI15DeviceObjectOprD1Ev",
+          "definition_extent": {
+            "start": {
+              "line": 369,
+              "column": 1
+            },
+            "end": {
+              "line": 381,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 370,
+                "column": 1
+              },
+              "end": {
+                "line": 381,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObjectOpr::update_scan_machine()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObjectOpr@F@update_scan_machine#",
+          "mangled_name": "_ZN6Slic3r3GUI15DeviceObjectOpr19update_scan_machineEv",
+          "definition_extent": {
+            "start": {
+              "line": 383,
+              "column": 1
+            },
+            "end": {
+              "line": 466,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 384,
+                "column": 1
+              },
+              "end": {
+                "line": 466,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObjectOpr::read_local_machine_from_config()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObjectOpr@F@read_local_machine_from_config#",
+          "mangled_name": "_ZN6Slic3r3GUI15DeviceObjectOpr30read_local_machine_from_configEv",
+          "definition_extent": {
+            "start": {
+              "line": 469,
+              "column": 1
+            },
+            "end": {
+              "line": 494,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 470,
+                "column": 1
+              },
+              "end": {
+                "line": 494,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObjectOpr::get_local_machine(map<std::string, DeviceObject *> &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObjectOpr@F@get_local_machine#&$@N@std@S@map>#$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#*$@N@Slic3r@N@GUI@S@DeviceObject#$@N@std@S@less>#S2_#$@N@std@S@allocator>#$@N@std@S@pair>#1S2_#S5_#",
+          "mangled_name": "_ZN6Slic3r3GUI15DeviceObjectOpr17get_local_machineERSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPNS0_12DeviceObjectESt4lessIS8_ESaISt4pairIKS8_SA_EEE",
+          "definition_extent": {
+            "start": {
+              "line": 496,
+              "column": 1
+            },
+            "end": {
+              "line": 500,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 497,
+                "column": 1
+              },
+              "end": {
+                "line": 500,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObjectOpr::get_scan_machine(std::map<std::string, DeviceObject *> &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObjectOpr@F@get_scan_machine#&$@N@std@S@map>#$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#*$@N@Slic3r@N@GUI@S@DeviceObject#$@N@std@S@less>#S2_#$@N@std@S@allocator>#$@N@std@S@pair>#1S2_#S5_#",
+          "mangled_name": "_ZN6Slic3r3GUI15DeviceObjectOpr16get_scan_machineERSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPNS0_12DeviceObjectESt4lessIS8_ESaISt4pairIKS8_SA_EEE",
+          "definition_extent": {
+            "start": {
+              "line": 502,
+              "column": 1
+            },
+            "end": {
+              "line": 506,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 503,
+                "column": 1
+              },
+              "end": {
+                "line": 506,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObjectOpr::get_user_machine(std::map<std::string, DeviceObject *> &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObjectOpr@F@get_user_machine#&$@N@std@S@map>#$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#*$@N@Slic3r@N@GUI@S@DeviceObject#$@N@std@S@less>#S2_#$@N@std@S@allocator>#$@N@std@S@pair>#1S2_#S5_#",
+          "mangled_name": "_ZN6Slic3r3GUI15DeviceObjectOpr16get_user_machineERSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPNS0_12DeviceObjectESt4lessIS8_ESaISt4pairIKS8_SA_EEE",
+          "definition_extent": {
+            "start": {
+              "line": 508,
+              "column": 1
+            },
+            "end": {
+              "line": 512,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 509,
+                "column": 1
+              },
+              "end": {
+                "line": 512,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObjectOpr::my_machine_empty()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObjectOpr@F@my_machine_empty#",
+          "mangled_name": "_ZN6Slic3r3GUI15DeviceObjectOpr16my_machine_emptyEv",
+          "definition_extent": {
+            "start": {
+              "line": 514,
+              "column": 1
+            },
+            "end": {
+              "line": 519,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 515,
+                "column": 1
+              },
+              "end": {
+                "line": 519,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObjectOpr::set_selected_machine(const std::string &, bool)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObjectOpr@F@set_selected_machine#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#b#",
+          "mangled_name": "_ZN6Slic3r3GUI15DeviceObjectOpr20set_selected_machineERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEb",
+          "definition_extent": {
+            "start": {
+              "line": 521,
+              "column": 1
+            },
+            "end": {
+              "line": 550,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 522,
+                "column": 1
+              },
+              "end": {
+                "line": 550,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObjectOpr::get_selected_machine()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObjectOpr@F@get_selected_machine#",
+          "mangled_name": "_ZN6Slic3r3GUI15DeviceObjectOpr20get_selected_machineEv",
+          "definition_extent": {
+            "start": {
+              "line": 552,
+              "column": 1
+            },
+            "end": {
+              "line": 574,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 553,
+                "column": 1
+              },
+              "end": {
+                "line": 574,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObjectOpr::unbind_lan_machine(DeviceObject *)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObjectOpr@F@unbind_lan_machine#*$@N@Slic3r@N@GUI@S@DeviceObject#",
+          "mangled_name": "_ZN6Slic3r3GUI15DeviceObjectOpr18unbind_lan_machineEPNS0_12DeviceObjectE",
+          "definition_extent": {
+            "start": {
+              "line": 576,
+              "column": 1
+            },
+            "end": {
+              "line": 601,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 577,
+                "column": 1
+              },
+              "end": {
+                "line": 601,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObjectOpr::unbind_wan_machine(const std::string &, const std::string &, const std::string &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObjectOpr@F@unbind_wan_machine#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#S0_#S0_#",
+          "mangled_name": "_ZN6Slic3r3GUI15DeviceObjectOpr18unbind_wan_machineERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_S9_",
+          "definition_extent": {
+            "start": {
+              "line": 603,
+              "column": 1
+            },
+            "end": {
+              "line": 627,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 605,
+                "column": 1
+              },
+              "end": {
+                "line": 627,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObjectOpr::removeUserDev(DeviceObject *)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObjectOpr@F@removeUserDev#*$@N@Slic3r@N@GUI@S@DeviceObject#",
+          "mangled_name": "_ZN6Slic3r3GUI15DeviceObjectOpr13removeUserDevEPNS0_12DeviceObjectE",
+          "definition_extent": {
+            "start": {
+              "line": 629,
+              "column": 1
+            },
+            "end": {
+              "line": 647,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 630,
+                "column": 1
+              },
+              "end": {
+                "line": 647,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObjectOpr::get_my_machine_list(map<std::string, DeviceObject *> &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObjectOpr@F@get_my_machine_list#&$@N@std@S@map>#$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#*$@N@Slic3r@N@GUI@S@DeviceObject#$@N@std@S@less>#S2_#$@N@std@S@allocator>#$@N@std@S@pair>#1S2_#S5_#",
+          "mangled_name": "_ZN6Slic3r3GUI15DeviceObjectOpr19get_my_machine_listERSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPNS0_12DeviceObjectESt4lessIS8_ESaISt4pairIKS8_SA_EEE",
+          "definition_extent": {
+            "start": {
+              "line": 650,
+              "column": 1
+            },
+            "end": {
+              "line": 679,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 651,
+                "column": 1
+              },
+              "end": {
+                "line": 679,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObjectOpr::clear_user_machine()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObjectOpr@F@clear_user_machine#",
+          "mangled_name": "_ZN6Slic3r3GUI15DeviceObjectOpr18clear_user_machineEv",
+          "definition_extent": {
+            "start": {
+              "line": 681,
+              "column": 1
+            },
+            "end": {
+              "line": 697,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 682,
+                "column": 1
+              },
+              "end": {
+                "line": 697,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObjectOpr::get_scan_device(const std::string &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObjectOpr@F@get_scan_device#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#",
+          "mangled_name": "_ZN6Slic3r3GUI15DeviceObjectOpr15get_scan_deviceERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+          "definition_extent": {
+            "start": {
+              "line": 699,
+              "column": 1
+            },
+            "end": {
+              "line": 710,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 700,
+                "column": 1
+              },
+              "end": {
+                "line": 710,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObjectOpr::get_my_machine_list_v2(map<std::string, DeviceObject *> &, bool)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObjectOpr@F@get_my_machine_list_v2#&$@N@std@S@map>#$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#*$@N@Slic3r@N@GUI@S@DeviceObject#$@N@std@S@less>#S2_#$@N@std@S@allocator>#$@N@std@S@pair>#1S2_#S5_#b#",
+          "mangled_name": "_ZN6Slic3r3GUI15DeviceObjectOpr22get_my_machine_list_v2ERSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPNS0_12DeviceObjectESt4lessIS8_ESaISt4pairIKS8_SA_EEEb",
+          "definition_extent": {
+            "start": {
+              "line": 712,
+              "column": 1
+            },
+            "end": {
+              "line": 732,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 713,
+                "column": 1
+              },
+              "end": {
+                "line": 732,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObjectOpr::clear_scan_machine()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObjectOpr@F@clear_scan_machine#",
+          "mangled_name": "_ZN6Slic3r3GUI15DeviceObjectOpr18clear_scan_machineEv",
+          "definition_extent": {
+            "start": {
+              "line": 734,
+              "column": 1
+            },
+            "end": {
+              "line": 750,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 735,
+                "column": 1
+              },
+              "end": {
+                "line": 750,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObjectOpr::update_scan_list(const std::vector<fnet_lan_dev_info> &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObjectOpr@F@update_scan_list#&1$@N@std@S@vector>#$@S@fnet_lan_dev_info#$@N@std@S@allocator>#S2_#",
+          "mangled_name": "_ZN6Slic3r3GUI15DeviceObjectOpr16update_scan_listERKSt6vectorI17fnet_lan_dev_infoSaIS3_EE",
+          "definition_extent": {
+            "start": {
+              "line": 752,
+              "column": 1
+            },
+            "end": {
+              "line": 779,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 753,
+                "column": 1
+              },
+              "end": {
+                "line": 779,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObjectOpr::find_dev_from_id(id_connect_mode &, int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObjectOpr@F@find_dev_from_id#&$@N@Slic3r@N@GUI@S@id_connect_mode#I#",
+          "mangled_name": "_ZN6Slic3r3GUI15DeviceObjectOpr16find_dev_from_idB5cxx11ERNS0_15id_connect_modeEi",
+          "definition_extent": {
+            "start": {
+              "line": 781,
+              "column": 1
+            },
+            "end": {
+              "line": 797,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 782,
+                "column": 1
+              },
+              "end": {
+                "line": 797,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObjectOpr::sendDeviceListUpdateEvent(const std::string &, int, bool)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObjectOpr@F@sendDeviceListUpdateEvent#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#I#b#",
+          "mangled_name": "_ZN6Slic3r3GUI15DeviceObjectOpr25sendDeviceListUpdateEventERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEib",
+          "definition_extent": {
+            "start": {
+              "line": 799,
+              "column": 1
+            },
+            "end": {
+              "line": 834,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 800,
+                "column": 1
+              },
+              "end": {
+                "line": 834,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObjectOpr::onConnectExit(ComConnectionExitEvent &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObjectOpr@F@onConnectExit#&$@N@Slic3r@N@GUI@S@ComConnectionExitEvent#",
+          "mangled_name": "_ZN6Slic3r3GUI15DeviceObjectOpr13onConnectExitERNS0_22ComConnectionExitEventE",
+          "definition_extent": {
+            "start": {
+              "line": 836,
+              "column": 1
+            },
+            "end": {
+              "line": 925,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 837,
+                "column": 1
+              },
+              "end": {
+                "line": 925,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObjectOpr::onConnectReady(ComConnectionReadyEvent &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObjectOpr@F@onConnectReady#&$@N@Slic3r@N@GUI@S@ComConnectionReadyEvent#",
+          "mangled_name": "_ZN6Slic3r3GUI15DeviceObjectOpr14onConnectReadyERNS0_23ComConnectionReadyEventE",
+          "definition_extent": {
+            "start": {
+              "line": 927,
+              "column": 1
+            },
+            "end": {
+              "line": 1018,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 928,
+                "column": 1
+              },
+              "end": {
+                "line": 1018,
+                "column": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceObjectOpr::onConnectWanDevInfoUpdate(ComWanDevInfoUpdateEvent &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceObjectOpr@F@onConnectWanDevInfoUpdate#&$@N@Slic3r@N@GUI@S@ComWanDevInfoUpdateEvent#",
+          "mangled_name": "_ZN6Slic3r3GUI15DeviceObjectOpr25onConnectWanDevInfoUpdateERNS0_24ComWanDevInfoUpdateEventE",
+          "definition_extent": {
+            "start": {
+              "line": 1020,
+              "column": 1
+            },
+            "end": {
+              "line": 1046,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 1021,
+                "column": 1
+              },
+              "end": {
+                "line": 1046,
+                "column": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/slic3r/GUI/FlashForge/DeviceData.hpp",
+      "source_sha256": "446377ef084872337a60552132f163bb44fb13bb454244352fe06448d995f9c4",
+      "parse_valid": true,
+      "diagnostics": [],
+      "explicit_bodies": 11,
+      "obligations": [
+        {
+          "name": "Slic3r::GUI::DeviceListUpdateEvent::DeviceListUpdateEvent(wxEventType)",
+          "kind": "CONSTRUCTOR",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceListUpdateEvent@F@DeviceListUpdateEvent#I#",
+          "mangled_name": "_ZN6Slic3r3GUI21DeviceListUpdateEventC1Ei",
+          "definition_extent": {
+            "start": {
+              "line": 164,
+              "column": 5
+            },
+            "end": {
+              "line": 164,
+              "column": 70
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 164,
+                "column": 68
+              },
+              "end": {
+                "line": 164,
+                "column": 70
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceListUpdateEvent::DeviceListUpdateEvent(wxEventType, UpdateType, const std::string &, int)",
+          "kind": "CONSTRUCTOR",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceListUpdateEvent@F@DeviceListUpdateEvent#I#$@N@Slic3r@N@GUI@S@DeviceListUpdateEvent@E@UpdateType#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#I#",
+          "mangled_name": "_ZN6Slic3r3GUI21DeviceListUpdateEventC1EiNS1_10UpdateTypeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEi",
+          "definition_extent": {
+            "start": {
+              "line": 165,
+              "column": 5
+            },
+            "end": {
+              "line": 166,
+              "column": 88
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 166,
+                "column": 86
+              },
+              "end": {
+                "line": 166,
+                "column": 88
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceListUpdateEvent::Clone()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceListUpdateEvent@F@Clone#1",
+          "mangled_name": "_ZNK6Slic3r3GUI21DeviceListUpdateEvent5CloneEv",
+          "definition_extent": {
+            "start": {
+              "line": 168,
+              "column": 5
+            },
+            "end": {
+              "line": 170,
+              "column": 6
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 168,
+                "column": 42
+              },
+              "end": {
+                "line": 170,
+                "column": 6
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceListUpdateEvent::SetDeviceId(const std::string &)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceListUpdateEvent@F@SetDeviceId#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#",
+          "mangled_name": "_ZN6Slic3r3GUI21DeviceListUpdateEvent11SetDeviceIdERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+          "definition_extent": {
+            "start": {
+              "line": 171,
+              "column": 5
+            },
+            "end": {
+              "line": 171,
+              "column": 70
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 171,
+                "column": 49
+              },
+              "end": {
+                "line": 171,
+                "column": 70
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceListUpdateEvent::GetDeviceId()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceListUpdateEvent@F@GetDeviceId#1",
+          "mangled_name": "_ZNK6Slic3r3GUI21DeviceListUpdateEvent11GetDeviceIdB5cxx11Ev",
+          "definition_extent": {
+            "start": {
+              "line": 172,
+              "column": 5
+            },
+            "end": {
+              "line": 172,
+              "column": 63
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 172,
+                "column": 44
+              },
+              "end": {
+                "line": 172,
+                "column": 63
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceListUpdateEvent::SetOperator(UpdateType)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceListUpdateEvent@F@SetOperator#$@N@Slic3r@N@GUI@S@DeviceListUpdateEvent@E@UpdateType#",
+          "mangled_name": "_ZN6Slic3r3GUI21DeviceListUpdateEvent11SetOperatorENS1_10UpdateTypeE",
+          "definition_extent": {
+            "start": {
+              "line": 173,
+              "column": 5
+            },
+            "end": {
+              "line": 173,
+              "column": 57
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 173,
+                "column": 37
+              },
+              "end": {
+                "line": 173,
+                "column": 57
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceListUpdateEvent::GetOperator()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceListUpdateEvent@F@GetOperator#1",
+          "mangled_name": "_ZNK6Slic3r3GUI21DeviceListUpdateEvent11GetOperatorEv",
+          "definition_extent": {
+            "start": {
+              "line": 174,
+              "column": 5
+            },
+            "end": {
+              "line": 174,
+              "column": 58
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 174,
+                "column": 36
+              },
+              "end": {
+                "line": 174,
+                "column": 58
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceListUpdateEvent::GetConnectionId()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceListUpdateEvent@F@GetConnectionId#1",
+          "mangled_name": "_ZNK6Slic3r3GUI21DeviceListUpdateEvent15GetConnectionIdEv",
+          "definition_extent": {
+            "start": {
+              "line": 175,
+              "column": 5
+            },
+            "end": {
+              "line": 175,
+              "column": 52
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 175,
+                "column": 33
+              },
+              "end": {
+                "line": 175,
+                "column": 52
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::DeviceListUpdateEvent::SetConnectionId(int)",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@DeviceListUpdateEvent@F@SetConnectionId#I#",
+          "mangled_name": "_ZN6Slic3r3GUI21DeviceListUpdateEvent15SetConnectionIdEi",
+          "definition_extent": {
+            "start": {
+              "line": 176,
+              "column": 5
+            },
+            "end": {
+              "line": 176,
+              "column": 62
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 176,
+                "column": 39
+              },
+              "end": {
+                "line": 176,
+                "column": 62
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::LocalDeviceNameChangeEvent::LocalDeviceNameChangeEvent(wxEventType, const std::string &, const std::string &)",
+          "kind": "CONSTRUCTOR",
+          "usr": "c:@N@Slic3r@N@GUI@S@LocalDeviceNameChangeEvent@F@LocalDeviceNameChangeEvent#I#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#S0_#",
+          "mangled_name": "_ZN6Slic3r3GUI26LocalDeviceNameChangeEventC1EiRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_",
+          "definition_extent": {
+            "start": {
+              "line": 191,
+              "column": 5
+            },
+            "end": {
+              "line": 192,
+              "column": 62
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 192,
+                "column": 60
+              },
+              "end": {
+                "line": 192,
+                "column": 62
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slic3r::GUI::LocalDeviceNameChangeEvent::Clone()",
+          "kind": "CXX_METHOD",
+          "usr": "c:@N@Slic3r@N@GUI@S@LocalDeviceNameChangeEvent@F@Clone#1",
+          "mangled_name": "_ZNK6Slic3r3GUI26LocalDeviceNameChangeEvent5CloneEv",
+          "definition_extent": {
+            "start": {
+              "line": 194,
+              "column": 5
+            },
+            "end": {
+              "line": 196,
+              "column": 6
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 194,
+                "column": 47
+              },
+              "end": {
+                "line": 196,
+                "column": 6
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

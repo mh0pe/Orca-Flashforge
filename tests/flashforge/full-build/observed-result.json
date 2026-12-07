@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "status": "halted_before_native_execution",
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "native_core_cases_executed": 0,
+  "native_coverage_claimed": false,
+  "whole_custom_scope_coverage_claimed": false,
+  "eligible_for_rebase": false,
+  "planned_full_core_cases": 40,
+  "fixture_path": "tests/flashforge/core/test_core.cpp",
+  "fixture_sha256": "9331110669780c04cd225af2ace388af80ad38079bce8d437d4249fac0c5590d",
+  "completed_main_core_objects": 136,
+  "expected_main_core_objects": 191,
+  "completed_cgal_objects": 5,
+  "main_archive_completed": false,
+  "inherited_executable_completed": false,
+  "failure_observation": "GCC reports Killed signal terminated program cc1plus. The root cause is unknown; resource pressure is suspected but no kernel OOM evidence establishes it.",
+  "active_compiler_processes_for_this_lane": false,
+  "latest_full_build_blocker": "src/libslic3r/Support/SupportSpotsGenerator.cpp",
+  "latest_fallback_blocker": "src/libslic3r/Thread.cpp",
+  "build_records": [
+    {
+      "phase": "build",
+      "status": "failed",
+      "exit_code": 2,
+      "seconds": 1388.939,
+      "child_maxrss_native_units": null,
+      "compiler_gc_parameters": null,
+      "retry_source": null,
+      "compiled_core_objects": 84,
+      "path": "build/full-coverage/probe-build-0003.json",
+      "sha256": "24265a08258db5decb5a5436b012c6e893e1644e5cc258174683a693312e8ae0",
+      "log": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/full-coverage/probe-build-0003.log",
+      "log_sha256": "751143193d471473811a6d71482ad3bb3230acdb0470ba695fae2d44af6e0ef9"
+    },
+    {
+      "phase": "build",
+      "status": "failed",
+      "exit_code": 2,
+      "seconds": 841.742,
+      "child_maxrss_native_units": null,
+      "compiler_gc_parameters": null,
+      "retry_source": null,
+      "compiled_core_objects": 121,
+      "path": "build/full-coverage/probe-build-0004.json",
+      "sha256": "3dd8578666aafee3c6eef3750ed915435686e36fd67af5e933d153cec024e0c5",
+      "log": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/full-coverage/probe-build-0004.log",
+      "log_sha256": "2573d09436daabcb7c50338a044b4bbef287cc054a4b842d323fb57627e74d71"
+    },
+    {
+      "phase": "build",
+      "status": "failed",
+      "exit_code": 2,
+      "seconds": 306.992,
+      "child_maxrss_native_units": 1793692,
+      "compiler_gc_parameters": null,
+      "retry_source": null,
+      "compiled_core_objects": 136,
+      "path": "build/full-coverage/probe-build-0005.json",
+      "sha256": "0ae5da2cb5014194f66ae8b69141d286830fa90bdf9c3600671c0cac6bcf569f",
+      "log": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/full-coverage/probe-build-0005.log",
+      "log_sha256": "81a25c96037c0b72fbee16f849db18f863d2f59b787b295a7ccd8283bdcc9929"
+    },
+    {
+      "phase": "compile-one",
+      "status": "passed",
+      "exit_code": 0,
+      "seconds": 108.213,
+      "child_maxrss_native_units": 2044440,
+      "compiler_gc_parameters": {
+        "ggc-min-expand": 2,
+        "ggc-min-heapsize": 8192
+      },
+      "retry_source": {
+        "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/libslic3r/PrintObject.cpp",
+        "sha256": "cf72d55c9dc0dda5217d9483c393ac1b7cf4520e575455ec54a46c2a4df15969"
+      },
+      "compiled_core_objects": 122,
+      "path": "build/full-coverage/probe-compile-one-0001.json",
+      "sha256": "8d648999559de34df2f261d416cc390527575cbfc8bd2c20a47e3a19b0755ec4",
+      "log": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/full-coverage/probe-compile-one-0001.log",
+      "log_sha256": "b992d9ad9d2125c7f75697c18934a248f28d842da8bc53defa3ae2953d03b624"
+    },
+    {
+      "phase": "compile-one",
+      "status": "failed",
+      "exit_code": 1,
+      "seconds": 17.351,
+      "child_maxrss_native_units": 1056048,
+      "compiler_gc_parameters": {
+        "ggc-min-expand": 2,
+        "ggc-min-heapsize": 8192
+      },
+      "retry_source": {
+        "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/libslic3r/Support/SupportSpotsGenerator.cpp",
+        "sha256": "99959206ac90ddb003dda6684ec3a25acf25eca9610153da8af983d3a0c1f2a4"
+      },
+      "compiled_core_objects": 136,
+      "path": "build/full-coverage/probe-compile-one-0002.json",
+      "sha256": "62548001327e898d5910fd64014c21f30e191ad2140a5fe4412a68d8b29c89c5",
+      "log": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/full-coverage/probe-compile-one-0002.log",
+      "log_sha256": "52c572647ff7c10a8f980c0aed3f2bfab43361478366b745e57c9701bd27e115"
+    },
+    {
+      "phase": "compile-one",
+      "status": "failed",
+      "exit_code": 1,
+      "seconds": 31.032,
+      "child_maxrss_native_units": 792136,
+      "compiler_gc_parameters": {
+        "ggc-min-expand": 0,
+        "ggc-min-heapsize": 4096
+      },
+      "retry_source": {
+        "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/libslic3r/Support/SupportSpotsGenerator.cpp",
+        "sha256": "99959206ac90ddb003dda6684ec3a25acf25eca9610153da8af983d3a0c1f2a4"
+      },
+      "compiled_core_objects": 136,
+      "path": "build/full-coverage/probe-compile-one-0003.json",
+      "sha256": "01055e5a23a9cb9829aacd3d5f8870e07191d76169514db88ad74db3fe6dcd19",
+      "log": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/full-coverage/probe-compile-one-0003.log",
+      "log_sha256": "1e7a896d5e3f67bee6fe1317b6d3939e692123317668174a37fa256082d36570"
+    },
+    {
+      "phase": "compile-one",
+      "status": "failed",
+      "exit_code": 1,
+      "seconds": 392.818,
+      "child_maxrss_native_units": 283556,
+      "compiler_gc_parameters": {
+        "ggc-min-expand": 0,
+        "ggc-min-heapsize": 4096
+      },
+      "retry_source": {
+        "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/libslic3r/Thread.cpp",
+        "sha256": "b068b1fbf17c795a5bb4df62e86c9fe411729df1af73adb9328f3b0078dc1bc4"
+      },
+      "compiled_core_objects": 136,
+      "path": "build/full-coverage/probe-compile-one-0004.json",
+      "sha256": "35ab60ad7ff3f0c7007d77baa29bcb96cc42fd8fac222bd62f0891367fe9c612",
+      "log": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/full-coverage/probe-compile-one-0004.log",
+      "log_sha256": "f27c965ce0d79ae8ef2a13e457a3168c209ed4067922ea21b5393b47b336517b"
+    }
+  ],
+  "dependency_header_installation": {
+    "path": "build/full-coverage/cgal-installed-headers.json",
+    "sha256": "3a9db00dd59cf01dec750586868bafdd358525943a64819ba40ba68f178c6167",
+    "headers": 3423,
+    "version": "5.4"
+  },
+  "proof_only_prerun": "build/core-contracts-prerun/RESULT.json",
+  "independent_model_only_prerun": "build/core-oracle-prerun-0002/RESULT.json",
+  "native_mutation_controls_executed": false,
+  "native_model_comparisons_executed": false,
+  "default_colab_component": "Full 40-case suite and seven-law runner; the bounded AppConfig draft is not selected by the default remote job."
+}

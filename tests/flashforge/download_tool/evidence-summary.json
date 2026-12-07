@@ -1,0 +1,787 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "eligible_for_rebase": false,
+  "complete_source_inventory": false,
+  "platform": "linux",
+  "coverage_exclusions": [],
+  "scope": "Whole original FFDownloadTool.cpp with real original thread pool and MultiComUtils support.",
+  "scope_notes": [
+    "Only the complete original target TU is instrumented. No production source rewriting, code extraction, shadow framework declarations or section removal is used.",
+    "Original ComThreadPool, WaitEvent and MultiComUtils are linked uninstrumented. Real wx pending events, Boost dependency objects, standard threads and filesystem writes execute.",
+    "Actual FlashNetworkIntfc and MultiComMgr objects use typed local SDK callbacks. No network service is contacted. Raw bytes and Unicode disk paths are asserted.",
+    "A main-thread allocation failure interrupts original lambda capture before posting. Worker allocations and wx internals are not fault-injected.",
+    "One cancellation test calls the provided SDK callback while its stack payload is kept alive by an explicit barrier. Queue/active flags are tested through original methods.",
+    "Task-ID rollover through signed overflow is not exercised or credited as defined behavior."
+  ],
+  "source_findings": [
+    {
+      "status": "source_inspection",
+      "finding": "m_baseTaskId is signed int; increment past INT_MAX is undefined before the later InvalidTaskId guard could reset it. The reset branch is not reachable through defined increments from constructor state."
+    },
+    {
+      "status": "characterized_original_behavior",
+      "finding": "Queued tasks have no abort-map entry until execution begins; abort returns false for a queued task."
+    },
+    {
+      "status": "characterized_original_behavior",
+      "finding": "wait(true) drops queued tasks without a completion event, while running tasks receive the abort callback flag."
+    },
+    {
+      "status": "characterized_original_behavior",
+      "finding": "A zero worker limit accepts queued work that cannot execute until it is discarded using wait(true)."
+    },
+    {
+      "status": "characterized_original_behavior",
+      "finding": "A failed lambda capture consumes a task ID but schedules no task; a subsequent request can still complete."
+    }
+  ],
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "checkout_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "production_source_modified": false,
+  "source_sha256": {
+    "src/slic3r/GUI/FlashForge/FFDownloadTool.cpp": "4f635809350e3cbbfc514a559a297f6f4a4a92ce61ce94ab3a197f8be650a69b",
+    "src/slic3r/GUI/FlashForge/FFDownloadTool.hpp": "fb2c7ffcd168a050047b8f4c2de0349afaa0234bf8b63a7844a040a48a3c3abe",
+    "src/slic3r/GUI/FlashForge/MultiComUtils.cpp": "7b9235905ba14dea7637a4b2c586ba5dafe8e0cf203473dd869061561c7e441e",
+    "src/slic3r/GUI/FlashForge/ComThreadPool.cpp": "ebd8edefcafba36b1254f4227b8a6c5cb37829112cea93406c5d792aec4c1a16",
+    "src/slic3r/GUI/FlashForge/WaitEvent.cpp": "b84e36a9a39305fdc8ec0068165cad6db3c3fe23d3f446cddceb06281a70b53d"
+  },
+  "test_sha256": {
+    "tests/flashforge/download_tool/run.py": "03bb410119babd29d45a270c9919a8fac4c8f0cd17d77af44adb841cee5fab8a",
+    "tests/flashforge/download_tool/test_download_tool.cpp": "54540ea8ceed355536af67c18aac7689d8917d2d4b6aa381ff7bb70dff8547e3",
+    "tests/flashforge/commands/allocation_fault.hpp": "8ef05914937f5c001e7584944c33469e11c119b3825dfc439e945e2a58388de2",
+    "tests/flashforge/commands/allocation_fault.cpp": "6e11a0149c1005b4b7e784fd0007c6e95b0e43a20d2656462d090f9def31edcb",
+    "tests/flashforge/multicom/run.py": "6b1bf75947d3b530ebfa786996b5b3e94873125ad9166a624913dcb2af143c41"
+  },
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "compilation_units": [
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/FFDownloadTool.cpp",
+      "instrumented": true,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/download-tool-final",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "--coverage",
+        "-fprofile-abs-path",
+        "-fprofile-update=atomic",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/FFDownloadTool.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/download-tool-final/FFDownloadTool.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/MultiComUtils.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/download-tool-final",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/MultiComUtils.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/download-tool-final/MultiComUtils.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/ComThreadPool.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/download-tool-final",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/ComThreadPool.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/download-tool-final/ComThreadPool.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/WaitEvent.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/download-tool-final",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge/WaitEvent.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/download-tool-final/WaitEvent.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/download_tool/test_download_tool.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/download-tool-final",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/download_tool/test_download_tool.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/download-tool-final/test_download_tool.o"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands/allocation_fault.cpp",
+      "instrumented": false,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O0",
+        "-g",
+        "-pthread",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/download-tool-final",
+        "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+        "-D__WXGTK__",
+        "-include",
+        "wx/string.h",
+        "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+        "-c",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands/allocation_fault.cpp",
+        "-o",
+        "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/download-tool-final/allocation_fault.o"
+      ]
+    }
+  ],
+  "link_command": [
+    "g++",
+    "-std=c++17",
+    "-O0",
+    "-g",
+    "-pthread",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src/slic3r/GUI/FlashForge",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/src",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/build/download-tool-final",
+    "-I/workspace/scratch/2643395b34b0/Orca-Flashforge/tests/flashforge/commands",
+    "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include/wx-3.2",
+    "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu/wx/include/gtk3-unicode-3.2",
+    "-D__WXGTK__",
+    "-include",
+    "wx/string.h",
+    "-I/workspace/scratch/2643395b34b0/apt-local/root/usr/include",
+    "--coverage",
+    "-fprofile-abs-path",
+    "-fprofile-update=atomic",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/download-tool-final/FFDownloadTool.o",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/download-tool-final/MultiComUtils.o",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/download-tool-final/ComThreadPool.o",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/download-tool-final/WaitEvent.o",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/download-tool-final/test_download_tool.o",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/download-tool-final/allocation_fault.o",
+    "-lwx_baseu-3.2",
+    "-lwx_gtk3u_core-3.2",
+    "-L/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu",
+    "-Wl,-rpath,/workspace/scratch/2643395b34b0/apt-local/root/usr/lib/x86_64-linux-gnu",
+    "-lboost_thread",
+    "-lboost_chrono",
+    "-o",
+    "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/download-tool-final/test_download_tool"
+  ],
+  "cases_passed": 13,
+  "assertions_passed": 230,
+  "coverage": {
+    "lines": 76,
+    "covered_lines": 75,
+    "uncovered_lines": [
+      76
+    ],
+    "branches": 84,
+    "covered_branches": 42,
+    "uncovered_throw_branches": 29,
+    "functions": 13,
+    "covered_functions": 13,
+    "function_records": [
+      {
+        "name": "_ZN6Slic3r3GUI14FFDownloadToolC2Emi",
+        "demangled_name": "Slic3r::GUI::FFDownloadTool::FFDownloadTool(unsigned long, int)",
+        "start_line": 8,
+        "start_column": 1,
+        "end_line": 12,
+        "end_column": 1,
+        "blocks": 10,
+        "blocks_executed": 7,
+        "execution_count": 13
+      },
+      {
+        "name": "_ZN6Slic3r3GUI14FFDownloadToolD0Ev",
+        "demangled_name": "Slic3r::GUI::FFDownloadTool::~FFDownloadTool()",
+        "start_line": 14,
+        "start_column": 1,
+        "end_line": 17,
+        "end_column": 1,
+        "blocks": 3,
+        "blocks_executed": 3,
+        "execution_count": 1
+      },
+      {
+        "name": "_ZN6Slic3r3GUI14FFDownloadToolD2Ev",
+        "demangled_name": "Slic3r::GUI::FFDownloadTool::~FFDownloadTool()",
+        "start_line": 14,
+        "start_column": 1,
+        "end_line": 17,
+        "end_column": 1,
+        "blocks": 5,
+        "blocks_executed": 5,
+        "execution_count": 13
+      },
+      {
+        "name": "_ZN6Slic3r3GUI14FFDownloadTool11downloadMemERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEii",
+        "demangled_name": "Slic3r::GUI::FFDownloadTool::downloadMem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, int)",
+        "start_line": 19,
+        "start_column": 5,
+        "end_line": 38,
+        "end_column": 1,
+        "blocks": 17,
+        "blocks_executed": 10,
+        "execution_count": 33
+      },
+      {
+        "name": "_ZZN6Slic3r3GUI14FFDownloadTool11downloadMemERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiiENKUlvE_clEv",
+        "demangled_name": "Slic3r::GUI::FFDownloadTool::downloadMem(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, int)::{lambda()#1}::operator()() const",
+        "start_line": 22,
+        "start_column": 23,
+        "end_line": 36,
+        "end_column": 5,
+        "blocks": 21,
+        "blocks_executed": 15,
+        "execution_count": 30
+      },
+      {
+        "name": "_ZN6Slic3r3GUI14FFDownloadTool12downloadDiskERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERK8wxStringii",
+        "demangled_name": "Slic3r::GUI::FFDownloadTool::downloadDisk(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, wxString const&, int, int)",
+        "start_line": 40,
+        "start_column": 5,
+        "end_line": 58,
+        "end_column": 1,
+        "blocks": 21,
+        "blocks_executed": 11,
+        "execution_count": 3
+      },
+      {
+        "name": "_ZZN6Slic3r3GUI14FFDownloadTool12downloadDiskERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERK8wxStringiiENKUlvE_clEv",
+        "demangled_name": "Slic3r::GUI::FFDownloadTool::downloadDisk(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, wxString const&, int, int)::{lambda()#1}::operator()() const",
+        "start_line": 44,
+        "start_column": 23,
+        "end_line": 56,
+        "end_column": 5,
+        "blocks": 15,
+        "blocks_executed": 11,
+        "execution_count": 2
+      },
+      {
+        "name": "_ZN6Slic3r3GUI14FFDownloadTool5abortEi",
+        "demangled_name": "Slic3r::GUI::FFDownloadTool::abort(int)",
+        "start_line": 60,
+        "start_column": 6,
+        "end_line": 69,
+        "end_column": 1,
+        "blocks": 14,
+        "blocks_executed": 12,
+        "execution_count": 33
+      },
+      {
+        "name": "_ZN6Slic3r3GUI14FFDownloadTool9newTaskIdEv",
+        "demangled_name": "Slic3r::GUI::FFDownloadTool::newTaskId()",
+        "start_line": 71,
+        "start_column": 5,
+        "end_line": 79,
+        "end_column": 1,
+        "blocks": 7,
+        "blocks_executed": 6,
+        "execution_count": 36
+      },
+      {
+        "name": "_ZN6Slic3r3GUI14FFDownloadTool15insertAbortFlagEi",
+        "demangled_name": "Slic3r::GUI::FFDownloadTool::insertAbortFlag(int)",
+        "start_line": 81,
+        "start_column": 6,
+        "end_line": 85,
+        "end_column": 1,
+        "blocks": 8,
+        "blocks_executed": 5,
+        "execution_count": 32
+      },
+      {
+        "name": "_ZN6Slic3r3GUI14FFDownloadTool15removeAbortFlagEi",
+        "demangled_name": "Slic3r::GUI::FFDownloadTool::removeAbortFlag(int)",
+        "start_line": 87,
+        "start_column": 6,
+        "end_line": 91,
+        "end_column": 1,
+        "blocks": 7,
+        "blocks_executed": 5,
+        "execution_count": 32
+      },
+      {
+        "name": "_ZN6Slic3r3GUI14FFDownloadTool4waitEb",
+        "demangled_name": "Slic3r::GUI::FFDownloadTool::wait(bool)",
+        "start_line": 93,
+        "start_column": 6,
+        "end_line": 103,
+        "end_column": 1,
+        "blocks": 14,
+        "blocks_executed": 14,
+        "execution_count": 28
+      },
+      {
+        "name": "_ZN6Slic3r3GUI14FFDownloadTool8callbackExxPv",
+        "demangled_name": "Slic3r::GUI::FFDownloadTool::callback(long long, long long, void*)",
+        "start_line": 105,
+        "start_column": 5,
+        "end_line": 110,
+        "end_column": 1,
+        "blocks": 9,
+        "blocks_executed": 7,
+        "execution_count": 34
+      }
+    ],
+    "uncovered_branch_records": [
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 6,
+        "destination_block_id": 8,
+        "line": 10
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 4,
+        "destination_block_id": 12,
+        "line": 22
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 5,
+        "destination_block_id": 10,
+        "line": 22
+      },
+      {
+        "count": 0,
+        "throw": false,
+        "fallthrough": true,
+        "source_block_id": 14,
+        "destination_block_id": 15,
+        "line": 22
+      },
+      {
+        "count": 0,
+        "throw": false,
+        "fallthrough": false,
+        "source_block_id": 14,
+        "destination_block_id": 16,
+        "line": 22
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 2,
+        "destination_block_id": 22,
+        "line": 23
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 4,
+        "destination_block_id": 20,
+        "line": 27
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 5,
+        "destination_block_id": 20,
+        "line": 28
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 6,
+        "destination_block_id": 20,
+        "line": 30
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 7,
+        "destination_block_id": 17,
+        "line": 30
+      },
+      {
+        "count": 0,
+        "throw": false,
+        "fallthrough": true,
+        "source_block_id": 8,
+        "destination_block_id": 9,
+        "line": 30
+      },
+      {
+        "count": 0,
+        "throw": false,
+        "fallthrough": true,
+        "source_block_id": 17,
+        "destination_block_id": 18,
+        "line": 30
+      },
+      {
+        "count": 0,
+        "throw": false,
+        "fallthrough": false,
+        "source_block_id": 17,
+        "destination_block_id": 19,
+        "line": 30
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 14,
+        "destination_block_id": 20,
+        "line": 35
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 4,
+        "destination_block_id": 18,
+        "line": 44
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 5,
+        "destination_block_id": 13,
+        "line": 44
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 6,
+        "destination_block_id": 11,
+        "line": 44
+      },
+      {
+        "count": 0,
+        "throw": false,
+        "fallthrough": true,
+        "source_block_id": 15,
+        "destination_block_id": 16,
+        "line": 44
+      },
+      {
+        "count": 0,
+        "throw": false,
+        "fallthrough": false,
+        "source_block_id": 15,
+        "destination_block_id": 17,
+        "line": 44
+      },
+      {
+        "count": 0,
+        "throw": false,
+        "fallthrough": true,
+        "source_block_id": 18,
+        "destination_block_id": 19,
+        "line": 44
+      },
+      {
+        "count": 0,
+        "throw": false,
+        "fallthrough": false,
+        "source_block_id": 18,
+        "destination_block_id": 20,
+        "line": 44
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 2,
+        "destination_block_id": 16,
+        "line": 45
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 3,
+        "destination_block_id": 16,
+        "line": 48
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 4,
+        "destination_block_id": 16,
+        "line": 49
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 5,
+        "destination_block_id": 16,
+        "line": 51
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 6,
+        "destination_block_id": 13,
+        "line": 51
+      },
+      {
+        "count": 0,
+        "throw": false,
+        "fallthrough": true,
+        "source_block_id": 7,
+        "destination_block_id": 8,
+        "line": 51
+      },
+      {
+        "count": 0,
+        "throw": false,
+        "fallthrough": true,
+        "source_block_id": 13,
+        "destination_block_id": 14,
+        "line": 51
+      },
+      {
+        "count": 0,
+        "throw": false,
+        "fallthrough": false,
+        "source_block_id": 13,
+        "destination_block_id": 15,
+        "line": 51
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 11,
+        "destination_block_id": 16,
+        "line": 55
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 2,
+        "destination_block_id": 15,
+        "line": 62
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 3,
+        "destination_block_id": 13,
+        "line": 63
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 2,
+        "destination_block_id": 8,
+        "line": 73
+      },
+      {
+        "count": 0,
+        "throw": false,
+        "fallthrough": true,
+        "source_block_id": 3,
+        "destination_block_id": 4,
+        "line": 75
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 2,
+        "destination_block_id": 9,
+        "line": 83
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 3,
+        "destination_block_id": 6,
+        "line": 84
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 2,
+        "destination_block_id": 8,
+        "line": 89
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 3,
+        "destination_block_id": 6,
+        "line": 90
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 3,
+        "destination_block_id": 15,
+        "line": 96
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 4,
+        "destination_block_id": 15,
+        "line": 97
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 2,
+        "destination_block_id": 10,
+        "line": 108
+      },
+      {
+        "count": 0,
+        "throw": true,
+        "fallthrough": false,
+        "source_block_id": 3,
+        "destination_block_id": 8,
+        "line": 109
+      }
+    ],
+    "branch_exclusions": []
+  },
+  "artifact_sha256": {
+    "FFDownloadTool.gcda": "3289e968c15dde8ef62e162d7f5e54b16162f71967f705ea719430ae3645949a",
+    "FFDownloadTool.gcov.json.gz": "d24c52fad6ceae6fd2b743964a60a7e942ab10f79fd86ad0fcc4aa730a833e38",
+    "FFDownloadTool.gcno": "c74f664fbe7f1ffe10a9b561af9707b7e958fbe3f7f8474080653a87f73d4b86",
+    "test_download_tool": "413bc8e1eeb152cb53414ba98cd5994fafa6dd23aef923a8247678e006e41482",
+    "run.log": "386192ab751a35c4ba67442117c0138128760d29dfeaf0e6c9c7ab043360ed06"
+  },
+  "mutation_controls": [
+    {
+      "name": "memory_success_reversed",
+      "status": "rejected_by_assertion",
+      "reason": "FAIL download_tool: 91: events.succeeded[id]==(variant!=2)",
+      "instrumented": false,
+      "source_sha256": "22e3ce63500e364ad51179adcd5d6bed10668c0a977ba0c2162f78a6aa3c6789",
+      "run_log_sha256": "2b8bbe974ff5f5c6106a898a301d55162fc39a3fa5ab1f9a009aea0cc7a2b658"
+    },
+    {
+      "name": "memory_event_wrong_task",
+      "status": "rejected_by_assertion",
+      "reason": "FAIL download_tool: 91: events.succeeded[id]==(variant!=2)",
+      "instrumented": false,
+      "source_sha256": "8264b6982896a1ab0214e2a5a19ccfce808ee3a7118ef7e81cf42e2b3f31fbba",
+      "run_log_sha256": "e76bc0612bacc2b58c994afa258809e616b30553658339ac08df6f9dcd8f66f5"
+    },
+    {
+      "name": "callback_abort_inverted",
+      "status": "rejected_by_assertion",
+      "reason": "FAIL download_tool: 91: events.succeeded[id]==(variant!=2)",
+      "instrumented": false,
+      "source_sha256": "1f89a0d244fbbcee27072553d1e4a1d2a7cb5205c2d3ddf8ad053af2fe884d82",
+      "run_log_sha256": "813d6bc8cb121b50f53b0e4f186381d4d6acffeb27fecc501187ec1e42502da5"
+    },
+    {
+      "name": "completed_abort_flag_retained",
+      "status": "rejected_by_assertion",
+      "reason": "FAIL download_tool: 96: !tool.abort(id)",
+      "instrumented": false,
+      "source_sha256": "9e1f933382e08f7235d6e2a96c73d4d41186942c42ee84b8db4ce2ff4bc96e56",
+      "run_log_sha256": "366d65d0f971b0349e18927a96d3c0fda0ff13dd41e94ab97d77fb2c1f237e0d"
+    }
+  ],
+  "evidence_sha256": "7e0575f3578ab5e14b9c046fcf16a4a63446cb9f751f1d6027abdca688087f3f",
+  "evidence_location": "build/download-tool-final/results.json"
+}

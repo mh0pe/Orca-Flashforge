@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "exact_retained_cmake_generated_build_input",
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "native_coverage_credit": false,
+  "retained_header": {
+    "path": "tests/flashforge/ffutils/inputs/libslic3r_version.h",
+    "sha256": "45bcb9fba6aa95bc764bddea6738ba05cd5823b11e8f88401a15b7b88baa276b",
+    "bytes": 595
+  },
+  "origin_archive_reference": {
+    "reference_only_historical_provenance": true,
+    "archive_filename": "Orca-Flashforge-Core-Recovery-001-evidence.zip",
+    "archive_sha256": "223e7b11030a3e40bfbacb9c421ae29cec35d7aa727157bf8055a0ad5b37ad6f",
+    "archive_bytes": 343943572,
+    "manifest_sha256": "a467f77d3adf5aeb30408be880fce95340c3f86aa446325c9cc2967e92d48a86",
+    "member_name": "Orca-Flashforge/build/colab-full-core/src/libslic3r/libslic3r_version.h",
+    "member_sha256": "45bcb9fba6aa95bc764bddea6738ba05cd5823b11e8f88401a15b7b88baa276b",
+    "member_bytes": 595,
+    "library_file_id": "libfile_fde3_f-917c1a51965481918166969833ae73a5_c44702440d7481919f3597ef8fe106b6",
+    "library_version": 0
+  },
+  "template_source_reference": {
+    "repository_relative_name": "src/libslic3r/libslic3r_version.h.in",
+    "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+    "digest": "da3a8091710601f3a5a5cc0edca0c8a801fee072b26ad05d7d6e34ec8826194f"
+  },
+  "generation": {
+    "new_generation_performed": false,
+    "new_macro_definitions_invented": false,
+    "header_was_copied_byte_for_byte": true,
+    "ORCA_CHECK_GCODE_PLACEHOLDERS": 0
+  },
+  "provenance_scope": "Header existed in the genuine prior core CMake build, was retained in its saved complete failure001 export, and exactly matches its evidence manifest and previously extracted metadata. The failed test result earns no coverage credit.",
+  "historical_reference_semantics": "Origin archive, manifest, member and template descriptors identify historical provenance. They are not claims that those archives or former build paths exist in the new job. The retained_header path is the actual new hash-bound input."
+}

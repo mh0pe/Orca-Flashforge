@@ -1,0 +1,7 @@
+name = "flashforge-device-filter-contracts"
+version = "0.1.0"
+defaultTargets = ["DeviceFilterContracts"]
+
+[[lean_lib]]
+name = "DeviceFilterContracts"
+roots = ["DeviceFilterContracts"]

@@ -1,0 +1,569 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "ordinary-string",
+      "value": "ordinary",
+      "cid_token": "cid=\"ordinary\"",
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "ordinary-string-query",
+      "use_headers": false
+    },
+    {
+      "name": "ordinary-string",
+      "value": "ordinary",
+      "cid_token": "cid=\"ordinary\"",
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "ordinary-string-headers",
+      "use_headers": true
+    },
+    {
+      "name": "empty-string",
+      "value": "empty",
+      "cid_token": null,
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "empty-string-query",
+      "use_headers": false
+    },
+    {
+      "name": "empty-string",
+      "value": "empty",
+      "cid_token": null,
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "empty-string-headers",
+      "use_headers": true
+    },
+    {
+      "name": "null",
+      "value": "null",
+      "cid_token": null,
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "null-query",
+      "use_headers": false
+    },
+    {
+      "name": "null",
+      "value": "null",
+      "cid_token": null,
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "null-headers",
+      "use_headers": true
+    },
+    {
+      "name": "false",
+      "value": "false",
+      "cid_token": null,
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "false-query",
+      "use_headers": false
+    },
+    {
+      "name": "false",
+      "value": "false",
+      "cid_token": null,
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "false-headers",
+      "use_headers": true
+    },
+    {
+      "name": "true",
+      "value": "true",
+      "cid_token": "cid",
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "true-query",
+      "use_headers": false
+    },
+    {
+      "name": "true",
+      "value": "true",
+      "cid_token": "cid",
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "true-headers",
+      "use_headers": true
+    },
+    {
+      "name": "integer",
+      "value": "integer",
+      "cid_token": "cid=42",
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "integer-query",
+      "use_headers": false
+    },
+    {
+      "name": "integer",
+      "value": "integer",
+      "cid_token": "cid=42",
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "integer-headers",
+      "use_headers": true
+    },
+    {
+      "name": "fraction",
+      "value": "fraction",
+      "cid_token": "cid=1.25",
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "fraction-query",
+      "use_headers": false
+    },
+    {
+      "name": "fraction",
+      "value": "fraction",
+      "cid_token": "cid=1.25",
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "fraction-headers",
+      "use_headers": true
+    },
+    {
+      "name": "valid-token",
+      "value": "valid_symbol",
+      "cid_token": "cid=dash-token",
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "valid-token-query",
+      "use_headers": false
+    },
+    {
+      "name": "valid-token",
+      "value": "valid_symbol",
+      "cid_token": "cid=dash-token",
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "valid-token-headers",
+      "use_headers": true
+    },
+    {
+      "name": "date",
+      "value": "date",
+      "cid_token": "cid=@1",
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "date-query",
+      "use_headers": false
+    },
+    {
+      "name": "date",
+      "value": "date",
+      "cid_token": "cid=@1",
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "date-headers",
+      "use_headers": true
+    },
+    {
+      "name": "ascii-bytes",
+      "value": "bytes_ascii",
+      "cid_token": "cid=:QUJD:",
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "ascii-bytes-query",
+      "use_headers": false
+    },
+    {
+      "name": "ascii-bytes",
+      "value": "bytes_ascii",
+      "cid_token": "cid=:QUJD:",
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "ascii-bytes-headers",
+      "use_headers": true
+    },
+    {
+      "name": "empty-bytes",
+      "value": "bytes_empty",
+      "cid_token": "cid=::",
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "empty-bytes-query",
+      "use_headers": false
+    },
+    {
+      "name": "empty-bytes",
+      "value": "bytes_empty",
+      "cid_token": "cid=::",
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "empty-bytes-headers",
+      "use_headers": true
+    },
+    {
+      "name": "binary-bytes",
+      "value": "bytes_binary",
+      "cid_token": "cid=:AP8=:",
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "binary-bytes-query",
+      "use_headers": false
+    },
+    {
+      "name": "binary-bytes",
+      "value": "bytes_binary",
+      "cid_token": "cid=:AP8=:",
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "binary-bytes-headers",
+      "use_headers": true
+    },
+    {
+      "name": "control-string",
+      "value": "control_string",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "String",
+      "defect": "throws",
+      "id": "control-string-query",
+      "use_headers": false
+    },
+    {
+      "name": "control-string",
+      "value": "control_string",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "String",
+      "defect": "throws",
+      "id": "control-string-headers",
+      "use_headers": true
+    },
+    {
+      "name": "array",
+      "value": "array",
+      "cid_token": "cid=(1)",
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "array-query",
+      "use_headers": false
+    },
+    {
+      "name": "array",
+      "value": "array",
+      "cid_token": "cid=(1)",
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "id": "array-headers",
+      "use_headers": true
+    },
+    {
+      "name": "map",
+      "value": "map",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "Bare Item",
+      "defect": "throws",
+      "id": "map-query",
+      "use_headers": false
+    },
+    {
+      "name": "map",
+      "value": "map",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "Bare Item",
+      "defect": "throws",
+      "id": "map-headers",
+      "use_headers": true
+    },
+    {
+      "name": "set",
+      "value": "set",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "Bare Item",
+      "defect": "throws",
+      "id": "set-query",
+      "use_headers": false
+    },
+    {
+      "name": "set",
+      "value": "set",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "Bare Item",
+      "defect": "throws",
+      "id": "set-headers",
+      "use_headers": true
+    },
+    {
+      "name": "object",
+      "value": "object",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "Bare Item",
+      "defect": "throws",
+      "id": "object-query",
+      "use_headers": false
+    },
+    {
+      "name": "object",
+      "value": "object",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "Bare Item",
+      "defect": "throws",
+      "id": "object-headers",
+      "use_headers": true
+    },
+    {
+      "name": "bigint",
+      "value": "bigint",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "Bare Item",
+      "defect": "throws",
+      "id": "bigint-query",
+      "use_headers": false
+    },
+    {
+      "name": "bigint",
+      "value": "bigint",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "Bare Item",
+      "defect": "throws",
+      "id": "bigint-headers",
+      "use_headers": true
+    },
+    {
+      "name": "invalid-token",
+      "value": "invalid_symbol",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "Token",
+      "defect": "throws",
+      "id": "invalid-token-query",
+      "use_headers": false
+    },
+    {
+      "name": "invalid-token",
+      "value": "invalid_symbol",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "Token",
+      "defect": "throws",
+      "id": "invalid-token-headers",
+      "use_headers": true
+    },
+    {
+      "name": "large-integer",
+      "value": "large_integer",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "Integer",
+      "defect": "throws",
+      "id": "large-integer-query",
+      "use_headers": false
+    },
+    {
+      "name": "large-integer",
+      "value": "large_integer",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "Integer",
+      "defect": "throws",
+      "id": "large-integer-headers",
+      "use_headers": true
+    },
+    {
+      "name": "large-decimal",
+      "value": "large_decimal",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "Decimal",
+      "defect": "throws",
+      "id": "large-decimal-query",
+      "use_headers": false
+    },
+    {
+      "name": "large-decimal",
+      "value": "large_decimal",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "Decimal",
+      "defect": "throws",
+      "id": "large-decimal-headers",
+      "use_headers": true
+    },
+    {
+      "name": "typed-array-proxy",
+      "value": "typed_proxy",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "Byte Sequence",
+      "defect": "throws",
+      "id": "typed-array-proxy-query",
+      "use_headers": false
+    },
+    {
+      "name": "typed-array-proxy",
+      "value": "typed_proxy",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "Byte Sequence",
+      "defect": "throws",
+      "id": "typed-array-proxy-headers",
+      "use_headers": true
+    },
+    {
+      "name": "typed-array-prototype",
+      "value": "typed_prototype",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "Byte Sequence",
+      "defect": "throws",
+      "id": "typed-array-prototype-query",
+      "use_headers": false
+    },
+    {
+      "name": "typed-array-prototype",
+      "value": "typed_prototype",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "Byte Sequence",
+      "defect": "throws",
+      "id": "typed-array-prototype-headers",
+      "use_headers": true
+    },
+    {
+      "name": "callable-invalid-cid",
+      "value": "function",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "Bare Item",
+      "defect": "getters_corrupted",
+      "id": "callable-invalid-cid-query",
+      "use_headers": false
+    },
+    {
+      "name": "callable-invalid-cid",
+      "value": "function",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "Bare Item",
+      "defect": "getters_corrupted",
+      "id": "callable-invalid-cid-headers",
+      "use_headers": true
+    },
+    {
+      "name": "cyclic-object",
+      "value": "cyclic",
+      "cid_token": null,
+      "error_name": "TypeError",
+      "error_contains": "circular",
+      "defect": "throws",
+      "id": "cyclic-object-query",
+      "use_headers": false
+    },
+    {
+      "name": "cyclic-object",
+      "value": "cyclic",
+      "cid_token": null,
+      "error_name": "TypeError",
+      "error_contains": "circular",
+      "defect": "throws",
+      "id": "cyclic-object-headers",
+      "use_headers": true
+    },
+    {
+      "name": "btoa-boundary-failure",
+      "value": "bytes_ascii",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "btoa boundary failure",
+      "defect": "none",
+      "btoa_failure": true,
+      "id": "btoa-boundary-failure-query",
+      "use_headers": false
+    },
+    {
+      "name": "btoa-boundary-failure",
+      "value": "bytes_ascii",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "btoa boundary failure",
+      "defect": "none",
+      "btoa_failure": true,
+      "id": "btoa-boundary-failure-headers",
+      "use_headers": true
+    },
+    {
+      "name": "filtered-invalid-cid",
+      "value": "control_string",
+      "cid_token": null,
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "filter_cid": true,
+      "id": "filtered-invalid-cid-query",
+      "use_headers": false
+    },
+    {
+      "name": "filtered-invalid-cid",
+      "value": "control_string",
+      "cid_token": null,
+      "error_name": null,
+      "error_contains": null,
+      "defect": "none",
+      "filter_cid": true,
+      "id": "filtered-invalid-cid-headers",
+      "use_headers": true
+    },
+    {
+      "name": "nested-array",
+      "value": "nested_array",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "Bare Item",
+      "defect": "throws",
+      "id": "nested-array-query",
+      "use_headers": false
+    },
+    {
+      "name": "nested-array",
+      "value": "nested_array",
+      "cid_token": null,
+      "error_name": "Error",
+      "error_contains": "Bare Item",
+      "defect": "throws",
+      "id": "nested-array-headers",
+      "use_headers": true
+    }
+  ]
+}

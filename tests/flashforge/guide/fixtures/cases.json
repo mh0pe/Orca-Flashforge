@@ -1,0 +1,2374 @@
+{
+  "schema_version": 1,
+  "oracle_basis": "Explicit table from independent static review of actual full guide entrypoints, OnExit/OnExitFilter and HTML. Expected selections, counts and payloads are hand-specified; no original program execution generates expected values.",
+  "pages": {
+    "21": {
+      "entrypoint": "GotoFilamentPage",
+      "continuation": "navigation"
+    },
+    "24": {
+      "entrypoint": "ConfirmSelect",
+      "continuation": "user_guide_finish"
+    }
+  },
+  "cases": [
+    {
+      "id": "empty-profile",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "zero-selection-delta",
+      "profile": {
+        "model": []
+      },
+      "setup": [],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [],
+          "cached_selected": [],
+          "fork": {
+            "count": 0,
+            "save_data": null,
+            "notice_visible": true
+          },
+          "restored_entry": {
+            "count": 0,
+            "save_data": {},
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true
+    },
+    {
+      "id": "unselected-profile",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "zero-selection-delta",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [],
+          "cached_selected": [],
+          "fork": {
+            "count": 0,
+            "save_data": null,
+            "notice_visible": true
+          },
+          "restored_entry": {
+            "count": 0,
+            "save_data": {},
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true
+    },
+    {
+      "id": "preselected-single",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "ordinary",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "0.4",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "cached_selected": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "fork": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          },
+          "restored_entry": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true
+    },
+    {
+      "id": "selected-single",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "ordinary",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "op": "check",
+          "vendor": "FlashForge",
+          "model": "Alpha",
+          "nozzle": "0.4",
+          "checked": true
+        }
+      ],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "cached_selected": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "fork": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          },
+          "restored_entry": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true
+    },
+    {
+      "id": "multiple-nozzles",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "ordinary",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "op": "check",
+          "vendor": "FlashForge",
+          "model": "Alpha",
+          "nozzle": "0.4",
+          "checked": true
+        },
+        {
+          "op": "check",
+          "vendor": "FlashForge",
+          "model": "Alpha",
+          "nozzle": "0.6",
+          "checked": true
+        }
+      ],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ],
+            [
+              "FlashForge",
+              "Alpha",
+              "0.6"
+            ]
+          ],
+          "cached_selected": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ],
+            [
+              "FlashForge",
+              "Alpha",
+              "0.6"
+            ]
+          ],
+          "fork": {
+            "count": 2,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4;0.6",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          },
+          "restored_entry": {
+            "count": 2,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4;0.6",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true
+    },
+    {
+      "id": "multiple-vendors",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "ordinary",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "op": "check",
+          "vendor": "FlashForge",
+          "model": "Alpha",
+          "nozzle": "0.4",
+          "checked": true
+        },
+        {
+          "op": "check",
+          "vendor": "FlashForge",
+          "model": "Alpha",
+          "nozzle": "0.6",
+          "checked": true
+        },
+        {
+          "op": "check",
+          "vendor": "Other",
+          "model": "Beta",
+          "nozzle": "0.4",
+          "checked": true
+        }
+      ],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ],
+            [
+              "FlashForge",
+              "Alpha",
+              "0.6"
+            ],
+            [
+              "Other",
+              "Beta",
+              "0.4"
+            ]
+          ],
+          "cached_selected": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ],
+            [
+              "FlashForge",
+              "Alpha",
+              "0.6"
+            ],
+            [
+              "Other",
+              "Beta",
+              "0.4"
+            ]
+          ],
+          "fork": {
+            "count": 3,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4;0.6",
+                "vendor": "FlashForge"
+              },
+              "Beta": {
+                "model": "Beta",
+                "nozzle_diameter": "0.4",
+                "vendor": "Other"
+              }
+            },
+            "notice_visible": false
+          },
+          "restored_entry": {
+            "count": 3,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4;0.6",
+                "vendor": "FlashForge"
+              },
+              "Beta": {
+                "model": "Beta",
+                "nozzle_diameter": "0.4",
+                "vendor": "Other"
+              }
+            },
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true
+    },
+    {
+      "id": "select-vendor-all",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "ordinary",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "op": "all",
+          "vendor": "FlashForge"
+        }
+      ],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ],
+            [
+              "FlashForge",
+              "Alpha",
+              "0.6"
+            ]
+          ],
+          "cached_selected": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ],
+            [
+              "FlashForge",
+              "Alpha",
+              "0.6"
+            ]
+          ],
+          "fork": {
+            "count": 2,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4;0.6",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          },
+          "restored_entry": {
+            "count": 2,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4;0.6",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true
+    },
+    {
+      "id": "select-vendor-none",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "zero-selection-delta",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "op": "all",
+          "vendor": "FlashForge"
+        },
+        {
+          "op": "none",
+          "vendor": "FlashForge"
+        }
+      ],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [],
+          "cached_selected": [],
+          "fork": {
+            "count": 0,
+            "save_data": null,
+            "notice_visible": true
+          },
+          "restored_entry": {
+            "count": 0,
+            "save_data": {},
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true
+    },
+    {
+      "id": "missing-vendor-selection",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "zero-selection-delta",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "op": "all",
+          "vendor": "DoesNotExist"
+        }
+      ],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [],
+          "cached_selected": [],
+          "fork": {
+            "count": 0,
+            "save_data": null,
+            "notice_visible": true
+          },
+          "restored_entry": {
+            "count": 0,
+            "save_data": {},
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true
+    },
+    {
+      "id": "toggle-selection-off",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "zero-selection-delta",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "op": "check",
+          "vendor": "FlashForge",
+          "model": "Alpha",
+          "nozzle": "0.4",
+          "checked": true
+        },
+        {
+          "op": "check",
+          "vendor": "FlashForge",
+          "model": "Alpha",
+          "nozzle": "0.4",
+          "checked": false
+        }
+      ],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [],
+          "cached_selected": [],
+          "fork": {
+            "count": 0,
+            "save_data": null,
+            "notice_visible": true
+          },
+          "restored_entry": {
+            "count": 0,
+            "save_data": {},
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true
+    },
+    {
+      "id": "hidden-selected-printer",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "filtered-selection-delta",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "op": "check",
+          "vendor": "FlashForge",
+          "model": "Alpha",
+          "nozzle": "0.4",
+          "checked": true
+        },
+        {
+          "op": "filter",
+          "keyword": "Beta"
+        }
+      ],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [],
+          "cached_selected": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "fork": {
+            "count": 0,
+            "save_data": null,
+            "notice_visible": true
+          },
+          "restored_entry": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true
+    },
+    {
+      "id": "hidden-and-visible-selected",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "filtered-selection-delta",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "op": "check",
+          "vendor": "FlashForge",
+          "model": "Alpha",
+          "nozzle": "0.4",
+          "checked": true
+        },
+        {
+          "op": "check",
+          "vendor": "Other",
+          "model": "Beta",
+          "nozzle": "0.4",
+          "checked": true
+        },
+        {
+          "op": "filter",
+          "keyword": "Beta"
+        }
+      ],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [
+            [
+              "Other",
+              "Beta",
+              "0.4"
+            ]
+          ],
+          "cached_selected": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ],
+            [
+              "Other",
+              "Beta",
+              "0.4"
+            ]
+          ],
+          "fork": {
+            "count": 1,
+            "save_data": {
+              "Beta": {
+                "model": "Beta",
+                "nozzle_diameter": "0.4",
+                "vendor": "Other"
+              }
+            },
+            "notice_visible": false
+          },
+          "restored_entry": {
+            "count": 2,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              },
+              "Beta": {
+                "model": "Beta",
+                "nozzle_diameter": "0.4",
+                "vendor": "Other"
+              }
+            },
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true
+    },
+    {
+      "id": "no-filter-matches",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "filtered-selection-delta",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "op": "check",
+          "vendor": "FlashForge",
+          "model": "Alpha",
+          "nozzle": "0.4",
+          "checked": true
+        },
+        {
+          "op": "filter",
+          "keyword": "unmatched"
+        }
+      ],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [],
+          "cached_selected": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "fork": {
+            "count": 0,
+            "save_data": null,
+            "notice_visible": true
+          },
+          "restored_entry": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true
+    },
+    {
+      "id": "clear-filter-restores-selection",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "ordinary",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "op": "check",
+          "vendor": "FlashForge",
+          "model": "Alpha",
+          "nozzle": "0.6",
+          "checked": true
+        },
+        {
+          "op": "filter",
+          "keyword": "Beta"
+        },
+        {
+          "op": "filter",
+          "keyword": ""
+        }
+      ],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.6"
+            ]
+          ],
+          "cached_selected": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.6"
+            ]
+          ],
+          "fork": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.6",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          },
+          "restored_entry": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.6",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true
+    },
+    {
+      "id": "case-insensitive-filter",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "ordinary",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "op": "check",
+          "vendor": "Other",
+          "model": "Beta",
+          "nozzle": "0.4",
+          "checked": true
+        },
+        {
+          "op": "filter",
+          "keyword": "bEtA"
+        }
+      ],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [
+            [
+              "Other",
+              "Beta",
+              "0.4"
+            ]
+          ],
+          "cached_selected": [
+            [
+              "Other",
+              "Beta",
+              "0.4"
+            ]
+          ],
+          "fork": {
+            "count": 1,
+            "save_data": {
+              "Beta": {
+                "model": "Beta",
+                "nozzle_diameter": "0.4",
+                "vendor": "Other"
+              }
+            },
+            "notice_visible": false
+          },
+          "restored_entry": {
+            "count": 1,
+            "save_data": {
+              "Beta": {
+                "model": "Beta",
+                "nozzle_diameter": "0.4",
+                "vendor": "Other"
+              }
+            },
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true
+    },
+    {
+      "id": "preselected-then-hidden",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "filtered-selection-delta",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "0.4",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "op": "filter",
+          "keyword": "Beta"
+        }
+      ],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [],
+          "cached_selected": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "fork": {
+            "count": 0,
+            "save_data": null,
+            "notice_visible": true
+          },
+          "restored_entry": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true
+    },
+    {
+      "id": "reverse-selection-order",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "nozzle-order-delta",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "op": "check",
+          "vendor": "FlashForge",
+          "model": "Alpha",
+          "nozzle": "0.6",
+          "checked": true
+        },
+        {
+          "op": "check",
+          "vendor": "FlashForge",
+          "model": "Alpha",
+          "nozzle": "0.4",
+          "checked": true
+        }
+      ],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ],
+            [
+              "FlashForge",
+              "Alpha",
+              "0.6"
+            ]
+          ],
+          "cached_selected": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ],
+            [
+              "FlashForge",
+              "Alpha",
+              "0.6"
+            ]
+          ],
+          "fork": {
+            "count": 2,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4;0.6",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          },
+          "restored_entry": {
+            "count": 2,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.6;0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true
+    },
+    {
+      "id": "repeat-entrypoint",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "ordinary",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "op": "check",
+          "vendor": "FlashForge",
+          "model": "Alpha",
+          "nozzle": "0.4",
+          "checked": true
+        }
+      ],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "cached_selected": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "fork": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          },
+          "restored_entry": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          }
+        },
+        {
+          "actions": [],
+          "visible_checked": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "cached_selected": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "fork": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          },
+          "restored_entry": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true
+    },
+    {
+      "id": "notice-persists-after-selection",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "notice-state-delta",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [],
+          "cached_selected": [],
+          "fork": {
+            "count": 0,
+            "save_data": null,
+            "notice_visible": true
+          },
+          "restored_entry": {
+            "count": 0,
+            "save_data": {},
+            "notice_visible": false
+          }
+        },
+        {
+          "actions": [
+            {
+              "op": "check",
+              "vendor": "FlashForge",
+              "model": "Alpha",
+              "nozzle": "0.4",
+              "checked": true
+            }
+          ],
+          "visible_checked": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "cached_selected": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "fork": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": true
+          },
+          "restored_entry": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true
+    },
+    {
+      "id": "dismiss-notice-then-select",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "notice-state-delta",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [],
+          "cached_selected": [],
+          "fork": {
+            "count": 0,
+            "save_data": null,
+            "notice_visible": true
+          },
+          "restored_entry": {
+            "count": 0,
+            "save_data": {},
+            "notice_visible": false
+          }
+        },
+        {
+          "actions": [
+            {
+              "op": "notice",
+              "show": 0
+            },
+            {
+              "op": "check",
+              "vendor": "FlashForge",
+              "model": "Alpha",
+              "nozzle": "0.4",
+              "checked": true
+            }
+          ],
+          "visible_checked": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "cached_selected": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "fork": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          },
+          "restored_entry": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true
+    },
+    {
+      "id": "native-save-throws",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "external-boundary-error",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "op": "check",
+          "vendor": "FlashForge",
+          "model": "Alpha",
+          "nozzle": "0.4",
+          "checked": true
+        }
+      ],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "cached_selected": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "fork": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          },
+          "restored_entry": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true,
+      "native_fault": "save_userguide_models"
+    },
+    {
+      "id": "native-finish-throws",
+      "pages": [
+        "24"
+      ],
+      "kind": "external-boundary-error",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "op": "check",
+          "vendor": "FlashForge",
+          "model": "Alpha",
+          "nozzle": "0.4",
+          "checked": true
+        }
+      ],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "cached_selected": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "fork": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          },
+          "restored_entry": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true,
+      "native_fault": "user_guide_finish"
+    },
+    {
+      "id": "navigation-throws",
+      "pages": [
+        "21"
+      ],
+      "kind": "external-boundary-error",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "op": "check",
+          "vendor": "FlashForge",
+          "model": "Alpha",
+          "nozzle": "0.4",
+          "checked": true
+        }
+      ],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "cached_selected": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "fork": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          },
+          "restored_entry": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true,
+      "navigation_fault": true
+    },
+    {
+      "id": "missing-native-bridge",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "external-boundary-error",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "op": "check",
+          "vendor": "FlashForge",
+          "model": "Alpha",
+          "nozzle": "0.4",
+          "checked": true
+        }
+      ],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "cached_selected": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "fork": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          },
+          "restored_entry": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true,
+      "native_missing": true
+    },
+    {
+      "id": "outside-slicer-user-agent",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "external-boundary-absence",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "op": "check",
+          "vendor": "FlashForge",
+          "model": "Alpha",
+          "nozzle": "0.4",
+          "checked": true
+        }
+      ],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "cached_selected": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "fork": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          },
+          "restored_entry": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "Browser-only guide-characterization",
+      "native_delivery": false
+    },
+    {
+      "id": "lowercase-slicer-user-agent",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "ordinary",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "op": "check",
+          "vendor": "FlashForge",
+          "model": "Alpha",
+          "nozzle": "0.4",
+          "checked": true
+        }
+      ],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "cached_selected": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "fork": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          },
+          "restored_entry": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "bbl-slicer/2.3.0 guide-characterization",
+      "native_delivery": true
+    },
+    {
+      "id": "clock-round-up",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "ordinary",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "op": "check",
+          "vendor": "FlashForge",
+          "model": "Alpha",
+          "nozzle": "0.4",
+          "checked": true
+        }
+      ],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "cached_selected": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "fork": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          },
+          "restored_entry": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000500,
+      "expected_sequence_id": 1700000001,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true
+    },
+    {
+      "id": "duplicate-profile-appends",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "duplicate-dom-delta",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Alpha",
+            "nozzle_diameter": "0.4;0.6",
+            "nozzle_selected": "",
+            "cover": "alpha.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Beta",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "beta.png"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "op": "reload_profile"
+        },
+        {
+          "op": "check",
+          "vendor": "FlashForge",
+          "model": "Alpha",
+          "nozzle": "0.4",
+          "checked": true
+        }
+      ],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ],
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "cached_selected": [
+            [
+              "FlashForge",
+              "Alpha",
+              "0.4"
+            ]
+          ],
+          "fork": {
+            "count": 2,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4;0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          },
+          "restored_entry": {
+            "count": 1,
+            "save_data": {
+              "Alpha": {
+                "model": "Alpha",
+                "nozzle_diameter": "0.4",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true
+    },
+    {
+      "id": "same-model-name-different-vendors",
+      "pages": [
+        "21",
+        "24"
+      ],
+      "kind": "inherited-aggregation-characterization",
+      "profile": {
+        "model": [
+          {
+            "vendor": "FlashForge",
+            "model": "Shared",
+            "nozzle_diameter": "0.4",
+            "nozzle_selected": "",
+            "cover": "shared-a.png"
+          },
+          {
+            "vendor": "Other",
+            "model": "Shared",
+            "nozzle_diameter": "0.6",
+            "nozzle_selected": "",
+            "cover": "shared-b.png"
+          }
+        ]
+      },
+      "setup": [
+        {
+          "op": "check",
+          "vendor": "FlashForge",
+          "model": "Shared",
+          "nozzle": "0.4",
+          "checked": true
+        },
+        {
+          "op": "check",
+          "vendor": "Other",
+          "model": "Shared",
+          "nozzle": "0.6",
+          "checked": true
+        }
+      ],
+      "phases": [
+        {
+          "actions": [],
+          "visible_checked": [
+            [
+              "FlashForge",
+              "Shared",
+              "0.4"
+            ],
+            [
+              "Other",
+              "Shared",
+              "0.6"
+            ]
+          ],
+          "cached_selected": [
+            [
+              "FlashForge",
+              "Shared",
+              "0.4"
+            ],
+            [
+              "Other",
+              "Shared",
+              "0.6"
+            ]
+          ],
+          "fork": {
+            "count": 2,
+            "save_data": {
+              "Shared": {
+                "model": "Shared",
+                "nozzle_diameter": "0.4;0.6",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          },
+          "restored_entry": {
+            "count": 2,
+            "save_data": {
+              "Shared": {
+                "model": "Shared",
+                "nozzle_diameter": "0.4;0.6",
+                "vendor": "FlashForge"
+              }
+            },
+            "notice_visible": false
+          }
+        }
+      ],
+      "clock_ms": 1700000000000,
+      "expected_sequence_id": 1700000000,
+      "user_agent": "BBL-Slicer/2.3.0 guide-characterization",
+      "native_delivery": true
+    }
+  ],
+  "coverage_limits": [
+    "The direct operation calls the actual OnExit without wrapping or replacing it.",
+    "Restored and upstream entry operations use separate expected outcomes; their direct OnExit operations retain the fork oracle.",
+    "DOM event attributes are invoked explicitly in outside-only mode; no rendered browser or native bridge integration is claimed."
+  ]
+}

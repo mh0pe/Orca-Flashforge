@@ -1,0 +1,1170 @@
+{
+  "schema_version": 1,
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "generator_sha256": "868d6dcf587eac2c5e39c81b264b2036c2d0fb8de980dfd5bc56c6babb1ca729",
+  "inventory_kind": "pinned_lexical_source_inventory_not_native_ast",
+  "complete_source_inventory": false,
+  "eligible_for_rebase": false,
+  "native_compilation": false,
+  "native_execution": false,
+  "files": [
+    {
+      "path": "src/slic3r/GUI/FFUtils.cpp",
+      "source_sha256": "64e4a705e9a5ab5874eac74759ea25a278d1e6f36ab7ee0e1443a92441f92896",
+      "inventory_method": "pinned_source_lexical_body_inventory",
+      "parse_valid": null,
+      "explicit_bodies": 33,
+      "obligations": [
+        {
+          "name": "wxString FFUtils::getBitmapFileName(unsigned short pid)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 32,
+              "column": 1
+            },
+            "end": {
+              "line": 38,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 33,
+                "column": 1
+              },
+              "end": {
+                "line": 38,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "7a5038ff7f5dcea99cfb7baf458edeec581e8c0df0523b768e180f3ec3fd4565",
+          "body_sha256": "d22ab26a353e0d7743403ee1e2c9de83a807bae23011185f9113f69cc0cda17a",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "std::string FFUtils::getPrinterName(unsigned short pid)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 40,
+              "column": 1
+            },
+            "end": {
+              "line": 46,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 41,
+                "column": 1
+              },
+              "end": {
+                "line": 46,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "98d74d65bf10311f286ff68f3329de4ae3e6433a551544d524c78baa76f50512",
+          "body_sha256": "cb6c0d340dfe4d37057ccb174ab8bfede7b6fc4e444be07750ca5cac01e865be",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "std::string FFUtils::getPrinterModelId(unsigned short pid)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 48,
+              "column": 1
+            },
+            "end": {
+              "line": 54,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 49,
+                "column": 1
+              },
+              "end": {
+                "line": 54,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "05b682427a30faed6f893c9271ac9f5eb7a63c4cc9eac13874bf760dc1a1782e",
+          "body_sha256": "152b337913047624cd8cb6785120b124c0e6c2ab0abbc51a150ac974f6914a2e",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "unsigned short FFUtils::getPid(int curId)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 56,
+              "column": 1
+            },
+            "end": {
+              "line": 70,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 57,
+                "column": 1
+              },
+              "end": {
+                "line": 70,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "61c4280e05307b0176e8cd82b44334806db40fee94b67ca2d1111883a14f182a",
+          "body_sha256": "ad5f82fc601955ab803ac26290d20f2211df59b4dd6a516f3bf48d76177b3910",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "bool FFUtils::isPrinterSupportAms(unsigned short pid)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 72,
+              "column": 1
+            },
+            "end": {
+              "line": 78,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 73,
+                "column": 1
+              },
+              "end": {
+                "line": 78,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "f12055cd4ffce798784ac3f4294700a3e3546e5f385604e9d6fe22a1367212fb",
+          "body_sha256": "5a9f31129e70cd4a3946b013491b10b73c43d4a9317b9aaf8cff42a48961f5e9",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "bool FFUtils::isPrinterSupportCoolingFan(unsigned short pid)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 80,
+              "column": 1
+            },
+            "end": {
+              "line": 86,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 81,
+                "column": 1
+              },
+              "end": {
+                "line": 86,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "0d5bd065711a36556891bacb64f9ee7b41746b95bbd56de615fa5839290867ba",
+          "body_sha256": "30466a8aec5357e7b95a9e0d943bd4bf72dc9eb9fd597aec9836b81726d9d22a",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "bool FFUtils::isPrinterSupportDeviceFilter(unsigned short pid)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 88,
+              "column": 1
+            },
+            "end": {
+              "line": 94,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 89,
+                "column": 1
+              },
+              "end": {
+                "line": 94,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "2ed84ed4343e053eb33ac56e74054c3edfab2f4dbff1a71122230965429b368e",
+          "body_sha256": "f11b550d6016b8df79e43bd5f10930dd14c92756f71bcd107cea234669f33231",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "bool FFUtils::isNozzlesPrinter(unsigned short pid)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 96,
+              "column": 1
+            },
+            "end": {
+              "line": 103,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 97,
+                "column": 1
+              },
+              "end": {
+                "line": 103,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "cf38d6c9d120c2ed9285365bc373bfc072b1ad875c7f88c20240b41a239e4e0e",
+          "body_sha256": "0109033d60f6f46680297d3d5228f29f9d711c23b90178dada912d3685cfc6c8",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::convertStatus(const std::string& status)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 105,
+              "column": 1
+            },
+            "end": {
+              "line": 132,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 106,
+                "column": 1
+              },
+              "end": {
+                "line": 132,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "2f77a0c824b39d10cf83736416d0b5f10db8e6b4d48f881deafde38d4c9a2eac",
+          "body_sha256": "fe0c709478917c4e1f05bca4e4b314375f99d62051e622ae5f06f03541aaba42",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::convertStatus(const std::string& status, wxColour& color)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 134,
+              "column": 1
+            },
+            "end": {
+              "line": 168,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 135,
+                "column": 1
+              },
+              "end": {
+                "line": 168,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "f82105054976cae70dc28be5929d45aad2226050ae890a84b6d64fc2290de7b6",
+          "body_sha256": "70bbc9d72833401257a955987c82c851f03262e3df46100af4b403f1ebb9eb2f",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::converDeviceError(const std::string &error)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 170,
+              "column": 1
+            },
+            "end": {
+              "line": 213,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 171,
+                "column": 1
+              },
+              "end": {
+                "line": 213,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "67f1f297f514396594dca3f3aea5479c06f87720f1fae4cdeb2cbf431e38c107",
+          "body_sha256": "af15d462cf82e19406fafdb97a1ef11c5e69a4d3df243c92ac11125f5c709716",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "std::string FFUtils::utf8Substr(const std::string &str, int start, int length)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 215,
+              "column": 1
+            },
+            "end": {
+              "line": 225,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 216,
+                "column": 1
+              },
+              "end": {
+                "line": 225,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "5cbf705aa53a6e20152163f5e26614dd74639111c5862ffae257dbb9bffac2bf",
+          "body_sha256": "fa726be8c647d2d355668eb41f0209560ec2e0dab2afde9233a08204510d36ba",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "std::string FFUtils::truncateString(const std::string &s, size_t length)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 227,
+              "column": 1
+            },
+            "end": {
+              "line": 236,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 228,
+                "column": 1
+              },
+              "end": {
+                "line": 236,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "b1beb5655137c2300e5b40cf67d01714338d17c95d1041627612dc8dbf2d00fa",
+          "body_sha256": "73297c88f36dd5798ee6a7cf8cc6e571436b3049d01208a767c53e87861ef142",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "std::string FFUtils::wxString2StdString(const wxString& str)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 238,
+              "column": 1
+            },
+            "end": {
+              "line": 241,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 239,
+                "column": 1
+              },
+              "end": {
+                "line": 241,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "e732fb0f751583a0a8ae5f0a5c94c6a0ff4c6937382df4051213a8bb4f6b03db",
+          "body_sha256": "4f120e51842885ee3f4fd61adca85c346d309a45ad2ca086aa02d730bb27c730",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::trimString(wxDC &dc, const wxString &str, int width)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 243,
+              "column": 1
+            },
+            "end": {
+              "line": 257,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 244,
+                "column": 1
+              },
+              "end": {
+                "line": 257,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "7f491656fcefcf3dd7b718d7e4027e6099fc90c9996f8a767bbf68caac9e1e2e",
+          "body_sha256": "47a91d25d099ce77f5982d801cdbfd57e9f1439cc7f19d2e6ffef7b891559a9b",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::elideString(wxWindow* wnd, const wxString& str, int width)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 259,
+              "column": 1
+            },
+            "end": {
+              "line": 274,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 260,
+                "column": 1
+              },
+              "end": {
+                "line": 274,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "c30f14f524ff434a83df9b2d09da2dcd84896343f5c99e5cc9ec8a4a55bbb431",
+          "body_sha256": "d7f4d676bf13f9d6e2f056a47bc4d7cb3f8f8d7f60e7c8e249b469f81fcab047",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::elideString(wxWindow* wnd, const wxString& str, int width, int lines)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 276,
+              "column": 1
+            },
+            "end": {
+              "line": 312,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 277,
+                "column": 1
+              },
+              "end": {
+                "line": 312,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "0e5a86b497eab9a81095ee8244a441745714343b3a3be33fa229ac8dc03b40ee",
+          "body_sha256": "68b89c2fe3f67e4bcef7307cd6b39ebe9d588ab2a779eec18dad6ea66fe6676a",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::wrapString(wxWindow* wnd, const wxString& str, int width)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 314,
+              "column": 1
+            },
+            "end": {
+              "line": 337,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 315,
+                "column": 1
+              },
+              "end": {
+                "line": 337,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "7021f149eb4e0d887934a2fa249a289aa332a25c00861870bb6d8a1460c282ff",
+          "body_sha256": "02a8931339392ce60c9506e6b4b55f7c582241205b2b87c1c61466dcfb42e3e9",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::wrapString(wxDC &dc, const wxString &str, int width)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 339,
+              "column": 1
+            },
+            "end": {
+              "line": 361,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 340,
+                "column": 1
+              },
+              "end": {
+                "line": 361,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "44a79559d2bcdb053ac027e2c2b6a46a2dd82654a7d0472e5f5fddaf715f5167",
+          "body_sha256": "618752426c7ff8747203b1bf89e22cf5cedd7b9c9408daab67cff63d59c258f7",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::wrapString(wxDC &dc, const wxString &str, int width)::<lambda@341:29>",
+          "kind": "LAMBDA",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 341,
+              "column": 29
+            },
+            "end": {
+              "line": 348,
+              "column": 6
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 341,
+                "column": 67
+              },
+              "end": {
+                "line": 348,
+                "column": 6
+              }
+            }
+          ],
+          "definition_sha256": "572e0aaa6a9bc99d7e9ec3dfbe8b83cdf36a1cec09f7e45a4b09c11a623e3198",
+          "body_sha256": "f7514ae2949cb048e5721d0aea60dd89d51cf67a1135106cfa628d282acfabc3",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "int FFUtils::getStringLines(const wxString& str)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 363,
+              "column": 1
+            },
+            "end": {
+              "line": 372,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 364,
+                "column": 1
+              },
+              "end": {
+                "line": 372,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "1280a66917b46b2a58ac68f3687e00726e88c3c8e098161f8025964804724fbe",
+          "body_sha256": "0e734591d1a2efbc3842fa29d9779a02279d177ba035ccc9c49ebbf067a7fb9e",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "std::string FFUtils::flashforgeWebsite()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 374,
+              "column": 1
+            },
+            "end": {
+              "line": 381,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 375,
+                "column": 1
+              },
+              "end": {
+                "line": 381,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "a9de24fb86e4007c68bea3ef67797a3107cd24e54f8a97fbf5c0c311c8bdf46d",
+          "body_sha256": "ea39d1989036858dbaca2e20c4fa8c9f1ce8e5264e761cb7fcc6166f5fdc1ed6",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::privacyPolicy()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 383,
+              "column": 1
+            },
+            "end": {
+              "line": 390,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 384,
+                "column": 1
+              },
+              "end": {
+                "line": 390,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "fc693aabb8f20019c6356e0c7ebd3269db32696877e505124a09d83641b2fa78",
+          "body_sha256": "a5434a0bb1ab67f32b8f7bca7d7beb265c2818effc4e688713abe4ab7998cc7d",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::userAgreement()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 392,
+              "column": 1
+            },
+            "end": {
+              "line": 399,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 393,
+                "column": 1
+              },
+              "end": {
+                "line": 399,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "113b017125525077d7893cf3ad9e4075d47b5dc5ef7e9f3f384a533d81daf8af",
+          "body_sha256": "37e52b7e68557d605fad64cafeda7f00517422a9fb06b8088a928e87d50d404f",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::userRegister()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 401,
+              "column": 1
+            },
+            "end": {
+              "line": 420,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 402,
+                "column": 1
+              },
+              "end": {
+                "line": 420,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "2c553f1a24266d09b11202841395ca2232b1834fbc846aaadb51cec7dc491d3e",
+          "body_sha256": "7117db615eb6720c5235abbd2456c8fccf610edaebc71942ecb54eff1336151d",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxString FFUtils::passwordForget()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 422,
+              "column": 1
+            },
+            "end": {
+              "line": 441,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 423,
+                "column": 1
+              },
+              "end": {
+                "line": 441,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "9732ba19a37b09fb3b7f5a3e804aa908dccb6ea579affcd35d2d88c259e0b82b",
+          "body_sha256": "8a587ba19b3438ed7738b02692e449578646ff7e54711e358708eb829495e96f",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxRect FFUtils::calcContainedRect(const wxSize &containerSize, const wxSize &imgSize, bool enlarge)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 443,
+              "column": 1
+            },
+            "end": {
+              "line": 466,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 444,
+                "column": 1
+              },
+              "end": {
+                "line": 466,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "ef06d200bf7c6192ed257f8ad9284d87c726b70fe9aacab8236813595ab20e4c",
+          "body_sha256": "1dc092ea71ac4ad16ad6b2ec068683e884fd5af79b6600a3e15dc491b0081452",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "std::string FFUtils::getTimestampMsStr()",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 468,
+              "column": 1
+            },
+            "end": {
+              "line": 473,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 469,
+                "column": 1
+              },
+              "end": {
+                "line": 473,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "7bc258e15b3a90d5bb51a3a26888687a4183b591224992470ac1dc87fb2ef94c",
+          "body_sha256": "48a5f1900e26fd8d697474561be0128ea4573dce98a7785a7af1b5ef96b0f66e",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "std::string FFUtils::urlUnescape(const std::string &str)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 475,
+              "column": 1
+            },
+            "end": {
+              "line": 489,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 476,
+                "column": 1
+              },
+              "end": {
+                "line": 489,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "5001f79e22930113b215eb9c33f95124440e0d69cf5196ceb07c46fcdd86ada6",
+          "body_sha256": "12ae50971edf658611009d5b7e8171f16a10f4add83cd2c0bb14d89191ac4fe3",
+          "planned_lane": "selected_allocation_guard_and_restoration",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "long FFUtils::getHttpHeaders(const std::string &url, const std::vector<std::string> &keys, const std::string &userAgent, std::map<std::string, std::string> &headerMap, int msTimeout)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 491,
+              "column": 1
+            },
+            "end": {
+              "line": 538,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 493,
+                "column": 1
+              },
+              "end": {
+                "line": 538,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "a06163faf9d52c9a1424fbc9ddffad10c572e042caf3d21bf1d4ca2dbf9a6bd1",
+          "body_sha256": "0a5f9ed737c972a0663d6f53856079619deb048a5877952ef49f7941781d993d",
+          "planned_lane": "selected_allocation_guard_and_restoration",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "long FFUtils::getHttpHeaders(const std::string &url, const std::vector<std::string> &keys, const std::string &userAgent, std::map<std::string, std::string> &headerMap, int msTimeout)::<lambda@496:9>",
+          "kind": "LAMBDA",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 496,
+              "column": 9
+            },
+            "end": {
+              "line": 513,
+              "column": 10
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 496,
+                "column": 79
+              },
+              "end": {
+                "line": 513,
+                "column": 10
+              }
+            }
+          ],
+          "definition_sha256": "3e9cd918483ce614b0ec5e22ff8d4210cbcc2296a279cc9e91281e9598383c28",
+          "body_sha256": "500568e100e0114a5db7ca925dc91d26291104a1b1dc558fe69066a412fd8555",
+          "planned_lane": "selected_header_callback_restoration",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "long FFUtils::getHttpHeaders(const std::string &url, const std::vector<std::string> &keys, const std::string &userAgent, std::map<std::string, std::string> &headerMap, int msTimeout)::<lambda@515:9>",
+          "kind": "LAMBDA",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 515,
+              "column": 9
+            },
+            "end": {
+              "line": 517,
+              "column": 10
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 515,
+                "column": 66
+              },
+              "end": {
+                "line": 517,
+                "column": 10
+              }
+            }
+          ],
+          "definition_sha256": "92cc96ee66ab1ef4f09ba4a1e0c773b83ae31bfe6d39b3593c3b48be6aae1483",
+          "body_sha256": "5225dfddfe7948d2615b771d0ab21b3a8f36cafcbce53c1d7eb93086fb91787c",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "wxWebView *FFUtils::CreateWebView(wxWindow *parent)",
+          "kind": "OUT_OF_LINE_METHOD",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 540,
+              "column": 1
+            },
+            "end": {
+              "line": 549,
+              "column": 2
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 541,
+                "column": 1
+              },
+              "end": {
+                "line": 549,
+                "column": 2
+              }
+            }
+          ],
+          "definition_sha256": "64946af92ef763894d1904a1a343cc0043caaf5a897a90474175e27f5ebe602b",
+          "body_sha256": "e0d54c72f1cdb4b353ed0da71e64a46f3bb0ac133c6f7a889382ca496d90d9ce",
+          "planned_lane": "retained_unselected_source_obligation",
+          "execution_status": "not_executed"
+        }
+      ]
+    },
+    {
+      "path": "src/slic3r/GUI/FFUtils.hpp",
+      "source_sha256": "95296bf0aaa0b334eb41d4c1550c4b6eb36544e63cdcb0a06397c29f244ec8fa",
+      "inventory_method": "pinned_source_lexical_body_inventory",
+      "parse_valid": null,
+      "explicit_bodies": 2,
+      "obligations": [
+        {
+          "name": "Slic3r::GUI::FFPrinterPreset()",
+          "kind": "INLINE_CONSTRUCTOR",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 31,
+              "column": 5
+            },
+            "end": {
+              "line": 31,
+              "column": 25
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 31,
+                "column": 23
+              },
+              "end": {
+                "line": 31,
+                "column": 25
+              }
+            }
+          ],
+          "definition_sha256": "716a89530e9a7c184402a76b47f09e48d7a48ed39e394f3aaa33c53759df337b",
+          "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "planned_lane": "retained_static_initialization_obligation",
+          "execution_status": "not_executed"
+        },
+        {
+          "name": "Slic3r::GUI::FFPrinterPreset(std::string bmp_file_name, std::string name, std::string model_id) : bmp_file_name(bmp_file_name), name(name), model_id(model_id)",
+          "kind": "INLINE_CONSTRUCTOR",
+          "mangled_name": "",
+          "definition_extent": {
+            "start": {
+              "line": 32,
+              "column": 5
+            },
+            "end": {
+              "line": 33,
+              "column": 68
+            }
+          },
+          "body_extents": [
+            {
+              "start": {
+                "line": 33,
+                "column": 66
+              },
+              "end": {
+                "line": 33,
+                "column": 68
+              }
+            }
+          ],
+          "definition_sha256": "9ac37241c57994eaa9ff999bf7a711973fd9da772cd514fa9fe2530d4a705270",
+          "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "planned_lane": "retained_static_initialization_obligation",
+          "execution_status": "not_executed"
+        }
+      ]
+    }
+  ],
+  "explicit_body_census": {
+    "out_of_line_methods": 30,
+    "nested_lambdas": 3,
+    "inline_constructors": 2,
+    "total": 35
+  },
+  "platform_obligations": [
+    {
+      "path": "src/slic3r/GUI/FFUtils.cpp",
+      "start_line": 12,
+      "end_line": 16,
+      "kind": "conditional_sdk_imports",
+      "status": "retained_not_executed"
+    },
+    {
+      "path": "src/slic3r/GUI/FFUtils.cpp",
+      "start_line": 542,
+      "end_line": 543,
+      "platform": "windows",
+      "condition": "__WIN32__",
+      "status": "unmeasured"
+    },
+    {
+      "path": "src/slic3r/GUI/FFUtils.cpp",
+      "start_line": 544,
+      "end_line": 545,
+      "platform": "macos",
+      "condition": "__WXOSX__",
+      "status": "unmeasured"
+    },
+    {
+      "path": "src/slic3r/GUI/FFUtils.cpp",
+      "start_line": 546,
+      "end_line": 547,
+      "platform": "linux_other",
+      "condition": "else",
+      "status": "unmeasured"
+    }
+  ],
+  "unresolved_behavior_obligations": [
+    "getPid requires the actual MultiComMgr and valid LAN/WAN device state; no substitute is linked.",
+    "All five GUI_App language-dependent URL methods remain unmeasured.",
+    "CreateWebView is retained for Linux, Windows and macOS; this lane creates none.",
+    "wrapString(wxWindow*) may not advance when width is below the first glyph. No positive fixture manufactures a completion.",
+    "The wxDC wrap lambda calls C isspace on wxUniChar; positive cases use ASCII only. Non-ASCII domain safety remains unresolved.",
+    "The header callback calls C tolower on plain char; positive header/key fixtures use ASCII only. Non-ASCII malformed input is not credited.",
+    "UTF-8 truncation outputs are byte characterizations. No invalid output is submitted to a decoder.",
+    "Only the selected easy-handle calloc and URL-decoder malloc failures are planned. Other allocation failures, TLS, redirects, public networking, translated catalogs and other backends remain unmeasured.",
+    "Compiler-generated bodies, template instantiations and branches absent from this configuration are not inferred from lexical bodies."
+  ],
+  "limitations": [
+    "Every explicit definition in the two pinned files is retained, including application-dependent and inactive platform obligations.",
+    "Lexical span matching is not C++ parsing, compilation, native execution, ABI equivalence or a complete application inventory.",
+    "Whole-source function/data sections and linker garbage collection form an explicitly limited allocation-failure supplement. Missing emission stays unknown."
+  ]
+}

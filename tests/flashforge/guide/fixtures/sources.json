@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "fork_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "content_reference": "70931e5321fa66966a5bfb251efca0e82307d427",
+  "files": {
+    "resources/web/guide/21/21.js": {
+      "bytes": 10299,
+      "sha256": "54c6c3e83c019cdb84fc83380de37d8d1e6571d188dbb7f0a2811922730a6d58",
+      "blob": "cd9f2407e3f9b6792e7e91f23056636f2d246f21",
+      "role": "custom_target",
+      "upstream": {
+        "bytes": 10276,
+        "sha256": "73278b09369306408dae1a05e2882df68e392a35621385d5c8208d28f1eac68e",
+        "blob": "d7a4d640dc880d02fab2d1236b9054f2810a9a87"
+      }
+    },
+    "resources/web/guide/24/24.js": {
+      "bytes": 10652,
+      "sha256": "8acc2bdf775b1f452e2de4a24d3cd3f3a6f32db17025e8e0aa8a8471704bd220",
+      "blob": "0dbe36e184990dd3e112240df8d8bdd28a704e5d",
+      "role": "custom_target",
+      "upstream": {
+        "bytes": 10658,
+        "sha256": "e5f815d2a3556549bdd8955133aa557ea5ebceb7d0515b196eb5fe7d68e20b5f",
+        "blob": "611020f7040a16e8795e96d085447db35f6e6f50"
+      }
+    },
+    "resources/web/guide/21/index.html": {
+      "bytes": 5382,
+      "sha256": "5edc955253d89db88f0ef81632254de741d45d436aa4f8045c97a59a9c4c0f0e",
+      "blob": "3e19309d19d4944c4a7c67717cbc7e36a5ecf341",
+      "role": "original_application_collaborator"
+    },
+    "resources/web/guide/24/index.html": {
+      "bytes": 4439,
+      "sha256": "29b28f7007673a85b4bf52c76b3cf996ed8318ed35137e0d41e03f1148a62487",
+      "blob": "0d243bc4a31cbce8ff1855b7e9deb3f2187d3b2a",
+      "role": "original_application_collaborator"
+    },
+    "resources/web/guide/21/test.js": {
+      "bytes": 15867,
+      "sha256": "6886567378280d331e682787eff1414df2199ca9a019baab0592093074d5a789",
+      "blob": "adf3a5ab4d1f8ed6f4c78145a232b5e9f5c0e9d0",
+      "role": "original_application_collaborator"
+    },
+    "resources/web/guide/js/jquery-3.6.0.min.js": {
+      "bytes": 89501,
+      "sha256": "ff1523fb7389539c84c65aba19260648793bb4f5e29329d2ee8804bc37a3fe6e",
+      "blob": "c4c6022f2982e8dae64cebd6b9a2b59f2547faad",
+      "role": "original_application_collaborator"
+    },
+    "resources/web/guide/js/json2.js": {
+      "bytes": 6669,
+      "sha256": "a007665847c56ceb60d3484735fcfad6979331d4b10740803ae1f31c4fa55df4",
+      "blob": "70064f382581fafeff4d1d685246e26e8f3bc0bf",
+      "role": "original_application_collaborator"
+    },
+    "resources/web/data/text.js": {
+      "bytes": 74329,
+      "sha256": "c13fbba3fe3ff29417067577bef39a2239f576bcb484671a4527a2a65e5cfd6f",
+      "blob": "95ca49162b7e86ee1c77e8476ba813e5912e1f60",
+      "role": "original_application_collaborator"
+    },
+    "resources/web/guide/js/globalapi.js": {
+      "bytes": 6776,
+      "sha256": "7e61740ca0c1ce4f88858f3a826f76cb3aab885a8d49ab4a23bb14e81f71cab0",
+      "blob": "2463dbe5376be5d64ee4040ee9b3ed583b798be7",
+      "role": "original_application_collaborator"
+    },
+    "resources/web/guide/js/common.js": {
+      "bytes": 562,
+      "sha256": "8c148dd5515a718352fb35bf79fb0c4f360c6cef8122efc929f08ed1b928a569",
+      "blob": "b0aafeaf3738cb19318dc53c86f5216d1f0b76d2",
+      "role": "original_application_collaborator"
+    },
+    "resources/web/guide/css/common.css": {
+      "bytes": 2829,
+      "sha256": "b6aefc31bf6a92d90933f9efccaf58fab16785ab87b426618e8b5a6cc67f6821",
+      "blob": "411b219ee4d95f6064faf5c81c9eae346157a40c",
+      "role": "original_application_collaborator"
+    },
+    "resources/web/guide/css/dark.css": {
+      "bytes": 815,
+      "sha256": "5be7b462c37a19828b13bb4c56712027d1240dd8810e7d74f34dd6bc300fe896",
+      "blob": "a950db95d4195a4f27606c5377787bec2b90ea46",
+      "role": "original_application_collaborator"
+    },
+    "resources/web/guide/21/21.css": {
+      "bytes": 1895,
+      "sha256": "f915ed0995cb57b57ded0a1eac0dd97d4d18706c0db2f73ac8172b6fb3ea801d",
+      "blob": "f7e49bbf5a287b69dbcf2d0ea42bca95db39ae6b",
+      "role": "original_application_collaborator"
+    },
+    "resources/web/guide/24/24.css": {
+      "bytes": 2244,
+      "sha256": "1012c0ef5d1233da3f05db1899205042b79c31e2cb3db02321d9f850a332a354",
+      "blob": "76bf3f6cd9beba93f3c536a0f4c8cc91d3fb7d24",
+      "role": "original_application_collaborator"
+    }
+  }
+}

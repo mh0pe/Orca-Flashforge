@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "report": "build/hls-characterization/RESULT.json",
+  "report_sha256": "5e3e6eadf985781ce1d5bbe61880b6cf399ae77fc7add33d11fea2b703e1a32e",
+  "status": "passed",
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "source_sha256": "dabbd1c4fdd9b69d5792ead3e96375360bd3226d420ab0e84f14520ba904dca3",
+  "cases": 56,
+  "assertions": 1428,
+  "expected_known_defect_cases": 26,
+  "affected_functions": 2,
+  "affected_functions_executed": 2,
+  "observed_v8_ranges": 12,
+  "positive_observed_v8_ranges": 12,
+  "range_counts_are_cfg_branch_or_line_coverage": false,
+  "finite_differential_comparisons": 448,
+  "semantic_mutants_rejected": 3,
+  "whole_custom_scope_coverage_claimed": false,
+  "eligible_for_rebase": false,
+  "application_trigger_established": false,
+  "production_changes": []
+}

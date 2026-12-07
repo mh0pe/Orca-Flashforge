@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "suite": "device_filter",
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "preparation_base_commit": "fd2df6bba60069234be8e8c35b4bfee6eb5bbd4c",
+  "source_sha256": {
+    "src/slic3r/GUI/FlashForge/DeviceFilterPopup.cpp": "bfebdd7d405845e4f6364e8f0297bce3dba70376fc779871ff2dfa12c876fb05",
+    "src/slic3r/GUI/FlashForge/DeviceFilterPopup.hpp": "19bee49b40e22de105cd3690a4cd202b7205340bec2b91c6160b82bf35b311b9",
+    "src/slic3r/GUI/FFUtils.cpp": "64e4a705e9a5ab5874eac74759ea25a278d1e6f36ab7ee0e1443a92441f92896",
+    "src/slic3r/GUI/FFUtils.hpp": "95296bf0aaa0b334eb41d4c1550c4b6eb36544e63cdcb0a06397c29f244ec8fa",
+    "src/slic3r/GUI/Widgets/PopupWindow.cpp": "e1458e717240cdd659d7919058d69104dbfb6596a812793a64eb266873492dbc",
+    "src/slic3r/GUI/Widgets/PopupWindow.hpp": "d08b691a6801a485f5fb5009b38786d040b80a996f77b395834a1296795468fa"
+  },
+  "test_sha256": {
+    "tests/flashforge/device_filter/README.md": "9e62207f2d044b5163bee0c7d533e377bf34a36ae54cde861e28c3c8af75dbdb",
+    "tests/flashforge/device_filter/capture.hpp": "8ff194d1de3007b2bb38107f3ddc434c90d26b0462a8aa08009bedffebb71b36",
+    "tests/flashforge/device_filter/contracts/DeviceFilterContracts.lean": "9e83a34437084771bcf4995a702d81a39a64969d65bcd4ee3840bb3a311b8c93",
+    "tests/flashforge/device_filter/contracts/Oracle.lean": "52016cdb007953e4f69cc53fc9709d26419d6e26bf06f51a3e40e3965750ec98",
+    "tests/flashforge/device_filter/contracts/TOOLCHAIN_PIN.json": "be3cdf1ade8afa8c8ce44502f3b205f3d0a559c6ae083b73bf4ffde76735bfe8",
+    "tests/flashforge/device_filter/contracts/lakefile.toml": "fca12f013fc61a279a5c7a336c0e5e82b4b9925a12c670dbc27074106b3dcbd7",
+    "tests/flashforge/device_filter/contracts/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "tests/flashforge/device_filter/contracts/run.py": "216b01f368d8ee13b1478c11b2b65aef0e035f13501fabac47f2dd866b23eaa1",
+    "tests/flashforge/device_filter/controls.py": "4e604b502dfc5e62ba0fa5d26acceb8f1ce6662634e0cc3f877c5da6d887f716",
+    "tests/flashforge/device_filter/fixture.hpp": "db01cea432fdf30d0437dcd015d1c11af47212b1962609322b9613deadf1aa79",
+    "tests/flashforge/device_filter/inventory.py": "26c412b4670857877f78d3d36c2f2b370d814cf0115377c9df10bf4883268767",
+    "tests/flashforge/device_filter/observations.py": "006e8912090dfb17efb5e0cc5d7419d3d6f21fd1882b8c421ffeeb1c9d9603fe",
+    "tests/flashforge/device_filter/preflight.py": "8bd8ec46821edb49685a405a07dbf5cbf00645d53369f0a1053436b63b480528",
+    "tests/flashforge/device_filter/run.py": "a7003320e93f4474c6d3f8b9e5ce3b8fc16e636d15d38be913b1690a8a0b330a",
+    "tests/flashforge/device_filter/source-obligations.json": "9c455fe7eb0343bd5849fc2cca64b4af48b7b8eac63770cae42c04818757c579",
+    "tests/flashforge/device_filter/support.py": "ad102e55a3ea2e3d9ffd5d90cba92576c4a70c75231dd171b20783af48e3866f",
+    "tests/flashforge/device_filter/test_device_filter.cpp": "a442de19ebd35757a10e8e7e38fe1ccacffeabac901bdc9fda1987a118eafc04",
+    "tests/flashforge/ffutils/support.py": "b60efd83ad1c461ea41b6aad4fd05fa5d0520fd98ea91a5cc2dfdc4f5c3f6f18",
+    "tests/flashforge/ffutils/inventory.py": "c6b7d271b1d9f7e8977569527728ea1c87b0717b8602c3d6f5440065ef0dcfeb",
+    "tests/flashforge/ffutils/inputs/libslic3r_version.h": "45bcb9fba6aa95bc764bddea6738ba05cd5823b11e8f88401a15b7b88baa276b",
+    "tests/flashforge/ffutils/inputs/generated-header-origin.json": "a0f54e00c31b9ef540a01af0cfb6d0d4c15b7ae4dd391bb62e7170512168a006",
+    "tests/flashforge/device_filter/launch.py": "acb0c73e71087a5184dc40c62b9da5242b946cd30fa64d6f303e1ee627c1c4e8"
+  },
+  "coverage_credit": false,
+  "native_execution": false,
+  "formal_verification_complete": false,
+  "full_source_state_coverage_complete": false,
+  "review_boundary": "Source-only preparation. Run-specific hashes and formal/native results can only be produced later by the actual native and proof runners."
+}

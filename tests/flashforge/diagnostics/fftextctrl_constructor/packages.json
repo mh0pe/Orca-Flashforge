@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "purpose": "source_derived_original_five_TU_constructor_diagnostic",
+  "native_build_closure_proven": false,
+  "packages": [
+    "build-essential", "git", "pkg-config", "python3",
+    "libwxgtk3.2-dev", "libgtk-3-dev", "libboost-dev", "libboost-log-dev",
+    "libboost-thread-dev", "libeigen3-dev", "libtbb-dev", "libcereal-dev",
+    "libssl-dev", "xvfb", "xauth", "fonts-dejavu-core"
+  ],
+  "notes": [
+    "The source-reviewed native SDK profile requires wx-config 3.2.4; a changed version fails admission.",
+    "Eigen, TBB, cereal, Boost and OpenSSL headers are genuine original PCH/header prerequisites.",
+    "Boost.Log and Boost.Thread are real shared dependencies; the original dynamic Boost.Log definition is retained.",
+    "No target compatibility implementation, font-resource stub, custom wx widget implementation or headless application shim is supplied.",
+    "The actual compiler dependency files, linker trace and loaded libraries must resolve this source-derived package proposal during the single future diagnostic."
+  ]
+}

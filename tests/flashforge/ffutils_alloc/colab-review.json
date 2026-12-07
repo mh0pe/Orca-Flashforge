@@ -1,0 +1,2112 @@
+{
+  "schema_version": 1,
+  "status": "passed_independent_collected_native_evidence_review",
+  "reviewer": "core_execution_review",
+  "review_kind": "independent_actual_saved_evidence_only",
+  "archive": {
+    "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/Orca-Flashforge-FFUtils-Allocation-Colab-001.zip",
+    "bytes": 8233964,
+    "sha256": "f86952caac447eda9bcc18d7d70c902f7ddd21df8050feb9f81c853ffe26421d"
+  },
+  "closure_review": {
+    "path": "/workspace/scratch/2643395b34b0/ffutils-alloc-preparation/independent-review/colab001/closure-review.json",
+    "bytes": 5156,
+    "sha256": "061bc6d44fd4e66a6adb24a097583c444560f548a519ed27c5189c1eb5c2db97"
+  },
+  "review_source": {
+    "path": "/workspace/scratch/2643395b34b0/ffutils-alloc-preparation/independent-review/colab001/native_review.py",
+    "bytes": 38830,
+    "sha256": "04562bccb2e04cc69800ba48364e763962f371f77d9ea80782f9772c4eb04ee8"
+  },
+  "original_report": {
+    "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/results.json",
+    "bytes": 1455913,
+    "sha256": "d83c6b96ab4be6a2a6048982954d3afac4de32584a81f55504dd5e2cea304fa2"
+  },
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "fixture_matches_current_main": true,
+  "source_and_fixture_preservation_dependency": 183,
+  "positive_execution": {
+    "binary": {
+      "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/test_ffutils_alloc",
+      "bytes": 1160616,
+      "sha256": "5bcd3ab5b4ce5de0cfbdb074f871c8a76ac12d19d894b7374bf672ed18cb23be"
+    },
+    "execution_input": {
+      "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/execution-input.json",
+      "bytes": 976,
+      "sha256": "cb6afe130792ad8b250043c1835838b8598e9bed3d4cdba580bf9ed5fe8f567e"
+    },
+    "command_record": {
+      "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/run.log.command.json",
+      "bytes": 689,
+      "sha256": "cad00b306ad4cfca5366086248949382fd4c4073c739fd6ad0e999df603da769"
+    },
+    "run_log": {
+      "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/run.log",
+      "bytes": 670,
+      "sha256": "08a3664c158dce06e86499fb64838dd1ffbdf87edb3d4e706e6632344164a949"
+    },
+    "returncode": 0,
+    "completed_cases": 3,
+    "completed_case_assertions": 16,
+    "exact_output_sequence_verified": true
+  },
+  "cases": 3,
+  "assertions": 16,
+  "assertions_per_case": [
+    3,
+    3,
+    10
+  ],
+  "positive_allocator_trace": {
+    "status": "passed",
+    "events_replayed": 1174,
+    "allocation_identities": 91,
+    "injected_failures": 3,
+    "exact_sequence_matches": [
+      "url_handle_failure",
+      "url_handle_restored",
+      "url_decode_failure",
+      "url_decode_restored",
+      "http_handle_failure"
+    ],
+    "successful_restoration_phases": [
+      "url_handle_restored",
+      "url_decode_restored",
+      "http_handle_restored"
+    ],
+    "global_callback_ledger_empty": true,
+    "coverage_credit": false,
+    "trace": {
+      "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/allocation-transcripts/allocation-trace.json",
+      "bytes": 97087,
+      "sha256": "9424c9d246d5877a13c0c423f85cceb6173694f2bff62c1c2a61a8b42c082b2f"
+    },
+    "phases": [
+      {
+        "name": "global_init",
+        "events": 0,
+        "live_before": 0,
+        "live_after": 0
+      },
+      {
+        "name": "version_profile",
+        "events": 0,
+        "live_before": 0,
+        "live_after": 0
+      },
+      {
+        "name": "probe_create",
+        "events": 12,
+        "live_before": 0,
+        "live_after": 5
+      },
+      {
+        "name": "probe_decode",
+        "events": 1,
+        "live_before": 5,
+        "live_after": 6
+      },
+      {
+        "name": "probe_free_decoded",
+        "events": 1,
+        "live_before": 6,
+        "live_after": 5
+      },
+      {
+        "name": "probe_cleanup",
+        "events": 146,
+        "live_before": 5,
+        "live_after": 0
+      },
+      {
+        "name": "url_handle_failure",
+        "events": 1,
+        "live_before": 0,
+        "live_after": 0
+      },
+      {
+        "name": "url_handle_restored",
+        "events": 160,
+        "live_before": 0,
+        "live_after": 0
+      },
+      {
+        "name": "url_decode_failure",
+        "events": 159,
+        "live_before": 0,
+        "live_after": 0
+      },
+      {
+        "name": "url_decode_restored",
+        "events": 160,
+        "live_before": 0,
+        "live_after": 0
+      },
+      {
+        "name": "http_handle_failure",
+        "events": 1,
+        "live_before": 0,
+        "live_after": 0
+      },
+      {
+        "name": "http_handle_restored",
+        "events": 533,
+        "live_before": 0,
+        "live_after": 0
+      },
+      {
+        "name": "global_cleanup",
+        "events": 0,
+        "live_before": 0,
+        "live_after": 0
+      }
+    ],
+    "allocator_kind_counts": {
+      "calloc": 29,
+      "free": 1080,
+      "strdup": 38,
+      "malloc": 17,
+      "realloc": 10
+    },
+    "peak_live_allocations": 59,
+    "initial_handle_calloc_bytes": 5400,
+    "decoder_malloc_bytes": 9,
+    "cleanup_events": 0,
+    "cleanup_has_no_new_allocations": true,
+    "assertions_observed": 16,
+    "semantic_failure": null
+  },
+  "exact_source_controls": [
+    {
+      "binary": {
+        "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/mutants/discard_url_input_when_handle_allocation_fails/test_ffutils_alloc",
+        "bytes": 493968,
+        "sha256": "b59a3127194062b4adbf1c4722b861751d617763e355bf57a606edea4c1bedda"
+      },
+      "execution_input": {
+        "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/mutants/discard_url_input_when_handle_allocation_fails/execution-input.json",
+        "bytes": 1196,
+        "sha256": "b293d1bffc02af8a837947d4cbd37ed0031867ed7e4210fdea25f3fed9624004"
+      },
+      "command_record": {
+        "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/mutants/discard_url_input_when_handle_allocation_fails/run.log.command.json",
+        "bytes": 799,
+        "sha256": "84f8adff54e351ca8c854a84b0a9b0c3a677e1877fb754075148216e2d927a19"
+      },
+      "run_log": {
+        "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/mutants/discard_url_input_when_handle_allocation_fails/run.log",
+        "bytes": 357,
+        "sha256": "6caff9cd9e9aacf5689fc8790f2b0201476a4ed64a14756d0476eca7f1bd9aa3"
+      },
+      "returncode": 1,
+      "completed_cases": 0,
+      "completed_case_assertions": 0,
+      "exact_output_sequence_verified": true,
+      "name": "discard_url_input_when_handle_allocation_fails",
+      "changed_source": {
+        "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/mutants/discard_url_input_when_handle_allocation_fails/FFUtils.cpp",
+        "bytes": 18557,
+        "sha256": "49eb20c29fc1c4766ab063228614ae11343e29b98c9e868440562f9e85d99b6a"
+      },
+      "exact_single_edit": {
+        "before": "    if (curl == nullptr) {\n        return str;\n    }",
+        "after": "    if (curl == nullptr) {\n        return std::string();\n    }"
+      },
+      "exact_assertion": "FAIL ffutils_alloc: 513: init_failure_result == encoded",
+      "allocation_trace": {
+        "status": "passed",
+        "events_replayed": 161,
+        "allocation_identities": 6,
+        "injected_failures": 1,
+        "exact_sequence_matches": [
+          "url_handle_failure"
+        ],
+        "successful_restoration_phases": [],
+        "global_callback_ledger_empty": true,
+        "coverage_credit": false,
+        "trace": {
+          "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/mutants/discard_url_input_when_handle_allocation_fails/allocation-transcripts/allocation-trace.json",
+          "bytes": 14330,
+          "sha256": "74c5e388f7ac4a889e2a430e247bb93ed22e728235ec5de164e1e09b979f3436"
+        },
+        "phases": [
+          {
+            "name": "global_init",
+            "events": 0,
+            "live_before": 0,
+            "live_after": 0
+          },
+          {
+            "name": "version_profile",
+            "events": 0,
+            "live_before": 0,
+            "live_after": 0
+          },
+          {
+            "name": "probe_create",
+            "events": 12,
+            "live_before": 0,
+            "live_after": 5
+          },
+          {
+            "name": "probe_decode",
+            "events": 1,
+            "live_before": 5,
+            "live_after": 6
+          },
+          {
+            "name": "probe_free_decoded",
+            "events": 1,
+            "live_before": 6,
+            "live_after": 5
+          },
+          {
+            "name": "probe_cleanup",
+            "events": 146,
+            "live_before": 5,
+            "live_after": 0
+          },
+          {
+            "name": "url_handle_failure",
+            "events": 1,
+            "live_before": 0,
+            "live_after": 0
+          },
+          {
+            "name": "global_cleanup",
+            "events": 0,
+            "live_before": 0,
+            "live_after": 0
+          }
+        ],
+        "allocator_kind_counts": {
+          "calloc": 2,
+          "free": 154,
+          "strdup": 4,
+          "malloc": 1
+        },
+        "peak_live_allocations": 6,
+        "initial_handle_calloc_bytes": 5400,
+        "decoder_malloc_bytes": 9,
+        "cleanup_events": 0,
+        "cleanup_has_no_new_allocations": true,
+        "assertions_observed": 1,
+        "semantic_failure": "513: init_failure_result == encoded"
+      },
+      "actual_dependency_files": 3800,
+      "fixture_dependency_files": 2916,
+      "instrumented": false
+    },
+    {
+      "binary": {
+        "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/mutants/discard_url_input_when_decoder_allocation_fails/test_ffutils_alloc",
+        "bytes": 493968,
+        "sha256": "8e63d6f22f949523243b22de181136f4e4bc7e8c49052b8451498564fb8daade"
+      },
+      "execution_input": {
+        "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/mutants/discard_url_input_when_decoder_allocation_fails/execution-input.json",
+        "bytes": 1200,
+        "sha256": "a30d6c1c8f7bc5969261f868449bad3b298c3b1cb176222a933bb309165424fa"
+      },
+      "command_record": {
+        "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/mutants/discard_url_input_when_decoder_allocation_fails/run.log.command.json",
+        "bytes": 801,
+        "sha256": "10c02c367016ff66e049b9f97acf97b86b1101d5d7e54e9c58cbcdc061b7b7c9"
+      },
+      "run_log": {
+        "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/mutants/discard_url_input_when_decoder_allocation_fails/run.log",
+        "bytes": 485,
+        "sha256": "b246b12da0d33d0c2f0f614ca0bb052fc7f1eb275b4a6461073cd769e9003c6d"
+      },
+      "returncode": 1,
+      "completed_cases": 1,
+      "completed_case_assertions": 3,
+      "exact_output_sequence_verified": true,
+      "name": "discard_url_input_when_decoder_allocation_fails",
+      "changed_source": {
+        "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/mutants/discard_url_input_when_decoder_allocation_fails/FFUtils.cpp",
+        "bytes": 18557,
+        "sha256": "386cad0ccbb2ee7f5c6575a15185f2e8f45e9f72b522eb02c5f855cbffef4342"
+      },
+      "exact_single_edit": {
+        "before": "    if (decodedStr == nullptr) {\n        return str;\n    }",
+        "after": "    if (decodedStr == nullptr) {\n        return std::string();\n    }"
+      },
+      "exact_assertion": "FAIL ffutils_alloc: 525: decode_failure_result == encoded",
+      "allocation_trace": {
+        "status": "passed",
+        "events_replayed": 480,
+        "allocation_identities": 17,
+        "injected_failures": 2,
+        "exact_sequence_matches": [
+          "url_handle_failure",
+          "url_handle_restored",
+          "url_decode_failure"
+        ],
+        "successful_restoration_phases": [
+          "url_handle_restored"
+        ],
+        "global_callback_ledger_empty": true,
+        "coverage_credit": false,
+        "trace": {
+          "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/mutants/discard_url_input_when_decoder_allocation_fails/allocation-transcripts/allocation-trace.json",
+          "bytes": 40150,
+          "sha256": "332fbae7ca8eb90c77f73d2f0eb75b2f18786b43e178cc39cf12d18c855fd3ef"
+        },
+        "phases": [
+          {
+            "name": "global_init",
+            "events": 0,
+            "live_before": 0,
+            "live_after": 0
+          },
+          {
+            "name": "version_profile",
+            "events": 0,
+            "live_before": 0,
+            "live_after": 0
+          },
+          {
+            "name": "probe_create",
+            "events": 12,
+            "live_before": 0,
+            "live_after": 5
+          },
+          {
+            "name": "probe_decode",
+            "events": 1,
+            "live_before": 5,
+            "live_after": 6
+          },
+          {
+            "name": "probe_free_decoded",
+            "events": 1,
+            "live_before": 6,
+            "live_after": 5
+          },
+          {
+            "name": "probe_cleanup",
+            "events": 146,
+            "live_before": 5,
+            "live_after": 0
+          },
+          {
+            "name": "url_handle_failure",
+            "events": 1,
+            "live_before": 0,
+            "live_after": 0
+          },
+          {
+            "name": "url_handle_restored",
+            "events": 160,
+            "live_before": 0,
+            "live_after": 0
+          },
+          {
+            "name": "url_decode_failure",
+            "events": 159,
+            "live_before": 0,
+            "live_after": 0
+          },
+          {
+            "name": "global_cleanup",
+            "events": 0,
+            "live_before": 0,
+            "live_after": 0
+          }
+        ],
+        "allocator_kind_counts": {
+          "calloc": 4,
+          "free": 461,
+          "strdup": 12,
+          "malloc": 3
+        },
+        "peak_live_allocations": 6,
+        "initial_handle_calloc_bytes": 5400,
+        "decoder_malloc_bytes": 9,
+        "cleanup_events": 0,
+        "cleanup_has_no_new_allocations": true,
+        "assertions_observed": 4,
+        "semantic_failure": "525: decode_failure_result == encoded"
+      },
+      "actual_dependency_files": 3800,
+      "fixture_dependency_files": 2916,
+      "instrumented": false
+    },
+    {
+      "binary": {
+        "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/mutants/wrong_http_status_when_handle_allocation_fails/test_ffutils_alloc",
+        "bytes": 493968,
+        "sha256": "1608c0f0ebde2514c6f8d4e626d5a7d636c7d4cc885957093b9294e5e9cba420"
+      },
+      "execution_input": {
+        "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/mutants/wrong_http_status_when_handle_allocation_fails/execution-input.json",
+        "bytes": 1196,
+        "sha256": "eacde419abefe62e325202f07322b4b0ce4854a9d9457cf047d071e11de9013a"
+      },
+      "command_record": {
+        "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/mutants/wrong_http_status_when_handle_allocation_fails/run.log.command.json",
+        "bytes": 798,
+        "sha256": "dc120ea3cf29b90e3d17a0bca7d43bb4e6548ade997c6147e15fd5942eb4fb29"
+      },
+      "run_log": {
+        "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/mutants/wrong_http_status_when_handle_allocation_fails/run.log",
+        "bytes": 600,
+        "sha256": "3d00087ac2bd10eb6ef33e005e6c1793f58a693e9d84ff5fe7e1ce49c602f61a"
+      },
+      "returncode": 1,
+      "completed_cases": 2,
+      "completed_case_assertions": 6,
+      "exact_output_sequence_verified": true,
+      "name": "wrong_http_status_when_handle_allocation_fails",
+      "changed_source": {
+        "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/mutants/wrong_http_status_when_handle_allocation_fails/FFUtils.cpp",
+        "bytes": 18546,
+        "sha256": "0486df7dc6b8ebcc252893992abf90fc2ffa42fe34f56c85fcdfb97590dff9a5"
+      },
+      "exact_single_edit": {
+        "before": "    if (curl == nullptr) {\n        return -1;\n    }",
+        "after": "    if (curl == nullptr) {\n        return 0;\n    }"
+      },
+      "exact_assertion": "FAIL ffutils_alloc: 543: failed_status == -1",
+      "allocation_trace": {
+        "status": "passed",
+        "events_replayed": 641,
+        "allocation_identities": 23,
+        "injected_failures": 3,
+        "exact_sequence_matches": [
+          "url_handle_failure",
+          "url_handle_restored",
+          "url_decode_failure",
+          "url_decode_restored",
+          "http_handle_failure"
+        ],
+        "successful_restoration_phases": [
+          "url_handle_restored",
+          "url_decode_restored"
+        ],
+        "global_callback_ledger_empty": true,
+        "coverage_credit": false,
+        "trace": {
+          "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/mutants/wrong_http_status_when_handle_allocation_fails/allocation-transcripts/allocation-trace.json",
+          "bytes": 53458,
+          "sha256": "58e71c1caafa362a9b3aa50a0c816b1d8e44a0544387c1e251dd4d1466d2c15f"
+        },
+        "phases": [
+          {
+            "name": "global_init",
+            "events": 0,
+            "live_before": 0,
+            "live_after": 0
+          },
+          {
+            "name": "version_profile",
+            "events": 0,
+            "live_before": 0,
+            "live_after": 0
+          },
+          {
+            "name": "probe_create",
+            "events": 12,
+            "live_before": 0,
+            "live_after": 5
+          },
+          {
+            "name": "probe_decode",
+            "events": 1,
+            "live_before": 5,
+            "live_after": 6
+          },
+          {
+            "name": "probe_free_decoded",
+            "events": 1,
+            "live_before": 6,
+            "live_after": 5
+          },
+          {
+            "name": "probe_cleanup",
+            "events": 146,
+            "live_before": 5,
+            "live_after": 0
+          },
+          {
+            "name": "url_handle_failure",
+            "events": 1,
+            "live_before": 0,
+            "live_after": 0
+          },
+          {
+            "name": "url_handle_restored",
+            "events": 160,
+            "live_before": 0,
+            "live_after": 0
+          },
+          {
+            "name": "url_decode_failure",
+            "events": 159,
+            "live_before": 0,
+            "live_after": 0
+          },
+          {
+            "name": "url_decode_restored",
+            "events": 160,
+            "live_before": 0,
+            "live_after": 0
+          },
+          {
+            "name": "http_handle_failure",
+            "events": 1,
+            "live_before": 0,
+            "live_after": 0
+          },
+          {
+            "name": "global_cleanup",
+            "events": 0,
+            "live_before": 0,
+            "live_after": 0
+          }
+        ],
+        "allocator_kind_counts": {
+          "calloc": 6,
+          "free": 615,
+          "strdup": 16,
+          "malloc": 4
+        },
+        "peak_live_allocations": 6,
+        "initial_handle_calloc_bytes": 5400,
+        "decoder_malloc_bytes": 9,
+        "cleanup_events": 0,
+        "cleanup_has_no_new_allocations": true,
+        "assertions_observed": 7,
+        "semantic_failure": "543: failed_status == -1"
+      },
+      "actual_dependency_files": 3800,
+      "fixture_dependency_files": 2916,
+      "instrumented": false
+    }
+  ],
+  "loopback": {
+    "request": {
+      "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/allocation-transcripts/http-request.bin",
+      "bytes": 70,
+      "sha256": "ed697a52abb0de173c1a79d70d921ec50908812851f5bae96023a6b4d5be61d2"
+    },
+    "response": {
+      "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/allocation-transcripts/http-response.bin",
+      "bytes": 90,
+      "sha256": "30557db49582a79590bd739d3491ca8014538933f065843372021d1574a66437"
+    },
+    "endpoint": "127.0.0.1:46387",
+    "requests": 1,
+    "method": "GET",
+    "path": "/allocation-probe",
+    "response_status": 204,
+    "positive_failure_had_no_pending_connection": true,
+    "exact_response_and_full_request_verified": true,
+    "user_agent_not_transmitted": true,
+    "note": "Original HTTPHEADER option is commented; this review does not claim the userAgent argument was sent."
+  },
+  "build": {
+    "command_records_verified": 17,
+    "original_TUs": 1,
+    "fixture_TUs": 1,
+    "control_original_TUs": 3,
+    "control_fixture_TUs": 1,
+    "all_six_compiles_and_four_links_completed_zero": true,
+    "positive_dependency_files": 3801,
+    "original_TU_dependency_files": 3800,
+    "fixture_dependency_files": 2916,
+    "every_actual_compile_input_has_a_report_identity": true,
+    "genuine_original_PCH_and_retained_generated_header_in_both_positive_units": true,
+    "control_dependency_sets_match_positive_except_exact_mutant_source": true,
+    "control_profile_artifacts": 0,
+    "protected_positive_artifacts": 15,
+    "section_gc": true,
+    "positive_link_trace_paths": 31,
+    "complete_positive_link_diagnostic_lines": 2260,
+    "external_SDK_bytes_locally_reverified": false
+  },
+  "raw_GCC": {
+    "reports": [
+      {
+        "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/FFUtils.gcov.json.gz",
+        "bytes": 63281,
+        "sha256": "fb0f1b7c36d8a940fc4b532ab3c06434fae082ae78027758213cdb7102072c19",
+        "source_file_records": 119,
+        "gcc_version": "13.3.0"
+      },
+      {
+        "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/build/colab-ffutils_alloc/test_ffutils_alloc.gcov.json.gz",
+        "bytes": 64756,
+        "sha256": "58ffa115d4a2a5ed0f4f8130b0def07e723ad35de7c86f33456230583f0f17b4",
+        "source_file_records": 98,
+        "gcc_version": "13.3.0"
+      }
+    ],
+    "record_counts": {
+      "line": 6180,
+      "branch": 3709,
+      "function": 1944
+    },
+    "negative_or_noninteger_counts": 0,
+    "raw_bytes_rewritten_or_counts_ignored": false,
+    "target_coverage_independently_reconstructed": {
+      "src/slic3r/GUI/FFUtils.cpp": {
+        "physical_lines": 358,
+        "covered_physical_lines": 48,
+        "raw_branches": 724,
+        "covered_raw_branches": 36,
+        "uncovered_throw_branches": 229,
+        "emitted_functions": 33,
+        "executed_functions": 3,
+        "body_observation_counts": {
+          "emitted_without_execution": 30,
+          "executed_source_span_candidate": 3
+        },
+        "explicit_body_count": 33,
+        "executed_functions_actual": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils11urlUnescapeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+            "demangled_name": "Slic3r::GUI::FFUtils::urlUnescape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+            "start_line": 475,
+            "start_column": 13,
+            "end_line": 489,
+            "end_column": 1,
+            "blocks": 28,
+            "blocks_executed": 21,
+            "execution_count": 4
+          },
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils14getHttpHeadersERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorIS7_SaIS7_EES9_RSt3mapIS7_S7_St4lessIS7_ESaISt4pairIS8_S7_EEEi",
+            "demangled_name": "Slic3r::GUI::FFUtils::getHttpHeaders(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >&, int)",
+            "start_line": 491,
+            "start_column": 6,
+            "end_line": 538,
+            "end_column": 1,
+            "blocks": 27,
+            "blocks_executed": 23,
+            "execution_count": 2
+          },
+          {
+            "name": "_ZZN6Slic3r3GUI7FFUtils14getHttpHeadersERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorIS7_SaIS7_EES9_RSt3mapIS7_S7_St4lessIS7_ESaISt4pairIS8_S7_EEEiENKUlPcmmPvE_clESN_mmSO_",
+            "demangled_name": "Slic3r::GUI::FFUtils::getHttpHeaders(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >&, int)::{lambda(char*, unsigned long, unsigned long, void*)#1}::operator()(char*, unsigned long, unsigned long, void*) const",
+            "start_line": 496,
+            "start_column": 9,
+            "end_line": 513,
+            "end_column": 9,
+            "blocks": 36,
+            "blocks_executed": 30,
+            "execution_count": 5
+          }
+        ],
+        "all_body_span_hashes_verified": true
+      },
+      "src/slic3r/GUI/FFUtils.hpp": {
+        "physical_lines": 3,
+        "covered_physical_lines": 2,
+        "raw_branches": 4,
+        "covered_raw_branches": 2,
+        "uncovered_throw_branches": 2,
+        "emitted_functions": 2,
+        "executed_functions": 1,
+        "body_observation_counts": {
+          "emitted_without_execution": 1,
+          "executed_source_span_candidate": 1
+        },
+        "explicit_body_count": 2,
+        "executed_functions_actual": [
+          {
+            "name": "_ZN6Slic3r3GUI15FFPrinterPresetC2ENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_S7_",
+            "demangled_name": "Slic3r::GUI::FFPrinterPreset::FFPrinterPreset(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)",
+            "start_line": 32,
+            "start_column": 5,
+            "end_line": 33,
+            "end_column": 67,
+            "blocks": 8,
+            "blocks_executed": 5,
+            "execution_count": 8
+          }
+        ],
+        "all_body_span_hashes_verified": true
+      }
+    },
+    "guard_return_counts": {
+      "479": 1,
+      "485": 1,
+      "520": 1
+    },
+    "function_start_counts": {
+      "475": 4,
+      "491": 2
+    },
+    "positive_only_no_control_or_prior_profile_merge": true
+  },
+  "source_obligations": {
+    "inventory": {
+      "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/evidence/Orca-Flashforge/tests/flashforge/ffutils_alloc/source-obligations.json",
+      "bytes": 37753,
+      "sha256": "9782d2cd8b45541d999e913c944582edd96806252d48871daadaa04df8c2dd1a"
+    },
+    "kind": "pinned_lexical_source_inventory_not_native_ast",
+    "original_bodies_retained": 35,
+    "all_original_body_spans_rehashed": true,
+    "seven_application_dependent_zero_execution_records": [
+      {
+        "name": "unsigned short FFUtils::getPid(int curId)",
+        "definition_extent": {
+          "start": {
+            "line": 56,
+            "column": 1
+          },
+          "end": {
+            "line": 70,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils6getPidEi",
+            "demangled_name": "Slic3r::GUI::FFUtils::getPid(int)",
+            "start_line": 56,
+            "start_column": 16,
+            "end_line": 70,
+            "end_column": 1,
+            "blocks": 12,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "std::string FFUtils::flashforgeWebsite()",
+        "definition_extent": {
+          "start": {
+            "line": 374,
+            "column": 1
+          },
+          "end": {
+            "line": 381,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils17flashforgeWebsiteB5cxx11Ev",
+            "demangled_name": "Slic3r::GUI::FFUtils::flashforgeWebsite[abi:cxx11]()",
+            "start_line": 374,
+            "start_column": 13,
+            "end_line": 381,
+            "end_column": 1,
+            "blocks": 37,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "wxString FFUtils::privacyPolicy()",
+        "definition_extent": {
+          "start": {
+            "line": 383,
+            "column": 1
+          },
+          "end": {
+            "line": 390,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils13privacyPolicyEv",
+            "demangled_name": "Slic3r::GUI::FFUtils::privacyPolicy()",
+            "start_line": 383,
+            "start_column": 10,
+            "end_line": 390,
+            "end_column": 1,
+            "blocks": 25,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "wxString FFUtils::userAgreement()",
+        "definition_extent": {
+          "start": {
+            "line": 392,
+            "column": 1
+          },
+          "end": {
+            "line": 399,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils13userAgreementEv",
+            "demangled_name": "Slic3r::GUI::FFUtils::userAgreement()",
+            "start_line": 392,
+            "start_column": 10,
+            "end_line": 399,
+            "end_column": 1,
+            "blocks": 25,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "wxString FFUtils::userRegister()",
+        "definition_extent": {
+          "start": {
+            "line": 401,
+            "column": 1
+          },
+          "end": {
+            "line": 420,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils12userRegisterEv",
+            "demangled_name": "Slic3r::GUI::FFUtils::userRegister()",
+            "start_line": 401,
+            "start_column": 10,
+            "end_line": 420,
+            "end_column": 1,
+            "blocks": 49,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "wxString FFUtils::passwordForget()",
+        "definition_extent": {
+          "start": {
+            "line": 422,
+            "column": 1
+          },
+          "end": {
+            "line": 441,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils14passwordForgetEv",
+            "demangled_name": "Slic3r::GUI::FFUtils::passwordForget()",
+            "start_line": 422,
+            "start_column": 10,
+            "end_line": 441,
+            "end_column": 1,
+            "blocks": 49,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "wxWebView *FFUtils::CreateWebView(wxWindow *parent)",
+        "definition_extent": {
+          "start": {
+            "line": 540,
+            "column": 1
+          },
+          "end": {
+            "line": 549,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils13CreateWebViewEP8wxWindow",
+            "demangled_name": "Slic3r::GUI::FFUtils::CreateWebView(wxWindow*)",
+            "start_line": 540,
+            "start_column": 12,
+            "end_line": 549,
+            "end_column": 1,
+            "blocks": 19,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      }
+    ],
+    "seven_text_sections_observed_removed_by_linker": true,
+    "observations": [
+      {
+        "name": "wxString FFUtils::getBitmapFileName(unsigned short pid)",
+        "definition_extent": {
+          "start": {
+            "line": 32,
+            "column": 1
+          },
+          "end": {
+            "line": 38,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils17getBitmapFileNameEt",
+            "demangled_name": "Slic3r::GUI::FFUtils::getBitmapFileName(unsigned short)",
+            "start_line": 32,
+            "start_column": 10,
+            "end_line": 38,
+            "end_column": 1,
+            "blocks": 10,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "std::string FFUtils::getPrinterName(unsigned short pid)",
+        "definition_extent": {
+          "start": {
+            "line": 40,
+            "column": 1
+          },
+          "end": {
+            "line": 46,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils14getPrinterNameB5cxx11Et",
+            "demangled_name": "Slic3r::GUI::FFUtils::getPrinterName[abi:cxx11](unsigned short)",
+            "start_line": 40,
+            "start_column": 13,
+            "end_line": 46,
+            "end_column": 1,
+            "blocks": 17,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "std::string FFUtils::getPrinterModelId(unsigned short pid)",
+        "definition_extent": {
+          "start": {
+            "line": 48,
+            "column": 1
+          },
+          "end": {
+            "line": 54,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils17getPrinterModelIdB5cxx11Et",
+            "demangled_name": "Slic3r::GUI::FFUtils::getPrinterModelId[abi:cxx11](unsigned short)",
+            "start_line": 48,
+            "start_column": 13,
+            "end_line": 54,
+            "end_column": 1,
+            "blocks": 17,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "unsigned short FFUtils::getPid(int curId)",
+        "definition_extent": {
+          "start": {
+            "line": 56,
+            "column": 1
+          },
+          "end": {
+            "line": 70,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils6getPidEi",
+            "demangled_name": "Slic3r::GUI::FFUtils::getPid(int)",
+            "start_line": 56,
+            "start_column": 16,
+            "end_line": 70,
+            "end_column": 1,
+            "blocks": 12,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "bool FFUtils::isPrinterSupportAms(unsigned short pid)",
+        "definition_extent": {
+          "start": {
+            "line": 72,
+            "column": 1
+          },
+          "end": {
+            "line": 78,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils19isPrinterSupportAmsEt",
+            "demangled_name": "Slic3r::GUI::FFUtils::isPrinterSupportAms(unsigned short)",
+            "start_line": 72,
+            "start_column": 6,
+            "end_line": 78,
+            "end_column": 1,
+            "blocks": 6,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "bool FFUtils::isPrinterSupportCoolingFan(unsigned short pid)",
+        "definition_extent": {
+          "start": {
+            "line": 80,
+            "column": 1
+          },
+          "end": {
+            "line": 86,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils26isPrinterSupportCoolingFanEt",
+            "demangled_name": "Slic3r::GUI::FFUtils::isPrinterSupportCoolingFan(unsigned short)",
+            "start_line": 80,
+            "start_column": 6,
+            "end_line": 86,
+            "end_column": 1,
+            "blocks": 4,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "bool FFUtils::isPrinterSupportDeviceFilter(unsigned short pid)",
+        "definition_extent": {
+          "start": {
+            "line": 88,
+            "column": 1
+          },
+          "end": {
+            "line": 94,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils28isPrinterSupportDeviceFilterEt",
+            "demangled_name": "Slic3r::GUI::FFUtils::isPrinterSupportDeviceFilter(unsigned short)",
+            "start_line": 88,
+            "start_column": 6,
+            "end_line": 94,
+            "end_column": 1,
+            "blocks": 6,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "bool FFUtils::isNozzlesPrinter(unsigned short pid)",
+        "definition_extent": {
+          "start": {
+            "line": 96,
+            "column": 1
+          },
+          "end": {
+            "line": 103,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils16isNozzlesPrinterEt",
+            "demangled_name": "Slic3r::GUI::FFUtils::isNozzlesPrinter(unsigned short)",
+            "start_line": 96,
+            "start_column": 6,
+            "end_line": 103,
+            "end_column": 1,
+            "blocks": 4,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "wxString FFUtils::convertStatus(const std::string& status)",
+        "definition_extent": {
+          "start": {
+            "line": 105,
+            "column": 1
+          },
+          "end": {
+            "line": 132,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils13convertStatusERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+            "demangled_name": "Slic3r::GUI::FFUtils::convertStatus(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+            "start_line": 105,
+            "start_column": 10,
+            "end_line": 132,
+            "end_column": 1,
+            "blocks": 69,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "wxString FFUtils::convertStatus(const std::string& status, wxColour& color)",
+        "definition_extent": {
+          "start": {
+            "line": 134,
+            "column": 1
+          },
+          "end": {
+            "line": 168,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils13convertStatusERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEER8wxColour",
+            "demangled_name": "Slic3r::GUI::FFUtils::convertStatus(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, wxColour&)",
+            "start_line": 134,
+            "start_column": 10,
+            "end_line": 168,
+            "end_column": 1,
+            "blocks": 111,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "wxString FFUtils::converDeviceError(const std::string &error)",
+        "definition_extent": {
+          "start": {
+            "line": 170,
+            "column": 1
+          },
+          "end": {
+            "line": 213,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils17converDeviceErrorERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+            "demangled_name": "Slic3r::GUI::FFUtils::converDeviceError(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+            "start_line": 170,
+            "start_column": 10,
+            "end_line": 213,
+            "end_column": 1,
+            "blocks": 138,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "std::string FFUtils::utf8Substr(const std::string &str, int start, int length)",
+        "definition_extent": {
+          "start": {
+            "line": 215,
+            "column": 1
+          },
+          "end": {
+            "line": 225,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils10utf8SubstrERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEii",
+            "demangled_name": "Slic3r::GUI::FFUtils::utf8Substr(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, int)",
+            "start_line": 215,
+            "start_column": 13,
+            "end_line": 225,
+            "end_column": 1,
+            "blocks": 13,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "std::string FFUtils::truncateString(const std::string &s, size_t length)",
+        "definition_extent": {
+          "start": {
+            "line": 227,
+            "column": 1
+          },
+          "end": {
+            "line": 236,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils14truncateStringERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEm",
+            "demangled_name": "Slic3r::GUI::FFUtils::truncateString(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long)",
+            "start_line": 227,
+            "start_column": 13,
+            "end_line": 236,
+            "end_column": 1,
+            "blocks": 30,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "std::string FFUtils::wxString2StdString(const wxString& str)",
+        "definition_extent": {
+          "start": {
+            "line": 238,
+            "column": 1
+          },
+          "end": {
+            "line": 241,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils18wxString2StdStringB5cxx11ERK8wxString",
+            "demangled_name": "Slic3r::GUI::FFUtils::wxString2StdString[abi:cxx11](wxString const&)",
+            "start_line": 238,
+            "start_column": 13,
+            "end_line": 241,
+            "end_column": 1,
+            "blocks": 22,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "wxString FFUtils::trimString(wxDC &dc, const wxString &str, int width)",
+        "definition_extent": {
+          "start": {
+            "line": 243,
+            "column": 1
+          },
+          "end": {
+            "line": 257,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils10trimStringER4wxDCRK8wxStringi",
+            "demangled_name": "Slic3r::GUI::FFUtils::trimString(wxDC&, wxString const&, int)",
+            "start_line": 243,
+            "start_column": 10,
+            "end_line": 257,
+            "end_column": 1,
+            "blocks": 30,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "wxString FFUtils::elideString(wxWindow* wnd, const wxString& str, int width)",
+        "definition_extent": {
+          "start": {
+            "line": 259,
+            "column": 1
+          },
+          "end": {
+            "line": 274,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils11elideStringEP8wxWindowRK8wxStringi",
+            "demangled_name": "Slic3r::GUI::FFUtils::elideString(wxWindow*, wxString const&, int)",
+            "start_line": 259,
+            "start_column": 10,
+            "end_line": 274,
+            "end_column": 1,
+            "blocks": 36,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "wxString FFUtils::elideString(wxWindow* wnd, const wxString& str, int width, int lines)",
+        "definition_extent": {
+          "start": {
+            "line": 276,
+            "column": 1
+          },
+          "end": {
+            "line": 312,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils11elideStringEP8wxWindowRK8wxStringii",
+            "demangled_name": "Slic3r::GUI::FFUtils::elideString(wxWindow*, wxString const&, int, int)",
+            "start_line": 276,
+            "start_column": 10,
+            "end_line": 312,
+            "end_column": 1,
+            "blocks": 89,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "wxString FFUtils::wrapString(wxWindow* wnd, const wxString& str, int width)",
+        "definition_extent": {
+          "start": {
+            "line": 314,
+            "column": 1
+          },
+          "end": {
+            "line": 337,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils10wrapStringEP8wxWindowRK8wxStringi",
+            "demangled_name": "Slic3r::GUI::FFUtils::wrapString(wxWindow*, wxString const&, int)",
+            "start_line": 314,
+            "start_column": 10,
+            "end_line": 337,
+            "end_column": 1,
+            "blocks": 61,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "wxString FFUtils::wrapString(wxDC &dc, const wxString &str, int width)",
+        "definition_extent": {
+          "start": {
+            "line": 339,
+            "column": 1
+          },
+          "end": {
+            "line": 361,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils10wrapStringER4wxDCRK8wxStringi",
+            "demangled_name": "Slic3r::GUI::FFUtils::wrapString(wxDC&, wxString const&, int)",
+            "start_line": 339,
+            "start_column": 10,
+            "end_line": 361,
+            "end_column": 1,
+            "blocks": 25,
+            "blocks_executed": 0,
+            "execution_count": 0
+          },
+          {
+            "name": "_ZZN6Slic3r3GUI7FFUtils10wrapStringER4wxDCRK8wxStringiENKUlS6_mE_clES6_m",
+            "demangled_name": "Slic3r::GUI::FFUtils::wrapString(wxDC&, wxString const&, int)::{lambda(wxString const&, unsigned long)#1}::operator()(wxString const&, unsigned long) const",
+            "start_line": 341,
+            "start_column": 29,
+            "end_line": 348,
+            "end_column": 5,
+            "blocks": 18,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "wxString FFUtils::wrapString(wxDC &dc, const wxString &str, int width)::<lambda@341:29>",
+        "definition_extent": {
+          "start": {
+            "line": 341,
+            "column": 29
+          },
+          "end": {
+            "line": 348,
+            "column": 6
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZZN6Slic3r3GUI7FFUtils10wrapStringER4wxDCRK8wxStringiENKUlS6_mE_clES6_m",
+            "demangled_name": "Slic3r::GUI::FFUtils::wrapString(wxDC&, wxString const&, int)::{lambda(wxString const&, unsigned long)#1}::operator()(wxString const&, unsigned long) const",
+            "start_line": 341,
+            "start_column": 29,
+            "end_line": 348,
+            "end_column": 5,
+            "blocks": 18,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "int FFUtils::getStringLines(const wxString& str)",
+        "definition_extent": {
+          "start": {
+            "line": 363,
+            "column": 1
+          },
+          "end": {
+            "line": 372,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils14getStringLinesERK8wxString",
+            "demangled_name": "Slic3r::GUI::FFUtils::getStringLines(wxString const&)",
+            "start_line": 363,
+            "start_column": 5,
+            "end_line": 372,
+            "end_column": 1,
+            "blocks": 6,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "std::string FFUtils::flashforgeWebsite()",
+        "definition_extent": {
+          "start": {
+            "line": 374,
+            "column": 1
+          },
+          "end": {
+            "line": 381,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils17flashforgeWebsiteB5cxx11Ev",
+            "demangled_name": "Slic3r::GUI::FFUtils::flashforgeWebsite[abi:cxx11]()",
+            "start_line": 374,
+            "start_column": 13,
+            "end_line": 381,
+            "end_column": 1,
+            "blocks": 37,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "wxString FFUtils::privacyPolicy()",
+        "definition_extent": {
+          "start": {
+            "line": 383,
+            "column": 1
+          },
+          "end": {
+            "line": 390,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils13privacyPolicyEv",
+            "demangled_name": "Slic3r::GUI::FFUtils::privacyPolicy()",
+            "start_line": 383,
+            "start_column": 10,
+            "end_line": 390,
+            "end_column": 1,
+            "blocks": 25,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "wxString FFUtils::userAgreement()",
+        "definition_extent": {
+          "start": {
+            "line": 392,
+            "column": 1
+          },
+          "end": {
+            "line": 399,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils13userAgreementEv",
+            "demangled_name": "Slic3r::GUI::FFUtils::userAgreement()",
+            "start_line": 392,
+            "start_column": 10,
+            "end_line": 399,
+            "end_column": 1,
+            "blocks": 25,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "wxString FFUtils::userRegister()",
+        "definition_extent": {
+          "start": {
+            "line": 401,
+            "column": 1
+          },
+          "end": {
+            "line": 420,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils12userRegisterEv",
+            "demangled_name": "Slic3r::GUI::FFUtils::userRegister()",
+            "start_line": 401,
+            "start_column": 10,
+            "end_line": 420,
+            "end_column": 1,
+            "blocks": 49,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "wxString FFUtils::passwordForget()",
+        "definition_extent": {
+          "start": {
+            "line": 422,
+            "column": 1
+          },
+          "end": {
+            "line": 441,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils14passwordForgetEv",
+            "demangled_name": "Slic3r::GUI::FFUtils::passwordForget()",
+            "start_line": 422,
+            "start_column": 10,
+            "end_line": 441,
+            "end_column": 1,
+            "blocks": 49,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "wxRect FFUtils::calcContainedRect(const wxSize &containerSize, const wxSize &imgSize, bool enlarge)",
+        "definition_extent": {
+          "start": {
+            "line": 443,
+            "column": 1
+          },
+          "end": {
+            "line": 466,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils17calcContainedRectERK6wxSizeS4_b",
+            "demangled_name": "Slic3r::GUI::FFUtils::calcContainedRect(wxSize const&, wxSize const&, bool)",
+            "start_line": 443,
+            "start_column": 8,
+            "end_line": 466,
+            "end_column": 1,
+            "blocks": 18,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "std::string FFUtils::getTimestampMsStr()",
+        "definition_extent": {
+          "start": {
+            "line": 468,
+            "column": 1
+          },
+          "end": {
+            "line": 473,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils17getTimestampMsStrB5cxx11Ev",
+            "demangled_name": "Slic3r::GUI::FFUtils::getTimestampMsStr[abi:cxx11]()",
+            "start_line": 468,
+            "start_column": 13,
+            "end_line": 473,
+            "end_column": 1,
+            "blocks": 11,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "std::string FFUtils::urlUnescape(const std::string &str)",
+        "definition_extent": {
+          "start": {
+            "line": 475,
+            "column": 1
+          },
+          "end": {
+            "line": 489,
+            "column": 2
+          }
+        },
+        "planned_lane": "selected_allocation_guard_and_restoration",
+        "status": "executed_source_span_candidate",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils11urlUnescapeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+            "demangled_name": "Slic3r::GUI::FFUtils::urlUnescape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+            "start_line": 475,
+            "start_column": 13,
+            "end_line": 489,
+            "end_column": 1,
+            "blocks": 28,
+            "blocks_executed": 21,
+            "execution_count": 4
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "long FFUtils::getHttpHeaders(const std::string &url, const std::vector<std::string> &keys, const std::string &userAgent, std::map<std::string, std::string> &headerMap, int msTimeout)",
+        "definition_extent": {
+          "start": {
+            "line": 491,
+            "column": 1
+          },
+          "end": {
+            "line": 538,
+            "column": 2
+          }
+        },
+        "planned_lane": "selected_allocation_guard_and_restoration",
+        "status": "executed_source_span_candidate",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils14getHttpHeadersERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorIS7_SaIS7_EES9_RSt3mapIS7_S7_St4lessIS7_ESaISt4pairIS8_S7_EEEi",
+            "demangled_name": "Slic3r::GUI::FFUtils::getHttpHeaders(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >&, int)",
+            "start_line": 491,
+            "start_column": 6,
+            "end_line": 538,
+            "end_column": 1,
+            "blocks": 27,
+            "blocks_executed": 23,
+            "execution_count": 2
+          },
+          {
+            "name": "_ZZN6Slic3r3GUI7FFUtils14getHttpHeadersERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorIS7_SaIS7_EES9_RSt3mapIS7_S7_St4lessIS7_ESaISt4pairIS8_S7_EEEiENKUlPcmmPvE_clESN_mmSO_",
+            "demangled_name": "Slic3r::GUI::FFUtils::getHttpHeaders(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >&, int)::{lambda(char*, unsigned long, unsigned long, void*)#1}::operator()(char*, unsigned long, unsigned long, void*) const",
+            "start_line": 496,
+            "start_column": 9,
+            "end_line": 513,
+            "end_column": 9,
+            "blocks": 36,
+            "blocks_executed": 30,
+            "execution_count": 5
+          },
+          {
+            "name": "_ZZN6Slic3r3GUI7FFUtils14getHttpHeadersERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorIS7_SaIS7_EES9_RSt3mapIS7_S7_St4lessIS7_ESaISt4pairIS8_S7_EEEiENKUlPvmmSN_E_clESN_mmSN_",
+            "demangled_name": "Slic3r::GUI::FFUtils::getHttpHeaders(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >&, int)::{lambda(void*, unsigned long, unsigned long, void*)#1}::operator()(void*, unsigned long, unsigned long, void*) const",
+            "start_line": 515,
+            "start_column": 9,
+            "end_line": 517,
+            "end_column": 9,
+            "blocks": 2,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "long FFUtils::getHttpHeaders(const std::string &url, const std::vector<std::string> &keys, const std::string &userAgent, std::map<std::string, std::string> &headerMap, int msTimeout)::<lambda@496:9>",
+        "definition_extent": {
+          "start": {
+            "line": 496,
+            "column": 9
+          },
+          "end": {
+            "line": 513,
+            "column": 10
+          }
+        },
+        "planned_lane": "selected_header_callback_restoration",
+        "status": "executed_source_span_candidate",
+        "candidates": [
+          {
+            "name": "_ZZN6Slic3r3GUI7FFUtils14getHttpHeadersERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorIS7_SaIS7_EES9_RSt3mapIS7_S7_St4lessIS7_ESaISt4pairIS8_S7_EEEiENKUlPcmmPvE_clESN_mmSO_",
+            "demangled_name": "Slic3r::GUI::FFUtils::getHttpHeaders(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >&, int)::{lambda(char*, unsigned long, unsigned long, void*)#1}::operator()(char*, unsigned long, unsigned long, void*) const",
+            "start_line": 496,
+            "start_column": 9,
+            "end_line": 513,
+            "end_column": 9,
+            "blocks": 36,
+            "blocks_executed": 30,
+            "execution_count": 5
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "long FFUtils::getHttpHeaders(const std::string &url, const std::vector<std::string> &keys, const std::string &userAgent, std::map<std::string, std::string> &headerMap, int msTimeout)::<lambda@515:9>",
+        "definition_extent": {
+          "start": {
+            "line": 515,
+            "column": 9
+          },
+          "end": {
+            "line": 517,
+            "column": 10
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZZN6Slic3r3GUI7FFUtils14getHttpHeadersERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorIS7_SaIS7_EES9_RSt3mapIS7_S7_St4lessIS7_ESaISt4pairIS8_S7_EEEiENKUlPvmmSN_E_clESN_mmSN_",
+            "demangled_name": "Slic3r::GUI::FFUtils::getHttpHeaders(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >&, int)::{lambda(void*, unsigned long, unsigned long, void*)#1}::operator()(void*, unsigned long, unsigned long, void*) const",
+            "start_line": 515,
+            "start_column": 9,
+            "end_line": 517,
+            "end_column": 9,
+            "blocks": 2,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "wxWebView *FFUtils::CreateWebView(wxWindow *parent)",
+        "definition_extent": {
+          "start": {
+            "line": 540,
+            "column": 1
+          },
+          "end": {
+            "line": 549,
+            "column": 2
+          }
+        },
+        "planned_lane": "retained_unselected_source_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI7FFUtils13CreateWebViewEP8wxWindow",
+            "demangled_name": "Slic3r::GUI::FFUtils::CreateWebView(wxWindow*)",
+            "start_line": 540,
+            "start_column": 12,
+            "end_line": 549,
+            "end_column": 1,
+            "blocks": 19,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.cpp"
+      },
+      {
+        "name": "Slic3r::GUI::FFPrinterPreset()",
+        "definition_extent": {
+          "start": {
+            "line": 31,
+            "column": 5
+          },
+          "end": {
+            "line": 31,
+            "column": 25
+          }
+        },
+        "planned_lane": "retained_static_initialization_obligation",
+        "status": "emitted_without_execution",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI15FFPrinterPresetC2Ev",
+            "demangled_name": "Slic3r::GUI::FFPrinterPreset::FFPrinterPreset()",
+            "start_line": 31,
+            "start_column": 5,
+            "end_line": 31,
+            "end_column": 24,
+            "blocks": 4,
+            "blocks_executed": 0,
+            "execution_count": 0
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.hpp"
+      },
+      {
+        "name": "Slic3r::GUI::FFPrinterPreset(std::string bmp_file_name, std::string name, std::string model_id) : bmp_file_name(bmp_file_name), name(name), model_id(model_id)",
+        "definition_extent": {
+          "start": {
+            "line": 32,
+            "column": 5
+          },
+          "end": {
+            "line": 33,
+            "column": 68
+          }
+        },
+        "planned_lane": "retained_static_initialization_obligation",
+        "status": "executed_source_span_candidate",
+        "candidates": [
+          {
+            "name": "_ZN6Slic3r3GUI15FFPrinterPresetC2ENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_S7_",
+            "demangled_name": "Slic3r::GUI::FFPrinterPreset::FFPrinterPreset(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)",
+            "start_line": 32,
+            "start_column": 5,
+            "end_line": 33,
+            "end_column": 67,
+            "blocks": 8,
+            "blocks_executed": 5,
+            "execution_count": 8
+          }
+        ],
+        "source": "src/slic3r/GUI/FFUtils.hpp"
+      }
+    ],
+    "platform_obligations": [
+      {
+        "path": "src/slic3r/GUI/FFUtils.cpp",
+        "start_line": 12,
+        "end_line": 16,
+        "kind": "conditional_sdk_imports",
+        "status": "retained_not_executed"
+      },
+      {
+        "path": "src/slic3r/GUI/FFUtils.cpp",
+        "start_line": 542,
+        "end_line": 543,
+        "platform": "windows",
+        "condition": "__WIN32__",
+        "status": "unmeasured"
+      },
+      {
+        "path": "src/slic3r/GUI/FFUtils.cpp",
+        "start_line": 544,
+        "end_line": 545,
+        "platform": "macos",
+        "condition": "__WXOSX__",
+        "status": "unmeasured"
+      },
+      {
+        "path": "src/slic3r/GUI/FFUtils.cpp",
+        "start_line": 546,
+        "end_line": 547,
+        "platform": "linux_other",
+        "condition": "else",
+        "status": "unmeasured"
+      }
+    ],
+    "unresolved_behavior_obligations": [
+      "getPid requires the actual MultiComMgr and valid LAN/WAN device state; no substitute is linked.",
+      "All five GUI_App language-dependent URL methods remain unmeasured.",
+      "CreateWebView is retained for Linux, Windows and macOS; this lane creates none.",
+      "wrapString(wxWindow*) may not advance when width is below the first glyph. No positive fixture manufactures a completion.",
+      "The wxDC wrap lambda calls C isspace on wxUniChar; positive cases use ASCII only. Non-ASCII domain safety remains unresolved.",
+      "The header callback calls C tolower on plain char; positive header/key fixtures use ASCII only. Non-ASCII malformed input is not credited.",
+      "UTF-8 truncation outputs are byte characterizations. No invalid output is submitted to a decoder.",
+      "Only the selected easy-handle calloc and URL-decoder malloc failures are planned. Other allocation failures, TLS, redirects, public networking, translated catalogs and other backends remain unmeasured.",
+      "Compiler-generated bodies, template instantiations and branches absent from this configuration are not inferred from lexical bodies."
+    ]
+  },
+  "worker_and_wrapper": {
+    "job": {
+      "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/job.json",
+      "bytes": 9863,
+      "sha256": "936e58bb22b40f67c93c4c7de6d16cbb0b638670e1c34a7f0c6acf63b1ee011a"
+    },
+    "launch": {
+      "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/launch.json",
+      "bytes": 812,
+      "sha256": "b80ec8be98cf16989b98ab351b522dd7f9f9dd0e724261203c4cd674ba18611e"
+    },
+    "driver_log": {
+      "path": "/workspace/scratch/2643395b34b0/colab-extensions-preparation/ffutils-alloc-001/collected/driver.log",
+      "bytes": 5096,
+      "sha256": "784fcf21ff51c4475bae0c9b84f6755dc79c2caa77e07ad89e75b7022dd6f0d2"
+    },
+    "worker_status": "passed",
+    "worker_exit_code": 0,
+    "completed_worker_steps": 16,
+    "final_production_guard_exit_code": 0,
+    "worker_finished_utc": "2026-12-07T04:52:06.976083+00:00",
+    "wrapper_finished_utc": "2026-12-07T04:52:09.694469+00:00",
+    "launcher_error": "KeyboardInterrupt: ",
+    "launcher_completed_cleanly": false,
+    "driver_final_JSON_is_strict_prefix_after_its_preserved_phase_preamble": true,
+    "worker_print_occurs_after_complete_export_and_saved_terminal_job": true,
+    "native_execution_complete_independently_of_wrapper_error": true,
+    "precise_KeyboardInterrupt_origin_and_instant": "not established by these saved artifacts",
+    "interpretation": "Native compilation, positive execution, exact controls, final production guard and export completed. The unchanged foreground launcher still recorded KeyboardInterrupt and raised its failure result while returning the worker output; wrapper success is not claimed."
+  },
+  "eligibility": {
+    "collected_native_evidence_ready_for_separate_strict_assessment": true,
+    "accepted_coverage_added": false,
+    "coverage_credit": false,
+    "report_coverage_credit_preserved_false": true,
+    "report_coverage_credit_interpretation": "Runner explicitly leaves its own credit false even after native verification; final independent assessment is separate. This does not assert full source or application completeness.",
+    "whole_component_coverage_complete": false,
+    "eligible_for_rebase": false
+  },
+  "limits": [
+    "The exact original whole FFUtils.cpp compiled; section garbage collection removes uncalled app-dependent text and is not whole-application execution.",
+    "All 35 lexical original body obligations, every emitted zero counter and all platform obligations remain present. Source-span candidates are not AST equivalence proofs.",
+    "Only libcurl 8.5.0 selected easy-handle calloc and decoder malloc failures, their restorations and one IPv4 loopback HTTP exchange were exercised.",
+    "Callback ownership includes only allocations routed through installed libcurl callbacks, not every TLS/OS allocation or all concurrency schedules.",
+    "wxGTK SDK is genuine and linked, but wx is not initialized and this lane provides no GUI, WebView, clipboard or display evidence.",
+    "The Windows, macOS and unselected Linux/application routes, other allocation failures, TLS, redirects and public network behavior remain unexecuted.",
+    "Installed compiler/SDK/library bytes are external hash references, not a retained hermetic operating-system image.",
+    "The KeyboardInterrupt wrapper observation and truncated driver log remain unchanged. No native, parser, author preflight, test or assessor rerun was performed."
+  ],
+  "actions": {
+    "runtime_or_auth": false,
+    "CLI_main": false,
+    "native_parser_tests_assessor": false,
+    "production_main_frozen_source_or_evidence_edits": false,
+    "review_outputs_only": true
+  }
+}

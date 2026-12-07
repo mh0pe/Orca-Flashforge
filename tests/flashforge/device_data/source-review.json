@@ -1,0 +1,1057 @@
+{
+  "all_15_payloads_and_manifest_verified": true,
+  "boundary_review": {
+    "allocation_clock_or_wx_event_storage_replaced": false,
+    "complete_unchanged_target_translation_unit": true,
+    "configuration_dialog_mainframe_and_log_adapters_explicit": true,
+    "dialog_boolean_note": "The real ConnectPrinterDialog constructor parameter is err_hint; the fixture records the passed boolean even though its field uses an access-code-oriented name.",
+    "manager_constructor_add_remove_devdata_unbind_and_scan_collaborators_explicit": true,
+    "original_device_and_manager_headers": true,
+    "overlays": [
+      "slic3r/GUI/ConnectPrinter.hpp",
+      "slic3r/GUI/GUI_App.hpp",
+      "slic3r/GUI/MainFrame.hpp"
+    ],
+    "private_access_modified": false,
+    "real_wx_console_binding_pending_dispatch_and_lifetime_tracking": true,
+    "target_method_bodies_replaced": false,
+    "uninstrumented_original_support": [
+      "MultiComEvent.cpp",
+      "WaitEvent.cpp",
+      "ComThreadPool.cpp",
+      "FlashNetworkIntfc.cpp"
+    ]
+  },
+  "case_count": 17,
+  "case_names": [
+    "object_defaults_status_and_bind_snapshot",
+    "object_deep_copies_refresh_and_lan_field_priority",
+    "access_code_cache_persistence_empty_sentinel_and_missing_config",
+    "original_event_clone_fields_and_dropped_base_metadata",
+    "local_config_dedup_missing_fields_reload_and_selection",
+    "scan_filter_reuse_duplicates_failed_scan_and_connection_selection",
+    "scan_access_propagation_and_both_rename_persistence_modes",
+    "wan_ready_duplicate_update_unbind_reuse_and_exit",
+    "lan_ready_requires_scan_and_retains_original_wan_mode_bug",
+    "lan_selection_mapping_precedence_offline_and_revoked_access",
+    "lan_ready_cloud_fallback_missing_config_and_selected_user_priority",
+    "first_lan_verification_cancel_accept_error_and_absent_scan_exit",
+    "persisted_scan_disconnect_and_access_revocation_with_and_without_cloud",
+    "local_cloud_list_selection_and_notification_connection_precedence",
+    "wan_exit_keeps_local_and_unmapped_lan_unbind_uses_invalid_id",
+    "clear_user_preserves_lan_objects_in_active_and_reuse_maps",
+    "virtual_destruction_clears_owned_objects_pending_events_and_bindings"
+  ],
+  "checkout_head": "12dd6606cb5a72aa2b5a63566576c8f088e52cd7",
+  "coverage_credit": false,
+  "created_utc": "2026-12-05T06:36:40.935523+00:00",
+  "credentials_accessed": false,
+  "eligible_for_rebase": false,
+  "explicit_bodies_independently_reparsed": 79,
+  "external_environment_classification": {
+    "artifact_retained": false,
+    "complete_sdk_preserved": false,
+    "coverage_credit": false,
+    "explicit_records": [
+      "path",
+      "sha256",
+      "bytes",
+      "role",
+      "artifact_retained",
+      "coverage_credit"
+    ],
+    "hermetic": false
+  },
+  "failed_local_attempt": {
+    "archive": {
+      "bytes": 2388872,
+      "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/device-data-characterization/attempts/initial-compiler-killed.zip",
+      "sha256": "7e9e9aff20eb111c6f1ca86d3eaf452577378fed353021b6130e44c1a9405d91"
+    },
+    "case_names_match_fixture": true,
+    "coverage_credit": false,
+    "declared_artifact_hashes_verified": 128,
+    "diagnostic_coverage_recomputed": [
+      {
+        "coverage_credit": false,
+        "independent_body_joins": [
+          {
+            "kind": "CONSTRUCTOR",
+            "name": "Slic3r::GUI::DeviceObject::DeviceObject(const std::string &, const std::string &)",
+            "status": "executed_source_span_candidate"
+          },
+          {
+            "kind": "CONSTRUCTOR",
+            "name": "Slic3r::GUI::DeviceObject::DeviceObject(const fnet_lan_dev_info &)",
+            "status": "executed_source_span_candidate"
+          },
+          {
+            "kind": "CONSTRUCTOR",
+            "name": "Slic3r::GUI::DeviceObject::DeviceObject(const device_wan_info &)",
+            "status": "executed_source_span_candidate"
+          },
+          {
+            "kind": "DESTRUCTOR",
+            "name": "Slic3r::GUI::DeviceObject::~DeviceObject()",
+            "status": "executed_source_span_candidate"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::is_lan_mode_in_scan_print()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::is_lan_mode_printer()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::has_access_right()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::set_user_access_code(const std::string &, bool)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::get_user_access_code(bool)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::erase_user_access_code()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::is_avaliable()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::set_online_state(bool)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::is_online()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::set_active_state(ActiveState)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::get_active_state()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::set_connection_type(const std::string &)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::connection_type()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::reset_update_time()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::get_lan_dev_info()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::set_lan_dev_info(const fnet_lan_dev_info &)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::set_wan_dev_info(const device_wan_info &)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::init_lan_obj()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::init_wan_obj()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::get_dev_name()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::set_dev_name(const std::string &)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::get_dev_ip()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::get_dev_port()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::get_dev_id()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::get_dev_pid()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::get_dev_bind_type()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::get_wan_dev_id()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::get_wan_dev_topic()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::is_in_printing_status(const std::string &)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::set_print_state(const std::string &)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::is_in_printing()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::set_connecting(bool)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::is_connecting()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::set_connected_ready(bool)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::is_connected_ready()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::get_printer_thumbnail_img_str()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::set_device_type(DeviceType)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::device_type()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::connectMode()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObject::get_bind_info()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CONSTRUCTOR",
+            "name": "Slic3r::GUI::DeviceObjectOpr::DeviceObjectOpr()",
+            "status": "executed_source_span_candidate"
+          },
+          {
+            "kind": "DESTRUCTOR",
+            "name": "Slic3r::GUI::DeviceObjectOpr::~DeviceObjectOpr()",
+            "status": "executed_source_span_candidate"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObjectOpr::update_scan_machine()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObjectOpr::read_local_machine_from_config()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObjectOpr::get_local_machine(map<std::string, DeviceObject *> &)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObjectOpr::get_scan_machine(std::map<std::string, DeviceObject *> &)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObjectOpr::get_user_machine(std::map<std::string, DeviceObject *> &)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObjectOpr::my_machine_empty()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObjectOpr::set_selected_machine(const std::string &, bool)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObjectOpr::get_selected_machine()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObjectOpr::unbind_lan_machine(DeviceObject *)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObjectOpr::unbind_wan_machine(const std::string &, const std::string &, const std::string &)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObjectOpr::removeUserDev(DeviceObject *)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObjectOpr::get_my_machine_list(map<std::string, DeviceObject *> &)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObjectOpr::clear_user_machine()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObjectOpr::get_scan_device(const std::string &)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObjectOpr::get_my_machine_list_v2(map<std::string, DeviceObject *> &, bool)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObjectOpr::clear_scan_machine()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObjectOpr::update_scan_list(const std::vector<fnet_lan_dev_info> &)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObjectOpr::find_dev_from_id(id_connect_mode &, int)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObjectOpr::sendDeviceListUpdateEvent(const std::string &, int, bool)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObjectOpr::onConnectExit(ComConnectionExitEvent &)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObjectOpr::onConnectReady(ComConnectionReadyEvent &)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceObjectOpr::onConnectWanDevInfoUpdate(ComWanDevInfoUpdateEvent &)",
+            "status": "executed_exact_symbol"
+          }
+        ],
+        "path": "src/slic3r/GUI/FlashForge/DeviceData.cpp",
+        "summary": {
+          "body_observation_counts": {
+            "executed_exact_symbol": 62,
+            "executed_source_span_candidate": 6
+          },
+          "covered_physical_lines": 671,
+          "covered_raw_branches": 574,
+          "emitted_functions": 69,
+          "executed_functions": 69,
+          "explicit_body_count": 68,
+          "physical_lines": 673,
+          "raw_branches": 880,
+          "uncovered_physical_lines": [
+            717,
+            776
+          ],
+          "uncovered_throw_branches": 263
+        }
+      },
+      {
+        "coverage_credit": false,
+        "independent_body_joins": [
+          {
+            "kind": "CONSTRUCTOR",
+            "name": "Slic3r::GUI::DeviceListUpdateEvent::DeviceListUpdateEvent(wxEventType)",
+            "status": "executed_source_span_candidate"
+          },
+          {
+            "kind": "CONSTRUCTOR",
+            "name": "Slic3r::GUI::DeviceListUpdateEvent::DeviceListUpdateEvent(wxEventType, UpdateType, const std::string &, int)",
+            "status": "executed_source_span_candidate"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceListUpdateEvent::Clone()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceListUpdateEvent::SetDeviceId(const std::string &)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceListUpdateEvent::GetDeviceId()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceListUpdateEvent::SetOperator(UpdateType)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceListUpdateEvent::GetOperator()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceListUpdateEvent::GetConnectionId()",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::DeviceListUpdateEvent::SetConnectionId(int)",
+            "status": "executed_exact_symbol"
+          },
+          {
+            "kind": "CONSTRUCTOR",
+            "name": "Slic3r::GUI::LocalDeviceNameChangeEvent::LocalDeviceNameChangeEvent(wxEventType, const std::string &, const std::string &)",
+            "status": "executed_source_span_candidate"
+          },
+          {
+            "kind": "CXX_METHOD",
+            "name": "Slic3r::GUI::LocalDeviceNameChangeEvent::Clone()",
+            "status": "executed_exact_symbol"
+          }
+        ],
+        "path": "src/slic3r/GUI/FlashForge/DeviceData.hpp",
+        "summary": {
+          "body_observation_counts": {
+            "executed_exact_symbol": 8,
+            "executed_source_span_candidate": 3
+          },
+          "covered_physical_lines": 15,
+          "covered_raw_branches": 7,
+          "emitted_functions": 11,
+          "executed_functions": 11,
+          "explicit_body_count": 11,
+          "physical_lines": 15,
+          "raw_branches": 36,
+          "uncovered_physical_lines": [],
+          "uncovered_throw_branches": 10
+        }
+      }
+    ],
+    "payloads_verified": 129,
+    "reason": "cc1plus killed while compiling the third mutant",
+    "receipt": {
+      "bytes": 383,
+      "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/device-data-characterization/attempts/initial-compiler-killed.json",
+      "sha256": "8e8e4ab343b08db2b9fe4eadf08d3bad868f3b52fa6b132beaeafc812dee6e19"
+    },
+    "recorded_positive_assertions": 554,
+    "recorded_positive_cases": 17,
+    "report_sha256": "82fe817f1788801aad3a790c215876bfb0c5bd94fc68b20abba98bfcb6574d27",
+    "status": "failed",
+    "verification_receipt": {
+      "bytes": 774,
+      "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/device-data-characterization/attempts/initial-compiler-killed-verification.json",
+      "sha256": "b398fd23e27e620a48c29ab0ecd7ee3092ebc6f2df3e4fccfb33fdba196ade03"
+    }
+  },
+  "findings": [
+    "Unsolicited LAN ready inserts COM_CONNECT_WAN in the LAN map; without a WAN object, later exit leaves the local object online. Earlier selected LAN entries remain LAN because emplace preserves them.",
+    "Both original event Clone implementations discard wx base metadata; test observations characterize that existing behavior, not correctness.",
+    "The LAN-mode mutant corrects an existing defect. Its expected rejection is a characterization change detector, not a claim that the correction is undesirable.",
+    "Raw exception, null-map and guarded-ownership branches remain gaps. No universal public unreachability argument is claimed.",
+    "reset_update_time invokes the real clock, but its stored timestamp is not publicly asserted."
+  ],
+  "independent_ast_review": {
+    "bytes": 68859,
+    "path": "/workspace/scratch/2643395b34b0/checkpoints/device-data-independent-ast.json",
+    "sha256": "3481d946d69f91c017dd3b6b9c713927ecb1aa70cc31793725b76f7fa6e502cb"
+  },
+  "mutation_source_and_oracle_review": [
+    {
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "anchor_matches": 1,
+      "before_sha256": "ccade37c26773d584f3f1162a299c18a6df888261f83657f6e1e04d2df932453",
+      "expected_assertion": "DeviceObject::is_in_printing_status(status)",
+      "matching_fixture_lines": [
+        53,
+        57
+      ],
+      "name": "printing_prepare_omitted",
+      "normative_defect_correction_control": false,
+      "reviewed_semantic_change": true,
+      "runtime_rejection_verified": false
+    },
+    {
+      "after_sha256": "983ab319b78e033b2aac1bae0f78d5fab106227347513b836d3a43d42c54c0f2",
+      "anchor_matches": 1,
+      "before_sha256": "d7e74f98b9d3bc5ebaeb7a4676d98f68df3df673db3475ca343ebcc130b4021b",
+      "expected_assertion": "!obj.is_online() && obj.get_active_state() == NotActive",
+      "matching_fixture_lines": [
+        63
+      ],
+      "name": "offline_preserves_active_state",
+      "normative_defect_correction_control": false,
+      "reviewed_semantic_change": true,
+      "runtime_rejection_verified": false
+    },
+    {
+      "after_sha256": "4eb0cb316eb0784771fdc89aad694f51a06f829ff5c31c69b1835b7674504045",
+      "anchor_matches": 1,
+      "before_sha256": "701e4f86bf4cc61a833095993b60df41631b4f0ec33b3cb6d8b0c6dc5996c4d4",
+      "expected_assertion": "mine(opr).at(\"both\") == local && opr.get_selected_machine() == cloud",
+      "matching_fixture_lines": [
+        430
+      ],
+      "name": "offline_cloud_hides_local",
+      "normative_defect_correction_control": false,
+      "reviewed_semantic_change": true,
+      "runtime_rejection_verified": false
+    },
+    {
+      "after_sha256": "b5868eadc0543405a31dad76e8b1cf35b2fb1f955eb3f2d9f3607898113b3577",
+      "anchor_matches": 1,
+      "before_sha256": "516da6bd782d318c3c06640ab5885562e3ab3bd4993026e1839a5e85c3c338ff",
+      "expected_assertion": "opr.find_dev_from_id(mode,203) == \"new-lan\" && mode.mode == COM_CONNECT_WAN",
+      "matching_fixture_lines": [
+        325
+      ],
+      "name": "lan_ready_changes_recorded_mode",
+      "normative_defect_correction_control": true,
+      "reviewed_semantic_change": true,
+      "runtime_rejection_verified": false
+    },
+    {
+      "after_sha256": "069b3696e6ebf09a46386d5936e129507e01eec168104836f32e947d671ed702",
+      "anchor_matches": 1,
+      "before_sha256": "f265553f35d3302fcc8bdb345e6aaa2d9243450cf22a28161540589c5367510b",
+      "expected_assertion": "list.size() == 3 && list.count(\"a\") && list.count(\"b\") && list.count(\"c\") && !list.count(\"hidden\")",
+      "matching_fixture_lines": [
+        205
+      ],
+      "name": "bound_cloud_scan_is_included",
+      "normative_defect_correction_control": false,
+      "reviewed_semantic_change": true,
+      "runtime_rejection_verified": false
+    },
+    {
+      "after_sha256": "12ea14f7656ce6cac6188986b54940fade83104907cf03aebbe3f475d262f02c",
+      "anchor_matches": 1,
+      "before_sha256": "5c7068998422976b2ca578cf86c060a85c9ff9b9e658376fb21f7f0e22cc052a",
+      "expected_assertion": "notices.list[0].connection == connection",
+      "matching_fixture_lines": [
+        29
+      ],
+      "name": "offline_wan_overrides_lan_notification",
+      "normative_defect_correction_control": false,
+      "reviewed_semantic_change": true,
+      "runtime_rejection_verified": false
+    }
+  ],
+  "original_dependency_git_bindings": [
+    {
+      "bytes": 2600,
+      "path": "src/nlohmann/adl_serializer.hpp",
+      "sha256": "5959622937c940de90133bfa153810dc0fd181c93a261b5b1d847f20f4e6c89c"
+    },
+    {
+      "bytes": 4963,
+      "path": "src/nlohmann/byte_container_with_subtype.hpp",
+      "sha256": "d7a687e9636e9031b08a9933a602c5a73de75f33b03e655c1b49461102f83280"
+    },
+    {
+      "bytes": 18199,
+      "path": "src/nlohmann/detail/conversions/from_json.hpp",
+      "sha256": "0f109a5ae7fad75dce0fc543bbb934712cde7d840cfe3c62897395a03f883c07"
+    },
+    {
+      "bytes": 38116,
+      "path": "src/nlohmann/detail/conversions/to_chars.hpp",
+      "sha256": "3f72f828e84f04079af6b60f8c018f0512c49e5f48b19bdd3364de8220c9cedb"
+    },
+    {
+      "bytes": 14305,
+      "path": "src/nlohmann/detail/conversions/to_json.hpp",
+      "sha256": "a4187d1ccf05722ac99a818a7287bd80b9ff0633ee3b2c1edb711576745dd13d"
+    },
+    {
+      "bytes": 24472,
+      "path": "src/nlohmann/detail/exceptions.hpp",
+      "sha256": "92f457e178febcd7313f84a8a9a663bfef71bd7ec7a67e167283f3b3da3fe094"
+    },
+    {
+      "bytes": 3710,
+      "path": "src/nlohmann/detail/hash.hpp",
+      "sha256": "c3df85b0e0678145b99baaf10c98291937dc25d295bc3a03bfb5c9cdc06e2442"
+    },
+    {
+      "bytes": 82755,
+      "path": "src/nlohmann/detail/input/binary_reader.hpp",
+      "sha256": "01501cffb16463748a2328a45dd84c24237dda490d6d73ceca6432d556f69fad"
+    },
+    {
+      "bytes": 17011,
+      "path": "src/nlohmann/detail/input/input_adapters.hpp",
+      "sha256": "5d672b740b09c0ff8b6473ab50b866d8df010069e5ebff9eaf67eee2a96b002d"
+    },
+    {
+      "bytes": 20619,
+      "path": "src/nlohmann/detail/input/json_sax.hpp",
+      "sha256": "a40898a6712828853776cc3dfb2cf4c67bf4b9b7d280081bfea66efde7622e46"
+    },
+    {
+      "bytes": 54046,
+      "path": "src/nlohmann/detail/input/lexer.hpp",
+      "sha256": "7a0bb8eb3ff28bbaba03217ea73c64c93e75e97411ef4563eb2136cc2e338410"
+    },
+    {
+      "bytes": 18439,
+      "path": "src/nlohmann/detail/input/parser.hpp",
+      "sha256": "5e18846255670b0717c9840d58b10cc4563c2728f121b7ed7f88035508253e20"
+    },
+    {
+      "bytes": 605,
+      "path": "src/nlohmann/detail/input/position_t.hpp",
+      "sha256": "74165b5bfc846ec864a1a925f2581954b138156412fe55ec3d777117acd344d9"
+    },
+    {
+      "bytes": 720,
+      "path": "src/nlohmann/detail/iterators/internal_iterator.hpp",
+      "sha256": "ac86431bcf82d1b91e6d49124bb8a03d04837ebfdf5ef50ec72ff71995b6e79b"
+    },
+    {
+      "bytes": 23079,
+      "path": "src/nlohmann/detail/iterators/iter_impl.hpp",
+      "sha256": "eb5872c253d1efe7ca2939abc27e28280e6a07db7bbd953a1af77647159477e3"
+    },
+    {
+      "bytes": 5838,
+      "path": "src/nlohmann/detail/iterators/iteration_proxy.hpp",
+      "sha256": "208e4b039625682497efb84137bc90cf23c3bd45ebdbdeae6681cace60b3cec7"
+    },
+    {
+      "bytes": 1404,
+      "path": "src/nlohmann/detail/iterators/iterator_traits.hpp",
+      "sha256": "76ffa1c26019b858a89dfc1bc4c2257c9ef7232601f5f3eacf2c8148b465fcb0"
+    },
+    {
+      "bytes": 3549,
+      "path": "src/nlohmann/detail/iterators/json_reverse_iterator.hpp",
+      "sha256": "d312900dd5cd5e8ed6ceb7bad33ed4972c9ca7e8eb8a9a682825a8894113a624"
+    },
+    {
+      "bytes": 2958,
+      "path": "src/nlohmann/detail/iterators/primitive_iterator.hpp",
+      "sha256": "b9c28ded6b26f1f4a9f05a2be28c7b8f1a5ce4ee6ec10e44f1add08a4787d840"
+    },
+    {
+      "bytes": 34237,
+      "path": "src/nlohmann/detail/json_pointer.hpp",
+      "sha256": "3ba284591b585d68cb08a31497e51d2afef1577537def2b7d6729c002ad02a39"
+    },
+    {
+      "bytes": 1460,
+      "path": "src/nlohmann/detail/json_ref.hpp",
+      "sha256": "6b58be24543d20016bf29e656b168a2349e403bb2c1d29968faecb1704a92453"
+    },
+    {
+      "bytes": 37945,
+      "path": "src/nlohmann/detail/macro_scope.hpp",
+      "sha256": "7f681fe6495a14fbc9ea103a82998422d9f2af1b2349c89af9b34d0f068d26e4"
+    },
+    {
+      "bytes": 541,
+      "path": "src/nlohmann/detail/macro_unscope.hpp",
+      "sha256": "fdd2015bb1a6284a58fb8c8ed0fd347502a606a063ccf473800b1a58e6a3344f"
+    },
+    {
+      "bytes": 143,
+      "path": "src/nlohmann/detail/meta/call_std/begin.hpp",
+      "sha256": "8af4d4514fd8994c47daad0e4962e2233d349642d603b9738c2a152a79dba3ec"
+    },
+    {
+      "bytes": 142,
+      "path": "src/nlohmann/detail/meta/call_std/end.hpp",
+      "sha256": "d496c413cc108d194918838f1c4f22c4820c91fd56e8684ec22638bc912738f5"
+    },
+    {
+      "bytes": 4523,
+      "path": "src/nlohmann/detail/meta/cpp_future.hpp",
+      "sha256": "12b26e3f913e960f5b153eafa9bf456b5baf965c65aaaaa5e0952dc7ef305b84"
+    },
+    {
+      "bytes": 1800,
+      "path": "src/nlohmann/detail/meta/detected.hpp",
+      "sha256": "47753a00f0ccfa77e1b8798a5d45f78d1677b59949083edc17193b17e6cfe47e"
+    },
+    {
+      "bytes": 174,
+      "path": "src/nlohmann/detail/meta/identity_tag.hpp",
+      "sha256": "ff3cf9ed5a429c0e47a0e191426038a464f66d7cea34180e30204acb54c4f7dc"
+    },
+    {
+      "bytes": 6609,
+      "path": "src/nlohmann/detail/meta/is_sax.hpp",
+      "sha256": "e61d51ba39415a1af6fb335db7eacd8967304566e165fe91d8d0d29f240f7af8"
+    },
+    {
+      "bytes": 17745,
+      "path": "src/nlohmann/detail/meta/type_traits.hpp",
+      "sha256": "720d31380101c6cecdc0a3a6d7e4e332eb516cb2be698ee94ad85787ebded12c"
+    },
+    {
+      "bytes": 244,
+      "path": "src/nlohmann/detail/meta/void_t.hpp",
+      "sha256": "4f4920f2a4a6e01aca3c6e67f23bc95488ea4a5659c240d4bedb4e4653c09037"
+    },
+    {
+      "bytes": 61216,
+      "path": "src/nlohmann/detail/output/binary_writer.hpp",
+      "sha256": "cf0e84ad67032bdfd87831943fd37c750f2a6c4124d86f8cf8a5b80094a3538b"
+    },
+    {
+      "bytes": 3773,
+      "path": "src/nlohmann/detail/output/output_adapters.hpp",
+      "sha256": "40b264badf502dbea29591e2b2c40af51c8059bfa9ba2e4f9b8b763c4ebdf651"
+    },
+    {
+      "bytes": 38967,
+      "path": "src/nlohmann/detail/output/serializer.hpp",
+      "sha256": "acb0b0880b8c8881bd44f231b3ea5f744820c65bb54ba1eb180e29028b9c58c8"
+    },
+    {
+      "bytes": 1698,
+      "path": "src/nlohmann/detail/string_escape.hpp",
+      "sha256": "9dcac101923af37532865f9b04552e54093f21e46b98f4fc0ceb615f2f91384c"
+    },
+    {
+      "bytes": 3098,
+      "path": "src/nlohmann/detail/value_t.hpp",
+      "sha256": "24fef9cdccad9a593db17e366f6e5f97f759ab80748771da9f9533bc2ef90fe4"
+    },
+    {
+      "bytes": 332483,
+      "path": "src/nlohmann/json.hpp",
+      "sha256": "33e4d4e3c750a8ab990f1f637c6a1b35411534d7873a507ca1c36d7d40751e4b"
+    },
+    {
+      "bytes": 2144,
+      "path": "src/nlohmann/json_fwd.hpp",
+      "sha256": "37ef0340d5feeac42494eced85e7c4b23345f9e6cf73e1c7fae99fa7a0d2b079"
+    },
+    {
+      "bytes": 5283,
+      "path": "src/nlohmann/ordered_map.hpp",
+      "sha256": "ce76bfb6d7eed3fc6f25c84ca3af9c8c304e2ddfaa9674fb992ee36eff09a362"
+    },
+    {
+      "bytes": 86041,
+      "path": "src/nlohmann/thirdparty/hedley/hedley.hpp",
+      "sha256": "f64ebead5217e6521cc34a78d66ccc2e2bad1ccb2c284d9cff0ea78f78115956"
+    },
+    {
+      "bytes": 5205,
+      "path": "src/nlohmann/thirdparty/hedley/hedley_undef.hpp",
+      "sha256": "17e28db134fd4d5e2127967850ee485aafb79f57583c0b3d092dac244ec3c67f"
+    },
+    {
+      "bytes": 26625,
+      "path": "src/slic3r/GUI/FlashForge/ComCommand.hpp",
+      "sha256": "7f08be2d0989d8227212bf7e71d5516544da2d6f7f368c1d928e4dbf27c98969"
+    },
+    {
+      "bytes": 973,
+      "path": "src/slic3r/GUI/FlashForge/ComCommandQue.hpp",
+      "sha256": "2cf8f6cc27c99c6556ceed00742d7bde03058a334ee060b1aae47a1d3c4bdfb7"
+    },
+    {
+      "bytes": 2704,
+      "path": "src/slic3r/GUI/FlashForge/ComConnection.hpp",
+      "sha256": "7910022493f5a0cafd006d009248b4dbaf412889df8e307d9115b233cfcacfd7"
+    },
+    {
+      "bytes": 2269,
+      "path": "src/slic3r/GUI/FlashForge/ComThreadPool.cpp",
+      "sha256": "ebd8edefcafba36b1254f4227b8a6c5cb37829112cea93406c5d792aec4c1a16"
+    },
+    {
+      "bytes": 1402,
+      "path": "src/slic3r/GUI/FlashForge/ComThreadPool.hpp",
+      "sha256": "bdea8a74fd60484282edb0b7f1266c332b1ca353cd32020723f24288400c7126"
+    },
+    {
+      "bytes": 3517,
+      "path": "src/slic3r/GUI/FlashForge/ComWanConn.hpp",
+      "sha256": "7433174b9a300b8bbed72a5aab67350a733e75c34f6aeb0911f84ca011bfeda8"
+    },
+    {
+      "bytes": 34003,
+      "path": "src/slic3r/GUI/FlashForge/DeviceData.cpp",
+      "sha256": "a1f0ac3c0e0bb5d0a3cde01237cb7dea36c960c32dee5c774f3a067ccaaf73cf"
+    },
+    {
+      "bytes": 8498,
+      "path": "src/slic3r/GUI/FlashForge/DeviceData.hpp",
+      "sha256": "446377ef084872337a60552132f163bb44fb13bb454244352fe06448d995f9c4"
+    },
+    {
+      "bytes": 36071,
+      "path": "src/slic3r/GUI/FlashForge/FlashNetwork.h",
+      "sha256": "1277a9d97a798502c5391dd3e5984bacfb21e1ec40d6cd64ddcffbe53d16fe2e"
+    },
+    {
+      "bytes": 8597,
+      "path": "src/slic3r/GUI/FlashForge/FlashNetworkIntfc.cpp",
+      "sha256": "69d022ec3cb5d21352a25f0101cd7ddda4d43ba5bd8354a41cdcbf15d6c24ad3"
+    },
+    {
+      "bytes": 6851,
+      "path": "src/slic3r/GUI/FlashForge/FlashNetworkIntfc.h",
+      "sha256": "010f42b9911936d07c94dd56bb90d358586a09b0b4339ca061fca6a592510443"
+    },
+    {
+      "bytes": 783,
+      "path": "src/slic3r/GUI/FlashForge/FreeInDestructor.h",
+      "sha256": "89a19f9e186752dd5c3bf1aef59a647d32f534395d52585496b766dc891597b0"
+    },
+    {
+      "bytes": 6037,
+      "path": "src/slic3r/GUI/FlashForge/MultiComDef.hpp",
+      "sha256": "82debde723d79c538c571fa5f3e5649ae643a1f539bda50e131e8dbc7a7a57fd"
+    },
+    {
+      "bytes": 1486,
+      "path": "src/slic3r/GUI/FlashForge/MultiComEvent.cpp",
+      "sha256": "8e5cfd6cfd8eb5b02316128c10c1ecf929cce8e08b2cffe575296bb1520c4765"
+    },
+    {
+      "bytes": 10643,
+      "path": "src/slic3r/GUI/FlashForge/MultiComEvent.hpp",
+      "sha256": "8753fe0b06754cfabc1784720cfb6010a51c7cf92860eb3b3f806b5af7ff278b"
+    },
+    {
+      "bytes": 5308,
+      "path": "src/slic3r/GUI/FlashForge/MultiComMgr.hpp",
+      "sha256": "2226831fbe6d62caeda53163fa4ca0fc654815e82681aac7a631fee5cc1c075f"
+    },
+    {
+      "bytes": 2017,
+      "path": "src/slic3r/GUI/FlashForge/MultiComUtils.hpp",
+      "sha256": "0cb17fdcfe3beb0634719c6c4b3e233b0d277456a342012200092d99d7fad3ba"
+    },
+    {
+      "bytes": 287,
+      "path": "src/slic3r/GUI/FlashForge/Singleton.hpp",
+      "sha256": "559cb711faf7138e6f2f92b96f387fe06b661033bbd8997213d530db9b01b6ce"
+    },
+    {
+      "bytes": 781,
+      "path": "src/slic3r/GUI/FlashForge/WaitEvent.cpp",
+      "sha256": "b84e36a9a39305fdc8ec0068165cad6db3c3fe23d3f446cddceb06281a70b53d"
+    },
+    {
+      "bytes": 482,
+      "path": "src/slic3r/GUI/FlashForge/WaitEvent.hpp",
+      "sha256": "96cf111fc3d6df746931ddb28fb2c477d84b083fbe161377e1ea3b88a38c9b33"
+    },
+    {
+      "bytes": 2098,
+      "path": "src/slic3r/GUI/FlashForge/WanDevMaintainThd.hpp",
+      "sha256": "9800396c06ace42d6fdf14ec43e2b46caa5699f90b34f55302451e5f0aedc470"
+    },
+    {
+      "bytes": 1956,
+      "path": "src/slic3r/GUI/FlashForge/WanDevSendGcodeThd.hpp",
+      "sha256": "8ecefc8989ba6ed60f7ceda46a01c63db6ea0f4a826f328a827a1b1886127e33"
+    },
+    {
+      "bytes": 1994,
+      "path": "src/slic3r/GUI/FlashForge/WanDevTokenMgr.hpp",
+      "sha256": "e3c885225596fc870ea6aac4bb67308cfce81be04551dc826b3caaff2a2d9e45"
+    }
+  ],
+  "portable_archive": {
+    "bytes": 42214,
+    "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/device-data-characterization/colab-inputs/device-data-inputs.zip",
+    "sha256": "9343b9ad1f2156569cf316d13e5d32c555a8da58c87549dc021e419577b24b79"
+  },
+  "portable_fixture_files": [
+    {
+      "bytes": 14068,
+      "path": "tests/flashforge/commands/build_support.py",
+      "sha256": "e8e8a0d67b58764529343cf3503c627e401ffa3e5a928e79cd4c08bbdd655421"
+    },
+    {
+      "bytes": 10238,
+      "path": "tests/flashforge/device_data/README.md",
+      "sha256": "a632ef91aa32fb5adaa940007fdb2da60b4d6becdb007489d8de27dddd5c09c2"
+    },
+    {
+      "bytes": 2075,
+      "path": "tests/flashforge/device_data/boundary.hpp",
+      "sha256": "8c58c022688d540ab214e7444c77c7a884760dec49ae01d05dc074e039fd0850"
+    },
+    {
+      "bytes": 6181,
+      "path": "tests/flashforge/device_data/collaborators.cpp",
+      "sha256": "8ccc841574a4022764e2ebb40013006adca13ba144faf4b27befdb2c1bca3c12"
+    },
+    {
+      "bytes": 1972,
+      "path": "tests/flashforge/device_data/fixture.hpp",
+      "sha256": "7b1a16c68b303300c367f4f5c46f7e7511d8599c933c2733061b6ccb781ac093"
+    },
+    {
+      "bytes": 4289,
+      "path": "tests/flashforge/device_data/inventory.py",
+      "sha256": "b2f539ef668f776e83b307801a430f9392a807ec5bbc83d580f0cb83f678588b"
+    },
+    {
+      "bytes": 38,
+      "path": "tests/flashforge/device_data/overlay/slic3r/GUI/ConnectPrinter.hpp",
+      "sha256": "3d32fac5c5b0f4013fa7b54befa3a573eed4eb76dcd1badb3815093d4b438895"
+    },
+    {
+      "bytes": 76,
+      "path": "tests/flashforge/device_data/overlay/slic3r/GUI/GUI_App.hpp",
+      "sha256": "2931c51226801ba1ae51a1b8530b2e4d107ef7968f9877e4597a6ae9ae76ca5f"
+    },
+    {
+      "bytes": 38,
+      "path": "tests/flashforge/device_data/overlay/slic3r/GUI/MainFrame.hpp",
+      "sha256": "3d32fac5c5b0f4013fa7b54befa3a573eed4eb76dcd1badb3815093d4b438895"
+    },
+    {
+      "bytes": 143,
+      "path": "tests/flashforge/device_data/prelude.hpp",
+      "sha256": "793f7eff63e6d672cab1188c1a67e87a3976bd1cfded4b6bfc03a15d03bcf5a4"
+    },
+    {
+      "bytes": 17992,
+      "path": "tests/flashforge/device_data/run.py",
+      "sha256": "0b84d981e280a2652a2df30f4af1f7588a2e2a849ff2fb161147a7141b46febb"
+    },
+    {
+      "bytes": 68032,
+      "path": "tests/flashforge/device_data/source-obligations.json",
+      "sha256": "b5220e052da9ff14b4ed3d31676b70776b5880fd26c3abd06078c3f2f2d2ce18"
+    },
+    {
+      "bytes": 1669,
+      "path": "tests/flashforge/device_data/support.py",
+      "sha256": "1c99e22facc1c8b3a316e9b3d83a65b0b8d68510d99138283011b7fad9b71482"
+    },
+    {
+      "bytes": 35272,
+      "path": "tests/flashforge/device_data/test_device_data.cpp",
+      "sha256": "b9a7efd82cac613dad9dc8faf250847488b4d885c727dadf407b4b3b5dc75cd9"
+    },
+    {
+      "bytes": 3589,
+      "path": "tests/flashforge/multicom/run.py",
+      "sha256": "6b1bf75947d3b530ebfa786996b5b3e94873125ad9166a624913dcb2af143c41"
+    }
+  ],
+  "portable_manifest": {
+    "bytes": 11466,
+    "path": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/device-data-characterization/colab-inputs/device-data-inputs.json",
+    "sha256": "5dd274fa4ab0b1acf4319d16383400c208380156d7ef5bcdd59866fcfc40a56b"
+  },
+  "production_fixture_or_report_files_modified_by_reviewer": false,
+  "remaining_acceptance_gates": [
+    "Successful Colab execution of the same frozen fixture with all six exact intended semantic mutant failures.",
+    "Complete source/fixture/compiler/runtime/binary/object/gcov identity validation and independent joins on the exported remote report.",
+    "Verified complete export before releasing the owned runtime."
+  ],
+  "required_execution_artifacts_remain_retained": [
+    "original source and dependency snapshots",
+    "fixture snapshots",
+    "positive and mutant binaries",
+    "objects and depfiles",
+    "gcno and gcda",
+    "raw gcov JSON",
+    "compile/link/runtime/run logs"
+  ],
+  "review_kind": "independent_portable_fixture_readiness",
+  "runtime_operations_performed": false,
+  "schema_version": 1,
+  "source_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "status": "source_oracle_boundary_review_passed_execution_pending",
+  "suite_execution_performed_by_reviewer": false,
+  "whole_custom_scope_100_percent_claimed": false
+}

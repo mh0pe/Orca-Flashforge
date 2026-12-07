@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "reviewer": "root independent of guide implementation",
+  "report": "/workspace/scratch/2643395b34b0/Orca-Flashforge/build/guide-characterization/RESULT.json",
+  "report_sha256": "f13511159407bdcca856bff2defd42cd080ab0c9c02a0a7c15e4ff2a048c9401",
+  "artifact_hashes_verified": 1367,
+  "fixture_hashes_verified": 8,
+  "source_git_objects_verified": 14,
+  "process_streams_verified": 26,
+  "dependency_packages_verified": 39,
+  "dependency_archive_members_verified": 1233,
+  "cases": {
+    "logical": 29,
+    "page": 56,
+    "operations": 112,
+    "phase_observations": 124
+  },
+  "assertions": {
+    "total": 2516,
+    "phase_behavior_and_state": 1060,
+    "setup_and_source_integrity": 1456
+  },
+  "independently_recomputed_semantic_observations": 372,
+  "finite_comparisons_recomputed": 248,
+  "differing_observations_by_control": {
+    "canonical": 28,
+    "restored": 28
+  },
+  "semantic_mutant_failures": {
+    "guard_nonnegative_21": 1,
+    "exit_returns_zero_21": 2,
+    "includes_unchecked_21": 5,
+    "nozzle_comma_21": 2,
+    "guard_nonnegative_24": 1,
+    "exit_returns_zero_24": 2,
+    "includes_unchecked_24": 5,
+    "nozzle_comma_24": 2
+  },
+  "independent_AST_V8_review": {
+    "status": "passed",
+    "parser_sha256": "fc3ed7b81e58464715d0291402892f22c3d86ea75302645a330390f85d8015c9",
+    "parser_version": "8.18.0",
+    "census": [
+      {
+        "page": "21",
+        "explicit_functions": 17,
+        "source_sha256": "54c6c3e83c019cdb84fc83380de37d8d1e6571d188dbb7f0a2811922730a6d58",
+        "utf16_length": 10299
+      },
+      {
+        "page": "24",
+        "explicit_functions": 18,
+        "source_sha256": "8acc2bdf775b1f452e2de4a24d3cd3f3a6f32db17025e8e0aa8a8471704bd220",
+        "utf16_length": 10652
+      }
+    ],
+    "joined": [
+      {
+        "page": "21",
+        "name": "GotoFilamentPage",
+        "source_sha256": "54c6c3e83c019cdb84fc83380de37d8d1e6571d188dbb7f0a2811922730a6d58",
+        "start": 8135,
+        "end": 8278,
+        "execution_count": 31,
+        "ranges": 2,
+        "positive_ranges": 2
+      },
+      {
+        "page": "21",
+        "name": "OnExit",
+        "source_sha256": "54c6c3e83c019cdb84fc83380de37d8d1e6571d188dbb7f0a2811922730a6d58",
+        "start": 9137,
+        "end": 10119,
+        "execution_count": 62,
+        "ranges": 8,
+        "positive_ranges": 8
+      },
+      {
+        "page": "21",
+        "name": "ShowNotice",
+        "source_sha256": "54c6c3e83c019cdb84fc83380de37d8d1e6571d188dbb7f0a2811922730a6d58",
+        "start": 10122,
+        "end": 10294,
+        "execution_count": 22,
+        "ranges": 3,
+        "positive_ranges": 3
+      },
+      {
+        "page": "24",
+        "name": "ConfirmSelect",
+        "source_sha256": "8acc2bdf775b1f452e2de4a24d3cd3f3a6f32db17025e8e0aa8a8471704bd220",
+        "start": 10356,
+        "end": 10647,
+        "execution_count": 31,
+        "ranges": 2,
+        "positive_ranges": 2
+      },
+      {
+        "page": "24",
+        "name": "OnExit",
+        "source_sha256": "8acc2bdf775b1f452e2de4a24d3cd3f3a6f32db17025e8e0aa8a8471704bd220",
+        "start": 8994,
+        "end": 9976,
+        "execution_count": 62,
+        "ranges": 8,
+        "positive_ranges": 8
+      },
+      {
+        "page": "24",
+        "name": "ShowNotice",
+        "source_sha256": "8acc2bdf775b1f452e2de4a24d3cd3f3a6f32db17025e8e0aa8a8471704bd220",
+        "start": 9979,
+        "end": 10151,
+        "execution_count": 22,
+        "ranges": 3,
+        "positive_ranges": 3
+      }
+    ],
+    "observed_ranges": 26,
+    "positive_ranges": 26,
+    "CFG_branch_or_line_coverage_claimed": false
+  },
+  "limitations": [
+    "Observed V8 ranges are not a CFG branch, line or statement denominator.",
+    "DOM emulation and explicit native/navigation/clock/scheduler/event delivery boundaries do not establish browser rendering or native persistence.",
+    "Canonical controls use the same frozen fork helper scripts, not the entire upstream application.",
+    "Finite JavaScript comparisons are not a TurboLean refinement proof.",
+    "Only Linux Node/jsdom executed.",
+    "Known filtered-selection omission and inherited model-name collision behavior are characterized, not endorsed."
+  ],
+  "review_scripts_sha256": {
+    "/workspace/scratch/2643395b34b0/checkpoints/review-guide.py": "308ded85a933f71b7bfb12a5897e85e7eaae80371744935efb94d2638a6259cf",
+    "/workspace/scratch/2643395b34b0/checkpoints/review-guide-ast.cjs": "a5581cbb3673082986f622292c0c0dd14546e5bf6ddf98a6e9531e5dce0892e2"
+  }
+}

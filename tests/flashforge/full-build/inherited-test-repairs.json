@@ -1,0 +1,29 @@
+{
+  "status": "reconstructed_requires_compile_and_run",
+  "repairs": [
+    {
+      "path": "tests/libslic3r/test_indexed_triangle_set.cpp",
+      "baseline_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+      "before_sha256": "840bd0a6963272394104f3884381a9e96fbfd661a210f3bdd7227c49f46f8b78",
+      "reconstructed_sha256": "7d9bdc138014ece2444f540dc1e7425873cd9731926b2c3124c20d319a1943b9",
+      "description": "Use the actual int32 mesh index type in the test-only helper; input mesh and assertions unchanged.",
+      "current_compilation_verified": false
+    },
+    {
+      "path": "tests/libslic3r/test_png_io.cpp",
+      "baseline_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+      "before_sha256": "b9b6f292ef225c484556450dcd5a6a7df43cbeb0881ac364f7f1ccc5cba429cf",
+      "reconstructed_sha256": "44ec9b7c7c79b8ae6d2a92d5b034e57de9b29fe757770779256fb831797afbf7",
+      "description": "Use current namespace-level raster Resolution and PixelDim types; pixel data and assertions unchanged.",
+      "current_compilation_verified": false
+    },
+    {
+      "path": "tests/libslic3r/test_voronoi.cpp",
+      "baseline_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+      "before_sha256": "8fbed741156f2b838a898911d367fab3ac42b0218fd6a10aa652d641a0628f3e",
+      "reconstructed_sha256": "0ee7e8a933c1cee5295a8d0b75ff59ecf9df11adb4e4f719235b90513ac6912c",
+      "description": "Adapt 2 point and 14 segment construction calls to current wrapper API; automatic segment repairs disabled, all original inputs and assertions retained.",
+      "current_compilation_verified": false
+    }
+  ]
+}

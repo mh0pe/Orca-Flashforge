@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "status": "author_evidence_handoff_complete",
+  "review_kind": "author_review_not_independent_acceptance",
+  "author": "core_execution_review",
+  "archive": {
+    "archive_path": "/workspace/scratch/2643395b34b0/text-controls-preparation/Orca-Flashforge-Text-Constructor-Colab-001.zip",
+    "archive_sha256": "b0f39a366ece413af67386e675f7603f62e01a63bde9820fb8003cd205a22692",
+    "archive_bytes": 2194573,
+    "payload_count": 180,
+    "payload_bytes": 11639268,
+    "manifest_sha256": "a7ab33e6321719e05fa9aa1e53c3d523b87ff7eedb2fec07740bfcebacc168c0"
+  },
+  "collection_review": {
+    "path": "/workspace/scratch/2643395b34b0/text-controls-preparation/collected-001/collection-review.json",
+    "bytes": 1386,
+    "sha256": "aa152ebc82244b95b083b1e8c41a4f84a092d079dc466a1bc220a57853ca2147"
+  },
+  "independent_root_native_review": {
+    "path": "/workspace/scratch/2643395b34b0/text-controls-preparation/collected-001/root-native-review.json",
+    "bytes": 2194,
+    "sha256": "17b0423ddd34ef4084fafe7b05316b794ec06dadef5a29959b0d38305e72d931"
+  },
+  "actual_result": {
+    "path": "/workspace/scratch/2643395b34b0/text-controls-preparation/collected-001/evidence/Orca-Flashforge/build/constructor-diagnostic/results.json",
+    "bytes": 1026775,
+    "sha256": "b9267cdc6365d3b4d40cabe2d28beb78d248d2dbced8a9f9fd541fbc9db7a907"
+  },
+  "actual_binary": {
+    "path": "/workspace/scratch/2643395b34b0/text-controls-preparation/collected-001/evidence/Orca-Flashforge/build/constructor-diagnostic/constructor_witness",
+    "bytes": 749152,
+    "sha256": "e71ab1b253abfb28a4a4f380cd20b97adba1d1f6cc9edeb435b78497a943c4df"
+  },
+  "source_pin": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "checkout_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "author_work_performed": [
+    "Read actual complete ordinary-control and target logs, exact compile/link receipts and native execution-input records.",
+    "Checked actual compiler dependency-file census and all normalized external dependency paths against retained export identity references.",
+    "Read original constructor and primary wxGTK AddChildGTK source at the observed assertion line.",
+    "Compared recorded actual profile and exact marker ordering against the frozen corrected fixture/runner.",
+    "Prepared the five captured diagnostic files byte-for-byte, with unchanged prior fixture README and input manifest."
+  ],
+  "independent_root_review_relied_on": {
+    "all_archive_payload_hashes_verified": 180,
+    "retained_bindings_verified": 178,
+    "original_source_and_compiler_dependencies_compared_with_c45_Git": 50,
+    "frozen_inputs_verified": 8,
+    "actual_compile_units_verified": 6,
+    "accepted_coverage_totals_changed": false
+  },
+  "build": {
+    "original_translation_units": [
+      {
+        "source": "/content/orca-fftext-connector-b72e5eb5b5a0/constructor-001/Orca-Flashforge/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp",
+        "source_sha256": "22f138c41e74f62e7bc8d6722127b83faa3d15f571b7c87d51fc08632c765bc0",
+        "object": "/content/orca-fftext-connector-b72e5eb5b5a0/constructor-001/Orca-Flashforge/build/constructor-diagnostic/FFTextCtrl.o",
+        "object_sha256": "8b534678adb026a3fbfc9e3b4706338e85de0be785028854a942873740b2368e",
+        "instrumented": false
+      },
+      {
+        "source": "/content/orca-fftext-connector-b72e5eb5b5a0/constructor-001/Orca-Flashforge/src/slic3r/GUI/Widgets/Label.cpp",
+        "source_sha256": "31a6878dae440f170e24b0b5b6046d94ce8f4a380dfab8bca51ed1cc503e0d4d",
+        "object": "/content/orca-fftext-connector-b72e5eb5b5a0/constructor-001/Orca-Flashforge/build/constructor-diagnostic/Label.o",
+        "object_sha256": "e5061c8f1d65857f7b5903d09436e56d40b0af54d4b5529c9c7c2cbf3b4ec10e",
+        "instrumented": false
+      },
+      {
+        "source": "/content/orca-fftext-connector-b72e5eb5b5a0/constructor-001/Orca-Flashforge/src/slic3r/GUI/Widgets/StaticBox.cpp",
+        "source_sha256": "8890f716cc8bda6b71ab914e7e4cc945c87e7d22c027150a7a3c8ded192df5b0",
+        "object": "/content/orca-fftext-connector-b72e5eb5b5a0/constructor-001/Orca-Flashforge/build/constructor-diagnostic/StaticBox.o",
+        "object_sha256": "bf4fff87c6523dd7b22ed1e624db2d05f5b09af5b12d650ec1f400bb81cfa1fa",
+        "instrumented": false
+      },
+      {
+        "source": "/content/orca-fftext-connector-b72e5eb5b5a0/constructor-001/Orca-Flashforge/src/slic3r/GUI/Widgets/StateHandler.cpp",
+        "source_sha256": "90fe1e53a02cb38434e8774ad61bcb83defac153e3924fdcb99a5e27f10bef10",
+        "object": "/content/orca-fftext-connector-b72e5eb5b5a0/constructor-001/Orca-Flashforge/build/constructor-diagnostic/StateHandler.o",
+        "object_sha256": "8c77c4cdb98015f0526b713f228883e7de92fe171abf6eae7c56e960abc82399",
+        "instrumented": false
+      },
+      {
+        "source": "/content/orca-fftext-connector-b72e5eb5b5a0/constructor-001/Orca-Flashforge/src/slic3r/GUI/Widgets/StateColor.cpp",
+        "source_sha256": "4c4fac85851148159768aa9e189538aa0f9627aac570fb8534c35af1daa329b9",
+        "object": "/content/orca-fftext-connector-b72e5eb5b5a0/constructor-001/Orca-Flashforge/build/constructor-diagnostic/StateColor.o",
+        "object_sha256": "2e669ba53704b432d61bce7256dc650bf08f1b39e9ed3c92c350cb9dcf5473b9",
+        "instrumented": false
+      }
+    ],
+    "separate_witness_translation_unit": {
+      "source": "/content/orca-fftext-connector-b72e5eb5b5a0/constructor-001/Orca-Flashforge/tests/flashforge/diagnostics/fftextctrl_constructor/witness.cpp",
+      "source_sha256": "a2206a5ffcc8b3cebcce84f97a79c81484c822bee223fc1f38e632f83db824a5",
+      "object": "/content/orca-fftext-connector-b72e5eb5b5a0/constructor-001/Orca-Flashforge/build/constructor-diagnostic/witness.o",
+      "object_sha256": "c494628494d48da875bb7a7346bfbeb30e3d8d14540e3f4b7d603765fa8b73c4",
+      "instrumented": false
+    },
+    "all_six_compile_exits": 0,
+    "all_six_compile_diagnostic_lines_after_command_header": 0,
+    "link_exit": 0,
+    "compiler": "GCC 13.3.0",
+    "source_and_compiled_input_guards_passed": true,
+    "final_guard_errors": [],
+    "original_source_pins": 11,
+    "original_compiler_dependencies": 50,
+    "distinct_actual_compiler_dependency_paths": 3204,
+    "external_compiler_dependencies": 3152,
+    "generated_header_dependencies": 1,
+    "witness_dependencies": 1,
+    "dependency_paths_per_unit": {
+      "FFTextCtrl": 2924,
+      "Label": 2992,
+      "StateColor": 2923,
+      "StateHandler": 2924,
+      "StaticBox": 3165,
+      "witness": 2924
+    },
+    "link_trace_input_entries": 36,
+    "retained_link_diagnostics": 7716,
+    "section_garbage_collection_enabled": true,
+    "all_original_methods_linked_or_executed_claimed": false,
+    "report_command_records": 16,
+    "external_environment_role_counts": {
+      "cxx_driver": 1,
+      "display_server": 1,
+      "display_launcher": 1,
+      "display_auth_tool": 1,
+      "compiler_backend": 1,
+      "third_party_compile_dependency": 3152,
+      "loaded_shared_library": 87
+    },
+    "complete_SDK_retained": false,
+    "external_system_bytes_rehashed_on_local_review_host": false,
+    "generated_header_sha256": "45bcb9fba6aa95bc764bddea6738ba05cd5823b11e8f88401a15b7b88baa276b",
+    "instrumentation_enabled": false
+  },
+  "ordinary_control": {
+    "actual_log": {
+      "path": "/workspace/scratch/2643395b34b0/text-controls-preparation/collected-001/evidence/Orca-Flashforge/build/constructor-diagnostic/panel_label/run.log",
+      "bytes": 1364,
+      "sha256": "6dbfb5b94d413a277a66bc1ea6346a63a7a088ab9fbfe7165b6e22d749e2e0e2"
+    },
+    "execution_input": {
+      "path": "/workspace/scratch/2643395b34b0/text-controls-preparation/collected-001/evidence/Orca-Flashforge/build/constructor-diagnostic/panel_label/execution-input.json",
+      "bytes": 478,
+      "sha256": "19aa2101424f435ff73475e84de591572137491127bc041077ab3d116f5b61ad"
+    },
+    "exit": 0,
+    "native_panel_paints": 1,
+    "label_shown": true,
+    "exact_unicode_value_retained": true,
+    "reported_utf8_bytes": 30,
+    "reported_wxstring_units": 27,
+    "original_window_destruction_observed": true,
+    "wx_shutdown_observed": true,
+    "assertion_handler_admitted_after_initialization": true,
+    "pixel_rendering_oracle_claimed": false
+  },
+  "target": {
+    "actual_log": {
+      "path": "/workspace/scratch/2643395b34b0/text-controls-preparation/collected-001/evidence/Orca-Flashforge/build/constructor-diagnostic/fftextctrl/run.log",
+      "bytes": 1287,
+      "sha256": "ed506ec5ac00cf67606dcb2d07ea213fc51e24cdf6c45bb760441d1010347ed0"
+    },
+    "execution_input": {
+      "path": "/workspace/scratch/2643395b34b0/text-controls-preparation/collected-001/evidence/Orca-Flashforge/build/constructor-diagnostic/fftextctrl/execution-input.json",
+      "bytes": 477,
+      "sha256": "9731fcf2c561ebbca3dbe0e50ed87f357932ec21566d05ea1a43671631b439b1"
+    },
+    "exit": 86,
+    "classification": "predicted_framework_assertion_observed_with_diagnostic_exit_86",
+    "exact_assertion": "WX_ASSERT mode=fftextctrl stage=fftextctrl_construct file=./src/gtk/window.cpp line=2611 function=AddChildGTK condition=m_wxwindow message=Cannot add a child to a window without a client area",
+    "assertion_handler_admitted_after_initialization": true,
+    "assertion_handler_admitted_immediately_before_target": true,
+    "constructor_return_observed": false,
+    "public_SetMaxLength_after_return_reached": false,
+    "signal_or_downstream_null_dereference_observed": false,
+    "timed_out": false,
+    "interrupted": false
+  },
+  "actual_profile": {
+    "platform": "Linux x86_64",
+    "wx_compiled_version": "3.2.4",
+    "wx_loaded_version": "3.2.4",
+    "port": "wxGTK",
+    "genuine_wxDEBUG_LEVEL": 1,
+    "NDEBUG": true,
+    "locale": "C.UTF-8",
+    "font": "original Label::sysFont native Sans fallback",
+    "display": "real Xvfb"
+  },
+  "noncredit_fields": {
+    "coverage_mode": "none_uninstrumented_diagnostic",
+    "coverage_credit": false,
+    "verification_complete": false,
+    "eligible_for_rebase": false,
+    "registered_accepted_suite": false,
+    "positive_cases_credited": 0,
+    "positive_assertions_credited": 0,
+    "mutations_credited": 0,
+    "complete_application_instrumentation": false,
+    "complete_source_inventory": false
+  },
+  "limitations": [
+    "The genuine framework assertion is observed on this stock wxGTK3.2.4/debug1 profile. The diagnostic handler deliberately exits86, so no SIGSEGV or later invalid access was observed.",
+    "The original dependency configuration is an unpinned wx fork with GTK2/debug0 defaults. No historical SDK equivalence is claimed; other platforms and configurations remain unexecuted.",
+    "No FFTextCtrl edit, clipboard, paste-capacity, selection, rollback, caret, hint-paint or pre-SetMaxLength behavior is established.",
+    "Whole original-TU compilation with section GC does not imply all original bodies were linked or executed, and no coverage denominator is derived.",
+    "External installed-system identities are runtime-verified references, not a retained complete SDK/font/theme image.",
+    "The bootstrap interpreter environment was recorded before apt. The recorded Python3.13.18 bootstrap and distro python3 package3.12.3 are distinct observations; no post-install runner-version probe is claimed."
+  ],
+  "prepared_fixture_manifest": {
+    "path": "/workspace/scratch/2643395b34b0/text-controls-preparation/collected-001/prepared-diagnostic-001-manifest.json",
+    "bytes": 3804,
+    "sha256": "2ebcaa8c1b328ff4807ba01e6c9894d2e269a65bd05e099050ff6b0140bd642c"
+  },
+  "results_supplement": {
+    "path": "/workspace/scratch/2643395b34b0/text-controls-preparation/collected-001/COLAB_RESULTS.md",
+    "bytes": 8017,
+    "sha256": "eec64bb4a9187efe24cb39e4fe76df15d67824dbd894d3f3d3d99024cf3c6896"
+  },
+  "durable_archive": {
+    "library_file_id": "libfile_fde3_f-fe58841363d08191837e67eba4bc8c23_c44702440d7481919f3597ef8fe106b6",
+    "version": 0,
+    "bytes": 2194573,
+    "save_receipt": {
+      "path": "/workspace/scratch/2643395b34b0/text-controls-preparation/complete001-library-receipt.json",
+      "bytes": 2259,
+      "sha256": "e2c9e2633451ec85fafb45a0cf8d94eb7caefd8752b3c8ba08cee3a9e7693461"
+    }
+  },
+  "lifecycle_reported_complete_by_root": {
+    "owned_connector_session_closed_after_verified_save": true,
+    "runtime_retained_under_connector_policy": true,
+    "other_runtimes_touched": false
+  },
+  "review_native_parser_assessor_or_remote_execution": false,
+  "main_modified_by_author": false,
+  "accepted_registration_changed": false,
+  "aggregate_or_adoption_performed": false
+}
