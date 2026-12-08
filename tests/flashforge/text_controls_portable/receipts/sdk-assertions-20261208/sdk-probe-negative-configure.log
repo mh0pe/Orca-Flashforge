@@ -1,0 +1,19 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found wxWidgets: -L/usr/lib/x86_64-linux-gnu;-pthread;;;-lwx_gtk3u_core-3.2;-lwx_baseu-3.2 (found suitable version "3.2.4", minimum required is "3.2")
+-- Performing Test FFTEXTCTRL_WX_ASSERTIONS_AVAILABLE
+-- Performing Test FFTEXTCTRL_WX_ASSERTIONS_AVAILABLE - Failed
+CMake Error at assertions_enabled.cmake:22 (message):
+  FFTextCtrl regression requires wxWidgets headers and libraries built with
+  wxDEBUG_LEVEL >= 1.  Do not override only the application header macro.
+  Use build_wx_sdk.py for a pinned debug-enabled SDK, then select its
+  WX_CONFIG and CMAKE_PREFIX_PATH.
+Call Stack (most recent call first):
+  CMakeLists.txt:5 (include)
+
+
+-- Configuring incomplete, errors occurred!

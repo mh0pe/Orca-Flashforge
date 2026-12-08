@@ -7,6 +7,8 @@
 #include "slic3r/GUI/FlashForge/MultiComHelper.hpp"
 #include "slic3r/GUI/FlashForge/MultiComMgr.hpp"
 #include <wx/base64.h>
+#include <wx/dir.h>
+#include <wx/wfstream.h>
 #include <curl/curl.h>
 
 #define HUNYUAN 1

@@ -1,7 +1,8 @@
 # FlashForge contribution coverage
 
-This work characterizes the unchanged original fork before rebasing it. The
-current accepted evidence is partial: **30 native/Python reports, four formal
+This directory retains the characterization of the original fork and now also
+contains a separately measured [repair continuation](readiness/REPAIR_STATUS.md).
+The frozen original-source evidence is partial: **30 native/Python reports, four formal
 reports, four separately reviewed JavaScript reports, and measurements for
 77 of 264 native candidate files**. The strict completion check remains
 `status: incomplete`, `eligible_for_rebase: false`, with exit status **2**.

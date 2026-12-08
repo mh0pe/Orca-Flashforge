@@ -1,17 +1,21 @@
 """Run the retained localization regressions with explicit repaired expectations.
 
-The historical suite and its evidence are unchanged. These two old defect
-expectations are replaced only in this new suite; all other cases are inherited.
+The historical suite and its evidence are unchanged. Two original-defect
+expectations are replaced only here. Input XML, deadline and filesystem-error
+fixtures adapt explicitly to their dependency backend and native platform.
 """
 from __future__ import annotations
 
 import importlib.util
 from contextlib import contextmanager
 import _thread
+import errno
+import os
 from pathlib import Path
 import signal
 import threading
 import unittest
+from zipfile import ZipFile
 
 import openpyxl
 import polib
@@ -52,6 +56,53 @@ if not hasattr(signal, "SIGALRM"):
 class RepairedLocalizationTests(legacy.LocalizationTests):
     test_multi_language_blank_numeric_and_non_ascii_source_fail_before_null_guard = None
     test_translation_wrapping_long_unbroken_word_does_not_make_progress = None
+
+    def workbook(self, name, rows):
+        path = super().workbook(name, rows)
+        # The optional lxml writer encodes CR as a character reference, but
+        # openpyxl's stdlib writer emits it literally. XML readers normalize
+        # literal CR to LF. Encode fixture inputs explicitly so the unchanged
+        # production CR-escaping assertion receives the intended cell value
+        # with either dependency backend. Production output is never rewritten.
+        with ZipFile(path) as archive:
+            members = [(info, archive.read(info)) for info in archive.infolist()]
+        changed = False
+        for index, (info, data) in enumerate(members):
+            if info.filename.startswith("xl/worksheets/") and info.filename.endswith(".xml") and b"\r" in data:
+                members[index] = (info, data.replace(b"\r", b"&#13;"))
+                changed = True
+        if changed:
+            with ZipFile(path, "w") as archive:
+                for info, data in members:
+                    archive.writestr(info, data)
+        return path
+
+    def test_workbook_fixture_preserves_xml_carriage_return_characters(self):
+        values = ["\r", "\r\n", "\n\r", "before\rmiddle\r\nafter\t\\\""]
+        source = self.workbook("carriage-returns.xlsx", [[value] for value in values])
+        with ZipFile(source) as archive:
+            sheet = archive.read("xl/worksheets/sheet1.xml")
+        self.assertNotIn(b"\r", sheet)
+        self.assertIn(b"&#13;", sheet)
+        book = openpyxl.load_workbook(source)
+        try:
+            self.assertEqual([row[0] for row in book.active.values], values)
+        finally:
+            book.close()
+
+    def test_merge_xlsx_temporary_output_open_failure_preserves_destination(self):
+        dest = self.po("destination.po", [dict(msgid="key", msgstr="old")])
+        source = self.workbook("source.xlsx", [["msgid", "msgstr"], ["key", "new"]])
+        original = dest.read_bytes()
+        (self.home / "temp.po").mkdir()
+        error_type = PermissionError if os.name == "nt" else IsADirectoryError
+        expected_errno = errno.EACCES if os.name == "nt" else errno.EISDIR
+        with self.assertRaises(error_type) as raised:
+            legacy.M._mergeXlsx(source, dest, False)
+        self.assertEqual(raised.exception.errno, expected_errno)
+        self.assertEqual(raised.exception.filename, "temp.po")
+        self.assertEqual(dest.read_bytes(), original)
+        self.assertTrue((self.home / "temp.po").is_dir())
 
     def test_multi_language_blank_source_is_skipped_before_decoding(self):
         book = openpyxl.Workbook()

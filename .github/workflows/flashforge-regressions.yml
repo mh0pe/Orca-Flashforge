@@ -9,6 +9,10 @@ on:
       - src/**
       - localization/tools/**
       - resources/profiles/**
+      - resources/web/guide/**
+      - CMakeLists.txt
+      - cmake/**
+      - build_release_macos.sh
       - scripts/orca_extra_profile_check.py
       - tests/flashforge/**
       - .github/workflows/flashforge-regressions.yml
@@ -18,7 +22,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: flashforge-regressions-${{ github.event.pull_request.number || github.ref }}
+  group: flashforge-regressions-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -59,21 +63,41 @@ jobs:
           sudo apt-get install -y libwxgtk3.2-dev libgtk-3-dev pkg-config libeigen3-dev libboost-log-dev libboost-filesystem-dev libboost-thread-dev libboost-chrono-dev libboost-atomic-dev ninja-build xvfb xauth openbox
       - name: Install macOS native dependencies
         if: runner.os == 'macOS'
-        run: brew install wxwidgets eigen boost ninja
+        run: |
+          brew install eigen@3 boost ninja
+          printf 'Eigen3_DIR=%s/share/eigen3/cmake\n' "$(brew --prefix eigen@3)" >> "$GITHUB_ENV"
       - name: Install Windows native dependencies
         if: runner.os == 'Windows'
         uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c # v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
           path-type: inherit
           install: >-
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-ninja
-            mingw-w64-x86_64-wxwidgets3.2-msw
-            mingw-w64-x86_64-boost
-            mingw-w64-x86_64-eigen3
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-boost
+      - name: Install the supported Eigen 3 headers on Windows
+        if: runner.os == 'Windows'
+        env:
+          CC: gcc
+          CXX: g++
+        run: |
+          set -o pipefail
+          mkdir -p regression-results
+          eigen_work="$(cygpath -u "$RUNNER_TEMP")/flashforge-eigen-3.4.1"
+          mkdir -p "$eigen_work"
+          curl --fail --location --retry 3 https://gitlab.com/libeigen/eigen/-/archive/3.4.1/eigen-3.4.1.tar.gz -o "$eigen_work/source.tar.gz"
+          printf 'b93c667d1b69265cdb4d9f30ec21f8facbbe8b307cf34c0b9942834c6d4fdbe2  %s\n' "$eigen_work/source.tar.gz" | sha256sum --check
+          tar -xzf "$eigen_work/source.tar.gz" -C "$eigen_work"
+          cmake -S "$eigen_work/eigen-3.4.1" -B "$eigen_work/build" -G Ninja -DBUILD_TESTING=OFF -DEIGEN_BUILD_TESTING=OFF -DEIGEN_BUILD_DOC=OFF -DEIGEN_BUILD_BLAS=OFF -DEIGEN_BUILD_LAPACK=OFF -DEIGEN_BUILD_DEMOS=OFF -DCMAKE_INSTALL_PREFIX="$(cygpath -m "$eigen_work/install")" 2>&1 | tee regression-results/eigen-configure.log
+          cmake --install "$eigen_work/build" > regression-results/eigen-install.log
+          test -f "$eigen_work/install/share/eigen3/cmake/Eigen3Config.cmake"
+          printf 'Eigen3_DIR=%s/share/eigen3/cmake\n' "$(cygpath -m "$eigen_work/install")" >> "$GITHUB_ENV"
+      - name: Build and verify an assertion-enabled native wx SDK
+        if: runner.os == 'Windows' || runner.os == 'macOS'
+        run: python tests/flashforge/text_controls_portable/build_wx_sdk.py --work-dir regression-results/wx-sdk --jobs 3 --github-env
       - name: Record source and native toolchain
         run: |
           mkdir -p regression-results
@@ -131,6 +155,8 @@ jobs:
           python tests/flashforge/readiness/test_inventory.py
           python scripts/orca_extra_profile_check.py --check-materials
           python tests/flashforge/profile_contracts/test_audit.py
+          python -m unittest discover -s tests/flashforge/profile_contracts/default_pointers -p 'test_*.py' -v
+          python tests/flashforge/text_controls_portable/test_coverage_tools.py
       - name: Fetch exact original-source controls
         if: ${{ !cancelled() }}
         run: git fetch --depth=1 origin 4b84d2ceaae6958d71c82ad85572c92e63fdf8d3 c45cc8216c184574c36873314ae7caea67c7a1ad
@@ -167,4 +193,9 @@ jobs:
             regression-results/**/*.gcno
             regression-results/**/*.gcda
             regression-results/**/*.gcov.json.gz
+            regression-results/**/*.profraw
+            regression-results/**/*.profdata
             !regression-results/node_modules/**
+            !regression-results/wx-sdk/source/**
+            !regression-results/wx-sdk/build/**
+            !regression-results/wx-sdk/install/**

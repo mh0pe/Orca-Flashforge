@@ -81,3 +81,37 @@ all historical coverage reports remain unchanged.
 Machine-readable evidence is in `evidence/results.json`, `native-results.json`,
 `js-results.json`, the original/mutated rejection reports, raw production-header
 and V8 coverage, CMake logs, and the consumed-profile/source hash manifests.
+
+## Complete production object compilation
+
+A separate isolated Linux checkout compiled the actual complete production
+translation units with the full application's emitted CMake flags, GCC 13.3.0
+and wxWidgets 3.2.4:
+
+| Complete translation unit | Result | Elapsed |
+| --- | --- | ---: |
+| `WebGuideDialog.cpp` with the repaired profile adapter | Passed | 130 seconds |
+| `PresetBundle.cpp` with strict default validation | Passed | 93 seconds |
+| Integrated `FFTextCtrl.cpp` | Passed | 6 seconds |
+| Actual `ModelApiDialog.cpp` caller after explicit wx includes | Passed | 65 seconds |
+
+The first caller compile failed because `wxFileOutputStream`, `wxDir` and
+`wxDIR_FILES` lacked direct declarations. The FFTextCtrl owner added only
+`wx/wfstream.h` and `wx/dir.h` in commit
+`b746b14283651b9d31bbbe13a659c90965ccab94`. Only that translation unit was
+recompiled; the original failed run remains intact.
+
+No parent source or build artifacts were changed. Generated headers were copied
+to the owned output directory. Compiler dependency manifests recorded 318, 133,
+2 and 268 project/generated dependencies respectively, with zero parent-source
+leakage. Every accepted object and consumed project/generated file was checked
+against its recorded digest after compilation. The only added compiler flags
+were `-MMD` and `-MF` to record those dependencies. No OpenCV include workaround
+or semantic flag was added.
+
+This additional result establishes complete translation-unit compilation,
+including the real FFTextCtrl caller. It does not establish a linked or running
+application, native Windows/macOS behavior, or execution coverage for the
+complete GUI. The raw commands, logs, dependency digests and source provenance
+are in `evidence/production_tus`; its archive retains all objects and source
+snapshots.

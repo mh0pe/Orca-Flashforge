@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/mh0pe/Orca-Flashforge",
+  "source_commit": "b746b14283651b9d31bbbe13a659c90965ccab94",
+  "base_commit": "4b84d2ceaae6958d71c82ad85572c92e63fdf8d3",
+  "path": "src/slic3r/GUI/FlashForge/ModelApiDialog.cpp",
+  "sha256": "6e236c5c336e8c732a527a6bf793a0dc54f952eac8e130e0e4b67306d25cd8dc",
+  "base_blob_sha1": "69318d988df60e5730219937d74cc1244b3df5d4"
+}

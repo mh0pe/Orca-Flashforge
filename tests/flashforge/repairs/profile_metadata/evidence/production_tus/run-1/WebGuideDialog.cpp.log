@@ -1,0 +1,22 @@
+In file included from /content/orca-path-repairs-4442750/production-tu-check/source/src/libslic3r/calib.hpp:5,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/libslic3r/AppConfig.hpp:12,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/libslic3r/PresetBundle.hpp:5,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/GUI_App.hpp:10,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/WebGuideDialog.hpp:29,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/WebGuideDialog.cpp:1:
+/content/orca-path-repairs-4442750/production-tu-check/source/src/libslic3r/GCode.hpp:558: warning: "ORCA_CHECK_GCODE_PLACEHOLDERS" redefined
+  558 | #define ORCA_CHECK_GCODE_PLACEHOLDERS 1
+      | 
+In file included from /content/orca-path-repairs-4442750/production-tu-check/source/src/libslic3r/libslic3r.h:4,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/libslic3r/Point.hpp:4,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/ImGuiWrapper.hpp:12,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/GUI_App.hpp:6:
+/content/orca-path-repairs-4442750/production-tu-check/run-1/generated/src/libslic3r/libslic3r_version.h:17: note: this is the location of the previous definition
+   17 | #define ORCA_CHECK_GCODE_PLACEHOLDERS 0
+      | 
+In file included from /content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/Monitor.hpp:52,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/MainFrame.hpp:21,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/WebGuideDialog.cpp:29:
+/content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/SelectMachine.hpp:310: warning: extra tokens at end of #else directive [-Wendif-labels]
+  310 | #else if __APPLE__
+      | 

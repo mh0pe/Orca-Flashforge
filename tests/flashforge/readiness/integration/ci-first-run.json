@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "run_id": 48177788669,
+  "source_commit": "17bc6de1c7eb621c27383e53bf43d31682b6f1e7",
+  "url": "https://github.com/mh0pe/Orca-Flashforge/actions/runs/48177788669",
+  "status": "failure",
+  "jobs": [
+    {
+      "platform": "ubuntu",
+      "job_id": 147872359012,
+      "status": "failure",
+      "archive_file": "ci-first-ubuntu.zip",
+      "archive_bytes": 5041161,
+      "archive_sha256": "e8c7006df93512ae4a08181410e44392385b71a62a5601dfa3676c4beaffdc31",
+      "job_log_sha256": "8631b27e7e5c7e7dc4e99e657261325783d973c5fa1e5e3b425a4f696cbc1b86",
+      "job_log_bytes": 195682
+    },
+    {
+      "platform": "macos",
+      "job_id": 147872359624,
+      "status": "failure",
+      "archive_file": "ci-first-macos.zip",
+      "archive_bytes": 344767,
+      "archive_sha256": "60086b467263933b9c6eca30d4c2a4dc4a30b1c5eb619109ed3e8793cae1b7eb",
+      "job_log_sha256": "0f3621c9fcda98442f01015405d09ade64b0aa39f06c186ee2588d3af6a0f310",
+      "job_log_bytes": 66877
+    },
+    {
+      "platform": "windows",
+      "job_id": 147872359483,
+      "status": "failure",
+      "archive_file": "ci-first-windows.zip",
+      "archive_bytes": 1017879,
+      "archive_sha256": "684a6cad762f62606c0a402cf50c53b36d2066fd7bb4ef91edc9182b6947c060",
+      "job_log_sha256": "c7078c48386505d88723dec17aa36e3c74d3576c76fe6fbf58db8600c8436a5e",
+      "job_log_bytes": 72264
+    }
+  ],
+  "raw_artifacts_retained": true,
+  "eligible_for_rebase": false
+}

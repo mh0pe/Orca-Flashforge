@@ -1,0 +1,2000 @@
+{
+  "schema": "orca.default-pointer-census-summary.v1",
+  "source_head": "8b45ce40677ba2866b7f26c011f35b88fa9fe68f",
+  "counts": {
+    "process_references": 22,
+    "filament_references": 32,
+    "instantiated_process_pool": 140,
+    "instantiated_filament_pool": 532,
+    "eligible_candidate_comparisons": 1696,
+    "classifications": {
+      "no-equal-settings-candidate": 47,
+      "ambiguous-equal-settings-products": 7
+    },
+    "unique_settings_preserving_process_candidates": 0
+  },
+  "resources_changed": false,
+  "bundled_paths_and_sha256_digest": "c14153019b125e7c889047e065177c278222a191c1b357430938c7ce10a3d2bc",
+  "public_input_summary": {
+    "archive": "FlashStudio-Orca-Source-Closure-20261207.zip",
+    "archive_sha256": "af3ddde18f62c063cf33dcf12785f213a36ac57cc1dc453b22600688b3da73ae",
+    "matching_current_payloads": 677,
+    "matching_recipe_leaf_paths": 612,
+    "matching_complete_chain_paths": 560
+  },
+  "full_report_sha256": "ad2843b268c9147088c78e8f1c8caa9badc934b2111d9ee9220c5c44673d5f71",
+  "rows": [
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/FlashForge AD5X 0.25 nozzle.json",
+      "machine_name": "Flashforge AD5X 0.25 nozzle",
+      "printer_model": "Flashforge AD5X",
+      "printer_variant": "0.25",
+      "machine_nozzle_diameter": [
+        "0.25"
+      ],
+      "old_default_name": "Flashforge Generic PLA",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "117d9b1a48518f284c061cb8f9287aca60596744be8a6518eead20e68a9246c3",
+      "candidate_eligibility": {
+        "incompatible-list": 488,
+        "explicit-member": 16,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge AD5X 0.4 nozzle.json",
+      "machine_name": "Flashforge AD5X 0.4 nozzle",
+      "printer_model": "Flashforge AD5X",
+      "printer_variant": "0.4",
+      "machine_nozzle_diameter": [
+        "0.4"
+      ],
+      "old_default_name": "Flashforge Generic PLA",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "117d9b1a48518f284c061cb8f9287aca60596744be8a6518eead20e68a9246c3",
+      "candidate_eligibility": {
+        "incompatible-list": 484,
+        "explicit-member": 20,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge AD5X 0.6 nozzle.json",
+      "machine_name": "Flashforge AD5X 0.6 nozzle",
+      "printer_model": "Flashforge AD5X",
+      "printer_variant": "0.6",
+      "machine_nozzle_diameter": [
+        "0.6"
+      ],
+      "old_default_name": "Flashforge Generic PLA",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "117d9b1a48518f284c061cb8f9287aca60596744be8a6518eead20e68a9246c3",
+      "candidate_eligibility": {
+        "incompatible-list": 484,
+        "explicit-member": 20,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge AD5X 0.8 nozzle.json",
+      "machine_name": "Flashforge AD5X 0.8 nozzle",
+      "printer_model": "Flashforge AD5X",
+      "printer_variant": "0.8",
+      "machine_nozzle_diameter": [
+        "0.8"
+      ],
+      "old_default_name": "Flashforge Generic PLA",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "117d9b1a48518f284c061cb8f9287aca60596744be8a6518eead20e68a9246c3",
+      "candidate_eligibility": {
+        "incompatible-list": 484,
+        "explicit-member": 20,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Adventurer 5M 0.25 Nozzle.json",
+      "machine_name": "Flashforge Adventurer 5M 0.25 Nozzle",
+      "printer_model": "Flashforge Adventurer 5M",
+      "printer_variant": "0.25",
+      "machine_nozzle_diameter": [
+        "0.25"
+      ],
+      "old_default_name": "Flashforge Generic PLA",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "117d9b1a48518f284c061cb8f9287aca60596744be8a6518eead20e68a9246c3",
+      "candidate_eligibility": {
+        "incompatible-list": 488,
+        "explicit-member": 16,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Adventurer 5M 0.4 Nozzle.json",
+      "machine_name": "Flashforge Adventurer 5M 0.4 Nozzle",
+      "printer_model": "Flashforge Adventurer 5M",
+      "printer_variant": "0.4",
+      "machine_nozzle_diameter": [
+        "0.4"
+      ],
+      "old_default_name": "Flashforge Generic PLA",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "117d9b1a48518f284c061cb8f9287aca60596744be8a6518eead20e68a9246c3",
+      "candidate_eligibility": {
+        "incompatible-list": 487,
+        "explicit-member": 17,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [
+        "resources/profiles/Flashforge/filament/Flashforge HS PLA.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Basic.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Color Change.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Luminous.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Metal.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Pro.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle.json"
+      ],
+      "classification": "ambiguous-equal-settings-products",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Adventurer 5M 0.6 Nozzle.json",
+      "machine_name": "Flashforge Adventurer 5M 0.6 Nozzle",
+      "printer_model": "Flashforge Adventurer 5M",
+      "printer_variant": "0.6",
+      "machine_nozzle_diameter": [
+        "0.6"
+      ],
+      "old_default_name": "Flashforge Generic PLA",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "117d9b1a48518f284c061cb8f9287aca60596744be8a6518eead20e68a9246c3",
+      "candidate_eligibility": {
+        "incompatible-list": 487,
+        "explicit-member": 17,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [
+        "resources/profiles/Flashforge/filament/Flashforge HS PLA.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Basic.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Color Change.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Luminous.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Metal.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Pro.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle.json"
+      ],
+      "classification": "ambiguous-equal-settings-products",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Adventurer 5M 0.8 Nozzle.json",
+      "machine_name": "Flashforge Adventurer 5M 0.8 Nozzle",
+      "printer_model": "Flashforge Adventurer 5M",
+      "printer_variant": "0.8",
+      "machine_nozzle_diameter": [
+        "0.8"
+      ],
+      "old_default_name": "Flashforge Generic PLA",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "117d9b1a48518f284c061cb8f9287aca60596744be8a6518eead20e68a9246c3",
+      "candidate_eligibility": {
+        "incompatible-list": 487,
+        "explicit-member": 17,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [
+        "resources/profiles/Flashforge/filament/Flashforge HS PLA.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Basic.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Color Change.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Luminous.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Metal.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Pro.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle.json"
+      ],
+      "classification": "ambiguous-equal-settings-products",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Adventurer 5M Pro 0.25 Nozzle.json",
+      "machine_name": "Flashforge Adventurer 5M Pro 0.25 Nozzle",
+      "printer_model": "Flashforge Adventurer 5M Pro",
+      "printer_variant": "0.25",
+      "machine_nozzle_diameter": [
+        "0.25"
+      ],
+      "old_default_name": "Flashforge Generic PLA",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "117d9b1a48518f284c061cb8f9287aca60596744be8a6518eead20e68a9246c3",
+      "candidate_eligibility": {
+        "incompatible-list": 487,
+        "explicit-member": 17,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Adventurer 5M Pro 0.4 Nozzle.json",
+      "machine_name": "Flashforge Adventurer 5M Pro 0.4 Nozzle",
+      "printer_model": "Flashforge Adventurer 5M Pro",
+      "printer_variant": "0.4",
+      "machine_nozzle_diameter": [
+        "0.4"
+      ],
+      "old_default_name": "Flashforge Generic PLA",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "117d9b1a48518f284c061cb8f9287aca60596744be8a6518eead20e68a9246c3",
+      "candidate_eligibility": {
+        "incompatible-list": 484,
+        "explicit-member": 20,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [
+        "resources/profiles/Flashforge/filament/Flashforge HS PLA.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Basic.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Color Change.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Luminous.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Metal.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Pro.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle.json"
+      ],
+      "classification": "ambiguous-equal-settings-products",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Adventurer 5M Pro 0.6 Nozzle.json",
+      "machine_name": "Flashforge Adventurer 5M Pro 0.6 Nozzle",
+      "printer_model": "Flashforge Adventurer 5M Pro",
+      "printer_variant": "0.6",
+      "machine_nozzle_diameter": [
+        "0.6"
+      ],
+      "old_default_name": "Flashforge Generic PLA",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "117d9b1a48518f284c061cb8f9287aca60596744be8a6518eead20e68a9246c3",
+      "candidate_eligibility": {
+        "incompatible-list": 484,
+        "explicit-member": 20,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [
+        "resources/profiles/Flashforge/filament/Flashforge HS PLA.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Basic.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Color Change.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Luminous.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Metal.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Pro.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle.json"
+      ],
+      "classification": "ambiguous-equal-settings-products",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Adventurer 5M Pro 0.8 Nozzle.json",
+      "machine_name": "Flashforge Adventurer 5M Pro 0.8 Nozzle",
+      "printer_model": "Flashforge Adventurer 5M Pro",
+      "printer_variant": "0.8",
+      "machine_nozzle_diameter": [
+        "0.8"
+      ],
+      "old_default_name": "Flashforge Generic PLA",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "117d9b1a48518f284c061cb8f9287aca60596744be8a6518eead20e68a9246c3",
+      "candidate_eligibility": {
+        "incompatible-list": 484,
+        "explicit-member": 20,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [
+        "resources/profiles/Flashforge/filament/Flashforge HS PLA.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Basic.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Color Change.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Luminous.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Metal.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Pro.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle.json"
+      ],
+      "classification": "ambiguous-equal-settings-products",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Adventurer A5 0.25 nozzle.json",
+      "machine_name": "Flashforge Adventurer A5 0.25 nozzle",
+      "printer_model": "Flashforge Adventurer A5",
+      "printer_variant": "0.25",
+      "machine_nozzle_diameter": [
+        "0.25"
+      ],
+      "old_default_name": "Flashforge Generic PLA",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "117d9b1a48518f284c061cb8f9287aca60596744be8a6518eead20e68a9246c3",
+      "candidate_eligibility": {
+        "incompatible-list": 483,
+        "explicit-member": 21,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Adventurer A5 0.4 nozzle.json",
+      "machine_name": "Flashforge Adventurer A5 0.4 nozzle",
+      "printer_model": "Flashforge Adventurer A5",
+      "printer_variant": "0.4",
+      "machine_nozzle_diameter": [
+        "0.4"
+      ],
+      "old_default_name": "Flashforge Generic PLA",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "117d9b1a48518f284c061cb8f9287aca60596744be8a6518eead20e68a9246c3",
+      "candidate_eligibility": {
+        "incompatible-list": 482,
+        "explicit-member": 22,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Adventurer A5 0.6 nozzle.json",
+      "machine_name": "Flashforge Adventurer A5 0.6 nozzle",
+      "printer_model": "Flashforge Adventurer A5",
+      "printer_variant": "0.6",
+      "machine_nozzle_diameter": [
+        "0.6"
+      ],
+      "old_default_name": "Flashforge Generic PLA",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "117d9b1a48518f284c061cb8f9287aca60596744be8a6518eead20e68a9246c3",
+      "candidate_eligibility": {
+        "incompatible-list": 482,
+        "explicit-member": 22,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Adventurer A5 0.8 nozzle.json",
+      "machine_name": "Flashforge Adventurer A5 0.8 nozzle",
+      "printer_model": "Flashforge Adventurer A5",
+      "printer_variant": "0.8",
+      "machine_nozzle_diameter": [
+        "0.8"
+      ],
+      "old_default_name": "Flashforge Generic PLA",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "117d9b1a48518f284c061cb8f9287aca60596744be8a6518eead20e68a9246c3",
+      "candidate_eligibility": {
+        "incompatible-list": 482,
+        "explicit-member": 22,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider 2s 0.4 nozzle.json",
+      "machine_name": "Flashforge Guider 2s 0.4 nozzle",
+      "printer_model": "Flashforge Guider 2s",
+      "printer_variant": "0.4",
+      "machine_nozzle_diameter": [
+        "0.4"
+      ],
+      "old_default_name": "Flashforge Generic PLA",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "117d9b1a48518f284c061cb8f9287aca60596744be8a6518eead20e68a9246c3",
+      "candidate_eligibility": {
+        "incompatible-list": 485,
+        "explicit-member": 19,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider 3 Ultra 0.4 Nozzle.json",
+      "machine_name": "Flashforge Guider 3 Ultra 0.4 Nozzle",
+      "printer_model": "Flashforge Guider 3 Ultra",
+      "printer_variant": "0.4",
+      "machine_nozzle_diameter": [
+        "0.4",
+        "0.4"
+      ],
+      "old_default_name": "Flashforge Generic PLA @G3U",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA @G3U.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "f28f76390aa9ce2562d323c8cbd4ac45da53ff1180cdbd47d558eaeda70989e0",
+      "candidate_eligibility": {
+        "incompatible-list": 468,
+        "explicit-member": 36,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [
+        "resources/profiles/Flashforge/filament/Flashforge HS PLA @G3U.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Basic @G3U.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Color Change @G3U.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy @G3U.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Luminous @G3U.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Matte @G3U.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Metal @G3U.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Pro @G3U.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Silk  @G3U.json",
+        "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle @G3U.json"
+      ],
+      "classification": "ambiguous-equal-settings-products",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider 3 Ultra 0.6 Nozzle.json",
+      "machine_name": "Flashforge Guider 3 Ultra 0.6 Nozzle",
+      "printer_model": "Flashforge Guider 3 Ultra",
+      "printer_variant": "0.6",
+      "machine_nozzle_diameter": [
+        "0.6"
+      ],
+      "old_default_name": "Flashforge Generic PLA @G3U 0.6 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA @G3U 0.6 Nozzle.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.6"
+      ],
+      "old_settings_sha256": "a52b692507cea569c29101b8dc3a878e99fbcf50533ee0908bb47c7a56fae812",
+      "candidate_eligibility": {
+        "incompatible-list": 471,
+        "explicit-member": 33,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider 3 Ultra 0.8 Nozzle.json",
+      "machine_name": "Flashforge Guider 3 Ultra 0.8 Nozzle",
+      "printer_model": "Flashforge Guider 3 Ultra",
+      "printer_variant": "0.8",
+      "machine_nozzle_diameter": [
+        "0.8"
+      ],
+      "old_default_name": "Flashforge Generic PLA @G3U 0.8 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA @G3U 0.8 Nozzle.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.8"
+      ],
+      "old_settings_sha256": "c5e2af1dca95566469ef0bc864ba1da7786f2775bfd0b30f65a9f88f732048ad",
+      "candidate_eligibility": {
+        "incompatible-list": 475,
+        "explicit-member": 29,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider4 0.25 nozzle.json",
+      "machine_name": "Flashforge Guider4 0.25 nozzle",
+      "printer_model": "Flashforge Guider4",
+      "printer_variant": "0.25",
+      "machine_nozzle_diameter": [
+        "0.25"
+      ],
+      "old_default_name": "Flashforge Generic PLA",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "117d9b1a48518f284c061cb8f9287aca60596744be8a6518eead20e68a9246c3",
+      "candidate_eligibility": {
+        "incompatible-list": 489,
+        "explicit-member": 15,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider4 0.4 HF nozzle.json",
+      "machine_name": "Flashforge Guider4 0.4 HF nozzle",
+      "printer_model": "Flashforge Guider4",
+      "printer_variant": "0.4HF",
+      "machine_nozzle_diameter": [
+        "0.4HF"
+      ],
+      "old_default_name": "Flashforge Generic PLA @G3U",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA @G3U.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "f28f76390aa9ce2562d323c8cbd4ac45da53ff1180cdbd47d558eaeda70989e0",
+      "candidate_eligibility": {
+        "incompatible-list": 487,
+        "explicit-member": 17,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider4 0.4 nozzle.json",
+      "machine_name": "Flashforge Guider4 0.4 nozzle",
+      "printer_model": "Flashforge Guider4",
+      "printer_variant": "0.4",
+      "machine_nozzle_diameter": [
+        "0.4"
+      ],
+      "old_default_name": "Flashforge Generic PLA",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "117d9b1a48518f284c061cb8f9287aca60596744be8a6518eead20e68a9246c3",
+      "candidate_eligibility": {
+        "incompatible-list": 475,
+        "explicit-member": 29,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider4 0.6 HF nozzle.json",
+      "machine_name": "Flashforge Guider4 0.6 HF nozzle",
+      "printer_model": "Flashforge Guider4",
+      "printer_variant": "0.6HF",
+      "machine_nozzle_diameter": [
+        "0.6HF"
+      ],
+      "old_default_name": "Flashforge Generic PLA @G3U 0.6 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA @G3U 0.6 Nozzle.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.6"
+      ],
+      "old_settings_sha256": "a52b692507cea569c29101b8dc3a878e99fbcf50533ee0908bb47c7a56fae812",
+      "candidate_eligibility": {
+        "incompatible-list": 479,
+        "explicit-member": 25,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider4 0.6 nozzle.json",
+      "machine_name": "Flashforge Guider4 0.6 nozzle",
+      "printer_model": "Flashforge Guider4",
+      "printer_variant": "0.6",
+      "machine_nozzle_diameter": [
+        "0.6"
+      ],
+      "old_default_name": "Flashforge Generic PLA @G3U 0.6 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA @G3U 0.6 Nozzle.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.6"
+      ],
+      "old_settings_sha256": "a52b692507cea569c29101b8dc3a878e99fbcf50533ee0908bb47c7a56fae812",
+      "candidate_eligibility": {
+        "incompatible-list": 475,
+        "explicit-member": 29,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider4 0.8 HF nozzle.json",
+      "machine_name": "Flashforge Guider4 0.8 HF nozzle",
+      "printer_model": "Flashforge Guider4",
+      "printer_variant": "0.8HF",
+      "machine_nozzle_diameter": [
+        "0.8HF"
+      ],
+      "old_default_name": "Flashforge Generic PLA @G3U 0.6 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA @G3U 0.6 Nozzle.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.6"
+      ],
+      "old_settings_sha256": "a52b692507cea569c29101b8dc3a878e99fbcf50533ee0908bb47c7a56fae812",
+      "candidate_eligibility": {
+        "incompatible-list": 481,
+        "explicit-member": 23,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider4 Pro 0.25 nozzle.json",
+      "machine_name": "Flashforge Guider4 Pro 0.25 nozzle",
+      "printer_model": "Flashforge Guider4 Pro",
+      "printer_variant": "0.25",
+      "machine_nozzle_diameter": [
+        "0.25"
+      ],
+      "old_default_name": "Flashforge Generic PLA",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "117d9b1a48518f284c061cb8f9287aca60596744be8a6518eead20e68a9246c3",
+      "candidate_eligibility": {
+        "incompatible-list": 486,
+        "explicit-member": 18,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider4 Pro 0.4 HF nozzle.json",
+      "machine_name": "Flashforge Guider4 Pro 0.4 HF nozzle",
+      "printer_model": "Flashforge Guider4 Pro",
+      "printer_variant": "0.4HF",
+      "machine_nozzle_diameter": [
+        "0.4HF"
+      ],
+      "old_default_name": "Flashforge Generic PLA @G3U",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA @G3U.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "f28f76390aa9ce2562d323c8cbd4ac45da53ff1180cdbd47d558eaeda70989e0",
+      "candidate_eligibility": {
+        "incompatible-list": 484,
+        "explicit-member": 20,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider4 Pro 0.4 nozzle.json",
+      "machine_name": "Flashforge Guider4 Pro 0.4 nozzle",
+      "printer_model": "Flashforge Guider4 Pro",
+      "printer_variant": "0.4",
+      "machine_nozzle_diameter": [
+        "0.4"
+      ],
+      "old_default_name": "Flashforge Generic PLA",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "117d9b1a48518f284c061cb8f9287aca60596744be8a6518eead20e68a9246c3",
+      "candidate_eligibility": {
+        "incompatible-list": 471,
+        "explicit-member": 33,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider4 Pro 0.6 HF nozzle.json",
+      "machine_name": "Flashforge Guider4 Pro 0.6 HF nozzle",
+      "printer_model": "Flashforge Guider4 Pro",
+      "printer_variant": "0.6HF",
+      "machine_nozzle_diameter": [
+        "0.6HF"
+      ],
+      "old_default_name": "Flashforge Generic PLA @G3U 0.6 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA @G3U 0.6 Nozzle.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.6"
+      ],
+      "old_settings_sha256": "a52b692507cea569c29101b8dc3a878e99fbcf50533ee0908bb47c7a56fae812",
+      "candidate_eligibility": {
+        "incompatible-list": 475,
+        "explicit-member": 29,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider4 Pro 0.6 nozzle.json",
+      "machine_name": "Flashforge Guider4 Pro 0.6 nozzle",
+      "printer_model": "Flashforge Guider4 Pro",
+      "printer_variant": "0.6",
+      "machine_nozzle_diameter": [
+        "0.6"
+      ],
+      "old_default_name": "Flashforge Generic PLA @G3U 0.6 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA @G3U 0.6 Nozzle.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.6"
+      ],
+      "old_settings_sha256": "a52b692507cea569c29101b8dc3a878e99fbcf50533ee0908bb47c7a56fae812",
+      "candidate_eligibility": {
+        "incompatible-list": 471,
+        "explicit-member": 33,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "filament",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider4 Pro 0.8 HF nozzle.json",
+      "machine_name": "Flashforge Guider4 Pro 0.8 HF nozzle",
+      "printer_model": "Flashforge Guider4 Pro",
+      "printer_variant": "0.8HF",
+      "machine_nozzle_diameter": [
+        "0.8HF"
+      ],
+      "old_default_name": "Flashforge Generic PLA @G3U 0.6 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/filament/Flashforge Generic PLA @G3U 0.6 Nozzle.json",
+      "old_instantiation": "false",
+      "old_compatible_printer_variants": [
+        "0.6"
+      ],
+      "old_settings_sha256": "a52b692507cea569c29101b8dc3a878e99fbcf50533ee0908bb47c7a56fae812",
+      "candidate_eligibility": {
+        "incompatible-list": 476,
+        "explicit-member": 28,
+        "unrestricted-list": 28
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "process",
+      "machine_path": "resources/profiles/Flashforge/machine/FlashForge AD5X 0.25 nozzle.json",
+      "machine_name": "Flashforge AD5X 0.25 nozzle",
+      "printer_model": "Flashforge AD5X",
+      "printer_variant": "0.25",
+      "machine_nozzle_diameter": [
+        "0.25"
+      ],
+      "old_default_name": "0.12mm Standard @Flashforge AD5M 0.25 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/process/0.12mm Standard @Flashforge AD5M 0.25 Nozzle.json",
+      "old_instantiation": "true",
+      "old_compatible_printer_variants": [
+        "0.25"
+      ],
+      "old_settings_sha256": "c1380c81ff379afb01e47fb6d04edc8d71a098bda25cede290f744af9b6cb88a",
+      "candidate_eligibility": {
+        "incompatible-list": 137,
+        "explicit-member": 3
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": [
+        {
+          "name": "0.12mm Standard @FF AD5X 0.25 nozzle",
+          "different_settings_count": 20,
+          "concrete_configdef_witnesses": [
+            {
+              "key": "infill_wall_overlap",
+              "before_present": true,
+              "after_present": true,
+              "before": "50%",
+              "after": "15%"
+            },
+            {
+              "key": "only_one_wall_top",
+              "before_present": true,
+              "after_present": true,
+              "before": "0",
+              "after": "1"
+            },
+            {
+              "key": "wall_loops",
+              "before_present": true,
+              "after_present": true,
+              "before": "2",
+              "after": "3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "process",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge AD5X 0.4 nozzle.json",
+      "machine_name": "Flashforge AD5X 0.4 nozzle",
+      "printer_model": "Flashforge AD5X",
+      "printer_variant": "0.4",
+      "machine_nozzle_diameter": [
+        "0.4"
+      ],
+      "old_default_name": "0.20mm Standard @Flashforge AD5M Pro 0.4 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/process/0.20mm Standard @Flashforge AD5M Pro 0.4 Nozzle.json",
+      "old_instantiation": "true",
+      "old_compatible_printer_variants": [
+        "0.4"
+      ],
+      "old_settings_sha256": "7e0cb19c9358eb6d063a211e6b8fd30db104f873ba1cb450fd8a91ddace39e4c",
+      "candidate_eligibility": {
+        "incompatible-list": 137,
+        "explicit-member": 3
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": [
+        {
+          "name": "0.20mm Standard @FF AD5X",
+          "different_settings_count": 24,
+          "concrete_configdef_witnesses": [
+            {
+              "key": "infill_wall_overlap",
+              "before_present": true,
+              "after_present": true,
+              "before": "50%",
+              "after": "15%"
+            },
+            {
+              "key": "only_one_wall_top",
+              "before_present": true,
+              "after_present": true,
+              "before": "0",
+              "after": "1"
+            },
+            {
+              "key": "bridge_flow",
+              "before_present": true,
+              "after_present": true,
+              "before": "1",
+              "after": "0.98"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "process",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge AD5X 0.6 nozzle.json",
+      "machine_name": "Flashforge AD5X 0.6 nozzle",
+      "printer_model": "Flashforge AD5X",
+      "printer_variant": "0.6",
+      "machine_nozzle_diameter": [
+        "0.6"
+      ],
+      "old_default_name": "0.30mm Standard @Flashforge AD5M Pro 0.6 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/process/0.30mm Standard @Flashforge AD5M Pro 0.6 Nozzle.json",
+      "old_instantiation": "true",
+      "old_compatible_printer_variants": [
+        "0.6"
+      ],
+      "old_settings_sha256": "fa4dca618e795d78d82c76213602c31607152d53cdf1009c3b8a67edd147245f",
+      "candidate_eligibility": {
+        "incompatible-list": 137,
+        "explicit-member": 3
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": [
+        {
+          "name": "0.30mm Standard @FF AD5X 0.6 nozzle",
+          "different_settings_count": 22,
+          "concrete_configdef_witnesses": [
+            {
+              "key": "infill_wall_overlap",
+              "before_present": true,
+              "after_present": true,
+              "before": "50%",
+              "after": "20%"
+            },
+            {
+              "key": "only_one_wall_top",
+              "before_present": true,
+              "after_present": true,
+              "before": "0",
+              "after": "1"
+            },
+            {
+              "key": "support_top_z_distance",
+              "before_present": true,
+              "after_present": true,
+              "before": "0.18",
+              "after": "0.3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "process",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge AD5X 0.8 nozzle.json",
+      "machine_name": "Flashforge AD5X 0.8 nozzle",
+      "printer_model": "Flashforge AD5X",
+      "printer_variant": "0.8",
+      "machine_nozzle_diameter": [
+        "0.8"
+      ],
+      "old_default_name": "0.40mm Standard @Flashforge AD5M Pro 0.8 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/process/0.40mm Standard @Flashforge AD5M Pro 0.8 Nozzle.json",
+      "old_instantiation": "true",
+      "old_compatible_printer_variants": [
+        "0.8"
+      ],
+      "old_settings_sha256": "ee1da35a3d2e26dc05bf3290f7a806d00496e64eb2048b43ff9563a503890ae0",
+      "candidate_eligibility": {
+        "incompatible-list": 137,
+        "explicit-member": 3
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": [
+        {
+          "name": "0.40mm Standard @FF AD5X 0.8 nozzle",
+          "different_settings_count": 22,
+          "concrete_configdef_witnesses": [
+            {
+              "key": "infill_wall_overlap",
+              "before_present": true,
+              "after_present": true,
+              "before": "50%",
+              "after": "20%"
+            },
+            {
+              "key": "only_one_wall_top",
+              "before_present": true,
+              "after_present": true,
+              "before": "0",
+              "after": "1"
+            },
+            {
+              "key": "support_top_z_distance",
+              "before_present": true,
+              "after_present": true,
+              "before": "0.22",
+              "after": "0.3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "process",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Adventurer A5 0.25 nozzle.json",
+      "machine_name": "Flashforge Adventurer A5 0.25 nozzle",
+      "printer_model": "Flashforge Adventurer A5",
+      "printer_variant": "0.25",
+      "machine_nozzle_diameter": [
+        "0.25"
+      ],
+      "old_default_name": "0.12mm Standard @Flashforge AD5M Pro 0.25 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/process/0.12mm Standard @Flashforge AD5M Pro 0.25 Nozzle.json",
+      "old_instantiation": "true",
+      "old_compatible_printer_variants": [
+        "0.25"
+      ],
+      "old_settings_sha256": "c1380c81ff379afb01e47fb6d04edc8d71a098bda25cede290f744af9b6cb88a",
+      "candidate_eligibility": {
+        "incompatible-list": 135,
+        "explicit-member": 5
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": [
+        {
+          "name": "0.12mm Standard @FF Adventurer A5 0.25 nozzle",
+          "different_settings_count": 3,
+          "concrete_configdef_witnesses": [
+            {
+              "key": "infill_wall_overlap",
+              "before_present": true,
+              "after_present": true,
+              "before": "50%",
+              "after": "15%"
+            },
+            {
+              "key": "only_one_wall_top",
+              "before_present": true,
+              "after_present": true,
+              "before": "0",
+              "after": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "process",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Adventurer A5 0.4 nozzle.json",
+      "machine_name": "Flashforge Adventurer A5 0.4 nozzle",
+      "printer_model": "Flashforge Adventurer A5",
+      "printer_variant": "0.4",
+      "machine_nozzle_diameter": [
+        "0.4"
+      ],
+      "old_default_name": "0.20mm Standard @Flashforge AD5M Pro 0.4 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/process/0.20mm Standard @Flashforge AD5M Pro 0.4 Nozzle.json",
+      "old_instantiation": "true",
+      "old_compatible_printer_variants": [
+        "0.4"
+      ],
+      "old_settings_sha256": "7e0cb19c9358eb6d063a211e6b8fd30db104f873ba1cb450fd8a91ddace39e4c",
+      "candidate_eligibility": {
+        "incompatible-list": 137,
+        "explicit-member": 3
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": [
+        {
+          "name": "0.20mm Standard @FF Adventurer A5 0.4 nozzle",
+          "different_settings_count": 8,
+          "concrete_configdef_witnesses": [
+            {
+              "key": "infill_wall_overlap",
+              "before_present": true,
+              "after_present": true,
+              "before": "50%",
+              "after": "15%"
+            },
+            {
+              "key": "only_one_wall_top",
+              "before_present": true,
+              "after_present": true,
+              "before": "0",
+              "after": "1"
+            },
+            {
+              "key": "support_top_z_distance",
+              "before_present": true,
+              "after_present": true,
+              "before": "0.18",
+              "after": "0.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "process",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Adventurer A5 0.6 nozzle.json",
+      "machine_name": "Flashforge Adventurer A5 0.6 nozzle",
+      "printer_model": "Flashforge Adventurer A5",
+      "printer_variant": "0.6",
+      "machine_nozzle_diameter": [
+        "0.6"
+      ],
+      "old_default_name": "0.30mm Standard @Flashforge AD5M Pro 0.6 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/process/0.30mm Standard @Flashforge AD5M Pro 0.6 Nozzle.json",
+      "old_instantiation": "true",
+      "old_compatible_printer_variants": [
+        "0.6"
+      ],
+      "old_settings_sha256": "fa4dca618e795d78d82c76213602c31607152d53cdf1009c3b8a67edd147245f",
+      "candidate_eligibility": {
+        "incompatible-list": 137,
+        "explicit-member": 3
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": [
+        {
+          "name": "0.30mm Standard @FF Adventurer A5 0.6 nozzle",
+          "different_settings_count": 8,
+          "concrete_configdef_witnesses": [
+            {
+              "key": "infill_wall_overlap",
+              "before_present": true,
+              "after_present": true,
+              "before": "50%",
+              "after": "15%"
+            },
+            {
+              "key": "only_one_wall_top",
+              "before_present": true,
+              "after_present": true,
+              "before": "0",
+              "after": "1"
+            },
+            {
+              "key": "support_top_z_distance",
+              "before_present": true,
+              "after_present": true,
+              "before": "0.18",
+              "after": "0.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "process",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Adventurer A5 0.8 nozzle.json",
+      "machine_name": "Flashforge Adventurer A5 0.8 nozzle",
+      "printer_model": "Flashforge Adventurer A5",
+      "printer_variant": "0.8",
+      "machine_nozzle_diameter": [
+        "0.8"
+      ],
+      "old_default_name": "0.40mm Standard @Flashforge AD5M Pro 0.8 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/process/0.40mm Standard @Flashforge AD5M Pro 0.8 Nozzle.json",
+      "old_instantiation": "true",
+      "old_compatible_printer_variants": [
+        "0.8"
+      ],
+      "old_settings_sha256": "ee1da35a3d2e26dc05bf3290f7a806d00496e64eb2048b43ff9563a503890ae0",
+      "candidate_eligibility": {
+        "incompatible-list": 137,
+        "explicit-member": 3
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": [
+        {
+          "name": "0.40mm Standard @FF Adventurer A5 0.8 nozzle",
+          "different_settings_count": 4,
+          "concrete_configdef_witnesses": [
+            {
+              "key": "infill_wall_overlap",
+              "before_present": true,
+              "after_present": true,
+              "before": "50%",
+              "after": "15%"
+            },
+            {
+              "key": "support_top_z_distance",
+              "before_present": true,
+              "after_present": true,
+              "before": "0.22",
+              "after": "0.25"
+            },
+            {
+              "key": "support_bottom_z_distance",
+              "before_present": true,
+              "after_present": true,
+              "before": "0.22",
+              "after": "0.25"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "process",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider4 0.25 nozzle.json",
+      "machine_name": "Flashforge Guider4 0.25 nozzle",
+      "printer_model": "Flashforge Guider4",
+      "printer_variant": "0.25",
+      "machine_nozzle_diameter": [
+        "0.25"
+      ],
+      "old_default_name": "0.12mm Standard @Flashforge AD5M Pro 0.25 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/process/0.12mm Standard @Flashforge AD5M Pro 0.25 Nozzle.json",
+      "old_instantiation": "true",
+      "old_compatible_printer_variants": [
+        "0.25"
+      ],
+      "old_settings_sha256": "c1380c81ff379afb01e47fb6d04edc8d71a098bda25cede290f744af9b6cb88a",
+      "candidate_eligibility": {
+        "incompatible-list": 137,
+        "explicit-member": 3
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": [
+        {
+          "name": "0.12mm Standard @FF G4 0.25 nozzle",
+          "different_settings_count": 23,
+          "concrete_configdef_witnesses": [
+            {
+              "key": "infill_wall_overlap",
+              "before_present": true,
+              "after_present": true,
+              "before": "50%",
+              "after": "15%"
+            },
+            {
+              "key": "only_one_wall_top",
+              "before_present": true,
+              "after_present": true,
+              "before": "0",
+              "after": "1"
+            },
+            {
+              "key": "wall_loops",
+              "before_present": true,
+              "after_present": true,
+              "before": "2",
+              "after": "3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "process",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider4 0.4 HF nozzle.json",
+      "machine_name": "Flashforge Guider4 0.4 HF nozzle",
+      "printer_model": "Flashforge Guider4",
+      "printer_variant": "0.4HF",
+      "machine_nozzle_diameter": [
+        "0.4HF"
+      ],
+      "old_default_name": "0.20mm Standard @Flashforge G3U 0.4 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/process/0.20mm Standard @Flashforge G3U 0.4 Nozzle.json",
+      "old_instantiation": "true",
+      "old_compatible_printer_variants": [
+        "0.4"
+      ],
+      "old_settings_sha256": "d2ea3a4b923479e20a794590d0672c4bb27639421c478cb15d6f0d1437049ed3",
+      "candidate_eligibility": {
+        "incompatible-list": 136,
+        "explicit-member": 4
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": [
+        {
+          "name": "0.20mm Standard @FF G4 HF",
+          "different_settings_count": 26,
+          "concrete_configdef_witnesses": [
+            {
+              "key": "support_top_z_distance",
+              "before_present": true,
+              "after_present": true,
+              "before": "0.2",
+              "after": "0.16"
+            },
+            {
+              "key": "bridge_speed",
+              "before_present": true,
+              "after_present": true,
+              "before": "25",
+              "after": "15"
+            },
+            {
+              "key": "brim_type",
+              "before_present": true,
+              "after_present": true,
+              "before": "no_brim",
+              "after": "auto_brim"
+            }
+          ]
+        },
+        {
+          "name": "0.20mm Standard @FF G4 PLA600",
+          "different_settings_count": 27,
+          "concrete_configdef_witnesses": [
+            {
+              "key": "infill_wall_overlap",
+              "before_present": true,
+              "after_present": true,
+              "before": "15%",
+              "after": "50%"
+            },
+            {
+              "key": "sparse_infill_speed",
+              "before_present": true,
+              "after_present": true,
+              "before": "270",
+              "after": "600"
+            },
+            {
+              "key": "support_top_z_distance",
+              "before_present": true,
+              "after_present": true,
+              "before": "0.2",
+              "after": "0.16"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "process",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider4 0.4 nozzle.json",
+      "machine_name": "Flashforge Guider4 0.4 nozzle",
+      "printer_model": "Flashforge Guider4",
+      "printer_variant": "0.4",
+      "machine_nozzle_diameter": [
+        "0.4"
+      ],
+      "old_default_name": "0.20mm Standard @Flashforge AD5M Pro 0.4 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/process/0.20mm Standard @Flashforge AD5M Pro 0.4 Nozzle.json",
+      "old_instantiation": "true",
+      "old_compatible_printer_variants": [
+        "0.4"
+      ],
+      "old_settings_sha256": "7e0cb19c9358eb6d063a211e6b8fd30db104f873ba1cb450fd8a91ddace39e4c",
+      "candidate_eligibility": {
+        "incompatible-list": 137,
+        "explicit-member": 3
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": [
+        {
+          "name": "0.20mm Standard @FF G4",
+          "different_settings_count": 25,
+          "concrete_configdef_witnesses": [
+            {
+              "key": "infill_wall_overlap",
+              "before_present": true,
+              "after_present": true,
+              "before": "50%",
+              "after": "15%"
+            },
+            {
+              "key": "only_one_wall_top",
+              "before_present": true,
+              "after_present": true,
+              "before": "0",
+              "after": "1"
+            },
+            {
+              "key": "bridge_speed",
+              "before_present": true,
+              "after_present": true,
+              "before": "25",
+              "after": "15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "process",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider4 0.6 HF nozzle.json",
+      "machine_name": "Flashforge Guider4 0.6 HF nozzle",
+      "printer_model": "Flashforge Guider4",
+      "printer_variant": "0.6HF",
+      "machine_nozzle_diameter": [
+        "0.6HF"
+      ],
+      "old_default_name": "0.30mm Standard @Flashforge G3U 0.6 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/process/0.30mm Standard @Flashforge G3U 0.6 Nozzle.json",
+      "old_instantiation": "true",
+      "old_compatible_printer_variants": [
+        "0.6"
+      ],
+      "old_settings_sha256": "a88075f6cc9118286dc9aedde3c862335ab3405b2128a6b29def5f3bfde7708a",
+      "candidate_eligibility": {
+        "incompatible-list": 136,
+        "explicit-member": 4
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "process",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider4 0.6 nozzle.json",
+      "machine_name": "Flashforge Guider4 0.6 nozzle",
+      "printer_model": "Flashforge Guider4",
+      "printer_variant": "0.6",
+      "machine_nozzle_diameter": [
+        "0.6"
+      ],
+      "old_default_name": "0.30mm Standard @Flashforge G3U 0.6 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/process/0.30mm Standard @Flashforge G3U 0.6 Nozzle.json",
+      "old_instantiation": "true",
+      "old_compatible_printer_variants": [
+        "0.6"
+      ],
+      "old_settings_sha256": "a88075f6cc9118286dc9aedde3c862335ab3405b2128a6b29def5f3bfde7708a",
+      "candidate_eligibility": {
+        "incompatible-list": 136,
+        "explicit-member": 4
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": [
+        {
+          "name": "0.30mm Standard @FF G4 0.6 nozzle",
+          "different_settings_count": 48,
+          "concrete_configdef_witnesses": [
+            {
+              "key": "infill_wall_overlap",
+              "before_present": true,
+              "after_present": true,
+              "before": "40%",
+              "after": "20%"
+            },
+            {
+              "key": "sparse_infill_speed",
+              "before_present": true,
+              "after_present": true,
+              "before": "200",
+              "after": "220"
+            },
+            {
+              "key": "bottom_solid_infill_flow_ratio",
+              "before_present": true,
+              "after_present": true,
+              "before": "1.02",
+              "after": "0.96"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "process",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider4 0.8 HF nozzle.json",
+      "machine_name": "Flashforge Guider4 0.8 HF nozzle",
+      "printer_model": "Flashforge Guider4",
+      "printer_variant": "0.8HF",
+      "machine_nozzle_diameter": [
+        "0.8HF"
+      ],
+      "old_default_name": "0.30mm Standard @Flashforge G3U 0.6 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/process/0.30mm Standard @Flashforge G3U 0.6 Nozzle.json",
+      "old_instantiation": "true",
+      "old_compatible_printer_variants": [
+        "0.6"
+      ],
+      "old_settings_sha256": "a88075f6cc9118286dc9aedde3c862335ab3405b2128a6b29def5f3bfde7708a",
+      "candidate_eligibility": {
+        "incompatible-list": 137,
+        "explicit-member": 3
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "process",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider4 Pro 0.25 nozzle.json",
+      "machine_name": "Flashforge Guider4 Pro 0.25 nozzle",
+      "printer_model": "Flashforge Guider4 Pro",
+      "printer_variant": "0.25",
+      "machine_nozzle_diameter": [
+        "0.25"
+      ],
+      "old_default_name": "0.12mm Standard @Flashforge AD5M Pro 0.25 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/process/0.12mm Standard @Flashforge AD5M Pro 0.25 Nozzle.json",
+      "old_instantiation": "true",
+      "old_compatible_printer_variants": [
+        "0.25"
+      ],
+      "old_settings_sha256": "c1380c81ff379afb01e47fb6d04edc8d71a098bda25cede290f744af9b6cb88a",
+      "candidate_eligibility": {
+        "incompatible-list": 137,
+        "explicit-member": 3
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": [
+        {
+          "name": "0.12mm Standard @FF G4P 0.25 nozzle",
+          "different_settings_count": 23,
+          "concrete_configdef_witnesses": [
+            {
+              "key": "infill_wall_overlap",
+              "before_present": true,
+              "after_present": true,
+              "before": "50%",
+              "after": "15%"
+            },
+            {
+              "key": "only_one_wall_top",
+              "before_present": true,
+              "after_present": true,
+              "before": "0",
+              "after": "1"
+            },
+            {
+              "key": "wall_loops",
+              "before_present": true,
+              "after_present": true,
+              "before": "2",
+              "after": "3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "process",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider4 Pro 0.4 HF nozzle.json",
+      "machine_name": "Flashforge Guider4 Pro 0.4 HF nozzle",
+      "printer_model": "Flashforge Guider4 Pro",
+      "printer_variant": "0.4HF",
+      "machine_nozzle_diameter": [
+        "0.4HF"
+      ],
+      "old_default_name": "0.20mm Standard @Flashforge G3U 0.4 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/process/0.20mm Standard @Flashforge G3U 0.4 Nozzle.json",
+      "old_instantiation": "true",
+      "old_compatible_printer_variants": [
+        "0.4"
+      ],
+      "old_settings_sha256": "d2ea3a4b923479e20a794590d0672c4bb27639421c478cb15d6f0d1437049ed3",
+      "candidate_eligibility": {
+        "incompatible-list": 136,
+        "explicit-member": 4
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": [
+        {
+          "name": "0.20mm Standard @FF G4P HF for PLA 600",
+          "different_settings_count": 30,
+          "concrete_configdef_witnesses": [
+            {
+              "key": "infill_wall_overlap",
+              "before_present": true,
+              "after_present": true,
+              "before": "15%",
+              "after": "50%"
+            },
+            {
+              "key": "sparse_infill_speed",
+              "before_present": true,
+              "after_present": true,
+              "before": "270",
+              "after": "600"
+            },
+            {
+              "key": "support_top_z_distance",
+              "before_present": true,
+              "after_present": true,
+              "before": "0.2",
+              "after": "0.16"
+            }
+          ]
+        },
+        {
+          "name": "0.20mm Standard @FF G4P HF",
+          "different_settings_count": 26,
+          "concrete_configdef_witnesses": [
+            {
+              "key": "support_top_z_distance",
+              "before_present": true,
+              "after_present": true,
+              "before": "0.2",
+              "after": "0.16"
+            },
+            {
+              "key": "bridge_speed",
+              "before_present": true,
+              "after_present": true,
+              "before": "25",
+              "after": "15"
+            },
+            {
+              "key": "brim_type",
+              "before_present": true,
+              "after_present": true,
+              "before": "no_brim",
+              "after": "auto_brim"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "process",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider4 Pro 0.4 nozzle.json",
+      "machine_name": "Flashforge Guider4 Pro 0.4 nozzle",
+      "printer_model": "Flashforge Guider4 Pro",
+      "printer_variant": "0.4",
+      "machine_nozzle_diameter": [
+        "0.4"
+      ],
+      "old_default_name": "0.20mm Standard @Flashforge AD5M Pro 0.4 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/process/0.20mm Standard @Flashforge AD5M Pro 0.4 Nozzle.json",
+      "old_instantiation": "true",
+      "old_compatible_printer_variants": [
+        "0.4"
+      ],
+      "old_settings_sha256": "7e0cb19c9358eb6d063a211e6b8fd30db104f873ba1cb450fd8a91ddace39e4c",
+      "candidate_eligibility": {
+        "incompatible-list": 136,
+        "explicit-member": 4
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": [
+        {
+          "name": "0.20mm Standard @FF G4P PLA600",
+          "different_settings_count": 139,
+          "concrete_configdef_witnesses": [
+            {
+              "key": "infill_wall_overlap",
+              "before_present": true,
+              "after_present": true,
+              "before": "50%",
+              "after": "15%"
+            },
+            {
+              "key": "only_one_wall_top",
+              "before_present": true,
+              "after_present": true,
+              "before": "0",
+              "after": "1"
+            },
+            {
+              "key": "sparse_infill_speed",
+              "before_present": true,
+              "after_present": true,
+              "before": "270",
+              "after": "600"
+            }
+          ]
+        },
+        {
+          "name": "0.20mm Standard @FF G4P",
+          "different_settings_count": 25,
+          "concrete_configdef_witnesses": [
+            {
+              "key": "infill_wall_overlap",
+              "before_present": true,
+              "after_present": true,
+              "before": "50%",
+              "after": "15%"
+            },
+            {
+              "key": "only_one_wall_top",
+              "before_present": true,
+              "after_present": true,
+              "before": "0",
+              "after": "1"
+            },
+            {
+              "key": "bridge_speed",
+              "before_present": true,
+              "after_present": true,
+              "before": "25",
+              "after": "15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "process",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider4 Pro 0.6 HF nozzle.json",
+      "machine_name": "Flashforge Guider4 Pro 0.6 HF nozzle",
+      "printer_model": "Flashforge Guider4 Pro",
+      "printer_variant": "0.6HF",
+      "machine_nozzle_diameter": [
+        "0.6HF"
+      ],
+      "old_default_name": "0.30mm Standard @Flashforge G3U 0.6 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/process/0.30mm Standard @Flashforge G3U 0.6 Nozzle.json",
+      "old_instantiation": "true",
+      "old_compatible_printer_variants": [
+        "0.6"
+      ],
+      "old_settings_sha256": "a88075f6cc9118286dc9aedde3c862335ab3405b2128a6b29def5f3bfde7708a",
+      "candidate_eligibility": {
+        "incompatible-list": 136,
+        "explicit-member": 4
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "process",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider4 Pro 0.6 nozzle.json",
+      "machine_name": "Flashforge Guider4 Pro 0.6 nozzle",
+      "printer_model": "Flashforge Guider4 Pro",
+      "printer_variant": "0.6",
+      "machine_nozzle_diameter": [
+        "0.6"
+      ],
+      "old_default_name": "0.30mm Standard @Flashforge G3U 0.6 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/process/0.30mm Standard @Flashforge G3U 0.6 Nozzle.json",
+      "old_instantiation": "true",
+      "old_compatible_printer_variants": [
+        "0.6"
+      ],
+      "old_settings_sha256": "a88075f6cc9118286dc9aedde3c862335ab3405b2128a6b29def5f3bfde7708a",
+      "candidate_eligibility": {
+        "incompatible-list": 136,
+        "explicit-member": 4
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": [
+        {
+          "name": "0.30mm Standard @FF G4P 0.6 nozzle",
+          "different_settings_count": 48,
+          "concrete_configdef_witnesses": [
+            {
+              "key": "infill_wall_overlap",
+              "before_present": true,
+              "after_present": true,
+              "before": "40%",
+              "after": "20%"
+            },
+            {
+              "key": "sparse_infill_speed",
+              "before_present": true,
+              "after_present": true,
+              "before": "200",
+              "after": "220"
+            },
+            {
+              "key": "bottom_solid_infill_flow_ratio",
+              "before_present": true,
+              "after_present": true,
+              "before": "1.02",
+              "after": "0.96"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "process",
+      "machine_path": "resources/profiles/Flashforge/machine/Flashforge Guider4 Pro 0.8 HF nozzle.json",
+      "machine_name": "Flashforge Guider4 Pro 0.8 HF nozzle",
+      "printer_model": "Flashforge Guider4 Pro",
+      "printer_variant": "0.8HF",
+      "machine_nozzle_diameter": [
+        "0.8HF"
+      ],
+      "old_default_name": "0.30mm Standard @Flashforge G3U 0.6 Nozzle",
+      "old_default_path": "resources/profiles/Flashforge/process/0.30mm Standard @Flashforge G3U 0.6 Nozzle.json",
+      "old_instantiation": "true",
+      "old_compatible_printer_variants": [
+        "0.6"
+      ],
+      "old_settings_sha256": "a88075f6cc9118286dc9aedde3c862335ab3405b2128a6b29def5f3bfde7708a",
+      "candidate_eligibility": {
+        "incompatible-list": 137,
+        "explicit-member": 3
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "process",
+      "machine_path": "resources/profiles/Custom/machine/MyKlipper 0.2 nozzle.json",
+      "machine_name": "MyKlipper 0.2 nozzle",
+      "printer_model": "Generic Klipper Printer",
+      "printer_variant": "0.2",
+      "machine_nozzle_diameter": [
+        "0.2"
+      ],
+      "old_default_name": "0.20mm Standard @MyKlipper",
+      "old_default_path": "resources/profiles/Custom/process/0.20mm Standard @MyKlipper.json",
+      "old_instantiation": "true",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "9fb763763e843d3d69c876e95a06d4ec89141d2a2bee986ec63081771c1ed150",
+      "candidate_eligibility": {
+        "explicit-member": 4,
+        "incompatible-list": 136
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    },
+    {
+      "kind": "process",
+      "machine_path": "resources/profiles/Custom/machine/MyToolChanger 0.2 nozzle.json",
+      "machine_name": "MyToolChanger 0.2 nozzle",
+      "printer_model": "Generic ToolChanger Printer",
+      "printer_variant": "0.2",
+      "machine_nozzle_diameter": [
+        "0.2",
+        "0.2",
+        "0.2",
+        "0.2",
+        "0.2"
+      ],
+      "old_default_name": "0.20mm Standard @MyToolChanger",
+      "old_default_path": "resources/profiles/Custom/process/0.20mm Standard @MyToolChanger.json",
+      "old_instantiation": "true",
+      "old_compatible_printer_variants": [
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "old_settings_sha256": "c08ceb9252319775936d95a56a77b78762fcc80d08efad95055ee709c32e244e",
+      "candidate_eligibility": {
+        "incompatible-list": 136,
+        "explicit-member": 4
+      },
+      "equal_settings_candidates": [],
+      "classification": "no-equal-settings-candidate",
+      "same_class_and_layer_height_candidates": []
+    }
+  ]
+}

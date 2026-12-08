@@ -95,10 +95,11 @@ The test does not replace the production default-selection or filtering
 functions. It writes raw V8 target coverage as evidence without claiming
 complete JavaScript coverage.
 
-Install JSDOM 26.1.0 in an isolated directory, preferably with the retained
-guide's `dom-package.json` and `dom-package-lock.json` copied to `package.json`
-and `package-lock.json`. The exact dependency lock used for the accepted run is
-also included in `evidence/dom-package-lock.json`.
+The fixture's `package.json` and `package-lock.json` are the exact minimal
+manifest and dependency lock used for the accepted JSDOM 26.1.0 run. Install
+them in this fixture directory or copy both to an isolated directory, then use
+`npm ci --ignore-scripts --no-audit --no-fund`. The lock is also retained in
+`evidence/dom-package-lock.json`.
 
 ```sh
 node tests/flashforge/repairs/profile_metadata/test_guide_defaults.cjs \
@@ -108,6 +109,28 @@ node tests/flashforge/repairs/profile_metadata/test_guide_defaults.cjs \
 
 The final argument must not already exist. For a direct negative comparison,
 an optional fourth argument provides an alternative complete `22.js` file.
+
+## Complete production translation-unit check
+
+`compile_production_tus.py` provides a separate Linux compilation check after a
+full application CMake configuration has emitted `compile_commands.json`. It
+uses the emitted commands for `WebGuideDialog.cpp`, `PresetBundle.cpp`,
+`FFTextCtrl.cpp` and `ModelApiDialog.cpp` against an isolated checkout containing
+the repaired source and caller headers. It copies generated headers, redirects
+all outputs into a fresh directory, and records the full commands, object
+digests and consumed project/generated header digests. Dependency tracking verifies that no
+parent source files were accidentally used. At most two compiler jobs run.
+
+```sh
+python tests/flashforge/repairs/profile_metadata/compile_production_tus.py \
+  --compdb /path/to/configured-application/compile_commands.json \
+  --original-source /path/to/original-source \
+  --source /path/to/isolated-repaired-source \
+  --out /path/to/fresh-production-object-results
+```
+
+This checks actual complete production translation units. It does not link the
+application or execute the GUI, and does not substitute for native platform CI.
 
 ## Detailed Linux evidence runner
 

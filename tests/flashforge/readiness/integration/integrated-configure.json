@@ -1,0 +1,10 @@
+{
+  "status": "configured",
+  "source_commit": "17bc6de1c7eb621c27383e53bf43d31682b6f1e7",
+  "cmake_sha256": "f5f579ff0abb8a3209d407284a017bf5ebe14d6db2c0a6bc3dea66d3dd635a74",
+  "compile_command_count": 626,
+  "opencv_include_present": true,
+  "opencv_world_link_present": false,
+  "log_sha256": "e1547ab91670e557d2059d9659127be28438410585addf69720d146533607da4",
+  "note": "Configuration only; not a successful complete application build or execution"
+}

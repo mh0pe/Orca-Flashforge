@@ -1,0 +1,60 @@
+{
+  "scope": "SDK assertion probe validated on existing Linux wxGTK3.2.4; no Mac or Windows SDK build claim",
+  "source_sha256": {
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": "869c414dddf0ddcd0a06c531a196e1e79003a25efcf1641b4c4bec080b673e24",
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": "933a1e9cd8aa1eeb841ad2362ba9d044ba2fb1d29d7c1a4165a48daed6ade084",
+    "tests/flashforge/text_controls_portable/CMakeLists.txt": "3331e9e14f840890c88b6791a6dd82cc5979276bfffc313648c7a940a37befd7",
+    "tests/flashforge/text_controls_portable/test_fftextctrl.cpp": "8cea00c0b06fce729cfecd4e84e47c850285eb7faa40874e6710c64aa2ce4f80",
+    "tests/flashforge/text_controls_portable/run.py": "2b19817785ce01345e4520e0df9e1c7ca2e44fd12bb376eb423a072615438201",
+    "tests/flashforge/text_controls_portable/run_native.py": "71ae6773fcf6751381af5cf136fddd11d48a229a6a0b17a2571b5aa36ce3fa61",
+    "tests/flashforge/text_controls_portable/coverage_tools.py": "b9d6257e8aedce9ef17a1482d782f657c3f070d6d64d08348dd19913d951b33a",
+    "tests/flashforge/text_controls_portable/test_coverage_tools.py": "eb3132864975d2bbeb693aec5964aee158f127d1af13cb844836a515e9f304a7",
+    "tests/flashforge/text_controls_portable/assertions_enabled.cmake": "2479183268bbecc043f435fe769329e88a37f594f1b1ca8136f588906b4d5ae8",
+    "tests/flashforge/text_controls_portable/build_wx_sdk.py": "f819793b069c90c870759b6f89e723b040ece03f7300586372aebb43ea36e58b"
+  },
+  "commands": [
+    {
+      "name": "configure",
+      "exit_code": 0,
+      "argv": [
+        "cmake",
+        "-S",
+        "/content/orca-fftextctrl-20261208/sdk-probe-029-source",
+        "-B",
+        "/content/orca-fftextctrl-20261208/sdk-probe-029-build",
+        "-DCMAKE_BUILD_TYPE=Release"
+      ]
+    },
+    {
+      "name": "build",
+      "exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "/content/orca-fftextctrl-20261208/sdk-probe-029-build",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "name": "native",
+      "exit_code": 0,
+      "argv": [
+        "/content/orca-fftextctrl-20261208/sdk-probe-029-build/wx_assertion_probe"
+      ]
+    },
+    {
+      "name": "negative-configure",
+      "exit_code": 1,
+      "argv": [
+        "cmake",
+        "-S",
+        "/content/orca-fftextctrl-20261208/sdk-probe-029-source",
+        "-B",
+        "/content/orca-fftextctrl-20261208/sdk-probe-029-disabled",
+        "-DCMAKE_CXX_FLAGS=-DwxDEBUG_LEVEL=0"
+      ]
+    }
+  ],
+  "probe_binary_sha256": "47bcb229f1ba4b750497796d38a8c6f6bd3739aa11c14c182b63774f882f7137"
+}

@@ -99,6 +99,22 @@ is unavailable. This changes only the test watchdog. The original fixture file
 is unchanged. Restoring either original production defect must make its
 targeted repair case fail.
 
+The derived fixture also prepares carriage returns in worksheet input XML as
+`&#13;`. This preserves the exact intended cell value with both openpyxl writers:
+the optional lxml writer already emits a character reference, whereas the
+stdlib writer emits a literal CR that an XML reader normalizes to LF. Production
+output is never rewritten, and the inherited assertion still requires the
+production converter to distinguish `\r` from `\n`. A raw-XML and workbook
+round-trip case checks this fixture contract. The deliberate directory-open
+failure asserts `PermissionError`/`EACCES` on Windows and
+`IsADirectoryError`/`EISDIR` on POSIX, including the unchanged destination bytes.
+
+The runner records the active XML backend and prints test failures/errors in
+its terminal summary. To exercise the stdlib writer explicitly, set
+`OPENPYXL_LXML=False` before starting Python. A separate run with
+`OPENPYXL_LXML=True` exercises lxml when it is installed; the recorded
+`xml_backend.lxml_enabled` value confirms which writer actually ran.
+
 Coverage percentages depend on the Python interpreter and coverage.py version.
 The runner records both, every production/test hash, exact uncovered lines and
 arcs, and all negative-control results. Its counters must not be merged with

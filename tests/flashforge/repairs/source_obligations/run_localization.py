@@ -15,6 +15,7 @@ import sys
 import unittest
 
 import coverage
+import et_xmlfile
 import openpyxl
 import polib
 
@@ -77,6 +78,12 @@ def main():
                          "rejected": execution.returncode == 1 and expected_failure in execution.stdout,
                          "source_sha256": sha(candidate / filename), "log_sha256": sha(directory / "test.log")})
     assert before == {p.name: sha(p) for p in source.glob("*.py")}, "Tests modified production files"
+    versions = {"python": sys.version, "coverage": coverage.__version__,
+                "openpyxl": openpyxl.__version__, "polib": polib.__version__,
+                "et_xmlfile": et_xmlfile.__version__}
+    if openpyxl.LXML:
+        import lxml
+        versions["lxml"] = lxml.__version__
     report = {
         "schema_version": 1,
         "status": "passed" if result.wasSuccessful() and all(c["rejected"] for c in controls) else "failed",
@@ -86,8 +93,11 @@ def main():
         "test_sha256": {str(p.relative_to(ROOT)): sha(p) for p in [
             Path(__file__), HERE / "test_localization_repairs.py",
             ROOT / "tests/flashforge/localization/test_localization.py"]},
-        "versions": {"python": sys.version, "coverage": coverage.__version__,
-                     "openpyxl": openpyxl.__version__, "polib": polib.__version__},
+        "versions": versions,
+        "xml_backend": {"lxml_enabled": openpyxl.LXML,
+                        "xmlfile_module": openpyxl.xml.functions.xmlfile.__module__,
+                        "defusedxml_enabled": openpyxl.DEFUSEDXML,
+                        "OPENPYXL_LXML": os.environ.get("OPENPYXL_LXML")},
         "cases": result.testsRun,
         "failures": [str(t) + ": " + detail for t, detail in result.failures],
         "errors": [str(t) + ": " + detail for t, detail in result.errors],
@@ -103,12 +113,14 @@ def main():
             "This is a new measurement of repaired source, not coverage earned by the frozen original source.",
             "The retained characterization suite still records unrelated original localization defects.",
             "Only the two repaired behavioral expectations are superseded in the new derived suite.",
+            "Fixture worksheet XML encodes CR as a character reference with either openpyxl writer; the exact production escaping expectation is unchanged.",
+            "Opening the fixture directory as a file must raise the native precise error: PermissionError/EACCES on Windows, IsADirectoryError/EISDIR on POSIX; destination bytes remain unchanged.",
             "ResourceWarning diagnostics from historical unclosed streams are not application stderr failures; mutation subprocesses explicitly retain Python's usual ignore policy for that warning category.",
         ],
     }
     report["artifact_sha256"] = {name: sha(build / name) for name in [".coverage", "coverage.json", "coverage.txt", "tests.log"]}
     (build / "results.json").write_text(json.dumps(report, indent=2) + "\n")
-    print(json.dumps({k: report[k] for k in ["status", "cases", "coverage", "controls"]}, indent=2))
+    print(json.dumps({k: report[k] for k in ["status", "cases", "failures", "errors", "versions", "xml_backend", "coverage", "controls"]}, indent=2))
     return 0 if report["status"] == "passed" else 1
 
 

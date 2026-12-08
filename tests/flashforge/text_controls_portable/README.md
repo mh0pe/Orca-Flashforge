@@ -36,7 +36,7 @@ editor and does not scroll with input.
 ## Native runner
 
 Requirements are Python 3, CMake, a C++17 compiler and native wxWidgets 3.2 or
-later. Linux additionally requires GTK3 development files, `pkg-config`,
+later with library assertions enabled. Linux additionally requires GTK3 development files, `pkg-config`,
 `xvfb-run` and Openbox. The Linux runner owns a fresh Xvfb display and window
 manager. Windows and macOS run the GUI fixture on their native desktop.
 
@@ -47,10 +47,114 @@ python3 tests/flashforge/text_controls_portable/run.py --build-dir /tmp/fftextct
 Use a new output directory. CMake honors the normal `CXX`, generator and toolchain
 configuration. Additional arguments can be passed with
 `--cmake-arg=-DCMAKE_TOOLCHAIN_FILE=...` or
-`--cmake-arg=-DwxWidgets_ROOT_DIR=...`. No coverage flags are added on Windows
-or for non-GNU compilers. The recorded commands, source SHA-256 values, native
+`--cmake-arg=-DwxWidgets_ROOT_DIR=...`. The recorded commands, source SHA-256 values, native
 environment, binary SHA-256 and test transcript are written even for a failed
 configure, build or native test.
+
+### Assertion-enabled native SDK
+
+Configuration now compiles and links an explicit assertion-symbol check.
+Both the headers' `wxDEBUG_LEVEL >= 1` and the library's `wxTheAssertHandler`
+must be available. Defining only the application macro cannot replace an
+assertion-disabled wxWidgets library.
+
+The first actual macOS CI build used Homebrew wxWidgets 3.3.4 with
+`-DwxDEBUG_LEVEL=0`. The complete production `FFTextCtrl.cpp` compiled, but
+the fixture correctly failed to compile its assertion-handler check. The
+original failed logs and result are retained in
+`receipts/macos-ci-first-20261208/`, with GitHub run, job, artifact and ZIP
+identity. No GUI case ran in that attempt.
+
+For native macOS and MSYS2 UCRT64 Windows, build a private assertion-enabled
+SDK before running the fixture:
+
+```sh
+python tests/flashforge/text_controls_portable/build_wx_sdk.py \
+  --work-dir regression-results/wx-sdk --jobs 3 --github-env
+```
+
+The helper requires Python with `tarfile` extraction filters, CMake, Ninja,
+`sh` and the native compiler. It selects Cocoa on macOS and MSW on Windows.
+Windows explicitly selects GCC/G++, honoring `CC` and `CXX`. The helper
+downloads the official wxWidgets **3.2.12** release archive, verifies its
+SHA-256 before extraction, and compiles the shared library itself with
+`wxBUILD_DEBUG_LEVEL=1`. Optional GUI libraries are disabled to limit native
+build time; core/base, clipboard, images and UI action simulation remain.
+Bundled third-party sources come from the verified release archive.
+
+The source SHA-256 is
+`a62719bb5e1dcc41c1a6fc1eecd499c7ee8521f70402c7b1bb3342a1e16344e0`,
+published for asset 625289824 by the
+[official release API](https://api.github.com/repos/wxWidgets/wxWidgets/releases/tags/v3.2.12).
+The [upstream build options](https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/build/cmake/options.cmake)
+and [installation implementation](https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/build/cmake/install.cmake)
+define the selected private SDK layout.
+
+The SDK is installed into `<work-dir>/install`. A separate executable must
+compile and link against that prefix and invoke its actual assertion handler
+exactly once. Only after this native probe succeeds does `--github-env` publish
+`WX_CONFIG`, `CMAKE_PREFIX_PATH` and the private `bin` directory to later GitHub
+Actions steps. Omit that option outside Actions, then use the paths recorded
+in `environment.json` when invoking the regression runner.
+
+`SDK_RESULT.json` records the source digest, compiler paths and versions,
+wx-config output, installed library/header hashes, probe identity and native
+probe output. Configure, build, install and probe logs are outside the large
+`source/` and `build/` directories. The dependency log records declared link
+dependencies. An SDK probe pass is explicitly separate from a native GUI
+regression pass, and a source-build failure cannot publish a usable prefix.
+
+`receipts/sdk-assertions-20261208/` validates the final assertion check and
+probe against the existing real Linux wxGTK 3.2.4 SDK. The native probe exits
+zero with one callback; an assertion-disabled client configuration is rejected
+at configure time. The exact final regression inputs pass 14 GUI cases,
+183 assertions and seven parser tests, retaining the same GCC coverage counts.
+Its evidence archive contains 58 hashed entries, including the complete
+fixture inputs, binary, profiles, screenshots, positive/negative probe logs
+and the earlier unsuccessful probe diagnostic. Archive SHA-256:
+`e1070a5b47f541118157bb3938630b0e0701e9b331222a0b41143a7cbeda2847`
+(603,181 bytes). This receipt does not claim execution of the macOS or Windows
+SDK builder. Those builds and GUI runs remain native CI obligations.
+
+### Compiler-native coverage
+
+GNU builds, including MinGW on native Windows, use GCOV instrumentation.
+Clang and AppleClang builds using the GNU-compatible driver use
+`-fprofile-instr-generate -fcoverage-mapping`. The latter inherit a fresh
+`LLVM_PROFILE_FILE` containing both process and binary-signature placeholders.
+The runner preserves raw profiles, merges them with `llvm-profdata`, and
+retains the full `llvm-cov export` JSON. AppleClang resolves both tools through
+`xcrun --find`; other compilers prefer matching tools beside the compiler and
+then versioned tools on PATH. Resolved tool paths, versions and exit statuses
+are recorded. Other compiler drivers have an explicit unsupported status.
+
+Schema 2 separates `native_status` from `coverage_collection.status`.
+A passing run requires native tests, coverage collection and unchanged input
+identities. Missing tools, missing profiles, failed export/merge commands and
+an unmatched production source fail collection; they never become zero or
+complete coverage. A failed native run can retain partial coverage with an
+explicit `partial_or_failed_fixture` scope.
+
+Source matching uses the complete normalized filename, including Windows
+separators and drive casing, and resolves relative GCOV names against their
+compilation directory. Repository identity keys always use forward slashes.
+A matching basename in another directory, or multiple matches for the exact
+source, is rejected.
+
+GCC metrics retain emitted line records, unique physical executable lines,
+emitted functions and raw branch outcomes separately. LLVM metrics retain the
+exporter's per-file `lines`, `functions`, `instantiations`, `regions` and
+`branches` summaries. Missing optional metrics remain null. LLVM's global
+function list and other files do not contribute to the source's denominator.
+LLVM branches are not relabeled as GCC branch outcomes, and counts from
+different compilers are not combined.
+
+Seven small parser-contract tests cover Windows names, duplicate line records,
+exact source boundaries, LLVM export versions 2.0.1 and 3.1.0, optional missing
+metrics and duplicate-source rejection. These synthetic records confer no
+native platform or production coverage. CTest runs them alongside the native
+fixture. See the primary [GCC GCOV JSON documentation](https://gcc.gnu.org/onlinedocs/gcc/Invoking-Gcov.html)
+and [Clang coverage documentation](https://clang.llvm.org/docs/SourceBasedCodeCoverage.html).
 
 The 14 cases cover initialization before the first setter, the existing caller
 API patterns, public event identity and propagation, setter rejection, caret
@@ -116,6 +220,21 @@ archive. Candidate 018 includes both the stale wxScreenDC raster and an
 independent FFmpeg X11 capture showing the rendered hint. Candidate 020 records
 the failed keyboard navigation check before the hint page was added reliably
 to the native tab chain. These partial and failed runs are not suite passes.
+
+### Portable collector follow-up
+
+`receipts/gtk-coverage-20261208/` records a fresh native run of the unchanged
+production source and GUI fixture with the new collector: 14 GUI cases and
+183 assertions pass, as do all seven parser-contract tests. GCC 13.3.0 and
+`gcov-13` collected 164/167 unique lines, 164/167 emitted line records,
+38/38 emitted functions and 148/280 raw branch outcomes. All eight source,
+fixture and collector input identities remained unchanged. No Windows or
+macOS coverage collection was executed for this receipt.
+
+Its `native-evidence.tar.gz` retains the full inputs, binary, logs, raster
+images, raw profiles and export, with a 31-entry SHA-256 manifest. Archive
+SHA-256: `ed5499cf075d24084ae0c6d213c852a5e729cc7dcb60caf9ff255f058586778d`
+(574,225 bytes). The earlier native receipt remains unchanged.
 
 Native Windows and macOS execution remains a separate validation obligation.
 This Linux run provides no evidence of either operating system, and the earlier

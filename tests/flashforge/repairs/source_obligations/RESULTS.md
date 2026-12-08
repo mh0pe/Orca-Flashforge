@@ -54,3 +54,36 @@ Windows and macOS execution are not established by these Linux results. The
 standalone CMake target and portable fixture watchdog are prepared for those
 native CI runs. Other native functions, platforms, application integration and
 unrelated characterized localization defects remain separate obligations.
+
+## First native CI fixture findings and correction
+
+The first GitHub CI run at `17bc6de1c7eb621c27383e53bf43d31682b6f1e7`
+reported full localization line/arc execution but correctly failed its
+behavioral gate on all three operating systems. The retained reports below
+contain the actual assertion failures. The optional XML writer was an
+unrecorded fixture dependency: openpyxl's stdlib writer saved a literal CR,
+which XML input normalization changed to LF before production read the cell.
+A direct reproduction with openpyxl 3.1.5 establishes the difference between
+the stdlib writer and lxml 6.1.1. The Windows run also exposed the platform's
+`PermissionError` for opening a directory as a file, where the inherited test
+expected POSIX `IsADirectoryError`.
+
+The derived fixture now encodes CR character references in input worksheet XML
+and checks the exact native directory-open exception. The production CR
+escaping assertion and destination-preservation checks remain intact. The
+original test file, production source, baseline reports and first CI failures
+are unchanged. The runner now prints failures/errors and records its XML
+backend and relevant dependency versions.
+
+Fresh Linux runs with each writer passed **39 cases**, **587 / 587 statements**,
+**272 / 272 branch arcs**, and both original-defect controls. The extra case
+verifies the fixture's raw XML and exact CR/CRLF workbook round trip. These
+local runs do not establish that the corrected fixture has executed on native
+Windows or macOS; the follow-up CI run must supply those results.
+
+- [XML writer reproduction](evidence/localization_portability/backend-reproduction.json).
+- [First Linux CI failure](evidence/localization_portability/first-ubuntu-results.json),
+  [first macOS CI failure](evidence/localization_portability/first-macos-results.json),
+  and [first Windows CI failure](evidence/localization_portability/first-windows-results.json).
+- [Corrected stdlib-writer run](evidence/localization_portability/etxml-results.json)
+  and [corrected lxml-writer run](evidence/localization_portability/lxml-results.json).
