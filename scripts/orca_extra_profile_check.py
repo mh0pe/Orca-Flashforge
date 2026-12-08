@@ -20,8 +20,8 @@ def load_profile_documents(folder):
         try:
             with file_path.open(encoding="utf-8") as fp:
                 data = json.load(fp, object_pairs_hook=no_duplicates_object_pairs_hook)
-            if not isinstance(data, dict) or not isinstance(data.get("name"), str):
-                raise ValueError("missing string name")
+            if not isinstance(data, dict) or not isinstance(data.get("name"), str) or not data["name"]:
+                raise ValueError("missing nonempty string name")
             name = data["name"]
             if name in profiles:
                 raise ValueError(f"duplicate filament name {name!r}")
@@ -95,6 +95,8 @@ def inherited_profile_value(profiles, name, key, base_profiles=None):
         name = data.get("inherits", "")
         if not isinstance(name, str):
             raise ValueError("inherits must be a string")
+        if "inherits" in data and not name:
+            raise ValueError("explicit inherits must not be empty")
     return None if value is missing else value
 
 def load_available_filament_profiles(profiles_dir, vendor_name):

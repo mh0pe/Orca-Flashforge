@@ -1,0 +1,8 @@
+g++	4:13.2.0-7ubuntu1
+libboost-atomic-dev	1.83.0.1ubuntu2
+libboost-chrono-dev	1.83.0.1ubuntu2
+libboost-filesystem-dev	1.83.0.1ubuntu2
+libboost-log-dev	1.83.0.1ubuntu2
+libboost-thread-dev	1.83.0.1ubuntu2
+libeigen3-dev	3.4.0-4build0.1
+libwxgtk3.2-dev	3.2.4+dfsg-4build1

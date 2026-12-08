@@ -65,7 +65,10 @@ class ProfileInheritanceTests(unittest.TestCase):
         self.assertEqual(self.run_profiles('{'), 1)
 
     def test_invalid_name_and_document(self):
-        self.assertEqual(self.run_profiles([], {"name": 1}), 2)
+        self.assertEqual(self.run_profiles([], {"name": 1}, {"name": ""}), 3)
+
+    def test_explicit_empty_parent_is_rejected_like_native_loader(self):
+        self.assertEqual(self.run_profiles(self.child(inherits="", compatible_printers=["Printer A"])), 1)
 
     def test_invalid_parent_type(self):
         self.assertEqual(self.run_profiles(self.child(inherits=["generic"])), 1)

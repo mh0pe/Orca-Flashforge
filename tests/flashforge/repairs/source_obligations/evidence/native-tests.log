@@ -1,0 +1,27 @@
+[2026-12-08 21:56:44.235227] [0x00007f9c80574d80] [error]   invalid glb sampler, -2
+[2026-12-08 21:56:44.235627] [0x00007f9c80574d80] [error]   invalid glb sampler, 0
+[2026-12-08 21:56:44.239424] [0x00007f9c80574d80] [error]   invalid glb sampler, 0
+[2026-12-08 21:56:44.240041] [0x00007f9c80574d80] [error]   invalid glb sampler, 1
+[2026-12-08 21:56:44.243609] [0x00007f9c80574d80] [error]   invalid glb sampler, 1
+[2026-12-08 21:56:44.244195] [0x00007f9c80574d80] [error]   invalid glb sampler, 100
+[2026-12-08 21:56:44.249547] [0x00007f9c80574d80] [error]   invalid glb sampler, 100
+[2026-12-08 21:56:44.250208] [0x00007f9c80574d80] [error]   invalid glb texture wrap, -1
+[2026-12-08 21:56:44.250524] [0x00007f9c80574d80] [error]   invalid glb texture wrap, 0
+[2026-12-08 21:56:44.250865] [0x00007f9c80574d80] [error]   invalid glb texture wrap, 33070
+[2026-12-08 21:56:44.251142] [0x00007f9c80574d80] [error]   invalid glb texture wrap, 33072
+[2026-12-08 21:56:44.251421] [0x00007f9c80574d80] [error]   invalid glb texture wrap, 10498
+[2026-12-08 21:56:44.251748] [0x00007f9c80574d80] [error]   invalid glb texture wrap, -1
+[2026-12-08 21:56:44.252017] [0x00007f9c80574d80] [error]   invalid glb texture wrap, 0
+[2026-12-08 21:56:44.252283] [0x00007f9c80574d80] [error]   invalid glb texture wrap, 33070
+[2026-12-08 21:56:44.252555] [0x00007f9c80574d80] [error]   invalid glb texture wrap, 33072
+[2026-12-08 21:56:44.252840] [0x00007f9c80574d80] [error]   invalid glb texture wrap, 10498
+[2026-12-08 21:56:44.253187] [0x00007f9c80574d80] [error]   invalid glb texture, -2
+[2026-12-08 21:56:44.257930] [0x00007f9c80574d80] [error]   invalid glb texture, -2
+[2026-12-08 21:56:44.258730] [0x00007f9c80574d80] [error]   invalid glb texture, -1
+[2026-12-08 21:56:44.262948] [0x00007f9c80574d80] [error]   invalid glb texture, -1
+[2026-12-08 21:56:44.268770] [0x00007f9c80574d80] [error]   invalid glb texture, 1
+[2026-12-08 21:56:44.274789] [0x00007f9c80574d80] [error]   invalid glb texture, 1
+[2026-12-08 21:56:44.275914] [0x00007f9c80574d80] [error]   invalid glb texture, 100
+[2026-12-08 21:56:44.280977] [0x00007f9c80574d80] [error]   invalid glb texture, 100
+[2026-12-08 21:56:44.450027] [0x00007f9c80574d80] [warning] glb node hierarchy contain cycles
+PASS glb-repairs: 62 cases, 327 assertions

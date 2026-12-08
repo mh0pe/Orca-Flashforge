@@ -1,0 +1,11 @@
+{
+  "archive": "/content/orca-path-repairs-4442750/exports/source-obligation-native-evidence-20261208.tar.gz",
+  "bytes": 79166069,
+  "sha256": "515022119320b47ed070a9b76f703eaf787beb81699641aab4dedf037449b290",
+  "final_status": "passed",
+  "cases": 62,
+  "assertions": 327,
+  "controls_rejected": 6,
+  "preserved_failed_run": "glb-run-1",
+  "preserved_prior_pass": "glb-run-2"
+}

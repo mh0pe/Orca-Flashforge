@@ -13,6 +13,7 @@ bool CMLoadGlb::loadGlb(const wxString &glbPath, in_model_data_t &inData, glb_da
         return false;
     }
     m_baseIndex = 0;
+    m_nodeParentSet.clear();
     m_pointIndexMap.clear();
     m_pointMap.clear();
     m_textrueIndexMap.clear();
@@ -157,19 +158,12 @@ void CMLoadGlb::addIndices(Ty indices, int cnt, int mode, glb_data_t &glbData, i
         }
         info.cnt = cnt - 2;
     } else if (mode == TINYGLTF_MODE_TRIANGLE_STRIP) {
-        int i = 3;
-        for (; i < cnt; i += 4) {
-            addIndex(indices[i - 3]);
-            addIndex(indices[i - 2]);
-            addIndex(indices[i - 1]);
-            addIndex(indices[i - 1]);
-            addIndex(indices[i - 2]);
+        for (int i = 2; i < cnt; ++i) {
+            // Each new vertex adds one triangle. Alternating the first pair
+            // keeps the winding consistent across the strip.
+            addIndex(indices[i % 2 == 0 ? i - 2 : i - 1]);
+            addIndex(indices[i % 2 == 0 ? i - 1 : i - 2]);
             addIndex(indices[i]);
-        }
-        if (i - 1 < cnt) {
-            addIndex(indices[i - 3]);
-            addIndex(indices[i - 2]);
-            addIndex(indices[i - 1]);
         }
         info.cnt = cnt - 2;
     }
@@ -192,7 +186,9 @@ bool CMLoadGlb::addMaterial(const tinygltf::Model &model, int materialIdx, in_mo
         BOOST_LOG_TRIVIAL(error) << "unsupported glb image bits, " << image.bits;
         return false;
     }
-    auto pair = m_textrueIndexMap.emplace(imageIdx, glbData.textureDatas.size());
+    // A glTF texture combines image data and sampler state. Two textures may
+    // share an image while using different wrapping on either axis.
+    auto pair = m_textrueIndexMap.emplace(textureIdx, glbData.textureDatas.size());
     if (pair.second) {
         return addNewTexture(model, textureIdx, image, glbData);
     }
@@ -230,6 +226,10 @@ bool CMLoadGlb::getTextureIndex(const tinygltf::Model &model, int materialIdx, i
         return false;
     }
     textureIdx = value.GetNumberAsInt();
+    if (textureIdx < 0 || textureIdx >= model.textures.size()) {
+        BOOST_LOG_TRIVIAL(error) << "invalid glb texture, " << textureIdx;
+        return false;
+    }
     return true;
 }
 
@@ -269,12 +269,25 @@ bool CMLoadGlb::getWrapType(const tinygltf::Model &model, int textureIdx, textur
         }
         return true;
     };
-    int samperIdx = model.textures[textureIdx].sampler;
-    if (samperIdx < 0 || samperIdx < model.samplers.size()) {
-        return TEX_WRAP_REPEAT;
+    int samplerIdx = model.textures[textureIdx].sampler;
+    if (samplerIdx == -1) {
+        // glTF defaults an omitted sampler to repeat wrapping on both axes.
+        wrap[0] = TEX_WRAP_REPEAT;
+        wrap[1] = TEX_WRAP_REPEAT;
+        return true;
     }
-    return setWrap(model.samplers[samperIdx].wrapS, wrap[0])
-        && setWrap(model.samplers[samperIdx].wrapT, wrap[1]);
+    if (samplerIdx < 0 || samplerIdx >= model.samplers.size()) {
+        BOOST_LOG_TRIVIAL(error) << "invalid glb sampler, " << samplerIdx;
+        return false;
+    }
+    texture_wrap_type_t converted[2];
+    if (!setWrap(model.samplers[samplerIdx].wrapS, converted[0])
+     || !setWrap(model.samplers[samplerIdx].wrapT, converted[1])) {
+        return false;
+    }
+    wrap[0] = converted[0];
+    wrap[1] = converted[1];
+    return true;
 }
 
 bool CMLoadGlb::addCoords(const tinygltf::Model &model, const tinygltf::Primitive &primitive,
