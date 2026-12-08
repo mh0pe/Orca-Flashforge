@@ -1,6 +1,11 @@
 name: FlashForge complete Linux application build
 
 on:
+  push:
+    branches:
+      - fix/rebase-readiness-20261208
+    paths:
+      - .github/workflows/flashforge-system-build.yml
   workflow_dispatch:
 
 permissions:
