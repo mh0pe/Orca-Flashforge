@@ -196,7 +196,7 @@ function build_slicer() {
         # remove previously built app
         rm -rf ./Orca-Flashforge.app
         # fully copy newly built app
-        cp -pR "../src$BUILD_DIR_CONFIG_SUBDIR/Orca-Flashforge.app" ./Orca-Flashforge.app
+        cp -pR "../src$BUILD_DIR_CONFIG_SUBDIR/Flash Studio.app" ./Orca-Flashforge.app
         # fix resources
         resources_path=$(readlink ./Orca-Flashforge.app/Contents/Resources)
         rm ./Orca-Flashforge.app/Contents/Resources
@@ -253,7 +253,7 @@ function build_universal() {
     cp -R "$PROJECT_DIR/build_x86_64/Orca-Flashforge/Orca-Flashforge.app" "$UNIVERSAL_APP"
     
     # Get the binary path inside the .app bundle
-    BINARY_PATH="Contents/MacOS/Orca-Flashforge"
+    BINARY_PATH="Contents/MacOS/Flash Studio"
     
     # Create universal binary using lipo
     lipo -create \

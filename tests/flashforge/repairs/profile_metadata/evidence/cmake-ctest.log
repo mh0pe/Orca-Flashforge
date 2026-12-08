@@ -1,0 +1,8 @@
+Internal ctest changing into directory: /content/orca-path-repairs-4442750/profile-cmake
+Test project /content/orca-path-repairs-4442750/profile-cmake
+    Start 1: profile_metadata_contracts
+1/1 Test #1: profile_metadata_contracts .......   Passed    0.17 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.17 sec

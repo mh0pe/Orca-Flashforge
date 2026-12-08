@@ -86,10 +86,39 @@ class ProfileInheritanceTests(unittest.TestCase):
     def test_noninstantiable_template_requires_no_compatibility(self):
         self.assertEqual(self.run_profiles({"name": "template", "instantiation": "false"}), 0)
 
-    def test_utf8_names_and_boolean_flag(self):
+    def test_utf8_names_and_valid_string_flag(self):
         base = self.base(name="通用")
-        child = self.child(name="材料", inherits="通用", instantiation=True)
+        child = self.child(name="材料", inherits="通用", instantiation="true")
         self.assertEqual(self.run_profiles(child, base), 0)
+
+    def test_nonstring_instantiation_is_rejected(self):
+        for flag in [True, False, None, 0, 1, 1.0, [], {}, ["true"]]:
+            with self.subTest(flag=flag):
+                self.assertEqual(self.run_profiles(self.base(), self.child(instantiation=flag)), 1)
+
+    def test_nonexact_string_instantiation_is_rejected(self):
+        for flag in ["TRUE", "True", "FALSE", "False", "fAlSe", " true", "false ", "", "1"]:
+            with self.subTest(flag=flag):
+                self.assertEqual(self.run_profiles(self.base(), self.child(instantiation=flag)), 1)
+
+    def test_invalid_template_flag_cannot_skip_validation(self):
+        for flag in [False, "FALSE", 0, None]:
+            with self.subTest(flag=flag):
+                self.assertEqual(self.run_profiles(self.base(instantiation=flag)), 1)
+
+    def test_invalid_global_library_flag_is_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            local = root / "Vendor" / "filament"
+            library = root / "OrcaFilamentLibrary" / "filament"
+            local.mkdir(parents=True)
+            library.mkdir(parents=True)
+            (local / "local.json").write_text(json.dumps(self.base()), encoding="utf-8")
+            for flag in [True, False, "TRUE", "FALSE"]:
+                with self.subTest(flag=flag):
+                    (library / "global.json").write_text(json.dumps(self.base(instantiation=flag)), encoding="utf-8")
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        self.assertEqual(checker.check_filament_compatible_printers(local), 1)
 
     def test_global_library_fallback(self):
         local = {"PLA": (None, self.child(inherits="system"))}

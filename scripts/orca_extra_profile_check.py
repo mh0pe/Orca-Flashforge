@@ -22,6 +22,13 @@ def load_profile_documents(folder):
                 data = json.load(fp, object_pairs_hook=no_duplicates_object_pairs_hook)
             if not isinstance(data, dict) or not isinstance(data.get("name"), str) or not data["name"]:
                 raise ValueError("missing nonempty string name")
+            # ConfigBase reads metadata into string values, and PresetBundle
+            # accepts only these exact flags. Do not coerce JSON booleans or
+            # normalize mixed-case strings that the native loader rejects.
+            if "instantiation" in data:
+                flag = data["instantiation"]
+                if not isinstance(flag, str) or flag not in ("true", "false"):
+                    raise ValueError('instantiation must be the exact string "true" or "false"')
             name = data["name"]
             if name in profiles:
                 raise ValueError(f"duplicate filament name {name!r}")
@@ -55,7 +62,7 @@ def check_filament_compatible_printers(vendor_folder):
     error += base_errors
 
     for name, (file_path, data) in profiles.items():
-        if str(data.get("instantiation", "")).lower() != "true":
+        if data.get("instantiation") != "true":
             continue
         try:
             compatible_printers = inherited_profile_value(

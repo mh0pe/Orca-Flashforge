@@ -1,0 +1,48 @@
+Start testing: Dec 08 22:14 UTC
+----------------------------------------------------------
+1/1 Testing: fftextctrl_regression
+1/1 Test: fftextctrl_regression
+Command: "/usr/local/bin/python" "/content/orca-fftextctrl-20261208/source-026/tests/flashforge/text_controls_portable/run_native.py" "/content/orca-fftextctrl-20261208/build-026/fftextctrl_regression"
+Directory: /content/orca-fftextctrl-20261208/build-026
+"fftextctrl_regression" start time: Dec 08 22:14 UTC
+Output:
+----------------------------------------------------------
+ENV wx=wxWidgets 3.2.4 port=wxGTK wx_debug_level=1
+CASE_BEGIN constructor_before_limit
+CASE_PASS constructor_before_limit assertions=9
+CASE_BEGIN public_caller_api_and_events
+CASE_PASS public_caller_api_and_events assertions=15
+CASE_BEGIN programmatic_rollback_and_caret
+CASE_PASS programmatic_rollback_and_caret assertions=22
+CASE_BEGIN silent_value_becomes_history
+CASE_PASS silent_value_becomes_history assertions=29
+CASE_BEGIN selected_clipboard_replacement
+CASE_PASS selected_clipboard_replacement assertions=45
+CASE_BEGIN native_keyboard_and_paste
+CASE_PASS native_keyboard_and_paste assertions=83
+CASE_BEGIN unicode_setter_and_paste
+CASE_PASS unicode_setter_and_paste assertions=97
+CASE_BEGIN multiline_native_selection_positions
+CASE_PASS multiline_native_selection_positions assertions=110
+CASE_BEGIN clipboard_nontext_empty_readonly_and_full
+CASE_PASS clipboard_nontext_empty_readonly_and_full assertions=129
+CASE_BEGIN native_write_append_and_clear
+CASE_PASS native_write_append_and_clear assertions=144
+CASE_BEGIN hint_focus_wrap_and_raster
+CASE_PASS hint_focus_wrap_and_raster assertions=162
+CASE_BEGIN keyboard_navigation_and_explicit_hint_lines
+CASE_PASS keyboard_navigation_and_explicit_hint_lines assertions=169
+CASE_BEGIN lowered_zero_negative_limits
+CASE_PASS lowered_zero_negative_limits assertions=182
+CASE_BEGIN owner_lifetime_and_queued_focus_cleanup
+CASE_PASS owner_lifetime_and_queued_focus_cleanup assertions=183
+COMPLETE cases=14 assertions=183
+<end of output>
+Test time =   5.07 sec
+----------------------------------------------------------
+Test Passed.
+"fftextctrl_regression" end time: Dec 08 22:14 UTC
+"fftextctrl_regression" time elapsed: 00:00:05
+----------------------------------------------------------
+
+End testing: Dec 08 22:14 UTC

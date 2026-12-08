@@ -1,0 +1,848 @@
+{
+  "schema": "orca.unresolved-exact-defaults.v1",
+  "corpus_commit": "4b84d2ceaae6958d71c82ad85572c92e63fdf8d3",
+  "policy": "Suppress and diagnose without synthesizing descendant defaults",
+  "count": 120,
+  "rows": [
+    {
+      "field": "default_print_profile",
+      "name": "0.20mm Standard @MyKlipper",
+      "owner": "MyKlipper 0.2 nozzle",
+      "reason": "incompatible with printer",
+      "vendor": "Custom"
+    },
+    {
+      "field": "default_print_profile",
+      "name": "0.20mm Standard @MyToolChanger",
+      "owner": "MyToolChanger 0.2 nozzle",
+      "reason": "incompatible with printer",
+      "vendor": "Custom"
+    },
+    {
+      "field": "default_print_profile",
+      "name": "0.12mm Standard @Flashforge AD5M 0.25 Nozzle",
+      "owner": "Flashforge AD5X 0.25 nozzle",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge AD5X 0.25 nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_print_profile",
+      "name": "0.20mm Standard @Flashforge AD5M Pro 0.4 Nozzle",
+      "owner": "Flashforge AD5X 0.4 nozzle",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge AD5X 0.4 nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_print_profile",
+      "name": "0.30mm Standard @Flashforge AD5M Pro 0.6 Nozzle",
+      "owner": "Flashforge AD5X 0.6 nozzle",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge AD5X 0.6 nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_print_profile",
+      "name": "0.40mm Standard @Flashforge AD5M Pro 0.8 Nozzle",
+      "owner": "Flashforge AD5X 0.8 nozzle",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge AD5X 0.8 nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_print_profile",
+      "name": "0.20mm Standard @Flashforge AD3 0.6 Nozzle",
+      "owner": "Flashforge Adventurer 3 Series 0.6 Nozzle",
+      "reason": "missing or non-instantiated preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge Adventurer 5M 0.25 Nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge Adventurer 5M 0.4 Nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge Adventurer 5M 0.6 Nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge Adventurer 5M 0.8 Nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge Adventurer 5M Pro 0.25 Nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge Adventurer 5M Pro 0.4 Nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge Adventurer 5M Pro 0.6 Nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge Adventurer 5M Pro 0.8 Nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_print_profile",
+      "name": "0.12mm Standard @Flashforge AD5M Pro 0.25 Nozzle",
+      "owner": "Flashforge Adventurer A5 0.25 nozzle",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge Adventurer A5 0.25 nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_print_profile",
+      "name": "0.20mm Standard @Flashforge AD5M Pro 0.4 Nozzle",
+      "owner": "Flashforge Adventurer A5 0.4 nozzle",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge Adventurer A5 0.4 nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_print_profile",
+      "name": "0.30mm Standard @Flashforge AD5M Pro 0.6 Nozzle",
+      "owner": "Flashforge Adventurer A5 0.6 nozzle",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge Adventurer A5 0.6 nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_print_profile",
+      "name": "0.40mm Standard @Flashforge AD5M Pro 0.8 Nozzle",
+      "owner": "Flashforge Adventurer A5 0.8 nozzle",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge Adventurer A5 0.8 nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_print_profile",
+      "name": "0.20mm Standard @Flashforge Guider 2s 0.4 nozzle",
+      "owner": "Flashforge Guider 2s 0.4 nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge Guider 2s 0.4 nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA @G3U",
+      "owner": "Flashforge Guider 3 Ultra 0.4 Nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA @G3U 0.6 Nozzle",
+      "owner": "Flashforge Guider 3 Ultra 0.6 Nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA @G3U 0.8 Nozzle",
+      "owner": "Flashforge Guider 3 Ultra 0.8 Nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_print_profile",
+      "name": "0.12mm Standard @Flashforge AD5M Pro 0.25 Nozzle",
+      "owner": "Flashforge Guider4 0.25 nozzle",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge Guider4 0.25 nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_print_profile",
+      "name": "0.20mm Standard @Flashforge G3U 0.4 Nozzle",
+      "owner": "Flashforge Guider4 0.4 HF nozzle",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA @G3U",
+      "owner": "Flashforge Guider4 0.4 HF nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_print_profile",
+      "name": "0.20mm Standard @Flashforge AD5M Pro 0.4 Nozzle",
+      "owner": "Flashforge Guider4 0.4 nozzle",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge Guider4 0.4 nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_print_profile",
+      "name": "0.30mm Standard @Flashforge G3U 0.6 Nozzle",
+      "owner": "Flashforge Guider4 0.6 HF nozzle",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA @G3U 0.6 Nozzle",
+      "owner": "Flashforge Guider4 0.6 HF nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_print_profile",
+      "name": "0.30mm Standard @Flashforge G3U 0.6 Nozzle",
+      "owner": "Flashforge Guider4 0.6 nozzle",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA @G3U 0.6 Nozzle",
+      "owner": "Flashforge Guider4 0.6 nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_print_profile",
+      "name": "0.30mm Standard @Flashforge G3U 0.6 Nozzle",
+      "owner": "Flashforge Guider4 0.8 HF nozzle",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA @G3U 0.6 Nozzle",
+      "owner": "Flashforge Guider4 0.8 HF nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_print_profile",
+      "name": "0.12mm Standard @Flashforge AD5M Pro 0.25 Nozzle",
+      "owner": "Flashforge Guider4 Pro 0.25 nozzle",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge Guider4 Pro 0.25 nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_print_profile",
+      "name": "0.20mm Standard @Flashforge G3U 0.4 Nozzle",
+      "owner": "Flashforge Guider4 Pro 0.4 HF nozzle",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA @G3U",
+      "owner": "Flashforge Guider4 Pro 0.4 HF nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_print_profile",
+      "name": "0.20mm Standard @Flashforge AD5M Pro 0.4 Nozzle",
+      "owner": "Flashforge Guider4 Pro 0.4 nozzle",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge Guider4 Pro 0.4 nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_print_profile",
+      "name": "0.30mm Standard @Flashforge G3U 0.6 Nozzle",
+      "owner": "Flashforge Guider4 Pro 0.6 HF nozzle",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA @G3U 0.6 Nozzle",
+      "owner": "Flashforge Guider4 Pro 0.6 HF nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_print_profile",
+      "name": "0.30mm Standard @Flashforge G3U 0.6 Nozzle",
+      "owner": "Flashforge Guider4 Pro 0.6 nozzle",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA @G3U 0.6 Nozzle",
+      "owner": "Flashforge Guider4 Pro 0.6 nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_print_profile",
+      "name": "0.30mm Standard @Flashforge G3U 0.6 Nozzle",
+      "owner": "Flashforge Guider4 Pro 0.8 HF nozzle",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_filament_profile",
+      "name": "Flashforge Generic PLA @G3U 0.6 Nozzle",
+      "owner": "Flashforge Guider4 Pro 0.8 HF nozzle",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic ABS",
+      "owner": "Flashforge Adventurer 5M",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PETG",
+      "owner": "Flashforge Adventurer 5M",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge Adventurer 5M",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic ABS",
+      "owner": "Flashforge Adventurer 5M Pro",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PETG",
+      "owner": "Flashforge Adventurer 5M Pro",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge Adventurer 5M Pro",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic ABS",
+      "owner": "Flashforge Adventurer A5",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PETG",
+      "owner": "Flashforge Adventurer A5",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge Adventurer A5",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic ABS",
+      "owner": "Flashforge AD5X",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PETG",
+      "owner": "Flashforge AD5X",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PLA",
+      "owner": "Flashforge AD5X",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge ABS",
+      "owner": "Flashforge Adventurer 3 Series",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PVA",
+      "owner": "Flashforge Guider 3 Ultra",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic HIPS",
+      "owner": "Flashforge Guider 3 Ultra",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PETG-CF @G3U",
+      "owner": "Flashforge Guider 3 Ultra",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PETG @G3U",
+      "owner": "Flashforge Guider 3 Ultra",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PLA-CF @G3U",
+      "owner": "Flashforge Guider 3 Ultra",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PLA @G3U",
+      "owner": "Flashforge Guider 3 Ultra",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic ASA @G3U",
+      "owner": "Flashforge Guider 3 Ultra",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic ABS @G3U",
+      "owner": "Flashforge Guider 3 Ultra",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PVA",
+      "owner": "Flashforge Guider 2s",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic HIPS",
+      "owner": "Flashforge Guider 2s",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PETG-CF @G3U",
+      "owner": "Flashforge Guider 2s",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PETG @G3U",
+      "owner": "Flashforge Guider 2s",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PLA-CF @G3U",
+      "owner": "Flashforge Guider 2s",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PLA @G3U",
+      "owner": "Flashforge Guider 2s",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic ASA @G3U",
+      "owner": "Flashforge Guider 2s",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic ABS @G3U",
+      "owner": "Flashforge Guider 2s",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "FusRock Generic NexPA-CF25",
+      "owner": "Flashforge Guider 2s",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "FusRock Generic S-Multi",
+      "owner": "Flashforge Guider 2s",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "FusRock Generic S-PAHT",
+      "owner": "Flashforge Guider 2s",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Polymaker Generic CoPA",
+      "owner": "Flashforge Guider 2s",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Polymaker Generic S1",
+      "owner": "Flashforge Guider 2s",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PVA",
+      "owner": "Flashforge Guider4 Pro",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic HIPS",
+      "owner": "Flashforge Guider4 Pro",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PETG-CF @G3U",
+      "owner": "Flashforge Guider4 Pro",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PETG @G3U",
+      "owner": "Flashforge Guider4 Pro",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PLA-CF @G3U",
+      "owner": "Flashforge Guider4 Pro",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PLA @G3U",
+      "owner": "Flashforge Guider4 Pro",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic ASA @G3U",
+      "owner": "Flashforge Guider4 Pro",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic ABS @G3U",
+      "owner": "Flashforge Guider4 Pro",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "FusRock Generic PET-CF",
+      "owner": "Flashforge Guider4 Pro",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "FusRock Generic PAHT-CF",
+      "owner": "Flashforge Guider4 Pro",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "FusRock Generic NexPA-CF25",
+      "owner": "Flashforge Guider4 Pro",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "FusRock Generic S-Multi",
+      "owner": "Flashforge Guider4 Pro",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "FusRock Generic S-PAHT",
+      "owner": "Flashforge Guider4 Pro",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Polymaker Generic CoPA",
+      "owner": "Flashforge Guider4 Pro",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Polymaker Generic S1",
+      "owner": "Flashforge Guider4 Pro",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PVA",
+      "owner": "Flashforge Guider4",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic HIPS",
+      "owner": "Flashforge Guider4",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PETG-CF @G3U",
+      "owner": "Flashforge Guider4",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PETG @G3U",
+      "owner": "Flashforge Guider4",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PLA-CF @G3U",
+      "owner": "Flashforge Guider4",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic PLA @G3U",
+      "owner": "Flashforge Guider4",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic ASA @G3U",
+      "owner": "Flashforge Guider4",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Flashforge Generic ABS @G3U",
+      "owner": "Flashforge Guider4",
+      "reason": "not an instantiated system preset",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "FusRock Generic PET-CF",
+      "owner": "Flashforge Guider4",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "FusRock Generic PAHT-CF",
+      "owner": "Flashforge Guider4",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "FusRock Generic NexPA-CF25",
+      "owner": "Flashforge Guider4",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "FusRock Generic S-Multi",
+      "owner": "Flashforge Guider4",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "FusRock Generic S-PAHT",
+      "owner": "Flashforge Guider4",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Polymaker Generic CoPA",
+      "owner": "Flashforge Guider4",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    },
+    {
+      "field": "default_materials",
+      "name": "Polymaker Generic S1",
+      "owner": "Flashforge Guider4",
+      "reason": "incompatible with printer",
+      "vendor": "Flashforge"
+    }
+  ]
+}

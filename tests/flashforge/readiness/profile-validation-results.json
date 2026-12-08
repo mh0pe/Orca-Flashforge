@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "passed",
-  "source_sha256": "e1d10b481e853623f5ef1f2ae5f34c223d928cb278b903936079072a9aef6196",
+  "source_sha256": "da963a98a6eb22c8fb864b6ec5eb7d99a2a3fee7f56c25ed1413121272763eaf",
   "original_source_sha256": "6c2989ff6246555fc76999051b3477564ae871723d5bc0612d7b111aa56fae0d",
   "original_checker_flashforge_errors": 61,
   "original_checker_stdout": "resources/profiles/Flashforge/filament/Flashforge TPU 95A.json\nresources/profiles/Flashforge/filament/Flashforge PVA @G3U.json\nresources/profiles/Flashforge/filament/Flashforge PPS-CF.json\nresources/profiles/Flashforge/filament/Flashforge PPA-GF.json\nresources/profiles/Flashforge/filament/Flashforge PPA-CF.json\nresources/profiles/Flashforge/filament/Flashforge PLA-CF.json\nresources/profiles/Flashforge/filament/Flashforge PLA-CF @G3U.json\nresources/profiles/Flashforge/filament/Flashforge PLA Sparkle.json\nresources/profiles/Flashforge/filament/Flashforge PLA Sparkle @G3U.json\nresources/profiles/Flashforge/filament/Flashforge PLA Sparkle @FF AD5M 0.25 nozzle.json\nresources/profiles/Flashforge/filament/Flashforge PLA Silk.json\nresources/profiles/Flashforge/filament/Flashforge PLA Silk @FF AD5M 0.25 nozzle.json\nresources/profiles/Flashforge/filament/Flashforge PLA Silk  @G3U.json\nresources/profiles/Flashforge/filament/Flashforge PLA Pro.json\nresources/profiles/Flashforge/filament/Flashforge PLA Pro @G3U.json\nresources/profiles/Flashforge/filament/Flashforge PLA Pro @FF AD5M 0.25 nozzle.json\nresources/profiles/Flashforge/filament/Flashforge PLA Metal.json\nresources/profiles/Flashforge/filament/Flashforge PLA Metal @G3U.json\nresources/profiles/Flashforge/filament/Flashforge PLA Metal @FF AD5M 0.25 nozzle.json\nresources/profiles/Flashforge/filament/Flashforge PLA Matte.json\nresources/profiles/Flashforge/filament/Flashforge PLA Matte @G3U.json\nresources/profiles/Flashforge/filament/Flashforge PLA Matte @FF AD5M 0.25 nozzle.json\nresources/profiles/Flashforge/filament/Flashforge PLA Luminous.json\nresources/profiles/Flashforge/filament/Flashforge PLA Luminous @G3U.json\nresources/profiles/Flashforge/filament/Flashforge PLA Luminous @FF AD5M 0.25 nozzle.json\nresources/profiles/Flashforge/filament/Flashforge PLA Galaxy.json\nresources/profiles/Flashforge/filament/Flashforge PLA Galaxy @G3U.json\nresources/profiles/Flashforge/filament/Flashforge PLA Galaxy @FF AD5M 0.25 nozzle.json\nresources/profiles/Flashforge/filament/Flashforge PLA Color Change.json\nresources/profiles/Flashforge/filament/Flashforge PLA Color Change @G3U.json\nresources/profiles/Flashforge/filament/Flashforge PLA Color Change @FF AD5M 0.25 nozzle.json\nresources/profiles/Flashforge/filament/Flashforge PLA Basic.json\nresources/profiles/Flashforge/filament/Flashforge PLA Basic @G3U.json\nresources/profiles/Flashforge/filament/Flashforge PLA Basic @FF AD5M 0.25 nozzle.json\nresources/profiles/Flashforge/filament/Flashforge PETG-CF.json\nresources/profiles/Flashforge/filament/Flashforge PETG-CF @G3U.json\nresources/profiles/Flashforge/filament/Flashforge PETG Transparent.json\nresources/profiles/Flashforge/filament/Flashforge PETG Transparent @G3U.json\nresources/profiles/Flashforge/filament/Flashforge PETG Transparent @FF AD5M 0.25 nozzle.json\nresources/profiles/Flashforge/filament/Flashforge PETG Pro.json\nresources/profiles/Flashforge/filament/Flashforge PETG Pro @G3U.json\nresources/profiles/Flashforge/filament/Flashforge PETG Pro @FF AD5M 0.25 nozzle.json\nresources/profiles/Flashforge/filament/Flashforge PETG Basic.json\nresources/profiles/Flashforge/filament/Flashforge PETG Basic @FF AD5M 0.25 nozzle.json\nresources/profiles/Flashforge/filament/Flashforge PET-CF.json\nresources/profiles/Flashforge/filament/Flashforge PA66-CF.json\nresources/profiles/Flashforge/filament/Flashforge PA6-CF.json\nresources/profiles/Flashforge/filament/Flashforge PA12-CF.json\nresources/profiles/Flashforge/filament/Flashforge HS PLA.json\nresources/profiles/Flashforge/filament/Flashforge HS PLA @G3U.json\nresources/profiles/Flashforge/filament/Flashforge HS PETG.json\nresources/profiles/Flashforge/filament/Flashforge HS PETG @G3U.json\nresources/profiles/Flashforge/filament/Flashforge HS PETG @FF AD5M 0.25 nozzle.json\nresources/profiles/Flashforge/filament/Flashforge HIPS @G3U.json\nresources/profiles/Flashforge/filament/Flashforge ASA-CF.json\nresources/profiles/Flashforge/filament/Flashforge ASA Basic.json\nresources/profiles/Flashforge/filament/Flashforge ASA Basic @G3U.json\nresources/profiles/Flashforge/filament/Flashforge ASA Basic @FF AD5M 0.25 nozzle.json\nresources/profiles/Flashforge/filament/Flashforge ABS Basic.json\nresources/profiles/Flashforge/filament/Flashforge ABS Basic @G3U.json\nresources/profiles/Flashforge/filament/Flashforge ABS Basic @FF AD5M 0.25 nozzle.json\n",
-  "new_regression_cases": 20,
+  "new_regression_cases": 24,
   "runs": [
     {
       "command": [
@@ -14,7 +14,7 @@
       ],
       "exit_code": 0,
       "stdout": "",
-      "stderr": "test_duplicate_json_member (__main__.ProfileInheritanceTests.test_duplicate_json_member) ... ok\ntest_duplicate_profile_name (__main__.ProfileInheritanceTests.test_duplicate_profile_name) ... ok\ntest_explicit_empty_child_does_not_fall_back (__main__.ProfileInheritanceTests.test_explicit_empty_child_does_not_fall_back) ... ok\ntest_explicit_empty_parent_is_rejected_like_native_loader (__main__.ProfileInheritanceTests.test_explicit_empty_parent_is_rejected_like_native_loader) ... ok\ntest_global_library_chain_does_not_reenter_vendor_scope (__main__.ProfileInheritanceTests.test_global_library_chain_does_not_reenter_vendor_scope) ... ok\ntest_global_library_fallback (__main__.ProfileInheritanceTests.test_global_library_fallback) ... ok\ntest_indirect_cycle_even_with_value (__main__.ProfileInheritanceTests.test_indirect_cycle_even_with_value) ... ok\ntest_invalid_compatibility_values (__main__.ProfileInheritanceTests.test_invalid_compatibility_values) ... ok\ntest_invalid_json (__main__.ProfileInheritanceTests.test_invalid_json) ... ok\ntest_invalid_name_and_document (__main__.ProfileInheritanceTests.test_invalid_name_and_document) ... ok\ntest_invalid_parent_type (__main__.ProfileInheritanceTests.test_invalid_parent_type) ... ok\ntest_local_parent_precedes_global_parent (__main__.ProfileInheritanceTests.test_local_parent_precedes_global_parent) ... ok\ntest_missing_compatibility (__main__.ProfileInheritanceTests.test_missing_compatibility) ... ok\ntest_multilevel_chain_and_filename_order (__main__.ProfileInheritanceTests.test_multilevel_chain_and_filename_order) ... ok\ntest_noninstantiable_template_requires_no_compatibility (__main__.ProfileInheritanceTests.test_noninstantiable_template_requires_no_compatibility) ... ok\ntest_self_cycle (__main__.ProfileInheritanceTests.test_self_cycle) ... ok\ntest_sparse_child_inherits_compatibility (__main__.ProfileInheritanceTests.test_sparse_child_inherits_compatibility) ... ok\ntest_unknown_parent_even_with_child_value (__main__.ProfileInheritanceTests.test_unknown_parent_even_with_child_value) ... ok\ntest_utf8_names_and_boolean_flag (__main__.ProfileInheritanceTests.test_utf8_names_and_boolean_flag) ... ok\ntest_valid_child_override (__main__.ProfileInheritanceTests.test_valid_child_override) ... ok\n\n----------------------------------------------------------------------\nRan 20 tests in 0.006s\n\nOK\n"
+      "stderr": "test_duplicate_json_member (__main__.ProfileInheritanceTests.test_duplicate_json_member) ... ok\ntest_duplicate_profile_name (__main__.ProfileInheritanceTests.test_duplicate_profile_name) ... ok\ntest_explicit_empty_child_does_not_fall_back (__main__.ProfileInheritanceTests.test_explicit_empty_child_does_not_fall_back) ... ok\ntest_explicit_empty_parent_is_rejected_like_native_loader (__main__.ProfileInheritanceTests.test_explicit_empty_parent_is_rejected_like_native_loader) ... ok\ntest_global_library_chain_does_not_reenter_vendor_scope (__main__.ProfileInheritanceTests.test_global_library_chain_does_not_reenter_vendor_scope) ... ok\ntest_global_library_fallback (__main__.ProfileInheritanceTests.test_global_library_fallback) ... ok\ntest_indirect_cycle_even_with_value (__main__.ProfileInheritanceTests.test_indirect_cycle_even_with_value) ... ok\ntest_invalid_compatibility_values (__main__.ProfileInheritanceTests.test_invalid_compatibility_values) ... ok\ntest_invalid_global_library_flag_is_rejected (__main__.ProfileInheritanceTests.test_invalid_global_library_flag_is_rejected) ... ok\ntest_invalid_json (__main__.ProfileInheritanceTests.test_invalid_json) ... ok\ntest_invalid_name_and_document (__main__.ProfileInheritanceTests.test_invalid_name_and_document) ... ok\ntest_invalid_parent_type (__main__.ProfileInheritanceTests.test_invalid_parent_type) ... ok\ntest_invalid_template_flag_cannot_skip_validation (__main__.ProfileInheritanceTests.test_invalid_template_flag_cannot_skip_validation) ... ok\ntest_local_parent_precedes_global_parent (__main__.ProfileInheritanceTests.test_local_parent_precedes_global_parent) ... ok\ntest_missing_compatibility (__main__.ProfileInheritanceTests.test_missing_compatibility) ... ok\ntest_multilevel_chain_and_filename_order (__main__.ProfileInheritanceTests.test_multilevel_chain_and_filename_order) ... ok\ntest_nonexact_string_instantiation_is_rejected (__main__.ProfileInheritanceTests.test_nonexact_string_instantiation_is_rejected) ... ok\ntest_noninstantiable_template_requires_no_compatibility (__main__.ProfileInheritanceTests.test_noninstantiable_template_requires_no_compatibility) ... ok\ntest_nonstring_instantiation_is_rejected (__main__.ProfileInheritanceTests.test_nonstring_instantiation_is_rejected) ... ok\ntest_self_cycle (__main__.ProfileInheritanceTests.test_self_cycle) ... ok\ntest_sparse_child_inherits_compatibility (__main__.ProfileInheritanceTests.test_sparse_child_inherits_compatibility) ... ok\ntest_unknown_parent_even_with_child_value (__main__.ProfileInheritanceTests.test_unknown_parent_even_with_child_value) ... ok\ntest_utf8_names_and_valid_string_flag (__main__.ProfileInheritanceTests.test_utf8_names_and_valid_string_flag) ... ok\ntest_valid_child_override (__main__.ProfileInheritanceTests.test_valid_child_override) ... ok\n\n----------------------------------------------------------------------\nRan 24 tests in 0.012s\n\nOK\n"
     },
     {
       "command": [
@@ -28,5 +28,132 @@
     }
   ],
   "profile_bytes_modified": false,
-  "boundary": "Python CI validation only; not native preset loading or physical printing"
+  "boundary": "Python CI validation only; not native preset loading or physical printing",
+  "test_source_sha256": "0535d242f63b3aef130c13c823c7bc62c857edebd686734ff01ec8aa2acb912e",
+  "profile_corpus_sha256": "d5b7f643c33147b8257c8815e2ba1d532558cbcc436c1f1452262edb849ede58",
+  "native_instantiation_validation": {
+    "accepted_present_values": [
+      "true",
+      "false"
+    ],
+    "field_absence_policy": "Unchanged; this checker does not enforce presence on intermediate templates.",
+    "prior_checker_source_sha256": "e1d10b481e853623f5ef1f2ae5f34c223d928cb278b903936079072a9aef6196",
+    "isolated_invalid_value_cases": 18,
+    "cases": [
+      {
+        "json_value": true,
+        "python_type": "bool",
+        "prior_checker_errors": 0,
+        "repaired_checker_errors": 1
+      },
+      {
+        "json_value": false,
+        "python_type": "bool",
+        "prior_checker_errors": 0,
+        "repaired_checker_errors": 1
+      },
+      {
+        "json_value": null,
+        "python_type": "NoneType",
+        "prior_checker_errors": 0,
+        "repaired_checker_errors": 1
+      },
+      {
+        "json_value": 0,
+        "python_type": "int",
+        "prior_checker_errors": 0,
+        "repaired_checker_errors": 1
+      },
+      {
+        "json_value": 1,
+        "python_type": "int",
+        "prior_checker_errors": 0,
+        "repaired_checker_errors": 1
+      },
+      {
+        "json_value": 1.0,
+        "python_type": "float",
+        "prior_checker_errors": 0,
+        "repaired_checker_errors": 1
+      },
+      {
+        "json_value": [],
+        "python_type": "list",
+        "prior_checker_errors": 0,
+        "repaired_checker_errors": 1
+      },
+      {
+        "json_value": {},
+        "python_type": "dict",
+        "prior_checker_errors": 0,
+        "repaired_checker_errors": 1
+      },
+      {
+        "json_value": [
+          "true"
+        ],
+        "python_type": "list",
+        "prior_checker_errors": 0,
+        "repaired_checker_errors": 1
+      },
+      {
+        "json_value": "TRUE",
+        "python_type": "str",
+        "prior_checker_errors": 0,
+        "repaired_checker_errors": 1
+      },
+      {
+        "json_value": "True",
+        "python_type": "str",
+        "prior_checker_errors": 0,
+        "repaired_checker_errors": 1
+      },
+      {
+        "json_value": "FALSE",
+        "python_type": "str",
+        "prior_checker_errors": 0,
+        "repaired_checker_errors": 1
+      },
+      {
+        "json_value": "False",
+        "python_type": "str",
+        "prior_checker_errors": 0,
+        "repaired_checker_errors": 1
+      },
+      {
+        "json_value": "fAlSe",
+        "python_type": "str",
+        "prior_checker_errors": 0,
+        "repaired_checker_errors": 1
+      },
+      {
+        "json_value": " true",
+        "python_type": "str",
+        "prior_checker_errors": 0,
+        "repaired_checker_errors": 1
+      },
+      {
+        "json_value": "false ",
+        "python_type": "str",
+        "prior_checker_errors": 0,
+        "repaired_checker_errors": 1
+      },
+      {
+        "json_value": "",
+        "python_type": "str",
+        "prior_checker_errors": 0,
+        "repaired_checker_errors": 1
+      },
+      {
+        "json_value": "1",
+        "python_type": "str",
+        "prior_checker_errors": 0,
+        "repaired_checker_errors": 1
+      }
+    ],
+    "contract_sources": [
+      "src/libslic3r/Config.cpp:ConfigBase::load_from_json",
+      "src/libslic3r/PresetBundle.cpp:PresetBundle::load_vendor_configs_from_json"
+    ]
+  }
 }

@@ -1,0 +1,323 @@
+#include <wx/wx.h>
+#include <wx/clipbrd.h>
+#include <wx/uiaction.h>
+#include <wx/weakref.h>
+#include <wx/versioninfo.h>
+#ifdef __WXGTK3__
+#include <gtk/gtk.h>
+#endif
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <memory>
+#include <stdexcept>
+#include <string>
+#include <vector>
+#include "slic3r/GUI/FlashForge/FFTextCtrl.hpp"
+
+using Slic3r::GUI::FFTextCtrl;
+
+namespace {
+unsigned cases = 0, assertions = 0;
+const char* current = "startup";
+class TestApp : public wxApp {
+public:
+    bool OnInit() override { SetExitOnFrameDelete(false); return true; }
+};
+void require(bool condition, const char* description) {
+    if (!condition) throw std::runtime_error(std::string(current) + ": " + description);
+    ++assertions;
+}
+void begin(const char* name) { current = name; std::printf("CASE_BEGIN %s\n", current); }
+void done() { ++cases; std::printf("CASE_PASS %s assertions=%u\n", current, assertions); }
+void assertion_handler(const wxString& file, int line, const wxString& function,
+                       const wxString& condition, const wxString& message) {
+    std::fprintf(stderr, "WX_ASSERT %s:%d %s %s %s\n", file.utf8_str().data(), line,
+        function.utf8_str().data(), condition.utf8_str().data(), message.utf8_str().data());
+    std::exit(86);
+}
+void pump() { for (int i = 0; i < 12; ++i) { wxTheApp->Yield(true); wxMilliSleep(15); } }
+void clipboard(const wxString& text) {
+    require(wxTheClipboard->Open(), "native clipboard open");
+    require(wxTheClipboard->SetData(new wxTextDataObject(text)), "native text ownership");
+    wxTheClipboard->Close();
+}
+wxImage capture(wxWindow& control, const char* filename) {
+    const wxSize size = control.GetClientSize();
+    const wxPoint origin = control.ClientToScreen(wxPoint(0, 0));
+#ifdef __WXGTK3__
+    // wxGTK3's wxScreenDC blits from a Cairo root surface which can retain
+    // stale pixels after native child windows redraw. Read the real screen
+    // through GDK instead. Independent X11 capture corroborates this backend.
+    GdkPixbuf* pixels = gdk_pixbuf_get_from_window(gdk_get_default_root_window(),
+        origin.x, origin.y, size.x, size.y);
+    require(pixels != nullptr, "native GDK screen capture");
+    wxImage image(gdk_pixbuf_get_width(pixels), gdk_pixbuf_get_height(pixels));
+    const int channels = gdk_pixbuf_get_n_channels(pixels);
+    const int stride = gdk_pixbuf_get_rowstride(pixels);
+    const auto* data = gdk_pixbuf_get_pixels(pixels);
+    for (int y = 0; y < image.GetHeight(); ++y)
+        for (int x = 0; x < image.GetWidth(); ++x) {
+            const auto* pixel = data + y * stride + x * channels;
+            image.SetRGB(x, y, pixel[0], pixel[1], pixel[2]);
+        }
+    g_object_unref(pixels);
+#else
+    wxBitmap bitmap(size.x, size.y, 24);
+    wxMemoryDC memory(bitmap);
+    wxScreenDC screen;
+    require(memory.Blit(0, 0, size.x, size.y, &screen, origin.x, origin.y), "native screen capture");
+    memory.SelectObject(wxNullBitmap);
+    wxImage image = bitmap.ConvertToImage();
+#endif
+    require(image.IsOk() && image.SaveFile(filename, wxBITMAP_TYPE_PNG), "saved real raster");
+    return image;
+}
+bool differs(const wxImage& first, const wxImage& second) {
+    require(first.GetSize() == second.GetSize(), "same raster dimensions");
+    return std::memcmp(first.GetData(), second.GetData(), first.GetWidth() * first.GetHeight() * 3) != 0;
+}
+unsigned text_row_groups(const wxImage& image) {
+    unsigned groups = 0;
+    bool previous = false;
+    for (int y = 0; y < image.GetHeight() - 40; ++y) {
+        bool ink = false;
+        for (int x = 0; x < image.GetWidth(); ++x) {
+            if (image.GetRed(x, y) < 220 && image.GetGreen(x, y) < 220 && image.GetBlue(x, y) < 220) ink = true;
+        }
+        if (ink && !previous) ++groups;
+        previous = ink;
+    }
+    return groups;
+}
+}
+
+wxIMPLEMENT_APP_NO_MAIN(TestApp);
+
+int main(int argc, char** argv) {
+    std::setvbuf(stdout, nullptr, _IONBF, 0);
+    std::setvbuf(stderr, nullptr, _IONBF, 0);
+    try {
+        wxSetAssertHandler(assertion_handler);
+        require(wxEntryStart(argc, argv), "native wx startup");
+        require(wxTheApp->CallOnInit(), "native application initialization");
+        require(wxTheAssertHandler == assertion_handler, "wx assertions active");
+        wxInitAllImageHandlers();
+        std::printf("ENV wx=%s port=%s wx_debug_level=%d\n",
+            wxGetLibraryVersionInfo().GetVersionString().utf8_str().data(),
+            wxPlatformInfo::Get().GetPortIdName().utf8_str().data(), wxDEBUG_LEVEL);
+        {
+            std::unique_ptr<wxFrame> frame(new wxFrame(nullptr, wxID_ANY,
+                "FFTextCtrl production regression", wxDefaultPosition, wxSize(620, 440)));
+            auto* panel = new wxPanel(frame.get());
+            panel->SetBackgroundColour(*wxWHITE);
+            auto* focus_guard = new wxButton(panel, wxID_ANY, "Focus guard", wxPoint(410, 20));
+            begin("constructor_before_limit");
+            auto* control = new FFTextCtrl(panel, wxString::FromUTF8("\xc3\xa9\xe4\xb8\xad"),
+                wxSize(360, 240), wxBORDER_NONE | wxTE_MULTILINE, "A wrapped hint for an empty editor.");
+            control->SetPosition(wxPoint(20, 20));
+            auto* editor = dynamic_cast<wxTextCtrl*>(wxWindow::FindWindowByName("FFTextCtrl.editor", control));
+            auto* count = dynamic_cast<wxStaticText*>(wxWindow::FindWindowByName("FFTextCtrl.length", control));
+            auto* hint = dynamic_cast<wxPanel*>(wxWindow::FindWindowByName("FFTextCtrl.hint", control));
+            require(editor && count && hint, "actual native editor, counter and hint panel");
+            require(editor->GetChildren().empty(), "native leaf has no unsupported child windows");
+            require(count->GetParent() == control && hint->GetParent() != editor, "counter and hint owned outside native leaf");
+            require(count->GetLabel() == "2/150", "initialized default limit and Unicode initial count");
+            control->SetValue("before setter");
+            require(control->GetValue() == "before setter", "editing before first limit setter");
+            require(count->GetLabel() == "13/150", "default limit is active");
+            done();
+
+            begin("public_caller_api_and_events");
+            // These are the API patterns used by ReportWindow and ModelApiPanel.
+            control->SetMinSize(wxSize(360, 240));
+            control->SetMaxSize(wxSize(360, 240));
+            wxFont input_font = wxSystemSettings::GetFont(wxSYS_DEFAULT_GUI_FONT);
+            input_font.SetPointSize(12);
+            control->SetFont(input_font);
+            control->SetBackgroundColour(*wxWHITE);
+            control->SetMaxLength(5);
+            control->ChangeValue("");
+            unsigned notifications = 0, parent_notifications = 0;
+            control->Bind(wxEVT_TEXT, [&](wxCommandEvent& event) {
+                ++notifications;
+                require(event.GetEventObject() == control && event.GetId() == control->GetId(), "public event identity");
+                require(event.GetString() == control->GetValue(), "event value already normalized");
+                require(count->GetLabel() == wxString::Format("%zu/5", control->GetValue().Length()), "counter updated before callback");
+                event.Skip();
+            });
+            panel->Bind(wxEVT_TEXT, [&](wxCommandEvent& event) {
+                if (event.GetEventObject() == control) ++parent_notifications;
+                event.Skip();
+            });
+            control->SetValue("abc");
+            require(notifications == 1 && parent_notifications == 1, "exactly one outward text event");
+            require(editor->GetFont() == input_font && hint->GetFont() == input_font, "caller font forwarded");
+            require(editor->GetBackgroundColour() == *wxWHITE && count->GetBackgroundColour() == *wxWHITE, "caller background forwarded");
+            done();
+
+            begin("programmatic_rollback_and_caret");
+            control->SetValue("abcdef");
+            require(control->GetValue() == "abc", "oversized SetValue rolls back");
+            require(control->GetInsertionPoint() == 3, "rollback caret at end after SetValue returns");
+            require(count->GetLabel() == "3/5", "rollback counter matches value");
+            require(notifications == 2 && parent_notifications == 2, "rejected SetValue still sends one normalized event");
+            done();
+
+            begin("silent_value_becomes_history");
+            const unsigned before_silent = notifications;
+            control->ChangeValue("wxyz");
+            require(notifications == before_silent, "ChangeValue emits no notification");
+            require(count->GetLabel() == "4/5", "silent change updates counter");
+            control->SetValue("too long");
+            require(control->GetValue() == "wxyz", "rollback uses silent replacement as accepted history");
+            require(control->GetInsertionPoint() == 4, "silent history rollback caret");
+            done();
+
+            begin("selected_clipboard_replacement");
+            control->SetValue("abcde");
+            control->SetSelection(1, 4);
+            long from = -1, to = -1;
+            control->GetSelection(&from, &to);
+            require(from == 1 && to == 4 && control->GetStringSelection() == "bcd", "native selection API");
+            clipboard("WXYZ");
+            control->Paste();
+            require(control->GetValue() == "aWXYe", "selected text frees capacity for paste");
+            require(control->GetInsertionPoint() == 4, "native paste caret follows replacement");
+            require(count->GetLabel() == "5/5", "selected replacement counter");
+            require(!wxTheClipboard->IsOpened(), "clipboard ownership released");
+            done();
+
+            begin("native_keyboard_and_paste");
+            frame->Show(); frame->Raise(); pump();
+            control->SetValue("ab"); control->SetInsertionPoint(1); control->SetFocus(); pump();
+            require(editor->HasFocus(), "public focus reaches real editor");
+            clipboard("WXYZ");
+            wxUIActionSimulator simulator;
+            require(simulator.Char('V', wxMOD_CMD), "native paste accelerator injected");
+            pump();
+            require(control->GetValue() == "aWXYb", "actual keyboard paste bounded");
+            require(control->GetInsertionPoint() == 4, "actual keyboard paste caret");
+            control->SetValue(""); control->SetFocus(); pump();
+            require(simulator.Text("ab"), "actual native typing injected"); pump();
+            require(control->GetValue() == "ab" && count->GetLabel() == "2/5", "native typing updates history and counter");
+            require(simulator.Text("cdef"), "native oversized typing injected"); pump();
+            require(control->GetValue() == "abcde", "native overflow rolls back only excess edit");
+            require(control->GetInsertionPoint() == 5, "native overflow caret remains at end");
+            done();
+
+            begin("unicode_setter_and_paste");
+            control->SetValue(wxString::FromUTF8("\xc3\xa9\xe4\xb8\xad"));
+            control->SetMaxLength(5);
+            require(count->GetLabel() == "2/5", "setter counts text units rather than UTF8 bytes");
+            control->SetSelection(0, control->GetLastPosition());
+            clipboard(wxString::FromUTF8("\xe4\xb8\xad\xc3\xa9xyz!"));
+            control->Paste();
+            require(control->GetValue() == wxString::FromUTF8("\xe4\xb8\xad\xc3\xa9xyz"), "Unicode paste keeps full characters");
+            require(count->GetLabel() == "5/5", "Unicode paste uses same count units");
+            done();
+
+            begin("multiline_native_selection_positions");
+            control->SetValue("a\nb");
+            control->SetSelection(0, control->GetLastPosition());
+            clipboard("x\ny\nz"); control->Paste();
+            require(control->GetValue() == "x\ny\nz", "multiline selection frees logical character capacity");
+            require(control->GetInsertionPoint() == control->GetLastPosition(), "native caret accounts for platform newline positions");
+            done();
+
+            begin("clipboard_nontext_empty_readonly_and_full");
+            control->SetValue("abcde"); control->SetInsertionPointEnd();
+            clipboard("z"); control->Paste();
+            require(control->GetValue() == "abcde", "full control rejects further paste");
+            control->SetValue("ab");
+            clipboard(""); control->Paste();
+            require(control->GetValue() == "ab", "empty clipboard text does not erase value");
+            require(wxTheClipboard->Open(), "nontext clipboard open");
+            require(wxTheClipboard->SetData(new wxBitmapDataObject(wxBitmap(2, 2))), "nontext native data ownership");
+            wxTheClipboard->Close(); control->Paste();
+            require(control->GetValue() == "ab", "nontext clipboard leaves value intact");
+            control->SetEditable(false); clipboard("xy"); control->Paste();
+            require(!control->IsEditable() && control->GetValue() == "ab", "readonly control rejects paste");
+            control->SetEditable(true);
+            require(control->IsEditable(), "editable state restored");
+            done();
+
+            begin("native_write_append_and_clear");
+            control->SetValue("a"); control->SetInsertionPointEnd(); control->WriteText("b");
+            require(control->GetValue() == "ab", "WriteText delegates to native editor");
+            control->AppendText("cd");
+            require(control->GetValue() == "abcd" && count->GetLabel() == "4/5", "AppendText event synchronization");
+            control->Clear();
+            require(control->GetValue().empty() && count->GetLabel() == "0/5", "Clear event synchronization");
+            done();
+
+            begin("hint_focus_wrap_and_raster");
+            focus_guard->SetFocus(); pump();
+            control->SetTextHint(""); pump();
+            require(!hint->IsShown(), "empty hint hidden");
+            wxImage blank = capture(*control, "hint-empty.png");
+            control->SetTextHint("A hint with several words to wrap in a narrow text field.");
+            control->SetMinSize(wxSize(180, 240)); control->SetMaxSize(wxSize(180, 240)); control->SetSize(180, 240);
+            pump();
+            require(hint->IsShownOnScreen(), "unfocused empty control shows real hint");
+            wxImage narrow = capture(*control, "hint-wrapped.png");
+            require(text_row_groups(narrow) >= 2, "narrow hint renders multiple text rows");
+            control->SetMinSize(wxSize(360, 240)); control->SetMaxSize(wxSize(360, 240)); control->SetSize(360, 240); pump();
+            wxImage words = capture(*control, "hint-visible.png");
+            require(differs(blank, words), "visible native hint changes raster");
+            const wxPoint click = hint->ClientToScreen(wxPoint(8, 8));
+            require(simulator.MouseMove(click.x, click.y) && simulator.MouseClick(), "native hint click"); pump();
+            require(editor->HasFocus() && !hint->IsShown(), "hint click focuses editor and exposes input");
+            focus_guard->SetFocus(); pump();
+            require(hint->IsShown(), "hint returns after empty editor loses focus");
+            control->SetValue("text");
+            require(!hint->IsShown(), "nonempty text hides hint");
+            done();
+
+            begin("keyboard_navigation_and_explicit_hint_lines");
+            control->ChangeValue("");
+            control->SetTextHint("First line\nSecond line");
+            focus_guard->SetFocus(); pump();
+            require(text_row_groups(capture(*control, "hint-explicit-lines.png")) == 2, "explicit hint line breaks render");
+            require(simulator.Char(WXK_TAB), "native tab into composite"); pump();
+            require(editor->HasFocus() && !hint->IsShown(), "keyboard tab reaches editor through visible hint");
+            require(simulator.Char(WXK_TAB), "native tab out of composite"); pump();
+            require(focus_guard->HasFocus(), "keyboard tab leaves editor once");
+            done();
+
+            // A second instance exercises limits independently of the first
+            // control's fixed-limit callback contract.
+            begin("lowered_zero_negative_limits");
+            auto* limits = new FFTextCtrl(panel, "abcde", wxSize(180, 100), wxTE_MULTILINE);
+            auto* limits_count = dynamic_cast<wxStaticText*>(wxWindow::FindWindowByName("FFTextCtrl.length", limits));
+            limits->SetMaxLength(3);
+            require(limits->GetValue() == "abcde" && limits_count->GetLabel() == "5/3", "lowered limit preserves visible existing text");
+            limits->SetInsertionPointEnd(); clipboard("more"); limits->Paste();
+            require(limits->GetValue() == "abcde", "oversized existing value cannot underflow paste capacity");
+            limits->SetSelection(0, limits->GetLastPosition()); clipboard("WXYZ"); limits->Paste();
+            require(limits->GetValue() == "WXY" && limits_count->GetLabel() == "3/3", "selection can replace oversized existing value within new limit");
+            limits->SetMaxLength(2); limits->SetValue("abcdef");
+            require(limits->GetValue() == "WX" && limits_count->GetLabel() == "2/2", "lower-limit rollback refreshes counter");
+            require(limits->GetInsertionPoint() == 2, "lower-limit rollback caret");
+            limits->SetMaxLength(-1); limits->SetValue("x");
+            require(limits->GetValue().empty() && limits_count->GetLabel() == "0/0", "negative limit safely clamps to zero");
+            limits->SetMaxLength(0); clipboard("z"); limits->Paste();
+            require(limits->GetValue().empty(), "zero limit permits no paste");
+            limits->Destroy(); pump();
+            done();
+
+            begin("owner_lifetime_and_queued_focus_cleanup");
+            wxWeakRef<wxWindow> weak_editor(editor), weak_count(count), weak_hint(hint), weak_control(control);
+            control->SetFocus(); pump(); focus_guard->SetFocus();
+            frame.reset(); pump();
+            require(!weak_control && !weak_editor && !weak_count && !weak_hint, "owner destroys all native children and queued callbacks safely");
+            done();
+        }
+        wxTheApp->OnExit(); wxEntryCleanup();
+        std::printf("COMPLETE cases=%u assertions=%u\n", cases, assertions);
+        return 0;
+    } catch (const std::exception& error) {
+        std::fprintf(stderr, "FAIL %s completed_cases=%u assertions=%u\n", error.what(), cases, assertions);
+        return 1;
+    }
+}

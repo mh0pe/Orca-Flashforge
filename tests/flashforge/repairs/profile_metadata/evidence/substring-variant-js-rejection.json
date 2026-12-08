@@ -1,0 +1,3063 @@
+{
+  "schema": "orca.guide-exact-default-regression.v1",
+  "status": "fail",
+  "cases": 33,
+  "assertions": 237,
+  "failed_assertions": 9,
+  "node": "v24.22.3",
+  "jsdom": "26.1.0",
+  "source_sha256": {
+    "resources/web/guide/22/index.html": "45c30d257f7d9de946a9c600b357a879d0030d1db9c737b14d22b2eab90f58c8",
+    "resources/web/guide/css/common.css": "b6aefc31bf6a92d90933f9efccaf58fab16785ab87b426618e8b5a6cc67f6821",
+    "resources/web/guide/22/22.css": "d356b6e9281ffba15c569ad6a054d88a17d0ec089247705339424a0f8b05dec7",
+    "resources/web/guide/css/dark.css": "5be7b462c37a19828b13bb4c56712027d1240dd8810e7d74f34dd6bc300fe896",
+    "resources/web/guide/22/test.js": "5c7cecc1c2f780deb9cf2f55e3d4bd5d991423fbe8fceb80f1172f643f6d5d1c",
+    "resources/web/guide/js/jquery-3.6.0.min.js": "ff1523fb7389539c84c65aba19260648793bb4f5e29329d2ee8804bc37a3fe6e",
+    "resources/web/guide/js/json2.js": "a007665847c56ceb60d3484735fcfad6979331d4b10740803ae1f31c4fa55df4",
+    "resources/web/data/text.js": "c13fbba3fe3ff29417067577bef39a2239f576bcb484671a4527a2a65e5cfd6f",
+    "resources/web/guide/js/globalapi.js": "7e61740ca0c1ce4f88858f3a826f76cb3aab885a8d49ab4a23bb14e81f71cab0",
+    "resources/web/guide/js/common.js": "8c148dd5515a718352fb35bf79fb0c4f360c6cef8122efc929f08ed1b928a569",
+    "resources/web/guide/22/22.js": "0dd0d2d544656533a8290afd11b67258af08910b5ff1c90637a64e8e865ba1b2"
+  },
+  "dom_package_lock_sha256": "6d9ba36e196dbdc0ef2fc1f001284b7fc8cacbce34d76e88b639b03a122d1d70",
+  "scope": "Full production page 22 scripts and original HTML/CSS; focused default-pick behavior, not complete JavaScript or native coverage",
+  "boundary_doubles": [
+    "wx.postMessage records only",
+    "interval scheduling records only",
+    "offline CSS loader",
+    "explicit native-profile delivery"
+  ],
+  "results": [
+    {
+      "id": "empty-native-defaults",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "exact-first-member",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "exact-second-member",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "same-short-name-distinct-vendor",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "short-name-must-not-select",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "missing-variant-must-not-select",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "exact-name-without-at-sign",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "unicode-exact-name",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "multiple-defaults-and-empty-members",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "unselected-model-default-ignored",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "suppressed-template-defaults",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "model-nozzle-compatibility-retained",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "standard-0.4-excludes-HF",
+      "status": "fail",
+      "assertions": 8
+    },
+    {
+      "id": "HF-0.4-excludes-standard",
+      "status": "pass",
+      "assertions": 8
+    },
+    {
+      "id": "standard-0.6-excludes-HF",
+      "status": "fail",
+      "assertions": 8
+    },
+    {
+      "id": "HF-0.6-excludes-standard",
+      "status": "pass",
+      "assertions": 8
+    },
+    {
+      "id": "standard-0.8-excludes-HF",
+      "status": "fail",
+      "assertions": 8
+    },
+    {
+      "id": "HF-0.8-excludes-standard",
+      "status": "pass",
+      "assertions": 8
+    },
+    {
+      "id": "last-exact-member-of-2",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "last-exact-member-of-3",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "last-exact-member-of-4",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "last-exact-member-of-5",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "last-exact-member-of-6",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "last-exact-member-of-7",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "last-exact-member-of-8",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "last-exact-member-of-9",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "last-exact-member-of-10",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "last-exact-member-of-11",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "last-exact-member-of-12",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "last-exact-member-of-13",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "last-exact-member-of-14",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "last-exact-member-of-15",
+      "status": "pass",
+      "assertions": 7
+    },
+    {
+      "id": "last-exact-member-of-16",
+      "status": "pass",
+      "assertions": 7
+    }
+  ],
+  "checks": [
+    {
+      "case": "empty-native-defaults",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "empty-native-defaults",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "empty-native-defaults",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "empty-native-defaults",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "empty-native-defaults",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "empty-native-defaults",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "empty-native-defaults",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "exact-first-member",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "exact-first-member",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "exact-first-member",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Shared PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Shared PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "exact-first-member",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Shared PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Shared PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "exact-first-member",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "exact-first-member",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "exact-first-member",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "exact-second-member",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "exact-second-member",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "exact-second-member",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Shared PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Shared PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "exact-second-member",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Shared PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Shared PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "exact-second-member",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "exact-second-member",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "exact-second-member",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "same-short-name-distinct-vendor",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "same-short-name-distinct-vendor",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "same-short-name-distinct-vendor",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor B",
+          "Shared PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor B",
+          "Shared PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "same-short-name-distinct-vendor",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor B",
+          "Shared PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor B",
+          "Shared PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "same-short-name-distinct-vendor",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "same-short-name-distinct-vendor",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "same-short-name-distinct-vendor",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "short-name-must-not-select",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "short-name-must-not-select",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "short-name-must-not-select",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "short-name-must-not-select",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "short-name-must-not-select",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "short-name-must-not-select",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "short-name-must-not-select",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "missing-variant-must-not-select",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "missing-variant-must-not-select",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "missing-variant-must-not-select",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "missing-variant-must-not-select",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "missing-variant-must-not-select",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "missing-variant-must-not-select",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "missing-variant-must-not-select",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "exact-name-without-at-sign",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "exact-name-without-at-sign",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "exact-name-without-at-sign",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Plain PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Plain PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "exact-name-without-at-sign",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Plain PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Plain PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "exact-name-without-at-sign",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "exact-name-without-at-sign",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "exact-name-without-at-sign",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "unicode-exact-name",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "unicode-exact-name",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "unicode-exact-name",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "高性能 PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "高性能 PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "unicode-exact-name",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "高性能 PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "高性能 PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "unicode-exact-name",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "unicode-exact-name",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "unicode-exact-name",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "multiple-defaults-and-empty-members",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "multiple-defaults-and-empty-members",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "multiple-defaults-and-empty-members",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Plain PLA",
+          "PLA"
+        ],
+        [
+          "Vendor A",
+          "Shared PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Plain PLA",
+          "PLA"
+        ],
+        [
+          "Vendor A",
+          "Shared PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "multiple-defaults-and-empty-members",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Plain PLA",
+          "PLA"
+        ],
+        [
+          "Vendor A",
+          "Shared PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Plain PLA",
+          "PLA"
+        ],
+        [
+          "Vendor A",
+          "Shared PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "multiple-defaults-and-empty-members",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "multiple-defaults-and-empty-members",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "multiple-defaults-and-empty-members",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "unselected-model-default-ignored",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "unselected-model-default-ignored",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "unselected-model-default-ignored",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "unselected-model-default-ignored",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "unselected-model-default-ignored",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "unselected-model-default-ignored",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "unselected-model-default-ignored",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "suppressed-template-defaults",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "suppressed-template-defaults",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "suppressed-template-defaults",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "suppressed-template-defaults",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "suppressed-template-defaults",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "suppressed-template-defaults",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "suppressed-template-defaults",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "model-nozzle-compatibility-retained",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "model-nozzle-compatibility-retained",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "model-nozzle-compatibility-retained",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Only A",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Only A",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "model-nozzle-compatibility-retained",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Only A",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Only A",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "model-nozzle-compatibility-retained",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "model-nozzle-compatibility-retained",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "model-nozzle-compatibility-retained",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "standard-0.4-excludes-HF",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "standard-0.4-excludes-HF",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "standard-0.4-excludes-HF",
+      "name": "exact-model-variant-groups",
+      "passed": false,
+      "actual": [
+        [
+          "Vendor A",
+          "Standard PLA",
+          "PLA"
+        ],
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Standard PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "standard-0.4-excludes-HF",
+      "name": "automatic-exact-default-picks",
+      "passed": false,
+      "actual": [
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "case": "standard-0.4-excludes-HF",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": false,
+      "actual": [
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "case": "standard-0.4-excludes-HF",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "standard-0.4-excludes-HF",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "standard-0.4-excludes-HF",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "HF-0.4-excludes-standard",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "HF-0.4-excludes-standard",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "HF-0.4-excludes-standard",
+      "name": "exact-model-variant-groups",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "HF-0.4-excludes-standard",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "HF-0.4-excludes-standard",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "HF-0.4-excludes-standard",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "HF-0.4-excludes-standard",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "HF-0.4-excludes-standard",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "standard-0.6-excludes-HF",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "standard-0.6-excludes-HF",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "standard-0.6-excludes-HF",
+      "name": "exact-model-variant-groups",
+      "passed": false,
+      "actual": [
+        [
+          "Vendor A",
+          "Standard PLA",
+          "PLA"
+        ],
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Standard PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "standard-0.6-excludes-HF",
+      "name": "automatic-exact-default-picks",
+      "passed": false,
+      "actual": [
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "case": "standard-0.6-excludes-HF",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": false,
+      "actual": [
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "case": "standard-0.6-excludes-HF",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "standard-0.6-excludes-HF",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "standard-0.6-excludes-HF",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "HF-0.6-excludes-standard",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "HF-0.6-excludes-standard",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "HF-0.6-excludes-standard",
+      "name": "exact-model-variant-groups",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "HF-0.6-excludes-standard",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "HF-0.6-excludes-standard",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "HF-0.6-excludes-standard",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "HF-0.6-excludes-standard",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "HF-0.6-excludes-standard",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "standard-0.8-excludes-HF",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "standard-0.8-excludes-HF",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "standard-0.8-excludes-HF",
+      "name": "exact-model-variant-groups",
+      "passed": false,
+      "actual": [
+        [
+          "Vendor A",
+          "Standard PLA",
+          "PLA"
+        ],
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Standard PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "standard-0.8-excludes-HF",
+      "name": "automatic-exact-default-picks",
+      "passed": false,
+      "actual": [
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "case": "standard-0.8-excludes-HF",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": false,
+      "actual": [
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "case": "standard-0.8-excludes-HF",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "standard-0.8-excludes-HF",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "standard-0.8-excludes-HF",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "HF-0.8-excludes-standard",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "HF-0.8-excludes-standard",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "HF-0.8-excludes-standard",
+      "name": "exact-model-variant-groups",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "HF-0.8-excludes-standard",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "HF-0.8-excludes-standard",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "HF PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "HF-0.8-excludes-standard",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "HF-0.8-excludes-standard",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "HF-0.8-excludes-standard",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-2",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "last-exact-member-of-2",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-2",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-2",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-2",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-2",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-2",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-3",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "last-exact-member-of-3",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-3",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-3",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-3",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-3",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-3",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-4",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "last-exact-member-of-4",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-4",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-4",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-4",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-4",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-4",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-5",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "last-exact-member-of-5",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-5",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-5",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-5",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-5",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-5",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-6",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "last-exact-member-of-6",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-6",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-6",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-6",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-6",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-6",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-7",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "last-exact-member-of-7",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-7",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-7",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-7",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-7",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-7",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-8",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "last-exact-member-of-8",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-8",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-8",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-8",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-8",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-8",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-9",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "last-exact-member-of-9",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-9",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-9",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-9",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-9",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-9",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-10",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "last-exact-member-of-10",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-10",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-10",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-10",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-10",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-10",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-11",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "last-exact-member-of-11",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-11",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-11",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-11",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-11",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-11",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-12",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "last-exact-member-of-12",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-12",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-12",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-12",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-12",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-12",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-13",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "last-exact-member-of-13",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-13",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-13",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-13",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-13",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-13",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-14",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "last-exact-member-of-14",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-14",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-14",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-14",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-14",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-14",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-15",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "last-exact-member-of-15",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-15",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-15",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-15",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-15",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-15",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-16",
+      "name": "bundled-jquery",
+      "passed": true,
+      "actual": "3.6.0",
+      "expected": "3.6.0"
+    },
+    {
+      "case": "last-exact-member-of-16",
+      "name": "original-css-order",
+      "passed": true,
+      "actual": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ],
+      "expected": [
+        "resources/web/guide/css/common.css",
+        "resources/web/guide/22/22.css",
+        "resources/web/guide/css/dark.css"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-16",
+      "name": "automatic-exact-default-picks",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-16",
+      "name": "repeated-default-picks-clear-old-selection",
+      "passed": true,
+      "actual": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ],
+      "expected": [
+        [
+          "Vendor A",
+          "Grouped PLA",
+          "PLA"
+        ]
+      ]
+    },
+    {
+      "case": "last-exact-member-of-16",
+      "name": "notice-closed",
+      "passed": true,
+      "actual": [
+        "none",
+        "none"
+      ],
+      "expected": [
+        "none",
+        "none"
+      ]
+    },
+    {
+      "case": "last-exact-member-of-16",
+      "name": "no-native-side-effects",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "case": "last-exact-member-of-16",
+      "name": "no-dom-errors",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    }
+  ]
+}

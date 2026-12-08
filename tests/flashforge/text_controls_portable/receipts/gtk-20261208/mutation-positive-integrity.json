@@ -1,0 +1,31 @@
+{
+  "passing_artifacts_unchanged_after_negative_controls": true,
+  "checked_files": 25,
+  "checks": {
+    "CMakeCache.txt": true,
+    "FFTextCtrl.cpp.gcov.json.gz": true,
+    "RESULT.json": true,
+    "build.log": true,
+    "configure.log": true,
+    "coverage-objects/FFTextCtrl.cpp.gcda": true,
+    "coverage-objects/FFTextCtrl.cpp.gcno": true,
+    "coverage-objects/test_fftextctrl.cpp.gcda": true,
+    "coverage-objects/test_fftextctrl.cpp.gcno": true,
+    "ctest.log": true,
+    "fftextctrl_regression": true,
+    "gcov.log": true,
+    "hint-empty.png": true,
+    "hint-explicit-lines.png": true,
+    "hint-visible.png": true,
+    "hint-wrapped.png": true,
+    "loaded_dependencies.log": true,
+    "native.log": true,
+    "source/TRANSFER_MANIFEST.json": true,
+    "source/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": true,
+    "source/src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": true,
+    "source/tests/flashforge/text_controls_portable/CMakeLists.txt": true,
+    "source/tests/flashforge/text_controls_portable/run.py": true,
+    "source/tests/flashforge/text_controls_portable/run_native.py": true,
+    "source/tests/flashforge/text_controls_portable/test_fftextctrl.cpp": true
+  }
+}

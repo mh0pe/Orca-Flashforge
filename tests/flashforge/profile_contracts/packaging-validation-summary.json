@@ -1,0 +1,215 @@
+{
+  "schema": "orca.profile-packaging-summary.v1",
+  "positive_groups": [
+    {
+      "name": "linux-aliases",
+      "pass": true,
+      "binary_sha256": "38f485f3a9145c8b0a341d79b3f8c1172494efdbe63b7fad5f02fe23aa157226",
+      "aliases": [
+        "FlashStudio",
+        "flash studio"
+      ]
+    },
+    {
+      "name": "linux-package",
+      "pass": true,
+      "profile_files": 888,
+      "binary_sha256": "38f485f3a9145c8b0a341d79b3f8c1172494efdbe63b7fad5f02fe23aa157226",
+      "wrapper": "flash studio",
+      "argv_preserved": true
+    },
+    {
+      "name": "appimage-staging",
+      "pass": true,
+      "profile_files": 888,
+      "binary_sha256": "38f485f3a9145c8b0a341d79b3f8c1172494efdbe63b7fad5f02fe23aa157226",
+      "wrapper": "flash studio",
+      "argv_preserved": true,
+      "appimage_staging": true,
+      "appimage_tool_executed": false
+    },
+    {
+      "name": "macos-copy",
+      "pass": true,
+      "profile_files": 888,
+      "config_subdir": "",
+      "native_macos_application_executed": false
+    },
+    {
+      "name": "macos-debug-copy",
+      "pass": true,
+      "profile_files": 888,
+      "config_subdir": "/Debug",
+      "native_macos_application_executed": false
+    },
+    {
+      "name": "macos-universal-inputs",
+      "pass": true,
+      "input_names": [
+        "Flash Studio",
+        "Flash Studio"
+      ],
+      "native_lipo_executed": false
+    },
+    {
+      "name": "desktop-exec",
+      "pass": true,
+      "exec_tokens": [
+        "Flash Studio",
+        "%F"
+      ],
+      "desktop_file_validate": false,
+      "desktop_environment_launched": false,
+      "specification": "https://specifications.freedesktop.org/desktop-entry/1.4/exec-variables.html"
+    },
+    {
+      "name": "resource-install",
+      "pass": true,
+      "lanes": [
+        {
+          "selector": "windows",
+          "profile_files": 888
+        },
+        {
+          "selector": "fhs",
+          "profile_files": 888
+        },
+        {
+          "selector": "portable",
+          "profile_files": 888
+        },
+        {
+          "selector": "macos",
+          "profile_files": 0,
+          "resource_method": "mac_copy"
+        }
+      ],
+      "native_os_matrix": false,
+      "fragment_sha256": "2cdf32b5c74cd54e72efb2a401641d9b902732365bbbc41cf711b6beb01d80fa",
+      "profile_files": 888
+    }
+  ],
+  "original_groups": [
+    {
+      "name": "linux-aliases",
+      "pass": false,
+      "failure": "post-build aliases must preserve the real executable"
+    },
+    {
+      "name": "linux-package",
+      "pass": false,
+      "failure": "Linux package must contain unmodified executable"
+    },
+    {
+      "name": "appimage-staging",
+      "pass": false,
+      "failure": "Linux package must contain unmodified executable"
+    },
+    {
+      "name": "macos-copy",
+      "pass": false,
+      "failure": "command failed: bash (1): cp: cannot stat '../src/Orca-Flashforge.app': No such file or directory\n"
+    },
+    {
+      "name": "macos-debug-copy",
+      "pass": false,
+      "failure": "command failed: bash (1): cp: cannot stat '../src/Debug/Orca-Flashforge.app': No such file or directory\n"
+    },
+    {
+      "name": "macos-universal-inputs",
+      "pass": false,
+      "failure": "command failed: bash (92): "
+    },
+    {
+      "name": "desktop-exec",
+      "pass": false,
+      "failure": "desktop Exec must name the installed target and retain file field"
+    },
+    {
+      "name": "resource-install",
+      "pass": true,
+      "lanes": [
+        {
+          "selector": "windows",
+          "profile_files": 888
+        },
+        {
+          "selector": "fhs",
+          "profile_files": 888
+        },
+        {
+          "selector": "portable",
+          "profile_files": 888
+        },
+        {
+          "selector": "macos",
+          "profile_files": 0,
+          "resource_method": "mac_copy"
+        }
+      ],
+      "native_os_matrix": false,
+      "fragment_sha256": "2cdf32b5c74cd54e72efb2a401641d9b902732365bbbc41cf711b6beb01d80fa",
+      "profile_files": 888
+    }
+  ],
+  "source_sha256": {
+    "CMakeLists.txt": "e4e20c19c2720434460d2de11052b602fd173699b4d97c071bb67b35a6ee8508",
+    "src/CMakeLists.txt": "cc438c0ade01ea010ed0885a3506205f13df9835277363eee6226777551583bc",
+    "version.inc": "ebb673996ad3c07294bac6ce94a68ed3b5fb9f8bf83a6782d05ec8deff220351",
+    "build_release_macos.sh": "b6897a006369f73eb13418e27b08f654756948a31f93e4a3bf62d1a964824b51",
+    "src/platform/unix/BuildLinuxImage.sh.in": "2bfbebed5b566ee57315fd5ad4e7b34aa169c91d942f413f4baf7c00bea156ad",
+    "src/platform/unix/build_appimage.sh.in": "be690523ca2a9ef007fe54e0ef193a56dd441263af609564c69844d76a498750",
+    "src/platform/unix/Orca-Flashforge.desktop": "cb78a5fc44f38b2da8627684f3e334cdd77cae3b640f66462a59f70a3a805b24"
+  },
+  "toolchain": {
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "tools": {
+      "cmake": {
+        "path": "/usr/local/bin/cmake",
+        "sha256": "145dee4cb16ea78bf9b5f3d4cdac21bcde07de64123909c48acbc84d533b45c5",
+        "version": "cmake version 3.31.10"
+      },
+      "cc": {
+        "path": "/usr/bin/x86_64-linux-gnu-gcc-13",
+        "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+        "version": "x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+      },
+      "bash": {
+        "path": "/usr/bin/bash",
+        "sha256": "bc5945feb8bd26203ebfafea5ce1878bb2e32cb8fb50ab7ae395cfb1e1aaaef1",
+        "version": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)"
+      },
+      "cp": {
+        "path": "/usr/bin/cp",
+        "sha256": "95cdd604fdf0a292e349d27d1a80170ca0913bd3bbd9d2c0fcfc6c8adaebe2f0",
+        "version": "cp (GNU coreutils) 9.4"
+      },
+      "tar": {
+        "path": "/usr/bin/tar",
+        "sha256": "3ee2c3c0b4dd9aacebfd2f0fbae44bad36348203acff78a44888dd58c05f811c",
+        "version": "tar (GNU tar) 1.35"
+      }
+    }
+  },
+  "isolated_original_controls": [
+    {
+      "name": "appimage-command",
+      "original_source": "CMakeLists.txt",
+      "failure": "AppImage and package templates must use the same executable"
+    },
+    {
+      "name": "appimage-quoting",
+      "original_source": "src/platform/unix/build_appimage.sh.in",
+      "failure": "command failed: bash (2): sed: can't read bin/flash: No such file or directory\nsed: can't read studio: No such file or directory\n"
+    },
+    {
+      "name": "wrapper-spaced-path",
+      "original_source": "src/platform/unix/BuildLinuxImage.sh.in",
+      "failure": "command failed: /tmp/orca-packaging-linux-package-airhaqr3/source directory with spaces/build/package/flash studio (127): /tmp/orca-packaging-linux-package-airhaqr3/source directory with spaces/build/package/flash studio: line 28: /tmp/orca-packaging-linux-package-airhaqr3\n.\n.\nspaces/build/package\n./bin/flash studio: No such file or directory\n"
+    }
+  ],
+  "desktop_file_validate_local": true,
+  "native_application_coverage": false,
+  "remote_raw_evidence_sha256": "40458ad76619c679dc079b8801a45724121c00cae4149398c6527ddeba0afc20"
+}

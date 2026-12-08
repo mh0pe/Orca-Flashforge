@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "scope": "repaired FFTextCtrl production source with actual native wx widgets",
+  "historical_original_source_coverage_credit": false,
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "sources_sha256": {
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": "869c414dddf0ddcd0a06c531a196e1e79003a25efcf1641b4c4bec080b673e24",
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": "933a1e9cd8aa1eeb841ad2362ba9d044ba2fb1d29d7c1a4165a48daed6ade084",
+    "tests/flashforge/text_controls_portable/CMakeLists.txt": "33e19b034f39ea38801d2cf6cb9794ff9a4008d9688c0fd5396330791af59e39",
+    "tests/flashforge/text_controls_portable/test_fftextctrl.cpp": "8cea00c0b06fce729cfecd4e84e47c850285eb7faa40874e6710c64aa2ce4f80",
+    "tests/flashforge/text_controls_portable/run_native.py": "71ae6773fcf6751381af5cf136fddd11d48a229a6a0b17a2571b5aa36ce3fa61",
+    "tests/flashforge/text_controls_portable/run.py": "104fc1fda2ce14a87660b0f1a8f17a8a7bcb2adaff91e37b76951ad8fbd567d6"
+  },
+  "commands": [
+    {
+      "name": "configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "/content/orca-fftextctrl-20261208/source-026/tests/flashforge/text_controls_portable",
+        "-B",
+        "/content/orca-fftextctrl-20261208/build-026",
+        "-DCMAKE_BUILD_TYPE=Debug"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/content/orca-fftextctrl-20261208/build-026",
+        "--config",
+        "Debug",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "loaded_dependencies",
+      "argv": [
+        "ldd",
+        "/content/orca-fftextctrl-20261208/build-026/fftextctrl_regression"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/content/orca-fftextctrl-20261208/build-026",
+        "-C",
+        "Debug",
+        "--output-on-failure"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "gcov",
+      "argv": [
+        "gcov",
+        "-j",
+        "-b",
+        "-c",
+        "/content/orca-fftextctrl-20261208/build-026/CMakeFiles/fftextctrl_regression.dir/content/orca-fftextctrl-20261208/source-026/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp.gcno"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "binary": {
+    "path": "/content/orca-fftextctrl-20261208/build-026/fftextctrl_regression",
+    "sha256": "348f42f62e0aa272f407a8a7cb965224b04752cb53a3463d817acec2950da6ae"
+  },
+  "native_environment": "wx=wxWidgets 3.2.4 port=wxGTK wx_debug_level=1",
+  "completed_cases": 14,
+  "assertions": 183,
+  "status": "passed",
+  "repaired_source_coverage": {
+    "source_sha256": "869c414dddf0ddcd0a06c531a196e1e79003a25efcf1641b4c4bec080b673e24",
+    "emitted_lines": 167,
+    "covered_lines": 164,
+    "raw_branch_outcomes": 280,
+    "covered_raw_branch_outcomes": 148,
+    "emitted_functions": 38,
+    "executed_functions": 38
+  },
+  "sources_unchanged": true
+}
