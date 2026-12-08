@@ -88,11 +88,11 @@ bool CMLoadObj::checkObjIndex(const ObjParser::ObjData &objData, int &triangleCn
             vertexCnt = 0;
             continue;
         }
-        if (index.coordIdx < 0 || index.coordIdx >= objData.coordinates.size()) {
+        if (index.coordIdx < 0 || index.coordIdx >= objData.coordinates.size() / OBJ_VERTEX_LENGTH) {
             BOOST_LOG_TRIVIAL(error) << "obj vertex index out of range, " << index.coordIdx;
             return false;
         }
-        if (index.textureCoordIdx < 0 || index.textureCoordIdx >= objData.textureCoordinates.size()) {
+        if (index.textureCoordIdx < 0 || index.textureCoordIdx >= objData.textureCoordinates.size() / 2) {
             BOOST_LOG_TRIVIAL(error) << "obj textrue coordinate index out of range, " << index.textureCoordIdx;
             return false;
         }

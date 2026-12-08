@@ -66,7 +66,7 @@ bool CMSaveObj::writeFace(wxFile &file, const out_model_data_t &outData)
         multiTriangles[outData.triangles[i].colorIndex].push_back(i);
     }
     for (size_t i = 0; i < multiTriangles.size(); ++i) {
-        snprintf(buf, sizeof(buf), "usemtl #%x%x%x\n",
+        snprintf(buf, sizeof(buf), "usemtl #%02x%02x%02x\n",
             outData.colors[i][0], outData.colors[i][1], outData.colors[i][2]);
         if (!write(file, buf)) {
             return false;
@@ -97,7 +97,7 @@ bool CMSaveObj::saveMtl(const out_model_data_t &outData, const wxString &outMtlP
     oss << std::fixed << std::setprecision(6);
     for (size_t i = 0; i < outData.colors.size(); ++i) {
         const std::array<uint8_t, 3> &color = outData.colors[i];
-        snprintf(buf, sizeof(buf), "newmtl #%x%x%x\n", color[0], color[1], color[2]);
+        snprintf(buf, sizeof(buf), "newmtl #%02x%02x%02x\n", color[0], color[1], color[2]);
         if (!write(file, buf)) {
             return false;
         }

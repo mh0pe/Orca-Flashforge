@@ -12,6 +12,26 @@ def no_duplicates_object_pairs_hook(pairs):
         seen[key] = value
     return seen
 
+def load_profile_documents(folder):
+    """Read strict, uniquely named profile documents from one config scope."""
+    profiles = {}
+    errors = 0
+    for file_path in sorted(Path(folder).rglob("*.json")):
+        try:
+            with file_path.open(encoding="utf-8") as fp:
+                data = json.load(fp, object_pairs_hook=no_duplicates_object_pairs_hook)
+            if not isinstance(data, dict) or not isinstance(data.get("name"), str):
+                raise ValueError("missing string name")
+            name = data["name"]
+            if name in profiles:
+                raise ValueError(f"duplicate filament name {name!r}")
+            profiles[name] = (file_path, data)
+        except (ValueError, OSError) as exc:
+            print(f"Invalid filament profile in {file_path}: {exc}")
+            errors += 1
+    return profiles, errors
+
+
 def check_filament_compatible_printers(vendor_folder):
     """
     Checks JSON files in the vendor folder for missing or empty 'compatible_printers'
@@ -27,27 +47,55 @@ def check_filament_compatible_printers(vendor_folder):
     vendor_path = Path(vendor_folder)
     if not vendor_path.exists():
         return 0
-    # Use rglob to recursively find .json files.
-    for file_path in vendor_path.rglob("*.json"):
-        try:
-            with open(file_path, 'r') as fp:
-                # Use custom hook to detect duplicates.
-                data = json.load(fp, object_pairs_hook=no_duplicates_object_pairs_hook)
-        except ValueError as ve:
-            print(f"Duplicate key error in {file_path}: {ve}")
-            error += 1
-            continue
-        except Exception as e:
-            print(f"Error processing {file_path}: {e}")
-            error += 1
-            continue
+    # PresetBundle applies a parent's config before the child's config. Checking
+    # only the child JSON rejects valid sparse presets that inherit this field.
+    profiles, error = load_profile_documents(vendor_path)
+    library_folder = vendor_path.parent.parent / "OrcaFilamentLibrary" / "filament"
+    base_profiles, base_errors = load_profile_documents(library_folder)
+    error += base_errors
 
-        instantiation = str(data.get("instantiation", "")).lower() == "true"
-        compatible_printers = data.get("compatible_printers")
-        if instantiation and (not compatible_printers or (isinstance(compatible_printers, list) and not compatible_printers)):
-            print(file_path)
+    for name, (file_path, data) in profiles.items():
+        if str(data.get("instantiation", "")).lower() != "true":
+            continue
+        try:
+            compatible_printers = inherited_profile_value(
+                profiles, name, "compatible_printers", base_profiles)
+            if not isinstance(compatible_printers, list) or not compatible_printers:
+                raise ValueError("missing or empty compatible_printers")
+            if any(not isinstance(p, str) or not p.strip() for p in compatible_printers):
+                raise ValueError("compatible_printers must contain nonempty strings")
+        except ValueError as exc:
+            print(f"Invalid filament profile in {file_path}: {exc}")
             error += 1
     return error
+
+
+def inherited_profile_value(profiles, name, key, base_profiles=None):
+    """Resolve a sparse config field, retaining explicit empty child values.
+
+    Validate the full parent chain even after finding a value: the native loader
+    rejects a missing parent, and a cycle cannot be loaded in dependency order.
+    """
+    seen = set()
+    missing = object()
+    value = missing
+    scope = profiles
+    while name:
+        if name not in scope and scope is profiles and base_profiles is not None:
+            scope = base_profiles
+        identity = (id(scope), name)
+        if identity in seen:
+            raise ValueError(f"inheritance cycle at {name!r}")
+        seen.add(identity)
+        if name not in scope:
+            raise ValueError(f"missing inherited profile {name!r}")
+        data = scope[name][1]
+        if value is missing and key in data:
+            value = data[key]
+        name = data.get("inherits", "")
+        if not isinstance(name, str):
+            raise ValueError("inherits must be a string")
+    return None if value is missing else value
 
 def load_available_filament_profiles(profiles_dir, vendor_name):
     """
