@@ -1,0 +1,129 @@
+{
+  "scope": "Actual native macOS wx3.2.12 core/base libraries linked; SDK build failed at unused wxQA dependency on disabled wxxml. No assertion probe or GUI case executed.",
+  "repository": "mh0pe/Orca-Flashforge",
+  "run_id": 48184836772,
+  "job_id": 147897207304,
+  "head_sha": "be5cea75fb79ba19c0b03c9465b8440f71b929e3",
+  "checkout_merge_sha": "beee9d5f5146ed7224911090813c9817d92d4f0e",
+  "artifact_id": 16228432743,
+  "artifact_zip_sha256": "d30df694dcb7961fb64d023c06eabbe2bf999bbcdd5d0880df4bf7fe095649dd",
+  "sdk_result": {
+    "schema_version": 1,
+    "status": "failed",
+    "platform": "macOS-15.8.2-arm64-arm-64bit",
+    "source": {
+      "version": "3.2.12",
+      "url": "https://github.com/wxWidgets/wxWidgets/releases/download/v3.2.12/wxWidgets-3.2.12.tar.bz2",
+      "sha256": "a62719bb5e1dcc41c1a6fc1eecd499c7ee8521f70402c7b1bb3342a1e16344e0",
+      "digest_provenance": "https://api.github.com/repos/wxWidgets/wxWidgets/releases/tags/v3.2.12",
+      "official_asset_id": 625289824,
+      "observed_sha256": "a62719bb5e1dcc41c1a6fc1eecd499c7ee8521f70402c7b1bb3342a1e16344e0"
+    },
+    "toolkit": "osx_cocoa",
+    "debug_level": 1,
+    "prefix": "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/wx-sdk/install",
+    "jobs": 3,
+    "builder_sha256": "28b4b5453f682f324ea7b6a98f34929b17e54948beab6f7569f5a1cc228970aa",
+    "commands": [
+      {
+        "name": "configure",
+        "argv": [
+          "cmake",
+          "-S",
+          "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/wx-sdk/source/wxWidgets-3.2.12",
+          "-B",
+          "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/wx-sdk/build",
+          "-DCMAKE_INSTALL_PREFIX=/Users/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/wx-sdk/install",
+          "-G",
+          "Ninja",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DCMAKE_CXX_STANDARD=17",
+          "-DwxBUILD_SHARED=ON",
+          "-DwxBUILD_MONOLITHIC=OFF",
+          "-DwxBUILD_DEBUG_LEVEL=1",
+          "-DwxBUILD_INSTALL=ON",
+          "-DwxBUILD_PRECOMP=ON",
+          "-DwxBUILD_LOCALES=OFF",
+          "-DwxBUILD_SAMPLES=OFF",
+          "-DwxBUILD_TESTS=OFF",
+          "-DwxBUILD_DEMOS=OFF",
+          "-DwxBUILD_BENCHMARKS=OFF",
+          "-DwxBUILD_TOOLKIT=osx_cocoa",
+          "-DwxBUILD_WIN32_MSVC_NAMING=OFF",
+          "-DwxBUILD_INSTALL_PLATFORM_SUBDIR=OFF",
+          "-DwxBUILD_INSTALL_USE_SYMLINK=OFF",
+          "-DwxBUILD_USE_STATIC_RUNTIME=OFF",
+          "-DwxUSE_CLIPBOARD=ON",
+          "-DwxUSE_UIACTIONSIMULATOR=ON",
+          "-DwxUSE_IMAGE=ON",
+          "-DwxUSE_AUI=OFF",
+          "-DwxUSE_PROPGRID=OFF",
+          "-DwxUSE_RIBBON=OFF",
+          "-DwxUSE_STC=OFF",
+          "-DwxUSE_RICHTEXT=OFF",
+          "-DwxUSE_WEBVIEW=OFF",
+          "-DwxUSE_WXHTML_HELP=OFF",
+          "-DwxUSE_WEBREQUEST=OFF",
+          "-DwxUSE_MEDIACTRL=OFF",
+          "-DwxUSE_OPENGL=OFF",
+          "-DwxUSE_HTML=OFF",
+          "-DwxUSE_XRC=OFF",
+          "-DwxUSE_XML=OFF",
+          "-DwxUSE_REGEX=builtin",
+          "-DwxUSE_ZLIB=builtin",
+          "-DwxUSE_LIBJPEG=builtin",
+          "-DwxUSE_LIBPNG=builtin",
+          "-DwxUSE_LIBTIFF=builtin"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "compiler-c",
+        "argv": [
+          "/usr/bin/cc",
+          "--version"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "compiler-cxx",
+        "argv": [
+          "/usr/bin/c++",
+          "--version"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "build",
+        "argv": [
+          "cmake",
+          "--build",
+          "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/wx-sdk/build",
+          "--parallel",
+          "3"
+        ],
+        "exit_code": 1
+      }
+    ],
+    "native_application_regression_passed": false,
+    "compilers": {
+      "C": {
+        "path": "/usr/bin/cc",
+        "version": "Apple clang version 17.0.0 (clang-1700.0.13.5)\nTarget: arm64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin"
+      },
+      "CXX": {
+        "path": "/usr/bin/c++",
+        "version": "Apple clang version 17.0.0 (clang-1700.0.13.5)\nTarget: arm64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin"
+      }
+    },
+    "error": "build failed with exit 1; see build.log",
+    "elapsed_seconds": 160.481
+  },
+  "retained_archive": {
+    "file": "macos-sdk-failure.tar.gz",
+    "size": 33268,
+    "sha256": "175d9309a7acd792d6a0a264650a3f9fb47905ecefeca9634721f8f3e61b8c3f",
+    "entries": 8
+  },
+  "native_build_after_fix_executed": false
+}

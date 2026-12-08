@@ -1,0 +1,335 @@
+{
+  "scope": "Local direct production calls; no fixture workbook rewriting",
+  "source_directory": "/tmp/orca-localization-export-probes/fixed-source",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "openpyxl": "3.1.5",
+  "et_xmlfile": "2.0.0",
+  "polib": "1.2.0",
+  "lxml_enabled": true,
+  "xml_writer": "lxml.etree",
+  "source_sha256": {
+    "AutoGetUnfinishedXlsx.py": "e7a2109f532b28f46b4b5bfb78aa6ef4254be6e7ebe89b91482d491b3b39e19f",
+    "XlsxWriter.py": "cd065ea989cc06d6b4ec87dd0145b1747449634078ffad0a05eb6bd9ea6e35d2",
+    "convertPoToXlsx.py": "1aca5f48e1fe86406f6b166da0e0ffd006a012b0d900e0e512647fa18692e3c9"
+  },
+  "results": [
+    {
+      "module": "convertPoToXlsx",
+      "function": "convertPoToXlsx",
+      "expected": [
+        [
+          "context-0:ordinary",
+          "id-0:ordinary",
+          "translation-0:ordinary",
+          "ordinary comment"
+        ],
+        [
+          "context-1:\r",
+          "id-1:\r",
+          "translation-1:\r",
+          "ordinary comment"
+        ],
+        [
+          "context-2:\n",
+          "id-2:\n",
+          "translation-2:\n",
+          "ordinary comment"
+        ],
+        [
+          "context-3:\r\n",
+          "id-3:\r\n",
+          "translation-3:\r\n",
+          "ordinary comment"
+        ],
+        [
+          "context-4:\n\r",
+          "id-4:\n\r",
+          "translation-4:\n\r",
+          "ordinary comment"
+        ],
+        [
+          "context-5:\r\r\n\n",
+          "id-5:\r\r\n\n",
+          "translation-5:\r\r\n\n",
+          "ordinary comment"
+        ],
+        [
+          "context-6:before\rmiddle\r\nafter\t\\\"",
+          "id-6:before\rmiddle\r\nafter\t\\\"",
+          "translation-6:before\rmiddle\r\nafter\t\\\"",
+          "ordinary comment"
+        ],
+        [
+          "context-7:\u03bb<&>\r\n\u6f22",
+          "id-7:\u03bb<&>\r\n\u6f22",
+          "translation-7:\u03bb<&>\r\n\u6f22",
+          "ordinary comment"
+        ]
+      ],
+      "actual": [
+        [
+          "context-0:ordinary",
+          "id-0:ordinary",
+          "translation-0:ordinary",
+          "ordinary comment"
+        ],
+        [
+          "context-1:\r",
+          "id-1:\r",
+          "translation-1:\r",
+          "ordinary comment"
+        ],
+        [
+          "context-2:\n",
+          "id-2:\n",
+          "translation-2:\n",
+          "ordinary comment"
+        ],
+        [
+          "context-3:\r\n",
+          "id-3:\r\n",
+          "translation-3:\r\n",
+          "ordinary comment"
+        ],
+        [
+          "context-4:\n\r",
+          "id-4:\n\r",
+          "translation-4:\n\r",
+          "ordinary comment"
+        ],
+        [
+          "context-5:\r\r\n\n",
+          "id-5:\r\r\n\n",
+          "translation-5:\r\r\n\n",
+          "ordinary comment"
+        ],
+        [
+          "context-6:before\rmiddle\r\nafter\t\\\"",
+          "id-6:before\rmiddle\r\nafter\t\\\"",
+          "translation-6:before\rmiddle\r\nafter\t\\\"",
+          "ordinary comment"
+        ],
+        [
+          "context-7:\u03bb<&>\r\n\u6f22",
+          "id-7:\u03bb<&>\r\n\u6f22",
+          "translation-7:\u03bb<&>\r\n\u6f22",
+          "ordinary comment"
+        ]
+      ],
+      "cell_types": [
+        [
+          "s",
+          "s",
+          "s",
+          "s"
+        ],
+        [
+          "s",
+          "s",
+          "s",
+          "s"
+        ],
+        [
+          "s",
+          "s",
+          "s",
+          "s"
+        ],
+        [
+          "s",
+          "s",
+          "s",
+          "s"
+        ],
+        [
+          "s",
+          "s",
+          "s",
+          "s"
+        ],
+        [
+          "s",
+          "s",
+          "s",
+          "s"
+        ],
+        [
+          "s",
+          "s",
+          "s",
+          "s"
+        ],
+        [
+          "s",
+          "s",
+          "s",
+          "s"
+        ]
+      ],
+      "roundtrip_equal": true,
+      "ordinary_row_unchanged": true,
+      "source_sha256": "1aca5f48e1fe86406f6b166da0e0ffd006a012b0d900e0e512647fa18692e3c9",
+      "po_sha256": "284e25dbb478a79d5c6a015d77173d2f68af166e1263c9463a31cb59b1038681",
+      "xlsx_sha256": "0d7bd140a79fdea7a47a649db0c19d69fc6a6bc9686df5a7c95a1d80f7bc244a"
+    },
+    {
+      "module": "AutoGetUnfinishedXlsx",
+      "function": "_getUnfinishedXlsx",
+      "expected": [
+        [
+          "context-0:ordinary",
+          "id-0:ordinary",
+          null,
+          "ordinary comment"
+        ],
+        [
+          "context-1:\r",
+          "id-1:\r",
+          null,
+          "ordinary comment"
+        ],
+        [
+          "context-2:\n",
+          "id-2:\n",
+          null,
+          "ordinary comment"
+        ],
+        [
+          "context-3:\r\n",
+          "id-3:\r\n",
+          null,
+          "ordinary comment"
+        ],
+        [
+          "context-4:\n\r",
+          "id-4:\n\r",
+          null,
+          "ordinary comment"
+        ],
+        [
+          "context-5:\r\r\n\n",
+          "id-5:\r\r\n\n",
+          null,
+          "ordinary comment"
+        ],
+        [
+          "context-6:before\rmiddle\r\nafter\t\\\"",
+          "id-6:before\rmiddle\r\nafter\t\\\"",
+          null,
+          "ordinary comment"
+        ],
+        [
+          "context-7:\u03bb<&>\r\n\u6f22",
+          "id-7:\u03bb<&>\r\n\u6f22",
+          null,
+          "ordinary comment"
+        ]
+      ],
+      "actual": [
+        [
+          "context-0:ordinary",
+          "id-0:ordinary",
+          null,
+          "ordinary comment"
+        ],
+        [
+          "context-1:\r",
+          "id-1:\r",
+          null,
+          "ordinary comment"
+        ],
+        [
+          "context-2:\n",
+          "id-2:\n",
+          null,
+          "ordinary comment"
+        ],
+        [
+          "context-3:\r\n",
+          "id-3:\r\n",
+          null,
+          "ordinary comment"
+        ],
+        [
+          "context-4:\n\r",
+          "id-4:\n\r",
+          null,
+          "ordinary comment"
+        ],
+        [
+          "context-5:\r\r\n\n",
+          "id-5:\r\r\n\n",
+          null,
+          "ordinary comment"
+        ],
+        [
+          "context-6:before\rmiddle\r\nafter\t\\\"",
+          "id-6:before\rmiddle\r\nafter\t\\\"",
+          null,
+          "ordinary comment"
+        ],
+        [
+          "context-7:\u03bb<&>\r\n\u6f22",
+          "id-7:\u03bb<&>\r\n\u6f22",
+          null,
+          "ordinary comment"
+        ]
+      ],
+      "cell_types": [
+        [
+          "s",
+          "s",
+          "inlineStr",
+          "s"
+        ],
+        [
+          "s",
+          "s",
+          "inlineStr",
+          "s"
+        ],
+        [
+          "s",
+          "s",
+          "inlineStr",
+          "s"
+        ],
+        [
+          "s",
+          "s",
+          "inlineStr",
+          "s"
+        ],
+        [
+          "s",
+          "s",
+          "inlineStr",
+          "s"
+        ],
+        [
+          "s",
+          "s",
+          "inlineStr",
+          "s"
+        ],
+        [
+          "s",
+          "s",
+          "inlineStr",
+          "s"
+        ],
+        [
+          "s",
+          "s",
+          "inlineStr",
+          "s"
+        ]
+      ],
+      "roundtrip_equal": true,
+      "ordinary_row_unchanged": true,
+      "source_sha256": "e7a2109f532b28f46b4b5bfb78aa6ef4254be6e7ebe89b91482d491b3b39e19f",
+      "po_sha256": "58636cb3ee5cc955aa158c69973f1ce216005d60ee3e22b9bbf380e37f2d7d62",
+      "xlsx_sha256": "75e9a9d856c5da8d268768bca9d8f1e53fe9c864ed55b93d0af51d64211caeae"
+    }
+  ]
+}

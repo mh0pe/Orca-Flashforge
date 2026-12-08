@@ -131,6 +131,19 @@ hashes of `chkconf.h` and `options.cmake` read directly from the SHA-256-verifie
 official release archive. This one-option correction still requires another
 actual native build; neither failed attempt is a production GUI test result.
 
+The following macOS attempt in run 48184836772 compiled and linked the core
+and base libraries, then failed the optional QA target's unconditional link
+to `wxxml`, which the minimal SDK disables. The helper now also disables
+`wxUSE_DEBUGREPORT`, the option that creates that unused QA library. This is
+separate from `wxBUILD_DEBUG_LEVEL=1`; the real library assertion configuration
+and native assertion probe remain enabled. The exact release CMake source
+confirms that XRC and rich text are the other XML-library consumers, and both
+are already disabled. The native Windows attempt in the same run subsequently
+reached the identical QA/XML link failure after building core/base.
+`receipts/native-sdk-qa-20261208/` preserves both platforms' actual failed logs,
+caches and identities plus the release-file dependency review.
+The corrected configuration still requires native execution.
+
 ### Compiler-native coverage
 
 GNU builds, including MinGW on native Windows, use GCOV instrumentation.

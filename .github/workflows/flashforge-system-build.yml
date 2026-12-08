@@ -69,7 +69,8 @@ jobs:
       - name: Compile and link Flash Studio
         run: |
           set -o pipefail
-          cmake --build application-build --target Orca-Flashforge --parallel 3 \
+          # Collect failures from every independent Ninja target in one run.
+          cmake --build application-build --target Orca-Flashforge --parallel 3 -- -k 0 \
             2>&1 | tee application-results/build.log
       - name: Verify the produced executable and dynamic dependencies
         run: |

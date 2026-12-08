@@ -113,9 +113,57 @@ references and does not depend on identifying the writer or host platform.
 The earlier exact oracles remain unchanged; a separate test varies the XML
 transport newline encoding. Fresh local runs with each XML writer pass
 **40 cases**, **587 / 587 statements**, **272 / 272 branch arcs**, and both
-original-defect controls. The fixed fixture still requires a follow-up native
-Windows run.
+original-defect controls. At that checkpoint, the fixed fixture still required
+a follow-up native Windows run.
 
 - [Fresh stdlib-writer result](evidence/localization_transport/etxml-results.json)
   and [fresh lxml-writer result](evidence/localization_transport/lxml-results.json).
 - [Independent fixture review](evidence/localization_transport/source-review.json).
+
+## Production XLSX carriage-return preservation
+
+Native run [48184836772](https://github.com/mh0pe/Orca-Flashforge/actions/runs/48184836772)
+subsequently confirmed the 40-case input-fixture correction on Linux, macOS and
+Windows, each with 587 / 587 statements, 272 / 272 arcs and both controls
+rejected. Those runs preceded the production exporter change below.
+
+Direct production probes then established a separate defect in both XLSX
+exporters: the stdlib XML writer changed data CR and CRLF during export.
+The same original functions preserved them when lxml was installed. The shared
+`XlsxWriter.py` adapter now supplies binary worksheet serialization and CR
+character references while retaining openpyxl's existing cell/type/formula and
+package writers. It closes the XML generator and archive when serialization
+fails and refuses unsupported workbook modes before touching a destination.
+
+| Fresh repaired run | Cases | Statements | Branch arcs | Original-defect controls |
+| --- | ---: | ---: | ---: | --- |
+| stdlib XML backend | 45 passed | 618 / 618 | 278 / 278 | All 4 rejected |
+| lxml XML backend | 45 passed | 618 / 618 | 278 / 278 | All 4 rejected |
+
+These are local Python 3.12.16 measurements of **thirteen** source files.
+The extra source file and two import statements change the denominator; the
+results do not replace or add coverage credit to the accepted 587 / 272
+twelve-file snapshots. Native Windows/macOS validation of this new production
+writer remains a follow-up CI obligation.
+
+The five new regressions cover both actual exporters, mixed control characters
+and ordinary rows, exact unrelated ZIP members and ordinary worksheet bytes,
+numeric/boolean/date/string/formula types, charts, comments, hyperlinks, mode
+guards and a real timezone-aware-cell failure. Save timestamps are explicitly
+normalized only for the independent package-content comparison. The two new
+original-source controls force and verify `et_xmlfile.xmlfile`, including when
+the positive run uses lxml.
+
+- [stdlib results](evidence/localization_export/etxml-results.json),
+  [lxml results](evidence/localization_export/lxml-results.json), and
+  [independent source/test review](evidence/localization_export/source-review.json).
+- [Paired original/fixed probe manifest](evidence/localization_export/paired-probes.json)
+  and its four raw result files retain exact source hashes, input/output hashes,
+  cell values/types and the ordinary-row checks. Original/std-lib probes expose
+  the loss; original/lxml and both repaired probes preserve all expected cells.
+- Raw positive coverage JSON is retained as `etxml-coverage.json.gz` and
+  `lxml-coverage.json.gz`; complete databases, fixtures and control sources are
+  retained in the accompanying execution archive.
+
+The adapter is verified against openpyxl 3.1.5's internal writer interfaces.
+Its compatibility and preservation tests are part of the dependency contract.

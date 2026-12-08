@@ -9,12 +9,16 @@ from __future__ import annotations
 import importlib.util
 from contextlib import contextmanager
 import _thread
+import datetime
 import errno
+import gc
 import os
 from pathlib import Path
 import signal
+import sys
 import threading
 import unittest
+from unittest.mock import patch
 from xml.etree import ElementTree
 from zipfile import ZipFile
 
@@ -28,6 +32,7 @@ spec = importlib.util.spec_from_file_location(
 )
 legacy = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(legacy)
+import XlsxWriter
 
 # Keep the historical POSIX fixture unchanged. Windows has no SIGALRM; a
 # fixture watchdog interrupts Python's main thread instead, with the same
@@ -131,6 +136,144 @@ class RepairedLocalizationTests(legacy.LocalizationTests):
                 finally:
                     book.close()
 
+    def test_po_export_preserves_control_characters_in_cell_text(self):
+        values = ["ordinary", "\r", "\n", "\r\n", "\n\r", "\r\r\n\n",
+                  "before\rmiddle\r\nafter\t\\\"", "λ<&>\r\n漢"]
+        entries = [dict(msgctxt=f"context-{index}:{value}", msgid=f"id-{index}:{value}",
+                        msgstr=f"translation-{index}:{value}", comment="translator\nnote")
+                   for index, value in enumerate(values)]
+        source = self.po("control-export.po", entries)
+        expected = [(entry["msgctxt"], entry["msgid"], entry["msgstr"], entry["comment"])
+                    for entry in entries]
+        self.assertEqual([(e.msgctxt, e.msgid, e.msgstr, e.comment) for e in polib.pofile(source)], expected)
+        target = self.home / "control-export.xlsx"
+        legacy.modules["convertPoToXlsx"].convertPoToXlsx(source, target)
+        book = openpyxl.load_workbook(target)
+        try:
+            self.assertEqual(list(book.active.values)[1:], expected,
+                             "PO export changed worksheet cell text")
+        finally:
+            book.close()
+
+    def test_unfinished_export_preserves_control_characters_in_cell_text(self):
+        values = ["ordinary", "\r", "\n", "\r\n", "\n\r", "\r\r\n\n",
+                  "before\rmiddle\r\nafter\t\\\"", "λ<&>\r\n漢"]
+        entries = [dict(msgctxt=f"context-{index}:{value}", msgid=f"id-{index}:{value}",
+                        msgstr="", comment="translator\nnote") for index, value in enumerate(values)]
+        source = self.po("control-unfinished.po", entries)
+        expected = [(entry["msgctxt"], entry["msgid"], None, entry["comment"]) for entry in entries]
+        self.assertEqual([(e.msgctxt, e.msgid, None, e.comment) for e in polib.pofile(source)], expected)
+        target = self.home / "control-unfinished.xlsx"
+        legacy.modules["AutoGetUnfinishedXlsx"]._getUnfinishedXlsx(source, target)
+        book = openpyxl.load_workbook(target)
+        try:
+            self.assertEqual(list(book.active.values)[1:], expected,
+                             "Unfinished export changed worksheet cell text")
+        finally:
+            book.close()
+
+    def test_xlsx_writer_preserves_types_formulas_and_unrelated_package_members(self):
+        def workbook():
+            book = openpyxl.Workbook()
+            book.properties.created = datetime.datetime(2001, 2, 3, 4, 5, 6)
+            sheet = book.active
+            sheet.title = "Ordinary"
+            sheet.append(["Name", "Count", "Fraction"])
+            sheet.append(["plain", 17, 2.5, True, datetime.datetime(2026, 12, 8, 12, 34, 56),
+                          "=B2+C2", "=literal"])
+            sheet["G2"].data_type = "s"
+            sheet["A1"].font = openpyxl.styles.Font(bold=True, color="123456")
+            sheet["A2"].hyperlink = "https://example.invalid/unchanged"
+            sheet["A2"].comment = openpyxl.comments.Comment("unchanged comment", "fixture")
+            sheet.column_dimensions["A"].width = 31
+            sheet.row_dimensions[2].height = 23
+            sheet.freeze_panes = "B2"
+            chart = openpyxl.chart.BarChart()
+            chart.add_data(openpyxl.chart.Reference(sheet, min_col=2, max_col=3, min_row=1, max_row=2),
+                           titles_from_data=True)
+            sheet.add_chart(chart, "A5")
+            control = book.create_sheet("Controls")
+            for index, value in enumerate(["\r", "\n", "\r\n", "\n\r", "λ<&>\r\n漢"], 1):
+                control.append([value, index, True, "ordinary"])
+            control["F1"] = '= "first\r\nsecond" & "tail\n"'
+            control["G1"] = "=literal\r\n"
+            control["G1"].data_type = "s"
+            return book
+
+        original, repaired = self.home / "ordinary-writer.xlsx", self.home / "preserving-writer.xlsx"
+        baseline_book, fixed_book = workbook(), workbook()
+        baseline_book.save(original)
+        XlsxWriter.save_workbook(fixed_book, repaired)
+        baseline_book.close()
+        fixed_book.close()
+        with ZipFile(original) as before, ZipFile(repaired) as after:
+            self.assertEqual(before.namelist(), after.namelist())
+            for name in before.namelist():
+                if name == "xl/worksheets/sheet2.xml":
+                    self.assertNotIn(b"\r", after.read(name))
+                    self.assertIn(b"&#13;", after.read(name))
+                    continue
+                expected, actual = before.read(name), after.read(name)
+                if name == "docProps/core.xml":
+                    # Both writers update save time. All other properties must
+                    # remain byte-equivalent after removing that clock value.
+                    expected_tree, actual_tree = map(ElementTree.fromstring, (expected, actual))
+                    for tree in (expected_tree, actual_tree):
+                        modified = tree.find("{http://purl.org/dc/terms/}modified")
+                        self.assertIsNotNone(modified)
+                        self.assertIsNotNone(modified.text)
+                        modified.text = "save time"
+                    expected, actual = map(ElementTree.tostring, (expected_tree, actual_tree))
+                self.assertEqual(actual, expected, name)
+        book = openpyxl.load_workbook(repaired)
+        try:
+            ordinary = book["Ordinary"]
+            self.assertEqual([ordinary.cell(2, column).value for column in range(1, 8)],
+                             ["plain", 17, 2.5, True, datetime.datetime(2026, 12, 8, 12, 34, 56),
+                              "=B2+C2", "=literal"])
+            self.assertEqual([ordinary.cell(2, column).data_type for column in range(1, 8)],
+                             ["s", "n", "n", "b", "d", "f", "s"])
+            self.assertTrue(ordinary["A1"].font.bold)
+            self.assertEqual(ordinary["A2"].comment.text, "unchanged comment")
+            self.assertEqual(ordinary["A2"].hyperlink.target, "https://example.invalid/unchanged")
+            self.assertEqual(len(ordinary._charts), 1)
+            control = book["Controls"]
+            self.assertEqual([control.cell(row, 1).value for row in range(1, 6)],
+                             ["\r", "\n", "\r\n", "\n\r", "λ<&>\r\n漢"])
+            self.assertEqual((control["F1"].value, control["F1"].data_type),
+                             ('= "first\r\nsecond" & "tail\n"', "f"))
+            self.assertEqual((control["G1"].value, control["G1"].data_type), ("=literal\r\n", "s"))
+        finally:
+            book.close()
+
+    def test_xlsx_writer_rejects_unsupported_modes_before_opening_destination(self):
+        source = self.workbook("read-only-source.xlsx", [["unchanged"]])
+        modes = [openpyxl.Workbook(write_only=True), openpyxl.load_workbook(source, read_only=True)]
+        for book in modes:
+            try:
+                target = self.home / "existing-destination.xlsx"
+                target.write_bytes(b"existing destination")
+                with self.assertRaisesRegex(TypeError, "regular read-write workbook"):
+                    XlsxWriter.save_workbook(book, target)
+                self.assertEqual(target.read_bytes(), b"existing destination")
+            finally:
+                book.close()
+
+    def test_xlsx_writer_closes_xml_and_archive_when_cell_serialization_fails(self):
+        book = openpyxl.Workbook()
+        book.active["A1"] = datetime.datetime(2026, 12, 8, tzinfo=datetime.timezone.utc)
+        target = self.home / "failed-save.xlsx"
+        unraisable = []
+        with patch.object(sys, "unraisablehook", unraisable.append):
+            with self.assertRaisesRegex(TypeError, "Excel does not support timezones"):
+                XlsxWriter.save_workbook(book, target)
+            gc.collect()
+        self.assertEqual(unraisable, [])
+        with ZipFile(target) as archive:
+            self.assertIn("xl/worksheets/sheet1.xml", archive.namelist())
+        target.unlink()
+        book.close()
+
     def test_merge_xlsx_temporary_output_open_failure_preserves_destination(self):
         dest = self.po("destination.po", [dict(msgid="key", msgstr="old")])
         source = self.workbook("source.xlsx", [["msgid", "msgstr"], ["key", "new"]])
@@ -217,4 +360,5 @@ class RepairedLocalizationTests(legacy.LocalizationTests):
 
 
 if __name__ == "__main__":
+    print("FF_LOCALIZATION_XML_BACKEND=" + openpyxl.xml.functions.xmlfile.__module__, flush=True)
     unittest.main()

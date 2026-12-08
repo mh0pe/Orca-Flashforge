@@ -1,0 +1,125 @@
+{
+  "original_commit": "4b84d2ceaae6958d71c82ad85572c92e63fdf8d3",
+  "scope": "Local source-bound probes; not native Windows/macOS execution",
+  "probe_sha256": "6af56a48f8424f88bd73b9a59d7c9e457fe9eae0465cd0a4f66e773bf42749c4",
+  "runs": [
+    {
+      "label": "original-etxml",
+      "file": "original-etxml-probe.json",
+      "sha256": "9def445c6939c47ae6a448d6c66f36181afbbddae007634d73666d6d9eb2b6c7",
+      "command": {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "/tmp/orca-path-repairs/tests/flashforge/repairs/source_obligations/probe_export_control_characters.py",
+          "--source",
+          "/tmp/orca-localization-export-probes/original-source",
+          "--output",
+          "/tmp/orca-localization-export-probes/original-etxml"
+        ],
+        "environment": {
+          "PYTHONPATH": "/tmp/orca-repair-python-pinned",
+          "OPENPYXL_LXML": "False"
+        },
+        "returncode": 0
+      },
+      "source_sha256": {
+        "AutoGetUnfinishedXlsx.py": "3e14a852283ae46b3089c71b8a9e65c5ce9fc1c7c71c5bef0a174d3d81b8c438",
+        "convertPoToXlsx.py": "a872eb676fbd32f6914426cd5954542ffafbe5ecd8ed3ca363181e03bc8e9a63"
+      },
+      "roundtrip_equal": [
+        false,
+        false
+      ],
+      "ordinary_rows_unchanged": true
+    },
+    {
+      "label": "original-lxml",
+      "file": "original-lxml-probe.json",
+      "sha256": "388f12f0480b2662d62053f244814f493214c3b34aef2d3306ceb0a1ddc5942d",
+      "command": {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "/tmp/orca-path-repairs/tests/flashforge/repairs/source_obligations/probe_export_control_characters.py",
+          "--source",
+          "/tmp/orca-localization-export-probes/original-source",
+          "--output",
+          "/tmp/orca-localization-export-probes/original-lxml"
+        ],
+        "environment": {
+          "PYTHONPATH": "/tmp/orca-repair-python-pinned",
+          "OPENPYXL_LXML": "True"
+        },
+        "returncode": 0
+      },
+      "source_sha256": {
+        "AutoGetUnfinishedXlsx.py": "3e14a852283ae46b3089c71b8a9e65c5ce9fc1c7c71c5bef0a174d3d81b8c438",
+        "convertPoToXlsx.py": "a872eb676fbd32f6914426cd5954542ffafbe5ecd8ed3ca363181e03bc8e9a63"
+      },
+      "roundtrip_equal": [
+        true,
+        true
+      ],
+      "ordinary_rows_unchanged": true
+    },
+    {
+      "label": "fixed-etxml",
+      "file": "fixed-etxml-probe.json",
+      "sha256": "52dfe3f127df8b77d6ce55042d74e351d883f25906c663687ded1e8fc2da6c87",
+      "command": {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "/tmp/orca-path-repairs/tests/flashforge/repairs/source_obligations/probe_export_control_characters.py",
+          "--source",
+          "/tmp/orca-localization-export-probes/fixed-source",
+          "--output",
+          "/tmp/orca-localization-export-probes/fixed-etxml"
+        ],
+        "environment": {
+          "PYTHONPATH": "/tmp/orca-repair-python-pinned",
+          "OPENPYXL_LXML": "False"
+        },
+        "returncode": 0
+      },
+      "source_sha256": {
+        "AutoGetUnfinishedXlsx.py": "e7a2109f532b28f46b4b5bfb78aa6ef4254be6e7ebe89b91482d491b3b39e19f",
+        "XlsxWriter.py": "cd065ea989cc06d6b4ec87dd0145b1747449634078ffad0a05eb6bd9ea6e35d2",
+        "convertPoToXlsx.py": "1aca5f48e1fe86406f6b166da0e0ffd006a012b0d900e0e512647fa18692e3c9"
+      },
+      "roundtrip_equal": [
+        true,
+        true
+      ],
+      "ordinary_rows_unchanged": true
+    },
+    {
+      "label": "fixed-lxml",
+      "file": "fixed-lxml-probe.json",
+      "sha256": "3b387b1fec0e2a9c0680cefab441469a56298c13362d25df4400a332978e63e9",
+      "command": {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "/tmp/orca-path-repairs/tests/flashforge/repairs/source_obligations/probe_export_control_characters.py",
+          "--source",
+          "/tmp/orca-localization-export-probes/fixed-source",
+          "--output",
+          "/tmp/orca-localization-export-probes/fixed-lxml"
+        ],
+        "environment": {
+          "PYTHONPATH": "/tmp/orca-repair-python-pinned",
+          "OPENPYXL_LXML": "True"
+        },
+        "returncode": 0
+      },
+      "source_sha256": {
+        "AutoGetUnfinishedXlsx.py": "e7a2109f532b28f46b4b5bfb78aa6ef4254be6e7ebe89b91482d491b3b39e19f",
+        "XlsxWriter.py": "cd065ea989cc06d6b4ec87dd0145b1747449634078ffad0a05eb6bd9ea6e35d2",
+        "convertPoToXlsx.py": "1aca5f48e1fe86406f6b166da0e0ffd006a012b0d900e0e512647fa18692e3c9"
+      },
+      "roundtrip_equal": [
+        true,
+        true
+      ],
+      "ordinary_rows_unchanged": true
+    }
+  ]
+}

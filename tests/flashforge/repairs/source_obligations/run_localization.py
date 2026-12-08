@@ -56,11 +56,17 @@ def main():
         cov.report(file=output, show_missing=True)
     measured = json.loads((build / "coverage.json").read_text())
     controls = []
-    for name, filename, testname, expected_failure in [
+    for name, filename, testname, expected_failure, required_xml_backend in [
         ("restore-blank-source-defect", "convertXlsxToMultiPo.py",
-         "test_multi_language_blank_source_is_skipped_before_decoding", "AttributeError"),
+         "test_multi_language_blank_source_is_skipped_before_decoding", "AttributeError", None),
         ("restore-nonprogress-loop", "AutoMergeXlsx.py",
-         "test_long_word_uses_one_continuation_line", "DeadlineExceeded"),
+         "test_long_word_uses_one_continuation_line", "DeadlineExceeded", None),
+        ("restore-po-export-cr-loss", "convertPoToXlsx.py",
+         "test_po_export_preserves_control_characters_in_cell_text",
+         "PO export changed worksheet cell text", "et_xmlfile.xmlfile"),
+        ("restore-unfinished-export-cr-loss", "AutoGetUnfinishedXlsx.py",
+         "test_unfinished_export_preserves_control_characters_in_cell_text",
+         "Unfinished export changed worksheet cell text", "et_xmlfile.xmlfile"),
     ]:
         directory = build / "controls" / name
         candidate = directory / "source"
@@ -68,14 +74,20 @@ def main():
         original = subprocess.check_output(["git", "show", BASE + ":localization/tools/" + filename], cwd=ROOT)
         (candidate / filename).write_bytes(original)
         env = dict(os.environ, FF_LOCALIZATION_SOURCE=str(candidate))
+        if required_xml_backend == "et_xmlfile.xmlfile":
+            env["OPENPYXL_LXML"] = "False"
         command = [sys.executable, "-W", "ignore::ResourceWarning", str(HERE / "test_localization_repairs.py"),
                    "RepairedLocalizationTests." + testname]
         execution = subprocess.run(command, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                    text=True, timeout=30)
         (directory / "test.log").write_text(execution.stdout)
+        backend = next((line.split("=", 1)[1] for line in execution.stdout.splitlines()
+                        if line.startswith("FF_LOCALIZATION_XML_BACKEND=")), None)
         controls.append({"name": name, "command": command, "returncode": execution.returncode,
                          "expected_failure": expected_failure,
-                         "rejected": execution.returncode == 1 and expected_failure in execution.stdout,
+                         "xml_backend": backend, "required_xml_backend": required_xml_backend,
+                         "rejected": execution.returncode == 1 and expected_failure in execution.stdout
+                                     and (required_xml_backend is None or backend == required_xml_backend),
                          "source_sha256": sha(candidate / filename), "log_sha256": sha(directory / "test.log")})
     assert before == {p.name: sha(p) for p in source.glob("*.py")}, "Tests modified production files"
     versions = {"python": sys.version, "coverage": coverage.__version__,
@@ -115,6 +127,8 @@ def main():
             "Only the two repaired behavioral expectations are superseded in the new derived suite.",
             "Fixture worksheet XML encodes CR as a character reference with either openpyxl writer; the exact production escaping expectation is unchanged.",
             "Opening the fixture directory as a file must raise the native precise error: PermissionError/EACCES on Windows, IsADirectoryError/EISDIR on POSIX; destination bytes remain unchanged.",
+            "The repaired measurement includes the shared XlsxWriter module and exporter regressions; its 13-file source denominator is separate from retained 12-file 587-statement/272-arc snapshots.",
+            "Both original exporter controls explicitly require the stdlib XML backend where CR loss was demonstrated, independent of the positive run's selected backend.",
             "ResourceWarning diagnostics from historical unclosed streams are not application stderr failures; mutation subprocesses explicitly retain Python's usual ignore policy for that warning category.",
         ],
     }

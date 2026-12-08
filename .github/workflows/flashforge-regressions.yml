@@ -159,8 +159,18 @@ jobs:
         run: git fetch --depth=1 origin 4b84d2ceaae6958d71c82ad85572c92e63fdf8d3 c45cc8216c184574c36873314ae7caea67c7a1ad
       - name: Run localization regressions and original-defect controls
         if: ${{ !cancelled() }}
+        env:
+          OPENPYXL_LXML: 'False'
         run: |
           python tests/flashforge/repairs/source_obligations/run_localization.py --build-dir regression-results/localization
+      - name: Verify localization with the alternate XML writer
+        if: ${{ !cancelled() }}
+        env:
+          OPENPYXL_LXML: 'True'
+        run: |
+          python -m pip install lxml==6.1.1
+          python -c 'import openpyxl; assert openpyxl.LXML, "The requested lxml backend is unavailable"'
+          python tests/flashforge/repairs/source_obligations/run_localization.py --build-dir regression-results/localization-lxml
       - name: Verify paired original and repaired profile references
         if: ${{ !cancelled() }}
         run: python tests/flashforge/profile_contracts/verify_repairs.py --output regression-results/profile-references

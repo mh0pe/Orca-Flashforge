@@ -33,7 +33,7 @@ gate threshold was changed to count a repair as original-code coverage.
 | --- | --- | --- |
 | OBJ vertex and UV bounds, relative texture indices, material colors | [1,667 cases and 5,918 assertions](../apk_bridge/validation-summary.json); ASan/UBSan; three original-defect controls rejected | Complete converter/parser translation units, selected contracts |
 | GLB sampler defaults, wrap values, triangle strips, texture cache identity and failed-load cleanup | [62 cases and 327 assertions](../repairs/source_obligations/evidence/native-results.json); six original-defect controls rejected | Actual GLB production units; incomplete branch coverage |
-| Localization missing cells and nonprogressing long-word wrapping | [40 tests, 587/587 statements and 272/272 arcs with both XML backends](../repairs/source_obligations/README.md), with both old defects rejected | Python 3.12/coverage 7.6.1; derived fixture now preserves carriage-return inputs independently of XML writer and checks the precise native directory-open error |
+| Localization missing cells, nonprogressing long-word wrapping and XLSX carriage-return loss | [45 tests, 618/618 statements and 278/278 arcs with both XML backends](../repairs/source_obligations/README.md), with four original-defect controls rejected | New 13-file repaired-source denominator; the retained 12-file 587/272 measurements remain separate. Native execution of the new exporter source is pending. |
 | FFTextCtrl composite layout, limits, selection capacity, rollback/caret, events and keyboard hints | [14 cases and 183 assertions](../text_controls_portable/receipts/gtk-20261208/RESULT.json); three original-defect controls rejected | Real wxGTK with active assertions, event delivery and raster captures; 164/167 lines and 38/38 functions, incomplete raw branches |
 | Native profile inheritance and default lookup | [166 cases and 4,027 assertions](../repairs/profile_metadata/evidence/native-results.json); seven native controls rejected | Actual helper compiled with a complete 800-config corpus; native caller translation units also compiled |
 | Actual guide-page model and nozzle filtering | [33 cases and 237 assertions](../repairs/profile_metadata/evidence/js-results.json); two original-defect controls rejected | Actual HTML, jQuery, styles and scripts in JSDOM; not native browser layout evidence |
@@ -109,6 +109,18 @@ reproduces the dependency graph and checks actual linking and dynamic-library
 resolution. Its Debug build uses `-O0 -g1` and the default precompiled-header
 setting; it is a build check, not an application execution or release package.
 
+The [first complete application CI run](https://github.com/mh0pe/Orca-Flashforge/actions/runs/48184827779)
+at `be5cea75fb79ba19c0b03c9465b8440f71b929e3` completed configuration and reached
+428 of 598 build steps before an ambiguous `Choice::set_values` initializer in
+PhysicalPrinterDialog.cpp stopped compilation. Its complete artifact is retained
+with SHA-256 `4da51a3ea1235bf40c28479abc97a26439b9b961892534e62d13909156d9e090`.
+The call now explicitly selects `std::vector<std::string>`, preserving that
+overload's optional blank entry and string conversion. No other bare-braced
+`set_values` calls remain in the C/C++ source census. The complete rebuild is
+required to validate the resulting application.
+The workflow now collects every independent Ninja target's diagnostics before
+reporting failure, to expose remaining blockers in the same run.
+
 ## Native CI and retained failures
 
 The [first three-platform run](https://github.com/mh0pe/Orca-Flashforge/actions/runs/48177788669)
@@ -127,8 +139,23 @@ passed every Linux component. macOS and Windows then exposed an independently
 enabled HTML help module in the minimal SDK; Windows also exposed worksheet
 text-mode CRLF expansion. The helper now disables `WXHTML_HELP`, and the derived
 XLSX fixture restores intended multiline cell values before byte serialization.
-Forty local tests pass with both XML writers, with the exact production escaping
-assertions retained. These corrections still require native confirmation.
+The [next completed native run](https://github.com/mh0pe/Orca-Flashforge/actions/runs/48184836772)
+at `be5cea75fb79ba19c0b03c9465b8440f71b929e3` passed every Linux component and
+the 40-case localization suite on all three platforms, retaining all 587 measured
+statements, 272 arcs and both original-defect controls. macOS and Windows then
+failed to link the SDK's unused wxQA library, because its XML dependency was
+disabled. The helper now disables `wxUSE_DEBUGREPORT`, retaining debug level 1
+and the real assertion callback probe. Both actual QA failures are retained.
+
+Investigation separately demonstrated production carriage-return loss in both
+XLSX exporters under et_xmlfile. Their shared binary worksheet writer preserves
+the serialized cell and formula text while retaining openpyxl's styles, drawings,
+relationships and package members. The new 45-case measurements cover 618
+statements and 278 arcs, including cleanup after an actual serialization error.
+Both original exporter controls must reproduce their defect with et_xmlfile.
+Independent review repeated both backends and 124 additional text values.
+The next native run explicitly exercises both et_xmlfile and pinned lxml 6.1.1 on
+each platform. These new source and SDK corrections require that native run.
 
 CI retains
 raw GNU/LLVM profiles, compiler identities, binaries, logs and failure receipts.

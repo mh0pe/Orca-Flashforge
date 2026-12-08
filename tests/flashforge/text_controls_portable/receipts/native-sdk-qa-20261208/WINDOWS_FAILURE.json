@@ -1,0 +1,131 @@
+{
+  "scope": "Actual native Windows MSW wx3.2.12 core/base libraries linked; SDK build failed at unused wxQA dependency on disabled wxxml. No assertion probe or GUI case executed.",
+  "repository": "mh0pe/Orca-Flashforge",
+  "run_id": 48184836772,
+  "job_id": 147897206724,
+  "head_sha": "be5cea75fb79ba19c0b03c9465b8440f71b929e3",
+  "checkout_merge_sha": "beee9d5f5146ed7224911090813c9817d92d4f0e",
+  "artifact_id": 16229881499,
+  "artifact_zip_sha256": "5fa35ea57a294db5f5efd7548f528029b036df64b17a8bed5da3f7dcbf3721df",
+  "sdk_result": {
+    "schema_version": 1,
+    "status": "failed",
+    "platform": "Windows-2022Server-10.0.20348-SP0",
+    "source": {
+      "version": "3.2.12",
+      "url": "https://github.com/wxWidgets/wxWidgets/releases/download/v3.2.12/wxWidgets-3.2.12.tar.bz2",
+      "sha256": "a62719bb5e1dcc41c1a6fc1eecd499c7ee8521f70402c7b1bb3342a1e16344e0",
+      "digest_provenance": "https://api.github.com/repos/wxWidgets/wxWidgets/releases/tags/v3.2.12",
+      "official_asset_id": 625289824,
+      "observed_sha256": "a62719bb5e1dcc41c1a6fc1eecd499c7ee8521f70402c7b1bb3342a1e16344e0"
+    },
+    "toolkit": "msw",
+    "debug_level": 1,
+    "prefix": "D:\\a\\Orca-Flashforge\\Orca-Flashforge\\regression-results\\wx-sdk\\install",
+    "jobs": 3,
+    "builder_sha256": "28b4b5453f682f324ea7b6a98f34929b17e54948beab6f7569f5a1cc228970aa",
+    "commands": [
+      {
+        "name": "configure",
+        "argv": [
+          "cmake",
+          "-S",
+          "D:\\a\\Orca-Flashforge\\Orca-Flashforge\\regression-results\\wx-sdk\\source\\wxWidgets-3.2.12",
+          "-B",
+          "D:\\a\\Orca-Flashforge\\Orca-Flashforge\\regression-results\\wx-sdk\\build",
+          "-DCMAKE_INSTALL_PREFIX=D:/a/Orca-Flashforge/Orca-Flashforge/regression-results/wx-sdk/install",
+          "-DCMAKE_C_COMPILER=gcc",
+          "-DCMAKE_CXX_COMPILER=g++",
+          "-G",
+          "Ninja",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DCMAKE_CXX_STANDARD=17",
+          "-DwxBUILD_SHARED=ON",
+          "-DwxBUILD_MONOLITHIC=OFF",
+          "-DwxBUILD_DEBUG_LEVEL=1",
+          "-DwxBUILD_INSTALL=ON",
+          "-DwxBUILD_PRECOMP=ON",
+          "-DwxBUILD_LOCALES=OFF",
+          "-DwxBUILD_SAMPLES=OFF",
+          "-DwxBUILD_TESTS=OFF",
+          "-DwxBUILD_DEMOS=OFF",
+          "-DwxBUILD_BENCHMARKS=OFF",
+          "-DwxBUILD_TOOLKIT=msw",
+          "-DwxBUILD_WIN32_MSVC_NAMING=OFF",
+          "-DwxBUILD_INSTALL_PLATFORM_SUBDIR=OFF",
+          "-DwxBUILD_INSTALL_USE_SYMLINK=OFF",
+          "-DwxBUILD_USE_STATIC_RUNTIME=OFF",
+          "-DwxUSE_CLIPBOARD=ON",
+          "-DwxUSE_UIACTIONSIMULATOR=ON",
+          "-DwxUSE_IMAGE=ON",
+          "-DwxUSE_AUI=OFF",
+          "-DwxUSE_PROPGRID=OFF",
+          "-DwxUSE_RIBBON=OFF",
+          "-DwxUSE_STC=OFF",
+          "-DwxUSE_RICHTEXT=OFF",
+          "-DwxUSE_WEBVIEW=OFF",
+          "-DwxUSE_WXHTML_HELP=OFF",
+          "-DwxUSE_WEBREQUEST=OFF",
+          "-DwxUSE_MEDIACTRL=OFF",
+          "-DwxUSE_OPENGL=OFF",
+          "-DwxUSE_HTML=OFF",
+          "-DwxUSE_XRC=OFF",
+          "-DwxUSE_XML=OFF",
+          "-DwxUSE_REGEX=builtin",
+          "-DwxUSE_ZLIB=builtin",
+          "-DwxUSE_LIBJPEG=builtin",
+          "-DwxUSE_LIBPNG=builtin",
+          "-DwxUSE_LIBTIFF=builtin"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "compiler-c",
+        "argv": [
+          "D:/a/_temp/msys64/ucrt64/bin/gcc.exe",
+          "--version"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "compiler-cxx",
+        "argv": [
+          "D:/a/_temp/msys64/ucrt64/bin/g++.exe",
+          "--version"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "build",
+        "argv": [
+          "cmake",
+          "--build",
+          "D:\\a\\Orca-Flashforge\\Orca-Flashforge\\regression-results\\wx-sdk\\build",
+          "--parallel",
+          "3"
+        ],
+        "exit_code": 1
+      }
+    ],
+    "native_application_regression_passed": false,
+    "compilers": {
+      "C": {
+        "path": "D:/a/_temp/msys64/ucrt64/bin/gcc.exe",
+        "version": "gcc.exe (Rev7, Built by MSYS2 project) 16.2.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+      },
+      "CXX": {
+        "path": "D:/a/_temp/msys64/ucrt64/bin/g++.exe",
+        "version": "g++.exe (Rev7, Built by MSYS2 project) 16.2.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+      }
+    },
+    "error": "build failed with exit 1; see build.log",
+    "elapsed_seconds": 460.422
+  },
+  "retained_archive": {
+    "file": "windows-sdk-failure.tar.gz",
+    "size": 34539,
+    "sha256": "f8a1f0f70c76271eec4285d31706b4148ad453f23bcf2f8cf2b6b131ffc46da1",
+    "entries": 8
+  },
+  "native_build_after_fix_executed": false
+}
