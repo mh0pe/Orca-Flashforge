@@ -33,7 +33,7 @@ gate threshold was changed to count a repair as original-code coverage.
 | --- | --- | --- |
 | OBJ vertex and UV bounds, relative texture indices, material colors | [1,667 cases and 5,918 assertions](../apk_bridge/validation-summary.json); ASan/UBSan; three original-defect controls rejected | Complete converter/parser translation units, selected contracts |
 | GLB sampler defaults, wrap values, triangle strips, texture cache identity and failed-load cleanup | [62 cases and 327 assertions](../repairs/source_obligations/evidence/native-results.json); six original-defect controls rejected | Actual GLB production units; incomplete branch coverage |
-| Localization missing cells and nonprogressing long-word wrapping | [39 tests, 587/587 statements and 272/272 arcs with both XML backends](../repairs/source_obligations/README.md), with both old defects rejected | Python 3.12/coverage 7.6.1; derived fixture now preserves carriage-return inputs independently of XML writer and checks the precise native directory-open error |
+| Localization missing cells and nonprogressing long-word wrapping | [40 tests, 587/587 statements and 272/272 arcs with both XML backends](../repairs/source_obligations/README.md), with both old defects rejected | Python 3.12/coverage 7.6.1; derived fixture now preserves carriage-return inputs independently of XML writer and checks the precise native directory-open error |
 | FFTextCtrl composite layout, limits, selection capacity, rollback/caret, events and keyboard hints | [14 cases and 183 assertions](../text_controls_portable/receipts/gtk-20261208/RESULT.json); three original-defect controls rejected | Real wxGTK with active assertions, event delivery and raster captures; 164/167 lines and 38/38 functions, incomplete raw branches |
 | Native profile inheritance and default lookup | [166 cases and 4,027 assertions](../repairs/profile_metadata/evidence/native-results.json); seven native controls rejected | Actual helper compiled with a complete 800-config corpus; native caller translation units also compiled |
 | Actual guide-page model and nozzle filtering | [33 cases and 237 assertions](../repairs/profile_metadata/evidence/js-results.json); two original-defect controls rejected | Actual HTML, jQuery, styles and scripts in JSDOM; not native browser layout evidence |
@@ -103,7 +103,11 @@ its reliance on a transitive include.
 
 These individual objects and a successful configure do not establish a linked
 or launched application. The full Linux build is being continued with its
-complete logs and source identities retained.
+complete logs and source identities retained. The manual
+[complete application CI workflow](https://github.com/mh0pe/Orca-Flashforge/blob/fix/rebase-readiness-20261208/.github/workflows/flashforge-system-build.yml)
+reproduces the dependency graph and checks actual linking and dynamic-library
+resolution. Its Debug build uses `-O0 -g1` and the default precompiled-header
+setting; it is a build check, not an application execution or release package.
 
 ## Native CI and retained failures
 
@@ -116,8 +120,17 @@ Eigen major version, and the fixture's need for an assertion-enabled wx SDK.
 Windows stopped its native dependency installation on the unavailable MINGW64
 wx package, while the independent metadata and JavaScript checks still ran.
 
-The workflow is being corrected to use the maintained UCRT64 package family,
-Eigen 3, and a private assertion-enabled wx SDK on macOS and Windows. It retains
+The workflow uses UCRT64, Eigen 3, and a private assertion-enabled wx SDK on
+macOS and Windows. Native regressions run once per PR update or manual dispatch.
+The next [PR run](https://github.com/mh0pe/Orca-Flashforge/actions/runs/48181794495)
+passed every Linux component. macOS and Windows then exposed an independently
+enabled HTML help module in the minimal SDK; Windows also exposed worksheet
+text-mode CRLF expansion. The helper now disables `WXHTML_HELP`, and the derived
+XLSX fixture restores intended multiline cell values before byte serialization.
+Forty local tests pass with both XML writers, with the exact production escaping
+assertions retained. These corrections still require native confirmation.
+
+CI retains
 raw GNU/LLVM profiles, compiler identities, binaries, logs and failure receipts.
 No failed platform is described as passing until the replacement run finishes.
 
@@ -136,6 +149,18 @@ resource paths and 100 source paths. A second invocation suppressed directory
 rename heuristics but still produced rename conflict classes. Neither invocation
 moved a branch or performed a rebase. The cumulative snapshot imports require a
 deliberate integration plan; replaying their commits is not a resolved migration.
+
+The [immutable-tree decision map](tree_migration/README.md) now accounts for every
+one of the 7,382 original obligations using exact Git mode, kind and object ID.
+Fourteen partition, provenance and namespace tests pass. It records 970 entries
+whose target path is unchanged from the content reference, one already identical
+entry, 1,098 leaves absent in both fork and target, 503 new-path collisions,
+252 divergent modifications, 61 fork modifications removed upstream, and 4,497
+fork deletions whose upstream entry changed. Of the last group, 4,493 are printer
+profiles. All 5,869 deletion obligations and 1,513 surviving custom paths remain
+explicit. Twenty-two of the 970 same-path-separable entries still appear in the
+rename-aware preflight, and 33 casefold peer observations require namespace
+review. The map selects zero resolutions and adds zero execution coverage.
 
 ## Remaining completion conditions
 

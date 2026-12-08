@@ -116,6 +116,21 @@ and the earlier unsuccessful probe diagnostic. Archive SHA-256:
 (603,181 bytes). This receipt does not claim execution of the macOS or Windows
 SDK builder. Those builds and GUI runs remain native CI obligations.
 
+The next actual native run, GitHub run 48181794495, reached source compilation
+on both macOS and Windows. Both verified the official source digest and
+configured the selected native compiler, then rejected an inconsistent optional
+feature combination: `wxUSE_HTML=OFF` with `wxUSE_WXHTML_HELP` still enabled.
+The helper now explicitly disables `WXHTML_HELP`. General help support stays
+enabled. The verified release's other direct dependencies already match the
+minimal SDK: rich text is disabled with HTML, and XRC is disabled with XML.
+
+`receipts/native-sdk-first-20261208/` retains both original failed SDK logs,
+caches, compiler identities and downstream configure failures in a byte-exact
+archive, with the GitHub job/artifact identities. The dependency review records
+hashes of `chkconf.h` and `options.cmake` read directly from the SHA-256-verified
+official release archive. This one-option correction still requires another
+actual native build; neither failed attempt is a production GUI test result.
+
 ### Compiler-native coverage
 
 GNU builds, including MinGW on native Windows, use GCOV instrumentation.

@@ -99,13 +99,15 @@ is unavailable. This changes only the test watchdog. The original fixture file
 is unchanged. Restoring either original production defect must make its
 targeted repair case fail.
 
-The derived fixture also prepares carriage returns in worksheet input XML as
-`&#13;`. This preserves the exact intended cell value with both openpyxl writers:
-the optional lxml writer already emits a character reference, whereas the
-stdlib writer emits a literal CR that an XML reader normalizes to LF. Production
-output is never rewritten, and the inherited assertion still requires the
-production converter to distinguish `\r` from `\n`. A raw-XML and workbook
-round-trip case checks this fixture contract. The deliberate directory-open
+The derived fixture restores multiline input cells from their original row
+values, serializes worksheet XML directly to bytes, and encodes data carriage
+returns as `&#13;`. This keeps input data independent of both XML newline
+normalization and a writer's native text-mode LF-to-CRLF conversion. The
+optional lxml writer and stdlib writer therefore receive the same intended
+fixture values. Production output is never rewritten, and the inherited
+assertion still requires the production converter to distinguish `\r` from
+`\n`. Raw-XML, exact workbook round-trip and separate transport-newline cases
+check this fixture contract. The deliberate directory-open
 failure asserts `PermissionError`/`EACCES` on Windows and
 `IsADirectoryError`/`EISDIR` on POSIX, including the unchanged destination bytes.
 

@@ -15,6 +15,7 @@ from pathlib import Path
 import signal
 import threading
 import unittest
+from xml.etree import ElementTree
 from zipfile import ZipFile
 
 import openpyxl
@@ -53,28 +54,46 @@ if not hasattr(signal, "SIGALRM"):
     legacy.deadline = portable_deadline
 
 
+def multiline_fixture_cells(rows):
+    return {f"{openpyxl.utils.get_column_letter(column)}{row_number}": value
+            for row_number, row in enumerate(rows, 1)
+            for column, value in enumerate(row, 1)
+            if isinstance(value, str) and ("\n" in value or "\r" in value)}
+
+
+def restore_fixture_worksheet_text(data, values):
+    # Values come from the fixture's original rows, before either XML parsing
+    # or the writer's native text-mode newline conversion can change them.
+    # Serializing directly to bytes avoids native newline conversion, while
+    # character references preserve data CR through subsequent XML parsing.
+    sheet = ElementTree.fromstring(data)
+    ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    for address, value in values.items():
+        text = sheet.find(f".//{ns}c[@r='{address}']/{ns}is/{ns}t")
+        if text is None:
+            raise AssertionError(f"Missing inline-string fixture cell {address}")
+        text.text = value
+    return ElementTree.tostring(sheet, encoding="utf-8").replace(b"\r", b"&#13;")
+
+
 class RepairedLocalizationTests(legacy.LocalizationTests):
     test_multi_language_blank_numeric_and_non_ascii_source_fail_before_null_guard = None
     test_translation_wrapping_long_unbroken_word_does_not_make_progress = None
 
     def workbook(self, name, rows):
+        rows = [list(row) for row in rows]
+        values = multiline_fixture_cells(rows)
         path = super().workbook(name, rows)
-        # The optional lxml writer encodes CR as a character reference, but
-        # openpyxl's stdlib writer emits it literally. XML readers normalize
-        # literal CR to LF. Encode fixture inputs explicitly so the unchanged
-        # production CR-escaping assertion receives the intended cell value
-        # with either dependency backend. Production output is never rewritten.
+        if not values:
+            return path
+        # Restore only generated input cells. Production output is untouched.
         with ZipFile(path) as archive:
             members = [(info, archive.read(info)) for info in archive.infolist()]
-        changed = False
-        for index, (info, data) in enumerate(members):
-            if info.filename.startswith("xl/worksheets/") and info.filename.endswith(".xml") and b"\r" in data:
-                members[index] = (info, data.replace(b"\r", b"&#13;"))
-                changed = True
-        if changed:
-            with ZipFile(path, "w") as archive:
-                for info, data in members:
-                    archive.writestr(info, data)
+        with ZipFile(path, "w") as archive:
+            for info, data in members:
+                if info.filename == "xl/worksheets/sheet1.xml":
+                    data = restore_fixture_worksheet_text(data, values)
+                archive.writestr(info, data)
         return path
 
     def test_workbook_fixture_preserves_xml_carriage_return_characters(self):
@@ -89,6 +108,28 @@ class RepairedLocalizationTests(legacy.LocalizationTests):
             self.assertEqual([row[0] for row in book.active.values], values)
         finally:
             book.close()
+
+    def test_fixture_multiline_values_survive_transport_newline_expansion(self):
+        rows = [["line\nfeed", "\r", "\r\n", "\n\r", "before\r\n<>&\"after"]]
+        source = super().workbook("transport.xlsx", rows)
+        with ZipFile(source) as archive:
+            members = [(info, archive.read(info)) for info in archive.infolist()]
+        for expand_newlines in (False, True):
+            with self.subTest(extra_crlf_transport=expand_newlines):
+                target = self.home / f"transport-{expand_newlines}.xlsx"
+                with ZipFile(target, "w") as archive:
+                    for info, data in members:
+                        if info.filename == "xl/worksheets/sheet1.xml":
+                            if expand_newlines:
+                                data = data.replace(b"\n", b"\r\n")
+                            data = restore_fixture_worksheet_text(data, multiline_fixture_cells(rows))
+                            self.assertNotIn(b"\r", data)
+                        archive.writestr(info, data)
+                book = openpyxl.load_workbook(target)
+                try:
+                    self.assertEqual([list(row) for row in book.active.values], rows)
+                finally:
+                    book.close()
 
     def test_merge_xlsx_temporary_output_open_failure_preserves_destination(self):
         dest = self.po("destination.po", [dict(msgid="key", msgstr="old")])

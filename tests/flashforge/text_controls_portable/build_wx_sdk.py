@@ -61,7 +61,7 @@ def sdk_options(toolkit):
         "-DwxBUILD_INSTALL_USE_SYMLINK=OFF", "-DwxBUILD_USE_STATIC_RUNTIME=OFF",
         "-DwxUSE_CLIPBOARD=ON", "-DwxUSE_UIACTIONSIMULATOR=ON", "-DwxUSE_IMAGE=ON",
     ]
-    for component in ("AUI", "PROPGRID", "RIBBON", "STC", "RICHTEXT", "WEBVIEW",
+    for component in ("AUI", "PROPGRID", "RIBBON", "STC", "RICHTEXT", "WEBVIEW", "WXHTML_HELP",
                       "WEBREQUEST", "MEDIACTRL", "OPENGL", "HTML", "XRC", "XML"):
         options.append("-DwxUSE_" + component + "=OFF")
     # Use the third-party sources included in the verified release archive.

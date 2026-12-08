@@ -1,0 +1,232 @@
+{
+  "common_decision_dependencies": [
+    "original_source_completion_gate",
+    "later_repair_overlay",
+    "consumer_and_resource_integration",
+    "native_platform_validation"
+  ],
+  "counts": {
+    "all_obligations": 7382,
+    "by_category": {
+      "build_or_ci": {
+        "divergent_modification": 5,
+        "fork_deleted_target_modified": 1,
+        "fork_modified_target_deleted": 7,
+        "target_unchanged_from_base": 1
+      },
+      "existing_test_change": {
+        "divergent_modification": 1
+      },
+      "native": {
+        "divergent_modification": 118,
+        "fork_deleted_target_modified": 3,
+        "fork_modified_target_deleted": 8,
+        "target_unchanged_from_base": 145
+      },
+      "printer_profile": {
+        "already_identical_to_fork": 1,
+        "both_absent": 1091,
+        "divergent_modification": 95,
+        "fork_deleted_target_modified": 4493,
+        "fork_modified_target_deleted": 30,
+        "new_path_collision": 501,
+        "target_unchanged_from_base": 343
+      },
+      "resource_or_documentation": {
+        "both_absent": 7,
+        "divergent_modification": 14,
+        "fork_modified_target_deleted": 10,
+        "new_path_collision": 2,
+        "target_unchanged_from_base": 428
+      },
+      "script_or_web": {
+        "divergent_modification": 4,
+        "fork_modified_target_deleted": 3,
+        "target_unchanged_from_base": 34
+      },
+      "web_resource": {
+        "divergent_modification": 15,
+        "fork_modified_target_deleted": 3,
+        "target_unchanged_from_base": 19
+      }
+    },
+    "by_original_status": {
+      "A": {
+        "already_identical_to_fork": 1,
+        "new_path_collision": 503,
+        "target_unchanged_from_base": 661
+      },
+      "D": {
+        "both_absent": 1098,
+        "fork_deleted_target_modified": 4497,
+        "target_unchanged_from_base": 274
+      },
+      "M": {
+        "divergent_modification": 252,
+        "fork_modified_target_deleted": 61,
+        "target_unchanged_from_base": 35
+      }
+    },
+    "correspondence_hint_groups": 144,
+    "deletions": 5869,
+    "duplicate_identity_hint_groups": 39,
+    "mode_or_kind_change_obligations": 7,
+    "obligations_with_correspondence_hints": 108,
+    "obligations_with_duplicate_identity_ambiguity": 31,
+    "preflight_paths_in_original_scope": 5252,
+    "preflight_paths_outside_original_scope": 82,
+    "same_path_preflight_unmerged_by_relationship": {
+      "both_absent": 5,
+      "divergent_modification": 209,
+      "fork_deleted_target_modified": 4456,
+      "fork_modified_target_deleted": 57,
+      "new_path_collision": 503,
+      "target_unchanged_from_base": 22
+    },
+    "same_path_separable_with_correspondence_hints": 81,
+    "same_path_separable_with_namespace_hints": 15,
+    "surviving_by_category": {
+      "build_or_ci": 13,
+      "existing_test_change": 1,
+      "native": 271,
+      "printer_profile": 747,
+      "resource_or_documentation": 403,
+      "script_or_web": 41,
+      "web_resource": 37
+    },
+    "surviving_original_paths": 1513,
+    "target_casefold_peer_obligations": 33,
+    "target_file_directory_overlap_obligations": 0,
+    "target_relationships": {
+      "already_identical_to_fork": 1,
+      "both_absent": 1098,
+      "divergent_modification": 252,
+      "fork_deleted_target_modified": 4497,
+      "fork_modified_target_deleted": 61,
+      "new_path_collision": 503,
+      "target_unchanged_from_base": 970
+    }
+  },
+  "identity_policy": "Complete Git leaf-entry identity: mode, object kind and object OID. The scope's legacy field name blob also stores a gitlink commit OID when present.",
+  "invariants": {
+    "every_deletion_retained": true,
+    "execution_coverage_added": 0,
+    "head_refs_and_index_unchanged": true,
+    "one_relationship_per_obligation": true,
+    "rebase_performed": false,
+    "renames_or_copies_proven": 0,
+    "resolutions_selected": 0,
+    "scope_and_preflight_bytes_unchanged": true,
+    "scope_before_after_match_all_entries": true,
+    "scope_is_exact_complete_base_to_fork_delta": true
+  },
+  "limits": [
+    "Same-path separability is an identity observation, not permission to apply, delete, overwrite or resolve a conflict.",
+    "Twenty-two same-path-separable obligations are still unmerged in the retained rename-aware preflight; leaf identity does not replace merge analysis.",
+    "Exact objects at other paths are possible rename/copy correspondences, not lineage proof; duplicate identities make correspondence nonunique.",
+    "No similarity-based or directory rename inference is run, and changed-content renames may have no exact-identity hint.",
+    "Casefold peers are advisory; native filesystem case/Unicode behavior is not executed.",
+    "Absence on both sides does not prove that deletion semantics or consumer references are safe.",
+    "The content reference is the frozen coherent-snapshot comparison, not a claim that these imports form independently replayable commits.",
+    "This map covers the original fork snapshot only. Later production repairs, tests and packaging changes need an explicitly tracked overlay after original-source obligations and integration decisions are resolved."
+  ],
+  "mapper_sha256": "11c10377452cdf7095e081638bb5c37dc1f43ae09485437b618053bdfe7b8185",
+  "path_policy": "Relations use exact case-sensitive paths and leaf entries. Directory/ancestor and casefold peers are separate review hints; no filesystem normalization or rename heuristic changes the partition.",
+  "preflight": {
+    "command": [
+      "git",
+      "-c",
+      "merge.renames=false",
+      "-c",
+      "merge.directoryRenames=false",
+      "merge-tree",
+      "--write-tree",
+      "--merge-base=70931e5321fa66966a5bfb251efca0e82307d427",
+      "cb660ecfa5cd3913dcda7a73f892801bf3359d31",
+      "c45cc8216c184574c36873314ae7caea67c7a1ad"
+    ],
+    "command_executed_by_this_mapper": false,
+    "conflict_classes": {
+      "CONFLICT (add/add)": 503,
+      "CONFLICT (content)": 219,
+      "CONFLICT (modify/delete)": 4592,
+      "CONFLICT (rename involved in collision)": 27,
+      "CONFLICT (rename/delete)": 93,
+      "CONFLICT (rename/rename)": 5
+    },
+    "conflict_message_count": 5439,
+    "exit_code": 1,
+    "log_sha256": "1ca857aa27156bbf4679340c27af6dcdad9804dce3e4cfd9c4eb935f2923f96a",
+    "receipt_sha256": "7b6428fde67549c8ace5c3b90936281ac29b31038e4c3f5a57c442257e2e3387",
+    "receipt_stored_sha256": "9736e9d39b23ad5fa9ded5497864952daa6da69d0cce74bb004139ff6eaa96ec",
+    "unmerged_path_categories": {
+      ".doxygen": 1,
+      ".github": 2,
+      ".gitignore": 1,
+      ".idea": 1,
+      "Build.PL": 1,
+      "BuildLinux.sh": 1,
+      "CMakeLists.txt": 1,
+      "README.md": 1,
+      "build_release.bat": 1,
+      "build_release_macos.sh": 1,
+      "build_release_vs2022.bat": 1,
+      "cmake": 1,
+      "deps": 2,
+      "doc": 2,
+      "flatpak": 3,
+      "localazy.json": 1,
+      "localization": 7,
+      "resources": 5202,
+      "run_gettext.bat": 1,
+      "run_gettext.sh": 1,
+      "src": 100,
+      "tests": 1,
+      "version.inc": 1
+    },
+    "unmerged_path_count": 5334
+  },
+  "report": {
+    "file": "path-map.json.gz",
+    "gzip_bytes": 436991,
+    "gzip_sha256": "2fa72e29dbb959ecb6407d120b6e56385668816a1dfaada4308e70b8b9a86889",
+    "uncompressed_bytes": 8122931,
+    "uncompressed_sha256": "c05ae7a924fbd5b2157cd2bd2903a4aec6e0ac7305ed1f6d4f95a9ec4d2226d5"
+  },
+  "schema": "orca.immutable-tree-migration-map.v1",
+  "scope_method": "Exact Git tree delta against the coherent v2.3.0 content reference, with explicit byte-verified provenance and all deletions retained as obligations.",
+  "scope_sha256": "16d2b47185a5b0b1c8dc2a2a19e91945060693219d5fe0915b5ebe0d87170734",
+  "trees": {
+    "base": {
+      "commit": "70931e5321fa66966a5bfb251efca0e82307d427",
+      "leaf_entries": 11286,
+      "mode_kind_counts": {
+        "100644 blob": 11248,
+        "100755 blob": 38
+      },
+      "nul_listing_sha256": "2d6d6a538beb0d01d462843329703ddb8b3f2819e4d3ab61bfcfe24cc2230c58",
+      "tree": "5ddc84bdc772b8fdbad6a18193715f8673e0ca1a"
+    },
+    "fork": {
+      "commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+      "leaf_entries": 6582,
+      "mode_kind_counts": {
+        "100644 blob": 6576,
+        "100755 blob": 6
+      },
+      "nul_listing_sha256": "3f5e2fc5cfa41a69e0e35378a578924f6b78d2e0a929db89f5c06d151507aa61",
+      "tree": "220290836e8204f0d00221a602d18a05ffad4865"
+    },
+    "target": {
+      "commit": "cb660ecfa5cd3913dcda7a73f892801bf3359d31",
+      "leaf_entries": 22859,
+      "mode_kind_counts": {
+        "100644 blob": 22675,
+        "100755 blob": 183,
+        "120000 blob": 1
+      },
+      "nul_listing_sha256": "15a357a9c8a61c114a88c0ef2f0b2b651642825701e72e555e1b1ac5f5e0fe56",
+      "tree": "51fc4d0b6c66e3176107fa5006bd6063ba878072"
+    }
+  }
+}

@@ -87,3 +87,35 @@ Windows or macOS; the follow-up CI run must supply those results.
   and [first Windows CI failure](evidence/localization_portability/first-windows-results.json).
 - [Corrected stdlib-writer run](evidence/localization_portability/etxml-results.json)
   and [corrected lxml-writer run](evidence/localization_portability/lxml-results.json).
+
+## Windows transport-newline follow-up
+
+The next native run, [48181794495](https://github.com/mh0pe/Orca-Flashforge/actions/runs/48181794495),
+tested head `7824949f9a6744f8a258a33b3c34827c62fb1833` through PR merge commit
+`bb086c7213322dde094621a61980a3698abd8438`. The 39-case localization suite passed
+on Linux and macOS. Windows correctly failed three assertions: the stdlib
+writer's text-mode LF-to-CRLF conversion added transport CR characters, and
+the prior fixture normalization encoded those as data. The new exact
+CR/CRLF/LFCR oracle exposed the error. Both original production-defect controls
+continued to reject their restored source defects.
+
+The [unchanged Windows report](evidence/localization_transport/windows-ci-results.json)
+records `et_xmlfile.xmlfile`, lxml disabled, et-xmlfile 2.0.0, and the exact
+expected/actual values. The [transport reproduction](evidence/localization_transport/transport-reproduction.json)
+uses the real et-xmlfile serializer with explicit LF and CRLF text streams. Its
+CRLF result under the old fixture transformation matches the Windows artifact
+exactly. This is a controlled local reproduction of the transport difference,
+not a new native Windows run.
+
+The derived fixture now restores multiline input cells from their original
+row values before byte serialization. It preserves data CR using XML character
+references and does not depend on identifying the writer or host platform.
+The earlier exact oracles remain unchanged; a separate test varies the XML
+transport newline encoding. Fresh local runs with each XML writer pass
+**40 cases**, **587 / 587 statements**, **272 / 272 branch arcs**, and both
+original-defect controls. The fixed fixture still requires a follow-up native
+Windows run.
+
+- [Fresh stdlib-writer result](evidence/localization_transport/etxml-results.json)
+  and [fresh lxml-writer result](evidence/localization_transport/lxml-results.json).
+- [Independent fixture review](evidence/localization_transport/source-review.json).

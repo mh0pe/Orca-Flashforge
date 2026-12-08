@@ -1,9 +1,6 @@
 name: FlashForge repaired-source regressions
 
 on:
-  push:
-    branches:
-      - fix/rebase-readiness-20261208
   pull_request:
     paths:
       - src/**
@@ -195,6 +192,7 @@ jobs:
             regression-results/**/*.gcov.json.gz
             regression-results/**/*.profraw
             regression-results/**/*.profdata
+            regression-results/**/CMakeConfigureLog.yaml
             !regression-results/node_modules/**
             !regression-results/wx-sdk/source/**
             !regression-results/wx-sdk/build/**
