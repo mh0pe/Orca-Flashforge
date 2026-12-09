@@ -27,6 +27,16 @@ fn listener() -> (TcpListener, SocketAddr) {
     (listener, address)
 }
 
+fn tls_listener() -> (TcpListener, SocketAddr) {
+    // Match the client's localhost resolver ordering without weakening DNS-name
+    // verification or spending the 500 ms budget on a different address family.
+    let listener = TcpListener::bind(("localhost", 0)).unwrap();
+    listener.set_nonblocking(true).unwrap();
+    let address = listener.local_addr().unwrap();
+    assert!(address.ip().is_loopback());
+    (listener, address)
+}
+
 fn accept(listener: &TcpListener) -> TcpStream {
     let deadline = Instant::now() + TEST_TIMEOUT;
     loop {
@@ -188,14 +198,41 @@ fn config(address: SocketAddr) -> MqttConfig {
     config
 }
 
+fn event_category(event: &MqttEvent) -> String {
+    match event {
+        MqttEvent::Connected { .. } => "connected".into(),
+        MqttEvent::Disconnected { reason, .. } => format!("disconnected:{reason:?}"),
+        MqttEvent::SubscriptionAcknowledged { .. } => "subscription_acknowledged".into(),
+        MqttEvent::UnsubscriptionAcknowledged { .. } => "unsubscription_acknowledged".into(),
+        MqttEvent::Message(_) => "message".into(),
+    }
+}
+
+fn pending_event_categories(events: &MqttEvents) -> Vec<String> {
+    std::iter::from_fn(|| events.try_recv().ok().flatten())
+        .take(32)
+        .map(|event| event_category(&event))
+        .collect()
+}
+
 fn wait_event(events: &MqttEvents, predicate: impl Fn(&MqttEvent) -> bool) -> MqttEvent {
     let deadline = Instant::now() + TEST_TIMEOUT;
+    let mut observed = Vec::new();
     loop {
         let remaining = deadline.saturating_duration_since(Instant::now());
-        assert!(!remaining.is_zero(), "fixture event timed out");
-        let event = events.recv_timeout(remaining).unwrap();
+        assert!(
+            !remaining.is_zero(),
+            "fixture event timed out; observed categories: {observed:?}"
+        );
+        let event = events.recv_timeout(remaining).unwrap_or_else(|error| {
+            panic!("fixture event receive failed: {error:?}; observed categories: {observed:?}")
+        });
         if predicate(&event) {
             return event;
+        }
+        observed.push(event_category(&event));
+        if observed.len() > 32 {
+            observed.remove(0);
         }
     }
 }
@@ -536,7 +573,7 @@ fn tls_server(name: &str) -> (Arc<rustls::ServerConfig>, Vec<u8>) {
 
 #[test]
 fn tls_accepts_the_injected_ca_and_verified_hostname() {
-    let (listener, address) = listener();
+    let (listener, address) = tls_listener();
     let (server_config, ca_pem) = tls_server("localhost");
     let broker = thread::spawn(move || {
         let stream = accept(&listener);
@@ -548,16 +585,21 @@ fn tls_accepts_the_injected_ca_and_verified_hostname() {
     });
     let mut cfg = config(address);
     cfg.endpoint = MqttEndpoint::tls_with_ca("localhost", address.port(), ca_pem).unwrap();
-    let (adapter, _events) = MqttAdapter::start(cfg).unwrap();
+    let (adapter, events) = MqttAdapter::start(cfg).unwrap();
     adapter
         .wait_connected(TEST_TIMEOUT, &CancellationToken::new())
-        .unwrap();
+        .unwrap_or_else(|error| {
+            panic!(
+                "verified TLS connection failed: {error:?}; observed categories: {:?}",
+                pending_event_categories(&events)
+            )
+        });
     adapter.shutdown().unwrap();
     broker.join().unwrap();
 }
 
 fn rejected_tls_test(certificate_name: &str, trust_ca: bool) {
-    let (listener, address) = listener();
+    let (listener, address) = tls_listener();
     let (server_config, ca_pem) = tls_server(certificate_name);
     let broker = thread::spawn(move || {
         let stream = accept(&listener);

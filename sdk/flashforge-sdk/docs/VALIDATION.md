@@ -127,6 +127,17 @@ decode UTF-8 explicitly. Original Unicode assertions remain intact; both local
 JVM suites passed with the unchanged native library.
 `windows-jni-utf8-fixture-fix.json` records that correction.
 
+The next CI run passed macOS and both Linux contract jobs, but Windows exhausted
+the 500 ms MQTT fixture connection deadline in three TLS cases. That timing and
+rumqttc's sequential hostname-address connection attempts support an inferred
+localhost address-family mismatch with the IPv4-only fixture; the Windows log
+did not record the resolved addresses. TLS fixtures now bind through localhost
+using the same resolver while retaining the deadline, hostname verification and
+strict bad-CA/wrong-name assertions. All 11 MQTT tests passed locally after this
+change. Categorical event diagnostics expose future timeout-versus-TLS failures;
+`windows-mqtt-localhost-fixture-fix.json` records observed evidence separately
+from that inference. The follow-up Windows CI result remains the platform gate.
+
 The earlier initial-sdk and release-rlib receipts are retained as historical
 records. They describe the initial 53-test core and are superseded for the new
 feature scope by this report and the continuation records.
