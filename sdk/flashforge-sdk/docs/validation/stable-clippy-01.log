@@ -1,0 +1,11 @@
+$ cargo +1.100.1 clippy --locked --all-targets -- -D warnings
+
+    Checking memchr v2.8.4
+    Checking itoa v1.0.19
+    Checking serde_core v1.0.230
+    Checking zmij v1.0.23
+    Checking thiserror v2.0.21
+    Checking serde_json v1.0.157
+    Checking serde v1.0.230
+    Checking flashforge-sdk v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.54s

@@ -1,0 +1,78 @@
+name: Flashforge Rust SDK
+
+"on":
+  pull_request:
+    paths:
+      - sdk/flashforge-sdk/**
+      - .github/workflows/flashforge-rust-sdk.yml
+  push:
+    branches:
+      - main
+      - fix/rebase-readiness-20261208
+    paths:
+      - sdk/flashforge-sdk/**
+      - .github/workflows/flashforge-rust-sdk.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flashforge-rust-sdk-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: sdk/flashforge-sdk
+    shell: bash
+
+jobs:
+  contracts:
+    name: Contracts (${{ matrix.os }}, Rust ${{ matrix.rust }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            rust: 1.100.1
+          - os: windows-latest
+            rust: 1.100.1
+          - os: macos-latest
+            rust: 1.100.1
+          - os: ubuntu-latest
+            rust: 1.85.0
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: sdk/flashforge-sdk
+      - name: Install the selected Rust toolchain
+        run: rustup toolchain install ${{ matrix.rust }} --profile minimal
+      - name: Test the SDK contracts
+        run: cargo +${{ matrix.rust }} test --locked --all-targets
+      - name: Run the offline integration example
+        run: cargo +${{ matrix.rust }} run --locked --example offline_job
+
+  quality-and-android:
+    name: Formatting, lints, docs, and Android code generation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: sdk/flashforge-sdk
+      - name: Install Rust and the Android standard library
+        run: rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy --target aarch64-linux-android
+      - name: Check formatting
+        run: cargo +1.100.1 fmt --all -- --check
+      - name: Check lints
+        run: cargo +1.100.1 clippy --locked --all-targets -- -D warnings
+      - name: Build API documentation
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo +1.100.1 doc --locked --no-deps
+      - name: Build the Android Rust library
+        run: cargo +1.100.1 build --locked --release --target aarch64-linux-android --lib

@@ -1,0 +1,17 @@
+$ cargo +1.100.1 check --locked --target aarch64-linux-android --lib
+
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling thiserror v2.0.21
+    Checking itoa v1.0.19
+    Checking memchr v2.8.4
+   Compiling syn v3.0.10
+   Compiling serde_derive v1.0.230
+   Compiling thiserror-impl v2.0.21
+    Checking flashforge-sdk v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.92s

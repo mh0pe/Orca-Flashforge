@@ -1,0 +1,19 @@
+{
+  "name": "Synthetic Printer",
+  "firmwareVersion": "fixture-1",
+  "status": "printing",
+  "printProgress": 0.25,
+  "printDuration": 90.5,
+  "estimatedTime": 300.0,
+  "remainingDiskSpace": 1.75,
+  "cumulativePrintTime": 12.5,
+  "cumulativeFilament": 1200.25,
+  "rightTemp": 205.5,
+  "rightTargetTemp": 210.0,
+  "leftTemp": 25.0,
+  "leftTargetTemp": 0.0,
+  "platTemp": 59.5,
+  "platTargetTemp": 60.0,
+  "chamberTemp": 30.0,
+  "chamberTargetTemp": 35.0
+}

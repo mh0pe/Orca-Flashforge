@@ -1,0 +1,21 @@
+[package]
+name = "flashforge-sdk"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Portable Flashforge protocol codecs, typed state, and lifecycle contracts"
+license = "AGPL-3.0-only"
+repository = "https://github.com/mh0pe/Orca-Flashforge"
+readme = "README.md"
+keywords = ["flashforge", "3d-printing", "sdk"]
+categories = ["encoding", "network-programming"]
+publish = false
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+
+[lints.rust]
+unsafe_code = "forbid"
+

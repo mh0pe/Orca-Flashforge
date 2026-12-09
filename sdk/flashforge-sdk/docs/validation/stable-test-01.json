@@ -1,0 +1,15 @@
+{
+  "name": "stable-test",
+  "attempt": 1,
+  "command": [
+    "cargo",
+    "+1.100.1",
+    "test",
+    "--locked",
+    "--all-targets"
+  ],
+  "started_at_utc": "2026-12-09T05:37:21.085632+00:00",
+  "elapsed_seconds": 9.283,
+  "exit_code": 0,
+  "log": "docs/validation/stable-test-01.log"
+}

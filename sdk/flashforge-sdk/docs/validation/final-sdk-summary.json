@@ -1,0 +1,126 @@
+{
+  "commands": [
+    {
+      "name": "09-final-format",
+      "command": [
+        "+1.100.1",
+        "fmt",
+        "--all"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.122,
+      "log": "09-final-format.log"
+    },
+    {
+      "name": "10-final-tests-stable",
+      "command": [
+        "+1.100.1",
+        "test",
+        "--locked",
+        "--all-targets"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.481,
+      "log": "10-final-tests-stable.log"
+    },
+    {
+      "name": "11-final-clippy",
+      "command": [
+        "+1.100.1",
+        "clippy",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.139,
+      "log": "11-final-clippy.log"
+    },
+    {
+      "name": "12-example-stable",
+      "command": [
+        "+1.100.1",
+        "run",
+        "--locked",
+        "--example",
+        "offline_job"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.19,
+      "log": "12-example-stable.log"
+    },
+    {
+      "name": "13-final-tests-msrv",
+      "command": [
+        "+1.85.0",
+        "test",
+        "--locked",
+        "--all-targets"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.282,
+      "log": "13-final-tests-msrv.log"
+    },
+    {
+      "name": "14-example-msrv",
+      "command": [
+        "+1.85.0",
+        "run",
+        "--locked",
+        "--example",
+        "offline_job"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.308,
+      "log": "14-example-msrv.log"
+    },
+    {
+      "name": "15-api-docs",
+      "command": [
+        "+1.100.1",
+        "doc",
+        "--locked",
+        "--no-deps"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.317,
+      "log": "15-api-docs.log"
+    },
+    {
+      "name": "16-final-format-check",
+      "command": [
+        "+1.100.1",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.056,
+      "log": "16-final-format-check.log"
+    }
+  ],
+  "passed": true,
+  "source_sha256": {
+    "Cargo.lock": "969aa9938f5092ac32087dd99ede14e63a96d02be5871548bb9ee4cfffbc3c76",
+    "Cargo.toml": "59c3c5a6e9efbe2ec63982b755e87e1a1f6eb6ca24c21b7a3f87c703f87bcc39",
+    "examples/offline_job.rs": "21f908eea9e63f7643db507a7681fc4ec18f53d783a2381c0f4104a09fa674c1",
+    "src/lib.rs": "601cb093aadf883c98d3344ad796105a3d6dd159f087d0a90a61807b3bcc15e0",
+    "src/lifecycle.rs": "cfa46389b1b345280989aeccce7ff6a68967d2ee985aa9de57711a34892bf9ee",
+    "src/models.rs": "3737b02bb4c261176905cf42632f72b414fc048ac5985cd532a6756393066873",
+    "src/protocol.rs": "10acc7b4910586ee8d3c229a5c3672d44e214fb9900fb6f2613d2336e2cb3aad",
+    "src/transport.rs": "1542073b0c20f43e575097dff05670423bb4585ea9e07810c3e179787680757c",
+    "tests/fixtures/cloud_device_detail.json": "e283a03041ef12d1276fc554f3c24fcbe3a7ab5e7a71ccb59f5c56767eb5733d",
+    "tests/fixtures/cloud_file_job.json": "c86c7fe5379428a15aea671ab6b54ba5eff5f80092d037956ebba44dfd59d859",
+    "tests/fixtures/cloud_local_file_job.json": "ee6c76481b1f04cf0f4ca355d0569f04c90911ec6f43e76c6dbfec01d5522320",
+    "tests/fixtures/connection_status_event.json": "8d0b93f8fb108c15c9289063b0bd7e688259855535c8135f437d69938e8b0ad3",
+    "tests/fixtures/job_event.json": "daa53d78b11e30a0dcea02160eee4d0efe2b625228d4793735e745c3d6cc6050",
+    "tests/fixtures/lan_device_detail.json": "57cfa8355bda2934662045630cb095d965bf57bc35b672d2d8375828769321eb",
+    "tests/fixtures/local_job_response.json": "d73ed1863ec2524b5932bca8c03327e6f56a8b81b83e0fe6130df0f4108ea85b",
+    "tests/fixtures/material_mappings_lan.json": "b1ebe2f2a3486ce6347c4eecc2a755d9daa3fd94bf4572c03a815c571a91d894",
+    "tests/fixtures/material_mappings_wan.json": "06945454c420918e69bb6050f69249a68ab0f9a3f690524609a4d3dbd5dddef5",
+    "tests/protocol_contracts.rs": "2d9e52eed4927ae1c8787cfa6331df8c6e3c3f0dff90a506ce7ff04247c982e8"
+  }
+}

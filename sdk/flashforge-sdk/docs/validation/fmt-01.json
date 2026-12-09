@@ -1,0 +1,14 @@
+{
+  "name": "fmt",
+  "attempt": 1,
+  "command": [
+    "cargo",
+    "+1.100.1",
+    "fmt",
+    "--all"
+  ],
+  "started_at_utc": "2026-12-09T05:37:19.212288+00:00",
+  "elapsed_seconds": 0.089,
+  "exit_code": 0,
+  "log": "docs/validation/fmt-01.log"
+}

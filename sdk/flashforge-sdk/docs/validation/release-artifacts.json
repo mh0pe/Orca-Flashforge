@@ -1,0 +1,65 @@
+{
+  "recorded_at_utc": "2026-12-09T05:40:16.232323+00:00",
+  "rust": "1.100.1",
+  "commands": [
+    {
+      "name": "linux-release",
+      "attempt": 1,
+      "command": [
+        "cargo",
+        "+1.100.1",
+        "build",
+        "--locked",
+        "--release",
+        "--lib"
+      ],
+      "started_at_utc": "2026-12-09T05:39:25.623450+00:00",
+      "elapsed_seconds": 4.833,
+      "exit_code": 0,
+      "log": "docs/validation/linux-release-01.log"
+    },
+    {
+      "name": "android-release",
+      "attempt": 1,
+      "command": [
+        "cargo",
+        "+1.100.1",
+        "build",
+        "--locked",
+        "--release",
+        "--target",
+        "aarch64-linux-android",
+        "--lib"
+      ],
+      "started_at_utc": "2026-12-09T05:39:46.677397+00:00",
+      "elapsed_seconds": 3.871,
+      "exit_code": 0,
+      "log": "docs/validation/android-release-01.log"
+    }
+  ],
+  "artifacts": [
+    {
+      "target": "x86_64-unknown-linux-gnu",
+      "kind": "Rust rlib",
+      "path": "/home/agent/flashforge-rust-tooling-89b6c749236c/target/release/libflashforge_sdk.rlib",
+      "bytes": 1379744,
+      "sha256": "bebc0cf2785e2a6ca9826718753a91a95e552741c1f50eae144e6ca708989f22",
+      "object_members": 5,
+      "representative_elf_machine": 62
+    },
+    {
+      "target": "aarch64-linux-android",
+      "kind": "Rust rlib",
+      "path": "/home/agent/flashforge-rust-tooling-89b6c749236c/target/aarch64-linux-android/release/libflashforge_sdk.rlib",
+      "bytes": 1377888,
+      "sha256": "18df90544bffc5e31b6983f5a2109e8ea3246ba08537c378120c06f372349c3e",
+      "object_members": 5,
+      "representative_elf_machine": 183
+    }
+  ],
+  "changes_from_initial_validated_inputs": [],
+  "limits": [
+    "These are Rust rlibs, not C ABI static libraries or shared libraries.",
+    "Android archive contains AArch64 ELF code but was not linked into an Android app or executed."
+  ]
+}
