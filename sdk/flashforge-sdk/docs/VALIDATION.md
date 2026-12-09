@@ -114,6 +114,19 @@ when the executor reset its temporary filesystem. One rustdoc attempt caught an
 unquoted generic type in a doc comment; the corrected strict run passed. None of
 those attempts is counted as a successful check.
 
+The first expanded CI run also exposed inherited nonblocking sockets in the
+macOS and Windows test fixtures. The three TCP fixture helpers now explicitly
+restore blocking mode before applying bounded timeouts. The 36 affected
+HTTP/MQTT/bridge tests, strict Clippy and formatting passed locally after the
+fix. `ci-platform-fixture-fix.json` records the exact changed test hashes and
+failed job IDs. Compiled library/binding inputs did not change; the follow-up
+CI run validates the updated fixtures on the affected operating systems.
+The first Windows JVM run also exposed ambient console-code-page decoding in
+the smoke harness. Both Java harnesses now emit UTF-8 and both Python runners
+decode UTF-8 explicitly. Original Unicode assertions remain intact; both local
+JVM suites passed with the unchanged native library.
+`windows-jni-utf8-fixture-fix.json` records that correction.
+
 The earlier initial-sdk and release-rlib receipts are retained as historical
 records. They describe the initial 53-test core and are superseded for the new
 feature scope by this report and the continuation records.

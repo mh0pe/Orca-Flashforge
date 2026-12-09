@@ -1,5 +1,7 @@
 package io.github.mh0pe.flashforge;
 
+import java.io.PrintStream;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Callable;
@@ -15,6 +17,9 @@ public final class NativeSmoke {
         System.out.println("{\"label\":\"" + label + "\",\"response\":" + response + "}");
     }
     public static void main(String[] ignored) throws Exception {
+        // JSON transport between this fixture and Python is always UTF-8.
+        System.setOut(new PrintStream(System.out, true, "UTF-8"));
+        System.setErr(new PrintStream(System.err, true, "UTF-8"));
         try (FlashforgeSdk first = new FlashforgeSdk(true); FlashforgeSdk second = new FlashforgeSdk(true)) {
             emit("info", first.dispatch(request("sdk.info", "{}")));
             emit("started", first.dispatch(request("session.start", "{}")));

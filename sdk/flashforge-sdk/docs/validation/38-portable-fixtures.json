@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/home/agent/flashforge-rust-tooling-89b6c749236c/cargo/bin/cargo",
+    "+1.100.1",
+    "test",
+    "--locked",
+    "-p",
+    "flashforge-sdk",
+    "-p",
+    "flashforge-sdk-bridge",
+    "--features",
+    "full,flashforge-sdk-bridge/network",
+    "--test",
+    "http_loopback",
+    "--test",
+    "mqtt_loopback",
+    "--test",
+    "network_contracts"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 3.855
+}

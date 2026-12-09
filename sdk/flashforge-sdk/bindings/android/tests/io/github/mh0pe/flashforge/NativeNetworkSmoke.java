@@ -3,6 +3,7 @@ package io.github.mh0pe.flashforge;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
+import java.io.PrintStream;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -18,6 +19,9 @@ public final class NativeNetworkSmoke {
         System.out.flush();
     }
     public static void main(String[] args) throws Exception {
+        // JSON transport between this fixture and Python is always UTF-8.
+        System.setOut(new PrintStream(System.out, true, "UTF-8"));
+        System.setErr(new PrintStream(System.err, true, "UTF-8"));
         if (args.length != 1 || !args[0].matches("http://127\\.0\\.0\\.1:[0-9]+")) {
             throw new IllegalArgumentException("an ephemeral loopback fixture URL is required");
         }

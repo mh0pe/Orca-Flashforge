@@ -114,6 +114,8 @@ fn accept(listener: &TcpListener) -> TcpStream {
     loop {
         match listener.accept() {
             Ok((stream, _)) => {
+                // BSD/macOS may inherit the listener's nonblocking mode.
+                stream.set_nonblocking(false).unwrap();
                 stream.set_read_timeout(Some(TEST_TIMEOUT)).unwrap();
                 stream.set_write_timeout(Some(TEST_TIMEOUT)).unwrap();
                 return stream;

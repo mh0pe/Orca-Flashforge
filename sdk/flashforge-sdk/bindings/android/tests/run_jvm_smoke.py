@@ -23,7 +23,8 @@ with tempfile.TemporaryDirectory(prefix="flashforge-jni-smoke-") as tmp:
     subprocess.run([args.javac, "--release", "8", "-encoding", "UTF-8", "-d", tmp, *map(str, sources)], check=True)
     run = subprocess.run([args.java, "-Xms16m", "-Xmx128m", "-Xcheck:jni", "--enable-native-access=ALL-UNNAMED",
                           "-Djava.library.path=" + str(library.parent), "-cp", tmp,
-                          "io.github.mh0pe.flashforge.NativeSmoke"], check=True, text=True, capture_output=True)
+                          "io.github.mh0pe.flashforge.NativeSmoke"], check=True, text=True,
+                         encoding="utf-8", capture_output=True)
     if "WARNING in native method" in run.stderr or "WARNING in native method" in run.stdout:
         raise AssertionError("JVM JNI checking reported a native-method warning")
     records = [json.loads(line) for line in run.stdout.splitlines() if line.strip()]

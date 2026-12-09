@@ -1,0 +1,16 @@
+{
+  "name": "jni-utf8-runner-syntax",
+  "attempt": 1,
+  "command": [
+    "python",
+    "-m",
+    "py_compile",
+    "bindings/android/tests/run_jvm_smoke.py",
+    "bindings/android/tests/run_jvm_network_smoke.py"
+  ],
+  "started_at_utc": "2026-12-09T06:54:24.109816+00:00",
+  "result": "passed",
+  "log": "docs/validation/jni-utf8-runner-syntax-01.log",
+  "exit_code": 0,
+  "elapsed_seconds": 0.034
+}
