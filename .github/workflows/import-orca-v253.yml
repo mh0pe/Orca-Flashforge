@@ -1,0 +1,54 @@
+name: Import pinned Orca 2.5.3 history
+
+"on":
+  push:
+    branches:
+      - automation/import-orca-v253-20261208
+    paths:
+      - .github/workflows/import-orca-v253.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-orca-v253
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ORCA_COMMIT: 40c05129f566f3aef354ef4f9a6b3761fc678365
+      TARGET_BRANCH: integration/upstream-v2.5.3-20261208
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: .github/workflows/import-orca-v253.yml
+          sparse-checkout-cone-mode: false
+      - name: Import and verify the pinned public upstream history
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -c fetch.negotiationAlgorithm=noop fetch --no-tags https://github.com/OrcaSlicer/OrcaSlicer.git "${ORCA_COMMIT}:refs/remotes/orca/v2.5.3"
+          test "$(git rev-parse refs/remotes/orca/v2.5.3)" = "$ORCA_COMMIT"
+          git rev-list --objects "$ORCA_COMMIT" --missing=print > upstream-objects.txt
+          if grep -q '^?' upstream-objects.txt; then
+            echo 'The upstream object graph is incomplete.' >&2
+            exit 1
+          fi
+          existing=$(git ls-remote --heads origin "refs/heads/$TARGET_BRANCH" | cut -f1)
+          if [ -n "$existing" ]; then
+            test "$existing" = "$ORCA_COMMIT"
+          else
+            git push --porcelain --force-with-lease="refs/heads/$TARGET_BRANCH:" origin "${ORCA_COMMIT}:refs/heads/${TARGET_BRANCH}"
+          fi
+          test "$(git ls-remote --heads origin "refs/heads/$TARGET_BRANCH" | cut -f1)" = "$ORCA_COMMIT"
+          git show -s --format=fuller "$ORCA_COMMIT" > upstream-import-receipt.txt
+          git rev-parse "$ORCA_COMMIT^{tree}" >> upstream-import-receipt.txt
+          sha256sum upstream-objects.txt >> upstream-import-receipt.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pinned-orca-v253-import
+          path: upstream-import-receipt.txt
+          if-no-files-found: error
