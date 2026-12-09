@@ -55,6 +55,9 @@ uses the `jni` crate's checked environment handling.
 | Module | Behavior |
 | --- | --- |
 | `models` | Opaque IDs, validated units and progress, optional telemetry, unknown device states, material maps and print options |
+| `cloud` | Caller-credential request plans, token/profile/device/MQTT response contracts |
+| `connection_events` | Session synchronization, typed application events and explicitly selected subscription topics |
+| `lan` | Typed product controls, legacy/detailed file lists and opaque thumbnails |
 | `protocol` | LAN/WAN material encoders; cloud HTTP local-file/uploaded-file job bodies; scalar telemetry; connection job events and local-job acknowledgement |
 | `commands` | Connection local/cloud job envelopes; 19 normal controls; verified LAN control, existing-file print and thumbnail request bodies |
 | `telemetry` | Additional nozzle, material-station, independent-material, camera, capability, position and device fields; explicit LAN/HTTP/connection envelopes |
@@ -83,6 +86,8 @@ validation rules are SDK policy, not claims about every vendor parser.
 Plaintext LAN HTTP requires `allow_plaintext=true`. Authentication is injected
 by the host and scoped to one configured origin. Redirects, proxies and
 request replay are disabled. A bearer token can be rotated for later calls.
+Typed cloud request plans and token outcomes use that same client without
+embedding a backend hostname or vendor credentials. See [CLOUD.md](docs/CLOUD.md).
 
 `LanClient` implements the recovered `/product`, `/detail`, `/gcodeList`,
 `/gcodeThumb`, `/control`, `/printGcode`, and `/uploadGcode` routes. An upload
@@ -100,13 +105,19 @@ filesystem commit semantics.
 
 `MqttAdapter` uses caller-supplied broker credentials, verified TLS, bounded
 queues and packet sizes, and explicit subscription events. A reconnect
-restores desired subscriptions in a fresh protocol session. Publications use
-QoS 0 and are not replayed automatically. See [MQTT.md](docs/MQTT.md).
+restores desired subscriptions in a fresh protocol session. Publications default
+to QoS 0; explicit QoS 1 and QoS 2 return separately correlated broker
+acknowledgments. Publications are not replayed after reconnect. See
+[MQTT.md](docs/MQTT.md).
 
 Discovery requires a concrete local IPv4 address, explicit destinations, a
-short deadline and result limits. The last two probe bytes have no established
-meaning in the retained sender, so callers must supply them explicitly.
-Advertisements are unauthenticated candidates for later pairing.
+short deadline and result limits. An explicit profile for the inspected Creator
+5 Pro firmware selects zero tail bytes: that artifact's receiver does not
+interpret the probe payload and replies to the UDP source address. Other
+firmware retains explicit caller-supplied bytes. This is static evidence for one
+artifact, not a hardware compatibility matrix. Advertisements are
+unauthenticated candidates for later pairing. See
+[DISCOVERY_RECEIVER_EVIDENCE.md](docs/DISCOVERY_RECEIVER_EVIDENCE.md).
 
 ## Native use
 
@@ -167,17 +178,19 @@ remote reconciliation remain host responsibilities.
 
 ## Application integration and qualification
 
-This SDK and its native packages are ready for host integration. They do not
-by themselves install an Orca `PrinterAgentBase` capability, rebase the desktop
-application, or add printer-agent hosting to the Android application. Those
-host migrations still need their own implementation and acceptance checks.
-The existing desktop migration ledger and profile decisions are unchanged.
+The `extensions/orca` package installs a stable Orca `PrinterAgentBase`
+capability backed by this SDK. Its portable Python source and platform-specific
+self-contained wheels share one implementation. Installed-wheel loopback and
+opt-in real-host tests have separate qualification records. The desktop rebase
+and profile migration live in the containing integration branch. Android
+application hosting and each device/firmware combination require their own
+qualification; the SDK's AAR alone does not establish that integration.
 
 The current transport tests are loopback tests. No production backend,
 physical print delivery, camera media session, Android device execution or
 printer/firmware compatibility matrix is claimed. No camera signaling codec
-is represented as a video decoder. Unverified discovery probe bytes remain
-explicit instead of receiving a guessed default.
+is represented as a video decoder. The discovery profile is limited to its
+identified firmware artifact; other probe contracts remain explicit.
 
 ## License
 

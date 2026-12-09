@@ -589,6 +589,58 @@ fn mqtt_string<'a>(bytes: &'a [u8], cursor: &mut usize) -> &'a str {
     value
 }
 
+#[test]
+fn lan_current_job_control_preserves_empty_wire_id_and_device_rejection() {
+    let bridge = bridge();
+    let (listener, base) = listener();
+    let server = thread::spawn(move || {
+        for (action, response_code) in [("pause", 0), ("continue", 0), ("cancel", 19)] {
+            let mut stream = accept(&listener);
+            let request = read_request(&mut stream);
+            assert_eq!(request.line, "POST /control HTTP/1.1");
+            assert_eq!(
+                request.body,
+                json!({
+                    "serialNumber":"synthetic-device", "checkCode":"synthetic-code",
+                    "payload":{"cmd":"jobCtl_cmd", "args":{"jobID":"", "action":action}},
+                })
+            );
+            let body = json!({"code":response_code}).to_string();
+            write!(stream, "HTTP/1.1 200 OK\r\nContent-Length: {}\r\nContent-Type: application/json\r\nConnection: close\r\n\r\n{}", body.len(), body).unwrap();
+            stream.flush().unwrap();
+        }
+    });
+    open_http(&bridge, "lan", &base);
+    for action in ["pause", "continue", "cancel"] {
+        create_operation(&bridge, action);
+        let response = call(
+            &bridge,
+            "http.lan_current_job_control",
+            json!({
+                "client_id":"lan", "operation_id":action, "serial_number":"synthetic-device",
+                "check_code":"synthetic-code", "action":action,
+            }),
+        );
+        if action == "cancel" {
+            assert_error(&response, "http_error");
+            assert!(
+                response["error"]["message"]
+                    .as_str()
+                    .unwrap()
+                    .contains("code 19")
+            );
+        } else {
+            success(response);
+        }
+        assert_eq!(
+            success(call(&bridge, "operation.status", json!({"id":action})))["phase"],
+            "finished"
+        );
+    }
+    bridge.close().unwrap();
+    server.join().unwrap();
+}
+
 fn wait_mqtt_event(bridge: &Bridge, kind: &str) -> Value {
     let deadline = Instant::now() + TEST_TIMEOUT;
     loop {
@@ -613,6 +665,20 @@ fn wait_mqtt_event(bridge: &Bridge, kind: &str) -> Value {
 
 #[test]
 fn mqtt_json_dispatch_connects_authenticates_subscribes_publishes_receives_and_closes() {
+    mqtt_json_roundtrip(0);
+}
+
+#[test]
+fn mqtt_json_qos_one_returns_a_correlated_broker_acknowledgement() {
+    mqtt_json_roundtrip(1);
+}
+
+#[test]
+fn mqtt_json_qos_two_returns_a_correlated_broker_acknowledgement() {
+    mqtt_json_roundtrip(2);
+}
+
+fn mqtt_json_roundtrip(qos: u8) {
     let bridge = bridge();
     let (listener, _) = listener();
     let port = listener.local_addr().unwrap().port();
@@ -622,6 +688,7 @@ fn mqtt_json_dispatch_connects_authenticates_subscribes_publishes_receives_and_c
     let expected_client_id = client_id.clone();
     let expected_username = username.clone();
     let expected_password = password.clone();
+    let (acknowledged, acknowledgement_checked) = mpsc::sync_channel(1);
     let server_listener = listener.try_clone().unwrap();
     let server = thread::spawn(move || {
         let mut stream = accept(&server_listener);
@@ -651,13 +718,38 @@ fn mqtt_json_dispatch_connects_authenticates_subscribes_publishes_receives_and_c
         mqtt_write(&mut stream, 0x90, &[subscribe[0], subscribe[1], 1]);
 
         let (header, publication) = mqtt_packet(&mut stream);
-        assert_eq!(header, 0x30, "publication uses QoS 0 without retain");
+        assert_eq!(
+            header,
+            0x30 | (qos << 1),
+            "publication uses explicit QoS without retain"
+        );
         let mut cursor = 0;
         assert_eq!(mqtt_string(&publication, &mut cursor), "fixture/command");
+        let packet_id = if qos > 0 {
+            let value = [publication[cursor], publication[cursor + 1]];
+            cursor += 2;
+            assert_ne!(value, [0, 0]);
+            Some(value)
+        } else {
+            None
+        };
         assert_eq!(
             &publication[cursor..],
             br#"{"command":"fixture-observe","request":7}"#
         );
+
+        if let Some(packet_id) = packet_id {
+            if qos == 1 {
+                mqtt_write(&mut stream, 0x40, &packet_id);
+            } else {
+                mqtt_write(&mut stream, 0x50, &packet_id);
+                let (header, body) = mqtt_packet(&mut stream);
+                assert_eq!(header, 0x62);
+                assert_eq!(body, packet_id);
+                mqtt_write(&mut stream, 0x70, &packet_id);
+            }
+            acknowledgement_checked.recv_timeout(TEST_TIMEOUT).unwrap();
+        }
 
         let topic = "fixture/device/status";
         let mut message = (topic.len() as u16).to_be_bytes().to_vec();
@@ -716,6 +808,25 @@ fn mqtt_json_dispatch_connects_authenticates_subscribes_publishes_receives_and_c
     assert!(ack["data"]["packet_id"].as_u64().unwrap() > 0);
 
     create_operation(&bridge, "mqtt-publish");
+    assert_error(
+        &call(
+            &bridge,
+            "mqtt.publish",
+            json!({
+                "client_id":"mqtt-client", "operation_id":"mqtt-publish",
+                "topic":"fixture/command", "payload":{}, "qos":3,
+            }),
+        ),
+        "invalid_arguments",
+    );
+    assert_eq!(
+        success(call(
+            &bridge,
+            "operation.status",
+            json!({"id":"mqtt-publish"})
+        ))["phase"],
+        "created"
+    );
     let published = success(call(
         &bridge,
         "mqtt.publish",
@@ -724,6 +835,7 @@ fn mqtt_json_dispatch_connects_authenticates_subscribes_publishes_receives_and_c
             "operation_id": "mqtt-publish",
             "topic": "fixture/command",
             "payload": {"command": "fixture-observe", "request": 7},
+            "qos": qos,
         }),
     ));
     assert_eq!(published["locally_accepted"], true);
@@ -733,6 +845,23 @@ fn mqtt_json_dispatch_connects_authenticates_subscribes_publishes_receives_and_c
             .unwrap()
             .starts_with("mqtt:1:")
     );
+    if qos > 0 {
+        let ack = wait_mqtt_event(&bridge, "publication_acknowledged");
+        assert_eq!(ack["data"]["connection_epoch"], 1);
+        assert_eq!(
+            ack["data"]["local_message_id"],
+            published["local_message_id"]
+        );
+        assert_eq!(
+            ack["data"]["qos"],
+            if qos == 1 {
+                "at_least_once"
+            } else {
+                "exactly_once"
+            }
+        );
+        acknowledged.send(()).unwrap();
+    }
     let incoming = wait_mqtt_event(&bridge, "message");
     assert_eq!(incoming["data"]["connection_epoch"], 1);
     assert_eq!(incoming["data"]["topic"], "fixture/device/status");

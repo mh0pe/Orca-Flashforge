@@ -7,7 +7,7 @@
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
-use crate::models::{Celsius, DeviceSnapshot, Fraction};
+use crate::models::{Celsius, DeviceSnapshot, Fraction, Millimeters, Minutes};
 use crate::protocol::{CodecError, DeviceDetailDialect, MAX_DOCUMENT_BYTES, decode_device_detail};
 
 /// A reported capability code: 1 enabled, 2 disabled, 0 unspecified.
@@ -94,6 +94,39 @@ pub struct AxisPosition {
 #[serde(default)]
 pub struct DeviceTelemetry {
     pub snapshot: DeviceSnapshot,
+    /// Integer on LAN; hexadecimal string on connection events. Cloud HTTP
+    /// carries this outside `detail`, so use `decode_cloud_device_entry` there.
+    pub product_id: Option<i32>,
+    /// Reported build dimensions, kept as the original opaque string.
+    pub measure: Option<String>,
+    pub mac_address: Option<String>,
+    /// Device-reported address metadata, not an authenticated device identity.
+    pub reported_ip_address: Option<String>,
+    pub location: Option<String>,
+    pub print_file_name: Option<String>,
+    pub print_file_thumbnail_url: Option<String>,
+    pub print_layer: Option<u32>,
+    pub target_print_layer: Option<u32>,
+    pub fill_fraction: Option<Fraction>,
+    /// A signed millimeter offset, not a nonnegative length.
+    pub z_axis_compensation_mm: Option<f64>,
+    pub right_filament_type: Option<String>,
+    pub left_filament_type: Option<String>,
+    pub estimated_right_length: Option<Millimeters>,
+    pub estimated_left_length: Option<Millimeters>,
+    /// LAN's reported scalar. The desktop displays it as grams; the public
+    /// header has a conflicting `mm` comment. No conversion is performed.
+    pub estimated_right_weight: Option<f64>,
+    /// LAN's reported scalar. The retained sources do not establish its unit
+    /// consistently, so the SDK preserves the value without unit conversion.
+    pub estimated_left_weight: Option<f64>,
+    /// Cloud/connection `modelWeight`, displayed as grams by the desktop.
+    /// Kept separate from right/left estimates instead of assigning a nozzle.
+    pub model_weight: Option<f64>,
+    pub auto_shutdown_status: Option<String>,
+    pub auto_shutdown_after: Option<Minutes>,
+    /// Reported finite scalar. No TVOC unit or alarm threshold is inferred.
+    pub tvoc: Option<f64>,
     pub capabilities: DeviceCapabilities,
     pub nozzles: NozzleTelemetry,
     pub material_station: Option<MaterialStationTelemetry>,
@@ -165,6 +198,23 @@ pub fn decode_lan_detail_response(input: &[u8]) -> Result<DeviceTelemetry, Codec
     decode_extended_device_detail(DeviceDetailDialect::LanHttp, &serde_json::to_vec(detail)?)
 }
 
+/// Decodes one cloud device entry: `{ "pid": "hex", "detail": {...} }`.
+/// This is the observed input to the cloud device-detail parser, not an HTTP
+/// success envelope. The caller must validate the enclosing response first.
+pub fn decode_cloud_device_entry(input: &[u8]) -> Result<DeviceTelemetry, CodecError> {
+    let document = parse_document(input)?;
+    let root = as_object(&document, "$")?;
+    let product_id = hex_product_id(required(root, "pid", "$")?, "$.pid")?;
+    let detail = required(root, "detail", "$")?;
+    as_object(detail, "$.detail")?;
+    let mut telemetry = decode_extended_device_detail(
+        DeviceDetailDialect::CloudHttp,
+        &serde_json::to_vec(detail)?,
+    )?;
+    telemetry.product_id = Some(product_id);
+    Ok(telemetry)
+}
+
 fn decode_extensions(
     dialect: DeviceDetailDialect,
     object: &Map<String, Value>,
@@ -180,6 +230,63 @@ fn decode_extensions(
     check_count(count, targets.as_deref(), "$.nozzleTargetTemps")?;
     Ok(DeviceTelemetry {
         snapshot,
+        product_id: match dialect {
+            DeviceDetailDialect::LanHttp => optional_i32(object, "pid", "$")?,
+            DeviceDetailDialect::Connection => optional(object, "pid")
+                .map(|value| hex_product_id(value, "$.pid"))
+                .transpose()?,
+            DeviceDetailDialect::CloudHttp => None,
+        },
+        measure: optional_string(object, "measure", "$")?,
+        mac_address: optional_string(object, key("macAddr", "mac"), "$")?,
+        reported_ip_address: optional_string(object, key("ipAddr", "ipAddress"), "$")?,
+        location: optional_string(object, "location", "$")?,
+        print_file_name: optional_string(object, key("printFileName", "fileName"), "$")?,
+        print_file_thumbnail_url: optional_string(
+            object,
+            key("printFileThumbUrl", "thumbnailPath"),
+            "$",
+        )?,
+        print_layer: optional_count(object, "printLayer", "$")?,
+        target_print_layer: optional_count(object, key("targetPrintLayer", "targetLayer"), "$")?,
+        fill_fraction: optional_percent(object, key("fillAmount", "fillingAmount"))?,
+        z_axis_compensation_mm: optional_finite(object, "zAxisCompensation")?,
+        right_filament_type: optional_string(object, "rightFilamentType", "$")?,
+        left_filament_type: optional_string(
+            object,
+            if dialect == DeviceDetailDialect::CloudHttp {
+                "LeftFilamentType"
+            } else {
+                "leftFilamentType"
+            },
+            "$",
+        )?,
+        estimated_right_length: optional_millimeters(
+            object,
+            key("estimatedRightLen", "estimateLengthRight"),
+        )?,
+        estimated_left_length: optional_millimeters(
+            object,
+            key("estimatedLeftLen", "estimateLengthLeft"),
+        )?,
+        estimated_right_weight: if lan {
+            optional_nonnegative(object, "estimatedRightWeight")?
+        } else {
+            None
+        },
+        estimated_left_weight: if lan {
+            optional_nonnegative(object, "estimatedLeftWeight")?
+        } else {
+            None
+        },
+        model_weight: if lan {
+            None
+        } else {
+            optional_nonnegative(object, "modelWeight")?
+        },
+        auto_shutdown_status: optional_string(object, key("autoShutdown", "delayClose"), "$")?,
+        auto_shutdown_after: optional_minutes(object, key("autoShutdownTime", "delayTime"))?,
+        tvoc: optional_finite(object, "tvoc")?,
         capabilities: DeviceCapabilities {
             lidar: capability(object, "lidar")?,
             camera: capability(object, "camera")?,
@@ -350,6 +457,59 @@ fn optional_nonnegative(object: &Map<String, Value>, key: &str) -> Result<Option
             Ok(number)
         })
         .transpose()
+}
+
+fn optional_finite(object: &Map<String, Value>, key: &str) -> Result<Option<f64>, CodecError> {
+    optional(object, key)
+        .map(|value| finite_number(value, &format!("$.{key}")))
+        .transpose()
+}
+
+fn optional_millimeters(
+    object: &Map<String, Value>,
+    key: &str,
+) -> Result<Option<Millimeters>, CodecError> {
+    optional_finite(object, key)?
+        .map(|number| {
+            Millimeters::new(number).map_err(|source| CodecError::Validation {
+                field: format!("$.{key}"),
+                source,
+            })
+        })
+        .transpose()
+}
+
+fn optional_minutes(object: &Map<String, Value>, key: &str) -> Result<Option<Minutes>, CodecError> {
+    optional_finite(object, key)?
+        .map(|number| {
+            Minutes::new(number).map_err(|source| CodecError::Validation {
+                field: format!("$.{key}"),
+                source,
+            })
+        })
+        .transpose()
+}
+
+fn hex_product_id(value: &Value, path: &str) -> Result<i32, CodecError> {
+    let text = value
+        .as_str()
+        .ok_or_else(|| invalid(path, "a hexadecimal product ID string"))?;
+    let digits = text
+        .strip_prefix("0x")
+        .or_else(|| text.strip_prefix("0X"))
+        .unwrap_or(text);
+    if digits.is_empty() || !digits.bytes().all(|byte| byte.is_ascii_hexdigit()) {
+        return Err(invalid(
+            path,
+            "a complete nonnegative hexadecimal product ID",
+        ));
+    }
+    i32::from_str_radix(digits, 16).map_err(|_| {
+        invalid(
+            path,
+            "a hexadecimal product ID fitting a signed 32-bit integer",
+        )
+    })
 }
 
 fn optional_percent(

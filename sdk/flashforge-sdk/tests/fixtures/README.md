@@ -39,3 +39,18 @@ port 8898, and signatures at the offsets documented in
 `docs/PROTOCOL_EVIDENCE.md`. The legacy fixture is 276 bytes. The extended
 fixture is 280 bytes and reports binding type 1. Unassigned bytes are zero
 only as a fixture construction choice; no firmware requirement is claimed.
+
+## Desktop response follow-up
+
+`lan_product.json` and `lan_gcode_list_detail.json` exercise the distinct product
+capability convention, list precedence, fractional seconds/grams, future codes,
+explicit zero, and `filamentWeight` spelling. `desktop_lan_telemetry.json` and
+`desktop_cloud_device_entry.json` separate outer cloud product identity,
+left-filament capitalization, signed offsets, minutes, millimeter lengths and
+model weight from per-nozzle scalars. See `docs/LAN_RESPONSE_EVIDENCE.md`.
+
+`cloud_device_list.json` and `cloud_mqtt_config.json` are synthetic response
+shapes, not account records. The broker host uses `.invalid`; every
+credential-like value explicitly starts with `SYNTHETIC`. No real username,
+password, application secret, token or live topic assignment appears here.
+Their sources are indexed in `docs/CLOUD_AND_CONNECTION_EVIDENCE.md`.

@@ -127,6 +127,136 @@ fn runtime() -> tokio::runtime::Runtime {
 }
 
 #[test]
+fn cloud_oauth_queries_preserve_empty_body_and_typed_http_rejection() {
+    use flashforge_sdk::cloud::{PasswordTokenRequest, RefreshTokenRequest, TokenOutcome};
+    let (listener, base) = listener();
+    let server = thread::spawn(move || {
+        let mut stream = accept(&listener);
+        let request = read_request(&mut stream);
+        assert_eq!(
+            request.line,
+            "POST /oauth/token?grant_type=password&scope=*&password_type=password&client_id=fixture%20app&username=name%2Btag%40example.invalid&password=fixture%26password HTTP/1.1"
+        );
+        assert_eq!(request.headers["accept-language"], "en");
+        assert!(request.body.is_empty());
+        respond(&mut stream, 200, br#"{"access_token":"fixture-access","refresh_token":"fixture-refresh","expires_in":60}"#);
+        let mut stream = accept(&listener);
+        let request = read_request(&mut stream);
+        assert_eq!(
+            request.line,
+            "POST /oauth/token?grant_type=refresh_token&client_id=fixture%20app&refresh_token=fixture%2Brefresh HTTP/1.1"
+        );
+        assert!(request.body.is_empty());
+        respond(
+            &mut stream,
+            401,
+            br#"{"error":"invalid_grant","error_description":"fixture rejection"}"#,
+        );
+        let mut stream = accept(&listener);
+        read_request(&mut stream);
+        respond(
+            &mut stream,
+            400,
+            br#"{"access_token":"untrusted","refresh_token":"untrusted","expires_in":60}"#,
+        );
+    });
+    let client = client(&base);
+    let cancel = CancellationToken::new();
+    let password = PasswordTokenRequest {
+        oauth_client_id: "fixture app".into(),
+        user_name: "name+tag@example.invalid".into(),
+        password: "fixture&password".into(),
+        language: "en".into(),
+        user_agent: "SDK fixture".into(),
+    };
+    let refresh = RefreshTokenRequest {
+        oauth_client_id: "fixture app".into(),
+        refresh_token: "fixture+refresh".into(),
+        language: "en".into(),
+        user_agent: "SDK fixture".into(),
+    };
+    let runtime = runtime();
+    let granted = runtime
+        .block_on(client.cloud_password_token(&password, &cancel))
+        .unwrap();
+    assert_eq!(granted.status, 200);
+    assert!(matches!(granted.outcome, TokenOutcome::Granted(_)));
+    let rejected = runtime
+        .block_on(client.cloud_refresh_token(&refresh, &cancel))
+        .unwrap();
+    assert_eq!(rejected.status, 401);
+    let TokenOutcome::Rejected(failure) = rejected.outcome else {
+        panic!("rejection expected");
+    };
+    assert_eq!(failure.error, "invalid_grant");
+    assert!(matches!(
+        runtime.block_on(client.cloud_refresh_token(&refresh, &cancel)),
+        Err(HttpError::Status { status: 400 })
+    ));
+    server.join().unwrap();
+}
+
+#[test]
+fn cloud_request_headers_do_not_modify_later_requests_or_escape_the_origin() {
+    use flashforge_sdk::cloud::{
+        CloudMethod, CloudRequest, CreatorProfileRequest, build_creator_profile_request,
+    };
+    let (listener, base) = listener();
+    let server = thread::spawn(move || {
+        let mut stream = accept(&listener);
+        let request = read_request(&mut stream);
+        assert_eq!(request.line, "GET /api/v3/creator/self/profile HTTP/1.1");
+        assert_eq!(request.headers["authorization"], "Bearer fixture-token");
+        respond(&mut stream, 200, br#"{"uid":"fixture-user"}"#);
+        let mut stream = accept(&listener);
+        let request = read_request(&mut stream);
+        assert_eq!(request.line, "GET /after HTTP/1.1");
+        assert!(!request.headers.contains_key("authorization"));
+        respond(&mut stream, 200, b"{}");
+    });
+    let client = client(&base);
+    let cancel = CancellationToken::new();
+    let runtime = runtime();
+    let plan = build_creator_profile_request(&CreatorProfileRequest {
+        access_token: "fixture-token".into(),
+        user_agent: "SDK fixture".into(),
+    })
+    .unwrap();
+    runtime
+        .block_on(client.execute_cloud_request(&plan, &cancel))
+        .unwrap();
+    runtime
+        .block_on(client.get_json("/after", &cancel))
+        .unwrap();
+    for path in [
+        "https://example.invalid/query",
+        "//example.invalid/query",
+        "/query?x=1#fragment",
+        "/query?bad\r\nheader",
+    ] {
+        let plan = CloudRequest {
+            method: CloudMethod::Get,
+            relative_path: path.into(),
+            headers: BTreeMap::new(),
+            body_json: None,
+        };
+        assert!(matches!(
+            runtime.block_on(client.execute_cloud_request(&plan, &cancel)),
+            Err(HttpError::Configuration(_))
+        ));
+    }
+    let mut forbidden = plan.clone();
+    forbidden
+        .headers
+        .insert("host".into(), "example.invalid".into());
+    assert!(matches!(
+        runtime.block_on(client.execute_cloud_request(&forbidden, &cancel)),
+        Err(HttpError::Header(_))
+    ));
+    server.join().unwrap();
+}
+
+#[test]
 fn headers_are_scoped_rotatable_and_redacted() {
     let (listener, base) = listener();
     let server = thread::spawn(move || {

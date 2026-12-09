@@ -38,16 +38,23 @@ const OPERATIONS: &[&str] = &[
     "http.set_bearer",
     "http.get_json",
     "http.post_json",
+    "http.cloud_execute",
+    "http.cloud_password_token",
+    "http.cloud_refresh_token",
     "http.upload_multipart",
     "http.upload_cloud_pair",
     "http.download_file",
     "http.lan_product",
+    "http.lan_product_typed",
     "http.lan_detail",
     "http.lan_gcode_list",
+    "http.lan_gcode_list_typed",
     "http.lan_upload_gcode",
     "http.lan_control",
+    "http.lan_current_job_control",
     "http.lan_print_gcode",
     "http.lan_gcode_thumbnail",
+    "http.lan_gcode_thumbnail_typed",
     "discovery.discover",
     "mqtt.open",
     "mqtt.close",
@@ -306,6 +313,43 @@ impl NetworkHandler {
                     .map_err(http_error)?;
                 response_value(result)
             }
+            "http.cloud_execute" => {
+                let args: CloudOperation<flashforge_sdk::cloud::CloudRequest> = decode_args(args)?;
+                let (client, running) = self.http_operation(&args.client_id, &args.operation_id)?;
+                response_value(
+                    self.runtime()
+                        .block_on(
+                            client.execute_cloud_request(&args.request, &running.0.cancellation),
+                        )
+                        .map_err(http_error)?,
+                )
+            }
+            "http.cloud_password_token" => {
+                let args: CloudOperation<flashforge_sdk::cloud::PasswordTokenRequest> =
+                    decode_args(args)?;
+                let (client, running) = self.http_operation(&args.client_id, &args.operation_id)?;
+                serde_json::to_value(
+                    self.runtime()
+                        .block_on(
+                            client.cloud_password_token(&args.request, &running.0.cancellation),
+                        )
+                        .map_err(http_error)?,
+                )
+                .map_err(serialization)
+            }
+            "http.cloud_refresh_token" => {
+                let args: CloudOperation<flashforge_sdk::cloud::RefreshTokenRequest> =
+                    decode_args(args)?;
+                let (client, running) = self.http_operation(&args.client_id, &args.operation_id)?;
+                serde_json::to_value(
+                    self.runtime()
+                        .block_on(
+                            client.cloud_refresh_token(&args.request, &running.0.cancellation),
+                        )
+                        .map_err(http_error)?,
+                )
+                .map_err(serialization)
+            }
             "http.upload_multipart" => {
                 let args: MultipartUpload = decode_args(args)?;
                 let file = args.file.build()?;
@@ -389,8 +433,10 @@ impl NetworkHandler {
                 Ok(json!({"bytes":receipt.bytes}))
             }
             "http.lan_product"
+            | "http.lan_product_typed"
             | "http.lan_detail"
             | "http.lan_gcode_list"
+            | "http.lan_gcode_list_typed"
             | "http.lan_upload_gcode" => {
                 let args: LanRequest = decode_args(args)?;
                 if operation == "http.lan_upload_gcode" && args.upload.is_none() {
@@ -404,6 +450,18 @@ impl NetworkHandler {
                     .map_err(http_error)?;
                 self.runtime().block_on(async {
                     match operation {
+                        "http.lan_product_typed" => serde_json::to_value(
+                            lan.product_typed(&running.0.cancellation)
+                                .await
+                                .map_err(http_error)?,
+                        )
+                        .map_err(serialization),
+                        "http.lan_gcode_list_typed" => serde_json::to_value(
+                            lan.gcode_list_typed(&running.0.cancellation)
+                                .await
+                                .map_err(http_error)?,
+                        )
+                        .map_err(serialization),
                         "http.lan_detail" => serde_json::to_value(
                             lan.detail(&running.0.cancellation)
                                 .await
@@ -528,6 +586,17 @@ impl NetworkHandler {
                         .map_err(http_error)?,
                 )
             }
+            "http.lan_current_job_control" => {
+                let args: LanCurrentJob = decode_args(args)?;
+                let (client, running) = self.http_operation(&args.client_id, &args.operation_id)?;
+                let lan = LanClient::new(client, args.serial_number, args.check_code)
+                    .map_err(http_error)?;
+                response_value(
+                    self.runtime()
+                        .block_on(lan.current_job_control(args.action, &running.0.cancellation))
+                        .map_err(http_error)?,
+                )
+            }
             "http.lan_print_gcode" => {
                 let args: LanPrint = decode_args(args)?;
                 let (client, running) = self.http_operation(&args.client_id, &args.operation_id)?;
@@ -539,11 +608,21 @@ impl NetworkHandler {
                         .map_err(http_error)?,
                 )
             }
-            "http.lan_gcode_thumbnail" => {
+            "http.lan_gcode_thumbnail" | "http.lan_gcode_thumbnail_typed" => {
                 let args: LanThumbnail = decode_args(args)?;
                 let (client, running) = self.http_operation(&args.client_id, &args.operation_id)?;
                 let lan = LanClient::new(client, args.serial_number, args.check_code)
                     .map_err(http_error)?;
+                if operation == "http.lan_gcode_thumbnail_typed" {
+                    let thumbnail = self
+                        .runtime()
+                        .block_on(
+                            lan.gcode_thumbnail_typed(&args.file_name, &running.0.cancellation),
+                        )
+                        .map_err(http_error)?;
+                    return Ok(json!({"image_data_base64": thumbnail.image_data_base64(),
+                        "byte_length": thumbnail.image_bytes.len()}));
+                }
                 response_value(
                     self.runtime()
                         .block_on(lan.gcode_thumbnail(&args.file_name, &running.0.cancellation))
@@ -630,13 +709,19 @@ impl NetworkHandler {
             }
             "mqtt.publish" => {
                 let args: Publish = decode_args(args)?;
+                let qos = match args.qos {
+                    0 => MqttQos::AtMostOnce,
+                    1 => MqttQos::AtLeastOnce,
+                    2 => MqttQos::ExactlyOnce,
+                    _ => return Err(invalid("publication qos must be 0, 1 or 2")),
+                };
                 let topic =
                     Topic::new(args.topic).map_err(|_| invalid("invalid publication topic"))?;
                 let payload = serde_json::to_vec(&args.payload).map_err(serialization)?;
                 let (client, running) = self.mqtt_operation(&args.client_id, &args.operation_id)?;
                 let receipt = client
                     .adapter
-                    .publish_message(&topic, &payload, &running.0.cancellation)
+                    .publish_message_with_qos(&topic, &payload, qos, &running.0.cancellation)
                     .map_err(transport_error)?;
                 Ok(json!({"locally_accepted":true,"local_message_id":receipt.local_message_id}))
             }
@@ -926,12 +1011,28 @@ struct LanRequest {
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
+struct CloudOperation<T> {
+    client_id: String,
+    operation_id: String,
+    request: T,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
 struct LanControl {
     client_id: String,
     operation_id: String,
     serial_number: String,
     check_code: String,
     command: flashforge_sdk::commands::DeviceCommand,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct LanCurrentJob {
+    client_id: String,
+    operation_id: String,
+    serial_number: String,
+    check_code: String,
+    action: flashforge_sdk::commands::JobAction,
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -1032,6 +1133,8 @@ struct Publish {
     operation_id: String,
     topic: String,
     payload: Value,
+    #[serde(default)]
+    qos: u8,
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]

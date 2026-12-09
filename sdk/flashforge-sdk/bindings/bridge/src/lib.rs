@@ -9,7 +9,7 @@ use flashforge_sdk::lifecycle::{
 };
 use flashforge_sdk::models::{DeviceId, JobId, MaterialMapping, PrintOptions};
 use flashforge_sdk::protocol::{self, CloudFileJob, CloudFileMetadata, CloudLocalFileJob};
-use flashforge_sdk::{commands, discovery, telemetry};
+use flashforge_sdk::{cloud, commands, connection_events, discovery, lan, telemetry};
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use serde_json::{Value, json};
 use std::collections::HashMap;
@@ -41,11 +41,33 @@ const BASE_OPERATIONS: &[&str] = &[
     "codec.encode_connection_cloud_file_job",
     "codec.decode_extended_device_detail",
     "codec.decode_extended_connection_status_event",
+    "codec.decode_cloud_device_entry",
+    "codec.build_cloud_password_token_request",
+    "codec.build_cloud_refresh_token_request",
+    "codec.build_cloud_creator_profile_request",
+    "codec.build_cloud_device_list_request",
+    "codec.build_cloud_mqtt_config_request",
+    "codec.build_cloud_device_product_detail_request",
+    "codec.build_cloud_device_gcode_list_request",
+    "codec.decode_cloud_token_response",
+    "codec.decode_cloud_creator_profile_response",
+    "codec.decode_cloud_device_list_response",
+    "codec.decode_cloud_mqtt_config_response",
+    "codec.decode_cloud_device_product_detail_response",
+    "codec.encode_sync_login",
+    "codec.build_sync_login_publication",
+    "codec.connection_subscription_topics",
+    "codec.decode_connection_event",
+    "codec.decode_lan_product",
+    "codec.decode_lan_gcode_list",
+    "codec.decode_lan_thumbnail",
     "codec.encode_connection_command",
     "codec.encode_lan_control",
+    "codec.encode_lan_current_job_control",
     "codec.encode_lan_print_job",
     "codec.encode_lan_thumbnail_request",
     "codec.encode_discovery_probe",
+    "codec.discovery_probe_profile",
     "codec.decode_discovery_response",
     "session.state",
     "session.connected",
@@ -312,6 +334,132 @@ impl Bridge {
                     )
                 }
             }
+            "codec.build_cloud_password_token_request" => value(
+                cloud::build_password_token_request(&decode_args(args)?).map_err(codec_error)?,
+            ),
+            "codec.build_cloud_refresh_token_request" => {
+                value(cloud::build_refresh_token_request(&decode_args(args)?).map_err(codec_error)?)
+            }
+            "codec.build_cloud_creator_profile_request" => value(
+                cloud::build_creator_profile_request(&decode_args(args)?).map_err(codec_error)?,
+            ),
+            "codec.build_cloud_device_list_request" => {
+                let args: CloudDeviceListArgs = decode_args(args)?;
+                value(
+                    cloud::build_device_list_request(&args.session, &args.query)
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.build_cloud_mqtt_config_request" => {
+                value(cloud::build_mqtt_config_request(&decode_args(args)?).map_err(codec_error)?)
+            }
+            "codec.build_cloud_device_product_detail_request"
+            | "codec.build_cloud_device_gcode_list_request" => {
+                let args: CloudDeviceArgs = decode_args(args)?;
+                value(
+                    if operation == "codec.build_cloud_device_product_detail_request" {
+                        cloud::build_device_product_detail_request(&args.session, &args.device_id)
+                    } else {
+                        cloud::build_device_gcode_list_request(&args.session, &args.device_id)
+                    }
+                    .map_err(codec_error)?,
+                )
+            }
+            "codec.decode_cloud_token_response" => {
+                let args: PayloadArgs = decode_args(args)?;
+                value(
+                    cloud::decode_token_response(&payload_bytes(&args.payload)?)
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.decode_cloud_creator_profile_response" => {
+                let args: PayloadArgs = decode_args(args)?;
+                value(
+                    cloud::decode_creator_profile_response(&payload_bytes(&args.payload)?)
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.decode_cloud_device_list_response" => {
+                let args: PayloadArgs = decode_args(args)?;
+                value(
+                    cloud::decode_device_list_response(&payload_bytes(&args.payload)?)
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.decode_cloud_mqtt_config_response" => {
+                let args: PayloadArgs = decode_args(args)?;
+                value(
+                    cloud::decode_mqtt_config_response(&payload_bytes(&args.payload)?)
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.decode_cloud_device_product_detail_response" => {
+                let args: PayloadArgs = decode_args(args)?;
+                value(
+                    cloud::decode_device_product_detail_response(&payload_bytes(&args.payload)?)
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.encode_sync_login" => {
+                let args: SyncLoginArgs = decode_args(args)?;
+                encoded_json(
+                    connection_events::encode_sync_login(&args.client_id).map_err(codec_error)?,
+                )
+            }
+            "codec.build_sync_login_publication" => {
+                let args: SyncLoginPublicationArgs = decode_args(args)?;
+                let plan = connection_events::build_sync_login_publication(
+                    &args.client_id,
+                    &args.user_topic,
+                )
+                .map_err(codec_error)?;
+                Ok(json!({"topic":plan.topic,"qos":plan.qos,"payload":encoded_json(plan.payload)?}))
+            }
+            "codec.connection_subscription_topics" => {
+                let args: SubscriptionTopicsArgs = decode_args(args)?;
+                value(
+                    connection_events::SubscriptionTopics::from_config(
+                        &args.config,
+                        &args.selected_devices,
+                    )
+                    .map_err(codec_error)?,
+                )
+            }
+            "codec.decode_connection_event" => {
+                let args: PayloadArgs = decode_args(args)?;
+                value(
+                    connection_events::decode_connection_event(&payload_bytes(&args.payload)?)
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.decode_cloud_device_entry" => {
+                let args: PayloadArgs = decode_args(args)?;
+                value(
+                    telemetry::decode_cloud_device_entry(&payload_bytes(&args.payload)?)
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.decode_lan_product" => {
+                let args: PayloadArgs = decode_args(args)?;
+                value(
+                    lan::decode_product_response(&payload_bytes(&args.payload)?)
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.decode_lan_gcode_list" => {
+                let args: PayloadArgs = decode_args(args)?;
+                value(
+                    lan::decode_gcode_list_response(&payload_bytes(&args.payload)?)
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.decode_lan_thumbnail" => {
+                let args: PayloadArgs = decode_args(args)?;
+                let thumbnail = lan::decode_thumbnail_response(&payload_bytes(&args.payload)?)
+                    .map_err(codec_error)?;
+                Ok(json!({"image_data_base64": thumbnail.image_data_base64(),
+                    "byte_length": thumbnail.image_bytes.len()}))
+            }
             "codec.decode_extended_connection_status_event" => {
                 let args: PayloadArgs = decode_args(args)?;
                 value(
@@ -408,6 +556,17 @@ impl Bridge {
                     .map_err(codec_error)?,
                 )
             }
+            "codec.encode_lan_current_job_control" => {
+                let args: LanCurrentJobArgs = decode_args(args)?;
+                encoded_json(
+                    commands::encode_lan_current_job_control(
+                        &args.serial_number,
+                        &args.check_code,
+                        args.action,
+                    )
+                    .map_err(codec_error)?,
+                )
+            }
             "codec.encode_lan_print_job" => {
                 let args: LanPrintArgs = decode_args(args)?;
                 encoded_json(
@@ -433,6 +592,14 @@ impl Bridge {
             "codec.encode_discovery_probe" => {
                 let args: DiscoveryProbeArgs = decode_args(args)?;
                 value(discovery::encode_probe(args.reply_to, args.trailing_bytes).to_vec())
+            }
+            "codec.discovery_probe_profile" => {
+                let args: DiscoveryProfileArgs = decode_args(args)?;
+                Ok(json!({
+                    "probe": discovery::encode_probe_for_profile(args.reply_to, args.profile).to_vec(),
+                    "trailing_bytes": args.profile.trailing_bytes(),
+                    "firmware_sha256": args.profile.firmware_sha256(),
+                }))
             }
             "codec.decode_discovery_response" => {
                 let args: DiscoveryResponseArgs = decode_args(args)?;
@@ -661,6 +828,35 @@ struct PayloadArgs {
     payload: Value,
 }
 #[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct CloudDeviceListArgs {
+    session: cloud::CloudSession,
+    query: cloud::DeviceListQuery,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct CloudDeviceArgs {
+    session: cloud::CloudSession,
+    device_id: DeviceId,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct SyncLoginArgs {
+    client_id: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct SyncLoginPublicationArgs {
+    client_id: String,
+    user_topic: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct SubscriptionTopicsArgs {
+    config: cloud::MqttConfig,
+    selected_devices: Vec<cloud::CloudDevice>,
+}
+#[derive(Deserialize)]
 #[serde(rename_all = "snake_case")]
 enum DetailDialect {
     LanHttp,
@@ -705,6 +901,13 @@ struct LanControlArgs {
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
+struct LanCurrentJobArgs {
+    serial_number: String,
+    check_code: String,
+    action: commands::JobAction,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
 struct LanPrintArgs {
     serial_number: String,
     check_code: String,
@@ -722,6 +925,12 @@ struct LanThumbnailArgs {
 struct DiscoveryProbeArgs {
     reply_to: SocketAddrV4,
     trailing_bytes: [u8; 2],
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct DiscoveryProfileArgs {
+    reply_to: SocketAddrV4,
+    profile: discovery::ProbeProfile,
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -952,6 +1161,56 @@ mod tests {
             json!({"serial_number":"fixture","check_code":"fixture","command":{"kind":"update_detail"}}),
         );
         assert_eq!(rejected["error"]["code"], "codec_error");
+    }
+    #[test]
+    fn typed_lan_and_profile_codecs_preserve_unavailable_metadata() {
+        let b = Bridge::offline();
+        let files = call(
+            &b,
+            "codec.decode_lan_gcode_list",
+            json!({
+                "payload": {"code":0, "gcodeList":["fixture.gcode"]}
+            }),
+        );
+        assert_eq!(files["ok"], true);
+        assert_eq!(files["result"]["format"], "legacy");
+        assert!(files["result"]["files"][0]["printing_time"].is_null());
+        let thumbnail = call(
+            &b,
+            "codec.decode_lan_thumbnail",
+            json!({
+                "payload":{"code":0,"imageData":"AAH/"}
+            }),
+        );
+        assert_eq!(
+            thumbnail["result"],
+            json!({"image_data_base64":"AAH/","byte_length":3})
+        );
+        let probe = call(
+            &b,
+            "codec.discovery_probe_profile",
+            json!({
+                "reply_to":"127.0.0.1:12345","profile":"creator5_pro_firmware_43fd21"
+            }),
+        );
+        assert_eq!(
+            probe["result"]["probe"],
+            json!([127, 0, 0, 1, 48, 57, 0, 0])
+        );
+        assert_eq!(
+            probe["result"]["firmware_sha256"].as_str().unwrap().len(),
+            64
+        );
+        let current = call(
+            &b,
+            "codec.encode_lan_current_job_control",
+            json!({
+                "serial_number":"fixture","check_code":"synthetic","action":"pause"
+            }),
+        );
+        assert_eq!(current["ok"], true);
+        assert_eq!(current["result"]["payload"]["args"]["jobID"], "");
+        assert_eq!(current["result"]["payload"]["args"]["action"], "pause");
     }
     struct Echo;
     impl OperationHandler for Echo {

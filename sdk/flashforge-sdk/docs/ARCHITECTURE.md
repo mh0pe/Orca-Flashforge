@@ -59,8 +59,10 @@ filesystem operations cannot be forcibly interrupted; this local commit is
 outside the network/transfer cancellation deadline. Download commit is not a
 printer acknowledgement.
 
-MQTT publication is QoS 0, non-retained and admitted only for the current
-connection epoch. A reconnect starts a fresh protocol queue and restores the
+MQTT publication defaults to QoS 0, is non-retained and is admitted only for the
+current connection epoch. Explicit QoS 1 and QoS 2 preserve a bounded mapping
+from packet IDs to local receipts; broker PUBACK/PUBCOMP produce separate
+correlated events. A reconnect starts a fresh protocol queue and restores the
 bounded desired subscription set. Queued publications are not replayed. Event
 overflow terminates the worker explicitly instead of silently dropping state.
 

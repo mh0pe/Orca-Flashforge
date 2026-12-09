@@ -1,0 +1,37 @@
+{
+  "code": 0,
+  "gcodeList": ["unused-legacy.gcode"],
+  "gcodeListDetail": [
+    {
+      "gcodeFileName": "synthetic-two-tools.gcode",
+      "printingTime": 3600.5,
+      "totalFilamentWeight": 12.75,
+      "useMatlStation": true,
+      "gcodeToolCnt": 2,
+      "gcodeToolDatas": [
+        {
+          "toolId": 0,
+          "slotId": -1,
+          "materialName": "SYNTHETIC-PLA",
+          "materialColor": "#123456",
+          "filamentWeight": 0.5
+        },
+        {
+          "toolId": 1,
+          "slotId": 3,
+          "materialName": "SYNTHETIC-PETG",
+          "materialColor": "opaque-color-value",
+          "filamentWeight": 12.25
+        }
+      ]
+    },
+    {
+      "gcodeFileName": "synthetic-zero.gcode",
+      "printingTime": 0,
+      "totalFilamentWeight": 0,
+      "useMatlStation": false,
+      "gcodeToolCnt": 0,
+      "gcodeToolDatas": []
+    }
+  ]
+}

@@ -10,8 +10,11 @@
 
 #![forbid(unsafe_code)]
 
+pub mod cloud;
 pub mod commands;
+pub mod connection_events;
 pub mod discovery;
+pub mod lan;
 pub mod lifecycle;
 pub mod models;
 pub mod protocol;

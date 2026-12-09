@@ -131,7 +131,7 @@ all queues, timeouts, filters, packet sizes and unique initial subscriptions.
 | `mqtt.status` | `id` | Connectivity, connection epoch, terminal stop reason |
 | `mqtt.events` | `client_id`, optional `max_events` (1..64) | Nonblocking event batch and current status |
 | `mqtt.wait_connected` | `client_id`, `operation_id`, `timeout_ms` | CONNACK connection epoch |
-| `mqtt.publish` | `client_id`, `operation_id`, `topic`, JSON `payload` | Local queue acceptance only |
+| `mqtt.publish` | `client_id`, `operation_id`, `topic`, JSON `payload`, optional `qos` (0, 1 or 2; default 0) | Local queue acceptance only |
 | `mqtt.subscribe` | `client_id`, `operation_id`, `subscription` | Local queue acceptance only |
 | `mqtt.unsubscribe` | `client_id`, `operation_id`, `filter` | Local queue acceptance only |
 
@@ -143,7 +143,10 @@ that did not fit for the next poll.
 
 CONNACK does not imply subscription acknowledgement. Subscription and
 unsubscription acknowledgements are explicit events. QoS 0 publication returns
-local acceptance, not broker acknowledgement. Reconnect restores desired
+local acceptance, not broker acknowledgement. Explicit QoS 1 and 2 add a later
+`publication_acknowledged` event containing `connection_epoch`, `packet_id`,
+`local_message_id` and `qos`. QoS 2 emits it after PUBCOMP. This event does not
+establish application delivery or print execution. Reconnect restores desired
 subscriptions but never replays old publications. Stop reasons and event
 queue overflow are visible, not silently discarded.
 
@@ -162,9 +165,13 @@ queue overflow are visible, not silently discarded.
 }
 ```
 
-These are illustrative test values, not a verified production probe tail. The
-caller must choose the actual interface, destinations and both explicit tail
-bytes. The recovered targets are available as Rust constants. The client does
+These are illustrative loopback values. The caller must choose the actual
+interface and destinations. `codec.discovery_probe_profile` accepts
+`{reply_to, profile:"creator5_pro_firmware_43fd21"}` and returns the eight probe
+bytes, selected tail bytes and exact firmware SHA-256. That profile is supported
+by static evidence that this firmware's receiver ignores the probe payload.
+Generic `codec.encode_discovery_probe` retains explicit tail bytes for other
+contracts. The recovered targets are available as Rust constants. The client does
 not enumerate interfaces or invent a network sweep. The result contains
 unauthenticated advertisements plus rejection/duplicate/limit counters.
 

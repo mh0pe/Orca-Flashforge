@@ -5,6 +5,7 @@
 //! is not a LAN upload request. See `docs/PROTOCOL_EVIDENCE.md` for provenance,
 //! the supported subset, and the SDK's deliberate validation policies.
 
+use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 use thiserror::Error;
 
@@ -106,15 +107,29 @@ pub struct LocalJobAcknowledgement {
 }
 
 /// A connection job event. Unknown status strings remain available to callers.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct JobEvent {
     pub job_id: JobId,
     pub device_id: DeviceId,
     pub status: String,
     /// Integer percentage as transmitted, independent of device progress ratio.
+    #[serde(default, deserialize_with = "deserialize_job_percentage")]
     pub percentage: Option<u8>,
     /// Missing and an explicitly empty error string remain distinct.
     pub error_code: Option<String>,
+}
+
+fn deserialize_job_percentage<'de, D>(deserializer: D) -> Result<Option<u8>, D::Error>
+where
+    D: serde::Deserializer<'de>,
+{
+    let value = Option::<u8>::deserialize(deserializer)?;
+    if value.is_some_and(|value| value > 100) {
+        return Err(serde::de::Error::custom(
+            "job percentage must be in [0,100]",
+        ));
+    }
+    Ok(value)
 }
 
 /// Encodes the material array without guessing colors from WAN abbreviations.

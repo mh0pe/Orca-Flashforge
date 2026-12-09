@@ -195,3 +195,143 @@ fn dto_roundtrip_keeps_unknown_capabilities_and_reported_zero() {
     assert_eq!(wire["capabilities"]["extrude_control"], 17);
     assert_eq!(wire["chamber_fan"], 0.0);
 }
+
+#[test]
+fn desktop_lan_fields_preserve_signed_offsets_units_and_opaque_metadata() {
+    let data = decode_extended_device_detail(
+        DeviceDetailDialect::LanHttp,
+        include_bytes!("fixtures/desktop_lan_telemetry.json"),
+    )
+    .unwrap();
+    assert_eq!(data.product_id, Some(258));
+    assert_eq!(data.measure.as_deref(), Some("220*220*250"));
+    assert_eq!(data.mac_address.as_deref(), Some("02:00:00:00:00:01"));
+    assert_eq!(data.reported_ip_address.as_deref(), Some("192.0.2.12"));
+    assert_eq!(data.location.as_deref(), Some("Synthetic test room"));
+    assert_eq!(
+        data.print_file_name.as_deref(),
+        Some("synthetic-current-job.gcode")
+    );
+    assert_eq!(
+        data.print_file_thumbnail_url.as_deref(),
+        Some("https://thumbnail.invalid/synthetic.png")
+    );
+    assert_eq!(data.print_layer, Some(0));
+    assert_eq!(data.target_print_layer, Some(240));
+    assert_eq!(data.fill_fraction.unwrap().get(), 0.125);
+    assert_eq!(data.z_axis_compensation_mm, Some(-0.15));
+    assert_eq!(data.right_filament_type.as_deref(), Some("SYNTHETIC-PLA"));
+    assert_eq!(data.left_filament_type.as_deref(), Some("SYNTHETIC-PETG"));
+    assert_eq!(data.estimated_right_length.unwrap().get(), 1234.5);
+    assert_eq!(data.estimated_left_length.unwrap().get(), 0.0);
+    assert_eq!(data.estimated_right_weight, Some(3.25));
+    assert_eq!(data.estimated_left_weight, Some(0.0));
+    assert!(data.model_weight.is_none());
+    assert_eq!(data.auto_shutdown_status.as_deref(), Some("future-state"));
+    assert_eq!(data.auto_shutdown_after.unwrap().get(), 1.5);
+    assert_eq!(data.tvoc, Some(0.125));
+}
+
+#[test]
+fn cloud_entry_takes_product_id_from_outer_scope_and_keeps_model_weight_separate() {
+    let data =
+        decode_cloud_device_entry(include_bytes!("fixtures/desktop_cloud_device_entry.json"))
+            .unwrap();
+    assert_eq!(data.product_id, Some(258));
+    assert_eq!(data.left_filament_type.as_deref(), Some("SYNTHETIC-PETG"));
+    assert_eq!(data.model_weight, Some(3.25));
+    assert!(data.estimated_right_weight.is_none());
+    assert!(data.estimated_left_weight.is_none());
+    assert_eq!(data.estimated_right_length.unwrap().get(), 1234.5);
+    assert_eq!(data.estimated_left_length.unwrap().get(), 0.0);
+    assert_eq!(data.print_layer, Some(0));
+    assert_eq!(data.target_print_layer, Some(240));
+    assert_eq!(data.fill_fraction.unwrap().get(), 0.125);
+    assert_eq!(data.z_axis_compensation_mm, Some(-0.15));
+    assert_eq!(data.auto_shutdown_after.unwrap().get(), 1.5);
+    assert_eq!(data.tvoc, Some(-1.0));
+    let entry: Value =
+        serde_json::from_slice(include_bytes!("fixtures/desktop_cloud_device_entry.json")).unwrap();
+    let inner = decode_extended_device_detail(
+        DeviceDetailDialect::CloudHttp,
+        &serde_json::to_vec(&entry["detail"]).unwrap(),
+    )
+    .unwrap();
+    assert!(inner.product_id.is_none());
+    assert_eq!(inner.model_weight, data.model_weight);
+}
+
+#[test]
+fn connection_product_id_is_hexadecimal_and_uses_lowercase_left_filament_key() {
+    let data = decode_extended_connection_status_event(
+        br#"{"payload":{"data":{"pid":"0x0102","leftFilamentType":"PLA","LeftFilamentType":"wrong","fileName":"job.gcode","modelWeight":0,"estimatedLeftWeight":99,"delayTime":0}}}"#,
+    ).unwrap();
+    assert_eq!(data.product_id, Some(258));
+    assert_eq!(data.left_filament_type.as_deref(), Some("PLA"));
+    assert_eq!(data.print_file_name.as_deref(), Some("job.gcode"));
+    assert_eq!(data.model_weight, Some(0.0));
+    assert!(data.estimated_left_weight.is_none());
+    assert_eq!(data.auto_shutdown_after.unwrap().get(), 0.0);
+}
+
+#[test]
+fn cloud_entry_requires_the_observed_outer_shape_and_complete_hex_id() {
+    for input in [
+        json!({"detail":{}}),
+        json!({"pid":"0102"}),
+        json!({"pid":258,"detail":{}}),
+        json!({"pid":"0102","detail":[]}),
+        json!({"pid":"","detail":{}}),
+        json!({"pid":"0102suffix","detail":{}}),
+        json!({"pid":"-1","detail":{}}),
+        json!({"pid":"80000000","detail":{}}),
+        json!({"pid":" 0102","detail":{}}),
+    ] {
+        assert!(
+            decode_cloud_device_entry(&serde_json::to_vec(&input).unwrap()).is_err(),
+            "{input}"
+        );
+    }
+    for pid in ["0102", "0x0102", "0X0102", "102"] {
+        let data = decode_cloud_device_entry(
+            &serde_json::to_vec(&json!({"pid":pid,"detail":{}})).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(data.product_id, Some(258));
+    }
+}
+
+#[test]
+fn desktop_fields_reject_known_invalid_values_without_conflating_zero_and_missing() {
+    for input in [
+        json!({"pid":"0102"}),
+        json!({"printLayer":-1}),
+        json!({"targetPrintLayer":1.5}),
+        json!({"measure":[]}),
+        json!({"printFileName":false}),
+        json!({"fillAmount":101}),
+        json!({"zAxisCompensation":"-0.1"}),
+        json!({"estimatedRightLen":-1}),
+        json!({"estimatedLeftWeight":-1}),
+        json!({"autoShutdownTime":-1}),
+        json!({"tvoc":false}),
+    ] {
+        assert!(
+            decode_extended_device_detail(
+                DeviceDetailDialect::LanHttp,
+                &serde_json::to_vec(&input).unwrap()
+            )
+            .is_err(),
+            "{input}"
+        );
+    }
+    let data = decode_extended_device_detail(DeviceDetailDialect::LanHttp,
+        br#"{"printLayer":0,"targetPrintLayer":null,"printFileName":"","estimatedRightWeight":0,"estimatedLeftWeight":null,"zAxisCompensation":0,"autoShutdownTime":0}"#).unwrap();
+    assert_eq!(data.print_layer, Some(0));
+    assert!(data.target_print_layer.is_none());
+    assert_eq!(data.print_file_name.as_deref(), Some(""));
+    assert_eq!(data.estimated_right_weight, Some(0.0));
+    assert!(data.estimated_left_weight.is_none());
+    assert_eq!(data.z_axis_compensation_mm, Some(0.0));
+    assert_eq!(data.auto_shutdown_after.unwrap().get(), 0.0);
+}

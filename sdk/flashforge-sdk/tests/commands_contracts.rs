@@ -56,6 +56,40 @@ fn all_recovered_control_commands_match_independent_contract_fixture() {
 }
 
 #[test]
+fn lan_current_job_uses_the_proven_empty_id_without_weakening_connection_ids() {
+    for (action, wire_action) in [
+        (JobAction::Pause, "pause"),
+        (JobAction::Continue, "continue"),
+        (JobAction::Cancel, "cancel"),
+    ] {
+        let wire = parsed(
+            encode_lan_current_job_control("synthetic-serial", "synthetic-check", action).unwrap(),
+        );
+        assert_eq!(
+            wire,
+            json!({
+                "serialNumber":"synthetic-serial", "checkCode":"synthetic-check",
+                "payload":{"cmd":"jobCtl_cmd", "args":{"jobID":"", "action":wire_action}},
+            })
+        );
+    }
+    assert!(
+        serde_json::from_value::<DeviceCommand>(json!({
+            "kind":"job", "parameters":{"job_id":"", "action":"pause"},
+        }))
+        .is_err()
+    );
+    let command = DeviceCommand::Job {
+        job_id: JobId::new("synthetic-job").unwrap(),
+        action: JobAction::Pause,
+    };
+    assert_eq!(
+        parsed(encode_connection_command(&command).unwrap())["args"]["jobID"],
+        "synthetic-job"
+    );
+}
+
+#[test]
 fn local_connection_job_keeps_case_and_wan_color_correspondence() {
     let wire = parsed(encode_connection_local_file_job(&local_job()).unwrap());
     assert_eq!(

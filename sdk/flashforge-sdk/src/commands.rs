@@ -214,6 +214,22 @@ pub fn encode_lan_control(
     }))
 }
 
+/// Controls the printer's current LAN job. The recovered LAN detail parser
+/// supplies an empty job identifier and its control producer serializes that
+/// literal value. This LAN-specific builder does not weaken the nonempty job
+/// identifiers required by connection commands or lifecycle correlation.
+pub fn encode_lan_current_job_control(
+    serial_number: &str,
+    check_code: &str,
+    action: JobAction,
+) -> Result<Vec<u8>, CodecError> {
+    encode_document(&json!({
+        "serialNumber": serial_number,
+        "checkCode": check_code,
+        "payload": {"cmd":"jobCtl_cmd", "args":{"jobID":"", "action":action}},
+    }))
+}
+
 pub fn encode_lan_thumbnail_request(
     serial_number: &str,
     check_code: &str,

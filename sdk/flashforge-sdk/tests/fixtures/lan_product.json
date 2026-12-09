@@ -1,0 +1,12 @@
+{
+  "code": 0,
+  "product": {
+    "nozzleTempCtrlState": 1,
+    "chamberTempCtrlState": 0,
+    "platformTempCtrlState": 1,
+    "lightCtrlState": 2,
+    "internalFanCtrlState": 17,
+    "externalFanCtrlState": -1,
+    "syntheticFutureField": "ignored"
+  }
+}

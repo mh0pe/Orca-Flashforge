@@ -1,0 +1,231 @@
+{
+  "files": {
+    "src/slic3r/GUI/DeviceCore/DevManager.cpp": {
+      "git_blob_sha1": "08a219bc1feaab7935dd653dfca6734ccc399da3",
+      "sha256": "55ee6f5f2f4be2e97a7e0d4d6799b63b3a7ee50b47d1b6815562c8bc9fd987df"
+    },
+    "src/slic3r/GUI/DeviceManager.cpp": {
+      "git_blob_sha1": "9fe22c8c80854c6e4e32080cf45bd939d7654044",
+      "sha256": "f5f647526a3542ce313e8ee788faaa3d69a3c24c0c01bca772ce0a3692715f30"
+    },
+    "src/slic3r/GUI/Jobs/PrintJob.cpp": {
+      "git_blob_sha1": "c903e3b1393b01e0dbf9ec99669980df46ef991f",
+      "sha256": "c6f6296f20d28d9615b253494de5b54d15ae91dd697c182c8ab5db2c5791a962"
+    },
+    "src/slic3r/Utils/IPrinterAgent.hpp": {
+      "git_blob_sha1": "293b0af2b87a71a326c8d468256e9fa1a1bd1143",
+      "sha256": "42ecb5f9b15df08b876737fccc607bb8637074d624590924c22d7187a05f10f3"
+    },
+    "src/slic3r/Utils/bambu_networking.hpp": {
+      "git_blob_sha1": "54079ee0bdb8839149065c5e4306aa0b0c1cdd31",
+      "sha256": "ca0c367086dd49bc20844b888ac523a13b36f77a886347c943560417e934059a"
+    },
+    "src/slic3r/plugin/PluginAuditManager.cpp": {
+      "git_blob_sha1": "b90e7e548648cd873533fa99b15955987b7d8c96",
+      "sha256": "7e4ac2961cefaf5733e0391532a07fe9ad27303847c0345d801d9462281716b3"
+    },
+    "src/slic3r/plugin/PluginFsUtils.cpp": {
+      "git_blob_sha1": "02ba9a0ec1f575e39c304c6023fa0641a71316f1",
+      "sha256": "24e59008c897b8d32fa045798fb49e59f4172d2b64f2fabff77e0ee3d63f4907"
+    },
+    "src/slic3r/plugin/PluginLoader.cpp": {
+      "git_blob_sha1": "d07177dce67f56be500f66084c56e8241c335546",
+      "sha256": "95872e6e9d88a14859a73408345dd1b8f55cef85ec428d650549c1cb85f1dad7"
+    },
+    "src/slic3r/plugin/PythonPluginBridge.cpp": {
+      "git_blob_sha1": "b27a8b1431dce8f23583bbce5ec9d0c1275d24e3",
+      "sha256": "1d959ea89cde45b3b3bd6aa4cdba4269993da60f5079cba0d5644e09070b6f72"
+    },
+    "src/slic3r/plugin/host/PluginHostApp.cpp": {
+      "git_blob_sha1": "b7fb1cdad67cae2b325d0f10e02ef267079ea8e7",
+      "sha256": "cf3ca5345f7000a1160a79ec27665c7597694888601556da71c80a48a3af9ff6"
+    },
+    "src/slic3r/plugin/pluginTypes/printerAgent/PrinterAgentPluginCapability.cpp": {
+      "git_blob_sha1": "eac19199bf203fda30b5cf9de79ca05df013d7b7",
+      "sha256": "956a9ade1b967f99918b49e5f65d8ed23345c4971c4deac65e19055826907982"
+    },
+    "src/slic3r/plugin/pluginTypes/printerAgent/PrinterAgentPluginCapabilityTrampoline.hpp": {
+      "git_blob_sha1": "18c0dbf1b259a6b9c1e5770e70633134b3b00a5f",
+      "sha256": "30878274126554191311de21a5326e82b3613ae50c7708be64d5d568f48e35d1"
+    }
+  },
+  "methods": {
+    "bind": {
+      "argument_count": 7,
+      "required": true
+    },
+    "bind_detect": {
+      "argument_count": 3,
+      "required": true
+    },
+    "check_cert": {
+      "argument_count": 0,
+      "required": true
+    },
+    "command_ams_calibrate": {
+      "argument_count": 4,
+      "required": false
+    },
+    "command_ams_refresh_rfid": {
+      "argument_count": 5,
+      "required": false
+    },
+    "command_ams_select_tray": {
+      "argument_count": 4,
+      "required": false
+    },
+    "command_auto_leveling": {
+      "argument_count": 3,
+      "required": false
+    },
+    "command_axis_control": {
+      "argument_count": 9,
+      "required": false
+    },
+    "command_go_home": {
+      "argument_count": 5,
+      "required": false
+    },
+    "command_set_bed": {
+      "argument_count": 5,
+      "required": false
+    },
+    "command_set_nozzle": {
+      "argument_count": 4,
+      "required": false
+    },
+    "command_start_camera": {
+      "argument_count": 1,
+      "required": false
+    },
+    "command_xyz_abs": {
+      "argument_count": 3,
+      "required": false
+    },
+    "connect_printer": {
+      "argument_count": 1,
+      "required": true
+    },
+    "disconnect_printer": {
+      "argument_count": 0,
+      "required": true
+    },
+    "fetch_filament_info": {
+      "argument_count": 2,
+      "required": false
+    },
+    "get_agent_info": {
+      "argument_count": 0,
+      "required": true
+    },
+    "get_camera_stream_mode": {
+      "argument_count": 0,
+      "required": false
+    },
+    "get_camera_url": {
+      "argument_count": 0,
+      "required": false
+    },
+    "get_filament_sync_mode": {
+      "argument_count": 0,
+      "required": false
+    },
+    "get_hms_snapshot": {
+      "argument_count": 3,
+      "required": false
+    },
+    "get_user_selected_machine": {
+      "argument_count": 0,
+      "required": true
+    },
+    "install_device_cert": {
+      "argument_count": 2,
+      "required": false
+    },
+    "ping_bind": {
+      "argument_count": 1,
+      "required": true
+    },
+    "request_bind_ticket": {
+      "argument_count": 0,
+      "required": false
+    },
+    "send_message": {
+      "argument_count": 4,
+      "required": true
+    },
+    "send_message_to_printer": {
+      "argument_count": 4,
+      "required": true
+    },
+    "set_on_local_connect_fn": {
+      "argument_count": 1,
+      "required": true
+    },
+    "set_on_local_message_fn": {
+      "argument_count": 1,
+      "required": true
+    },
+    "set_on_message_fn": {
+      "argument_count": 1,
+      "required": true
+    },
+    "set_on_printer_connected_fn": {
+      "argument_count": 1,
+      "required": true
+    },
+    "set_on_ssdp_msg_fn": {
+      "argument_count": 1,
+      "required": true
+    },
+    "set_on_subscribe_failure_fn": {
+      "argument_count": 1,
+      "required": true
+    },
+    "set_on_user_message_fn": {
+      "argument_count": 1,
+      "required": true
+    },
+    "set_queue_on_main_fn": {
+      "argument_count": 1,
+      "required": true
+    },
+    "set_server_callback": {
+      "argument_count": 1,
+      "required": true
+    },
+    "set_user_selected_machine": {
+      "argument_count": 1,
+      "required": true
+    },
+    "start_discovery": {
+      "argument_count": 2,
+      "required": true
+    },
+    "start_local_print": {
+      "argument_count": 3,
+      "required": true
+    },
+    "start_local_print_with_record": {
+      "argument_count": 4,
+      "required": true
+    },
+    "start_print": {
+      "argument_count": 4,
+      "required": true
+    },
+    "start_sdcard_print": {
+      "argument_count": 3,
+      "required": true
+    },
+    "start_send_gcode_to_sdcard": {
+      "argument_count": 4,
+      "required": true
+    },
+    "unbind": {
+      "argument_count": 1,
+      "required": true
+    }
+  },
+  "upstream_commit": "40c05129f566f3aef354ef4f9a6b3761fc678365"
+}

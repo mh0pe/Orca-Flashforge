@@ -155,5 +155,9 @@ UI integration, camera decoding, printer-agent hosting or a device/emulator run.
 The desktop application rebase, Orca capability adapter and Android application
 host migration retain their separate implementation and acceptance gates.
 
-The last two discovery probe bytes still have no verified protocol meaning or
-hardware acceptance result. They remain explicit caller configuration.
+The inspected Creator 5 Pro firmware receiver accepts payloads without
+interpreting the probe and replies to the UDP source address. Its explicit
+artifact profile therefore selects zero tail bytes. The generic API still
+requires caller configuration, and no hardware acceptance result is claimed.
+The exact function bounds, byte hashes and call evidence are retained in
+`DISCOVERY_RECEIVER_EVIDENCE.md` and its machine-readable companion.

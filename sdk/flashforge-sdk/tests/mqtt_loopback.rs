@@ -204,6 +204,7 @@ fn event_category(event: &MqttEvent) -> String {
         MqttEvent::Disconnected { reason, .. } => format!("disconnected:{reason:?}"),
         MqttEvent::SubscriptionAcknowledged { .. } => "subscription_acknowledged".into(),
         MqttEvent::UnsubscriptionAcknowledged { .. } => "unsubscription_acknowledged".into(),
+        MqttEvent::PublicationAcknowledged { .. } => "publication_acknowledged".into(),
         MqttEvent::Message(_) => "message".into(),
     }
 }
@@ -332,6 +333,20 @@ fn cancellation_before_admission_sends_no_publish() {
 
 #[test]
 fn reconnect_restores_subscriptions_without_replaying_jobs() {
+    reconnect_preserves_no_replay(MqttQos::AtMostOnce);
+}
+
+#[test]
+fn reconnect_does_not_replay_an_unacknowledged_qos_one_publication() {
+    reconnect_preserves_no_replay(MqttQos::AtLeastOnce);
+}
+
+#[test]
+fn reconnect_does_not_replay_an_unacknowledged_qos_two_publication() {
+    reconnect_preserves_no_replay(MqttQos::ExactlyOnce);
+}
+
+fn reconnect_preserves_no_replay(qos: MqttQos) {
     let (listener, address) = listener();
     let mut cfg = config(address);
     cfg.subscriptions
@@ -342,7 +357,14 @@ fn reconnect_restores_subscriptions_without_replaying_jobs() {
         acknowledge_connection(&mut first);
         acknowledge_subscription(&mut first, "fixture/status");
         let publication = application_packet(&mut first);
-        assert_eq!(publication.header, 0x30);
+        assert_eq!(
+            publication.header,
+            match qos {
+                MqttQos::AtMostOnce => 0x30,
+                MqttQos::AtLeastOnce => 0x32,
+                MqttQos::ExactlyOnce => 0x34,
+            }
+        );
         drop(first);
 
         let mut second = accept(&listener);
@@ -365,9 +387,10 @@ fn reconnect_restores_subscriptions_without_replaying_jobs() {
         )
     });
     adapter
-        .publish_message(
+        .publish_message_with_qos(
             &Topic::new("fixture/job").unwrap(),
             b"single-admission",
+            qos,
             &CancellationToken::new(),
         )
         .unwrap();
@@ -645,4 +668,98 @@ fn tls_rejects_untrusted_server_certificates() {
 #[test]
 fn tls_rejects_a_trusted_certificate_for_the_wrong_hostname() {
     rejected_tls_test("different-name.invalid", true);
+}
+
+fn publication_acknowledgement(qos: MqttQos) {
+    let (listener, address) = listener();
+    let (seen_tx, seen_rx) = mpsc::channel();
+    let (ack_tx, ack_rx) = mpsc::channel();
+    let (pubrel_tx, pubrel_rx) = mpsc::channel();
+    let (complete_tx, complete_rx) = mpsc::channel();
+    let broker = thread::spawn(move || {
+        let mut stream = accept(&listener);
+        read_connect(&mut stream);
+        acknowledge_connection(&mut stream);
+        let packet = application_packet(&mut stream);
+        assert_eq!(
+            packet.header,
+            if qos == MqttQos::AtLeastOnce {
+                0x32
+            } else {
+                0x34
+            }
+        );
+        let mut index = 0;
+        assert_eq!(mqtt_string(&packet.body, &mut index), "fixture/login");
+        let packet_id = [packet.body[index], packet.body[index + 1]];
+        assert_ne!(u16::from_be_bytes(packet_id), 0);
+        assert_eq!(&packet.body[index + 2..], b"synthetic-login");
+        seen_tx.send(u16::from_be_bytes(packet_id)).unwrap();
+        ack_rx.recv_timeout(TEST_TIMEOUT).unwrap();
+        if qos == MqttQos::AtLeastOnce {
+            write_packet(&mut stream, 0x40, &packet_id).unwrap();
+        } else {
+            write_packet(&mut stream, 0x50, &packet_id).unwrap();
+            let release = application_packet(&mut stream);
+            assert_eq!(release.header, 0x62);
+            assert_eq!(release.body, packet_id);
+            pubrel_tx.send(()).unwrap();
+            complete_rx.recv_timeout(TEST_TIMEOUT).unwrap();
+            write_packet(&mut stream, 0x70, &packet_id).unwrap();
+        }
+        assert_eq!(application_packet(&mut stream).header, 0xe0);
+    });
+    let (adapter, events) = MqttAdapter::start(config(address)).unwrap();
+    adapter
+        .wait_connected(TEST_TIMEOUT, &CancellationToken::new())
+        .unwrap();
+    wait_event(&events, |event| {
+        matches!(event, MqttEvent::Connected { .. })
+    });
+    let receipt = adapter
+        .publish_message_with_qos(
+            &Topic::new("fixture/login").unwrap(),
+            b"synthetic-login",
+            qos,
+            &CancellationToken::new(),
+        )
+        .unwrap();
+    let packet_id = seen_rx.recv_timeout(TEST_TIMEOUT).unwrap();
+    assert!(
+        events.try_recv().unwrap().is_none(),
+        "local admission is not a broker acknowledgement"
+    );
+    ack_tx.send(()).unwrap();
+    if qos == MqttQos::ExactlyOnce {
+        pubrel_rx.recv_timeout(TEST_TIMEOUT).unwrap();
+        assert!(
+            events.try_recv().unwrap().is_none(),
+            "PUBREC does not complete QoS 2 delivery"
+        );
+        complete_tx.send(()).unwrap();
+    }
+    let ack = wait_event(&events, |event| {
+        matches!(event, MqttEvent::PublicationAcknowledged { .. })
+    });
+    assert_eq!(
+        ack,
+        MqttEvent::PublicationAcknowledged {
+            connection_epoch: 1,
+            packet_id,
+            local_message_id: receipt.local_message_id.unwrap(),
+            qos,
+        }
+    );
+    adapter.shutdown().unwrap();
+    broker.join().unwrap();
+}
+
+#[test]
+fn qos_one_correlates_puback_with_the_local_receipt() {
+    publication_acknowledgement(MqttQos::AtLeastOnce);
+}
+
+#[test]
+fn qos_two_waits_for_pubcomp_before_acknowledging_the_publication() {
+    publication_acknowledgement(MqttQos::ExactlyOnce);
 }

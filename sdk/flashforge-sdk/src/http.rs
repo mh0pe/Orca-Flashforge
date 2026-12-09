@@ -431,6 +431,14 @@ impl HttpClient {
         if !(200..300).contains(&status) {
             return Err(HttpError::Status { status });
         }
+        self.bounded_response_body(response).await
+    }
+
+    async fn bounded_response_body(
+        &self,
+        response: reqwest::Response,
+    ) -> Result<HttpResponse, HttpError> {
+        let status = response.status().as_u16();
         if response
             .content_length()
             .is_some_and(|n| n > self.options.max_response_bytes as u64)
@@ -451,6 +459,114 @@ impl HttpClient {
             body.extend_from_slice(&chunk);
         }
         Ok(HttpResponse { status, body })
+    }
+
+    /// Executes one explicit cloud request on this client's configured origin.
+    /// Request-specific headers do not mutate the client's subsequent requests.
+    /// Query-bearing routes are confined to this API; redirects remain disabled.
+    pub async fn execute_cloud_request(
+        &self,
+        plan: &crate::cloud::CloudRequest,
+        cancellation: &CancellationToken,
+    ) -> Result<HttpResponse, HttpError> {
+        self.execute_cloud_plan(plan, false, cancellation).await
+    }
+
+    async fn execute_cloud_plan(
+        &self,
+        plan: &crate::cloud::CloudRequest,
+        oauth_errors: bool,
+        cancellation: &CancellationToken,
+    ) -> Result<HttpResponse, HttpError> {
+        if plan.relative_path.len() > MAX_DOCUMENT_BYTES
+            || plan.relative_path.contains(['#', '\r', '\n', '\0', '\\'])
+        {
+            return Err(HttpError::Configuration("invalid cloud request route"));
+        }
+        let (path, query) = plan
+            .relative_path
+            .split_once('?')
+            .map_or((plan.relative_path.as_str(), None), |(path, query)| {
+                (path, Some(query))
+            });
+        let mut url = self.url(path)?;
+        url.set_query(query);
+        let headers = RequestHeaders(Arc::new(RwLock::new(self.headers.snapshot()?)));
+        for (name, value) in &plan.headers {
+            headers.insert(name, value)?;
+        }
+        let method = match plan.method {
+            crate::cloud::CloudMethod::Get => Method::GET,
+            crate::cloud::CloudMethod::Post => Method::POST,
+            crate::cloud::CloudMethod::Delete => Method::DELETE,
+        };
+        if method == Method::GET && plan.body_json.is_some() {
+            return Err(HttpError::Configuration(
+                "cloud GET requests cannot carry a JSON body",
+            ));
+        }
+        let mut request = self
+            .client
+            .request(method, url)
+            .headers(headers.snapshot()?);
+        if let Some(body) = &plan.body_json {
+            let bytes = serde_json::to_vec(body).map_err(|_| HttpError::Json)?;
+            if bytes.len() > MAX_DOCUMENT_BYTES {
+                return Err(CodecError::DocumentTooLarge {
+                    actual: bytes.len(),
+                    limit: MAX_DOCUMENT_BYTES,
+                }
+                .into());
+            }
+            request = request.header(CONTENT_TYPE, "application/json").body(bytes);
+        }
+        self.controlled(cancellation, async {
+            let response = request.send().await.map_err(network_error)?;
+            if oauth_errors && matches!(response.status().as_u16(), 400 | 401) {
+                self.bounded_response_body(response).await
+            } else {
+                self.response(response).await
+            }
+        })
+        .await
+    }
+
+    pub async fn cloud_password_token(
+        &self,
+        input: &crate::cloud::PasswordTokenRequest,
+        cancellation: &CancellationToken,
+    ) -> Result<CloudTokenResponse, HttpError> {
+        let plan = crate::cloud::build_password_token_request(input)?;
+        self.cloud_token(&plan, cancellation).await
+    }
+
+    pub async fn cloud_refresh_token(
+        &self,
+        input: &crate::cloud::RefreshTokenRequest,
+        cancellation: &CancellationToken,
+    ) -> Result<CloudTokenResponse, HttpError> {
+        let plan = crate::cloud::build_refresh_token_request(input)?;
+        self.cloud_token(&plan, cancellation).await
+    }
+
+    async fn cloud_token(
+        &self,
+        plan: &crate::cloud::CloudRequest,
+        cancellation: &CancellationToken,
+    ) -> Result<CloudTokenResponse, HttpError> {
+        let response = self.execute_cloud_plan(plan, true, cancellation).await?;
+        let outcome = crate::cloud::decode_token_response(&response.body)?;
+        if !(200..300).contains(&response.status)
+            && matches!(outcome, crate::cloud::TokenOutcome::Granted(_))
+        {
+            return Err(HttpError::Status {
+                status: response.status,
+            });
+        }
+        Ok(CloudTokenResponse {
+            status: response.status,
+            outcome,
+        })
     }
 
     pub async fn get_json(
@@ -815,6 +931,41 @@ impl LanClient {
             .await
     }
 
+    pub async fn product_typed(
+        &self,
+        cancellation: &CancellationToken,
+    ) -> Result<crate::lan::LanProduct, HttpError> {
+        let response = self.product(cancellation).await?;
+        Ok(crate::lan::decode_product_response(&response.body)?)
+    }
+
+    pub async fn gcode_list_typed(
+        &self,
+        cancellation: &CancellationToken,
+    ) -> Result<crate::lan::LanGcodeList, HttpError> {
+        let response = self.gcode_list(cancellation).await?;
+        Ok(crate::lan::decode_gcode_list_response(&response.body)?)
+    }
+
+    /// Controls the device's current LAN job. The observed LAN contract uses an
+    /// empty job ID here; connection/MQTT job commands retain their strict ID.
+    pub async fn current_job_control(
+        &self,
+        action: crate::commands::JobAction,
+        cancellation: &CancellationToken,
+    ) -> Result<HttpResponse, HttpError> {
+        let body = crate::commands::encode_lan_current_job_control(
+            &self.serial_number,
+            &self.check_code,
+            action,
+        )?;
+        lan_general_response(
+            self.client
+                .post_encoded_json("/control", body, cancellation)
+                .await?,
+        )
+    }
+
     pub async fn control(
         &self,
         command: &crate::commands::DeviceCommand,
@@ -883,6 +1034,15 @@ impl LanClient {
             crate::protocol::DeviceDetailDialect::LanHttp,
             &bytes,
         )?)
+    }
+
+    pub async fn gcode_thumbnail_typed(
+        &self,
+        file_name: &str,
+        cancellation: &CancellationToken,
+    ) -> Result<crate::lan::LanThumbnail, HttpError> {
+        let response = self.gcode_thumbnail(file_name, cancellation).await?;
+        Ok(crate::lan::decode_thumbnail_response(&response.body)?)
     }
 
     /// Streams one gcodeFile part. Print options and mappings are HTTP headers.
@@ -991,6 +1151,14 @@ pub struct LanUpload {
     pub options: PrintOptions,
     pub gcode_tool_count: u32,
     pub material_mappings: Vec<MaterialMapping>,
+}
+
+/// OAuth rejection is returned as a typed remote outcome. The HTTP status is
+/// retained; a failed HTTP response can never produce a granted token outcome.
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct CloudTokenResponse {
+    pub status: u16,
+    pub outcome: crate::cloud::TokenOutcome,
 }
 
 fn lan_general_response(response: HttpResponse) -> Result<HttpResponse, HttpError> {

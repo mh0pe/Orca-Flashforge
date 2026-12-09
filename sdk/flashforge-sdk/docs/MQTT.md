@@ -17,6 +17,7 @@ The adapter has no built-in Flashforge endpoint or credential.
 | MqttAdapter::start(config) | Start the worker and return (adapter, events) |
 | adapter.wait_connected(timeout, cancellation) | Wait for MQTT CONNACK without consuming events |
 | adapter.publish_message(topic, payload, cancellation) | Admit one QoS 0 publication locally |
+| adapter.publish_message_with_qos(topic, payload, qos, cancellation) | Admit one explicitly selected QoS 0, 1 or 2 publication locally |
 | adapter.subscribe(subscription, cancellation) | Admit a subscription and retain desired state |
 | adapter.unsubscribe(filter, cancellation) | Admit an unsubscribe and remove desired state |
 | events.try_recv() | Nonblocking event retrieval |
@@ -40,7 +41,12 @@ A successful publish result establishes **local admission only**. Its local
 receipt ID is not an MQTT packet identifier, broker acknowledgement, cloud job
 ID, or proof of printer execution.
 
-Outgoing publications use QoS 0 and retain=false. The adapter does not replay
+Outgoing publications default to QoS 0 and always use retain=false. For explicit
+QoS 1 or QoS 2, `PublicationAcknowledged` reports the later PUBACK or PUBCOMP,
+including the connection epoch, packet ID, local receipt ID and QoS. PUBREC
+alone does not establish completion of the QoS 2 handshake. A broker
+acknowledgment establishes broker receipt, not printer admission or execution.
+The adapter does not replay
 publications across a failed connection. Every reconnect creates a fresh
 rumqttc client and event loop with clean_session=true, discarding the previous
 protocol queue and in-flight state. Replaying an uncertain print command could
@@ -168,7 +174,8 @@ SUBSCRIBE, SUBACK, PUBLISH, UNSUBSCRIBE and DISCONNECT traffic.
 
 The suite covers supplied authentication fields, subscriptions, incoming
 messages, local publish admission, clean join, cancellation, reconnect without
-job replay, dynamic subscribe/unsubscribe, terminal authentication refusal,
+job replay at all three QoS levels, delayed QoS 1/PUBACK and QoS 2/PUBCOMP
+correlation, dynamic subscribe/unsubscribe, terminal authentication refusal,
 stalled handshake cancellation, explicit queue overflow, and event-consumer
 drop. TLS tests cover trusted custom-CA success, untrusted certificate rejection
 and hostname mismatch rejection despite a trusted certificate.

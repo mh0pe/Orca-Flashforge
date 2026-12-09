@@ -1,6 +1,6 @@
 //! Bounded MQTT 3.1.1 transport with verified TLS and an owned event worker.
 //!
-//! Publications are QoS 0 and never replayed after reconnect. Local acceptance
+//! Publications default to QoS 0 and are never replayed after reconnect. Local acceptance
 //! is not a broker acknowledgement or a printer result. Desired subscriptions
 //! are restored on each fresh connection. See docs/MQTT.md for host obligations.
 
@@ -13,7 +13,7 @@ use rumqttc::{
 };
 use serde::Serialize;
 use std::{
-    collections::{HashSet, VecDeque},
+    collections::{HashMap, HashSet, VecDeque},
     fmt,
     io::BufReader,
     sync::{
@@ -31,6 +31,7 @@ const WAIT_QUANTUM: Duration = Duration::from_millis(10);
 const MAX_QUEUE_CAPACITY: usize = 4096;
 const MAX_PACKET_BYTES: usize = 16 * 1024 * 1024;
 const MAX_SUBSCRIPTIONS: usize = 1024;
+const MAX_INFLIGHT: u16 = 32;
 
 #[derive(Clone)]
 pub struct MqttCredentials {
@@ -312,7 +313,7 @@ impl MqttConfig {
             .set_clean_session(true)
             .set_keep_alive(self.keep_alive)
             .set_max_packet_size(self.max_packet_bytes, self.max_packet_bytes)
-            .set_inflight(32);
+            .set_inflight(MAX_INFLIGHT);
         if let Some(credentials) = &self.credentials {
             options.set_credentials(&credentials.username, &credentials.password);
         }
@@ -451,6 +452,13 @@ pub enum MqttEvent {
         connection_epoch: u64,
         packet_id: u16,
     },
+    /// MQTT broker acknowledgement, separate from device/application acceptance.
+    PublicationAcknowledged {
+        connection_epoch: u64,
+        packet_id: u16,
+        local_message_id: String,
+        qos: MqttQos,
+    },
     Message(MqttMessage),
 }
 
@@ -545,9 +553,19 @@ impl Drop for MqttEvents {
 }
 
 enum CommandKind {
-    Publish { topic: String, payload: Vec<u8> },
+    Publish {
+        topic: String,
+        payload: Vec<u8>,
+        qos: MqttQos,
+    },
     Subscribe(Subscription),
     Unsubscribe(String),
+}
+
+#[derive(Default)]
+struct Publications {
+    pending: VecDeque<(String, MqttQos)>,
+    inflight: HashMap<u16, (String, MqttQos)>,
 }
 
 struct Command {
@@ -656,6 +674,19 @@ impl MqttAdapter {
         payload: &[u8],
         cancellation: &CancellationToken,
     ) -> Result<LocalReceipt, TransportError> {
+        self.publish_message_with_qos(topic, payload, MqttQos::AtMostOnce, cancellation)
+    }
+
+    /// Selects the protocol QoS explicitly. The receipt still means local admission.
+    /// QoS 1 PUBACK and QoS 2 PUBCOMP arrive as correlated broker-ack events.
+    /// Neither unacknowledged nor queued publications survive a reconnect.
+    pub fn publish_message_with_qos(
+        &self,
+        topic: &Topic,
+        payload: &[u8],
+        qos: MqttQos,
+        cancellation: &CancellationToken,
+    ) -> Result<LocalReceipt, TransportError> {
         let size = topic
             .as_str()
             .len()
@@ -671,6 +702,7 @@ impl MqttAdapter {
             CommandKind::Publish {
                 topic: topic.as_str().to_owned(),
                 payload: payload.to_owned(),
+                qos,
             },
             cancellation,
         )
@@ -967,7 +999,10 @@ fn apply_command(
     client: &AsyncClient,
     shared: &Shared,
     desired: &mut Vec<Subscription>,
+    publications: &mut Publications,
+    publication_limit: usize,
 ) {
+    let local_message_id = format!("mqtt:{}:{}", command.epoch, command.request_id);
     let result = if command.cancellation.is_cancelled() || shared.stop.load(Ordering::Acquire) {
         Err(TransportError::not_sent(
             TransportErrorKind::Cancelled,
@@ -987,8 +1022,25 @@ fn apply_command(
         ))
     } else {
         let admitted = match command.kind {
-            CommandKind::Publish { topic, payload } => {
-                client.try_publish(topic, QoS::AtMostOnce, false, payload)
+            CommandKind::Publish {
+                topic,
+                payload,
+                qos,
+            } => {
+                if publications.pending.len() + publications.inflight.len() >= publication_limit {
+                    let _ = command.response.try_send(Err(TransportError::not_sent(
+                        TransportErrorKind::Unavailable,
+                        "MQTT publication correlation capacity is exhausted",
+                    )));
+                    return;
+                }
+                let result = client.try_publish(topic, qos.into(), false, payload);
+                if result.is_ok() {
+                    publications
+                        .pending
+                        .push_back((local_message_id.clone(), qos));
+                }
+                result
             }
             CommandKind::Subscribe(subscription) => {
                 let existing = desired.iter().position(|s| s.filter == subscription.filter);
@@ -1019,7 +1071,7 @@ fn apply_command(
         };
         admitted
             .map(|()| LocalReceipt {
-                local_message_id: Some(format!("mqtt:{}:{}", command.epoch, command.request_id)),
+                local_message_id: Some(local_message_id),
             })
             .map_err(|_| {
                 TransportError::not_sent(
@@ -1068,6 +1120,7 @@ async fn run_worker(
         let connect_deadline = tokio::time::Instant::now() + config.connection_timeout;
         let mut connected = false;
         let mut pending_subscriptions = VecDeque::new();
+        let mut publications = Publications::default();
         let (failure, fatal) = loop {
             if shared.stop.load(Ordering::Acquire) {
                 if connected {
@@ -1092,7 +1145,8 @@ async fn run_worker(
                 command = commands.recv() => {
                     match command {
                         Some(command) => {
-                            apply_command(command, &client, &shared, &mut desired);
+                            apply_command(command, &client, &shared, &mut desired,
+                                &mut publications, config.request_capacity + usize::from(MAX_INFLIGHT));
                             pending_subscriptions.retain(|pending| desired.contains(pending));
                         }
                         None => shared.stop(StopReason::CommandChannelClosed),
@@ -1145,6 +1199,47 @@ async fn run_worker(
                             if !emit(&events, &shared, MqttEvent::UnsubscriptionAcknowledged {
                                 connection_epoch: shared.epoch.load(Ordering::Acquire),
                                 packet_id: ack.pkid,
+                            }) {
+                                break 'connection;
+                            }
+                        }
+                        Ok(Event::Outgoing(Outgoing::Publish(packet_id))) => {
+                            let Some((local_message_id, qos)) = publications.pending.pop_front() else {
+                                break (DisconnectKind::Protocol, false);
+                            };
+                            if qos == MqttQos::AtMostOnce {
+                                if packet_id != 0 {
+                                    break (DisconnectKind::Protocol, false);
+                                }
+                            } else if packet_id == 0 || publications.inflight
+                                .insert(packet_id, (local_message_id, qos)).is_some() {
+                                break (DisconnectKind::Protocol, false);
+                            }
+                        }
+                        Ok(Event::Incoming(Packet::PubAck(ack))) => {
+                            let Some((local_message_id, qos)) = publications.inflight.remove(&ack.pkid) else {
+                                break (DisconnectKind::Protocol, false);
+                            };
+                            if qos != MqttQos::AtLeastOnce {
+                                break (DisconnectKind::Protocol, false);
+                            }
+                            if !emit(&events, &shared, MqttEvent::PublicationAcknowledged {
+                                connection_epoch: shared.epoch.load(Ordering::Acquire),
+                                packet_id: ack.pkid, local_message_id, qos,
+                            }) {
+                                break 'connection;
+                            }
+                        }
+                        Ok(Event::Incoming(Packet::PubComp(ack))) => {
+                            let Some((local_message_id, qos)) = publications.inflight.remove(&ack.pkid) else {
+                                break (DisconnectKind::Protocol, false);
+                            };
+                            if qos != MqttQos::ExactlyOnce {
+                                break (DisconnectKind::Protocol, false);
+                            }
+                            if !emit(&events, &shared, MqttEvent::PublicationAcknowledged {
+                                connection_epoch: shared.epoch.load(Ordering::Acquire),
+                                packet_id: ack.pkid, local_message_id, qos,
                             }) {
                                 break 'connection;
                             }

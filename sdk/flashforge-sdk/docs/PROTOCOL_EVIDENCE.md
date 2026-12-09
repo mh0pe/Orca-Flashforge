@@ -416,10 +416,19 @@ The sender targets multicast `225.0.0.9:19000` and a selected interface's
 broadcast address on port 48899. The probe length is eight bytes: four IPv4
 address bytes and two big-endian reply-port bytes are explicitly assigned.
 **The retained sender does not establish the meaning or initialization of
-the final two bytes.** `encode_probe` and `DiscoveryConfig` therefore require
-the caller to supply them. Test values are synthetic, not a claimed default
-accepted by printer firmware. Device-side acceptance of these tail bytes
-remains a qualification gap.
+the final two bytes.** Generic `encode_probe` and `DiscoveryConfig` therefore
+continue to require an explicit tail.
+
+The later [original firmware receiver analysis](DISCOVERY_RECEIVER_EVIDENCE.md)
+closes the static acceptance question for one exact artifact: retained Creator
+5 Pro `firmwareExe`, SHA-256
+`43fd21cd0a7566e7580b42ddb0024bc9d92f4fed2d32fb93f4c2b3cdd6c8c81d`.
+Its receiver at `0x008d4cb0` does not parse the payload and replies to the UDP
+source endpoint. `ProbeProfile::Creator5ProFirmware43fd21` consequently selects
+`[0, 0]` as a canonical SDK tail. `encode_probe_for_profile` and
+`DiscoveryConfig::for_profile` require that profile to be chosen explicitly.
+Zero is not assigned an invented wire meaning, and the profile does not qualify
+other firmware or claim a physical-printer test.
 
 The optional `discovery` feature supplies one bounded UDP attempt over an
 explicit interface and target list. It performs no interface enumeration and
@@ -451,4 +460,6 @@ bindings are separate SDK modules with their own integration evidence.
 No test here contacts Flashforge infrastructure or a physical printer.
 Successful local tests establish this SDK's contract behavior, not firmware
 acceptance, camera playback, cloud login compatibility, or print execution.
-The incomplete discovery probe tail contract remains explicitly represented.
+Generic discovery retains explicit tail configuration. One named receiver
+profile now has original-code support; physical acceptance and all other
+firmware remain separate qualification gates.

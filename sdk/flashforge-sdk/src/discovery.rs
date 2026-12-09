@@ -1,8 +1,9 @@
 //! Bounded codecs for the desktop plug-in's IPv4 UDP discovery contract.
 //!
-//! Probe bytes 6 and 7 have no established meaning in the retained sender.
-//! Callers supply them explicitly. No default probe, interface enumeration, or
-//! automatic network scan is performed by this module.
+//! Generic callers supply probe bytes 6 and 7 explicitly. A named profile also
+//! provides a canonical zero tail for the exact retained firmware whose normal
+//! receiver does not interpret the probe payload. The profile is supported by
+//! static original-code evidence, not a physical-printer execution result.
 
 use serde::{Deserialize, Serialize};
 use std::net::{Ipv4Addr, SocketAddrV4};
@@ -15,6 +16,38 @@ pub const EXTENDED_RESPONSE_BYTES: usize = 280;
 pub const MAX_RESPONSE_BYTES: usize = 1472;
 pub const MULTICAST_TARGET: SocketAddrV4 = SocketAddrV4::new(Ipv4Addr::new(225, 0, 0, 9), 19000);
 pub const BROADCAST_PORT: u16 = 48899;
+
+/// An explicit probe policy supported by a particular retained receiver.
+///
+/// Profiles are never selected from an unauthenticated advertisement. Callers
+/// select the profile only when its artifact scope matches their device.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum ProbeProfile {
+    /// The retained Creator 5 Pro firmware with the exact SHA-256 returned by
+    /// [`Self::firmware_sha256`]. Its normal receiver logs the datagram payload
+    /// and replies to the UDP source endpoint without parsing its bytes.
+    #[serde(rename = "creator5_pro_firmware_43fd21")]
+    Creator5ProFirmware43fd21,
+}
+
+impl ProbeProfile {
+    /// Canonical bytes chosen by this SDK for the named receiver.
+    /// Zero has no assigned protocol meaning; this receiver ignores the tail.
+    pub const fn trailing_bytes(self) -> [u8; 2] {
+        match self {
+            Self::Creator5ProFirmware43fd21 => [0, 0],
+        }
+    }
+
+    /// Exact original firmware identity supporting this profile's scope.
+    pub const fn firmware_sha256(self) -> &'static str {
+        match self {
+            Self::Creator5ProFirmware43fd21 => {
+                "43fd21cd0a7566e7580b42ddb0024bc9d92f4fed2d32fb93f4c2b3cdd6c8c81d"
+            }
+        }
+    }
+}
 
 #[derive(Debug, Error)]
 pub enum DiscoveryError {
@@ -66,6 +99,15 @@ pub fn encode_probe(reply_to: SocketAddrV4, trailing_bytes: [u8; 2]) -> [u8; PRO
     probe[4..6].copy_from_slice(&reply_to.port().to_be_bytes());
     probe[6..].copy_from_slice(&trailing_bytes);
     probe
+}
+
+/// Encodes the existing eight-byte sender format using an explicit receiver
+/// profile. The first six bytes still carry the chosen local reply endpoint.
+pub fn encode_probe_for_profile(
+    reply_to: SocketAddrV4,
+    profile: ProbeProfile,
+) -> [u8; PROBE_BYTES] {
+    encode_probe(reply_to, profile.trailing_bytes())
 }
 
 /// Decodes normal legacy and extended advertisements using bounded field reads.
@@ -139,7 +181,8 @@ pub struct DiscoveryConfig {
     pub bind_address: SocketAddrV4,
     /// One to sixteen explicitly chosen destinations. Sent once per entry.
     pub targets: Vec<SocketAddrV4>,
-    /// Bytes whose semantics were not established by the retained sender.
+    /// Explicit bytes for the generic sender contract. A named receiver profile
+    /// can supply them through [`Self::for_profile`].
     pub probe_trailing_bytes: [u8; 2],
     /// A total deadline in milliseconds, in 1..=60000.
     pub timeout_ms: u64,
@@ -147,6 +190,29 @@ pub struct DiscoveryConfig {
     pub max_devices: usize,
     /// Maximum received datagrams, including invalid and duplicate ones.
     pub max_datagrams: usize,
+}
+
+impl DiscoveryConfig {
+    /// Chooses only the probe tail from an explicit receiver profile. The host
+    /// still chooses the interface, destinations, deadline and result bounds.
+    /// Validation is performed by `discover` before opening a socket.
+    pub fn for_profile(
+        profile: ProbeProfile,
+        bind_address: SocketAddrV4,
+        targets: Vec<SocketAddrV4>,
+        timeout_ms: u64,
+        max_devices: usize,
+        max_datagrams: usize,
+    ) -> Self {
+        Self {
+            bind_address,
+            targets,
+            probe_trailing_bytes: profile.trailing_bytes(),
+            timeout_ms,
+            max_devices,
+            max_datagrams,
+        }
+    }
 }
 
 #[derive(Debug, Default, Clone, PartialEq, Eq, Serialize, Deserialize)]
