@@ -1,0 +1,31 @@
+$ git ls-tree -r --name-only 4a0dfa370cc2fd2275e377be3f37c260a0450048 android/patches/src-orca
+android/patches/src-orca/0001-paint-depth-layers.patch
+android/patches/src-orca/0002-height-band-fine-edges.patch
+android/patches/src-orca/0003-height-band-edge-leaves.patch
+android/patches/src-orca/0004-openvdb-no-initialize.patch
+android/patches/src-orca/0005-step-no-xcaf-presentation.patch
+
+$ git init --quiet
+
+$ git apply --check /tmp/ff-mobile-followup-_gyh2g6v/android/patches/src-orca/0001-paint-depth-layers.patch
+
+$ git apply /tmp/ff-mobile-followup-_gyh2g6v/android/patches/src-orca/0001-paint-depth-layers.patch
+
+$ git apply --check /tmp/ff-mobile-followup-_gyh2g6v/android/patches/src-orca/0002-height-band-fine-edges.patch
+
+$ git apply /tmp/ff-mobile-followup-_gyh2g6v/android/patches/src-orca/0002-height-band-fine-edges.patch
+
+$ git apply --check /tmp/ff-mobile-followup-_gyh2g6v/android/patches/src-orca/0003-height-band-edge-leaves.patch
+
+$ git apply /tmp/ff-mobile-followup-_gyh2g6v/android/patches/src-orca/0003-height-band-edge-leaves.patch
+
+$ git apply --check /tmp/ff-mobile-followup-_gyh2g6v/android/patches/src-orca/0004-openvdb-no-initialize.patch
+
+$ git apply /tmp/ff-mobile-followup-_gyh2g6v/android/patches/src-orca/0004-openvdb-no-initialize.patch
+
+$ git apply --check /tmp/ff-mobile-followup-_gyh2g6v/android/patches/src-orca/0005-step-no-xcaf-presentation.patch
+
+$ git apply /tmp/ff-mobile-followup-_gyh2g6v/android/patches/src-orca/0005-step-no-xcaf-presentation.patch
+
+$ git apply --check /tmp/ff-mobile-followup-_gyh2g6v/android/patches/src-orca/0006-android-wheel-tags.patch
+error: src/slic3r/plugin/PluginFsUtils.cpp: No such file or directory

@@ -119,6 +119,12 @@ internal fun PluginConfigDialog(pluginKey: String, capability: Plugins.Capabilit
                                         web = this
                                     }
                                 },
+                                onRelease = { view ->
+                                    view.stopLoading()
+                                    view.removeJavascriptInterface("orcaConfigHost")
+                                    view.destroy()
+                                    if (web === view) web = null
+                                },
                                 modifier = Modifier.fillMaxSize(),
                             )
                         }

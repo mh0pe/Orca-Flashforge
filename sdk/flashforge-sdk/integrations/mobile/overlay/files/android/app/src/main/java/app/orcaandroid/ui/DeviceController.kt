@@ -99,9 +99,9 @@ class DeviceController(private val store: Store) {
             val bambu = (connection.type == HostType.BAMBU || connection.type == HostType.BAMBU_SIGNED) && !result.external
             // Bambu printers print .gcode.3mf archives.
             val (file, name) = if (bambu) {
-                files.exportGcode3mf(connection.type.name)!! to files.gcodeFileName().removeSuffix(".gcode") + ".gcode.3mf"
+                files.exportGcode3mf(connection.type.name, connection.exportAgentId())!! to files.gcodeFileName().removeSuffix(".gcode") + ".gcode.3mf"
             } else {
-                files.exportedGcode(connection.type.name)!! to files.gcodeFileName()
+                files.exportedGcode(connection.type.name, printerAgent = connection.exportAgentId())!! to files.gcodeFileName()
             }
             dispatch(connection, file, name, startPrint, bambu)
         } catch (e: Exception) {

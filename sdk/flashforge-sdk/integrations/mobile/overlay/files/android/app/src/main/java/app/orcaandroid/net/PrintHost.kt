@@ -45,6 +45,9 @@ data class PrinterConnection(
     fun baseUrl(): String = normalizeUrl(url).substringBefore('#').substringBefore('?').trimEnd('/')
     fun webUiUrl(): String = normalizeUrl(webUrl.ifBlank { url })
 
+    /** Capture before suspending an export, using the same route as its upload. */
+    fun exportAgentId(): String = if (type == HostType.PLUGIN && isConfigured) agentId else ""
+
     fun toJson(): String = JSONObject()
         .put("type", type.id).put("url", url).put("apiKey", apiKey).put("webUrl", webUrl).put("serial", serial).put("agentId", agentId).toString()
 

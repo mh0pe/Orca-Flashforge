@@ -33,4 +33,21 @@ class PluginPrinterHostTest {
         assertFalse(source.copy(agentId="").isConfigured)
         assertFalse(source.copy(serial="").isConfigured)
     }
+    @Test fun exportIdentityDoesNotFollowLaterConnectionChanges() {
+        var selected = PrinterConnection(HostType.PLUGIN, "https://printer.example", serial="synthetic",
+            agentId="io.github.mh0pe.flashforge")
+        val captured = selected.exportAgentId()
+        selected = selected.copy(agentId="another.loaded.agent")
+        assertEquals("io.github.mh0pe.flashforge", captured)
+        assertEquals("another.loaded.agent", selected.exportAgentId())
+    }
+    @Test fun absentAndNonAgentRoutesCannotReuseAnOldAgentIdentity() {
+        val old = PrinterConnection(HostType.PLUGIN, "https://printer.example", serial="synthetic",
+            agentId="io.github.mh0pe.flashforge")
+        assertEquals("", old.copy(type=HostType.OCTOPRINT).exportAgentId())
+        assertEquals("", old.copy(serial="").exportAgentId())
+        assertEquals("", old.copy(agentId="").exportAgentId())
+        val absent: PrinterConnection? = null
+        assertEquals("", absent?.exportAgentId().orEmpty())
+    }
 }

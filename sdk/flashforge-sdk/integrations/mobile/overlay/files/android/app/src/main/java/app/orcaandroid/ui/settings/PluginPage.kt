@@ -60,8 +60,8 @@ internal fun PluginPageDialog(pluginKey: String, capability: String, onClose: ()
             if (m.pluginKey == pluginKey && m.capability == capability) view.evaluateJavascript(dispatchScript(m.json), null)
         }
     }
-    DisposableEffect(Unit) {
-        onDispose { scope.launch { Plugins.closePage(pluginKey, capability) } }
+    DisposableEffect(pluginKey, capability) {
+        onDispose { Plugins.closeDisposedPage(pluginKey, capability) }
     }
 
     val bridge = remember {
@@ -117,6 +117,12 @@ internal fun PluginPageDialog(pluginKey: String, capability: String, onClose: ()
                                         loadDataWithBaseURL(null, withBridge(page), "text/html", "utf-8", null)
                                         web = this
                                     }
+                                },
+                                onRelease = { view ->
+                                    view.stopLoading()
+                                    view.removeJavascriptInterface("wx")
+                                    view.destroy()
+                                    if (web === view) web = null
                                 },
                                 modifier = Modifier.fillMaxSize(),
                             )

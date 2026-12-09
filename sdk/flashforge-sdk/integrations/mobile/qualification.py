@@ -12,12 +12,52 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 
+REQUIRED_HOST_TESTS = frozenset({
+    "disconnectedTelemetryDoesNotLookCurrent",
+    "reportedHostUnitsRemainExplicit",
+    "unsupportedStateAndOutOfRangeProgressStayUnknown",
+    "connectionIdentityRoundTripsWithoutLosingAgent",
+    "exportIdentityDoesNotFollowLaterConnectionChanges",
+    "absentAndNonAgentRoutesCannotReuseAnOldAgentIdentity",
+})
+HOST_TEST_CLASS = "app.orcaandroid.net.PluginPrinterHostTest"
+
+
 def sha(path):
     digest = hashlib.sha256()
     with path.open("rb") as stream:
         for block in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def inspect_jvm_reports(reports):
+    if not reports:
+        raise ValueError("no JVM unit test results were produced")
+    totals = {"tests": 0, "failures": 0, "errors": 0, "skipped": 0}
+    required = {}
+    for report in reports:
+        root = ET.parse(report).getroot()
+        # Counting actual cases avoids trusting aggregate counts that can claim
+        # execution while every relevant case was omitted or skipped.
+        for case in root.iter("testcase"):
+            totals["tests"] += 1
+            for tag, key in (("failure", "failures"), ("error", "errors"), ("skipped", "skipped")):
+                totals[key] += case.find(tag) is not None
+            if case.get("classname") == HOST_TEST_CLASS and case.get("name") in REQUIRED_HOST_TESTS:
+                name = case.get("name")
+                if name in required:
+                    raise ValueError("duplicate mobile host regression result: " + name)
+                if (case.get("status", "run").lower() not in {"run", "passed"}
+                        or any(case.find(tag) is not None for tag in ("failure", "error", "skipped", "disabled"))):
+                    raise ValueError("mobile host regression did not pass: " + name)
+                required[name] = True
+    if set(required) != REQUIRED_HOST_TESTS:
+        raise ValueError("required mobile host regressions are missing: "
+                         + ", ".join(sorted(REQUIRED_HOST_TESTS - set(required))))
+    if totals["tests"] <= totals["skipped"] or totals["failures"] or totals["errors"]:
+        raise ValueError("JVM unit tests contain failures or no executed cases")
+    return dict(totals, required_host_tests=sorted(required))
 
 
 def main(args):
@@ -56,19 +96,9 @@ def main(args):
                 raise ValueError("APK extension differs from the recorded native build")
             receipt["packaged_extension"] = manifest
         reports = sorted(args.test_reports.rglob("TEST-*.xml"))
-        if not reports:
-            raise ValueError("no JVM unit test results were produced")
-        totals = {"tests": 0, "failures": 0, "errors": 0, "skipped": 0}
         for report in reports:
-            root = ET.parse(report).getroot()
-            suites = [root] if root.tag == "testsuite" else list(root.iter("testsuite"))
-            for suite in suites:
-                for key in totals:
-                    totals[key] += int(suite.attrib.get(key, "0"))
             receipt["files"][str(report)] = {"sha256": sha(report), "bytes": report.stat().st_size}
-        receipt["jvm_tests"] = totals
-        if not totals["tests"] or totals["failures"] or totals["errors"]:
-            raise ValueError("JVM unit tests contain failures or no executed cases")
+        receipt["jvm_tests"] = inspect_jvm_reports(reports)
         receipt["files"][apk.name] = {"sha256": sha(apk), "bytes": apk.stat().st_size}
         receipt["status"] = "passed"
         return 0

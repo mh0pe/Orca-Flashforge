@@ -253,13 +253,27 @@ JNIEXPORT jstring JNICALL Java_app_orcaandroid_plugins_PluginNative_runScript(JN
 }
 
 JNIEXPORT jstring JNICALL Java_app_orcaandroid_plugins_PluginNative_postProcess(JNIEnv *env, jobject, jint plate, jstring gcode_path,
-                                                                                jstring host, jstring output_name)
+                                                                                jstring host, jstring output_name, jstring printer_agent)
 {
     return guarded(env, [&]() -> json {
         auto config = orca::OrcaEngine::instance().slice_config(plate);
         if (!config)
             return {{"messages", json::array()}};
-        return orca::plugins::post_process(*config, str(env, gcode_path), str(env, host), str(env, output_name));
+        const auto* selected_capabilities = config->opt<Slic3r::ConfigOptionStrings>("slicing_pipeline_plugin");
+        if (!selected_capabilities || selected_capabilities->values.empty())
+            return {{"messages", json::array()}};
+        const auto selected = str(env, printer_agent);
+        if (!selected.empty()) {
+            const auto agents = orca::plugins::agents::call("list", json::object()).at("agents");
+            bool found = false;
+            for (const auto& agent : agents) if (agent.at("id").get<std::string>() == selected) found = true;
+            if (!found) throw std::invalid_argument("The selected export agent is not loaded");
+        }
+        // The export owns a snapshot. A later connection selection and any
+        // stale printer_agent in the sliced preset cannot change this route.
+        Slic3r::DynamicPrintConfig resolved(*config);
+        resolved.set_key_value("printer_agent", new Slic3r::ConfigOptionString(selected));
+        return orca::plugins::post_process(resolved, str(env, gcode_path), str(env, host), str(env, output_name));
     });
 }
 

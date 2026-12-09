@@ -24,6 +24,20 @@ namespace orca::plugins::agents {
 using json = nlohmann::json;
 using namespace Slic3r;
 namespace {
+struct Transfer {
+    uint64_t id;
+    bool started = false;
+    PermissionCancellation cancelled = std::make_shared<std::atomic<bool>>(false);
+};
+struct Lease {
+    uint64_t id;
+    std::mutex close_mutex;
+    unsigned calls = 0;
+    bool closing = false;
+    bool close_complete = false;
+    int close_result = 0;
+    std::shared_ptr<Transfer> transfer;
+};
 struct Session {
     uint64_t id;
     std::string plugin_key;
@@ -40,15 +54,18 @@ struct Session {
     int close_result = 0;
     bool connected = false;
     int connection_status = -1;
-    unsigned leases = 1;
+    std::map<uint64_t, std::shared_ptr<Lease>> leases;
     unsigned calls = 0;
-    bool upload_active = false;
-    std::atomic<bool> cancelled{false};
+    std::shared_ptr<Transfer> transfer;
+    PermissionCancellation setup_cancelled = std::make_shared<std::atomic<bool>>(false);
 };
 std::mutex registry_mutex;
+std::mutex open_mutex;
 std::shared_mutex admission_mutex;
 std::map<uint64_t, std::shared_ptr<Session>> sessions;
 std::atomic<uint64_t> next_id{1};
+std::atomic<uint64_t> next_lease{1};
+std::atomic<uint64_t> next_transfer{1};
 
 struct MainTask {
     std::weak_ptr<Session> owner;
@@ -81,42 +98,87 @@ std::shared_ptr<Session> find(uint64_t id)
 
 struct Call {
     std::shared_ptr<Session> session;
-    explicit Call(std::shared_ptr<Session> s) : session(std::move(s)) {
+    std::shared_ptr<Lease> lease;
+    explicit Call(std::shared_ptr<Session> s, std::shared_ptr<Lease> l = {})
+        : session(std::move(s)), lease(std::move(l)) {
         std::lock_guard<std::mutex> lock(session->mutex);
-        if (session->closing) throw std::runtime_error("Printer-agent handle is stopping");
+        if (session->closing || (lease && lease->closing))
+            throw std::runtime_error("Printer-agent lease is stopping");
         ++session->calls;
+        if (lease) ++lease->calls;
     }
     ~Call() {
         std::lock_guard<std::mutex> lock(session->mutex);
         --session->calls;
+        if (lease) --lease->calls;
         session->changed.notify_all();
     }
 };
 
 struct Upload {
     std::shared_ptr<Session> session;
-    explicit Upload(std::shared_ptr<Session> value) : session(std::move(value)) {
+    std::shared_ptr<Lease> lease;
+    std::shared_ptr<Transfer> transfer;
+    Upload(std::shared_ptr<Session> s, std::shared_ptr<Lease> l, uint64_t id)
+        : session(std::move(s)), lease(std::move(l)) {
         std::lock_guard<std::mutex> lock(session->mutex);
-        if (session->closing || session->upload_active)
-            throw std::runtime_error("A printer-agent transfer is active or stopping");
-        session->upload_active = true;
-        session->cancelled.store(false);
+        transfer = lease->transfer;
+        if (session->closing || lease->closing || !transfer || transfer->id != id
+            || session->transfer != transfer || transfer->started)
+            throw std::runtime_error("Printer-agent transfer reservation is stale or stopping");
+        transfer->started = true;
     }
     ~Upload() {
         std::lock_guard<std::mutex> lock(session->mutex);
-        session->upload_active = false;
+        if (session->transfer == transfer) session->transfer.reset();
+        if (lease->transfer == transfer) lease->transfer.reset();
         session->changed.notify_all();
     }
 };
 
-void emit(const std::shared_ptr<Session>& session, const json& event)
+std::shared_ptr<Lease> find_lease(const std::shared_ptr<Session>& session, uint64_t id)
 {
-    {
+    std::lock_guard<std::mutex> lock(session->mutex);
+    const auto it = session->leases.find(id);
+    if (it == session->leases.end()) throw std::runtime_error("Printer-agent lease is closed");
+    return it->second;
+}
+
+void emit(const std::shared_ptr<Session>& session, const json& event,
+          const std::shared_ptr<Lease>& only = {})
+{
+    std::vector<std::shared_ptr<Lease>> recipients;
+    if (only) recipients.push_back(only);
+    else {
         std::lock_guard<std::mutex> lock(session->mutex);
-        if (session->closing) return;
+        for (const auto& item : session->leases)
+            if (!item.second->closing) recipients.push_back(item.second);
     }
     const auto listener = host().agent_event;
-    if (listener) listener(session->id, event.dump());
+    if (!listener) return;
+    for (const auto& lease : recipients) {
+        try {
+            Call delivery(session, lease);
+            auto owned = event;
+            owned["lease"] = lease->id;
+            listener(session->id, owned.dump());
+        } catch (const std::runtime_error&) {
+            // A closing lease cannot receive a late event from another owner.
+        }
+    }
+}
+
+template<class Function>
+void receive(const std::weak_ptr<Session>& weak, Function&& function)
+{
+    const auto session = weak.lock();
+    if (!session) return;
+    try {
+        Call admission(session);
+        function(session);
+    } catch (const std::runtime_error&) {
+        // Callback admission is revoked before the shared connection is closed.
+    }
 }
 
 void discard_tasks(const std::shared_ptr<Session>& session)
@@ -138,23 +200,23 @@ void discard_tasks(const std::shared_ptr<Session>& session)
     released.clear();
 }
 
-int stop(const std::shared_ptr<Session>& session, bool force)
+int stop(const std::shared_ptr<Session>& session)
 {
     std::lock_guard<std::mutex> closer(session->close_mutex);
+    std::vector<PermissionCancellation> cancellations{session->setup_cancelled};
     {
         std::lock_guard<std::mutex> lock(session->mutex);
         if (session->close_complete) return session->close_result;
-        if (!force && session->leases > 1) {
-            --session->leases;
-            return 0;
+        for (const auto& item : session->leases) {
+            item.second->closing = true;
+            if (item.second->transfer) cancellations.push_back(item.second->transfer->cancelled);
         }
-        session->leases = 0;
         session->closing = true;
-        session->cancelled.store(true);
+        for (const auto& cancellation : cancellations) cancellation->store(true);
         session->changed.notify_all();
     }
     // Never hold the session/registry state mutex across plugin I/O or joins.
-    cancel_permission_requests(session->plugin_key);
+    for (const auto& cancellation : cancellations) cancel_permission_scope(cancellation);
     int result = 0;
     try {
         session->agent->set_on_local_message_fn(nullptr);
@@ -172,6 +234,13 @@ int stop(const std::shared_ptr<Session>& session, bool force)
             result = ORCA_NETWORK_ERR_CAP_NOT_AVAILABLE;
         session->close_result = result;
         session->close_complete = true;
+        for (const auto& item : session->leases) {
+            if (!item.second->close_complete) {
+                item.second->close_result = result;
+                item.second->close_complete = true;
+            }
+        }
+        session->changed.notify_all();
     }
     if (result == 0) {
         std::lock_guard<std::mutex> lock(registry_mutex);
@@ -179,6 +248,42 @@ int stop(const std::shared_ptr<Session>& session, bool force)
     }
     // A failed shutdown is retained so a repeated close cannot report a false join.
     return result;
+}
+
+int close_lease(const std::shared_ptr<Session>& session, const std::shared_ptr<Lease>& lease)
+{
+    std::lock_guard<std::mutex> closer(lease->close_mutex);
+    bool last = true;
+    PermissionCancellation cancellation;
+    {
+        std::lock_guard<std::mutex> lock(session->mutex);
+        if (lease->close_complete) return lease->close_result;
+        lease->closing = true;
+        if (lease->transfer) {
+            cancellation = lease->transfer->cancelled;
+            cancellation->store(true);
+        }
+        for (const auto& item : session->leases)
+            if (!item.second->closing) { last = false; break; }
+        if (last) session->closing = true;
+        session->changed.notify_all();
+    }
+    if (cancellation) cancel_permission_scope(cancellation);
+    if (last) return stop(session);
+    std::unique_lock<std::mutex> lock(session->mutex);
+    const auto joined = session->changed.wait_for(lock, std::chrono::seconds(5), [&] { return lease->calls == 0; });
+    if (!lease->close_complete) {
+        lease->close_result = joined ? 0 : ORCA_NETWORK_ERR_CAP_NOT_AVAILABLE;
+        lease->close_complete = true;
+    }
+    if (joined && lease->transfer && !lease->transfer->started) {
+        if (session->transfer == lease->transfer) session->transfer.reset();
+        lease->transfer.reset();
+    }
+    // Keep failed leases until a later package shutdown also joins their calls.
+    // Successful callers retain their close result in PluginPrinterHost.
+    if (joined && lease->close_result == 0) session->leases.erase(lease->id);
+    return lease->close_result;
 }
 
 std::vector<std::pair<std::string, std::shared_ptr<IPrinterAgent>>> available()
@@ -201,6 +306,7 @@ std::vector<std::pair<std::string, std::shared_ptr<IPrinterAgent>>> available()
 json open(const json& args)
 {
     std::shared_lock<std::shared_mutex> lifetime(admission_mutex);
+    std::lock_guard<std::mutex> opening(open_mutex);
     auto agent_id = string_field(args, "agent_id");
     PrinterConnectionParams connection;
     connection.dev_id = string_field(args, "dev_id");
@@ -212,12 +318,17 @@ json open(const json& args)
     connection.ca_file = args.value("ca_file", std::string{});
     auto candidates = available();
     std::shared_ptr<Session> session;
+    auto lease = std::make_shared<Lease>();
+    lease->id = next_lease.fetch_add(1);
     std::unique_lock<std::mutex> setup;
     for (auto& candidate : candidates) {
         if (candidate.second->get_agent_info().id != agent_id) continue;
-        std::lock_guard<std::mutex> lock(registry_mutex);
-        for (const auto& item : sessions) {
-            auto existing = item.second;
+        std::vector<std::shared_ptr<Session>> current_sessions;
+        {
+            std::lock_guard<std::mutex> lock(registry_mutex);
+            for (const auto& item : sessions) current_sessions.push_back(item.second);
+        }
+        for (const auto& existing : current_sessions) {
             if (existing->agent_id != agent_id) continue;
             std::lock_guard<std::mutex> state(existing->mutex);
             const auto& current = existing->connection;
@@ -226,11 +337,10 @@ json open(const json& args)
                 || current.username != connection.username || current.use_ssl != connection.use_ssl
                 || current.ca_file != connection.ca_file)
                 throw std::runtime_error("Printer agent is already attached to another connection or is stopping");
-            if (existing->leases >= 256) throw std::runtime_error("Printer-agent lease limit reached");
-            ++existing->leases;
-            return {{"handle", existing->id}};
+            if (existing->leases.size() >= 256) throw std::runtime_error("Printer-agent lease limit reached");
+            existing->leases.emplace(lease->id, lease);
+            return {{"handle", existing->id}, {"lease", lease->id}};
         }
-        if (sessions.size() >= 8) throw std::runtime_error("Printer-agent session limit reached");
         session = std::make_shared<Session>();
         setup = std::unique_lock<std::mutex>(session->close_mutex);
         session->id = next_id.fetch_add(1);
@@ -238,11 +348,17 @@ json open(const json& args)
         session->agent_id = agent_id;
         session->connection = std::move(connection);
         session->agent = std::move(candidate.second);
-        sessions.emplace(session->id, session);
+        session->leases.emplace(lease->id, lease);
+        {
+            std::lock_guard<std::mutex> lock(registry_mutex);
+            if (sessions.size() >= 8) throw std::runtime_error("Printer-agent session limit reached");
+            sessions.emplace(session->id, session);
+        }
         break;
     }
     if (!session) throw std::runtime_error("Selected printer-agent extension is not loaded");
     try {
+        PermissionRequestScope permission_owner(session->setup_cancelled);
         auto address = session->connection.host;
         if (address.find(':') != std::string::npos && address.front() != '[') address = "[" + address + "]";
         if (!session->connection.port.empty()) address += ":" + session->connection.port;
@@ -265,36 +381,35 @@ json open(const json& args)
             if (!post || !post(id)) discard_tasks(owner);
         }));
         checked(session->agent->set_on_local_connect_fn([weak](int status, std::string, std::string) {
-            auto current = weak.lock();
-            if (!current) return;
-            {
-                std::lock_guard<std::mutex> lock(current->mutex);
-                if (current->closing) return;
-                current->connection_status = status;
-                current->connected = status == 0;
-                current->changed.notify_all();
-            }
-            emit(current, {{"kind", "connection"}, {"status", status}});
+            receive(weak, [status](const auto& current) {
+                {
+                    std::lock_guard<std::mutex> lock(current->mutex);
+                    current->connection_status = status;
+                    current->connected = status == 0;
+                    current->changed.notify_all();
+                }
+                emit(current, {{"kind", "connection"}, {"status", status}});
+            });
         }));
         checked(session->agent->set_on_printer_connected_fn([weak](std::string) {
-            if (auto current = weak.lock()) {
+            receive(weak, [](const auto& current) {
                 std::lock_guard<std::mutex> lock(current->mutex);
                 if (!current->closing) current->connected = true;
                 current->changed.notify_all();
-            }
+            });
         }));
         checked(session->agent->set_on_local_message_fn([weak](std::string, std::string payload) {
-            auto current = weak.lock();
-            if (!current || payload.size() > 1500000) return;
-            auto document = json::parse(payload, nullptr, false);
-            if (!document.is_object()) return;
-            {
-                std::lock_guard<std::mutex> lock(current->mutex);
-                if (current->closing) return;
-                if (document.contains("print")) current->message = std::move(document);
-                current->changed.notify_all();
-            }
-            emit(current, {{"kind", "state"}});
+            if (payload.size() > 1500000) return;
+            receive(weak, [&payload](const auto& current) {
+                auto document = json::parse(payload, nullptr, false);
+                if (!document.is_object()) return;
+                {
+                    std::lock_guard<std::mutex> lock(current->mutex);
+                    if (document.contains("print")) current->message = std::move(document);
+                    current->changed.notify_all();
+                }
+                emit(current, {{"kind", "state"}});
+            });
         }));
         checked(session->agent->set_user_selected_machine(session->connection.dev_id));
         checked(session->agent->connect_printer(session->connection));
@@ -304,10 +419,10 @@ json open(const json& args)
             session->changed.notify_all();
         }
         setup.unlock();
-        return {{"handle", session->id}};
+        return {{"handle", session->id}, {"lease", lease->id}};
     } catch (...) {
         if (setup.owns_lock()) setup.unlock();
-        stop(session, true);
+        stop(session);
         throw;
     }
 }
@@ -355,24 +470,48 @@ json call(const std::string& operation, const json& args)
     }
     if (operation == "open") return open(args);
     const auto session = find(args.at("handle").get<uint64_t>());
-    if (operation == "cancel") {
-        session->cancelled.store(true);
-        return {{"cancellation_requested", true}};
-    }
+    const auto lease = find_lease(session, args.at("lease").get<uint64_t>());
     if (operation == "close") {
-        checked(stop(session, false));
+        checked(close_lease(session, lease));
         return {{"closed", true}};
     }
-    Call admission(session);
+    Call admission(session, lease);
+    if (operation == "upload_prepare") {
+        std::lock_guard<std::mutex> lock(session->mutex);
+        if (session->closing || lease->closing || session->transfer)
+            throw std::runtime_error("A printer-agent transfer is active or stopping");
+        auto transfer = std::make_shared<Transfer>();
+        transfer->id = next_transfer.fetch_add(1);
+        lease->transfer = transfer;
+        session->transfer = transfer;
+        return {{"transfer", transfer->id}};
+    }
+    if (operation == "cancel" || operation == "upload_release") {
+        PermissionCancellation cancellation;
+        {
+            std::lock_guard<std::mutex> lock(session->mutex);
+            const auto transfer = lease->transfer;
+            if (!transfer || transfer->id != args.at("transfer").get<uint64_t>())
+                return {{"cancellation_requested", false}};
+            cancellation = transfer->cancelled;
+            cancellation->store(true);
+            if (operation == "upload_release" && !transfer->started) {
+                if (session->transfer == transfer) session->transfer.reset();
+                lease->transfer.reset();
+            }
+        }
+        cancel_permission_scope(cancellation);
+        return {{"cancellation_requested", true}};
+    }
     if (operation == "state") {
         auto timeout = args.value("wait_ms", 0);
         if (timeout < 0 || timeout > 1000) throw std::invalid_argument("Invalid state wait deadline");
         std::unique_lock<std::mutex> lock(session->mutex);
         session->changed.wait_for(lock, std::chrono::milliseconds(timeout), [&] {
-            return session->closing || !session->message.empty();
+            return session->closing || lease->closing || !session->message.empty();
         });
         return {{"connected", session->connected}, {"connection_status", session->connection_status},
-                {"message", session->message}, {"closing", session->closing}};
+                {"message", session->message}, {"closing", session->closing || lease->closing}};
     }
     if (operation == "job") {
         const auto action = string_field(args, "action");
@@ -383,7 +522,8 @@ json call(const std::string& operation, const json& args)
         return {{"queued", true}, {"execution_observed", false}};
     }
     if (operation == "upload") {
-        Upload transfer(session);
+        Upload transfer(session, lease, args.at("transfer").get<uint64_t>());
+        PermissionRequestScope permission_owner(transfer.transfer->cancelled);
         PrintParams params{};
         params.dev_id = session->connection.dev_id;
         params.filename = string_field(args, "filename");
@@ -403,11 +543,12 @@ json call(const std::string& operation, const json& args)
         permission.fs_read = {params.filename};
         if (!PluginAuditManager::instance().request_permissions(session->plugin_key, permission))
             throw std::runtime_error("Plugin file permission was not granted");
-        if (session->cancelled.load()) throw std::runtime_error("Printer-agent transfer was cancelled before dispatch");
-        auto progress = [session](int stage, int code, std::string) {
-            emit(session, {{"kind", "progress"}, {"stage", stage}, {"code", code}});
+        if (transfer.transfer->cancelled->load()) throw std::runtime_error("Printer-agent transfer was cancelled before dispatch");
+        const auto transfer_id = transfer.transfer->id;
+        auto progress = [session, lease, transfer_id](int stage, int code, std::string) {
+            emit(session, {{"kind", "progress"}, {"stage", stage}, {"code", code}, {"transfer", transfer_id}}, lease);
         };
-        auto cancelled = [session] { return session->cancelled.load(); };
+        auto cancelled = [owner = transfer.transfer] { return owner->cancelled->load(); };
         const auto result = args.value("start_print", false)
             ? session->agent->start_local_print(params, progress, cancelled)
             : session->agent->start_send_gcode_to_sdcard(params, progress, cancelled, nullptr);
@@ -426,7 +567,7 @@ bool close_plugin(const std::string& key)
             if (key.empty() || item.second->plugin_key == key) owned.push_back(item.second);
     }
     bool complete = true;
-    for (const auto& session : owned) complete = stop(session, true) == 0 && complete;
+    for (const auto& session : owned) complete = stop(session) == 0 && complete;
     return complete;
 }
 

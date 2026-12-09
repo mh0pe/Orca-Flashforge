@@ -1,0 +1,703 @@
+diff --git a/src/libslic3r/Format/AssimpImport.cpp b/src/libslic3r/Format/AssimpImport.cpp
+index 0ab728f30558bfe4ec180da6cdd441fc9792a981..5942b824e9741c73400b0bdf2012fd7abc694d8d 100644
+--- a/src/libslic3r/Format/AssimpImport.cpp
++++ b/src/libslic3r/Format/AssimpImport.cpp
+@@ -21,10 +21,13 @@
+ #include <boost/nowide/fstream.hpp>
+ 
+ #include <array>
++#include <algorithm>
++#include <cmath>
+ #include <cstddef>
+ #include <cstdint>
+ #include <ios>
+ #include <limits>
++#include <map>
+ #include <sstream>
+ #include <string>
+ #include <utility>
+@@ -44,6 +47,10 @@ void clear_textured_mesh(TexturedMesh& out)
+     out.material_ids.clear();
+     out.material_texture_map.clear();
+     out.material_colors.clear();
++    out.material_texture_bindings.clear();
++    out.vertex_colors.clear();
++    out.precomputed_face_colors.clear();
++    out.precomputed_vertex_colors.clear();
+ }
+ 
+ void set_error_message(std::string* error_message, const std::string& message)
+@@ -60,7 +67,8 @@ bool is_fbx_path(const std::string& path)
+ bool should_flip_uvs(const std::string& path)
+ {
+     return boost::algorithm::iends_with(path, ".fbx") ||
+-           boost::algorithm::iends_with(path, ".glb");
++           boost::algorithm::iends_with(path, ".glb") ||
++           boost::algorithm::iends_with(path, ".gltf");
+ }
+ 
+ unsigned int assimp_import_flags(const std::string& path)
+@@ -160,18 +168,30 @@ bool read_embedded_texture(const aiTexture& texture, TextureImage& out)
+     return !out.data.empty();
+ }
+ 
+-bool get_material_texture(const aiMaterial& material, aiString& texture_path)
++TextureWrapMode texture_wrap_mode(aiTextureMapMode mode)
+ {
+-    if (material.GetTextureCount(aiTextureType_DIFFUSE) > 0 &&
+-        material.GetTexture(aiTextureType_DIFFUSE, 0, &texture_path) == AI_SUCCESS) {
+-        return true;
++    switch (mode) {
++    case aiTextureMapMode_Clamp: return TextureWrapMode::ClampToEdge;
++    case aiTextureMapMode_Mirror: return TextureWrapMode::MirroredRepeat;
++    case aiTextureMapMode_Decal: return TextureWrapMode::Decal;
++    case aiTextureMapMode_Wrap: return TextureWrapMode::Repeat;
++    default: return TextureWrapMode::Repeat;
+     }
++}
+ 
+-    if (material.GetTextureCount(aiTextureType_BASE_COLOR) > 0 &&
+-        material.GetTexture(aiTextureType_BASE_COLOR, 0, &texture_path) == AI_SUCCESS) {
+-        return true;
++bool get_material_texture(const aiMaterial& material, aiString& texture_path, MaterialTextureBinding& binding)
++{
++    for (const auto type : {aiTextureType_DIFFUSE, aiTextureType_BASE_COLOR}) {
++        aiTextureMapMode modes[3]{aiTextureMapMode_Wrap, aiTextureMapMode_Wrap, aiTextureMapMode_Wrap};
++        unsigned int uv_channel = 0;
++        if (material.GetTextureCount(type) > 0 &&
++            material.GetTexture(type, 0, &texture_path, nullptr, &uv_channel, nullptr, nullptr, modes) == AI_SUCCESS) {
++            binding.wrap_u = texture_wrap_mode(modes[0]);
++            binding.wrap_v = texture_wrap_mode(modes[1]);
++            binding.uv_channel = uv_channel;
++            return true;
++        }
+     }
+-
+     return false;
+ }
+ 
+@@ -185,23 +205,43 @@ std::array<float, 4> get_material_color(const aiMaterial& material)
+     return {1.f, 1.f, 1.f, 1.f};
+ }
+ 
+-bool collect_mesh(const aiMesh& mesh, size_t& vertex_offset, TexturedMesh& out, std::string& error)
++bool collect_mesh(const aiMesh& mesh, size_t& vertex_offset, TexturedMesh& out, bool& has_vertex_colors, std::string& error)
+ {
+     if (mesh.mNumVertices > static_cast<size_t>(std::numeric_limits<int>::max()) - vertex_offset) {
+         error = "Assimp mesh has too many vertices for TexturedMesh indices";
+         return false;
+     }
+ 
++    const std::size_t material = mesh.mMaterialIndex;
++    const MaterialTextureBinding binding = material < out.material_texture_bindings.size()
++        ? out.material_texture_bindings[material] : MaterialTextureBinding{};
++    const std::array<float, 4> factor = material < out.material_colors.size()
++        ? out.material_colors[material] : std::array<float, 4>{1.f, 1.f, 1.f, 1.f};
++    const bool colored = mesh.HasVertexColors(0);
++    has_vertex_colors = has_vertex_colors || colored;
+     for (unsigned int i = 0; i < mesh.mNumVertices; ++i) {
+         const aiVector3D& v = mesh.mVertices[i];
+         out.vertices.push_back({v.x, v.y, v.z});
+ 
+-        if (mesh.HasTextureCoords(0)) {
+-            const aiVector3D& uv = mesh.mTextureCoords[0][i];
++        if (binding.uv_channel < AI_MAX_NUMBER_OF_TEXTURECOORDS && mesh.HasTextureCoords(binding.uv_channel)) {
++            const aiVector3D& uv = mesh.mTextureCoords[binding.uv_channel][i];
+             out.uvs.push_back({uv.x, uv.y});
+         } else {
+             out.uvs.push_back({0.f, 0.f});
+         }
++        const aiColor4D authored = colored ? mesh.mColors[0][i] : aiColor4D(1.f, 1.f, 1.f, 1.f);
++        const std::array<float, 4> color{texture_sampling::unit(authored.r), texture_sampling::unit(authored.g),
++                                       texture_sampling::unit(authored.b), texture_sampling::unit(authored.a)};
++        out.vertex_colors.push_back(color);
++        if (out.textures.empty()) {
++            std::array<float, 4> display_color;
++            for (std::size_t channel = 0; channel < 4; ++channel) {
++                const float value = color[channel] * texture_sampling::unit(factor[channel]);
++                display_color[channel] = channel < 3 && binding.linear_color_factors
++                    ? texture_sampling::linear_to_srgb(value) : value;
++            }
++            out.precomputed_vertex_colors.push_back(display_color);
++        }
+     }
+ 
+     const int material_index = static_cast<int>(mesh.mMaterialIndex);
+@@ -226,10 +266,13 @@ bool collect_mesh(const aiMesh& mesh, size_t& vertex_offset, TexturedMesh& out,
+     return true;
+ }
+ 
+-void collect_materials(const aiScene& scene, const boost::filesystem::path& base_dir, TexturedMesh& out)
++void collect_materials(const aiScene& scene, const boost::filesystem::path& base_dir, bool linear_colors, TexturedMesh& out)
+ {
+     out.material_texture_map.assign(scene.mNumMaterials, -1);
+     out.material_colors.assign(scene.mNumMaterials, {1.f, 1.f, 1.f, 1.f});
++    out.material_texture_bindings.assign(scene.mNumMaterials, MaterialTextureBinding{});
++    std::map<const aiTexture*, int> embedded_images;
++    std::map<std::string, int> external_images;
+ 
+     for (unsigned int material_index = 0; material_index < scene.mNumMaterials; ++material_index) {
+         const aiMaterial* material = scene.mMaterials[material_index];
+@@ -237,14 +280,22 @@ void collect_materials(const aiScene& scene, const boost::filesystem::path& base
+             continue;
+ 
+         out.material_colors[material_index] = get_material_color(*material);
++        auto& binding = out.material_texture_bindings[material_index];
++        binding.linear_color_factors = linear_colors;
+ 
+         aiString texture_path;
+-        if (!get_material_texture(*material, texture_path))
++        if (!get_material_texture(*material, texture_path, binding))
+             continue;
+ 
+         TextureImage image;
+         const aiTexture* embedded_texture = scene.GetEmbeddedTexture(texture_path.C_Str());
++        std::string external_path;
+         if (embedded_texture) {
++            const auto existing = embedded_images.find(embedded_texture);
++            if (existing != embedded_images.end()) {
++                out.material_texture_map[material_index] = existing->second;
++                continue;
++            }
+             if (!read_embedded_texture(*embedded_texture, image))
+                 continue;
+         } else {
+@@ -255,6 +306,12 @@ void collect_materials(const aiScene& scene, const boost::filesystem::path& base
+                                            << texture_path.C_Str();
+                 continue;
+             }
++            external_path = resolved.string();
++            const auto existing = external_images.find(external_path);
++            if (existing != external_images.end()) {
++                out.material_texture_map[material_index] = existing->second;
++                continue;
++            }
+             if (!read_external_texture_file(resolved, image)) {
+                 BOOST_LOG_TRIVIAL(warning) << "AssimpImport: failed to read texture: "
+                                            << resolved;
+@@ -263,6 +320,10 @@ void collect_materials(const aiScene& scene, const boost::filesystem::path& base
+         }
+ 
+         out.material_texture_map[material_index] = static_cast<int>(out.textures.size());
++        if (embedded_texture)
++            embedded_images[embedded_texture] = out.material_texture_map[material_index];
++        else
++            external_images[external_path] = out.material_texture_map[material_index];
+         out.textures.push_back(std::move(image));
+     }
+ }
+@@ -301,13 +362,16 @@ bool load_assimp_textured_model(const std::string& path, TexturedMesh& out, std:
+         return false;
+     }
+ 
++    const bool linear_colors = boost::algorithm::iends_with(path, ".glb") || boost::algorithm::iends_with(path, ".gltf");
++    collect_materials(*scene, boost::filesystem::path(path).parent_path(), linear_colors, out);
+     size_t vertex_offset = 0;
++    bool has_vertex_colors = false;
+     for (unsigned int mesh_index = 0; mesh_index < scene->mNumMeshes; ++mesh_index) {
+         const aiMesh* mesh = scene->mMeshes[mesh_index];
+         if (!mesh || !mesh->HasPositions())
+             continue;
+         std::string mesh_error;
+-        if (!collect_mesh(*mesh, vertex_offset, out, mesh_error)) {
++        if (!collect_mesh(*mesh, vertex_offset, out, has_vertex_colors, mesh_error)) {
+             const std::string message = mesh_error + ": " + path;
+             BOOST_LOG_TRIVIAL(error) << "AssimpImport: " << message;
+             set_error_message(error_message, message);
+@@ -324,7 +388,10 @@ bool load_assimp_textured_model(const std::string& path, TexturedMesh& out, std:
+         return false;
+     }
+ 
+-    collect_materials(*scene, boost::filesystem::path(path).parent_path(), out);
++    if (!has_vertex_colors)
++        out.vertex_colors.clear();
++    if (out.textures.empty())
++        sample_original_face_colors(out, out.precomputed_face_colors);
+ 
+     BOOST_LOG_TRIVIAL(info) << "AssimpImport: loaded " << out.vertices.size()
+                             << " vertices, " << out.indices.size()
+diff --git a/src/libslic3r/TexturePainting.cpp b/src/libslic3r/TexturePainting.cpp
+index 2f217b1aa2be8acfb67957a30b94b010b3ceee35..1adbfc94d4fb64b0ddc7cbda7615191460e74414 100644
+--- a/src/libslic3r/TexturePainting.cpp
++++ b/src/libslic3r/TexturePainting.cpp
+@@ -60,6 +60,106 @@ static cv::Mat decode_texture_image(const TextureImage& img) {
+     return bgr;
+ }
+ 
++static bool uses_material_sampling(const TexturedMesh& mesh)
++{
++    return !mesh.material_texture_bindings.empty() || !mesh.vertex_colors.empty();
++}
++
++static int material_texture_index(const TexturedMesh& mesh, std::size_t face, std::size_t texture_count)
++{
++    const int material = face < mesh.material_ids.size() ? mesh.material_ids[face] : -1;
++    if (material >= 0 && static_cast<std::size_t>(material) < mesh.material_texture_map.size())
++        return mesh.material_texture_map[material];
++    return mesh.material_texture_map.empty() && texture_count > 0 ? 0 : -1;
++}
++
++static bool used_material_textures_are_decoded(const TexturedMesh& mesh, const std::vector<cv::Mat>& textures)
++{
++    for (std::size_t face = 0; face < mesh.indices.size(); ++face) {
++        const int texture = material_texture_index(mesh, face, textures.size());
++        if (texture < -1 || (texture >= 0 &&
++            (static_cast<std::size_t>(texture) >= textures.size() || textures[texture].empty())))
++            return false;
++    }
++    return true;
++}
++
++static bool sample_bound_texture(const cv::Mat& texture, float u, float v,
++                                 const MaterialTextureBinding& binding, std::array<float, 3>& color)
++{
++    if (!texture_sampling::wrap_coordinate(u, binding.wrap_u, u) ||
++        !texture_sampling::wrap_coordinate(v, binding.wrap_v, v))
++        return false;
++    // Retain the maintained importer's bilinear kernel and pixel convention.
++    const float x = u * (texture.cols - 1);
++    const float y = v * (texture.rows - 1);
++    const int x0 = std::clamp(static_cast<int>(x), 0, texture.cols - 1);
++    const int y0 = std::clamp(static_cast<int>(y), 0, texture.rows - 1);
++    const int x1 = std::min(x0 + 1, texture.cols - 1);
++    const int y1 = std::min(y0 + 1, texture.rows - 1);
++    const float wx = x - x0, wy = y - y0;
++    auto pixel = [&](int row, int column, std::size_t channel) {
++        const auto value = texture.ptr<unsigned char>(row)[column * texture.channels() + 2 - channel];
++        return binding.linear_color_factors ? texture_sampling::srgb_byte_to_linear(value)
++                                            : static_cast<float>(value) / 255.f;
++    };
++    for (std::size_t channel = 0; channel < 3; ++channel) {
++        const float top = pixel(y0, x0, channel) * (1.f - wx) + pixel(y0, x1, channel) * wx;
++        const float bottom = pixel(y1, x0, channel) * (1.f - wx) + pixel(y1, x1, channel) * wx;
++        color[channel] = top * (1.f - wy) + bottom * wy;
++    }
++    return true;
++}
++
++static std::array<float, 3> sample_material_surface(const TexturedMesh& mesh,
++    const std::vector<cv::Mat>& textures, std::size_t face_index, const std::array<float, 3>& weights)
++{
++    const auto& face = mesh.indices[face_index];
++    const int material = face_index < mesh.material_ids.size() ? mesh.material_ids[face_index] : -1;
++    MaterialTextureBinding binding;
++    std::array<float, 4> factor{1.f, 1.f, 1.f, 1.f};
++    if (material >= 0 && static_cast<std::size_t>(material) < mesh.material_texture_bindings.size())
++        binding = mesh.material_texture_bindings[material];
++    if (material >= 0 && static_cast<std::size_t>(material) < mesh.material_colors.size())
++        factor = mesh.material_colors[material];
++
++    float u = 0.f, v = 0.f;
++    std::array<float, 3> vertex_color{0.f, 0.f, 0.f};
++    const float total_weight = weights[0] + weights[1] + weights[2];
++    for (std::size_t corner = 0; corner < 3; ++corner) {
++        const float weight = total_weight > 0.f ? weights[corner] / total_weight : 0.f;
++        const int vertex = face[corner];
++        std::array<float, 2> uv{0.f, 0.f};
++        if (mesh.has_face_uvs() && face_index < mesh.uv_indices.size()) {
++            const int index = mesh.uv_indices[face_index][corner];
++            if (index >= 0 && static_cast<std::size_t>(index) < mesh.uv_coords.size())
++                uv = mesh.uv_coords[index];
++        } else if (vertex >= 0 && static_cast<std::size_t>(vertex) < mesh.uvs.size()) {
++            uv = mesh.uvs[vertex];
++        }
++        u += weight * uv[0];
++        v += weight * uv[1];
++        for (std::size_t channel = 0; channel < 3; ++channel) {
++            const float authored = vertex >= 0 && static_cast<std::size_t>(vertex) < mesh.vertex_colors.size()
++                ? texture_sampling::unit(mesh.vertex_colors[vertex][channel]) : 1.f;
++            vertex_color[channel] += weight * authored;
++        }
++    }
++
++    const int texture = material_texture_index(mesh, face_index, textures.size());
++    std::array<float, 3> sampled{1.f, 1.f, 1.f};
++    if (texture >= 0 && static_cast<std::size_t>(texture) < textures.size() && !textures[texture].empty())
++        sample_bound_texture(textures[texture], u, v, binding, sampled);
++
++    std::array<float, 3> result;
++    for (std::size_t channel = 0; channel < 3; ++channel) {
++        const float composed = sampled[channel] * vertex_color[channel] * texture_sampling::unit(factor[channel]);
++        result[channel] = 255.f * (binding.linear_color_factors ? texture_sampling::linear_to_srgb(composed)
++                                                               : texture_sampling::unit(composed));
++    }
++    return result;
++}
++
+ static void build_tex2color_mesh(
+     const TexturedMesh& textured,
+     tex2color::TriMesh& mesh,
+@@ -289,16 +389,31 @@ bool texture_to_painting(
+     PaintProgressCallback progress,
+     PaintCancelCallback cancel)
+ {
+-    if (textured.vertices.empty() || textured.indices.empty() || textured.textures.empty())
++    const bool material_sampling = uses_material_sampling(textured);
++    if (textured.vertices.empty() || textured.indices.empty() || (!material_sampling && textured.textures.empty()))
++        return false;
++    if (!textured.vertex_colors.empty() && textured.vertex_colors.size() != textured.vertices.size())
+         return false;
+ 
+     cv::Mat texture;
+     tex2color::TriMesh input_mesh;
+     std::vector<std::vector<Vec2f>> uv_coords;
++    std::vector<cv::Mat> decoded_textures;
++    tex2color::SurfaceSampleCallback surface_sampler;
+ 
+     const bool multi_tex = textured.textures.size() > 1 && !textured.material_texture_map.empty();
+ 
+-    if (multi_tex) {
++    if (material_sampling) {
++        decoded_textures.reserve(textured.textures.size());
++        for (const auto& image : textured.textures)
++            decoded_textures.push_back(decode_texture_image(image));
++        if (!used_material_textures_are_decoded(textured, decoded_textures))
++            return false;
++        build_tex2color_mesh(textured, input_mesh, uv_coords);
++        surface_sampler = [&textured, &decoded_textures](std::size_t face, const std::array<float, 3>& barycentric) {
++            return sample_material_surface(textured, decoded_textures, face, barycentric);
++        };
++    } else if (multi_tex) {
+         if (!build_multi_texture_atlas(textured, texture, uv_coords))
+             return false;
+         // Build mesh geometry (atlas UVs already computed above)
+@@ -356,7 +471,7 @@ bool texture_to_painting(
+     bool ok = tex2color::TextureToColor(
+         input_mesh, uv_coords, texture,
+         color_mesh, face_colors,
+-        algo_settings, algo_progress, algo_cancel);
++        algo_settings, algo_progress, algo_cancel, surface_sampler);
+ 
+     if (!ok)
+         return false;
+@@ -710,6 +825,20 @@ bool sample_original_face_colors(
+         decoded_textures.push_back(decode_texture_image(ti));
+     }
+ 
++    if (uses_material_sampling(textured)) {
++        if (!textured.vertex_colors.empty() && textured.vertex_colors.size() != textured.vertices.size())
++            return false;
++        if (!used_material_textures_are_decoded(textured, decoded_textures))
++            return false;
++        out_face_colors.resize(textured.indices.size());
++        for (std::size_t face = 0; face < textured.indices.size(); ++face) {
++            const auto color = sample_material_surface(textured, decoded_textures, face, {1.f / 3.f, 1.f / 3.f, 1.f / 3.f});
++            for (std::size_t channel = 0; channel < 3; ++channel)
++                out_face_colors[face][channel] = static_cast<std::size_t>(std::clamp(color[channel], 0.f, 255.f));
++        }
++        return true;
++    }
++
+     const bool has_mapping = !textured.material_texture_map.empty();
+     const size_t nf = textured.indices.size();
+     out_face_colors.resize(nf);
+diff --git a/src/libslic3r/TexturePainting.hpp b/src/libslic3r/TexturePainting.hpp
+index fc4688620ba8795f39ef744591370310551cf434..888cea8bc968b126217977407ece75bdf654aaa9 100644
+--- a/src/libslic3r/TexturePainting.hpp
++++ b/src/libslic3r/TexturePainting.hpp
+@@ -7,6 +7,8 @@
+ #include <string>
+ #include <vector>
+ 
++#include "TextureSampling.hpp"
++
+ struct indexed_triangle_set;
+ 
+ namespace Slic3r {
+@@ -31,6 +33,12 @@ struct TexturedMesh {
+     std::vector<int>                  material_texture_map;
+     // per-material baseColorFactor (RGBA 0-1), indexed by material index
+     std::vector<std::array<float,4>>  material_colors;
++    // Optional per-material sampler/UV/color-space metadata. An empty vector
++    // preserves the legacy texture-only sampling path for existing callers.
++    std::vector<MaterialTextureBinding> material_texture_bindings;
++    // Authored, unmultiplied vertex RGBA. Absent channels are white when mixed
++    // with colored meshes. Texture and material factors are applied at sampling.
++    std::vector<std::array<float,4>> vertex_colors;
+ 
+     // Per-face independent UV support (for OBJ where the same vertex can have
+     // different texture coordinates on different faces).
+diff --git a/src/libslic3r/TextureSampling.hpp b/src/libslic3r/TextureSampling.hpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..eafa051457f2da81d867134b9cb60aa670ddf1bb
+--- /dev/null
++++ b/src/libslic3r/TextureSampling.hpp
+@@ -0,0 +1,83 @@
++#pragma once
++
++#include <algorithm>
++#include <array>
++#include <cmath>
++
++namespace Slic3r {
++
++enum class TextureWrapMode { Repeat, ClampToEdge, MirroredRepeat, Decal };
++
++// A sampler belongs to a material's texture use, not the shared image pixels.
++struct MaterialTextureBinding {
++    TextureWrapMode wrap_u = TextureWrapMode::Repeat;
++    TextureWrapMode wrap_v = TextureWrapMode::Repeat;
++    unsigned int uv_channel = 0;
++    // glTF factors and vertex colors are linear; encoded base-color images are
++    // sRGB. Legacy callers retain their existing display-RGB arithmetic.
++    bool linear_color_factors = false;
++};
++
++namespace texture_sampling {
++
++inline float unit(float value)
++{
++    return std::isfinite(value) ? std::clamp(value, 0.f, 1.f) : 0.f;
++}
++
++inline float srgb_to_linear(float value)
++{
++    value = unit(value);
++    return value <= 0.04045f ? value / 12.92f : std::pow((value + 0.055f) / 1.055f, 2.4f);
++}
++
++inline float linear_to_srgb(float value)
++{
++    value = unit(value);
++    if (value == 1.f)
++        return 1.f;
++    return value <= 0.0031308f ? 12.92f * value : 1.055f * std::pow(value, 1.f / 2.4f) - 0.055f;
++}
++
++inline float srgb_byte_to_linear(unsigned char value)
++{
++    static const auto table = [] {
++        std::array<float, 256> result{};
++        for (std::size_t i = 0; i < result.size(); ++i)
++            result[i] = srgb_to_linear(static_cast<float>(i) / 255.f);
++        return result;
++    }();
++    return table[value];
++}
++
++// False is the no-texture region of a decal, or a non-finite coordinate. Wrap
++// only after UV interpolation; wrapping individual corners changes seams.
++inline bool wrap_coordinate(float coordinate, TextureWrapMode mode, float& result)
++{
++    if (!std::isfinite(coordinate))
++        return false;
++    switch (mode) {
++    case TextureWrapMode::Repeat:
++        result = coordinate - std::floor(coordinate);
++        return true;
++    case TextureWrapMode::ClampToEdge:
++        result = std::clamp(coordinate, 0.f, 1.f);
++        return true;
++    case TextureWrapMode::MirroredRepeat: {
++        float period = std::fmod(coordinate, 2.f);
++        if (period < 0.f)
++            period += 2.f;
++        result = period <= 1.f ? period : 2.f - period;
++        return true;
++    }
++    case TextureWrapMode::Decal:
++        if (coordinate < 0.f || coordinate > 1.f)
++            return false;
++        result = coordinate;
++        return true;
++    }
++    return false;
++}
++
++} // namespace texture_sampling
++} // namespace Slic3r
+diff --git a/src/libslic3r/TextureToColor/TextureToColor.cpp b/src/libslic3r/TextureToColor/TextureToColor.cpp
+index e016a549a2f38514b57fff46b4039deb9104ba0b..5250c05b56fbad360f44136133f32589cd50b569 100644
+--- a/src/libslic3r/TextureToColor/TextureToColor.cpp
++++ b/src/libslic3r/TextureToColor/TextureToColor.cpp
+@@ -275,13 +275,37 @@ static RGB sample_face_color(const std::array<Vec2f, 3>& uvs, const cv::Mat& tex
+ // Use array<Vec2f,3> instead of vector<Vec2f> for UV storage to avoid per-face heap allocations at million-face scale
+ using FaceUVArray = std::array<Vec2f, 3>;
+ 
+-static bool linear_subdivision(TriMesh& mesh, std::vector<FaceUVArray>& uv_coords, const std::function<void(int)>& sub_progress = nullptr) {
++struct FaceSampleOrigin {
++    std::size_t face = 0;
++    std::array<Vec3f, 3> corners;
++};
++
++static RGB sample_surface_face(const FaceSampleOrigin& origin, const SurfaceSampleCallback& sampler)
++{
++    std::array<float, 3> sum{0.f, 0.f, 0.f};
++    for (std::size_t k = 0; k < GAUSS_TRI_BARY.size(); ++k) {
++        const auto& weights = GAUSS_TRI_BARY[k];
++        const Vec3f barycentric = origin.corners[0] * weights[0] + origin.corners[1] * weights[1] + origin.corners[2] * weights[2];
++        const auto color = sampler(origin.face, {barycentric[0], barycentric[1], barycentric[2]});
++        for (std::size_t channel = 0; channel < 3; ++channel)
++            sum[channel] += GAUSS_TRI_WEIGHT[k] * color[channel];
++    }
++    return {static_cast<std::size_t>(std::clamp(sum[0], 0.f, 255.f)),
++            static_cast<std::size_t>(std::clamp(sum[1], 0.f, 255.f)),
++            static_cast<std::size_t>(std::clamp(sum[2], 0.f, 255.f))};
++}
++
++static bool linear_subdivision(TriMesh& mesh, std::vector<FaceUVArray>& uv_coords, const std::function<void(int)>& sub_progress = nullptr,
++                               std::vector<FaceSampleOrigin>* sample_origins = nullptr) {
+     const auto& original_vertices = mesh.vertices;
+     const auto& original_faces = mesh.indices;
+     TriVertices sub_vertices = mesh.vertices;
+     sub_vertices.reserve(original_vertices.size() + original_faces.size() * 3);
+     TriFaces sub_faces;
+     std::vector<FaceUVArray> sub_uv_coords;
++    std::vector<FaceSampleOrigin> sub_origins;
++    if (sample_origins && sample_origins->size() != original_faces.size())
++        return false;
+ 
+     // Single-level flat map with edge key encoding replaces nested unordered_map;
+     // merges two vertex indices into a single uint64_t to reduce hash lookups and indirection.
+@@ -316,6 +340,8 @@ static bool linear_subdivision(TriMesh& mesh, std::vector<FaceUVArray>& uv_coord
+     const std::size_t N = original_faces.size();
+     sub_faces.resize(N * 4);
+     sub_uv_coords.resize(N * 4);
++    if (sample_origins)
++        sub_origins.resize(N * 4);
+     std::atomic<bool> has_missing_edge{false};
+ 
+     tbb::parallel_for(tbb::blocked_range<std::size_t>(0, N), [&](const tbb::blocked_range<size_t>& range) {
+@@ -336,6 +362,8 @@ static bool linear_subdivision(TriMesh& mesh, std::vector<FaceUVArray>& uv_coord
+                 for (int k = 0; k < 4; ++k) {
+                     sub_faces[base + k] = degen;
+                     sub_uv_coords[base + k] = degen_uv;
++                    if (sample_origins)
++                        sub_origins[base + k] = (*sample_origins)[fid];
+                 }
+                 continue;
+             }
+@@ -361,6 +389,17 @@ static bool linear_subdivision(TriMesh& mesh, std::vector<FaceUVArray>& uv_coord
+ 
+             sub_faces[base + 3] = Vec3i32(e20, e12, vtx_2);
+             sub_uv_coords[base + 3] = {uv_e20, uv_e12, uv2};
++            if (sample_origins) {
++                const auto& source = (*sample_origins)[fid];
++                const auto& p = source.corners;
++                const Vec3f p01 = (p[0] + p[1]) * 0.5f;
++                const Vec3f p12 = (p[1] + p[2]) * 0.5f;
++                const Vec3f p20 = (p[2] + p[0]) * 0.5f;
++                sub_origins[base + 0] = {source.face, {p[0], p01, p20}};
++                sub_origins[base + 1] = {source.face, {p01, p[1], p12}};
++                sub_origins[base + 2] = {source.face, {p01, p12, p20}};
++                sub_origins[base + 3] = {source.face, {p20, p12, p[2]}};
++            }
+         }
+     });
+     // Remove degenerate triangles (three identical vertices) to avoid impacting downstream SDF / Remesh steps
+@@ -373,12 +412,16 @@ static bool linear_subdivision(TriMesh& mesh, std::vector<FaceUVArray>& uv_coord
+             if (write_idx != i) {
+                 sub_faces[write_idx] = sub_faces[i];
+                 sub_uv_coords[write_idx] = sub_uv_coords[i];
++                if (sample_origins)
++                    sub_origins[write_idx] = sub_origins[i];
+             }
+             ++write_idx;
+         }
+         BOOST_LOG_TRIVIAL(warning) << "[warning] linear_subdivision has missing edge vertex, removed " << (sub_faces.size() - write_idx) << " degenerate triangles";
+         sub_faces.resize(write_idx);
+         sub_uv_coords.resize(write_idx);
++        if (sample_origins)
++            sub_origins.resize(write_idx);
+     }
+ 
+     if (sub_progress) {
+@@ -387,6 +430,8 @@ static bool linear_subdivision(TriMesh& mesh, std::vector<FaceUVArray>& uv_coord
+     BOOST_LOG_TRIVIAL(debug) << "TextureToColor: input faces count = " << mesh.indices.size() << ".";
+     mesh = TriMesh(sub_faces, sub_vertices);
+     uv_coords = std::move(sub_uv_coords);
++    if (sample_origins)
++        *sample_origins = std::move(sub_origins);
+     BOOST_LOG_TRIVIAL(debug) << "TextureToColor: output faces count = " << mesh.indices.size() << ".";
+     return true;
+ }
+@@ -799,7 +844,7 @@ static bool repair_cluster_smooth(
+ 
+ bool TextureToColor(const TriMesh& texture_mesh, const std::vector<std::vector<Vec2f>>& texture_mesh_uv_coords, const cv::Mat& texture, TriMesh& color_mesh,
+                     std::vector<std::array<std::size_t, 3>>& face_colors, const TextureToColorSettings& settings, AlgoProgressCallback progress_callback,
+-                    AlgoCancelCallback cancel_callback) {
++                    AlgoCancelCallback cancel_callback, SurfaceSampleCallback surface_sampler) {
+     auto report = [&](int pct, const char* msg) {
+         if (progress_callback) {
+             progress_callback({pct, msg});
+@@ -829,11 +874,11 @@ bool TextureToColor(const TriMesh& texture_mesh, const std::vector<std::vector<V
+         BOOST_LOG_TRIVIAL(debug) << "TextureToColor: texture mesh has no faces.";
+         return false;
+     }
+-    if (texture.empty()) {
++    if (!surface_sampler && texture.empty()) {
+         BOOST_LOG_TRIVIAL(debug) << "TextureToColor: texture is empty.";
+         return false;
+     }
+-    if (texture.channels() < 3) {
++    if (!surface_sampler && texture.channels() < 3) {
+         BOOST_LOG_TRIVIAL(debug) << "TextureToColor: texture must have at least 3 channels, got " << texture.channels();
+         return false;
+     }
+@@ -868,6 +913,12 @@ bool TextureToColor(const TriMesh& texture_mesh, const std::vector<std::vector<V
+     // Step 1: Oversampling (subdivision while propagating UVs)
+     // Convert external vector<vector<Vec2f>> to internal vector<array<Vec2f,3>> to eliminate inner-level heap allocations
+     std::vector<FaceUVArray> color_mesh_uv_coords(texture_mesh_uv_coords.size());
++    std::vector<FaceSampleOrigin> sample_origins;
++    if (surface_sampler) {
++        sample_origins.resize(texture_mesh.indices.size());
++        for (std::size_t face = 0; face < sample_origins.size(); ++face)
++            sample_origins[face] = {face, {Vec3f(1.f, 0.f, 0.f), Vec3f(0.f, 1.f, 0.f), Vec3f(0.f, 0.f, 1.f)}};
++    }
+     for (std::size_t i = 0; i < texture_mesh_uv_coords.size(); ++i) {
+         color_mesh_uv_coords[i] = {texture_mesh_uv_coords[i][0], texture_mesh_uv_coords[i][1], texture_mesh_uv_coords[i][2]};
+     }
+@@ -899,13 +950,15 @@ bool TextureToColor(const TriMesh& texture_mesh, const std::vector<std::vector<V
+         if (settings.oversampling_iters > 0) {
+             for (size_t i = 0; i < settings.oversampling_iters && color_mesh.facets_count() * 4.0 < settings.oversampling_max_face_count; ++i) {
+                 if (cancelled()) return false;
+-                linear_subdivision(color_mesh, color_mesh_uv_coords, make_iter_progress(i));
++                if (!linear_subdivision(color_mesh, color_mesh_uv_coords, make_iter_progress(i), surface_sampler ? &sample_origins : nullptr))
++                    return false;
+             }
+         } else {
+             size_t iter = 0;
+             while (color_mesh.facets_count() < settings.oversampling_min_face_count) {
+                 if (cancelled()) return false;
+-                linear_subdivision(color_mesh, color_mesh_uv_coords, make_iter_progress(iter++));
++                if (!linear_subdivision(color_mesh, color_mesh_uv_coords, make_iter_progress(iter++), surface_sampler ? &sample_origins : nullptr))
++                    return false;
+             }
+         }
+     }
+@@ -928,7 +981,8 @@ bool TextureToColor(const TriMesh& texture_mesh, const std::vector<std::vector<V
+         tbb::parallel_for(tbb::blocked_range<std::size_t>(0, total_faces), [&](const tbb::blocked_range<size_t>& range) {
+             for (std::size_t fid = range.begin(); fid < range.end(); ++fid) {
+                 if (cancel_requested.load(std::memory_order_relaxed)) return;
+-                face_colors[fid] = sample_face_color(color_mesh_uv_coords[fid], texture);
++                face_colors[fid] = surface_sampler ? sample_surface_face(sample_origins[fid], surface_sampler)
++                                                  : sample_face_color(color_mesh_uv_coords[fid], texture);
+                 size_t cnt = done_faces.fetch_add(1, std::memory_order_relaxed) + 1;
+                 if (cnt % report_interval == 0) {
+                     if (cancelled()) { cancel_requested.store(true, std::memory_order_relaxed); return; }
+diff --git a/src/libslic3r/TextureToColor/TextureToColor.hpp b/src/libslic3r/TextureToColor/TextureToColor.hpp
+index 49b8f4fc682e99b843aa7ec66a55b5246a7e79a9..033cf090e52d37e4d0d3bbc3c32aeefd7e33d666 100644
+--- a/src/libslic3r/TextureToColor/TextureToColor.hpp
++++ b/src/libslic3r/TextureToColor/TextureToColor.hpp
+@@ -48,6 +48,11 @@ struct TextureToColorSettings {
+     MeshRepairCallback mesh_repair_callback;
+ };
+ 
++// Optional material-aware sampler. Subdivision retains the source face and
++// barycentric coordinates on that face. The callback returns display RGB in
++// [0,255] and must support concurrent read-only calls from sampling workers.
++using SurfaceSampleCallback = std::function<std::array<float, 3>(std::size_t, const std::array<float, 3>&)>;
++
+ /**
+  * @brief 将纹理贴图转换为网格面片颜色, 并通过聚类和光顺生成可用于多色打印的着色网格
+  *
+@@ -66,7 +71,8 @@ struct TextureToColorSettings {
+  */
+ bool TextureToColor(const TriMesh& texture_mesh, const std::vector<std::vector<Vec2f>>& uv_coords, const cv::Mat& texture, TriMesh& color_mesh,
+                     std::vector<std::array<std::size_t, 3>>& face_colors, const TextureToColorSettings& settings = TextureToColorSettings(),
+-                    AlgoProgressCallback progress_callback = nullptr, AlgoCancelCallback cancel_callback = nullptr);
++                    AlgoProgressCallback progress_callback = nullptr, AlgoCancelCallback cancel_callback = nullptr,
++                    SurfaceSampleCallback surface_sampler = nullptr);
+ 
+ /**
+  * @brief Turn pre-computed per-face colors into a clustered color mesh (no texture/UV).

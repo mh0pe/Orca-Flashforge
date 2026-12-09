@@ -39,5 +39,5 @@ object PluginNative {
     external fun configSave(pluginKey: String, capability: String, type: String, config: String): String
     external fun configRestore(pluginKey: String, capability: String, type: String): String
     external fun runScript(pluginKey: String, capability: String): String
-    external fun postProcess(plate: Int, gcodePath: String, host: String, outputName: String): String
+    external fun postProcess(plate: Int, gcodePath: String, host: String, outputName: String, printerAgent: String): String
 }

@@ -58,7 +58,8 @@ uses the `jni` crate's checked environment handling.
 | `cloud` | Caller-credential request plans, token/profile/device/MQTT response contracts |
 | `cloud_services` | Binding, account relations, timelapse, file/job results, slice actions and signed object upload plans |
 | `presets` | Pinned query/push/delete dialect, metadata separation, timestamp normalization and delete correlation |
-| `connection_events` | Session synchronization, typed application events and explicitly selected subscription topics |
+| `connection_events` | Session synchronization, typed application events, explicitly selected subscriptions and MQTT 3.1.1 topic-filter matching |
+| `saved_devices` | Offline historical metadata import, bounded conflict-preserving merge and credential exclusion |
 | `lan` | Typed product controls, legacy/detailed file lists and opaque thumbnails |
 | `protocol` | LAN/WAN material encoders; cloud HTTP local-file/uploaded-file job bodies; scalar telemetry; connection job events and local-job acknowledgement |
 | `commands` | Connection local/cloud job envelopes; 19 normal controls; verified LAN control, existing-file print and thumbnail request bodies |
@@ -183,17 +184,30 @@ remote reconciliation remain host responsibilities.
 
 ## Application integration and qualification
 
-The `extensions/orca` package installs a stable Orca `PrinterAgentBase`
-capability backed by this SDK. Its portable Python source and platform-specific
-self-contained wheels share one implementation. Installed-wheel loopback and
-opt-in real-host tests have separate qualification records. The desktop rebase
-and profile migration live in the containing integration branch. Android
-application hosting and each device/firmware combination require their own
-qualification; the SDK's AAR alone does not establish that integration.
+The `extensions/orca` package registers printer-agent, Pages and slicing-pipeline
+capabilities. The printer agent handles LAN selection, polling, transfer and
+qualified controls. Pages supplies typed local and account workflows, explicit
+MQTT sessions, bounded existing-file fleet admission and saved-device metadata
+preview/save. The slicing hook relocates selected Flashforge metadata while
+preserving executable G-code. These hosts share the Rust protocol implementation.
 
-The current transport tests are loopback tests. No production backend,
-physical print delivery, camera media session, Android device execution or
-printer/firmware compatibility matrix is claimed. No camera signaling codec
+The portable Python source is packaged with the native module into self-contained
+platform wheels. `integrations/mobile` prepares the pinned open-source Android
+host, its reviewed source patches and an Android wheel containing those same
+capabilities. Both desktop and mobile start from OrcaSlicer v2.5.3 commit
+`40c05129f566f3aef354ef4f9a6b3761fc678365`; each application has an explicit build
+and runtime gate. See [mobile build instructions](integrations/mobile/BUILD.md)
+and [desktop host qualification](extensions/orca/integration/README.md).
+
+Installed-wheel loopback, Chromium with a bridge double, standalone JNI on ART,
+actual desktop loader tests and actual Android host instrumentation have separate
+qualification records. An AAR, a wheel or a successful compile does not establish
+the later runtime gate. The full desktop rebase and profile migration live in the
+containing integration branch.
+
+The current transport tests are loopback tests. Production backends,
+physical print delivery, camera media sessions and the physical printer/firmware
+matrix remain separate qualification. No camera signaling codec
 is represented as a video decoder. The discovery profile is limited to its
 identified firmware artifact; other probe contracts remain explicit.
 

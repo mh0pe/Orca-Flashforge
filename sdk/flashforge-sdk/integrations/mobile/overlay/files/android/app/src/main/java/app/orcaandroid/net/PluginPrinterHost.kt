@@ -13,6 +13,11 @@ class PluginPrinterHost(private val connection: PrinterConnection) : PrintHost {
     private val closed = AtomicBoolean(false)
     private var closeError: Exception? = null
     private val handle: Long
+    private val lease: Long
+    private val transferLock = Any()
+    private var preparingTransfer = false
+    private var transfer: Long? = null
+    private var transferCancelled = false
 
     init {
         check(Plugins.isStarted) { "Start the local extension runtime in Settings first" }
@@ -20,14 +25,16 @@ class PluginPrinterHost(private val connection: PrinterConnection) : PrintHost {
         val uri = URI(connection.baseUrl())
         require(uri.scheme in listOf("http", "https") && uri.host != null && uri.userInfo == null
             && uri.path.orEmpty() in listOf("", "/")) { "Use a printer host address without a path or embedded credentials" }
-        handle = dispatch("open", JSONObject().put("agent_id", connection.agentId).put("dev_id", connection.serial)
+        val opened = dispatch("open", JSONObject().put("agent_id", connection.agentId).put("dev_id", connection.serial)
             .put("host", uri.host).put("port", if (uri.port < 0) "" else uri.port.toString())
-            .put("password", connection.apiKey).put("use_ssl", uri.scheme == "https")).getLong("handle")
+            .put("password", connection.apiKey).put("use_ssl", uri.scheme == "https"))
+        handle = opened.getLong("handle")
+        lease = opened.getLong("lease")
     }
 
     private fun call(operation: String, arguments: JSONObject = JSONObject()): JSONObject {
         if (closed.get()) throw IOException("Printer extension connection is closed")
-        return dispatch(operation, arguments.put("handle", handle))
+        return dispatch(operation, arguments.put("handle", handle).put("lease", lease))
     }
 
     override fun test(): String {
@@ -43,17 +50,50 @@ class PluginPrinterHost(private val connection: PrinterConnection) : PrintHost {
 
     override fun upload(file: File, remoteName: String, startPrint: Boolean, ams: AmsMapping?, onProgress: (Float) -> Unit) {
         require(ams == null) { "Configure material mapping in the extension settings" }
-        Plugins.observeAgent(handle) { raw ->
-            val event = JSONObject(raw)
-            if (event.optString("kind") == "progress" && event.optInt("stage", -1) == 1)
-                event.optInt("code", -1).takeIf { it in 0..100 }?.let { onProgress(it / 100f) }
-        }.use {
-            call("upload", JSONObject().put("filename", file.absolutePath).put("remote_name", remoteName)
-                .put("start_print", startPrint).put("plate_index", 1))
+        synchronized(transferLock) {
+            if (closed.get()) throw IOException("Printer extension connection is closed")
+            check(!preparingTransfer && transfer == null) { "This printer lease already has an active transfer" }
+            preparingTransfer = true
+            transferCancelled = false
+        }
+        var owned: Long? = null
+        try {
+            val id = call("upload_prepare").getLong("transfer")
+            owned = id
+            val cancelled = synchronized(transferLock) {
+                transfer = id
+                preparingTransfer = false
+                transferCancelled || closed.get()
+            }
+            if (cancelled) {
+                dispatch("cancel", ownedArguments(id))
+                throw IOException("Printer extension upload was cancelled before dispatch")
+            }
+            Plugins.observeAgent(handle) { raw ->
+                val event = JSONObject(raw)
+                if (!closed.get() && event.optLong("lease", -1) == lease && event.optLong("transfer", -1) == id
+                    && event.optString("kind") == "progress" && event.optInt("stage", -1) == 1)
+                    event.optInt("code", -1).takeIf { it in 0..100 }?.let { onProgress(it / 100f) }
+            }.use {
+                call("upload", JSONObject().put("transfer", id).put("filename", file.absolutePath).put("remote_name", remoteName)
+                    .put("start_print", startPrint).put("plate_index", 1))
+            }
+        } finally {
+            owned?.let { runCatching { dispatch("upload_release", ownedArguments(it)) } }
+            synchronized(transferLock) { preparingTransfer = false; transfer = null }
         }
     }
 
-    override fun cancelUpload() { if (!closed.get()) dispatch("cancel", JSONObject().put("handle", handle)) }
+    private fun ownedArguments(id: Long): JSONObject = JSONObject().put("handle", handle).put("lease", lease).put("transfer", id)
+
+    override fun cancelUpload() {
+        val id = synchronized(transferLock) {
+            if (!preparingTransfer && transfer == null) return
+            transferCancelled = true
+            transfer
+        }
+        if (!closed.get() && id != null) dispatch("cancel", ownedArguments(id))
+    }
 
     override fun status(): PrinterStatus = decodeAgentStatus(call("state", JSONObject().put("wait_ms", 500)))
 
@@ -70,7 +110,7 @@ class PluginPrinterHost(private val connection: PrinterConnection) : PrintHost {
     @Synchronized override fun close() {
         if (closed.get()) { closeError?.let { throw it }; return }
         closed.set(true)
-        try { dispatch("close", JSONObject().put("handle", handle)) }
+        try { dispatch("close", JSONObject().put("handle", handle).put("lease", lease)) }
         catch (error: Exception) { closeError = error; throw error }
     }
 

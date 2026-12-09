@@ -5,7 +5,7 @@
   "files": [
     {
       "path": "android/app/src/androidTest/java/app/orcaandroid/LocalExtensionHostTest.kt",
-      "sha256": "7f98e0c5bd2b2e4f6bb5e7c3d3ddb78e3d7b9b2ce8f34daf44a3a68224a27709"
+      "sha256": "71d249bbb2f490f5a201efbacc5fc5c35d479a926872d8225dc0c988cd764ab9"
     },
     {
       "path": "android/app/src/main/java/app/orcaandroid/core/AppSettings.kt",
@@ -23,17 +23,17 @@
     },
     {
       "path": "android/app/src/main/java/app/orcaandroid/net/PluginPrinterHost.kt",
-      "sha256": "a14514a3629259a9f70ca2491501c12bfa88575ac5c7a5beed0a568bbd3c7386"
+      "sha256": "d3a2e799d5f4a6af7ba62d5bf8506155a048de16853c61738162ec90bc395b1b"
     },
     {
       "path": "android/app/src/main/java/app/orcaandroid/net/PrintHost.kt",
       "original_sha256": "de50a9445e28ba26eb6d2edbf33d4da7392064658e0476e13053d11ea24fe3f9",
-      "sha256": "bc7228169ae5a3c9b4b46ff5cf2d2b493acf4ddc67aadafdbba7dd6c9910f1b8"
+      "sha256": "22e233e80da36ed334fe835911624edb8db79aa7720530ba6344c04ad372eca3"
     },
     {
       "path": "android/app/src/main/java/app/orcaandroid/plugins/PluginNative.kt",
       "original_sha256": "37993c7dd6d867d0570fe5dbcacbd7744772487b521ab910f5fc3e1e9176b7f7",
-      "sha256": "8efc0246c267ef8a6e70ffaf25b1efde143aa491cd8d7f5d8f4bf910f9a61166"
+      "sha256": "96b2a11769dd4d3459acf4698426e5f0efd6d2b369f2b5d28b399e502780c3fb"
     },
     {
       "path": "android/app/src/main/java/app/orcaandroid/plugins/PluginPermissionDialog.kt",
@@ -50,7 +50,7 @@
     {
       "path": "android/app/src/main/java/app/orcaandroid/plugins/Plugins.kt",
       "original_sha256": "5a15b3d4208490f6851e043951d7c34f43e889d1a3c074f03e513852995116e1",
-      "sha256": "2c706a055deb9eaedcd0695e1de807ff8f78f2e2f0d0badfca1a913848de081d"
+      "sha256": "d28db5857010011e10aae9d87180e97264841b2b1620425981b59b0e8696cdf2"
     },
     {
       "path": "android/app/src/main/java/app/orcaandroid/service/PrintMonitorService.kt",
@@ -65,7 +65,12 @@
     {
       "path": "android/app/src/main/java/app/orcaandroid/ui/DeviceController.kt",
       "original_sha256": "da754ebfaca346e7f75b3e2dcbae9282dab2840440d661e649c8ab3234c84009",
-      "sha256": "bc8ee71701b23288e04b4818e50854a707def3d15d24cfc721fed7adf70e3d81"
+      "sha256": "7cea8d404f153e25b35a62061cee77f2a0af250f38d748dc6a59847e0de0031f"
+    },
+    {
+      "path": "android/app/src/main/java/app/orcaandroid/ui/FileController.kt",
+      "original_sha256": "4e87a2a5e2ef011d3b3568a5480b2095c1c05c5375d9ff68c6083db02afc0de6",
+      "sha256": "79837b97938fd3305761a613d5e1efdb3d150d236854e2ef6bcd2b5686d78052"
     },
     {
       "path": "android/app/src/main/java/app/orcaandroid/ui/MainActivity.kt",
@@ -109,12 +114,12 @@
     {
       "path": "android/app/src/main/java/app/orcaandroid/ui/settings/PluginConfigDialog.kt",
       "original_sha256": "d13fba800cc17910f7931cbadfc60f461a7d802b15065fa19d920791ae9f3cab",
-      "sha256": "946eadf57a1259d2a563ab11fb9a1e967307f502b91f250cc4de617ad3f37173"
+      "sha256": "d8acb198ab907c4a87979d7157f02806cdbc7feacc8142b03d7ee1beb74f628d"
     },
     {
       "path": "android/app/src/main/java/app/orcaandroid/ui/settings/PluginPage.kt",
       "original_sha256": "f67a1e81572466d0d0ebaea3509f1873a8c9ff52ebb84445c86aa395a7791022",
-      "sha256": "dce96a9041e3db624c7b6bc7cff9dad80f9acceb7fe3007ad80e7ee5588c663c"
+      "sha256": "c645615ce4e3e818e33d208de3e0504212a6931f457c053f8c9835400edee697"
     },
     {
       "path": "android/app/src/main/res/values/strings.xml",
@@ -128,7 +133,7 @@
     },
     {
       "path": "android/app/src/test/java/app/orcaandroid/net/PluginPrinterHostTest.kt",
-      "sha256": "7371ac416268c906233addd035cec59afc8307be5aae438693d5392e5cdf5a98"
+      "sha256": "88057d05b3d13154d72cb05f7205145f73f4a2073e835eb1afe973b6310e4f60"
     },
     {
       "path": "android/core/CMakeLists.txt",
@@ -138,7 +143,7 @@
     {
       "path": "android/core/jni/OrcaPlugins.cpp",
       "original_sha256": "d7c02ddf619e57867a72595e093ae2ff2546fa14f2405275f2744de1ee8abd8e",
-      "sha256": "ff6b07043df86ef3bae90f664a1788dd79e419814bcc3f78098ae70bb61b496c"
+      "sha256": "490de83550a9436f0b12408c8cf2a1a8643e5173a186a7a3116d8326d38d8909"
     },
     {
       "path": "android/core/plugin/AndroidPluginManager.cpp",
@@ -147,7 +152,7 @@
     },
     {
       "path": "android/core/plugin/AndroidPluginPermissions.cpp",
-      "sha256": "e0e1d51824c57e76bd2d927717c35b34388b3645ee23ff45592f924146647c94"
+      "sha256": "26476d86fd530a3e1bebd127287bb37257da2a64c48aeaa68f2ebe9f16911532"
     },
     {
       "path": "android/core/plugin/AndroidPluginRuntime.cpp",
@@ -157,11 +162,11 @@
     {
       "path": "android/core/plugin/AndroidPluginRuntime.hpp",
       "original_sha256": "b01aee3cf088595201e253652d592e08592c5da281082c94675892654052cff9",
-      "sha256": "722a57356f32c029d3c7312f54f9aea0616daef1e2920cab318813327fa15b95"
+      "sha256": "a9fceaf4807c16be81f09ae29c367df29701b2c436ef7cb0709696be05194108"
     },
     {
       "path": "android/core/plugin/AndroidPrinterAgentHost.cpp",
-      "sha256": "385ea987f4a22c10dd79f4555461d3fe85534aab98da8907cf3958fbe4cda8b4"
+      "sha256": "13ea16941ac82b0da8f869165d01e810561b98969cf3cc2a723ee775a1c8cee7"
     },
     {
       "path": "android/core/plugin/AndroidPrinterAgentHost.hpp",
@@ -192,6 +197,10 @@
     {
       "path": "android/patches/src-orca/0006-android-wheel-tags.patch",
       "sha256": "7946eb2fc9a5bef08ebde4cf643f706fa8db55c3acd2f021ac112216a0b95aed"
+    },
+    {
+      "path": "android/patches/src-orca/0007-shared-importer-contracts.patch",
+      "sha256": "e1161b70287a8297c549a81c89ed645aba2904e1e6d13cdde8903346e8c53d14"
     },
     {
       "path": "android/scripts/extract_plugin_audit.py",
@@ -241,6 +250,10 @@
     {
       "path": "android/tests/receipts/core-40c051/presets_generated.json",
       "sha256": "7b1e53da6a1aeaeb3c769fe7fcddcfaa7ef330cf821b3598c87d91d1ca4a5a21"
+    },
+    {
+      "path": "android/tests/receipts/core-importer-40c051/common-core.json",
+      "sha256": "39a7400e2d2b925f8367d5714ffcbb90adf0febbd4e887397cdff96cf6a548fb"
     }
   ],
   "deleted_files": [

@@ -18,11 +18,15 @@
 #include "plugin_test_utils.hpp"
 
 #include <chrono>
+#include <atomic>
+#include <condition_variable>
+#include <cstdint>
 #include <cstdlib>
 #include <memory>
 #include <mutex>
 #include <deque>
 #include <string>
+#include <stdexcept>
 #include <thread>
 
 namespace py = pybind11;
@@ -129,6 +133,52 @@ struct CallbackPump {
         return false;
     }
 };
+
+// Exercise the actual Pages trampoline and asynchronous host message sender.
+// The shared inbox also keeps a copied sender safe during teardown.
+struct PagesInbox {
+    struct State {
+        std::mutex mutex;
+        std::condition_variable ready;
+        std::deque<std::string> messages;
+    };
+    std::shared_ptr<PagesPluginCapability> page;
+    std::shared_ptr<State> state = std::make_shared<State>();
+    std::string session;
+    std::uint64_t next_id = 0;
+
+    explicit PagesInbox(std::shared_ptr<PagesPluginCapability> value) : page(std::move(value)) {
+        const std::string html = page->get_ui();
+        const std::string marker = "const config=";
+        const auto start = html.find(marker);
+        if (start == std::string::npos) throw std::runtime_error("Pages bootstrap is missing");
+        const auto begin = start + marker.size();
+        const auto end = html.find(';', begin);
+        if (end == std::string::npos) throw std::runtime_error("Pages bootstrap is incomplete");
+        const auto bootstrap = nlohmann::json::parse(html.substr(begin, end - begin));
+        session = bootstrap.at("session").get<std::string>();
+        next_id = bootstrap.at("next_id").get<std::uint64_t>();
+        page->set_message_sender([inbox = state](const std::string& message) {
+            { std::lock_guard<std::mutex> lock(inbox->mutex); inbox->messages.push_back(message); }
+            inbox->ready.notify_one();
+        });
+    }
+    ~PagesInbox() { page->clear_message_sender(); }
+
+    nlohmann::json request(const std::string& operation, const nlohmann::json& args = nlohmann::json::object()) {
+        const auto id = next_id++;
+        page->on_message(nlohmann::json{{"v", 1}, {"session", session}, {"id", id},
+                                      {"op", operation}, {"args", args}}.dump());
+        std::unique_lock<std::mutex> lock(state->mutex);
+        if (!state->ready.wait_for(lock, std::chrono::seconds(10), [this] { return !state->messages.empty(); }))
+            throw std::runtime_error("Pages host response timed out");
+        const auto response = nlohmann::json::parse(state->messages.front());
+        state->messages.pop_front();
+        if (response.at("id") != id || response.at("session") != session || response.at("op") != operation)
+            throw std::runtime_error("Pages host response correlation failed");
+        return response;
+    }
+};
 }
 
 TEST_CASE("Flashforge wheel loads through the actual Orca printer-agent host", "[FlashforgeOrcaHost][Python]")
@@ -141,7 +191,7 @@ TEST_CASE("Flashforge wheel loads through the actual Orca printer-agent host", "
     INFO(PythonInterpreter::instance().last_error());
     // Missing bundled Python is a failure for this qualification, not a skip.
     REQUIRE(scope.initialized);
-    unsigned permission_requests = 0;
+    std::atomic<unsigned> permission_requests{0};
     PluginAuditManager::set_permission_message_prompt_for_testing(
         [&permission_requests](const std::string&) { ++permission_requests; return true; });
 
@@ -159,7 +209,7 @@ TEST_CASE("Flashforge wheel loads through the actual Orca printer-agent host", "
     manager.load_plugin(descriptor.plugin_key, false);
     REQUIRE(manager.wait_for_plugin_load(descriptor.plugin_key, std::chrono::seconds(30), error));
     INFO(error);
-    CHECK(permission_requests >= 1);
+    CHECK(permission_requests.load() >= 1);
 
     const auto capabilities = manager.get_plugin_capabilities(descriptor.plugin_key, PluginCapabilityType::PrinterConnection);
     REQUIRE(capabilities.size() == 1);
@@ -204,6 +254,47 @@ TEST_CASE("Flashforge wheel loads through the actual Orca printer-agent host", "
     REQUIRE(page != nullptr);
     CHECK(page->name() == "Flashforge Devices");
     CHECK_FALSE(page->get_ui().empty());
+
+    {
+        PagesInbox inbox(page);
+        const auto selected_before = agent->get_user_selected_machine();
+        const auto initial = manager.get_config().get_config(page->identity());
+        const auto initial_json = initial ? initial->config : nlohmann::json::object();
+        const std::string source = R"({"local_machines":[{"dev_id":"legacy-fixture-1","dev_name":"Fixture machine","dev_placement":"Bench","dev_pid":"43","password":"discard-device-secret"}],"access_token":"discard-account-secret"})";
+        const auto preview = inbox.request("saved.preview", {{"payload", source}});
+        REQUIRE(preview.at("ok").get<bool>());
+        CHECK(preview.at("result").at("added") == 1);
+        const auto after_preview = manager.get_config().get_config(page->identity());
+        CHECK((after_preview ? after_preview->config : nlohmann::json::object()) == initial_json);
+        const auto saved = inbox.request("saved.apply", {{"preview_id", preview.at("result").at("preview_id")}});
+        REQUIRE(saved.at("ok").get<bool>());
+        CHECK(saved.at("result").at("saved").get<bool>());
+
+        // Reload from the real host configuration file, not its in-memory store.
+        PluginConfig reloaded;
+        reloaded.load();
+        const auto persisted = reloaded.get_config(page->identity());
+        REQUIRE(persisted.has_value());
+        const auto& devices = persisted->config.at("saved_device_metadata");
+        REQUIRE(devices.size() == 1);
+        const nlohmann::json expected_device{{"device_id", "legacy-fixture-1"}, {"name", "Fixture machine"},
+                                             {"placement", "Bench"}, {"product_id", 43}};
+        CHECK(devices.at(0) == expected_device);
+        CHECK(persisted->config.dump().find("discard-device-secret") == std::string::npos);
+        CHECK(persisted->config.dump().find("discard-account-secret") == std::string::npos);
+        CHECK(agent->get_user_selected_machine() == selected_before);
+
+        const auto reused = inbox.request("saved.apply", {{"preview_id", preview.at("result").at("preview_id")}});
+        CHECK_FALSE(reused.at("ok").get<bool>());
+        const auto repeated = inbox.request("saved.preview", {{"payload", source}});
+        REQUIRE(repeated.at("ok").get<bool>());
+        CHECK(repeated.at("result").at("added") == 0);
+        CHECK(repeated.at("result").at("unchanged") == 1);
+        const auto cancelled = inbox.request("cancel");
+        REQUIRE(cancelled.at("ok").get<bool>());
+        const auto late = inbox.request("saved.apply", {{"preview_id", repeated.at("result").at("preview_id")}});
+        CHECK_FALSE(late.at("ok").get<bool>());
+    }
 
     const auto metadata = manager.get_plugin_capabilities(descriptor.plugin_key, PluginCapabilityType::SlicingPipeline);
     REQUIRE(metadata.size() == 1);

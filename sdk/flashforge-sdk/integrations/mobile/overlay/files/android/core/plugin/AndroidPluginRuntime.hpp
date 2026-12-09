@@ -4,6 +4,7 @@
 // call from any thread; Python work is serialized by the GIL.
 
 #include <functional>
+#include <atomic>
 #include <cstdint>
 #include <memory>
 #include <string>
@@ -46,6 +47,22 @@ void report_permission_denied(const std::string &plugin_key, const std::string &
 void permissions_changed(const std::string &plugin_key);
 void permission_result(uint64_t request_id, bool granted);
 void cancel_permission_requests(const std::string &plugin_key = {});
+
+// A synchronous host operation can own its prompts independently of other
+// users of the same plugin. Cancellation also rejects a prompt enqueued later
+// by that operation, so closing one printer lease cannot revoke another's UI.
+using PermissionCancellation = std::shared_ptr<std::atomic<bool>>;
+class PermissionRequestScope
+{
+public:
+    explicit PermissionRequestScope(PermissionCancellation cancellation);
+    ~PermissionRequestScope();
+    PermissionRequestScope(const PermissionRequestScope &) = delete;
+    PermissionRequestScope &operator=(const PermissionRequestScope &) = delete;
+private:
+    PermissionCancellation previous;
+};
+void cancel_permission_scope(const PermissionCancellation &cancellation);
 
 // Plugins read the preset bundle that Host::preset_bundle hands out without the engine lock, from
 // their own Python threads, and may keep the pointer. Python only touches it with the GIL held, so

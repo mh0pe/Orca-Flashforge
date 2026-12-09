@@ -4,6 +4,14 @@
 
 This is distinct from the Python unit tests, which use a host contract double, and the Python native loopback suite, which uses the actual Rust module with that contract double. None of these tests contacts a printer or vendor backend.
 
+The fixture also sends saved-device preview/apply messages through the actual
+Pages trampoline, receives the asynchronous host responses, and reloads a new
+`PluginConfig` instance from the host's configuration file. It checks that a
+preview makes no persistent change, explicit apply writes only the four metadata
+fields, account and device credentials are discarded, selection stays unchanged,
+and used or cancelled preview tokens cannot be applied. These are compiled host
+test requirements; their presence in source is not an execution result.
+
 The target revision is `40c05129f566f3aef354ef4f9a6b3761fc678365` (OrcaSlicer v2.5.3). In a checkout of that revision, include the opt-in hook after `add_executable` in `tests/slic3rutils/CMakeLists.txt`:
 
 ```cmake

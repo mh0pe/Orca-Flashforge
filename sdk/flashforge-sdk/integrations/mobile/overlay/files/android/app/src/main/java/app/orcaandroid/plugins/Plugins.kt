@@ -20,6 +20,9 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -37,14 +40,17 @@ object Plugins {
     data class PageMessage(val pluginKey: String, val capability: String, val json: String)
 
     private val thread = Executors.newSingleThreadExecutor { r -> Thread(r, "orca-plugins") }.asCoroutineDispatcher()
+    private val lifetime = CoroutineScope(SupervisorJob() + thread)
     private val main = Handler(Looper.getMainLooper())
     private val agentListeners = ConcurrentHashMap<Long, CopyOnWriteArrayList<(String) -> Unit>>()
 
     fun observeAgent(handle: Long, listener: (String) -> Unit): AutoCloseable {
-        agentListeners.computeIfAbsent(handle) { CopyOnWriteArrayList() }.add(listener)
-        return AutoCloseable { agentListeners[handle]?.let { list ->
+        agentListeners.compute(handle) { _, current ->
+            (current ?: CopyOnWriteArrayList()).apply { add(listener) }
+        }
+        return AutoCloseable { agentListeners.computeIfPresent(handle) { _, list ->
             list.remove(listener)
-            if (list.isEmpty()) agentListeners.remove(handle, list)
+            list.takeUnless { it.isEmpty() }
         } }
     }
 
@@ -179,13 +185,19 @@ object Plugins {
 
     suspend fun closePage(pluginKey: String, capability: String) = withContext(thread) { PluginNative.pageClose(pluginKey, capability) }
 
+    /** Composition disposal cancels its own scope; the runtime owns this join. */
+    fun closeDisposedPage(pluginKey: String, capability: String) = lifetime.launch {
+        runCatching { PluginNative.pageClose(pluginKey, capability) }
+            .onFailure { Log.w(TAG, "Plugin page cleanup did not complete", it) }
+    }
+
     /**
      * Runs the slicing-pipeline plugins the sliced config selects on an exported G-code file, in
      * place (desktop: PostProcessor run_post_process_plugins). Returns the plugins' messages.
      */
-    suspend fun postProcess(plate: Int, gcode: File, host: String, outputName: String): List<String> = withContext(thread) {
+    suspend fun postProcess(plate: Int, gcode: File, host: String, outputName: String, printerAgent: String): List<String> = withContext(thread) {
         if (!started) return@withContext emptyList()
-        val result = JSONObject(PluginNative.postProcess(plate, gcode.path, host, outputName))
+        val result = JSONObject(PluginNative.postProcess(plate, gcode.path, host, outputName, printerAgent))
         result.optString("error").takeIf { it.isNotEmpty() }?.let { throw IOException(it) }
         val messages = result.optJSONArray("messages") ?: JSONArray()
         (0 until messages.length()).mapNotNull { i ->

@@ -6,17 +6,20 @@ import androidx.test.platform.app.InstrumentationRegistry
 import app.orcaandroid.net.HostType
 import app.orcaandroid.net.PluginPrinterHost
 import app.orcaandroid.net.PrinterConnection
+import app.orcaandroid.core.ConnectionSecrets
 import app.orcaandroid.plugins.PluginPermissions
 import app.orcaandroid.plugins.Plugins
 import java.io.File
 import java.net.InetAddress
 import java.net.ServerSocket
+import java.net.Socket
 import java.net.SocketTimeoutException
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -32,9 +35,13 @@ import org.junit.runner.RunWith
  */
 @RunWith(AndroidJUnit4::class)
 class LocalExtensionHostTest {
-    @Test fun localWheelPermissionsTelemetryAndCancellation() = runBlocking {
+    @Test fun localWheelPermissionsTelemetryCancellationAndIndependentLeases() = runBlocking {
         assertTrue("This fixture requires an emulator", Build.FINGERPRINT.contains("generic") || Build.MODEL.contains("Emulator"))
         val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as OrcaApp
+        val encrypted = ConnectionSecrets.protect("synthetic-device", "synthetic-pairing-\uD83D\uDD12")
+        assertFalse(encrypted.toString().contains("synthetic-pairing"))
+        assertEquals("synthetic-pairing-\uD83D\uDD12", ConnectionSecrets.reveal("synthetic-device", encrypted))
+        assertTrue("A pairing code must be bound to its saved device", runCatching { ConnectionSecrets.reveal("another-device", encrypted) }.isFailure)
         val data = File(app.cacheDir, "extension-host-${System.nanoTime()}").apply { mkdirs() }
         app.container.resources.prepare()
         app.container.engine.init(app.container.resources.resourcesDir, data)
@@ -54,6 +61,7 @@ class LocalExtensionHostTest {
             }
         }
         var host: PluginPrinterHost? = null
+        var monitor: PluginPrinterHost? = null
         val peer = Peer()
         try {
             Plugins.installBundled(app)
@@ -90,8 +98,26 @@ class LocalExtensionHostTest {
             assertTrue(deniedUpload.isFailure)
             assertFalse(peer.paths.contains("/uploadGcode"))
             allow.set(true)
-            withContext(Dispatchers.IO) { host!!.upload(file, "synthetic.gcode", false, null) {} }
+            val progress = CopyOnWriteArrayList<Float>()
+            withContext(Dispatchers.IO) { host!!.upload(file, "synthetic.gcode", false, null) { progress += it } }
             assertTrue(peer.paths.contains("/uploadGcode"))
+            assertTrue("Native upload progress did not reach its lease", progress.isNotEmpty())
+            monitor = withContext(Dispatchers.IO) { PluginPrinterHost(connection) }
+            withContext(Dispatchers.IO) { monitor!!.test() }
+            peer.holdUpload.set(true)
+            val transferOwner = host!!
+            val upload = async(Dispatchers.IO) { runCatching { transferOwner.upload(file, "held.gcode", false, null) {} } }
+            assertTrue("The actual native upload did not reach the loopback peer", peer.uploadHeld.await(5, TimeUnit.SECONDS))
+            val leaseCloseStarted = System.nanoTime()
+            withContext(Dispatchers.IO) { transferOwner.close(); transferOwner.close() }
+            assertTrue("Closing one lease did not cancel and join its upload", System.nanoTime() - leaseCloseStarted < 5_000_000_000L)
+            assertTrue("An interrupted upload must not claim an acknowledgment", upload.await().isFailure)
+            assertTrue("The closed lease admitted another call", runCatching { transferOwner.status() }.isFailure)
+            assertEquals("The monitoring lease lost its shared connection", 0.5f,
+                withContext(Dispatchers.IO) { monitor!!.status() }.progress!!, 0.001f)
+            peer.releaseUpload()
+            host = monitor
+            monitor = null
             peer.hold.set(true)
             assertTrue(peer.bodyHeld.await(5, TimeUnit.SECONDS))
             val started = System.nanoTime()
@@ -105,7 +131,7 @@ class LocalExtensionHostTest {
             assertTrue(Plugins.plugins.value.none { it.key == plugin.key })
             assertTrue(decisions.contains(true))
         } finally {
-            withContext(Dispatchers.IO) { runCatching { host?.close() } }
+            withContext(Dispatchers.IO) { runCatching { host?.close() }; runCatching { monitor?.close() } }
             peer.close()
             prompts.cancelAndJoin()
         }
@@ -115,12 +141,28 @@ class LocalExtensionHostTest {
         val server = ServerSocket(0, 8, InetAddress.getByName("127.0.0.1")).apply { soTimeout = 200 }
         val paths = CopyOnWriteArrayList<String>()
         val hold = AtomicBoolean(false)
+        val holdUpload = AtomicBoolean(false)
         val bodyHeld = CountDownLatch(1)
+        val uploadHeld = CountDownLatch(1)
         private val released = CountDownLatch(1)
+        private val uploadReleased = CountDownLatch(1)
         private val stopping = AtomicBoolean(false)
+        private val workers = CopyOnWriteArrayList<Thread>()
         private val thread = Thread({
             while (!stopping.get()) {
-                try { server.accept().use { socket ->
+                try {
+                    val socket = server.accept()
+                    workers.removeAll { !it.isAlive }
+                    if (workers.size >= 8) { socket.close(); continue }
+                    val worker = Thread({ serve(socket) }, "extension-loopback-peer").apply { isDaemon = true }
+                    workers += worker
+                    worker.start()
+                } catch (_: SocketTimeoutException) {} catch (_: java.io.IOException) { if (stopping.get()) break }
+            }
+        }, "extension-loopback-fixture").apply { isDaemon = true; start() }
+
+        private fun serve(connection: Socket) {
+            try { connection.use { socket ->
                     socket.soTimeout = 5000
                     val input = socket.getInputStream()
                     fun line(): String {
@@ -150,12 +192,17 @@ class LocalExtensionHostTest {
                     val body = (if (path == "/detail") JSONObject().put("code", 0).put("detail", detail) else JSONObject().put("code", 0)).toString().toByteArray()
                     val output = socket.getOutputStream()
                     output.write("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: ${body.size}\r\nConnection: close\r\n\r\n".toByteArray())
-                    if (hold.get() && path == "/detail") { output.write(body, 0, 1); output.flush(); bodyHeld.countDown(); released.await(10, TimeUnit.SECONDS); output.write(body, 1, body.size - 1) }
+                    if (holdUpload.get() && path == "/uploadGcode") { output.write(body, 0, 1); output.flush(); uploadHeld.countDown(); uploadReleased.await(10, TimeUnit.SECONDS); output.write(body, 1, body.size - 1) }
+                    else if (hold.get() && path == "/detail") { output.write(body, 0, 1); output.flush(); bodyHeld.countDown(); released.await(10, TimeUnit.SECONDS); output.write(body, 1, body.size - 1) }
                     else output.write(body)
                     output.flush()
-                } } catch (_: SocketTimeoutException) {} catch (_: java.io.IOException) { if (stopping.get()) break }
-            }
-        }, "extension-loopback-fixture").apply { isDaemon = true; start() }
-        override fun close() { stopping.set(true); released.countDown(); server.close(); thread.join(3000); check(!thread.isAlive) }
+                } } catch (_: java.io.IOException) { /* A cancelled client closes its socket. */ }
+        }
+        fun releaseUpload() { holdUpload.set(false); uploadReleased.countDown() }
+        override fun close() {
+            stopping.set(true); released.countDown(); uploadReleased.countDown(); server.close(); thread.join(3000)
+            workers.forEach { it.join(6000) }
+            check(!thread.isAlive && workers.none { it.isAlive })
+        }
     }
 }

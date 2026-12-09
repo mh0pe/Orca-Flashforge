@@ -124,7 +124,16 @@ The repository receipts distinguish source-bound contract checks, installed nati
 
 ## Remaining migration responsibilities
 
-`docs/FEATURE_MAPPING.md` lists the implemented paths and remaining host/profile/UI work. In particular, Flashforge cloud login, vendor account binding, cloud print records, material-station UI parity, multi-nozzle controls, Pages, slicing/profile migration and mobile host integration are not established merely by installing this wheel.
+`docs/FEATURE_MAPPING.md` lists implemented behavior and its qualification gaps.
+Pages implements configured-provider login/refresh and binding, local files and
+material editors, account events, existing-file fleet admission and saved-device
+metadata preview/save. The selected-agent slicing hook implements metadata
+placement. Actual host execution is tested separately from the installed-native
+loopback and browser fixtures. Remaining work is explicitly scoped to generic
+cloud printer-agent routing, uploaded-object/multi-plate fleet workflows, account
+credential-store policy, rich history/media presentation and model-qualified
+multi-nozzle behavior. The containing rebase and mobile integration have their
+own native build/runtime gates.
 
 The existing SDK remains reusable independently of Orca. Its HTTP/MQTT transport and codecs already cover more operations than this stable host can expose through a generic printer-agent capability. Those gaps require explicit adapters or generic host enhancements, not a second protocol implementation.
 
