@@ -1,0 +1,2 @@
+$ python -m py_compile bindings/android/tests/run_jvm_smoke.py bindings/android/tests/run_jvm_network_smoke.py
+

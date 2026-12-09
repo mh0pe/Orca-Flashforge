@@ -1,0 +1,16 @@
+{
+  "name": "python-full-build",
+  "attempt": 1,
+  "command": [
+    "cargo",
+    "+1.100.1",
+    "build",
+    "--locked",
+    "-p",
+    "flashforge-sdk-python"
+  ],
+  "started_at_utc": "2026-12-09T06:22:37.937183+00:00",
+  "elapsed_seconds": 53.829,
+  "exit_code": 0,
+  "log": "docs/validation/python-full-build-01.log"
+}

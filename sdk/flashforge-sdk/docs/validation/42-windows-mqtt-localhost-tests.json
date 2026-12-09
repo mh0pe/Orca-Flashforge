@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/home/agent/flashforge-rust-tooling-89b6c749236c/cargo/bin/cargo",
+    "+1.100.1",
+    "test",
+    "--locked",
+    "--features",
+    "mqtt",
+    "--test",
+    "mqtt_loopback"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 22.655,
+  "started_at_utc": "2026-12-09T07:02:58.778571+00:00",
+  "log": "42-windows-mqtt-localhost-tests.log",
+  "log_sha256": "a44f6d4d1e8acecab31eac8066f5e5808678da7a30f205a76cece91e585c2ad0"
+}

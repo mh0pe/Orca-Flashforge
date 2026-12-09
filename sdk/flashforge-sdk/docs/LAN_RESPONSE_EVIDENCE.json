@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "analysis_kind": "offline original-byte instruction review plus retained Ghidra decompilation",
+  "new_ghidra_execution": false,
+  "live_hardware_execution": false,
+  "original_binary": {
+    "name": "libFlashNetwork.dylib",
+    "sha256": "aeef420c2133bd9707eef3f3beb500b12b70e9375ed91c9277c522c960819b30",
+    "archive_name": "FlashNetwork-Ghidra-Evidence-20261208.zip",
+    "archive_sha256": "a16aad82aa396ba144057e3bd4f397e085c7881363a5d83dfe11fe3c0e00c31d",
+    "bounds_source": "Mach-O LC_FUNCTION_STARTS delta-ULEB128 table"
+  },
+  "functions": [
+    {
+      "entry": "0x000631a0",
+      "end_exclusive": "0x00063420",
+      "byte_count": 640,
+      "sha256": "bcb636cd8c353e7642b7cc26edc1f9bc50c8f89576b0e3b81f7cac03eb50d20f",
+      "name": "fnet::HttpStrProc::getLanDevProduct"
+    },
+    {
+      "entry": "0x000634c0",
+      "end_exclusive": "0x00065500",
+      "byte_count": 8256,
+      "sha256": "09287ae6ccee879f9e14374ff595a14268bcca097fdbce283e2a8e901571e0af",
+      "name": "fnet::HttpStrProc::getLanDevDetail"
+    },
+    {
+      "entry": "0x00065e80",
+      "end_exclusive": "0x000660a0",
+      "byte_count": 544,
+      "sha256": "459bdc868cfe3dd5abc7d978bee5901cf7e0b866133f3e8339cdcfea23aac3c6",
+      "name": "fnet::HttpStrProc::getLanGcodeListOld"
+    },
+    {
+      "entry": "0x00066210",
+      "end_exclusive": "0x00066630",
+      "byte_count": 1056,
+      "sha256": "3714f3d86767e335ec41b3e09de1310cc6f40af37123bcf51840c2ee0071fb2a",
+      "name": "fnet::HttpStrProc::getLanGcodeListNew"
+    },
+    {
+      "entry": "0x00066630",
+      "end_exclusive": "0x00066940",
+      "byte_count": 784,
+      "sha256": "32522a1b41e294a840b4e9a09f1189875c521c46456575f97f6501b2e59aa43b",
+      "name": "fnet::HttpStrProc::getLanGcodeToolData"
+    },
+    {
+      "entry": "0x0006e870",
+      "end_exclusive": "0x0006e950",
+      "byte_count": 224,
+      "sha256": "2ecebe6960923a1d0c6762ad038c0d7809071fa5611295f154f3d33c4b23dee7",
+      "name": "fnet::HttpStrProc::parseLanDevProduct(std::string_const&,fnet_dev_product**)::$_0::operator()"
+    },
+    {
+      "entry": "0x0006ea30",
+      "end_exclusive": "0x0006eb70",
+      "byte_count": 320,
+      "sha256": "e1b2910ab4660e2cde760e76a96ca3d7e070667c47ae2e7045ebda866d976a6e",
+      "name": "fnet::HttpStrProc::parseLanDevGcodeList(std::string_const&,fnet_gcode_data**,int*)::$_0::operator()"
+    },
+    {
+      "entry": "0x0006eb70",
+      "end_exclusive": "0x0006ed70",
+      "byte_count": 512,
+      "sha256": "4d134fd5548cc578465fa266adc9908d0285f1f6f48fe7280b52bd906961a9e5",
+      "name": "fnet::HttpStrProc::parseLanDevThumb(std::string_const&,fnet_file_data**)::$_0::operator()"
+    },
+    {
+      "entry": "0x00067e70",
+      "end_exclusive": "0x00069f80",
+      "byte_count": 8464,
+      "sha256": "8a9983e6533e0b24c2fb4f78a5c7d8d30497f0ec4542851052689cc32a02a636",
+      "name": "fnet::HttpStrProc::getWanDevDetail"
+    },
+    {
+      "entry": "0x000090e0",
+      "end_exclusive": "0x0000ad40",
+      "byte_count": 7264,
+      "sha256": "b608cf99e109f060cef2f71b7ef0185a225661fb8991191b3882f1d1f34bb12d",
+      "name": "fnet::ConnDataProc::getDevDetail"
+    },
+    {
+      "entry": "0x00058580",
+      "end_exclusive": "0x00058790",
+      "byte_count": 528,
+      "sha256": "1cdb28be7f6dabdff53b1112a5bfb9e0dcbf9c94327d5cf5b9e6412c38cc6ab7",
+      "name": "fnet::HttpStrProc::makeCtrlLanDevJob"
+    },
+    {
+      "entry": "0x00095c90",
+      "end_exclusive": "0x00095f30",
+      "byte_count": 672,
+      "sha256": "4fb9d1db10882a30df8f196022246907e4051d6ac22abb0aaf1493ba3388f38a",
+      "name": "fnet::JsonProc::jobCtrl2Obj"
+    }
+  ],
+  "sources": [
+    {
+      "path": "desktop-plugin/job-contract/source/FlashNetwork.h",
+      "bytes": 41950,
+      "sha256": "f7f6cc83922956e01d58f4741c7e709b8f92d29731b6f9c67461ebd6e7a0f4ba"
+    },
+    {
+      "path": "desktop-plugin/event-cleanup/source/SingleDeviceState.cpp",
+      "bytes": 210485,
+      "sha256": "8a99236c5c8a47985c52cfce92d14b46a26c2eb7f397ed75b55f67a9ca5cd343"
+    },
+    {
+      "path": "desktop-plugin/public-contract/source/main/MultiComUtils.cpp",
+      "bytes": 9919,
+      "sha256": "7b9235905ba14dea7637a4b2c586ba5dafe8e0cf203473dd869061561c7e441e"
+    },
+    {
+      "path": "desktop-plugin/public-contract/source/main/MultiComMgr.cpp",
+      "bytes": 36182,
+      "sha256": "bfa79b112d5f0c77dc8deca5added3f2a1a7f6d4e398d22acdeb4a6b0e5e5a9f"
+    },
+    {
+      "path": "desktop-plugin/public-contract/source/main/ComWanConn.cpp",
+      "bytes": 15497,
+      "sha256": "3465e730af1f7635d45e5ca1f0f925c19696a42e0dd225efe53a9b8f1d298363"
+    }
+  ],
+  "compiler_tests": "Not claimed by this protocol evidence receipt; see separately recorded integration results."
+}

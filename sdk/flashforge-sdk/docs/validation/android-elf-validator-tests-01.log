@@ -1,0 +1,15 @@
+$ python bindings/android/tests/test_elf_validation.py
+
+test_4k_aligned_load_is_rejected (__main__.ElfValidation.test_4k_aligned_load_is_rejected) ... ok
+test_adjacent_declared_relro_ranges_can_share_a_page (__main__.ElfValidation.test_adjacent_declared_relro_ranges_can_share_a_page) ... ok
+test_adjacent_writable_load_sharing_relro_tail_is_rejected (__main__.ElfValidation.test_adjacent_writable_load_sharing_relro_tail_is_rejected) ... ok
+test_aligned_relro_and_following_writable_page (__main__.ElfValidation.test_aligned_relro_and_following_writable_page) ... ok
+test_header_bounds_and_host_architecture_are_rejected (__main__.ElfValidation.test_header_bounds_and_host_architecture_are_rejected) ... ok
+test_relro_at_load_end_with_no_other_writable_page_bytes (__main__.ElfValidation.test_relro_at_load_end_with_no_other_writable_page_bytes) ... ok
+test_writable_prefix_on_rounded_relro_start_page_is_rejected (__main__.ElfValidation.test_writable_prefix_on_rounded_relro_start_page_is_rejected) ... ok
+test_writable_suffix_in_containing_load_is_rejected (__main__.ElfValidation.test_writable_suffix_in_containing_load_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK

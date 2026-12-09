@@ -1,0 +1,19 @@
+[build-system]
+requires = []
+build-backend = "wheel_backend"
+backend-path = ["."]
+
+[project]
+name = "flashforge-orca"
+version = "0.1.0"
+description = "Flashforge Rust SDK printer-agent adapter for OrcaSlicer"
+requires-python = ">=3.12"
+license = "AGPL-3.0-only"
+dependencies = ["flashforge-sdk-native==0.1.0"]
+
+[tool.orcaslicer.plugin]
+name = "Flashforge"
+description = "LAN printer agent using the independent Rust Flashforge SDK"
+version = "0.1.0"
+type = "printer-connection"
+entry = "flashforge_orca"

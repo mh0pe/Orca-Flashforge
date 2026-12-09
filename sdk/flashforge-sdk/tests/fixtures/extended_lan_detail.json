@@ -1,0 +1,27 @@
+{
+  "name": "Synthetic LAN printer",
+  "status": "printing",
+  "nozzleCnt": 2,
+  "nozzleStyle": 1,
+  "nozzleModel": "synthetic-nozzle",
+  "nozzleTemps": [204.5, 205.25],
+  "nozzleTargetTemps": [205, 210],
+  "lidar": 2, "camera": 1, "moveCtrl": 0, "extrudeCtrl": 17,
+  "hasRightFilament": true, "hasLeftFilament": false, "hasMatlStation": true,
+  "coordinate": [-1.25, 42.5, 0],
+  "matlStationInfo": {
+    "slotCnt": 2, "currentSlot": 1, "currentLoadSlot": -1,
+    "stateAction": 4, "stateStep": 0,
+    "slotInfos": [
+      {"slotId": 0, "hasFilament": false, "materialName": "", "materialColor": ""},
+      {"slotId": 1, "hasFilament": true, "materialName": "PLA synthetic", "materialColor": "#123456"}
+    ]
+  },
+  "indepMatlInfo": {"stateAction": 99, "stateStep": -1, "materialName": "PETG synthetic", "materialColor": "#abcdef"},
+  "cameraStreamUrl": "https://camera.invalid/live.m3u8?fixture=synthetic",
+  "liveFormat": "FLV",
+  "currentPrintSpeed": 120.5, "printSpeedAdjust": 150,
+  "coolingFanSpeed": 100, "coolingFanLeftSpeed": 25, "chamberFanSpeed": 0,
+  "internalFanStatus": "open", "externalFanStatus": "close", "clearFanStatus": "future-state",
+  "doorStatus": "close", "lightStatus": "open", "errorCode": ""
+}

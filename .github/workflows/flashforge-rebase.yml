@@ -1,0 +1,65 @@
+name: Flashforge extension rebase qualification
+
+"on":
+  push:
+    branches:
+      - feat/orca-v253-flashforge-extension-20261208
+    paths:
+      - sdk/**
+      - src/**
+      - tests/**
+      - resources/**
+      - .github/workflows/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: flashforge-rebase-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  sdk:
+    uses: ./.github/workflows/flashforge-rust-sdk.yml
+  linux:
+    uses: ./.github/workflows/build_check_cache.yml
+    with:
+      os: ubuntu-24.04
+      flashforge-host-tests: true
+  windows:
+    uses: ./.github/workflows/build_check_cache.yml
+    with:
+      os: windows-latest
+      arch: x64
+      compiler: clang
+      flashforge-host-tests: true
+  macos:
+    uses: ./.github/workflows/build_check_cache.yml
+    with:
+      os: macos-15
+      arch: arm64
+      flashforge-host-tests: true
+  qualify_linux:
+    needs: [sdk, linux]
+    uses: ./.github/workflows/flashforge-host-tests.yml
+    with:
+      os: ubuntu-24.04
+      test-artifact: ${{ github.sha }}-tests-linux-x86_64
+      native-artifact: flashforge-native-ubuntu-24.04
+  qualify_windows:
+    needs: [sdk, windows]
+    uses: ./.github/workflows/flashforge-host-tests.yml
+    with:
+      os: windows-latest
+      test-artifact: ${{ github.sha }}-tests-windows-x64
+      native-artifact: flashforge-native-windows-latest
+  qualify_macos:
+    needs: [sdk, macos]
+    uses: ./.github/workflows/flashforge-host-tests.yml
+    with:
+      os: macos-15
+      test-artifact: ${{ github.sha }}-tests-macos-arm64
+      native-artifact: flashforge-native-macos-15
+      test-dir: build/arm64/tests

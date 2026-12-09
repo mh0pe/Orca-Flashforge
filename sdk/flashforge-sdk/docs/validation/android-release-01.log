@@ -1,0 +1,11 @@
+$ cargo +1.100.1 build --locked --release --target aarch64-linux-android --lib
+
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling serde v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling thiserror v2.0.21
+   Compiling flashforge-sdk v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk)
+    Finished `release` profile [optimized] target(s) in 3.85s

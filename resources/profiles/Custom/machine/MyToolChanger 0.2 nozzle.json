@@ -81,5 +81,6 @@
 		"350x350",
 		"0x350"
 	],
-	"printable_height": "300"
+	"printable_height": "300",
+	"default_print_profile": ""
 }

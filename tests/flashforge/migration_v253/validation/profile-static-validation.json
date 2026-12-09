@@ -1,0 +1,123 @@
+{
+  "schema": "orca.v253-profile-static-validation.v1",
+  "results": [
+    {
+      "name": "custom-normalize",
+      "command": [
+        "python",
+        "scripts/orca_profile_tool.py",
+        "normalize",
+        "--vendor",
+        "Custom",
+        "--dry-run"
+      ],
+      "started_utc": "2026-12-09T07:37:54.035924+00:00",
+      "exit_code": 0,
+      "log": "custom-normalize.log",
+      "log_sha256": "1be0923d5af0c13d1fbc440fbdcd566cee9f056880cdbaadd392da4d5084d446"
+    },
+    {
+      "name": "custom-update-index",
+      "command": [
+        "python",
+        "scripts/orca_profile_tool.py",
+        "update-index",
+        "--vendor",
+        "Custom",
+        "--dry-run"
+      ],
+      "started_utc": "2026-12-09T07:37:54.155988+00:00",
+      "exit_code": 0,
+      "log": "custom-update-index.log",
+      "log_sha256": "c70ed44661ba3d82f5fdec326a68b6bf1321f91267996d88a24675405c82d8c9"
+    },
+    {
+      "name": "custom-generate-id",
+      "command": [
+        "python",
+        "scripts/orca_profile_tool.py",
+        "generate-id",
+        "--vendor",
+        "Custom",
+        "--dry-run"
+      ],
+      "started_utc": "2026-12-09T07:37:54.277257+00:00",
+      "exit_code": 0,
+      "log": "custom-generate-id.log",
+      "log_sha256": "3a66b506cb9b2e74a3a35353b34e6f3e19a5004523e577011f779c183bdb6479"
+    },
+    {
+      "name": "flashforge-normalize",
+      "command": [
+        "python",
+        "scripts/orca_profile_tool.py",
+        "normalize",
+        "--vendor",
+        "Flashforge",
+        "--dry-run"
+      ],
+      "started_utc": "2026-12-09T07:37:54.704335+00:00",
+      "exit_code": 0,
+      "log": "flashforge-normalize.log",
+      "log_sha256": "1be0923d5af0c13d1fbc440fbdcd566cee9f056880cdbaadd392da4d5084d446"
+    },
+    {
+      "name": "flashforge-update-index",
+      "command": [
+        "python",
+        "scripts/orca_profile_tool.py",
+        "update-index",
+        "--vendor",
+        "Flashforge",
+        "--dry-run"
+      ],
+      "started_utc": "2026-12-09T07:37:54.830118+00:00",
+      "exit_code": 0,
+      "log": "flashforge-update-index.log",
+      "log_sha256": "c70ed44661ba3d82f5fdec326a68b6bf1321f91267996d88a24675405c82d8c9"
+    },
+    {
+      "name": "flashforge-generate-id",
+      "command": [
+        "python",
+        "scripts/orca_profile_tool.py",
+        "generate-id",
+        "--vendor",
+        "Flashforge",
+        "--dry-run"
+      ],
+      "started_utc": "2026-12-09T07:37:54.950061+00:00",
+      "exit_code": 0,
+      "log": "flashforge-generate-id.log",
+      "log_sha256": "3a66b506cb9b2e74a3a35353b34e6f3e19a5004523e577011f779c183bdb6479"
+    },
+    {
+      "name": "profile-tool-check",
+      "command": [
+        "python",
+        "scripts/orca_profile_tool.py",
+        "check"
+      ],
+      "started_utc": "2026-12-09T07:37:55.337684+00:00",
+      "exit_code": 0,
+      "log": "profile-tool-check.log",
+      "log_sha256": "7e60e98722466d60f73ba5bdbf201ffde83bd404f37691598517b113bf864b6d"
+    },
+    {
+      "name": "version-check",
+      "command": [
+        "python",
+        "scripts/orca_profile_tool.py",
+        "version-check",
+        "--base",
+        "40c05129f566f3aef354ef4f9a6b3761fc678365"
+      ],
+      "started_utc": "2026-12-09T07:38:05.628893+00:00",
+      "exit_code": 0,
+      "log": "version-check.log",
+      "log_sha256": "98aa10113b28a0fe684dc73244053a1a821ef847c636a1a599a0f029c60ccf33"
+    }
+  ],
+  "all_passed": true,
+  "native_validation_claimed": false
+}

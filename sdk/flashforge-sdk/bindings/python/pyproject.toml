@@ -1,0 +1,16 @@
+[build-system]
+requires = ["maturin>=1.16.0,<2"]
+build-backend = "maturin"
+
+[project]
+name = "flashforge-sdk-native"
+version = "0.1.0"
+description = "Rust Flashforge SDK native bridge for CPython hosts"
+requires-python = ">=3.12"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE.txt"]
+classifiers = ["Programming Language :: Rust", "Programming Language :: Python :: 3"]
+
+[tool.maturin]
+module-name = "flashforge_sdk_native"
+manifest-path = "Cargo.toml"

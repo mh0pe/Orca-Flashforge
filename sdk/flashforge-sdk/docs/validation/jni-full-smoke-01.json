@@ -1,0 +1,19 @@
+{
+  "name": "jni-full-smoke",
+  "attempt": 1,
+  "command": [
+    "python",
+    "bindings/android/tests/run_jvm_smoke.py",
+    "--library",
+    "/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/libflashforge_sdk_jni.so",
+    "--javac",
+    "/tmp/firmware-ghidra-tools-89b6/installed/jdk-25.0.5.1+2/bin/javac",
+    "--java",
+    "/tmp/firmware-ghidra-tools-89b6/installed/jdk-25.0.5.1+2/bin/java",
+    "--expect-network"
+  ],
+  "started_at_utc": "2026-12-09T06:28:32.525945+00:00",
+  "elapsed_seconds": 1.035,
+  "exit_code": 0,
+  "log": "docs/validation/jni-full-smoke-01.log"
+}

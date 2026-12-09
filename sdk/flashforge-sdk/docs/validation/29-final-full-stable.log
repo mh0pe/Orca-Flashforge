@@ -1,0 +1,199 @@
+   Compiling flashforge-sdk v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk)
+   Compiling flashforge-sdk-bridge v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk/bindings/bridge)
+    Finished `test` profile [unoptimized] target(s) in 12.44s
+     Running unittests src/lib.rs (/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/build/flashforge-sdk/14cda5c3c83cf048/out/flashforge_sdk-14cda5c3c83cf048)
+
+running 37 tests
+test lifecycle::tests::generation_exhaustion_never_reuses_an_identity ... ok
+test lifecycle::tests::identity_exists_before_immediate_connection_callbacks ... ok
+test lifecycle::tests::acknowledgements_and_admission_do_not_fabricate_execution ... ok
+test lifecycle::tests::old_session_callbacks_cannot_change_replacement_session ... ok
+test lifecycle::tests::callbacks_require_both_session_and_job_correlation ... ok
+test lifecycle::tests::inconsistent_completion_is_transactional ... ok
+test lifecycle::tests::late_acknowledgement_preserves_observed_execution ... ok
+test lifecycle::tests::remote_cancellation_requires_remote_evidence ... ok
+test lifecycle::tests::remote_identifier_conflict_does_not_partially_mutate_state ... ok
+test lifecycle::tests::local_stop_retains_unknown_remote_outcome_until_observed ... ok
+test lifecycle::tests::stopping_quiescence_and_close_are_distinct ... ok
+test lifecycle::tests::reordered_progress_cannot_erase_a_known_total_or_regress_bytes ... ok
+test lifecycle::tests::transport_failure_does_not_claim_remote_job_failure ... ok
+test lifecycle::tests::upload_completion_is_not_submission_or_printing ... ok
+test lifecycle::tests::terminal_execution_cannot_regress_or_silently_change_outcome ... ok
+test models::tests::default_print_options_do_not_start_a_job ... ok
+test models::tests::absent_telemetry_and_reported_zero_remain_distinct ... ok
+test models::tests::future_device_status_is_preserved ... ok
+test models::tests::deserialization_cannot_bypass_numeric_invariants ... ok
+test lifecycle::tests::transfer_counts_and_deserialization_are_validated ... ok
+test models::tests::progress_fraction_and_percentage_are_explicit ... ok
+test mqtt::tests::credentials_and_config_debug_do_not_expose_secrets ... ok
+test mqtt::tests::duplicate_initial_filters_cannot_restore_conflicting_qos ... ok
+test models::tests::opaque_identifiers_preserve_wire_values ... ok
+test models::tests::minutes_do_not_fabricate_a_reported_seconds_measurement ... ok
+test mqtt::tests::queue_and_timeout_bounds_prevent_unbounded_configuration ... ok
+test mqtt::tests::malformed_tls_roots_are_rejected_before_starting_a_worker ... ok
+test mqtt::tests::subscription_filters_are_distinct_from_publication_topics ... ok
+test transport::tests::broadcast_reuses_payload_and_preserves_topic_positions ... ok
+test transport::tests::cancellation_before_dispatch_sends_nothing ... ok
+test transport::tests::cancellation_during_acceptance_retains_the_accepted_receipt ... ok
+test transport::tests::many_payloads_to_one_topic_is_not_supported ... ok
+test transport::tests::equal_counts_pair_by_position ... ok
+test transport::tests::cancellation_error_stops_even_under_continue_policy ... ok
+test transport::tests::partial_failure_does_not_masquerade_as_success ... ok
+test transport::tests::stop_policy_preserves_unattempted_suffix_and_does_not_retry ... ok
+test transport::tests::publication_topics_reject_filters_and_validate_byte_length ... ok
+
+test result: ok. 37 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/commands_contracts.rs (/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/build/flashforge-sdk/bed4597fc3a9298b/out/commands_contracts-bed4597fc3a9298b)
+
+running 11 tests
+test command_values_reject_nonfinite_and_unrepresentable_numbers ... ok
+test cloud_connection_job_pairs_serial_numbers_with_each_job_id ... ok
+test control_job_id_is_uppercase_id_while_create_job_uses_mixed_case ... ok
+test lan_control_nests_command_under_payload_with_explicit_pairing_values ... ok
+test scalar_temperature_rounding_is_distinct_from_nozzle_array_values ... ok
+test all_recovered_control_commands_match_independent_contract_fixture ... ok
+test thumbnail_body_preserves_filename_and_exact_field_names ... ok
+test local_connection_job_keeps_case_and_wan_color_correspondence ... ok
+test lan_print_body_has_verified_local_job_fields_only ... ok
+test unknown_actions_and_empty_required_job_ids_fail_at_dto_boundary ... ok
+test mappings_and_document_size_are_bounded ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/discovery_contracts.rs (/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/build/flashforge-sdk/04e4949278676ff1/out/discovery_contracts-04e4949278676ff1)
+
+running 11 tests
+test device_dto_roundtrip_preserves_absent_extension ... ok
+test bounded_strings_and_required_identity_follow_documented_sdk_policy ... ok
+test every_truncated_prefix_and_oversize_frame_fails_without_partial_data ... ok
+test extended_binding_type_requires_its_own_marker_and_full_length ... ok
+test probe_encodes_reply_endpoint_and_caller_supplied_tail_exactly ... ok
+test socket_tests::loopback_discovery_verifies_probe_deduplication_and_datagram_bound ... ok
+test socket_tests::invalid_configuration_fails_before_network_use ... ok
+test unknown_mode_and_binding_codes_are_retained ... ok
+test legacy_fixture_reads_network_order_fields_and_sender_identity ... ok
+test socket_tests::timeout_is_bounded_and_precancelled_attempts_return_immediately ... ok
+test socket_tests::cancellation_stops_waiting_without_waiting_for_the_scan_deadline ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/http_loopback.rs (/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/build/flashforge-sdk/8acc6ec050402734/out/http_loopback-8acc6ec050402734)
+
+running 17 tests
+test bounds_cover_declared_and_chunked_response_bodies ... ok
+test cloud_pair_retains_partial_completion_if_thumbnail_cannot_be_sent ... ok
+test headers_are_scoped_rotatable_and_redacted ... ok
+test cancelled_upload_keeps_its_terminal_progress_after_body_teardown ... ok
+test cloud_pair_is_ordered_and_has_cumulative_progress ... ok
+test interrupted_download_cleans_up_its_partial_file ... ok
+test cloud_pair_preserves_first_failure_and_skips_thumbnail ... ok
+test plaintext_and_header_injection_require_valid_configuration ... ok
+test lan_control_rejects_an_application_error_inside_http_success ... ok
+test downloads_commit_without_overwrite_and_remove_staging_files ... ok
+test lan_detail_uses_exact_general_body_and_top_level_detail ... ok
+test redirect_is_returned_without_forwarding_credentials ... ok
+test lan_upload_uses_one_file_part_and_verified_headers ... ok
+test https_trusts_only_the_configured_ca_and_matching_hostname ... ok
+test cancellation_distinguishes_before_send_from_in_flight ... ok
+test total_deadline_bounds_a_stalled_response ... ok
+test cancelled_download_cleans_up_its_partial_file ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+
+     Running tests/mqtt_loopback.rs (/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/build/flashforge-sdk/f5996b9361d3c344/out/mqtt_loopback-f5996b9361d3c344)
+
+running 11 tests
+test full_event_queue_is_an_explicit_terminal_outcome ... ok
+test rejected_credentials_are_terminal_and_not_blindly_retried ... ok
+test stalled_handshake_can_be_cancelled_and_joined ... ok
+test cancellation_before_admission_sends_no_publish ... ok
+test dropping_event_consumer_stops_and_joins_the_worker ... ok
+test tls_rejects_a_trusted_certificate_for_the_wrong_hostname ... ok
+test tls_rejects_untrusted_server_certificates ... ok
+test connect_auth_subscribe_receive_publish_and_clean_join ... ok
+test tls_accepts_the_injected_ca_and_verified_hostname ... ok
+test dynamic_subscription_and_unsubscription_are_encoded ... ok
+test reconnect_restores_subscriptions_without_replaying_jobs ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/protocol_contracts.rs (/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/build/flashforge-sdk/b2352f548f19256e/out/protocol_contracts-b2352f548f19256e)
+
+running 21 tests
+test connection_status_requires_the_proven_envelope ... ok
+test bad_known_telemetry_fields_fail_instead_of_becoming_zero ... ok
+test cumulative_seconds_availability_is_transport_specific_and_never_derived ... ok
+test cloud_job_requires_a_target ... ok
+test all_false_print_options_are_real_booleans ... ok
+test empty_mapping_array_does_not_invent_material_assignments ... ok
+test encoded_numeric_ranges_match_the_public_protocol_widths ... ok
+test http_acknowledgement_uses_capitalized_job_id_and_does_not_imply_execution ... ok
+test job_event_percentage_and_error_absence_do_not_default_to_zero_or_empty ... ok
+test local_file_cloud_request_matches_recovered_contract ... ok
+test missing_and_null_telemetry_remain_distinct_from_reported_zero ... ok
+test material_dialects_match_independent_fixtures_and_do_not_swap_colors ... ok
+test nonempty_mapping_count_must_match_declared_tool_count ... ok
+test job_percentage_is_an_integer_percentage_and_event_ids_are_required ... ok
+test remote_failure_is_preserved_without_requiring_success_fields ... ok
+test transport_specific_keys_are_not_guessed_aliases ... ok
+test three_device_dialects_normalize_to_the_same_selected_quantities ... ok
+test unknown_status_is_retained_and_empty_telemetry_job_means_no_active_job ... ok
+test strings_are_owned_and_json_escaped_without_normalization ... ok
+test uploaded_file_cloud_request_preserves_distinct_leveling_key_and_metadata ... ok
+test invalid_json_shapes_trailing_data_and_oversized_documents_are_rejected ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/telemetry_contracts.rs (/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/build/flashforge-sdk/7002bea35d28c574/out/telemetry_contracts-7002bea35d28c574)
+
+running 11 tests
+test connection_format_hint_falls_back_to_payload_only_when_inner_key_is_absent ... ok
+test bad_known_fields_and_conflicting_array_counts_fail ... ok
+test lan_response_requires_success_and_top_level_detail ... ok
+test missing_zero_null_and_empty_remain_distinct ... ok
+test connection_fields_use_the_observed_spelling_and_not_lan_aliases ... ok
+test dto_roundtrip_keeps_unknown_capabilities_and_reported_zero ... ok
+test extended_connection_decoder_requires_the_proven_envelope ... ok
+test partial_arrays_do_not_invent_a_count_or_missing_temperatures ... ok
+test nested_field_errors_point_to_the_slot ... ok
+test camera_metadata_is_retained_without_rewriting_url_or_format ... ok
+test lan_extended_telemetry_preserves_reported_units_and_unknown_states ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/offline_job.rs (/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/build/flashforge-sdk/5dd5aaf1bf0dd639/out/offline_job-5dd5aaf1bf0dd639)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/build/flashforge-sdk-bridge/b1f4030408e44fa2/out/flashforge_sdk_bridge-b1f4030408e44fa2)
+
+running 9 tests
+test tests::extension_contract_is_shared_without_native_adapter_logic ... ok
+test tests::codecs_run_real_sdk_paths_without_implicit_execution ... ok
+test tests::connection_commands_and_extended_telemetry_use_shared_codecs ... ok
+test tests::cancellation_unknown_and_old_sessions_are_preserved ... ok
+test tests::control_and_discovery_codecs_preserve_explicit_contracts ... ok
+test tests::shutdown_panic_becomes_a_retained_error ... ok
+test tests::state_isolated_and_transfer_is_not_execution ... ok
+test tests::version_and_errors_are_structured_and_bounded ... ok
+test tests::concurrent_close_waits_and_retains_the_first_failure ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/network_contracts.rs (/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/build/flashforge-sdk-bridge/d5ec8a6cdeeced10/out/network_contracts-d5ec8a6cdeeced10)
+
+running 8 tests
+test explicit_operation_creation_and_pre_cancel_prevent_any_send ... ok
+test completed_operation_token_cannot_publish_a_second_http_request ... ok
+test received_request_is_not_automatically_replayed_after_connection_loss ... ok
+test operation_and_http_registries_enforce_limits_and_release_capacity ... ok
+test concurrent_cancellation_preserves_unknown_delivery_and_running_token ... ok
+test bridge_close_cancels_in_flight_http_and_rejects_new_operations_and_clients ... ok
+test closing_http_client_cancels_its_request_and_blocks_later_admission ... ok
+test mqtt_json_dispatch_connects_authenticates_subscribes_publishes_receives_and_closes ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+

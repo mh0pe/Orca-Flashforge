@@ -1,0 +1,66 @@
+name: Flashforge installed Orca host tests
+
+"on":
+  workflow_call:
+    inputs:
+      os:
+        required: true
+        type: string
+      test-artifact:
+        required: true
+        type: string
+      native-artifact:
+        required: true
+        type: string
+      test-dir:
+        required: false
+        type: string
+        default: build/tests
+
+jobs:
+  qualify:
+    runs-on: ${{ inputs.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            scripts
+            tests
+            resources
+            sdk
+      - name: Install Linux runtime dependencies
+        if: runner.os == 'Linux'
+        uses: ./.github/actions/apt-install-deps
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.test-artifact }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.native-artifact }}
+          path: flashforge-native
+      - uses: lukka/get-cmake@latest
+        with:
+          cmakeVersion: '~4.3.0'
+      - name: Unpack the exact Release test executable
+        shell: bash
+        run: tar -xf build_tests.tar
+      - name: Qualify the installed wheel and retained core behavior
+        shell: bash
+        env:
+          FLASHFORGE_TEST_DIR: ${{ inputs.test-dir }}
+        run: python sdk/flashforge-sdk/extensions/orca/integration/run_host_tests.py --test-dir "$FLASHFORGE_TEST_DIR" --wheels flashforge-native --output flashforge-host-qualification.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: flashforge-host-${{ inputs.os }}
+          path: |
+            flashforge-host-qualification*
+            ctest_results.xml
+            ${{ inputs.test-dir }}/**/*.log
+          if-no-files-found: error

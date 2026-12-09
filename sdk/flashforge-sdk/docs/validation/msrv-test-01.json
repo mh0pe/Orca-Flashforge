@@ -1,0 +1,15 @@
+{
+  "name": "msrv-test",
+  "attempt": 1,
+  "command": [
+    "cargo",
+    "+1.85.0",
+    "test",
+    "--locked",
+    "--all-targets"
+  ],
+  "started_at_utc": "2026-12-09T05:38:07.155466+00:00",
+  "elapsed_seconds": 6.104,
+  "exit_code": 0,
+  "log": "docs/validation/msrv-test-01.log"
+}

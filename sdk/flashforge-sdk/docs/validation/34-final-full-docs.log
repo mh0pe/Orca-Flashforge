@@ -1,0 +1,5 @@
+ Documenting flashforge-sdk-jni v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk/bindings/android)
+ Documenting flashforge-sdk-bridge v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk/bindings/bridge)
+ Documenting flashforge-sdk v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk)
+    Finished `dev` profile [unoptimized] target(s) in 1.72s
+   Generated /home/agent/flashforge-rust-tooling-89b6c749236c/target/doc/flashforge_sdk/index.html and 3 other files

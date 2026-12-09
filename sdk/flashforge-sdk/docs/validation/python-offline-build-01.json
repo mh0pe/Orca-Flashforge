@@ -1,0 +1,17 @@
+{
+  "name": "python-offline-build",
+  "attempt": 1,
+  "command": [
+    "cargo",
+    "+1.100.1",
+    "build",
+    "--locked",
+    "-p",
+    "flashforge-sdk-python",
+    "--no-default-features"
+  ],
+  "started_at_utc": "2026-12-09T06:13:36.716584+00:00",
+  "elapsed_seconds": 11.775,
+  "exit_code": 0,
+  "log": "docs/validation/python-offline-build-01.log"
+}

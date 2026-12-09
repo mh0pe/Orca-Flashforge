@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "fork_repository": "https://github.com/FlashForge/Orca-Flashforge",
+  "fork_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "common_ancestor": "a187356b931ce3218cfd84d5bf46797bda6f8660",
+  "content_reference": "70931e5321fa66966a5bfb251efca0e82307d427",
+  "upstream_repository": "https://github.com/OrcaSlicer/OrcaSlicer",
+  "upstream_branch": "main",
+  "upstream_commit": "cb660ecfa5cd3913dcda7a73f892801bf3359d31",
+  "required_changed_line_percent": 100,
+  "required_changed_branch_percent": 100,
+  "required_platforms": ["linux", "windows", "macos"],
+  "scope_policy": "Every original contribution remains a behavior or integration obligation. Source absent from instrumentation is unknown, not covered. The coherent upstream content reference identifies custom hunks; exact dependency payloads retain caller and integration obligations.",
+  "proof_policy": "TurboLean evidence supplements execution coverage. A checked Lean model or finite differential comparison does not establish arbitrary C++ equivalence."
+}

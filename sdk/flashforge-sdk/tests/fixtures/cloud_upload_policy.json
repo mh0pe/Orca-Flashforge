@@ -1,0 +1,1 @@
+{"code":0,"data":{"endpoint":"storage.example.invalid","bucket":"synthetic-bucket","keyMap":{"objects/gcodeFile/one file.gcode":"https://upload.example.invalid/signed-object?signature=synthetic","unrequested-object":"https://example.invalid/unrequested"}}}

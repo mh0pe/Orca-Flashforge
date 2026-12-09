@@ -1,0 +1,18 @@
+{
+  "name": "stable-clippy",
+  "attempt": 1,
+  "command": [
+    "cargo",
+    "+1.100.1",
+    "clippy",
+    "--locked",
+    "--all-targets",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "started_at_utc": "2026-12-09T05:37:46.240062+00:00",
+  "elapsed_seconds": 2.605,
+  "exit_code": 0,
+  "log": "docs/validation/stable-clippy-01.log"
+}

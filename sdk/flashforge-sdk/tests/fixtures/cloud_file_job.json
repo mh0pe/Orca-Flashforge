@@ -1,0 +1,34 @@
+{
+  "deviceID": ["fixture-device", "fixture-device-2"],
+  "bucket": "fixture-bucket",
+  "endpoint": "https://storage.invalid",
+  "fileMeta": {
+    "name": "fixture plate.3mf",
+    "contentType": "3mf",
+    "md5": "00000000000000000000000000000000",
+    "size": 12345,
+    "storageUrl": "https://storage.invalid/fixture.3mf",
+    "storageKey": "fixture.3mf"
+  },
+  "thumbMeta": {
+    "name": "fixture.png",
+    "contentType": "png",
+    "md5": "11111111111111111111111111111111",
+    "size": 234,
+    "storageUrl": "https://storage.invalid/fixture.png",
+    "storageKey": "fixture.png"
+  },
+  "unionId": "fixture-union",
+  "plateNo": 2,
+  "printNow": true,
+  "levelingBeforePrint": true,
+  "flowCalibration": false,
+  "firstLayerInspection": true,
+  "timeLapseVideo": false,
+  "useMs": true,
+  "tCount": 2,
+  "ms": [
+    {"tNum": 0, "slot": 3, "mt": "PLA", "sRgb": "#FF0000", "tRgb": "#0000FF"},
+    {"tNum": 1, "slot": 7, "mt": "PETG", "sRgb": "#00FF00", "tRgb": "#FFFF00"}
+  ]
+}

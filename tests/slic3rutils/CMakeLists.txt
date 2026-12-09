@@ -68,6 +68,8 @@ add_executable(${_TEST_NAME}_tests
     ../fff_print/test_helpers.cpp
     )
 
+include("${CMAKE_SOURCE_DIR}/sdk/flashforge-sdk/extensions/orca/integration/HostTests.cmake")
+
 if (SLIC3R_CAD)
     target_sources(${_TEST_NAME}_tests PRIVATE test_design_sketch_tool.cpp)
 endif ()

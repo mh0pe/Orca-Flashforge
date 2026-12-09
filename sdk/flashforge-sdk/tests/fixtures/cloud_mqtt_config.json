@@ -1,0 +1,10 @@
+{
+  "code": 0,
+  "data": {
+    "server": "ssl://broker.invalid:8883",
+    "username": "SYNTHETIC-USERNAME",
+    "password": "SYNTHETIC-PASSWORD-NOT-A-SECRET",
+    "uTopic": "synthetic/user/A",
+    "commonTopics": ["synthetic/common/status", "synthetic/common/events"]
+  }
+}

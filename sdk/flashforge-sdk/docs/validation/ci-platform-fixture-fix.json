@@ -1,0 +1,35 @@
+{
+  "initial_commit": "52d10757785c7c77eb4b691731cedd9d54bb41f8",
+  "initial_ci_run": 48246643115,
+  "failed_jobs": {
+    "macos": 148106664156,
+    "windows": 148106664363
+  },
+  "failure": "accepted fixture TCP streams inherited nonblocking mode, producing immediate WouldBlock during blocking fixture reads",
+  "fix": "explicitly set accepted test sockets to blocking mode before applying bounded read/write timeouts",
+  "changed_source_files": [
+    "bindings/bridge/tests/network_contracts.rs",
+    "tests/http_loopback.rs",
+    "tests/mqtt_loopback.rs"
+  ],
+  "compiled_library_sources_unchanged": true,
+  "before_sha256": {
+    "bindings/bridge/tests/network_contracts.rs": "f329f33ad54d6bc90f478ee7df43b08045286bed54d77d0433a9812fde13b45e",
+    "tests/http_loopback.rs": "38f4db3172a7281121bc27547d35c145c5d29e6d6557e28473ae887096ed78f1",
+    "tests/mqtt_loopback.rs": "ff48c8d402b45237d4ecc097caef9723238c25834427c38ab795fb5456a68a23"
+  },
+  "after_sha256": {
+    "bindings/bridge/tests/network_contracts.rs": "f81a010cd3664935ea7326dffa0c9502e2aee795e8622617437aa054c647f225",
+    "tests/http_loopback.rs": "96d88c25191ece806527659fc2b392621c33237aa7069a1b8e6dc174669d65fc",
+    "tests/mqtt_loopback.rs": "d90c9c68acbc8f838e9ea653e05be4c5bdc2372ab0d8341114231125fcaf4f8b"
+  },
+  "local_verification": {
+    "tests_passed": 36,
+    "test_receipt": "38-portable-fixtures.json",
+    "clippy_receipt": "39-portable-fixtures-clippy.json",
+    "format_receipt": "40-portable-fixtures-format.json"
+  },
+  "windows_native_job": 148106664270,
+  "windows_native_failure": "JVM stdout/Python decoding used ambient Windows code page; Chinese/emoji JSON assertions failed after successful DLL compilation",
+  "windows_native_fix": "Explicit UTF-8 Java smoke PrintStreams and UTF-8 subprocess decoding, retaining original Unicode assertions"
+}

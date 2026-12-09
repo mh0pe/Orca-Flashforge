@@ -1,0 +1,7 @@
+{
+  "status": "interrupted",
+  "exit_code": 130,
+  "reason": "Sparse checkout lacked resources/info. Run was intentionally interrupted; its native slice output is not accepted validation.",
+  "log": "full-check-profile-attempt1.log",
+  "log_sha256": "4065a6d3572de15352d696ef8ef4f470c546f8ee093d337f2de366eb86bd0818"
+}
