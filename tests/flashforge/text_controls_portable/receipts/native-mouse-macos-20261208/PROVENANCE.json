@@ -1,0 +1,109 @@
+{
+  "repository": "mh0pe/Orca-Flashforge",
+  "head_sha": "4b26d4c6d333a33a99ccc4cb230d63351a2da462",
+  "merge_checkout_sha": "36c0994c42221f0fe4037988564dbfa98fe46f48",
+  "run_id": 48193392761,
+  "job_id": 147926762982,
+  "artifact_id": 16233840161,
+  "artifact_zip_sha256": "7f4870bf34bea603e4e45bdb6bc3cf2fefdf01feb4abd974b6f6011f044cbf06",
+  "artifact_zip_size": 1660253,
+  "sdk_status": "sdk_probe_passed",
+  "native_status": "failed",
+  "failure": "hint_focus_wrap_and_raster: hint click focuses editor and exposes input",
+  "completed_cases": 11,
+  "assertions_before_failure": 234,
+  "unchanged_source_inputs_verified": 11,
+  "native_observations": [
+    "SELECTED_PASTE value=aWXYe count=5/5 caret=4 notified=aWXYe events=1 parent_events=1",
+    "COCOA_BUTTON_FOCUS shown=1 button=0 editor=1 actual=FFTextCtrl.editor",
+    "FOCUS_GUARD guard=1 editor=0 actual=FFTextCtrl.focus_guard",
+    "MAC_CAPTURE window=23 owner=18505 preflight=1 bounds=101.000,72.000,620.000,440.000 client=121,120,360,240",
+    "MAC_CAPTURE status=0 timeout=0 stderr=",
+    "MAC_CAPTURE pixels=620,440 scale=1.000000 crop=20,48,360,240",
+    "MAC_CAPTURE window=23 owner=18505 preflight=1 bounds=101.000,72.000,620.000,440.000 client=121,120,180,240",
+    "MAC_CAPTURE status=0 timeout=0 stderr=",
+    "MAC_CAPTURE pixels=620,440 scale=1.000000 crop=20,48,180,240",
+    "MAC_CAPTURE window=23 owner=18505 preflight=1 bounds=101.000,72.000,620.000,440.000 client=121,120,360,240",
+    "MAC_CAPTURE status=0 timeout=0 stderr=",
+    "MAC_CAPTURE pixels=620,440 scale=1.000000 crop=20,48,360,240"
+  ],
+  "unexecuted_hint_mouse_and_keyboard_handlers": [
+    {
+      "name": "FFTextCtrl.cpp:_ZNK6Slic3r3GUI12_GLOBAL__N_19HintPanel24AcceptsFocusFromKeyboardEv",
+      "count": 0,
+      "regions": [
+        [
+          21,
+          52,
+          21,
+          68,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "FFTextCtrl.cpp:_ZZN6Slic3r3GUI10FFTextCtrlC1EP8wxWindow8wxString6wxSizeiS4_ENK3$_0clER12wxMouseEvent",
+      "count": 0,
+      "regions": [
+        [
+          55,
+          62,
+          55,
+          77,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "inference": "The original hint click was not delivered to its production mouse-down handler. Cocoa MouseMove posts a CG event, while the immediately following MouseDown reads the current pointer position. Without waiting for real movement, the fixture can click at the old position. This attempt did not record that position, so the specific race remains inferred from the source and observed zero handler count.",
+  "fixture_repair": "Pump after MouseMove, assert/log actual native pointer coordinates, then click and assert/log exactly one native mouse-down delivery before retaining the unchanged editor-focus/hint-hidden gate. Production and capture source remain unchanged.",
+  "primary_source": "https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/osx/uiaction_osx.cpp",
+  "evidence_archive": {
+    "file": "native-macos-evidence.tar.gz",
+    "size": 287642,
+    "sha256": "cc1933f17dc041d0f20b652bdeabe5346c54b4eaee7a4d632365e348e7a96bae",
+    "hashed_entries": 63
+  },
+  "coverage_execution_scope": "partial_or_failed_fixture",
+  "coverage_metrics": {
+    "branches": {
+      "count": 52,
+      "covered": 39,
+      "notcovered": 13,
+      "percent": 75
+    },
+    "functions": {
+      "count": 39,
+      "covered": 36,
+      "percent": 92.3076923076923
+    },
+    "instantiations": {
+      "count": 39,
+      "covered": 36,
+      "percent": 92.3076923076923
+    },
+    "lines": {
+      "count": 206,
+      "covered": 197,
+      "percent": 95.63106796116504
+    },
+    "mcdc": {
+      "count": 0,
+      "covered": 0,
+      "notcovered": 0,
+      "percent": 0
+    },
+    "regions": {
+      "count": 105,
+      "covered": 96,
+      "notcovered": 9,
+      "percent": 91.42857142857143
+    }
+  }
+}

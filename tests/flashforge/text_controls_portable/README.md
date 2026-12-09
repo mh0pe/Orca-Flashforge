@@ -13,7 +13,7 @@ FFTextCtrl is now a `wxPanel` containing a native editor, a counter and a separa
 hint page. A native GTK text widget cannot own the original counter child or
 the original custom paint handler. The composite keeps both existing callers'
 text/value, size, color, font, visibility and `wxEVT_TEXT` behavior. Its public
-text event carries the composite's object and ID once, after normalization and
+text event carries the composite's object and ID after normalization and
 counter synchronization. `ModelApiDialog.hpp` includes `Label.hpp` directly
 instead of obtaining it transitively through the old FFTextCtrl header.
 
@@ -274,8 +274,72 @@ is `2ef588896ca24703b567f422f67f32395faae313f656ac9ff7bc03e75da92043`.
 The 36-entry evidence archive retains the exact inputs, native executable,
 logs, screenshots and raw profiles. Its SHA-256 is
 `cb88c003c0f5c90a87834dfd5b0380edb2a0771c414dad91ed89dba908c21d14`
-(577,208 bytes). macOS compilation and own-window capture, plus the repaired
-Windows selected-paste behavior, still require the next actual native run.
+(577,208 bytes). At this receipt stage, macOS compilation and own-window
+capture, plus the repaired Windows selected-paste behavior, required the next
+actual native run.
+
+## Native desktop input preconditions
+
+Run **48193392761** exercised those changes on actual Cocoa and MSW. The
+published head was `4b26d4c6d333a33a99ccc4cb230d63351a2da462`, with merge
+checkout `36c0994c42221f0fe4037988564dbfa98fe46f48`. Linux passed all 15
+cases and 212 assertions on that exact fixture. Both native SDKs passed again.
+
+On macOS the Objective-C++ capture helper compiled, the original button focus
+diagnostic confirmed rejection, and the native text guard received focus.
+Three own-window system captures succeeded with capture preflight enabled,
+correct screen/client geometry and actual white/gray pixels. Wrapped-hint and
+image-change checks passed. The fixture then failed at the hint-click focus
+check after 11 cases and 234 assertions. The actual LLVM profile shows zero
+executions of the production hint mouse-down handler.
+
+The pinned
+[Cocoa simulator](https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/osx/uiaction_osx.cpp)
+posts mouse movement asynchronously, but constructs the next mouse-down event
+from the current native pointer position. The fixture had called move and click
+without a wait. It now pumps events, logs and asserts the actual pointer at the
+requested position, then clicks. A listener observes exactly one real hint
+mouse-down and allows the production handler to run. The original editor-focus
+and hint-hidden gate remains unchanged. The old attempt did not record its
+pointer position, so the specific ordering diagnosis is still an inference
+until the corrected native run.
+
+On Windows the selected-paste counter, final callback, history, selected-write
+and append rollback cases all passed. The next real keyboard-paste check failed
+after six cases and 78 assertions. GCOV records only the earlier direct paste
+handler call and no native text-handler calls, confirming that this keyboard
+attempt did not reach those handlers. Its actual foreground window and final
+value were not printed in that attempt.
+
+Windows distinguishes
+[thread-local focus](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getfocus)
+from the [desktop foreground window](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getforegroundwindow).
+The fixture now retains its original public-focus assertion, activates the
+shown editor through an ordinary native click, and asserts actual Windows
+foreground ownership before restoring caret position 1 and injecting the
+keyboard paste. User32 is explicitly linked. The original pasted-value and
+caret assertions remain, with value, count, callback and focus diagnostics.
+No production or capture implementation changes accompany these preconditions.
+
+`receipts/native-mouse-macos-20261208/` retains the original native Cocoa
+failure, successful captures, geometry, actual binary, raw LLVM profiles and
+exact inputs in a 63-entry archive. Its SHA-256 is
+`cc1933f17dc041d0f20b652bdeabe5346c54b4eaee7a4d632365e348e7a96bae`
+(287,642 bytes). The paired Windows input failure is retained in
+`receipts/native-input-windows-20261208/`, with a 52-entry archive SHA-256
+`84a162b380326055d58f48caabacbf3f1c8adb3369d58629ab69b4b9764409e8`
+(1,409,687 bytes). Both keep their partial coverage scope and per-tool
+denominators.
+
+The exact final precondition fixture passes **15 cases and 219 assertions**
+plus all seven parser tests on wxGTK 3.2.4. Its 11 input identities are unchanged.
+Production coverage remains 176/179 lines, 39/39 functions and 152/288 raw GCC
+branch outcomes. `receipts/native-input-gtk-20261208/` retains the final run and
+the preceding mouse-only diagnostic run, each with its own exact inputs and
+binary. The 72-entry archive SHA-256 is
+`f0afceebf3301345bc712011d50e9b96fc84cf32fb54d22ee259404f35542aaf`
+(1,163,638 bytes). The new Cocoa and Windows preconditions still require actual
+native execution; these GTK passes do not establish their outcome.
 
 ## Recorded GTK result, December 8, 2026
 

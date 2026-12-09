@@ -184,6 +184,7 @@ jobs:
           name: flashforge-regressions-${{ matrix.os }}-${{ github.sha }}
           retention-days: 30
           if-no-files-found: warn
+          include-hidden-files: true
           path: |
             regression-results/**/flashforge_obj_contracts
             regression-results/**/flashforge_obj_contracts.exe
@@ -202,6 +203,8 @@ jobs:
             regression-results/**/*.gcov.json.gz
             regression-results/**/*.profraw
             regression-results/**/*.profdata
+            regression-results/**/.coverage
+            regression-results/**/controls/**/source/*.py
             regression-results/**/CMakeConfigureLog.yaml
             !regression-results/node_modules/**
             !regression-results/wx-sdk/source/**

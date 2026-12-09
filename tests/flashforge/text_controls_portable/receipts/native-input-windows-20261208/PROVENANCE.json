@@ -1,0 +1,65 @@
+{
+  "repository": "mh0pe/Orca-Flashforge",
+  "head_sha": "4b26d4c6d333a33a99ccc4cb230d63351a2da462",
+  "merge_checkout_sha": "36c0994c42221f0fe4037988564dbfa98fe46f48",
+  "run_id": 48193392761,
+  "job_id": 147926763718,
+  "artifact_id": 16232791719,
+  "artifact_zip_sha256": "548be08bac023b8725006c11e5ddc9de0d905dc680b1583f3281d2253d9479af",
+  "artifact_zip_size": 7928233,
+  "sdk_status": "sdk_probe_passed",
+  "native_status": "failed",
+  "failure": "native_keyboard_and_paste: actual keyboard paste bounded",
+  "completed_cases": 6,
+  "assertions_before_failure": 78,
+  "unchanged_source_inputs_verified": 11,
+  "observed_passes": [
+    "selected clipboard replacement with final aWXYe value, 5/5 counter, caret 4 and one final public/parent event",
+    "selected native-write and append rollback with accepted history and final caret"
+  ],
+  "native_handler_counts": [
+    {
+      "name": "Slic3r::GUI::FFTextCtrl::OnText(wxCommandEvent&)",
+      "execution_count": 0,
+      "start_line": 172
+    },
+    {
+      "name": "Slic3r::GUI::FFTextCtrl::OnPaste(wxClipboardTextEvent&)",
+      "execution_count": 1,
+      "start_line": 203
+    }
+  ],
+  "observed_input_gap": "The real keyboard paste produced no additional text callback or OnPaste execution. Its final value and the desktop foreground window were not printed in this attempt. Thread-local editor focus passed.",
+  "inference": "Windows GetFocus reports the current thread queue, while desktop keyboard input targets the foreground window. The fixture checked editor focus but did not establish actual foreground ownership; a missing desktop input precondition is a plausible explanation, not a recorded foreground observation.",
+  "fixture_repair": "Retain the original public-focus assertion, activate the shown native editor with an ordinary real mouse click, assert and log actual Windows foreground ownership, restore caret 1, then inject the original real paste accelerator. Preserve the original value/caret gates and log actual value, count, caret, callback count and focus. Production remains unchanged.",
+  "primary_sources": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getfocus",
+    "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getforegroundwindow",
+    "https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/msw/uiaction.cpp"
+  ],
+  "coverage_execution_scope": "partial_or_failed_fixture",
+  "coverage_metrics": {
+    "line_records": {
+      "count": 179,
+      "covered": 139
+    },
+    "unique_lines": {
+      "count": 179,
+      "covered": 139
+    },
+    "functions": {
+      "count": 39,
+      "covered": 24
+    },
+    "raw_branch_outcomes": {
+      "count": 304,
+      "covered": 131
+    }
+  },
+  "evidence_archive": {
+    "file": "native-windows-evidence.tar.gz",
+    "size": 1409687,
+    "sha256": "84a162b380326055d58f48caabacbf3f1c8adb3369d58629ab69b4b9764409e8",
+    "hashed_entries": 52
+  }
+}

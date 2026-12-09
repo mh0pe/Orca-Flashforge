@@ -1,0 +1,9 @@
+{
+  "backend": "macOS screencapture own visible window",
+  "window_id": 23,
+  "owner_pid": 18505,
+  "screen_capture_preflight": true,
+  "pixel_scale": 1,
+  "window_pixels": [620, 440],
+  "client_crop_pixels": [20, 48, 360, 240]
+}

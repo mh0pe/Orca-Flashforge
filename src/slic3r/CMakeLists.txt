@@ -765,7 +765,11 @@ elseif (CMAKE_SYSTEM_NAME STREQUAL "Linux")
     FIND_LIBRARY(WAYLAND_EGL_LIBRARIES    NAMES wayland-egl)
     FIND_LIBRARY(WAYLAND_CLIENT_LIBRARIES NAMES wayland-client)
     find_package(CURL REQUIRED)
-    target_link_libraries(libslic3r_gui ${DBUS_LIBRARIES} OSMesa)
+    find_library(OSMESA_LIBRARY NAMES OSMesa)
+    if (NOT OSMESA_LIBRARY)
+        message(FATAL_ERROR "OSMesa development library not found. Install it (e.g. libosmesa6-dev on Debian/Ubuntu) or set OSMESA_LIBRARY to its full path.")
+    endif ()
+    target_link_libraries(libslic3r_gui ${DBUS_LIBRARIES} ${OSMESA_LIBRARY})
     target_link_libraries(libslic3r_gui
         OpenGL::EGL
         ${WAYLAND_SERVER_LIBRARIES}

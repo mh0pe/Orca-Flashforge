@@ -1,0 +1,547 @@
+{
+  "workflow_run_id": 48193392761,
+  "published_head": "4b26d4c6d333a33a99ccc4cb230d63351a2da462",
+  "published_tree": "752d08a3ed86314aeb8b0964a19ac97263e7d315",
+  "merge_checkout": "36c0994c42221f0fe4037988564dbfa98fe46f48",
+  "artifacts": [
+    {
+      "id": 16233840161,
+      "name": "flashforge-regressions-macos-15-36c0994c42221f0fe4037988564dbfa98fe46f48",
+      "size_in_bytes": 1660253,
+      "url": "https://api.github.com/repos/mh0pe/Orca-Flashforge/actions/artifacts/16233840161",
+      "archive_download_url": "https://api.github.com/repos/mh0pe/Orca-Flashforge/actions/artifacts/16233840161/zip",
+      "expired": false,
+      "created_at": "2026-12-09T00:13:07Z",
+      "expires_at": "2027-01-08T00:13:05Z",
+      "updated_at": "2026-12-09T00:13:07Z",
+      "digest": "sha256:7f4870bf34bea603e4e45bdb6bc3cf2fefdf01feb4abd974b6f6011f044cbf06",
+      "workflow_run": {
+        "id": 48193392761,
+        "repository_id": 1486783439,
+        "head_repository_id": 1486783439,
+        "head_branch": "fix/rebase-readiness-20261208",
+        "head_sha": "4b26d4c6d333a33a99ccc4cb230d63351a2da462"
+      }
+    },
+    {
+      "id": 16233780412,
+      "name": "flashforge-regressions-ubuntu-24.04-36c0994c42221f0fe4037988564dbfa98fe46f48",
+      "size_in_bytes": 5079794,
+      "url": "https://api.github.com/repos/mh0pe/Orca-Flashforge/actions/artifacts/16233780412",
+      "archive_download_url": "https://api.github.com/repos/mh0pe/Orca-Flashforge/actions/artifacts/16233780412/zip",
+      "expired": false,
+      "created_at": "2026-12-09T00:10:59Z",
+      "expires_at": "2027-01-08T00:10:58Z",
+      "updated_at": "2026-12-09T00:10:59Z",
+      "digest": "sha256:40bac4ac941c722a74da455ba0dc2039633fc3102b5ea709186f6261a3a55e61",
+      "workflow_run": {
+        "id": 48193392761,
+        "repository_id": 1486783439,
+        "head_repository_id": 1486783439,
+        "head_branch": "fix/rebase-readiness-20261208",
+        "head_sha": "4b26d4c6d333a33a99ccc4cb230d63351a2da462"
+      }
+    },
+    {
+      "id": 16232791719,
+      "name": "flashforge-regressions-windows-2022-36c0994c42221f0fe4037988564dbfa98fe46f48",
+      "size_in_bytes": 7928233,
+      "url": "https://api.github.com/repos/mh0pe/Orca-Flashforge/actions/artifacts/16232791719",
+      "archive_download_url": "https://api.github.com/repos/mh0pe/Orca-Flashforge/actions/artifacts/16232791719/zip",
+      "expired": false,
+      "created_at": "2026-12-09T00:19:02Z",
+      "expires_at": "2027-01-08T00:18:59Z",
+      "updated_at": "2026-12-09T00:19:02Z",
+      "digest": "sha256:548be08bac023b8725006c11e5ddc9de0d905dc680b1583f3281d2253d9479af",
+      "workflow_run": {
+        "id": 48193392761,
+        "repository_id": 1486783439,
+        "head_repository_id": 1486783439,
+        "head_branch": "fix/rebase-readiness-20261208",
+        "head_sha": "4b26d4c6d333a33a99ccc4cb230d63351a2da462"
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "id": 147926762982,
+      "name": "Native macos-15",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 48193392761,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Preserve exact Git blob bytes for paired source checks",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install Linux native dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5
+        },
+        {
+          "name": "Install macOS native dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install Windows native dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Install the supported Eigen 3 headers on Windows",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Build and verify an assertion-enabled native wx SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Record source and native toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Build and run actual OBJ production units",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Build and run actual GLB production units",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Run native text-control integration",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 13
+        },
+        {
+          "name": "Run native setup metadata and default-selection contracts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Run actual guide page default and nozzle-filter regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Validate profile inheritance and source-inventory logic",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Fetch exact original-source controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Run localization regressions and original-defect controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Verify localization with the alternate XML writer",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Verify paired original and repaired profile references",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Verify packaging fragments and isolated original controls",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 21
+        },
+        {
+          "name": "Retain native results even after a failure",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 43
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 44
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 45
+        }
+      ]
+    },
+    {
+      "id": 147926763322,
+      "name": "Native ubuntu-24.04",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48193392761,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Preserve exact Git blob bytes for paired source checks",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install Linux native dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Install macOS native dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Install Windows native dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Install the supported Eigen 3 headers on Windows",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Build and verify an assertion-enabled native wx SDK",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9
+        },
+        {
+          "name": "Record source and native toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Build and run actual OBJ production units",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Build and run actual GLB production units",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Run native text-control integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Run native setup metadata and default-selection contracts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Run actual guide page default and nozzle-filter regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Validate profile inheritance and source-inventory logic",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Fetch exact original-source controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Run localization regressions and original-defect controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Verify localization with the alternate XML writer",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Verify paired original and repaired profile references",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Verify packaging fragments and isolated original controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        },
+        {
+          "name": "Retain native results even after a failure",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 43
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 44
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 45
+        }
+      ]
+    },
+    {
+      "id": 147926763718,
+      "name": "Native windows-2022",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 48193392761,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Preserve exact Git blob bytes for paired source checks",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install Linux native dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5
+        },
+        {
+          "name": "Install macOS native dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Install Windows native dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Install the supported Eigen 3 headers on Windows",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Build and verify an assertion-enabled native wx SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Record source and native toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Build and run actual OBJ production units",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Build and run actual GLB production units",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Run native text-control integration",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 13
+        },
+        {
+          "name": "Run native setup metadata and default-selection contracts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Run actual guide page default and nozzle-filter regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Validate profile inheritance and source-inventory logic",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Fetch exact original-source controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Run localization regressions and original-defect controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Verify localization with the alternate XML writer",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Verify paired original and repaired profile references",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Verify packaging fragments and isolated original controls",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 21
+        },
+        {
+          "name": "Retain native results even after a failure",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 43
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 44
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 45
+        }
+      ]
+    }
+  ]
+}

@@ -33,8 +33,8 @@ gate threshold was changed to count a repair as original-code coverage.
 | --- | --- | --- |
 | OBJ vertex and UV bounds, relative texture indices, material colors | [1,667 cases and 5,918 assertions](../apk_bridge/validation-summary.json); ASan/UBSan; three original-defect controls rejected | Complete converter/parser translation units, selected contracts |
 | GLB sampler defaults, wrap values, triangle strips, texture cache identity and failed-load cleanup | [62 cases and 327 assertions](../repairs/source_obligations/evidence/native-results.json); six original-defect controls rejected | Actual GLB production units; incomplete branch coverage |
-| Localization missing cells, nonprogressing long-word wrapping and XLSX carriage-return loss | [45 tests, 621/621 statements and 280/280 arcs with both XML backends](../repairs/source_obligations/README.md), with four original-defect controls rejected | The previous streaming writer passed 618/278 on all three native platforms. This follow-up restores ordinary ZIP headers and awaits its native run. Earlier source denominators remain separate. |
-| FFTextCtrl composite layout, limits, selection capacity, rollback/caret, events and keyboard hints | [15 cases and 212 assertions](../text_controls_portable/receipts/native-write-gtk-20261208/RESULT.json) after the Windows native-write repair; three earlier original-defect controls remain retained | Real wxGTK with active assertions, event delivery and raster captures; 176/179 lines and 39/39 functions, incomplete raw branches. Fixed-source Windows/macOS execution is pending. |
+| Localization missing cells, nonprogressing long-word wrapping and XLSX carriage-return loss | [45 tests, 621/621 statements and 280/280 arcs with both XML backends on all three platforms](../repairs/source_obligations/evidence/native_ci_48193392761/component-summary.json), with four original-defect controls rejected in every run | Actual Linux, macOS and Windows execution of the final binary-tempfile writer, including ordinary ZIP headers. Earlier source denominators remain separate. |
+| FFTextCtrl composite layout, limits, selection capacity, rollback/caret, events and keyboard hints | [15 cases and 219 assertions](../text_controls_portable/receipts/native-input-gtk-20261208/RESULT.json) after the native pointer and foreground fixture correction; three earlier original-defect controls remain retained | Real wxGTK with active assertions, event delivery and raster captures; 176/179 lines and 39/39 functions, incomplete raw branches. Complete Windows/macOS fixture execution is pending. |
 | Native profile inheritance and default lookup | [166 cases and 4,027 assertions](../repairs/profile_metadata/evidence/native-results.json); seven native controls rejected | Actual helper compiled with a complete 800-config corpus; native caller translation units also compiled |
 | Actual guide-page model and nozzle filtering | [33 cases and 237 assertions](../repairs/profile_metadata/evidence/js-results.json); two original-defect controls rejected | Actual HTML, jQuery, styles and scripts in JSDOM; not native browser layout evidence |
 | Profile checker | [24 regression tests and whole-bundle validation](profile-validation-results.json) | Native metadata semantics including exact string instantiation flags; does not establish slicing or print quality |
@@ -110,7 +110,7 @@ its reliance on a transitive include.
 
 These individual objects and a successful configure do not establish a linked
 or launched application. The full Linux build is being continued with its
-complete logs and source identities retained. The manual
+complete logs and source identities retained. The
 [complete application CI workflow](https://github.com/mh0pe/Orca-Flashforge/blob/fix/rebase-readiness-20261208/.github/workflows/flashforge-system-build.yml)
 reproduces the dependency graph and checks actual linking and dynamic-library
 resolution. Its Debug build uses `-O0 -g1` and the default precompiled-header
@@ -130,6 +130,20 @@ GCC 13.3 and wx 3.2.4. The real object, logs and incomplete first positive attem
 are retained. The complete rebuild is required to validate the resulting application.
 The workflow now collects every independent Ninja target's diagnostics before
 reporting failure, to expose remaining blockers in the same run.
+
+The [second complete build](https://github.com/mh0pe/Orca-Flashforge/actions/runs/48189261903)
+at `dd37056e22c07c765f5eb0b1c90d796ebde43a0d` compiled every source target and
+reached the final executable link, step 598 of 598. That link failed because
+the OSMesa development library was absent. The retained artifact has SHA-256
+`65dfb3a87c7568dfb6b748a78cc41324fc2fa49b9231e0d96edf9db4469907ee`.
+The Linux CMake branch now discovers the library during configuration and gives
+an actionable error if it is missing; the workflow installs `libosmesa6-dev`.
+An [actual full-application configure control](osmesa_dependency/README.md) failed with the intended message
+before installation and succeeded after installing exactly `libosmesa6` and
+`libosmesa6-dev` version `25.1.7-1ubuntu2~24.04.2`. It resolved the real
+`/usr/lib/x86_64-linux-gnu/libOSMesa.so`. The resulting executable still requires
+a completed link and dynamic-library check; the configure control alone does
+not establish either result.
 
 ## Native CI and retained failures
 
@@ -192,7 +206,6 @@ uses that same boundary. Accepted edits retain native undo data; ordinary
 keyboard and undo/redo events still use the normal text handler. The 15-case
 GTK run passes final-event, accepted-history, rejected-write and caret checks.
 Independent production and Cocoa fixture reviews found no blocking issue.
-Both fixed-source native platform runs remain required.
 
 A separate packaging follow-up removes unnecessary forced ZIP64 from the XLSX
 writer. Binary temporary worksheets preserve exact CR/LF text and restore
@@ -202,8 +215,35 @@ ZIP-header parity and cleanup. The previous forced-ZIP64 writer fails the new
 header oracle on both backends. This is a measured container-format repair,
 not a claim that Excel was executed or that an Excel warning was observed.
 
-CI retains
-raw GNU/LLVM profiles, compiler identities, binaries, logs and failure receipts.
+The [next native run](https://github.com/mh0pe/Orca-Flashforge/actions/runs/48193392761)
+at `4b26d4c6d333a33a99ccc4cb230d63351a2da462` used merge checkout
+`36c0994c42221f0fe4037988564dbfa98fe46f48` on all three platforms. OBJ, GLB,
+profile metadata, the actual guide page and both localization backends passed
+on Linux, macOS and Windows. All six localization runs passed 45 cases,
+621/621 statements, 280/280 arcs and all four original-defect controls, with
+zero exclusions. Windows successfully linked and executed both converters,
+confirming the Boost interface correction on the platform that had failed.
+The [source-bound native receipt](../repairs/source_obligations/evidence/native_ci_48193392761/component-summary.json)
+records the binaries, source and test hashes, raw reports, backend identities,
+official artifact digests and remaining workflow failures.
+
+Linux also passed all text-control cases. The real Cocoa capture produced valid
+native pixels and passed the wrapped-hint raster assertions. macOS then failed
+the hint click because the asynchronous pointer move had not reached its target
+before the click was posted. Windows passed the repaired programmatic paste,
+history and counter checks, then failed its first simulated keyboard paste
+without evidence that its window owned foreground input. Both raw failures are
+retained. The fixture now pumps and verifies the actual pointer position before
+clicking, observes the hint's real mouse-down while preserving its production
+handler, activates the editor by a native click, and checks Windows foreground
+ownership. The original values, caret, focus, event and raster checks remain.
+The updated GTK fixture passes 15 cases and 219 assertions plus seven coverage
+parser tests. Complete macOS and Windows execution of this fixture is pending.
+
+CI retains raw GNU/LLVM profiles, compiler identities, binaries, logs and failure
+receipts. The next artifact upload also explicitly includes hidden Python
+`.coverage` databases and original-control source copies; the preceding native
+artifacts retained their exported JSON and hashes but omitted these files.
 No failed platform is described as passing until the replacement run finishes.
 
 ## Inventory and merge preflight

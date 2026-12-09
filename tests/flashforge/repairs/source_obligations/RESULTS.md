@@ -240,3 +240,47 @@ fails linking as expected. [The diagnosis and probe record](evidence/native_ci_4
 binds the exact package, archive symbols, imported-target definitions, native
 failure logs and probe commands. Windows execution of the corrected fixtures
 requires the next native run.
+
+## Native verification of the ZIP and Boost fixes: run 48193392761
+
+This run tested public head `4b26d4c6d333a33a99ccc4cb230d63351a2da462`,
+tree `752d08a3ed86314aeb8b0964a19ac97263e7d315`, through merge checkout
+`36c0994c42221f0fe4037988564dbfa98fe46f48`. All components below passed
+on native Linux, macOS and Windows with the same repaired production source.
+
+| Component | Result on each platform |
+|---|---|
+| OBJ production units | 1,667 cases / 5,918 assertions |
+| GLB production units | 62 cases / 327 assertions |
+| Profile metadata | 166 cases / 4,027 assertions |
+| Actual guide page | 33 cases / 237 assertions |
+| Localization with et_xmlfile | 45 cases; 621 / 621 statements; 280 / 280 branch arcs |
+| Localization with lxml | 45 cases; 621 / 621 statements; 280 / 280 branch arcs |
+
+Every localization run rejected all four exact original-defect controls. The
+two original exporter controls selected and verified et_xmlfile even when the
+positive run used lxml. All six production source-hash maps agree with the
+committed binary-tempfile implementation. Its package-preservation regression,
+including ordinary ZIP headers, permissions, formulas/types, unrelated members,
+CR/LF values and error cleanup, now passes on all three platforms.
+
+Windows converter binaries now link and execute with the selected static Boost
+logging targets. This resolves the demonstrated static/DLL configuration
+conflict. The verification concerns these CONFIG imported targets; older
+FindBoost module-only configurations were not tested.
+
+[The final component receipt](evidence/native_ci_48193392761/component-summary.json)
+records the native binary hashes, source/test hashes, counts, backend identities,
+original controls, raw-report hashes and official artifact digests. Compressed
+copies preserve the raw component reports and logs without changing their bytes.
+The complete native artifacts retain exported coverage JSON, compiled binaries,
+original-control logs and exact source hashes. Their extension allowlist omitted
+the Python control-source copies and hidden coverage databases, and the test
+lifecycle removed its temporary workbooks after the assertions. The separate
+paired-export and ZIP-probe execution archives retain the complete control-source
+copies and generated workbook specimens used in those source-bound probes.
+
+The overall workflow still failed the separately owned FFTextCtrl integration
+step on macOS and Windows. This receipt does not claim complete application
+execution, full custom-source coverage or final rebase eligibility. It preserves
+the earlier 618 / 278 and 587 / 272 measurements as separate historical evidence.

@@ -6,6 +6,9 @@
 #ifdef __WXGTK3__
 #include <gtk/gtk.h>
 #endif
+#ifdef __WXMSW__
+#include <wx/msw/wrapwin.h>
+#endif
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -40,6 +43,19 @@ void assertion_handler(const wxString& file, int line, const wxString& function,
     std::exit(86);
 }
 void pump() { for (int i = 0; i < 12; ++i) { wxTheApp->Yield(true); wxMilliSleep(15); } }
+void native_click(wxUIActionSimulator& simulator, wxWindow& target, const wxPoint& client) {
+    // Cocoa posts mouse movement asynchronously. Its next MouseDown reads
+    // the current pointer location, so wait for and verify the real move.
+    const wxPoint point = target.ClientToScreen(client);
+    const wxPoint before = wxGetMousePosition();
+    require(simulator.MouseMove(point.x, point.y), "native mouse move"); pump();
+    const wxPoint actual = wxGetMousePosition();
+    std::printf("NATIVE_CLICK target=%s wanted=%d,%d before=%d,%d actual=%d,%d\n",
+        target.GetName().utf8_str().data(), point.x, point.y,
+        before.x, before.y, actual.x, actual.y);
+    require(actual == point, "native pointer reaches the target before mouse down");
+    require(simulator.MouseClick(), "native mouse click"); pump();
+}
 void clipboard(const wxString& text) {
     require(wxTheClipboard->Open(), "native clipboard open");
     require(wxTheClipboard->SetData(new wxTextDataObject(text)), "native text ownership");
@@ -253,10 +269,33 @@ int main(int argc, char** argv) {
             frame->Show(); frame->Raise(); pump();
             control->SetValue("ab"); control->SetInsertionPoint(1); control->SetFocus(); pump();
             require(editor->HasFocus(), "public focus reaches real editor");
-            clipboard("WXYZ");
             wxUIActionSimulator simulator;
+#ifdef __WXMSW__
+            const HWND foreground_before = ::GetForegroundWindow();
+#endif
+            // Thread-local editor focus alone does not establish the desktop's
+            // input target. Activate the shown editor through a real click.
+            native_click(simulator, *editor, wxPoint(8, 8));
+            require(editor->HasFocus(), "native editor click retains keyboard focus");
+#ifdef __WXMSW__
+            const HWND foreground_after = ::GetForegroundWindow();
+            DWORD foreground_pid = 0;
+            ::GetWindowThreadProcessId(foreground_after, &foreground_pid);
+            std::printf("MSW_FOREGROUND before=%p after=%p frame=%p thread_focus=%p owner=%lu self=%lu\n",
+                static_cast<void*>(foreground_before), static_cast<void*>(foreground_after),
+                static_cast<void*>(frame->GetHandle()), static_cast<void*>(::GetFocus()),
+                static_cast<unsigned long>(foreground_pid), static_cast<unsigned long>(::GetCurrentProcessId()));
+            require(foreground_after == reinterpret_cast<HWND>(frame->GetHandle()),
+                "fixture owns the actual Windows foreground window before keyboard input");
+#endif
+            control->SetInsertionPoint(1);
+            clipboard("WXYZ");
+            const unsigned before_native_paste = notifications;
             require(simulator.Char('V', wxMOD_CMD), "native paste accelerator injected");
             pump();
+            std::printf("NATIVE_PASTE value=%s count=%s caret=%ld events=%u editor_focus=%d\n",
+                control->GetValue().utf8_str().data(), count->GetLabel().utf8_str().data(),
+                control->GetInsertionPoint(), notifications - before_native_paste, editor->HasFocus());
             require(control->GetValue() == "aWXYb", "actual keyboard paste bounded");
             require(control->GetInsertionPoint() == 4, "actual keyboard paste caret");
             control->SetValue(""); control->SetFocus(); pump();
@@ -338,8 +377,17 @@ int main(int argc, char** argv) {
             control->SetMinSize(wxSize(360, 240)); control->SetMaxSize(wxSize(360, 240)); control->SetSize(360, 240); pump();
             wxImage words = capture(*control, "hint-visible.png");
             require(differs(blank, words), "visible native hint changes raster");
-            const wxPoint click = hint->ClientToScreen(wxPoint(8, 8));
-            require(simulator.MouseMove(click.x, click.y) && simulator.MouseClick(), "native hint click"); pump();
+            unsigned hint_mouse_downs = 0;
+            hint->Bind(wxEVT_LEFT_DOWN, [&](wxMouseEvent& event) {
+                if (event.GetEventObject() == hint) ++hint_mouse_downs;
+                event.Skip();
+            });
+            native_click(simulator, *hint, wxPoint(8, 8));
+            wxWindow* click_focus = wxWindow::FindFocus();
+            std::printf("HINT_CLICK_RESULT delivered=%u editor=%d hint_shown=%d focus=%s\n",
+                hint_mouse_downs, editor->HasFocus(), hint->IsShown(),
+                click_focus ? click_focus->GetName().utf8_str().data() : "none");
+            require(hint_mouse_downs == 1, "native mouse down reaches the hint exactly once");
             require(editor->HasFocus() && !hint->IsShown(), "hint click focuses editor and exposes input");
             focus_away();
             require(hint->IsShown(), "hint returns after empty editor loses focus");

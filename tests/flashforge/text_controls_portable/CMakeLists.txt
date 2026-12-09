@@ -24,6 +24,8 @@ if(APPLE)
     endif()
     target_link_libraries(fftextctrl_regression PRIVATE
         ${FFTEXTCTRL_COCOA_FRAMEWORK} ${FFTEXTCTRL_COREGRAPHICS_FRAMEWORK})
+elseif(WIN32)
+    target_link_libraries(fftextctrl_regression PRIVATE user32)
 endif()
 target_link_libraries(fftextctrl_regression PRIVATE ${wxWidgets_LIBRARIES})
 if(UNIX AND NOT APPLE)
