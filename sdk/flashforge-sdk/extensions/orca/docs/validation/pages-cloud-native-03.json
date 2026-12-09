@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "suite": "installed_native_pages_cloud_loopback",
+  "tests_run": 7,
+  "failures": 0,
+  "errors": 0,
+  "adapter_module": "/home/agent/flashforge-rebase-tooling/python/lib/python3.12/site-packages/flashforge_orca/__init__.py",
+  "native_package": "/home/agent/flashforge-rebase-tooling/python/lib/python3.12/site-packages/flashforge_sdk_native/__init__.py",
+  "actual_orca_loader": false,
+  "physical_printer": false,
+  "vendor_backend": false,
+  "source_hashes": {
+    "flashforge_orca.pages": "e098e14602b39b025bf24d7d11032be119b27bf1b1d5fbafe1ff8da97fcaae73",
+    "flashforge_orca.pages_cloud": "19c8a3c96605bc15a28dfcf8db07b36840f089674b2a9f657f3105ef1214612d",
+    "flashforge_orca.pages_ui": "2e9239e4a21b5329754e99dd6a0ba03dab15fd8c8d5f757fb7d49c8787915b27"
+  },
+  "fixture_sha256": "a702b038715048f24f19b1dd7d1eef0542aa2e0e723f3382288242cde9cee9c7"
+}

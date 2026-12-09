@@ -1,0 +1,9 @@
+test_actual_codec_preserves_conflicts_and_import_is_idempotent (__main__.NativeSavedPagesTests.test_actual_codec_preserves_conflicts_and_import_is_idempotent) ... ok
+test_actual_codec_preview_apply_is_explicit_and_credentials_are_discarded (__main__.NativeSavedPagesTests.test_actual_codec_preview_apply_is_explicit_and_credentials_are_discarded) ... ok
+test_actual_persistence_failure_is_reported_without_replay_or_false_success (__main__.NativeSavedPagesTests.test_actual_persistence_failure_is_reported_without_replay_or_false_success) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.290s
+
+OK
+{"schema_version": 1, "suite": "installed_native_pages_saved_import", "tests_run": 3, "failures": 0, "errors": 0, "actual_orca_config_persistence": false, "host_save_callback": "contract_double", "native_package": "/home/agent/flashforge-rebase-tooling/python/lib/python3.12/site-packages/flashforge_sdk_native/__init__.py", "network_operations": 0, "source_hashes": {"flashforge_orca.pages": "88babb58237b5cf6e0edb5c686b7ad50d2ba4c4d39fee19e8471fc708bda3f92", "flashforge_orca.migration": "81c344cc085e18dea074cb0a3dd02b522776faf3cdb57528698e6193889db192"}, "fixture_sha256": "f3f266426ef9ce1d4206e4664b053e075c69612adc62f6360f5477cf70a27bb8", "native_libraries": [{"file_name": "flashforge_sdk_native.abi3.so", "sha256": "ba015f989e2a4f4fb8caf94bec018e1f3832b4eb5fc3e6076f3fd659039b0f5e"}]}

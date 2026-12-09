@@ -10,7 +10,8 @@ use flashforge_sdk::lifecycle::{
 use flashforge_sdk::models::{DeviceId, JobId, MaterialMapping, PrintOptions};
 use flashforge_sdk::protocol::{self, CloudFileJob, CloudFileMetadata, CloudLocalFileJob};
 use flashforge_sdk::{
-    cloud, cloud_services, commands, connection_events, discovery, lan, presets, telemetry,
+    cloud, cloud_services, commands, connection_events, discovery, lan, presets, saved_devices,
+    telemetry,
 };
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use serde_json::{Value, json};
@@ -26,6 +27,9 @@ mod network;
 
 pub const API_VERSION: u32 = 1;
 pub const MAX_REQUEST_BYTES: usize = 2 * protocol::MAX_DOCUMENT_BYTES;
+/// Raw imported JSON can expand when embedded in JSON, alongside existing
+/// bounded metadata. Ordinary operations retain their smaller request limit.
+pub const MAX_IMPORT_REQUEST_BYTES: usize = 4 * protocol::MAX_DOCUMENT_BYTES;
 pub const MAX_RESPONSE_BYTES: usize = 2 * protocol::MAX_DOCUMENT_BYTES;
 pub const MAX_TRACKED_JOBS: usize = 1024;
 
@@ -86,6 +90,8 @@ const BASE_OPERATIONS: &[&str] = &[
     "codec.encode_sync_login",
     "codec.build_sync_login_publication",
     "codec.connection_subscription_topics",
+    "codec.mqtt_topic_matches_filter",
+    "codec.plan_saved_device_import",
     "codec.decode_connection_event",
     "codec.decode_lan_product",
     "codec.decode_lan_gcode_list",
@@ -255,7 +261,11 @@ impl Bridge {
     }
 
     fn dispatch_inner(&self, input: &str) -> String {
-        if input.len() > MAX_REQUEST_BYTES {
+        if input.len() > MAX_REQUEST_BYTES
+            && (input.len() > MAX_IMPORT_REQUEST_BYTES
+                || !matches!(serde_json::from_str::<OperationEnvelope>(input),
+                    Ok(envelope) if envelope.operation == "codec.plan_saved_device_import"))
+        {
             return response(
                 None,
                 Err(BridgeError::new(
@@ -339,7 +349,7 @@ impl Bridge {
                 operations.sort_unstable();
                 operations.dedup();
                 Ok(
-                    json!({"api_version": API_VERSION, "bridge_version": env!("CARGO_PKG_VERSION"), "operations": operations, "network_enabled": self.handler.is_some(), "max_request_bytes": MAX_REQUEST_BYTES, "max_response_bytes": MAX_RESPONSE_BYTES}),
+                    json!({"api_version": API_VERSION, "bridge_version": env!("CARGO_PKG_VERSION"), "operations": operations, "network_enabled": self.handler.is_some(), "max_request_bytes": MAX_REQUEST_BYTES, "max_saved_device_import_request_bytes": MAX_IMPORT_REQUEST_BYTES, "max_response_bytes": MAX_RESPONSE_BYTES}),
                 )
             }
             "codec.decode_device_detail" | "codec.decode_extended_device_detail" => {
@@ -653,6 +663,24 @@ impl Bridge {
                         .map_err(codec_error)?,
                 )
             }
+            "codec.mqtt_topic_matches_filter" => {
+                let args: MqttTopicFilterArgs = decode_args(args)?;
+                Ok(json!({"matches": connection_events::topic_matches_filter(
+                    &args.topic,
+                    &args.filter,
+                ).map_err(codec_error)?}))
+            }
+            "codec.plan_saved_device_import" => {
+                let args: SavedDeviceImportArgs = decode_args(args)?;
+                let input = match &args.payload {
+                    Value::String(raw) => raw.as_bytes().to_vec(),
+                    value => payload_bytes(value)?,
+                };
+                value(
+                    saved_devices::plan_legacy_device_import(&input, &args.existing)
+                        .map_err(codec_error)?,
+                )
+            }
             "codec.decode_cloud_device_entry" => {
                 let args: PayloadArgs = decode_args(args)?;
                 value(
@@ -951,6 +979,12 @@ struct Request {
     #[serde(default = "empty_args")]
     args: Value,
 }
+// Used only after the ordinary size cap, under the absolute import cap. Serde
+// ignores the argument tree here, without constructing a second Value tree.
+#[derive(Deserialize)]
+struct OperationEnvelope {
+    operation: String,
+}
 fn empty_args() -> Value {
     json!({})
 }
@@ -1161,6 +1195,18 @@ struct SyncLoginPublicationArgs {
 struct SubscriptionTopicsArgs {
     config: cloud::MqttConfig,
     selected_devices: Vec<cloud::CloudDevice>,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct MqttTopicFilterArgs {
+    topic: String,
+    filter: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct SavedDeviceImportArgs {
+    payload: Value,
+    existing: Vec<saved_devices::SavedDeviceMetadata>,
 }
 #[derive(Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -1374,6 +1420,115 @@ mod tests {
         );
         assert_eq!(r["result"]["deviceID"], "device");
         assert_eq!(r["result"]["printNow"], false);
+    }
+    #[test]
+    fn mqtt_filter_scope_is_native_validated_and_advertised() {
+        let b = Bridge::offline();
+        let info = call(&b, "sdk.info", json!({}));
+        assert!(
+            info["result"]["operations"]
+                .as_array()
+                .unwrap()
+                .contains(&json!("codec.mqtt_topic_matches_filter"))
+        );
+        for (topic, filter, expected) in [
+            ("device/A/status", "device/+/status", true),
+            ("device/B/status", "device/A/#", false),
+            ("$SYS/state", "$SYS/#", true),
+            ("$SYS/state", "#", false),
+            ("打印机/状态", "打印机/+", true),
+        ] {
+            let result = call(
+                &b,
+                "codec.mqtt_topic_matches_filter",
+                json!({
+                    "topic": topic, "filter": filter,
+                }),
+            );
+            assert_eq!(result["ok"], true, "{result}");
+            assert_eq!(result["result"]["matches"], expected, "{result}");
+        }
+        for arguments in [
+            json!({"topic": "device/A", "filter": "device/#/invalid"}),
+            json!({"topic": "device/+", "filter": "device/+"}),
+            json!({"topic": "device/A", "filter": "device/+", "extra": true}),
+        ] {
+            let result = call(&b, "codec.mqtt_topic_matches_filter", arguments);
+            assert_eq!(result["ok"], false, "{result}");
+            assert!(result.get("result").is_none());
+        }
+    }
+    #[test]
+    fn saved_device_import_is_explicit_idempotent_and_credential_free() {
+        let b = Bridge::offline();
+        let payload = json!({"local_machines":[{"dev_id":"fixture-id","dev_name":"Printer",
+            "dev_placement":"Workshop","dev_pid":"123","access_code":"discarded-pairing"}],
+            "user_token":"discarded-token"});
+        let result = call(
+            &b,
+            "codec.plan_saved_device_import",
+            json!({
+                "payload": payload.to_string(), "existing": [],
+            }),
+        );
+        assert_eq!(result["ok"], true, "{result}");
+        assert_eq!(result["result"]["added"], 1);
+        assert_eq!(result["result"]["devices"][0]["product_id"], 123);
+        assert!(!result.to_string().contains("discarded"));
+        let replay = call(
+            &b,
+            "codec.plan_saved_device_import",
+            json!({
+                "payload": payload, "existing": result["result"]["devices"],
+            }),
+        );
+        assert_eq!(replay["ok"], true, "{replay}");
+        assert_eq!(replay["result"]["added"], 0);
+        assert_eq!(replay["result"]["unchanged"], 1);
+        let info = call(&b, "sdk.info", json!({}));
+        assert!(
+            info["result"]["operations"]
+                .as_array()
+                .unwrap()
+                .contains(&json!("codec.plan_saved_device_import"))
+        );
+    }
+    #[test]
+    fn escaped_import_reserves_envelope_space_without_raising_other_operation_limits() {
+        let b = Bridge::offline();
+        let mut payload = json!({"local_machines":[], "unused":""}).to_string();
+        // JSON source contains two bytes per escaped backslash; embedding that
+        // valid source as a bridge string expands those bytes a second time.
+        let padding = "\\\\".repeat((protocol::MAX_DOCUMENT_BYTES - payload.len()) / 2);
+        payload = json!({"local_machines":[], "unused":""})
+            .to_string()
+            .replacen("\"unused\":\"\"", &format!("\"unused\":\"{padding}\""), 1);
+        while payload.len() < protocol::MAX_DOCUMENT_BYTES {
+            payload.push(' ');
+        }
+        assert_eq!(payload.len(), protocol::MAX_DOCUMENT_BYTES);
+        let existing: Vec<_> = (0..256)
+            .map(|i| {
+                json!({
+                    "device_id": format!("device-{i}"), "name": "\\".repeat(1024),
+                    "placement": "\\".repeat(1024), "product_id": null,
+                })
+            })
+            .collect();
+        let mut request = json!({"api_version":1, "operation":"codec.plan_saved_device_import",
+            "args":{"payload":payload, "existing":existing}});
+        let encoded = request.to_string();
+        assert!(encoded.len() > MAX_REQUEST_BYTES);
+        assert!(encoded.len() <= MAX_IMPORT_REQUEST_BYTES);
+        let result: Value = serde_json::from_str(&b.dispatch(&encoded)).unwrap();
+        assert_eq!(result["ok"], true, "{result}");
+        assert_eq!(result["result"]["devices"].as_array().unwrap().len(), 256);
+        request["operation"] = json!("sdk.info");
+        let other: Value = serde_json::from_str(&b.dispatch(&request.to_string())).unwrap();
+        assert_eq!(other["error"]["code"], "request_too_large");
+        let oversized: Value =
+            serde_json::from_str(&b.dispatch(&" ".repeat(MAX_IMPORT_REQUEST_BYTES + 1))).unwrap();
+        assert_eq!(oversized["error"]["code"], "request_too_large");
     }
     #[test]
     fn cloud_plans_and_preset_results_keep_native_argument_contracts() {

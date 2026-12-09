@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "upstream_revision": "40c05129f566f3aef354ef4f9a6b3761fc678365",
+  "source_sha256": "483b7bc19217bb6dc4bd8b5bddb818f137fb0e3e98f86b5650ebe38ef1dede1b",
+  "source_bytes": 51127,
+  "output_sha256": "4ed45be0a640f61de30141daee79711875b151bee113e71a084d37ba777cdf58",
+  "output_bytes": 12778,
+  "unchanged_read_api_sha256": "57ce825e7932915a6491b722f914bd679979111f7ab4effde12059c9880d4451",
+  "unchanged_read_api_bytes": 5059,
+  "supported": [
+    "Preset metadata and serialized config reads",
+    "PresetCollection enumeration and selection reads",
+    "PresetBundle and full-config reads"
+  ],
+  "explicitly_unavailable": [
+    "preset selection/edit transactions",
+    "desktop local-bundle directory enumeration/reload"
+  ],
+  "validation": "deterministic source extraction only; no compiler or runtime claim"
+}

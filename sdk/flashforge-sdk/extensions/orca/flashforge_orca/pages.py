@@ -22,10 +22,12 @@ from .config import DEFAULT_CONFIG, Settings, endpoint, finite_number, integer, 
 from .constants import AgentError, CANCELLED, INVALID_RESULT, NOT_AVAILABLE
 from .mapping import temperature_command
 from .native import NativeContext
+from .migration import MAX_IMPORT_BYTES, SavedDeviceImport
 from .pages_ui import PAGE_HTML
 
 
 MAX_MESSAGE_BYTES = 65536
+MAX_IMPORT_MESSAGE_BYTES = 2 * MAX_IMPORT_BYTES + 4096
 MAX_RESULT_BYTES = 1500000
 MAX_FILES = 1000
 MAX_VIDEOS = 100
@@ -39,6 +41,10 @@ OPERATIONS = frozenset({
     "cloud.login", "cloud.refresh", "cloud.logout", "cloud.profile", "cloud.devices",
     "cloud.detail", "cloud.files", "cloud.bind", "cloud.unbind", "cloud.relationship",
     "cloud.videos", "cloud.video_delete", "cloud.video_download",
+    "cloud.events.connect", "cloud.events.close", "cloud.events.poll",
+    "cloud.events.sync", "cloud.events.request_status",
+    "cloud.fleet.start", "cloud.fleet.status", "cloud.fleet.cancel",
+    "saved.list", "saved.preview", "saved.apply",
 })
 
 
@@ -84,6 +90,7 @@ class PageWork:
     cancel: threading.Event = field(default_factory=threading.Event, repr=False)
     mutation_started: bool = False
     epoch: int = 0
+    parent_cancel: threading.Event | None = field(default=None, repr=False)
 
 
 class FlashforgePages(orca.pages.PagesPluginCapabilityBase):
@@ -107,9 +114,14 @@ class FlashforgePages(orca.pages.PagesPluginCapabilityBase):
         self._product = {}
         self._files = {}
         self._cloud_devices = {}
+        self._cloud_files = {}
         self._videos = {}
         self._pending_temperature = None
         self._pending_adjustment = None
+        from .pages_cloud import CloudEvents, FleetJobs
+        self._events = CloudEvents(self)
+        self._fleet = FleetJobs(self)
+        self._saved_import = SavedDeviceImport(self)
 
     def get_name(self):
         return "Flashforge Devices"
@@ -157,7 +169,8 @@ class FlashforgePages(orca.pages.PagesPluginCapabilityBase):
             work = PageWork(request_id, "invalid", {})
             operation = choice(message["op"], OPERATIONS)
             fields(message["args"], optional=tuple(message["args"]) if isinstance(message["args"], dict) else ())
-            if len(json.dumps(message, ensure_ascii=False, allow_nan=False).encode()) > MAX_MESSAGE_BYTES:
+            maximum = MAX_IMPORT_MESSAGE_BYTES if operation == "saved.preview" else MAX_MESSAGE_BYTES
+            if len(json.dumps(message, ensure_ascii=False, allow_nan=False).encode()) > maximum:
                 raise AgentError(INVALID_RESULT, "page request exceeds its limit")
             work = PageWork(request_id, operation, copy.deepcopy(message["args"]))
             with self._lock:
@@ -166,7 +179,7 @@ class FlashforgePages(orca.pages.PagesPluginCapabilityBase):
                 if request_id <= self._last_id:
                     raise AgentError(INVALID_RESULT, "request ID has already been admitted")
                 self._last_id = request_id
-                if operation != "cancel":
+                if operation not in {"cancel", "cloud.fleet.status", "cloud.fleet.cancel"}:
                     if self._worker is None:
                         self._worker = threading.Thread(target=self._run_worker, name="flashforge-pages", daemon=False)
                         try:
@@ -180,12 +193,17 @@ class FlashforgePages(orca.pages.PagesPluginCapabilityBase):
                 fields(work.arguments)
                 self._cancel_pending()
                 self._emit(work, result={"cancellation_requested": True})
+            elif operation == "cloud.fleet.status":
+                self._emit(work, result=self._fleet.status(work.arguments))
+            elif operation == "cloud.fleet.cancel":
+                self._emit(work, result=self._fleet.cancel(work.arguments))
         except queue.Full:
             self._emit(work, error=AgentError(NOT_AVAILABLE, "page queue is full"))
         except Exception as error:
             self._emit(work, error=error)
 
     def _cancel_pending(self):
+        self._saved_import.forget()
         with self._lock:
             self._cancel_epoch += 1
             if self._active is not None:
@@ -256,19 +274,27 @@ class FlashforgePages(orca.pages.PagesPluginCapabilityBase):
             self._forget_state()
 
     def _forget_state(self):
+        self._saved_import.forget()
+        self._events.close()
+        self._fleet.forget()
         self._lan = None
         self._cloud = None
         self._telemetry = {}
         self._product = {}
         self._files = {}
         self._cloud_devices = {}
+        self._cloud_files = {}
         self._videos = {}
         self._pending_temperature = None
         self._pending_adjustment = None
 
     def _check_cancel(self, work):
-        if self._stop.is_set() or work.cancel.is_set():
+        if self._is_cancelled(work):
             raise AgentError(CANCELLED, "request cancelled")
+
+    def _is_cancelled(self, work):
+        return (self._stop.is_set() or work.cancel.is_set()
+                or (work.parent_cancel is not None and work.parent_cancel.is_set()))
 
     def _settings(self, allow_plaintext=False):
         settings = Settings.parse(self.get_config())
@@ -318,7 +344,7 @@ class FlashforgePages(orca.pages.PagesPluginCapabilityBase):
         if mutation:
             work.mutation_started = True
         return native.run(operation, dict(arguments, client_id="lan"),
-                          cancelled=lambda: work.cancel.is_set() or self._stop.is_set())
+                          cancelled=lambda: self._is_cancelled(work))
 
     def _lan_call(self, work, operation, route, *, mutation=False, **arguments):
         if self._lan is None:
@@ -378,6 +404,22 @@ class FlashforgePages(orca.pages.PagesPluginCapabilityBase):
 
     def _execute(self, work):
         op, args = work.operation, work.arguments
+        if op == "saved.list":
+            fields(args)
+            return {"devices": self._saved_import.current()}
+        if op == "saved.preview":
+            fields(args, ("payload",))
+            result = self._saved_import.preview(args["payload"])
+            try:
+                self._check_cancel(work)
+            except BaseException:
+                self._saved_import.forget()
+                raise
+            return result
+        if op == "saved.apply":
+            fields(args, ("preview_id",))
+            self._check_cancel(work)
+            return dict(self._saved_import.apply(args["preview_id"]), saved=True)
         if op == "state":
             fields(args)
             return {"lan": self._public_lan(), "cloud": self._public_cloud()}
@@ -433,6 +475,13 @@ class FlashforgePages(orca.pages.PagesPluginCapabilityBase):
         record = self._files.get(name)
         if record is None:
             raise AgentError(NOT_AVAILABLE, "refresh and select an available file")
+        detail = self._fresh_detail(work)
+        job = self._file_job(args, record, detail)
+        self._lan_call(work, "http.lan_print_gcode", "/printGcode", mutation=True, job=job)
+        return self._acknowledge()
+
+    def _file_job(self, args, record, detail):
+        name = filename(args["file_name"])
         count = integer(args["tool_count"], "tool count", 1, 16)
         if record.get("tool_count") is not None and record["tool_count"] != count:
             raise AgentError(INVALID_RESULT, "tool count differs from reported file metadata")
@@ -440,7 +489,6 @@ class FlashforgePages(orca.pages.PagesPluginCapabilityBase):
         mappings = args["slot_mappings"]
         if not isinstance(mappings, list) or len(mappings) > 16:
             raise AgentError(INVALID_RESULT, "invalid tool mappings")
-        detail = self._fresh_detail(work)
         self._ready(detail)
         selected = {}
         for mapping in mappings:
@@ -468,8 +516,15 @@ class FlashforgePages(orca.pages.PagesPluginCapabilityBase):
                "material_mappings": output, "leveling_before_print": boolean(args["leveling"], "leveling")}
         for key in ("flow_calibration", "first_layer_inspection", "time_lapse_video"):
             job[key] = boolean(args[key], key)
-        self._lan_call(work, "http.lan_print_gcode", "/printGcode", mutation=True, job=job)
-        return self._acknowledge()
+        return job
+
+    def _cloud_local_job(self, args, record, detail):
+        job = self._file_job(args, record, detail)
+        return {"device_id": args["device_id"], "file_name": job["file_name"],
+                "gcode_tool_count": job["gcode_tool_count"], "material_mappings": job["material_mappings"],
+                "options": dict(print_now=True, **{key: job[key] for key in (
+                    "use_material_station", "leveling_before_print", "flow_calibration",
+                    "first_layer_inspection", "time_lapse_video")})}
 
     def _control(self, work):
         op, args = work.operation, work.arguments
@@ -568,11 +623,14 @@ class FlashforgePages(orca.pages.PagesPluginCapabilityBase):
                 "expires_in_seconds": max(0, int(self._cloud["expires_at"] - time.monotonic()))}
 
     def _logout(self):
+        self._events.close()
+        self._fleet.forget()
         if self._cloud is not None:
             for native in set(self._cloud["clients"].values()):
                 self._close_context(native)
         self._cloud = None
         self._cloud_devices = {}
+        self._cloud_files = {}
         self._videos = {}
 
     def _cloud_session(self):
@@ -601,6 +659,20 @@ class FlashforgePages(orca.pages.PagesPluginCapabilityBase):
 
     def _execute_cloud(self, work):
         op, args = work.operation, work.arguments
+        if op == "cloud.events.connect":
+            return self._events.connect(work)
+        if op == "cloud.events.poll":
+            return self._events.poll(work)
+        if op == "cloud.events.sync":
+            return self._events.sync(work)
+        if op == "cloud.events.request_status":
+            return self._events.request_status(work)
+        if op == "cloud.events.close":
+            fields(args)
+            self._events.close()
+            return {"connected": False}
+        if op == "cloud.fleet.start":
+            return self._fleet.start(work)
         if op == "cloud.login":
             fields(args, ("auth_origin", "device_origin", "oauth_client_id", "client_id", "app_id",
                           "platform_id", "user_name", "password", "allow_plaintext"),
@@ -646,6 +718,7 @@ class FlashforgePages(orca.pages.PagesPluginCapabilityBase):
             return {"authenticated": False, "remote_token_revocation_claimed": False}
         if op == "cloud.refresh":
             fields(args)
+            self._events.close()
             native = self._cloud_client("auth")
             request = {"oauth_client_id": self._cloud["oauth_client_id"],
                        "refresh_token": self._cloud["tokens"]["refresh_token"],
@@ -676,6 +749,8 @@ class FlashforgePages(orca.pages.PagesPluginCapabilityBase):
             if len(result["devices"]) > 100 or len({item["device_id"] for item in result["devices"]}) != len(result["devices"]):
                 raise AgentError(INVALID_RESULT, "device response exceeds its page size or is ambiguous")
             self._cloud_devices = {item["device_id"]: item for item in result["devices"]}
+            self._cloud_files = {}
+            self._events.close()
             self._videos = {}
             return {"page": page, "has_next": result["has_next"],
                     "devices": [{key: device[key] for key in ("device_id", "name", "model", "status", "location", "serial_number")}
@@ -687,17 +762,29 @@ class FlashforgePages(orca.pages.PagesPluginCapabilityBase):
                 result = self._cloud_request(work, "device_product_detail", {"session": session, "device_id": device},
                                            "device_product_detail_response")
                 result["telemetry"] = self._public_telemetry(result["telemetry"])
+                reported = result["telemetry"].get("snapshot", {}).get("device_id")
+                if reported is not None and reported != device:
+                    raise AgentError(INVALID_RESULT, "selected cloud device identity changed")
                 return result
             if op == "cloud.files":
                 result = self._cloud_request(work, "device_gcode_list", {"session": session, "device_id": device},
                                              "gcode_list_response")
                 if len(result) > MAX_FILES:
                     raise AgentError(INVALID_RESULT, "cloud file list exceeds its limit")
+                files = {item["file"]["file_name"]: item["file"] for item in result}
+                if len(files) != len(result):
+                    raise AgentError(INVALID_RESULT, "cloud file names are ambiguous")
+                self._cloud_files.pop(device, None)
+                self._cloud_files[device] = files
+                while len(self._cloud_files) > 8:
+                    self._cloud_files.pop(next(iter(self._cloud_files)))
                 return {"files": [item["file"] for item in result]}
             if op == "cloud.unbind":
                 self._cloud_request(work, "unbind_device", {"session": session, "device_id": device},
                                     "service_acknowledgement", mutation=True)
                 self._cloud_devices.pop(device, None)
+                self._cloud_files.pop(device, None)
+                self._events.close()
                 self._videos = {}
                 return self._acknowledge()
             result = self._cloud_request(work, "time_lapse_list", {

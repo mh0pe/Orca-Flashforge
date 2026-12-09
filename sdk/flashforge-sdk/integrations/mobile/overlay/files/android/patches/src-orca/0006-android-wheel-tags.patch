@@ -1,0 +1,33 @@
+--- a/src/slic3r/plugin/PluginFsUtils.cpp
++++ b/src/slic3r/plugin/PluginFsUtils.cpp
+@@ -1,4 +1,9 @@
+ #include "PluginFsUtils.hpp"
++
++#ifdef __ANDROID__
++#include <android/api-level.h>
++#include "AndroidWheelCompatibility.hpp"
++#endif
+ 
+ #include "libslic3r/Utils.hpp"
+ #include "libslic3r/miniz_extension.hpp"
+@@ -1357,6 +1362,20 @@
+             bool compatible = false;
+             const std::string abi_tag = PythonInterpreter::python_abi_tag();
+             for (const auto& tag : wheel_tags) {
++#ifdef __ANDROID__
++#if defined(__aarch64__)
++                const std::string android_arch = "arm64_v8a";
++#elif defined(__x86_64__)
++                const std::string android_arch = "x86_64";
++#else
++                const std::string android_arch;
++#endif
++                if (orca::plugins::android_wheel_tag_compatible(tag, abi_tag, android_get_device_api_level(), android_arch)) {
++                    compatible = true;
++                    break;
++                }
++                continue;
++#endif
+                 // Pure Python wheel: py3-none-any or cp312-none-any
+                 if (tag.find("-none-any") != std::string::npos) {
+                     compatible = true;

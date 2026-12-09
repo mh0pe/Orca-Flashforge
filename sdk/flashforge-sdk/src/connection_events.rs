@@ -62,6 +62,35 @@ impl SubscriptionTopics {
     }
 }
 
+/// Match a concrete topic name against an MQTT 3.1.1 subscription filter.
+///
+/// This is a local scope check, not evidence of a broker subscription or a
+/// permission grant. It preserves case, empty levels and UTF-8 exactly. A
+/// leading wildcard does not match topics beginning with `$`, while an
+/// explicit filter such as `$SYS/#` can match them. See OASIS MQTT 3.1.1,
+/// sections 4.7.1 through 4.7.3.
+pub fn topic_matches_filter(topic: &str, filter: &str) -> Result<bool, CodecError> {
+    validate_topic(topic, true, "topic")?;
+    validate_topic(filter, false, "filter")?;
+    if topic.starts_with('$') && (filter.starts_with('+') || filter.starts_with('#')) {
+        return Ok(false);
+    }
+
+    let mut topic_levels = topic.split('/');
+    for filter_level in filter.split('/') {
+        if filter_level == "#" {
+            return Ok(true);
+        }
+        let Some(topic_level) = topic_levels.next() else {
+            return Ok(false);
+        };
+        if filter_level != "+" && filter_level != topic_level {
+            return Ok(false);
+        }
+    }
+    Ok(topic_levels.next().is_none())
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SessionSync {
     pub client_type: String,

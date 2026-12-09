@@ -11,6 +11,9 @@ import { fileURLToPath } from "node:url";
 const require = createRequire(import.meta.url);
 const options = {};
 for (let i = 2; i < process.argv.length; i += 2) options[process.argv[i]] = process.argv[i + 1];
+const progress = { checks: [], page_errors: [], external_requests: [], browser_version: null };
+let activeBrowser = null;
+try {
 const runtimeModules = process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES;
 const { chromium } = runtimeModules
   ? require(resolve(runtimeModules, "playwright")) : require("playwright");
@@ -23,9 +26,11 @@ assert.equal(extracted.status, 0, "Python could not load the Pages asset");
 const html = extracted.stdout;
 const executable = options["--chromium"] || process.env.CHROMIUM_EXECUTABLE;
 const browser = await chromium.launch({ executablePath: executable, headless: true, args: ["--no-sandbox"] });
+activeBrowser = browser;
+progress.browser_version = browser.version();
 const context = await browser.newContext({ viewport: { width: 1280, height: 960 } });
 const page = await context.newPage();
-const pageErrors = [], externalRequests = [], checks = [];
+const pageErrors = progress.page_errors, externalRequests = progress.external_requests, checks = progress.checks;
 page.on("pageerror", error => pageErrors.push(error.message));
 page.on("request", request => {
   if (/^https?:/.test(request.url())) externalRequests.push(request.url());
@@ -44,8 +49,9 @@ await context.addInitScript(() => {
                ok: !error, ...(error ? { error } : { result }) });
   };
 });
-async function message(operation) {
-  await page.waitForFunction(op => window.bridgeMessages.some(item => item.op === op), operation);
+async function message(operation, count = 1) {
+  await page.waitForFunction(({ operation, count }) =>
+    window.bridgeMessages.filter(item => item.op === operation).length >= count, { operation, count });
   return page.evaluate(op => window.bridgeMessages.filter(item => item.op === op).at(-1), operation);
 }
 async function reply(operation, result, error) {
@@ -72,6 +78,33 @@ try {
   assert.equal(await page.locator("#bed-set").isDisabled(), true);
   assert.equal(await page.locator("#cloud-panel").isVisible(), false);
   checks.push("initial state disables unavailable controls and uses the LAN tab");
+
+  await page.locator("#saved-file").setInputFiles({
+    name: "historical.conf", mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({ local_machines: [], user_token: "synthetic-import-secret" })),
+  });
+  await page.locator("#saved-preview").click();
+  const preview = await message("saved.preview");
+  assert.equal(typeof preview.args.payload, "string");
+  await reply("saved.preview", { preview_id: "fixture-preview", added: 1, unchanged: 0, conflicts: [],
+    checksum_trailer_present: false,
+    devices: [{ device_id: "saved-id", name: "Workshop", placement: "Desk", product_id: 42 }] });
+  assert.equal(await page.locator("#saved-apply").isDisabled(), false);
+  assert.doesNotMatch(await page.locator("#saved-output").innerText(), /fixture-preview|synthetic-import-secret/);
+  await page.locator("#saved-apply").click();
+  assert.deepEqual((await message("saved.apply")).args, { preview_id: "fixture-preview" });
+  await reply("saved.apply", { saved: true, added: 1, unchanged: 0, conflicts: [],
+    devices: [{ device_id: "saved-id", name: "Workshop", placement: "Desk", product_id: 42 }] });
+  assert.equal(await page.locator("#saved-apply").isDisabled(), true);
+  await page.locator("#saved-preview").click();
+  await message("saved.preview", 2);
+  await page.locator("#saved-file").setInputFiles({
+    name: "another.conf", mimeType: "application/json", buffer: Buffer.from('{"local_machines":[]}'),
+  });
+  await reply("saved.preview", { preview_id: "stale-preview", devices: [{ name: "Stale file" }] });
+  assert.equal(await page.locator("#saved-apply").isDisabled(), true);
+  assert.equal(await page.locator("#saved-output").innerText(), "");
+  checks.push("saved metadata requires preview/save and a changed file invalidates a late preview");
 
   await page.locator("#lan-host").fill("127.0.0.1");
   await page.locator("#lan-port").fill("8899");
@@ -177,6 +210,50 @@ try {
   assert.equal(await page.locator("#cloud-details").innerText(), "");
   await page.locator("#devices button").first().click();
   checks.push("a prior cloud-device response cannot replace the current selection");
+
+  await page.getByLabel("Include Fixture in device workflows").check();
+  await page.locator("#fleet-load").click();
+  await message("cloud.files", 2);
+  await message("cloud.detail");
+  await reply("cloud.files", { files: [{ file_name: "fleet.gcode", tool_count: 1,
+                                        uses_material_station: false }] });
+  await reply("cloud.detail", { telemetry: { snapshot: { status: "ready" } }, product: {} });
+  await page.locator("#fleet-targets select").first().selectOption("fleet.gcode");
+  await page.locator("#fleet-start").click();
+  const fleet = await message("cloud.fleet.start");
+  assert.deepEqual(fleet.args.targets, [{
+    device_id: "cloud-id", file_name: "fleet.gcode", tool_count: 1, use_material_station: false,
+    slot_mappings: [], leveling: false, flow_calibration: false,
+    first_layer_inspection: false, time_lapse_video: false,
+  }]);
+  await message("cloud.fleet.status");
+  await reply("cloud.fleet.status", { fleet_id: fleet.id, targets: [{
+    device_id: "cloud-id", state: "dispatching", remote_outcome: "not_sent", execution_observed: false,
+  }] });
+  await page.getByRole("button", { name: "Cancel this submission" }).click();
+  assert.deepEqual((await message("cloud.fleet.cancel")).args, { fleet_id: fleet.id, device_id: "cloud-id" });
+  await reply("cloud.fleet.cancel", { cancellation_requested: true, remote_job_cancellation_claimed: false });
+  await reply("cloud.fleet.start", { fleet_id: fleet.id, targets: [{
+    device_id: "cloud-id", state: "cancelled", remote_outcome: "unknown", execution_observed: false,
+  }] });
+  assert.match(await page.locator("#fleet-results").innerText(), /unknown/);
+  checks.push("fleet UI sends explicit target options and exposes independent cancellation outcomes");
+
+  await page.locator("#broker-host").fill("broker.invalid");
+  await page.locator("#events-connect button[type=submit]").click();
+  const events = await message("cloud.events.connect");
+  assert.deepEqual(events.args, { host: "broker.invalid", port: 8883, tls: true,
+    allow_plaintext: false, device_ids: ["cloud-id"], include_common_topics: false });
+  await reply("cloud.events.connect", { broker_connected: true, connection_epoch: 1,
+                                       session_authenticated_by_broker_ack: false });
+  await message("cloud.events.poll");
+  await page.locator("#events-close").click();
+  await message("cloud.events.close");
+  await reply("cloud.events.close", { connected: false });
+  await reply("cloud.events.poll", { connected: true, connection_epoch: 1, events: [], telemetry: [] });
+  assert.match(await page.locator("#events-output").innerText(), /"connected": false/);
+  checks.push("event session is explicitly configured and late events cannot revive a closed session");
+
   await page.locator("#cloud-videos").click();
   assert.deepEqual((await message("cloud.videos")).args, { device_id: "cloud-id" });
   await reply("cloud.videos", { videos: [{
@@ -231,4 +308,27 @@ try {
   console.log(JSON.stringify(receipt));
 } finally {
   await browser.close();
+}
+
+} catch (error) {
+  const modulePath = options["--ui-module"] || resolve(dirname(fileURLToPath(import.meta.url)), "../flashforge_orca/pages_ui.py");
+  let sourceHash = null;
+  try { sourceHash = createHash("sha256").update(readFileSync(modulePath)).digest("hex"); } catch {}
+  const receipt = {
+    schema_version: 1, suite: "chromium_pages_ui_contract", passed: false,
+    checks: progress.checks, check_count: progress.checks.length,
+    browser_version: progress.browser_version, ui_module: modulePath, ui_module_sha256: sourceHash,
+    error_type: error.name || "Error", error_message: String(error.message || error).slice(0, 1500),
+    actual_chromium: progress.browser_version !== null, actual_orca_webview: false,
+    bridge: "contract_double", native_sdk_executed: false,
+    external_web_requests: progress.external_requests.length, physical_printer: false, vendor_backend: false,
+  };
+  if (options["--receipt"]) {
+    mkdirSync(dirname(resolve(options["--receipt"])), { recursive: true });
+    writeFileSync(options["--receipt"], JSON.stringify(receipt, null, 2) + "\n");
+  }
+  console.error(JSON.stringify(receipt));
+  process.exitCode = 1;
+} finally {
+  if (activeBrowser) await activeBrowser.close().catch(() => {});
 }

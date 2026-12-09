@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "selected_orca_revision": "40c05129f566f3aef354ef4f9a6b3761fc678365",
+  "checks": [
+    {
+      "command": "python android/scripts/test_extract_plugin_audit.py --source PINNED/PluginAuditManager.cpp -v",
+      "exit_code": 0,
+      "tests_passed": 4,
+      "scope": "Source transformation; not hook/runtime execution"
+    },
+    {
+      "command": "python android/scripts/test_extract_plugin_presets.py --source PINNED/PluginHostPresets.cpp -v",
+      "exit_code": 0,
+      "tests_passed": 3,
+      "scope": "Source extraction; not native/runtime execution"
+    }
+  ],
+  "not_run": [
+    "CMake configure",
+    "Android C++ compilation/link",
+    "Gradle/Kotlin tests",
+    "Android permission dialogs",
+    "Sliced-output regression",
+    "Physical printer/backend qualification"
+  ]
+}

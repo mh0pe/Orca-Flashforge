@@ -27,6 +27,20 @@ The pinned app uses JDK 21, Android Gradle Plugin `9.4.1`, Kotlin Compose plugin
 
 After the reviewed overlay manifest is present, omit `--prepare-only` in a fresh source directory. Preparation verifies every overlay hash and applies each core patch with `git apply --check` before applying it. It never treats an unapplied or failed patch as compatible. Kotlin qualification uses `./gradlew :app:compileDebugKotlin :app:testDebugUnitTest` from `android/`. The native/application build is `android/scripts/build.sh debug` after staging the offline Python runtime and Android native SDK extension.
 
+```sh
+rustup target add --toolchain 1.100.1 aarch64-linux-android
+python "$RUNNER_TEMP/orcastudio/android/scripts/stage_python.py" "$HOME/build/orca-android"
+python sdk/flashforge-sdk/integrations/mobile/build_extension.py \
+  --build-root "$HOME/build/orca-android" --ndk "$ANDROID_NDK_HOME" \
+  --output "$RUNNER_TEMP/mobile-dist"
+CMAKE_BUILD_PARALLEL_LEVEL=2 ORCA_BUILD_ROOT="$HOME/build/orca-android" \
+  bash "$RUNNER_TEMP/orcastudio/android/scripts/build.sh" debug
+# From the prepared checkout's android/ directory:
+./gradlew --console=plain :app:testDebugUnitTest :app:assembleDebugAndroidTest
+```
+
+`build_extension.py` uses a reviewed PyO3 configuration that explicitly links the staged `libpython3.12.so`. Android requires that link even for an ABI3 module. It verifies the target ELF and its 16 KiB segment layout before producing `cp312-abi3-android_29_arm64_v8a` wheels. The outer wheel contains the same Python capabilities as desktop and vendors the actual Android native module. The build places that wheel and its hash manifest in the APK assets. Installation remains an explicit action in **Local extensions**. The Python runtime archives are also bundled and verified; local extension startup has no download fallback. See [PyO3 0.30.1 cross-compilation guidance](https://pyo3.rs/v0.30.1/building-and-distribution).
+
 Default outputs follow the upstream build layout:
 
 | Output | Path below `$HOME/build/orca-android` |
@@ -44,3 +58,23 @@ Build a debug/review APK. Do not call the upstream release publication steps, re
 ## Qualification receipt
 
 The final mobile receipt must identify both upstream commits, the overlay manifest hash, applied core patches, SDK/native wheel hash, embedded Python version, permissions tests, Kotlin tests, native link result and APK hash. Loading the same extension through the Android host must be exercised separately from the standalone SDK JNI ART smoke. No physical printer or vendor backend is required for these gates.
+
+## Actual mobile host runtime gate
+
+Use a separate, fresh Android 11/API 30 **Google APIs x86_64** emulator. Android documents that this image includes the ARM64 ABI through its native bridge, so the actual arm64 APK can be tested without relabeling its native libraries or substituting a mock host. [Official release notes](https://developer.android.com/studio/releases/emulator#30-0-0) and the [Android team explanation](https://android-developers.googleblog.com/2020/03/run-arm-apps-on-android-emulator.html) describe this supported translation path.
+
+```sh
+python sdk/flashforge-sdk/integrations/mobile/run_host_runtime.py \
+  --apk path/to/app-debug.apk --test-apk path/to/app-debug-androidTest.apk \
+  --sdk-root "$ANDROID_HOME" --output mobile-host-runtime.json
+```
+
+The runner refuses physical devices, other API levels, missing ARM64 translation, ambiguous emulators, existing review packages, and APKs without the actual arm64 Orca core. It installs both review APKs with the ARM64 ABI and invokes `app.orcaandroid.LocalExtensionHostTest`. That test initializes the real core and embedded CPython from APK assets, verifies denied and granted permissions through the production decision route, loads the combined extension, reaches Rust loopback HTTP through the real printer agent, exercises telemetry and upload, and checks cancellation during a held response followed by close and unload. Its permission decisions are confined to the synthetic instrumentation test. Production test-prompt overrides remain unavailable.
+
+The runtime receipt records the system image properties, native bridge, both APK hashes, instrumentation output and logcat. A pass proves this Android execution path under ARM64 translation. It does not establish native ARM hardware performance, printer firmware behavior, or completion of the separate original application's entire engine test matrix. If translation prerequisites or loading fail, the runner records failure. A separately compiled x86_64 mobile core is then the alternative test route.
+
+## Explicit host limits
+
+The mobile port retains the selected upstream audit hook and persistence policy. Its asynchronous UI asks through bounded dialogs; a missing handler, dismissal or timeout denies access. Worker audit events keep upstream's deny-current-event behavior, with any grant applying to a later attempt. Printer callback generations and active calls are joined before session close reports success. Ordinary file and network access through the native SDK emits the same host audits as desktop; WebView resources use explicit native host grants and do not forward redirects or account headers.
+
+The stable preset read API is available. New desktop preset editing transactions depend on desktop selection, validation and unsaved-change UI; the Android binding reports those methods as unsupported before modifying anything. The mobile application's existing settings engine remains separate. The metadata capability is packaged, but it only executes when the mobile export configuration actually selects its slicing capability and resolves the Flashforge printer-agent identity. Installation alone does not fabricate that configuration.

@@ -51,3 +51,21 @@ This establishes an explicit source compatibility behavior. It does not prove
 which firmware scans which byte range, camera thumbnails, on-device preview,
 or physical printing. Export-time post-processing also does not alter Orca's
 already-generated preview, as documented by the stable host's hook.
+
+## Windows file identity correction
+
+The first full Windows extension CI run exposed a cross-API timestamp mismatch
+while checking a file opened for metadata relocation. CPython can return
+creation time from `lstat().st_ctime_ns` and metadata-change time from
+`fstat().st_ctime_ns` for the same file. This is documented in the
+[CPython issue](https://github.com/python/cpython/issues/157671) and the
+[Windows timestamp transition](https://docs.python.org/3.12/library/os.html#os.stat_result).
+
+The extension now compares device, inode, size and modification time when
+matching the opened descriptor to the path. It retains separate complete
+path and descriptor snapshots, including each API's change time, for the
+before/after checks. A regression simulates different initial timestamp
+meanings and independently verifies that a descriptor change during copying
+still rejects replacement. The original concurrent-write test remains.
+The 12 metadata cases pass locally; exact Windows CI remains the qualification
+for the affected runtime.
