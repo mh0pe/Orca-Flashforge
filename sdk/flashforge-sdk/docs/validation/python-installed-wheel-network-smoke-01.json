@@ -1,0 +1,13 @@
+{
+  "name": "python-installed-wheel-network-smoke",
+  "attempt": 1,
+  "command": [
+    "/home/agent/flashforge-native-python-89b6c749236c/bin/python",
+    "bindings/python/tests/network_smoke.py"
+  ],
+  "started_at_utc": "2026-12-09T06:40:37.785922+00:00",
+  "result": "passed",
+  "log": "docs/validation/python-installed-wheel-network-smoke-01.log",
+  "exit_code": 0,
+  "elapsed_seconds": 0.121
+}

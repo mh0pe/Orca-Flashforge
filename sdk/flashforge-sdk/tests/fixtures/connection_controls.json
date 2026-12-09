@@ -1,0 +1,21 @@
+[
+  {"input":{"kind":"update_detail"},"wire":{"cmd":"deviceUpdateDetail_cmd","args":{}}},
+  {"input":{"kind":"temperature","parameters":{"platform":60.5,"right_nozzle":205.25,"left_nozzle":-1.5,"chamber":35,"nozzles":[205.25,206.75]}},"wire":{"cmd":"temperatureCtl_cmd","args":{"platform":61,"rightNozzle":205,"leftNozzle":-2,"chamber":35,"nozzles":[205.25,206.75]}}},
+  {"input":{"kind":"light","parameters":{"status":"open"}},"wire":{"cmd":"lightControl_cmd","args":{"status":"open"}}},
+  {"input":{"kind":"air_filter","parameters":{"internal":"close","external":"open"}},"wire":{"cmd":"circulateCtl_cmd","args":{"internal":"close","external":"open"}}},
+  {"input":{"kind":"clear_fan","parameters":{"status":"close"}},"wire":{"cmd":"clearFan_cmd","args":{"status":"close"}}},
+  {"input":{"kind":"move","parameters":{"axis":"z","delta_mm":-1.25}},"wire":{"cmd":"moveCtrl_cmd","args":{"axis":"z","delta":-1.25}}},
+  {"input":{"kind":"extrude","parameters":{"delta_mm":2.5}},"wire":{"cmd":"extrudeCtrl_cmd","args":{"axis":"e","delta":2.5}}},
+  {"input":{"kind":"home"},"wire":{"cmd":"homingCtrl_cmd","args":{}}},
+  {"input":{"kind":"material_station","parameters":{"slot_id":2,"action":"load"}},"wire":{"cmd":"ms_cmd","args":{"slot":2,"action":0}}},
+  {"input":{"kind":"independent_material","parameters":{"action":"unload"}},"wire":{"cmd":"ipdMs_cmd","args":{"action":1}}},
+  {"input":{"kind":"adjust_print","parameters":{"z_axis_compensation_mm":-0.125,"speed_percent":150.5,"cooling_fan_percent":50.5,"cooling_left_fan_percent":24.4,"chamber_fan_percent":0}},"wire":{"cmd":"printerCtl_cmd","args":{"zAxisCompensation":-0.125,"speed":151,"chamberFan":0,"coolingFan":51,"coolingLeftFan":24}}},
+  {"input":{"kind":"job","parameters":{"job_id":"synthetic-job-1","action":"pause"}},"wire":{"cmd":"jobCtl_cmd","args":{"jobID":"synthetic-job-1","action":"pause"}}},
+  {"input":{"kind":"set_clear_platform"},"wire":{"cmd":"stateCtrl_cmd","args":{"action":"setClearPlatform"}}},
+  {"input":{"kind":"clear_error","parameters":{"error_code":"synthetic-error"}},"wire":{"cmd":"errorCodeCtrl_cmd","args":{"action":"clearErrorCode","errorCode":"synthetic-error"}}},
+  {"input":{"kind":"plate_detection","parameters":{"action":"continue"}},"wire":{"cmd":"plateDetectControl_cmd","args":{"action":"continue"}}},
+  {"input":{"kind":"first_layer_detection","parameters":{"action":"stop"}},"wire":{"cmd":"firstLayerDetectControl_cmd","args":{"action":"stop"}}},
+  {"input":{"kind":"camera_stream","parameters":{"action":"open"}},"wire":{"cmd":"streamCtrl_cmd","args":{"action":"open"}}},
+  {"input":{"kind":"configure_material_station","parameters":{"slot_id":1,"material_name":"PLA synthetic","material_color":"#123456"}},"wire":{"cmd":"msConfig_cmd","args":{"slot":1,"mt":"PLA synthetic","rgb":"#123456"}}},
+  {"input":{"kind":"configure_independent_material","parameters":{"material_name":"PETG synthetic","material_color":"#abcdef"}},"wire":{"cmd":"ipdMsConfig_cmd","args":{"mt":"PETG synthetic","rgb":"#abcdef"}}}
+]

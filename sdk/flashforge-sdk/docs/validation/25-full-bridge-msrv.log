@@ -1,0 +1,38 @@
+   Compiling flashforge-sdk v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk)
+   Compiling flashforge-sdk-bridge v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk/bindings/bridge)
+    Finished `test` profile [unoptimized] target(s) in 10.08s
+     Running unittests src/lib.rs (/tmp/flashforge-msrv-target-89b6c749236c/debug/deps/flashforge_sdk_bridge-fda193831c7bc312)
+
+running 9 tests
+test tests::codecs_run_real_sdk_paths_without_implicit_execution ... ok
+test tests::extension_contract_is_shared_without_native_adapter_logic ... ok
+test tests::cancellation_unknown_and_old_sessions_are_preserved ... ok
+test tests::connection_commands_and_extended_telemetry_use_shared_codecs ... ok
+test tests::control_and_discovery_codecs_preserve_explicit_contracts ... ok
+test tests::state_isolated_and_transfer_is_not_execution ... ok
+test tests::shutdown_panic_becomes_a_retained_error ... ok
+test tests::version_and_errors_are_structured_and_bounded ... ok
+test tests::concurrent_close_waits_and_retains_the_first_failure ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/network_contracts.rs (/tmp/flashforge-msrv-target-89b6c749236c/debug/deps/network_contracts-62c9218bd718b655)
+
+running 8 tests
+test explicit_operation_creation_and_pre_cancel_prevent_any_send ... ok
+test received_request_is_not_automatically_replayed_after_connection_loss ... ok
+test completed_operation_token_cannot_publish_a_second_http_request ... ok
+test operation_and_http_registries_enforce_limits_and_release_capacity ... ok
+test bridge_close_cancels_in_flight_http_and_rejects_new_operations_and_clients ... ok
+test closing_http_client_cancels_its_request_and_blocks_later_admission ... ok
+test concurrent_cancellation_preserves_unknown_delivery_and_running_token ... ok
+test mqtt_json_dispatch_connects_authenticates_subscribes_publishes_receives_and_closes ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+   Doc-tests flashforge_sdk_bridge
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,6 +1,7 @@
 //! Shared Flashforge protocol and lifecycle primitives for desktop and mobile hosts.
 //!
-//! The SDK has no GUI, Orca, Python, JNI, or asynchronous-runtime dependency.
+//! The default SDK has no GUI, Orca, Python, JNI, or asynchronous-runtime dependency.
+//! Optional transport features enable HTTP, MQTT, and explicit LAN discovery.
 //! Wire formats are explicit: LAN HTTP, cloud HTTP, and connection messages are
 //! not interchangeable. See `docs/PROTOCOL_EVIDENCE.md` for supported contracts.
 //!
@@ -9,7 +10,16 @@
 
 #![forbid(unsafe_code)]
 
+pub mod commands;
+pub mod discovery;
 pub mod lifecycle;
 pub mod models;
 pub mod protocol;
+pub mod telemetry;
 pub mod transport;
+
+#[cfg(feature = "http")]
+pub mod http;
+
+#[cfg(feature = "mqtt")]
+pub mod mqtt;

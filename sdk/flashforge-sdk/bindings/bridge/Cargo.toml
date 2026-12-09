@@ -1,0 +1,21 @@
+[package]
+name = "flashforge-sdk-bridge"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Versioned host dispatch for Flashforge SDK native bindings"
+license = "AGPL-3.0-only"
+publish = false
+
+[features]
+default = []
+network = ["flashforge-sdk/full", "dep:tokio"]
+
+[dependencies]
+flashforge-sdk = { path = "../..", default-features = false }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time"], optional = true }
+
+[lints.rust]
+unsafe_code = "forbid"

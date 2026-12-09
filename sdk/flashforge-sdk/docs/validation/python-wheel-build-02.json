@@ -1,0 +1,19 @@
+{
+  "name": "python-wheel-build",
+  "attempt": 2,
+  "command": [
+    "/home/agent/flashforge-native-python-89b6c749236c/bin/maturin",
+    "build",
+    "--release",
+    "--locked",
+    "--manifest-path",
+    "bindings/python/Cargo.toml",
+    "--out",
+    "/home/agent/flashforge-native-python-89b6c749236c/dist"
+  ],
+  "started_at_utc": "2026-12-09T06:36:57.431457+00:00",
+  "result": "passed",
+  "log": "docs/validation/python-wheel-build-02.log",
+  "exit_code": 0,
+  "elapsed_seconds": 165.353
+}

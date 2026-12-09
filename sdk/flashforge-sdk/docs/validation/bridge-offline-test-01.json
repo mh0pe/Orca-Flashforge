@@ -1,0 +1,16 @@
+{
+  "name": "bridge-offline-test",
+  "attempt": 1,
+  "command": [
+    "cargo",
+    "+1.100.1",
+    "test",
+    "-p",
+    "flashforge-sdk-bridge",
+    "--no-default-features"
+  ],
+  "started_at_utc": "2026-12-09T06:12:31.672769+00:00",
+  "elapsed_seconds": 13.04,
+  "exit_code": 0,
+  "log": "docs/validation/bridge-offline-test-01.log"
+}

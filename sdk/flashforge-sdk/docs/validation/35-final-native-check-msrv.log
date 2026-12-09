@@ -1,0 +1,5 @@
+    Checking flashforge-sdk v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk)
+    Checking flashforge-sdk-bridge v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk/bindings/bridge)
+    Checking flashforge-sdk-python v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk/bindings/python)
+    Checking flashforge-sdk-jni v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk/bindings/android)
+    Finished `dev` profile [unoptimized] target(s) in 2.78s

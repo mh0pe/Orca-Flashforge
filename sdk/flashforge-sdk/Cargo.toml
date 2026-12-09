@@ -11,10 +11,41 @@ keywords = ["flashforge", "3d-printing", "sdk"]
 categories = ["encoding", "network-programming"]
 publish = false
 
+[workspace]
+members = ["bindings/bridge", "bindings/python", "bindings/android"]
+default-members = ["."]
+resolver = "3"
+
+[features]
+default = []
+http = ["dep:reqwest", "dep:tokio", "dep:futures-util", "dep:bytes", "dep:rustls", "dep:rustls-pemfile", "dep:webpki-roots"]
+mqtt = ["dep:rumqttc", "dep:tokio", "dep:rustls", "dep:rustls-pemfile", "dep:webpki-roots"]
+discovery = []
+full = ["http", "mqtt", "discovery"]
+
 [dependencies]
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 thiserror = "2.0"
+reqwest = { version = "=0.13.5", optional = true, default-features = false, features = ["json", "multipart", "stream", "rustls-no-provider"] }
+tokio = { version = "1.54.1", optional = true, features = ["rt-multi-thread", "time", "sync", "macros", "net", "fs", "io-util"] }
+futures-util = { version = "0.3.34", optional = true, features = ["std"] }
+bytes = { version = "1", optional = true }
+rumqttc = { version = "=0.25.1", optional = true, default-features = false, features = ["use-rustls-no-provider"] }
+rustls = { version = "0.23.35", optional = true, default-features = false, features = ["std", "ring", "tls12"] }
+rustls-pemfile = { version = "2.2.0", optional = true }
+webpki-roots = { version = "0.26.11", optional = true }
+
+[dev-dependencies]
+rcgen = "=0.13.2"
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.test]
+debug = 0
+incremental = false
 
 [lints.rust]
 unsafe_code = "forbid"

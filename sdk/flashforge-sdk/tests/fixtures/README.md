@@ -17,3 +17,25 @@ The fixture does not assert that a real printer would emit those totals together
 
 Expected request JSON is an independent contract fixture. Its object key order
 is insignificant; tests compare parsed JSON structures.
+
+## Expanded fixtures
+
+`connection_controls.json` contains nineteen independently specified input and
+wire examples. Input objects use the SDK's `kind`/`parameters` DTO schema; wire
+objects use the recovered `cmd`/`args` schema. The examples distinguish integer
+scalar rounding from fractional nozzle temperatures, `jobID` control spelling
+from `jobId` creation spelling, and empty objects from arrays.
+
+`extended_lan_detail.json` and `extended_connection_status.json` exercise
+nozzles, capabilities, materials, camera hints, fans and explicit dialect
+differences. Unknown integer and switch states are deliberately synthetic.
+The connection fixture carries conflicting LAN aliases to verify that the
+decoder reads the proven connection keys.
+
+`discovery_legacy.bin` and `discovery_extended.bin` are generated synthetic
+byte arrays, not captured packets. They contain the name `Synthetic fixture
+printer`, serial `SYNTHETIC-SN-001`, vendor ID `0x2b71`, product ID `0x0102`,
+port 8898, and signatures at the offsets documented in
+`docs/PROTOCOL_EVIDENCE.md`. The legacy fixture is 276 bytes. The extended
+fixture is 280 bytes and reports binding type 1. Unassigned bytes are zero
+only as a fixture construction choice; no firmware requirement is claimed.

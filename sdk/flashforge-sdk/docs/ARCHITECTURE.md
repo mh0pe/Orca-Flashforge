@@ -1,66 +1,86 @@
 # Rust SDK boundary
 
-The shared Rust crate owns protocol representations and deterministic state.
-Platform hosts own I/O, execution and application integration. This preserves
-one protocol implementation across desktop and Android while allowing each
-host to use its own network runtime and UI.
+The shared Rust implementation owns protocol representations, transport policy
+and deterministic state. Thin Python and JNI adapters use one versioned bridge.
+Application hosts own UI, credential storage, operating limits and translation
+into their printer-agent contracts.
 
 ## Dependency direction
 
-`models` is shared by `protocol` and `lifecycle`. `transport` provides owned
-publication planning and host traits independently of an HTTP/MQTT library.
-The SDK has only serde, serde_json and thiserror as direct dependencies.
+`models` supports `protocol`, `commands`, `telemetry` and `lifecycle`.
+`transport` supplies cancellation, owned batches and publication traits.
+Discovery codecs also remain available without networking. Optional `http`,
+`mqtt` and `discovery` features add concrete I/O; `full` enables them together.
 
-Python/JNI adapters should live outside the core crate. Keep ownership transfer,
-exception mapping and interpreter/thread attachment in those bindings. The
-core forbids unsafe code; a future FFI layer will need its own explicit review
-and narrow ownership contract.
+The bridge depends on the SDK. Python and JNI depend on the bridge, so error,
+codec, operation and resource behavior is implemented once. Native request and
+response envelopes have API version 1 and bounded JSON sizes. Neither adapter
+holds a global registry lock or Python's GIL while network work runs.
 
-## Observation model
+The core and shared bridge forbid unsafe code. JNI's required native entry
+points form a narrow, separately reviewed boundary. Java stores opaque numeric
+handles, not exposed native pointers. The native handle registry clones an
+`Arc` before releasing its short lock and dispatching.
+
+## Observations and resource ownership
 
 A job has independent observations for transfer completion, local acceptance,
-remote acknowledgement, admission, execution and cancellation. They cannot be
-collapsed into a single strictly linear state because events can be reordered.
+remote acknowledgement, admission, execution and cancellation. Events can
+arrive out of order. Terminal execution cannot silently change to a
+contradictory result; rejected events do not partially mutate the snapshot.
 
-A terminal execution result cannot silently change to a contradictory result.
-Invalid observations are rejected without partially mutating the snapshot.
-Unknown or older observations do not erase a stronger terminal observation.
-The execution field is an observation, not a promise of current connectivity.
+Each operation captures a session generation and job ID before I/O. Session
+replacement invalidates old callbacks. Stop admission, cancel I/O, drain
+callbacks and record quiescence are separate host actions. The SDK does not
+persist job deduplication across process restarts or replay uncertain jobs.
 
-An operation captures a session generation and its local job ID before I/O.
-Session replacement invalidates old callbacks. Stop, callback quiescence and
-object destruction remain separate host actions.
+Native network resources use independent client IDs. Each blocking call uses a
+one-use operation ID created in advance. Cancellation and progress polling can
+run concurrently with dispatch. Admission, resource reservation and close are
+serialized under a short registry lock; the actual I/O is outside that lock.
+Closing a resource cancels its registered operations. Closing the bridge stops
+new admission, cancels operations and joins owned MQTT workers according to the
+configured shutdown bounds. A running HTTP call can return its cancellation
+outcome after close has stopped admission; close is not an application callback
+quiescence assertion.
 
-The SDK does not deduplicate jobs across process restarts, claim delivery based
-on a local publish receipt, or retry uncertain submissions. Those features
-need explicit transport and remote reconciliation contracts.
+## Transport contracts
 
-## Network boundaries
+HTTP clients stay on one configured origin. Redirects, automatic retry and
+proxy discovery are disabled, and TLS verifies certificate chains and hostnames.
+Authentication is supplied explicitly. Upload headers are copied for each
+LAN request to prevent mutation races between uploads. File bodies stream in
+bounded chunks and responses have configured size limits.
 
-Wire codecs return bytes or typed values and open no connections. HTTP request
-bodies, LAN material records and connection events have separate entry points.
-Concrete adapters will add known endpoint selection, authentication and response
-envelopes after those contracts are documented.
+Download file ownership spans blocking filesystem tasks so cancellation does
+not abandon a newly created staging file. The final atomic non-overwriting
+commit is awaited to retain its actual result if cancellation races it. OS
+filesystem operations cannot be forcibly interrupted; this local commit is
+outside the network/transfer cancellation deadline. Download commit is not a
+printer acknowledgement.
 
-The initial publication trait is synchronous and belongs on a worker. Hosts
-must enforce bounded waits and observe the cancellation token inside blocking
-work. The batch dispatcher cannot interrupt an uncooperative transport.
+MQTT publication is QoS 0, non-retained and admitted only for the current
+connection epoch. A reconnect starts a fresh protocol queue and restores the
+bounded desired subscription set. Queued publications are not replayed. Event
+overflow terminates the worker explicitly instead of silently dropping state.
 
-Per-topic failure reports preserve zero-based indices and distinguish a failed
-attempt from an unattempted suffix. The default stops after a failure; continuing
-other topics is an explicit policy. Neither policy retries a topic.
+The batch dispatcher preserves zero-based topic positions, failed attempts and
+unattempted suffixes. It attempts each topic at most once. Neither its stop-on-
+failure nor explicit continue policy retries a topic.
 
-The MQTT publication-topic validation follows the mandatory empty-string,
-UTF-8 byte length, NUL and wildcard rules in the
+Publication topic validation follows the mandatory empty-string, UTF-8 byte
+length, NUL and wildcard requirements in the
 [OASIS MQTT 3.1.1 specification](https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html).
-It does not assert that every broker accepts all remaining Unicode characters.
+Additional host/device constraints remain separate.
 
-## Compatibility claims
+## Compatibility boundaries
 
-The new SDK's fixtures are synthetic examples of recovered field contracts.
-Their success does not add coverage to the original desktop binary or firmware.
-The supported subset is enumerated in PROTOCOL_EVIDENCE.md.
+Synthetic fixtures establish SDK behavior for the enumerated recovered
+contracts. They add no coverage to the original binary/firmware analysis.
+Source provenance is in PROTOCOL_EVIDENCE.md and its machine-readable index.
 
-The project remains a source crate. Native bindings, platform distributions and
-application plugin-host parity are separate deliverables. An Android rlib build
-does not establish a JNI link or an Android application run.
+A desktop wheel is a native platform artifact, not a universal pure-Python
+extension. An Android NDK link and AAR package establish packaging for that ABI;
+they do not establish execution on an emulator/device or complete app plugin
+hosting. UI/host translation and the original desktop rebase remain independent
+workstreams.

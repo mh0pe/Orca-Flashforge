@@ -1,0 +1,77 @@
+$ cargo +1.100.1 test --locked -p flashforge-sdk-bridge --features network
+
+   Compiling syn v3.0.10
+   Compiling synstructure v0.14.0
+   Compiling zerofrom-derive v0.1.8
+   Compiling zerofrom v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling yoke v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling zerovec v0.11.9
+   Compiling displaydoc v0.2.7
+   Compiling tokio-macros v2.7.2
+   Compiling tokio v1.54.1
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.1.1
+   Compiling zerotrie v0.2.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.1.1
+   Compiling icu_provider v2.1.1
+   Compiling futures-macro v0.3.34
+   Compiling futures-util v0.3.34
+   Compiling icu_properties v2.1.2
+   Compiling icu_normalizer v2.1.1
+   Compiling idna_adapter v1.2.1
+   Compiling hyper v1.13.1
+   Compiling idna v1.1.0
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-util v0.1.21
+   Compiling tower v0.5.3
+   Compiling url v2.5.9
+   Compiling tokio-util v0.7.20
+   Compiling serde_derive v1.0.230
+   Compiling thiserror-impl v2.0.21
+   Compiling tower-http v0.6.11
+   Compiling thiserror v2.0.21
+   Compiling serde v1.0.230
+   Compiling hyper-rustls v0.27.10
+   Compiling tokio-stream v0.1.19
+   Compiling rumqttc v0.25.1
+   Compiling reqwest v0.13.5
+   Compiling flashforge-sdk v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk)
+   Compiling flashforge-sdk-bridge v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk/bindings/bridge)
+    Finished `test` profile [unoptimized] target(s) in 33.55s
+     Running unittests src/lib.rs (/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/build/flashforge-sdk-bridge/94bc6390129addec/out/flashforge_sdk_bridge-94bc6390129addec)
+
+running 9 tests
+test tests::codecs_run_real_sdk_paths_without_implicit_execution ... ok
+test tests::connection_commands_and_extended_telemetry_use_shared_codecs ... ok
+test tests::extension_contract_is_shared_without_native_adapter_logic ... ok
+test tests::control_and_discovery_codecs_preserve_explicit_contracts ... ok
+test tests::cancellation_unknown_and_old_sessions_are_preserved ... ok
+test tests::shutdown_panic_becomes_a_retained_error ... ok
+test tests::state_isolated_and_transfer_is_not_execution ... ok
+test tests::version_and_errors_are_structured_and_bounded ... ok
+test tests::concurrent_close_waits_and_retains_the_first_failure ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/network_contracts.rs (/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/build/flashforge-sdk-bridge/1c31375c27d3a778/out/network_contracts-1c31375c27d3a778)
+
+running 7 tests
+test explicit_operation_creation_and_pre_cancel_prevent_any_send ... ok
+test received_request_is_not_automatically_replayed_after_connection_loss ... ok
+test completed_operation_token_cannot_publish_a_second_http_request ... ok
+test operation_and_http_registries_enforce_limits_and_release_capacity ... ok
+test closing_http_client_cancels_its_request_and_blocks_later_admission ... ok
+test bridge_close_cancels_in_flight_http_and_rejects_new_operations_and_clients ... ok
+test concurrent_cancellation_preserves_unknown_delivery_and_running_token ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests flashforge_sdk_bridge
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

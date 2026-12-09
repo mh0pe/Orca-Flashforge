@@ -1,0 +1,23 @@
+[package]
+name = "flashforge-sdk-jni"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "JNI native Flashforge SDK bridge for Android and JVM hosts"
+license = "AGPL-3.0-only"
+publish = false
+
+[lib]
+name = "flashforge_sdk_jni"
+crate-type = ["cdylib"]
+
+[features]
+default = ["network"]
+network = ["flashforge-sdk-bridge/network"]
+
+[dependencies]
+flashforge-sdk-bridge = { path = "../bridge" }
+jni = "0.22.4"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"

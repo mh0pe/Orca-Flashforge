@@ -1,68 +1,135 @@
-# Validation of the initial Rust SDK
+# SDK validation
 
-Executed December 8, 2026, America/Los_Angeles. This is SDK validation; the
-existing original-source and firmware coverage denominators are unchanged.
+Executed December 8, 2026, America/Los_Angeles. This report covers the Rust SDK
+and its native interfaces. Original desktop-source/firmware coverage and the
+separate rebase acceptance ledger are unchanged.
 
-## Results
+## Final local Rust results
 
 | Check | Executed result |
 | --- | --- |
-| Rust 1.100.1, Linux x86-64, all-target tests | 53 passed: 32 unit tests and 21 protocol contract tests |
-| Rust 1.85.0 minimum version, same host, all-target tests | Same 53 tests passed |
-| Clippy, all targets, warnings denied | Passed |
-| rustfmt check | Passed |
-| Offline integration example, both toolchains | Passed; no network operations |
-| API documentation with warnings denied | Passed |
-| Android AArch64 library check | Passed |
-| Linux x86-64 release rlib | Built; archive contains x86-64 object code |
-| Android AArch64 release rlib | Built; archive contains AArch64 object code |
+| Rust 1.100.1, Linux x86-64, full SDK and bridge | **136 tests passed**, zero failed |
+| Rust 1.85.0 minimum version, same host/features | **136 tests passed**, zero failed |
+| All four native/core crates checked on Rust 1.85 | Passed |
+| Workspace Clippy, all targets/features, warnings denied | Passed |
+| Workspace rustfmt check | Passed |
+| API documentation, all crates/features, warnings denied | Passed |
+| Offline job example | Passed; no sockets opened |
 
-The final all-target runs also compile the example. Its assertions are executed
-by the separate example runs, and are not added to the 53-test count.
+The 136 tests consist of 119 SDK tests and 17 bridge tests:
 
-## What the tests cover
+| Contract area | Tests |
+| --- | ---: |
+| Model, lifecycle, publication and MQTT configuration unit tests | 37 |
+| Original protocol contracts | 21 |
+| Added connection/LAN commands | 11 |
+| Extended telemetry | 11 |
+| Discovery codecs and bounded UDP loopback behavior | 11 |
+| Actual HTTP/TLS/file loopback behavior | 17 |
+| Actual MQTT/TLS broker loopback behavior | 11 |
+| Shared native bridge unit contracts | 9 |
+| Native JSON network dispatch and resource ownership | 8 |
 
-The tests exercise exact expected wire objects, LAN/WAN color mapping, dialect
-and key spelling differences, independent units, missing versus reported zero,
-unknown states, malformed known fields, bounded JSON, request integer widths,
-material-map cardinality, and string escaping.
+The example has its own assertions but is not counted as another unit test.
+The bridge MQTT test exercises the actual JSON interface through authenticated
+CONNECT, subscription, acknowledgement, publication, incoming message events
+and clean close.
 
-Lifecycle tests cover callback identity before connection creation, stale
-session/job events, stop/quiescence/destruction ordering, reordered observations,
-terminal conflicts, transfer consistency and transactional rejection of invalid
-observations. Local cancellation and transport failure retain unknown remote
-outcomes.
+## Native execution and packaging evidence
 
-Batch tests exercise broadcast and paired inputs, invalid shapes, partial
-failure, stable failure positions, unattempted suffixes, cancellation before and
-during dispatch, and the distinction between accepted and unsent work.
+The Python and JNI adapters were compiled and executed locally. The Python
+smoke suite checks nine ABI/lifecycle/concurrency cases. A separate local HTTP
+fixture exercises GET, POST, normalized LAN detail, plaintext policy, token
+reuse and concurrent cancellation while the response remains withheld.
 
-## Retained evidence
+JNI smoke uses a real JVM with `-Xcheck:jni`, 45 base response records including
+32 concurrent dispatches, and a separate 16-record network scenario. This proves
+native calls reach the shared Rust transport and that cancellation can execute
+concurrently with a blocked network request. It is not an Android app run.
 
-- [Initial run summary](validation/initial-sdk-summary.json): toolchain versions,
-  commands, counts and the source/fixture snapshot.
-- [Final run summary](validation/final-sdk-summary.json): final tests, example,
-  lints and documentation results, with source hashes.
-- [Release build records](validation/release-artifacts.json): commands, archive
-  sizes and hashes, and ELF architecture checks.
-- Individual command logs and receipts are retained in `validation/`.
+The Linux release wheel is an actual CPython 3.12+ abi3 wheel, built with
+maturin 1.16.0, installed into an isolated environment and imported by the smoke
+suites. The package inspection checks ZIP integrity, the native extension,
+license metadata and byte-identical project license. Native artifact receipts
+record the source input hashes and resulting binary/wheel hashes.
 
-The release builds used the same library inputs as the passing test runs. Their
-hashes identify the locally observed artifacts; they are not a claim that builds
-in different environments will produce identical archive bytes.
+The Android AAR packager validates AArch64 ELF identity, 16 KiB LOAD alignment
+and rounded RELRO protection against unrelated writable data. Eight synthetic
+ELF regression tests cover the concrete page-boundary errors found during
+review. They are separate from the 136 Rust tests and do not establish an
+Android runtime result. An actual NDK link and AAR package are CI gates below.
+
+## Repository platform gates
+
+The scoped `Flashforge Rust SDK` workflow now has nine jobs:
+
+- Full Rust transport/contract runs on Linux, Windows and macOS with Rust
+  1.100.1, plus Linux with Rust 1.85.0.
+- Strict formatting, lints and documentation.
+- Native Python wheel installation/tests and actual JVM JNI tests on Linux,
+  Windows and macOS.
+- An Android AArch64 JNI shared-library link with the NDK, followed by real AAR
+  packaging and ELF layout validation.
+
+The workflow uploads the platform wheels, JVM native libraries and Android
+AAR as build artifacts. The authoritative CI result is the workflow run for the
+exact branch commit; a workflow definition is not itself a passing run. See
+[the SDK pull request](https://github.com/mh0pe/Orca-Flashforge/pull/2) and its
+matching Actions run for the current platform outcomes and artifact downloads.
+The initial 53-test foundation previously passed its own five-job matrix;
+that older run is not used as evidence for the new transports or bindings.
+
+## What the checks establish
+
+HTTP tests inspect actual request bytes and verify origin-scoped credentials,
+token rotation, redirect refusal, bounded declared/chunked responses, total
+request deadlines, in-flight cancellation, exact LAN multipart headers,
+application error handling, ordered/partial cloud-form uploads, non-overwriting
+download commit, failure/cancellation cleanup and verified TLS trust/hostname
+behavior. An upload teardown regression retains terminal progress despite late
+producer work.
+
+MQTT tests cover credentials, topic/filter rules, acknowledgements, bounded
+queues, explicit event overflow, broker rejection, cancel/stop/join, trusted and
+untrusted TLS, and reconnect restoring subscriptions without replaying jobs.
+
+Bridge tests cover bounded registries, one-use tokens, actual concurrent
+cancellation after server receipt, no request replay, admission after resource
+close, cross-transport dispatch, concurrent close result retention and shutdown
+panic conversion. Lifecycle reducers keep transfer, acceptance, admission and
+physical execution as independent observations.
+
+## Retained records
+
+[validation/continuation-summary.json](validation/continuation-summary.json)
+indexes the final local checks and source snapshot. Numbered logs 28 and 29
+contain the final complete Rust suites; 30 is Clippy; 34 is successful strict
+rustdoc; 35 checks every crate at the MSRV; 36 runs the offline example; 37 is
+the final formatting check. Named Python/JNI/wheel receipts record actual native
+commands, source hashes, artifact hashes and smoke results.
+
+Failed or interrupted attempts remain in the evidence. Earlier parallel builds
+were killed by executor memory pressure. One release-wheel build was interrupted
+when the executor reset its temporary filesystem. One rustdoc attempt caught an
+unquoted generic type in a doc comment; the corrected strict run passed. None of
+those attempts is counted as a successful check.
+
+The earlier initial-sdk and release-rlib receipts are retained as historical
+records. They describe the initial 53-test core and are superseded for the new
+feature scope by this report and the continuation records.
 
 ## Limits
 
-The fixtures are synthetic examples grounded in recovered contracts. No live
-service, account, printer, or firmware was contacted or executed. The tests do
-not establish complete vendor API coverage, and no coverage percentage is
-claimed for the new SDK.
+Only synthetic fixtures and local HTTP/MQTT/UDP peers were used. No production
+account/backend, physical printer, physical print, live camera media stream or
+firmware runtime was contacted or executed. No complete vendor API or device/
+firmware compatibility percentage is claimed.
 
-Android validation covers Rust compilation and object-code generation. It does
-not cover NDK/shared-library linking, JNI, packaging, an emulator, or an Android
-application run. The initial local environment provides no macOS or Windows
-runtime result. The repository workflow adds those platform test jobs; their
-status must be read from the matching GitHub Actions run.
+Native wheel/JVM execution, Android linking and Android device execution are
+different qualification levels. The AAR does not establish app installation,
+UI integration, camera decoding, printer-agent hosting or a device/emulator run.
+The desktop application rebase, Orca capability adapter and Android application
+host migration retain their separate implementation and acceptance gates.
 
-Python bindings, Orca printer-agent integration, actual HTTP/MQTT clients and
-physical printer qualification remain separate implementation milestones.
+The last two discovery probe bytes still have no verified protocol meaning or
+hardware acceptance result. They remain explicit caller configuration.

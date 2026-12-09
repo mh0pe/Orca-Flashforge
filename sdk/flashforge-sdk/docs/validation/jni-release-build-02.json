@@ -1,0 +1,17 @@
+{
+  "name": "jni-release-build",
+  "attempt": 2,
+  "command": [
+    "/home/agent/flashforge-rust-tooling-89b6c749236c/cargo/bin/cargo",
+    "build",
+    "--release",
+    "--locked",
+    "-p",
+    "flashforge-sdk-jni"
+  ],
+  "started_at_utc": "2026-12-09T06:44:13.050657+00:00",
+  "result": "passed",
+  "log": "docs/validation/jni-release-build-02.log",
+  "exit_code": 0,
+  "elapsed_seconds": 1.265
+}

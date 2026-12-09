@@ -1,0 +1,12 @@
+{
+  "source": "https://api.azul.com/metadata/v1/zulu/packages/d96f18fa-c2c1-4e39-adfd-52e3d7a6195e",
+  "version": [
+    21,
+    0,
+    13,
+    1
+  ],
+  "package_sha256": "510696f7da795e08b48432268173b060a49a6a3b05430690e776b5f3ddecac5e",
+  "javac": "/tmp/flashforge-native-jdk-89b6c749236c/zulu21.54.201-ca-jdk21.0.13.1-linux_x64/bin/javac",
+  "java": "/tmp/flashforge-native-jdk-89b6c749236c/zulu21.54.201-ca-jdk21.0.13.1-linux_x64/bin/java"
+}

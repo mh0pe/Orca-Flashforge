@@ -1,0 +1,16 @@
+$ python bindings/python/tests/native_smoke.py --module /home/agent/flashforge-rust-tooling-89b6c749236c/binding-target/debug/libflashforge_sdk_native.so
+
+test_actual_codec_and_unicode (__main__.NativeSmoke.test_actual_codec_and_unicode) ... ok
+test_cancellation_retains_unknown_remote_outcome (__main__.NativeSmoke.test_cancellation_retains_unknown_remote_outcome) ... ok
+test_clients_have_independent_state (__main__.NativeSmoke.test_clients_have_independent_state) ... ok
+test_close_is_idempotent (__main__.NativeSmoke.test_close_is_idempotent) ... ok
+test_concurrent_native_calls (__main__.NativeSmoke.test_concurrent_native_calls) ... ok
+test_default_backend_capabilities (__main__.NativeSmoke.test_default_backend_capabilities) ... ok
+test_invalid_requests_do_not_cross_native_boundary_as_panics (__main__.NativeSmoke.test_invalid_requests_do_not_cross_native_boundary_as_panics) ... ok
+test_native_module_and_version (__main__.NativeSmoke.test_native_module_and_version) ... ok
+test_transfer_completion_is_not_printing (__main__.NativeSmoke.test_transfer_completion_is_not_printing) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.025s
+
+OK

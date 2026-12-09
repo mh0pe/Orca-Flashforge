@@ -1,0 +1,149 @@
+$ cargo +1.100.1 build --locked -p flashforge-sdk-jni --no-default-features
+
+   Compiling semver v1.0.28
+   Compiling rustc_version v0.4.1
+   Compiling jni-macros v0.22.4
+   Compiling jni v0.22.4
+   Compiling jni-sys-macros v0.4.1
+   Compiling combine v4.6.10
+   Compiling jni-sys v0.4.1
+   Compiling flashforge-sdk v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk)
+   Compiling flashforge-sdk-bridge v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk/bindings/bridge)
+   Compiling flashforge-sdk-jni v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk/bindings/android)
+error[E0277]: can't compare `bool` with `{integer}`
+   --> bindings/android/src/lib.rs:33:33
+    |
+ 33 |         let bridge = if offline != 0 { Bridge::offline() } else { Bridge::new()? };
+    |                                 ^^ no implementation for `bool == {integer}`
+    |
+    = help: the trait `PartialEq<{integer}>` is not implemented for `bool`
+help: `bool` implements trait `PartialEq<Rhs>`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/cmp.rs:2174:12
+    |
+    = note: `PartialEq`
+   ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/cmp.rs:2186:5
+    |
+    = note: in this macro invocation
+    |
+   ::: /home/agent/flashforge-rust-tooling-89b6c749236c/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.157/src/value/partial_eq.rs:76:13
+    |
+ 76 |               impl PartialEq<Value> for $ty {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `PartialEq<serde_json::value::Value>`
+...
+ 97 | / partialeq_numeric! {
+ 98 | |     eq_i64[i8 i16 i32 i64 isize]
+ 99 | |     eq_u64[u8 u16 u32 u64 usize]
+100 | |     eq_f32[f32]
+101 | |     eq_f64[f64]
+102 | |     eq_bool[bool]
+103 | | }
+    | |_- in this macro invocation
+    = note: this error originates in the macro `impl_partial_eq_for_primitive` which comes from the expansion of the macro `partialeq_numeric` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> bindings/android/src/lib.rs:33:36
+   |
+33 |         let bridge = if offline != 0 { Bridge::offline() } else { Bridge::new()? };
+   |                                    ^ expected `bool`, found integer
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<i64>::fetch_update`: renamed to `try_update` for consistency
+  --> bindings/android/src/lib.rs:34:34
+   |
+34 |         let handle = NEXT_HANDLE.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+   |                                  ^^^^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+   |
+34 -         let handle = NEXT_HANDLE.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+34 +         let handle = NEXT_HANDLE.try_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+   |
+
+error[E0277]: the size for values of type `dyn std::error::Error + Send + Sync` cannot be known at compilation time
+    --> bindings/android/src/lib.rs:40:18
+     |
+  40 |     }).resolve::<ThrowRuntimeExAndDefault>()
+     |        -------   ^^^^^^^^^^^^^^^^^^^^^^^^ doesn't have a size known at compile-time
+     |        |
+     |        required by a bound introduced by this call
+     |
+     = help: the trait `Sized` is not implemented for `dyn std::error::Error + Send + Sync`
+help: the trait `ErrorPolicy<T, E>` is conditionally implemented for `ThrowRuntimeExAndDefault`
+    --> /home/agent/flashforge-rust-tooling-89b6c749236c/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jni-0.22.4/src/errors/policy.rs:188:1
+     |
+ 188 | impl<T: Default, E: std::error::Error> ErrorPolicy<T, E> for ThrowRuntimeExAndDefault {
+     | ^^^^^^^^^^^^^^^^^^^^-----------------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |                     |
+     |                     unsatisfied requirement introduced here: `Box<dyn std::error::Error + Send + Sync>: std::error::Error`
+     = note: required for `Box<dyn std::error::Error + Send + Sync>` to implement `std::error::Error`
+     = note: required for `ThrowRuntimeExAndDefault` to implement `ErrorPolicy<i64, Box<dyn std::error::Error + Send + Sync>>`
+note: required by a bound in `EnvOutcome::<'local, T, E>::resolve`
+    --> /home/agent/flashforge-rust-tooling-89b6c749236c/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jni-0.22.4/src/env.rs:4680:12
+     |
+4668 | impl<'local, T, E> EnvOutcome<'local, T, E> {
+...
+4678 |     pub fn resolve<'native_method, P>(self) -> T
+4679 |     where
+4680 |         P: ErrorPolicy<T, E, Captures<'local, 'native_method> = ()>,
+     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `EnvOutcome::<'local, T, E>::resolve`
+
+error[E0277]: the size for values of type `dyn std::error::Error + Send + Sync` cannot be known at compilation time
+    --> bindings/android/src/lib.rs:55:18
+     |
+  55 |     }).resolve::<ThrowRuntimeExAndDefault>()
+     |        -------   ^^^^^^^^^^^^^^^^^^^^^^^^ doesn't have a size known at compile-time
+     |        |
+     |        required by a bound introduced by this call
+     |
+     = help: the trait `Sized` is not implemented for `dyn std::error::Error + Send + Sync`
+help: the trait `ErrorPolicy<T, E>` is conditionally implemented for `ThrowRuntimeExAndDefault`
+    --> /home/agent/flashforge-rust-tooling-89b6c749236c/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jni-0.22.4/src/errors/policy.rs:188:1
+     |
+ 188 | impl<T: Default, E: std::error::Error> ErrorPolicy<T, E> for ThrowRuntimeExAndDefault {
+     | ^^^^^^^^^^^^^^^^^^^^-----------------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |                     |
+     |                     unsatisfied requirement introduced here: `Box<dyn std::error::Error + Send + Sync>: std::error::Error`
+     = note: required for `Box<dyn std::error::Error + Send + Sync>` to implement `std::error::Error`
+     = note: required for `ThrowRuntimeExAndDefault` to implement `ErrorPolicy<JString<'_>, Box<dyn std::error::Error + Send + Sync>>`
+note: required by a bound in `EnvOutcome::<'local, T, E>::resolve`
+    --> /home/agent/flashforge-rust-tooling-89b6c749236c/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jni-0.22.4/src/env.rs:4680:12
+     |
+4668 | impl<'local, T, E> EnvOutcome<'local, T, E> {
+...
+4678 |     pub fn resolve<'native_method, P>(self) -> T
+4679 |     where
+4680 |         P: ErrorPolicy<T, E, Captures<'local, 'native_method> = ()>,
+     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `EnvOutcome::<'local, T, E>::resolve`
+
+error[E0277]: the size for values of type `dyn std::error::Error + Send + Sync` cannot be known at compilation time
+    --> bindings/android/src/lib.rs:70:18
+     |
+  70 |     }).resolve::<ThrowRuntimeExAndDefault>()
+     |        -------   ^^^^^^^^^^^^^^^^^^^^^^^^ doesn't have a size known at compile-time
+     |        |
+     |        required by a bound introduced by this call
+     |
+     = help: the trait `Sized` is not implemented for `dyn std::error::Error + Send + Sync`
+help: the trait `ErrorPolicy<T, E>` is conditionally implemented for `ThrowRuntimeExAndDefault`
+    --> /home/agent/flashforge-rust-tooling-89b6c749236c/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jni-0.22.4/src/errors/policy.rs:188:1
+     |
+ 188 | impl<T: Default, E: std::error::Error> ErrorPolicy<T, E> for ThrowRuntimeExAndDefault {
+     | ^^^^^^^^^^^^^^^^^^^^-----------------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |                     |
+     |                     unsatisfied requirement introduced here: `Box<dyn std::error::Error + Send + Sync>: std::error::Error`
+     = note: required for `Box<dyn std::error::Error + Send + Sync>` to implement `std::error::Error`
+     = note: required for `ThrowRuntimeExAndDefault` to implement `ErrorPolicy<(), Box<dyn std::error::Error + Send + Sync>>`
+note: required by a bound in `EnvOutcome::<'local, T, E>::resolve`
+    --> /home/agent/flashforge-rust-tooling-89b6c749236c/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jni-0.22.4/src/env.rs:4680:12
+     |
+4668 | impl<'local, T, E> EnvOutcome<'local, T, E> {
+...
+4678 |     pub fn resolve<'native_method, P>(self) -> T
+4679 |     where
+4680 |         P: ErrorPolicy<T, E, Captures<'local, 'native_method> = ()>,
+     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `EnvOutcome::<'local, T, E>::resolve`
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+warning: `flashforge-sdk-jni` (lib) generated 1 warning
+error: could not compile `flashforge-sdk-jni` (lib) due to 5 previous errors; 1 warning emitted
