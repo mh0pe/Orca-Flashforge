@@ -1,0 +1,34 @@
+In file included from /content/orca-rebase-20261208/source/src/libslic3r/calib.hpp:5,
+                 from /content/orca-rebase-20261208/source/src/libslic3r/AppConfig.hpp:12,
+                 from /content/orca-rebase-20261208/source/src/libslic3r/PresetBundle.hpp:5,
+                 from /content/orca-choice-overload-20261208/original.cpp:20:
+/content/orca-rebase-20261208/source/src/libslic3r/GCode.hpp:558: warning: "ORCA_CHECK_GCODE_PLACEHOLDERS" redefined
+  558 | #define ORCA_CHECK_GCODE_PLACEHOLDERS 1
+      | 
+In file included from /content/orca-rebase-20261208/source/src/libslic3r/libslic3r.h:4,
+                 from /content/orca-rebase-20261208/source/src/libslic3r/Config.hpp:14,
+                 from /content/orca-rebase-20261208/source/src/slic3r/pchheader.hpp:185,
+                 from /content/orca-rebase-20261208/full-app-configure/src/slic3r/CMakeFiles/libslic3r_gui.dir/cmake_pch.hxx:5,
+                 from <command-line>:
+/content/orca-rebase-20261208/full-app-configure/src/libslic3r/libslic3r_version.h:17: note: this is the location of the previous definition
+   17 | #define ORCA_CHECK_GCODE_PLACEHOLDERS 0
+      | 
+In file included from /content/orca-rebase-20261208/source/src/slic3r/GUI/Monitor.hpp:52,
+                 from /content/orca-rebase-20261208/source/src/slic3r/GUI/MainFrame.hpp:21,
+                 from /content/orca-choice-overload-20261208/original.cpp:24:
+/content/orca-rebase-20261208/source/src/slic3r/GUI/SelectMachine.hpp:310: warning: extra tokens at end of #else directive [-Wendif-labels]
+  310 | #else if __APPLE__
+      | 
+/content/orca-choice-overload-20261208/original.cpp: In member function ‘void Slic3r::GUI::PhysicalPrinterDialog::build_printhost_settings(Slic3r::GUI::ConfigOptionsGroup*)’:
+/content/orca-choice-overload-20261208/original.cpp:377: error: call of overloaded ‘set_values(<brace-enclosed initializer list>)’ is ambiguous
+  377 |         choice->set_values({ m_config->opt_string("printhost_port") });
+      | 
+In file included from /content/orca-rebase-20261208/source/src/slic3r/GUI/ConfigManipulation.hpp:12,
+                 from /content/orca-rebase-20261208/source/src/slic3r/GUI/Tab.hpp:35,
+                 from /content/orca-choice-overload-20261208/original.cpp:26:
+/content/orca-rebase-20261208/source/src/slic3r/GUI/Field.hpp:451: note: candidate: ‘void Slic3r::GUI::Choice::set_values(const std::vector<std::__cxx11::basic_string<char> >&)’
+  451 |         void                    set_values(const std::vector<std::string> &values);
+      | 
+/content/orca-rebase-20261208/source/src/slic3r/GUI/Field.hpp:452: note: candidate: ‘void Slic3r::GUI::Choice::set_values(const wxArrayString&)’
+  452 |         void                    set_values(const wxArrayString &values);
+      | 

@@ -4,6 +4,7 @@
 #include <wx/clipbrd.h>
 #include <wx/dataobj.h>
 #include <wx/dcbuffer.h>
+#include <wx/event.h>
 #include <wx/sizer.h>
 #include <wx/textwrapper.h>
 #include <vector>
@@ -105,8 +106,25 @@ void FFTextCtrl::ApplyValue(const wxString& value, bool notify)
 void FFTextCtrl::SetValue(const wxString& value) { ApplyValue(value, true); }
 void FFTextCtrl::ChangeValue(const wxString& value) { ApplyValue(value, false); }
 void FFTextCtrl::Clear() { SetValue(wxEmptyString); }
-void FFTextCtrl::WriteText(const wxString& text) { m_editor->WriteText(text); }
-void FFTextCtrl::AppendText(const wxString& text) { m_editor->AppendText(text); }
+void FFTextCtrl::WriteText(const wxString& text)
+{
+    {
+        // wxMSW can notify after deleting the selection but before inserting
+        // its replacement. Reconcile once the whole native operation returns.
+        wxEventBlocker blocker(m_editor, wxEVT_TEXT);
+        m_editor->WriteText(text);
+    }
+    FinishNativeEdit();
+}
+
+void FFTextCtrl::AppendText(const wxString& text)
+{
+    {
+        wxEventBlocker blocker(m_editor, wxEVT_TEXT);
+        m_editor->AppendText(text);
+    }
+    FinishNativeEdit();
+}
 void FFTextCtrl::SetSelection(long from, long to) { m_editor->SetSelection(from, to); }
 void FFTextCtrl::GetSelection(long* from, long* to) const { m_editor->GetSelection(from, to); }
 wxString FFTextCtrl::GetStringSelection() const { return m_editor->GetStringSelection(); }
@@ -157,6 +175,11 @@ void FFTextCtrl::OnText(wxCommandEvent& event)
         event.Skip();
         return;
     }
+    FinishNativeEdit();
+}
+
+void FFTextCtrl::FinishNativeEdit()
+{
     const wxString text = m_editor->GetValue();
     if (text.Length() > static_cast<size_t>(m_max_length)) {
         m_editor->ChangeValue(m_old_text.Left(m_max_length));
@@ -195,7 +218,7 @@ void FFTextCtrl::OnPaste(wxClipboardTextEvent& event)
     const size_t limit = static_cast<size_t>(m_max_length);
     if (retained >= limit) return;
     const wxString insert = data.GetText().Left(limit - retained);
-    if (!insert.empty()) m_editor->WriteText(insert);
+    if (!insert.empty()) WriteText(insert);
 }
 
 void FFTextCtrl::SetTextHint(const wxString& hint)

@@ -1,0 +1,513 @@
+{
+  "run_id": 48189270926,
+  "published_head": "dd37056e22c07c765f5eb0b1c90d796ebde43a0d",
+  "merge_checkout": "016281b6191d9be89ef5d904c8927386f6db0e5a",
+  "platforms": {
+    "ubuntu": {
+      "source_commit": "016281b6191d9be89ef5d904c8927386f6db0e5a",
+      "localization": {
+        "status": "passed",
+        "cases": 45,
+        "statements": [
+          618,
+          618
+        ],
+        "branch_arcs": [
+          278,
+          278
+        ],
+        "xml_backend": {
+          "lxml_enabled": false,
+          "xmlfile_module": "et_xmlfile.xmlfile",
+          "defusedxml_enabled": false,
+          "OPENPYXL_LXML": "False"
+        },
+        "controls": [
+          {
+            "name": "restore-blank-source-defect",
+            "rejected": true,
+            "returncode": 1,
+            "xml_backend": "et_xmlfile.xmlfile",
+            "required_xml_backend": null
+          },
+          {
+            "name": "restore-nonprogress-loop",
+            "rejected": true,
+            "returncode": 1,
+            "xml_backend": "et_xmlfile.xmlfile",
+            "required_xml_backend": null
+          },
+          {
+            "name": "restore-po-export-cr-loss",
+            "rejected": true,
+            "returncode": 1,
+            "xml_backend": "et_xmlfile.xmlfile",
+            "required_xml_backend": "et_xmlfile.xmlfile"
+          },
+          {
+            "name": "restore-unfinished-export-cr-loss",
+            "rejected": true,
+            "returncode": 1,
+            "xml_backend": "et_xmlfile.xmlfile",
+            "required_xml_backend": "et_xmlfile.xmlfile"
+          }
+        ],
+        "report_sha256": "cb067c8ffd6a794d1b3d3f6d0040a570e51063e7deafe85eb9d4ebe381ea5e1f",
+        "source_sha256": {
+          "convertPoToXlsx.py": "1aca5f48e1fe86406f6b166da0e0ffd006a012b0d900e0e512647fa18692e3c9",
+          "PoRW.py": "8773325666020dd79939df4d4799367a0c5894114eaa411fd49970bc2bb45e96",
+          "AutoMergeDestPo.py": "93c1857f149f9c0c8c94f06fcd06a4fa35cbede39e8340331e3024136a19bf95",
+          "diffByMsgId.py": "624c1b406534eba2fdc5cdd3c26c22ec0de654051f5e0b07427a96c494a3e6e9",
+          "convertXlsxToPo.py": "b9cfa085f4c1884f592266747a90eb0805ca53fc213d3f0e8b358c927f014c6f",
+          "AutoMergeXlsx.py": "498c54a9f5fe256a243b0f5e13a7ba3dc0ebac72a0a0bb027494d894150e0aa0",
+          "convertXlsxToMultiPo.py": "5f8e2fabc00480431138d07de0764e2793493f594bb1daa61ac3047eaf7b5373",
+          "XlsxWriter.py": "cd065ea989cc06d6b4ec87dd0145b1747449634078ffad0a05eb6bd9ea6e35d2",
+          "removeFuzzyMsgStr.py": "06a094eac85ed629fe5a5fa98823dfa416c8faeaea5a68b02320e6422ab09001",
+          "extractMsgId.py": "557dfdfd2c760001f3a07e48e92238e3d1a7b743ae867d9fec26da2c4216bec0",
+          "AutoGetUnfinishedXlsx.py": "e7a2109f532b28f46b4b5bfb78aa6ef4254be6e7ebe89b91482d491b3b39e19f",
+          "AutoConvertToXlsx.py": "343ba57342475598e2805d918340a03530cea557f1231a515bc9b72ed60b9e40",
+          "getUnfinishedMsg.py": "15653564786c2c31bb6fe86987a4c53cbc33da6dde11e1441bdeb151f681d992"
+        },
+        "test_sha256": {
+          "tests/flashforge/repairs/source_obligations/run_localization.py": "b1f5c32e0412f41fd84edbd20fafa60413110a9adc08e2fd4247f57bcff148cf",
+          "tests/flashforge/repairs/source_obligations/test_localization_repairs.py": "4f4988a2171781ed59d298db20ac56eaf355ccbb9eba69cc2c223f3194e4cfec",
+          "tests/flashforge/localization/test_localization.py": "9b3f9dab376d65faf5dddd3cc7872d56707c1b86fbf08102642e687e00d63a45"
+        }
+      },
+      "localization-lxml": {
+        "status": "passed",
+        "cases": 45,
+        "statements": [
+          618,
+          618
+        ],
+        "branch_arcs": [
+          278,
+          278
+        ],
+        "xml_backend": {
+          "lxml_enabled": true,
+          "xmlfile_module": "lxml.etree",
+          "defusedxml_enabled": false,
+          "OPENPYXL_LXML": "True"
+        },
+        "controls": [
+          {
+            "name": "restore-blank-source-defect",
+            "rejected": true,
+            "returncode": 1,
+            "xml_backend": "lxml.etree",
+            "required_xml_backend": null
+          },
+          {
+            "name": "restore-nonprogress-loop",
+            "rejected": true,
+            "returncode": 1,
+            "xml_backend": "lxml.etree",
+            "required_xml_backend": null
+          },
+          {
+            "name": "restore-po-export-cr-loss",
+            "rejected": true,
+            "returncode": 1,
+            "xml_backend": "et_xmlfile.xmlfile",
+            "required_xml_backend": "et_xmlfile.xmlfile"
+          },
+          {
+            "name": "restore-unfinished-export-cr-loss",
+            "rejected": true,
+            "returncode": 1,
+            "xml_backend": "et_xmlfile.xmlfile",
+            "required_xml_backend": "et_xmlfile.xmlfile"
+          }
+        ],
+        "report_sha256": "b7ebaad4dc3ef1ec3f402f641767b3c99274245df3e47fa86ea13810882de9a8",
+        "source_sha256": {
+          "convertPoToXlsx.py": "1aca5f48e1fe86406f6b166da0e0ffd006a012b0d900e0e512647fa18692e3c9",
+          "PoRW.py": "8773325666020dd79939df4d4799367a0c5894114eaa411fd49970bc2bb45e96",
+          "AutoMergeDestPo.py": "93c1857f149f9c0c8c94f06fcd06a4fa35cbede39e8340331e3024136a19bf95",
+          "diffByMsgId.py": "624c1b406534eba2fdc5cdd3c26c22ec0de654051f5e0b07427a96c494a3e6e9",
+          "convertXlsxToPo.py": "b9cfa085f4c1884f592266747a90eb0805ca53fc213d3f0e8b358c927f014c6f",
+          "AutoMergeXlsx.py": "498c54a9f5fe256a243b0f5e13a7ba3dc0ebac72a0a0bb027494d894150e0aa0",
+          "convertXlsxToMultiPo.py": "5f8e2fabc00480431138d07de0764e2793493f594bb1daa61ac3047eaf7b5373",
+          "XlsxWriter.py": "cd065ea989cc06d6b4ec87dd0145b1747449634078ffad0a05eb6bd9ea6e35d2",
+          "removeFuzzyMsgStr.py": "06a094eac85ed629fe5a5fa98823dfa416c8faeaea5a68b02320e6422ab09001",
+          "extractMsgId.py": "557dfdfd2c760001f3a07e48e92238e3d1a7b743ae867d9fec26da2c4216bec0",
+          "AutoGetUnfinishedXlsx.py": "e7a2109f532b28f46b4b5bfb78aa6ef4254be6e7ebe89b91482d491b3b39e19f",
+          "AutoConvertToXlsx.py": "343ba57342475598e2805d918340a03530cea557f1231a515bc9b72ed60b9e40",
+          "getUnfinishedMsg.py": "15653564786c2c31bb6fe86987a4c53cbc33da6dde11e1441bdeb151f681d992"
+        },
+        "test_sha256": {
+          "tests/flashforge/repairs/source_obligations/run_localization.py": "b1f5c32e0412f41fd84edbd20fafa60413110a9adc08e2fd4247f57bcff148cf",
+          "tests/flashforge/repairs/source_obligations/test_localization_repairs.py": "4f4988a2171781ed59d298db20ac56eaf355ccbb9eba69cc2c223f3194e4cfec",
+          "tests/flashforge/localization/test_localization.py": "9b3f9dab376d65faf5dddd3cc7872d56707c1b86fbf08102642e687e00d63a45"
+        }
+      },
+      "guide": {
+        "status": "pass",
+        "cases": 33,
+        "assertions": 237,
+        "report_sha256": "0f7df8b398677af147cb1a4ffa7c4a494f5634e43c42ca799e4335ae26e5f242"
+      },
+      "profile": {
+        "status": "pass",
+        "cases": 166,
+        "assertions": 4027,
+        "report_sha256": "bfd55b2af44d92d874f71cec4e3100f43b08f957dbdc9da2d3a775af227f470b"
+      },
+      "obj": {
+        "status": "passed",
+        "counts_from_native_log": [
+          "PASS obj-contracts group=bounds cases=1566 assertions=4592",
+          "PASS obj-contracts group=relative-uv cases=100 assertions=1102",
+          "PASS obj-contracts group=material-colors cases=1 assertions=224"
+        ],
+        "log_sha256": "df525a60ce05a1efad76cafdc660a958a032c23780be9b9281a3f256143c08ce"
+      },
+      "glb": {
+        "status": "passed",
+        "counts_from_native_log": [
+          "PASS glb-repairs: 62 cases, 327 assertions"
+        ],
+        "log_sha256": "5a9e2af07f14a30651fb8f8aeef07a6b229cad57f6bc8743655b19b5b2d8c753"
+      }
+    },
+    "windows": {
+      "source_commit": "016281b6191d9be89ef5d904c8927386f6db0e5a",
+      "localization": {
+        "status": "passed",
+        "cases": 45,
+        "statements": [
+          618,
+          618
+        ],
+        "branch_arcs": [
+          278,
+          278
+        ],
+        "xml_backend": {
+          "lxml_enabled": false,
+          "xmlfile_module": "et_xmlfile.xmlfile",
+          "defusedxml_enabled": false,
+          "OPENPYXL_LXML": "False"
+        },
+        "controls": [
+          {
+            "name": "restore-blank-source-defect",
+            "rejected": true,
+            "returncode": 1,
+            "xml_backend": "et_xmlfile.xmlfile",
+            "required_xml_backend": null
+          },
+          {
+            "name": "restore-nonprogress-loop",
+            "rejected": true,
+            "returncode": 1,
+            "xml_backend": "et_xmlfile.xmlfile",
+            "required_xml_backend": null
+          },
+          {
+            "name": "restore-po-export-cr-loss",
+            "rejected": true,
+            "returncode": 1,
+            "xml_backend": "et_xmlfile.xmlfile",
+            "required_xml_backend": "et_xmlfile.xmlfile"
+          },
+          {
+            "name": "restore-unfinished-export-cr-loss",
+            "rejected": true,
+            "returncode": 1,
+            "xml_backend": "et_xmlfile.xmlfile",
+            "required_xml_backend": "et_xmlfile.xmlfile"
+          }
+        ],
+        "report_sha256": "c8e6bfba33e8c179c0dfb777a472772c87d3434e28519c4b265f2fd4304833e8",
+        "source_sha256": {
+          "AutoConvertToXlsx.py": "343ba57342475598e2805d918340a03530cea557f1231a515bc9b72ed60b9e40",
+          "AutoGetUnfinishedXlsx.py": "e7a2109f532b28f46b4b5bfb78aa6ef4254be6e7ebe89b91482d491b3b39e19f",
+          "AutoMergeDestPo.py": "93c1857f149f9c0c8c94f06fcd06a4fa35cbede39e8340331e3024136a19bf95",
+          "AutoMergeXlsx.py": "498c54a9f5fe256a243b0f5e13a7ba3dc0ebac72a0a0bb027494d894150e0aa0",
+          "convertPoToXlsx.py": "1aca5f48e1fe86406f6b166da0e0ffd006a012b0d900e0e512647fa18692e3c9",
+          "convertXlsxToMultiPo.py": "5f8e2fabc00480431138d07de0764e2793493f594bb1daa61ac3047eaf7b5373",
+          "convertXlsxToPo.py": "b9cfa085f4c1884f592266747a90eb0805ca53fc213d3f0e8b358c927f014c6f",
+          "diffByMsgId.py": "624c1b406534eba2fdc5cdd3c26c22ec0de654051f5e0b07427a96c494a3e6e9",
+          "extractMsgId.py": "557dfdfd2c760001f3a07e48e92238e3d1a7b743ae867d9fec26da2c4216bec0",
+          "getUnfinishedMsg.py": "15653564786c2c31bb6fe86987a4c53cbc33da6dde11e1441bdeb151f681d992",
+          "PoRW.py": "8773325666020dd79939df4d4799367a0c5894114eaa411fd49970bc2bb45e96",
+          "removeFuzzyMsgStr.py": "06a094eac85ed629fe5a5fa98823dfa416c8faeaea5a68b02320e6422ab09001",
+          "XlsxWriter.py": "cd065ea989cc06d6b4ec87dd0145b1747449634078ffad0a05eb6bd9ea6e35d2"
+        },
+        "test_sha256": {
+          "tests\\flashforge\\repairs\\source_obligations\\run_localization.py": "b1f5c32e0412f41fd84edbd20fafa60413110a9adc08e2fd4247f57bcff148cf",
+          "tests\\flashforge\\repairs\\source_obligations\\test_localization_repairs.py": "4f4988a2171781ed59d298db20ac56eaf355ccbb9eba69cc2c223f3194e4cfec",
+          "tests\\flashforge\\localization\\test_localization.py": "9b3f9dab376d65faf5dddd3cc7872d56707c1b86fbf08102642e687e00d63a45"
+        }
+      },
+      "localization-lxml": {
+        "status": "passed",
+        "cases": 45,
+        "statements": [
+          618,
+          618
+        ],
+        "branch_arcs": [
+          278,
+          278
+        ],
+        "xml_backend": {
+          "lxml_enabled": true,
+          "xmlfile_module": "lxml.etree",
+          "defusedxml_enabled": false,
+          "OPENPYXL_LXML": "True"
+        },
+        "controls": [
+          {
+            "name": "restore-blank-source-defect",
+            "rejected": true,
+            "returncode": 1,
+            "xml_backend": "lxml.etree",
+            "required_xml_backend": null
+          },
+          {
+            "name": "restore-nonprogress-loop",
+            "rejected": true,
+            "returncode": 1,
+            "xml_backend": "lxml.etree",
+            "required_xml_backend": null
+          },
+          {
+            "name": "restore-po-export-cr-loss",
+            "rejected": true,
+            "returncode": 1,
+            "xml_backend": "et_xmlfile.xmlfile",
+            "required_xml_backend": "et_xmlfile.xmlfile"
+          },
+          {
+            "name": "restore-unfinished-export-cr-loss",
+            "rejected": true,
+            "returncode": 1,
+            "xml_backend": "et_xmlfile.xmlfile",
+            "required_xml_backend": "et_xmlfile.xmlfile"
+          }
+        ],
+        "report_sha256": "f4c8e75f69eca56a9e13905c24c3d9bb75da23dc19a13c7f5185ae3a4a699050",
+        "source_sha256": {
+          "AutoConvertToXlsx.py": "343ba57342475598e2805d918340a03530cea557f1231a515bc9b72ed60b9e40",
+          "AutoGetUnfinishedXlsx.py": "e7a2109f532b28f46b4b5bfb78aa6ef4254be6e7ebe89b91482d491b3b39e19f",
+          "AutoMergeDestPo.py": "93c1857f149f9c0c8c94f06fcd06a4fa35cbede39e8340331e3024136a19bf95",
+          "AutoMergeXlsx.py": "498c54a9f5fe256a243b0f5e13a7ba3dc0ebac72a0a0bb027494d894150e0aa0",
+          "convertPoToXlsx.py": "1aca5f48e1fe86406f6b166da0e0ffd006a012b0d900e0e512647fa18692e3c9",
+          "convertXlsxToMultiPo.py": "5f8e2fabc00480431138d07de0764e2793493f594bb1daa61ac3047eaf7b5373",
+          "convertXlsxToPo.py": "b9cfa085f4c1884f592266747a90eb0805ca53fc213d3f0e8b358c927f014c6f",
+          "diffByMsgId.py": "624c1b406534eba2fdc5cdd3c26c22ec0de654051f5e0b07427a96c494a3e6e9",
+          "extractMsgId.py": "557dfdfd2c760001f3a07e48e92238e3d1a7b743ae867d9fec26da2c4216bec0",
+          "getUnfinishedMsg.py": "15653564786c2c31bb6fe86987a4c53cbc33da6dde11e1441bdeb151f681d992",
+          "PoRW.py": "8773325666020dd79939df4d4799367a0c5894114eaa411fd49970bc2bb45e96",
+          "removeFuzzyMsgStr.py": "06a094eac85ed629fe5a5fa98823dfa416c8faeaea5a68b02320e6422ab09001",
+          "XlsxWriter.py": "cd065ea989cc06d6b4ec87dd0145b1747449634078ffad0a05eb6bd9ea6e35d2"
+        },
+        "test_sha256": {
+          "tests\\flashforge\\repairs\\source_obligations\\run_localization.py": "b1f5c32e0412f41fd84edbd20fafa60413110a9adc08e2fd4247f57bcff148cf",
+          "tests\\flashforge\\repairs\\source_obligations\\test_localization_repairs.py": "4f4988a2171781ed59d298db20ac56eaf355ccbb9eba69cc2c223f3194e4cfec",
+          "tests\\flashforge\\localization\\test_localization.py": "9b3f9dab376d65faf5dddd3cc7872d56707c1b86fbf08102642e687e00d63a45"
+        }
+      },
+      "guide": {
+        "status": "pass",
+        "cases": 33,
+        "assertions": 237,
+        "report_sha256": "0f7df8b398677af147cb1a4ffa7c4a494f5634e43c42ca799e4335ae26e5f242"
+      },
+      "profile": {
+        "status": "pass",
+        "cases": 166,
+        "assertions": 4027,
+        "report_sha256": "419152fd764e552473e14e67d5b6d6d2f33df99aa7677ed694f7d4cd83e476f0"
+      },
+      "obj": {
+        "status": "link_failed",
+        "cause": "Forced BOOST_LOG_DYN_LINK requests DLL imports while selected Boost::log target links the static archive",
+        "log_sha256": "6db5b3a672f86168d1ad10cf92c49e63f51cbb7f37cebed5a653276dcf336cf3"
+      },
+      "glb": {
+        "status": "link_failed",
+        "cause": "Forced BOOST_LOG_DYN_LINK requests DLL imports while selected Boost::log target links the static archive",
+        "log_sha256": "779f86d5cd31af557694fe0b02644e78297c589ed25c27992218d420b364379e"
+      }
+    },
+    "macos": {
+      "source_commit": "016281b6191d9be89ef5d904c8927386f6db0e5a",
+      "localization": {
+        "status": "passed",
+        "cases": 45,
+        "statements": [
+          618,
+          618
+        ],
+        "branch_arcs": [
+          278,
+          278
+        ],
+        "xml_backend": {
+          "lxml_enabled": false,
+          "xmlfile_module": "et_xmlfile.xmlfile",
+          "defusedxml_enabled": false,
+          "OPENPYXL_LXML": "False"
+        },
+        "controls": [
+          {
+            "name": "restore-blank-source-defect",
+            "rejected": true,
+            "returncode": 1,
+            "xml_backend": "et_xmlfile.xmlfile",
+            "required_xml_backend": null
+          },
+          {
+            "name": "restore-nonprogress-loop",
+            "rejected": true,
+            "returncode": 1,
+            "xml_backend": "et_xmlfile.xmlfile",
+            "required_xml_backend": null
+          },
+          {
+            "name": "restore-po-export-cr-loss",
+            "rejected": true,
+            "returncode": 1,
+            "xml_backend": "et_xmlfile.xmlfile",
+            "required_xml_backend": "et_xmlfile.xmlfile"
+          },
+          {
+            "name": "restore-unfinished-export-cr-loss",
+            "rejected": true,
+            "returncode": 1,
+            "xml_backend": "et_xmlfile.xmlfile",
+            "required_xml_backend": "et_xmlfile.xmlfile"
+          }
+        ],
+        "report_sha256": "482aa18988a1c54b2fbf31b30e50f08177945f56c544c8821abce9463747ae26",
+        "source_sha256": {
+          "diffByMsgId.py": "624c1b406534eba2fdc5cdd3c26c22ec0de654051f5e0b07427a96c494a3e6e9",
+          "AutoConvertToXlsx.py": "343ba57342475598e2805d918340a03530cea557f1231a515bc9b72ed60b9e40",
+          "AutoMergeDestPo.py": "93c1857f149f9c0c8c94f06fcd06a4fa35cbede39e8340331e3024136a19bf95",
+          "AutoGetUnfinishedXlsx.py": "e7a2109f532b28f46b4b5bfb78aa6ef4254be6e7ebe89b91482d491b3b39e19f",
+          "removeFuzzyMsgStr.py": "06a094eac85ed629fe5a5fa98823dfa416c8faeaea5a68b02320e6422ab09001",
+          "XlsxWriter.py": "cd065ea989cc06d6b4ec87dd0145b1747449634078ffad0a05eb6bd9ea6e35d2",
+          "extractMsgId.py": "557dfdfd2c760001f3a07e48e92238e3d1a7b743ae867d9fec26da2c4216bec0",
+          "getUnfinishedMsg.py": "15653564786c2c31bb6fe86987a4c53cbc33da6dde11e1441bdeb151f681d992",
+          "AutoMergeXlsx.py": "498c54a9f5fe256a243b0f5e13a7ba3dc0ebac72a0a0bb027494d894150e0aa0",
+          "convertXlsxToMultiPo.py": "5f8e2fabc00480431138d07de0764e2793493f594bb1daa61ac3047eaf7b5373",
+          "convertPoToXlsx.py": "1aca5f48e1fe86406f6b166da0e0ffd006a012b0d900e0e512647fa18692e3c9",
+          "convertXlsxToPo.py": "b9cfa085f4c1884f592266747a90eb0805ca53fc213d3f0e8b358c927f014c6f",
+          "PoRW.py": "8773325666020dd79939df4d4799367a0c5894114eaa411fd49970bc2bb45e96"
+        },
+        "test_sha256": {
+          "tests/flashforge/repairs/source_obligations/run_localization.py": "b1f5c32e0412f41fd84edbd20fafa60413110a9adc08e2fd4247f57bcff148cf",
+          "tests/flashforge/repairs/source_obligations/test_localization_repairs.py": "4f4988a2171781ed59d298db20ac56eaf355ccbb9eba69cc2c223f3194e4cfec",
+          "tests/flashforge/localization/test_localization.py": "9b3f9dab376d65faf5dddd3cc7872d56707c1b86fbf08102642e687e00d63a45"
+        }
+      },
+      "localization-lxml": {
+        "status": "passed",
+        "cases": 45,
+        "statements": [
+          618,
+          618
+        ],
+        "branch_arcs": [
+          278,
+          278
+        ],
+        "xml_backend": {
+          "lxml_enabled": true,
+          "xmlfile_module": "lxml.etree",
+          "defusedxml_enabled": false,
+          "OPENPYXL_LXML": "True"
+        },
+        "controls": [
+          {
+            "name": "restore-blank-source-defect",
+            "rejected": true,
+            "returncode": 1,
+            "xml_backend": "lxml.etree",
+            "required_xml_backend": null
+          },
+          {
+            "name": "restore-nonprogress-loop",
+            "rejected": true,
+            "returncode": 1,
+            "xml_backend": "lxml.etree",
+            "required_xml_backend": null
+          },
+          {
+            "name": "restore-po-export-cr-loss",
+            "rejected": true,
+            "returncode": 1,
+            "xml_backend": "et_xmlfile.xmlfile",
+            "required_xml_backend": "et_xmlfile.xmlfile"
+          },
+          {
+            "name": "restore-unfinished-export-cr-loss",
+            "rejected": true,
+            "returncode": 1,
+            "xml_backend": "et_xmlfile.xmlfile",
+            "required_xml_backend": "et_xmlfile.xmlfile"
+          }
+        ],
+        "report_sha256": "5e9dc5b03bf6256204f30d5a2c4b9b981608e3e3a9956b3b8183fcf4f86aaff1",
+        "source_sha256": {
+          "diffByMsgId.py": "624c1b406534eba2fdc5cdd3c26c22ec0de654051f5e0b07427a96c494a3e6e9",
+          "AutoConvertToXlsx.py": "343ba57342475598e2805d918340a03530cea557f1231a515bc9b72ed60b9e40",
+          "AutoMergeDestPo.py": "93c1857f149f9c0c8c94f06fcd06a4fa35cbede39e8340331e3024136a19bf95",
+          "AutoGetUnfinishedXlsx.py": "e7a2109f532b28f46b4b5bfb78aa6ef4254be6e7ebe89b91482d491b3b39e19f",
+          "removeFuzzyMsgStr.py": "06a094eac85ed629fe5a5fa98823dfa416c8faeaea5a68b02320e6422ab09001",
+          "XlsxWriter.py": "cd065ea989cc06d6b4ec87dd0145b1747449634078ffad0a05eb6bd9ea6e35d2",
+          "extractMsgId.py": "557dfdfd2c760001f3a07e48e92238e3d1a7b743ae867d9fec26da2c4216bec0",
+          "getUnfinishedMsg.py": "15653564786c2c31bb6fe86987a4c53cbc33da6dde11e1441bdeb151f681d992",
+          "AutoMergeXlsx.py": "498c54a9f5fe256a243b0f5e13a7ba3dc0ebac72a0a0bb027494d894150e0aa0",
+          "convertXlsxToMultiPo.py": "5f8e2fabc00480431138d07de0764e2793493f594bb1daa61ac3047eaf7b5373",
+          "convertPoToXlsx.py": "1aca5f48e1fe86406f6b166da0e0ffd006a012b0d900e0e512647fa18692e3c9",
+          "convertXlsxToPo.py": "b9cfa085f4c1884f592266747a90eb0805ca53fc213d3f0e8b358c927f014c6f",
+          "PoRW.py": "8773325666020dd79939df4d4799367a0c5894114eaa411fd49970bc2bb45e96"
+        },
+        "test_sha256": {
+          "tests/flashforge/repairs/source_obligations/run_localization.py": "b1f5c32e0412f41fd84edbd20fafa60413110a9adc08e2fd4247f57bcff148cf",
+          "tests/flashforge/repairs/source_obligations/test_localization_repairs.py": "4f4988a2171781ed59d298db20ac56eaf355ccbb9eba69cc2c223f3194e4cfec",
+          "tests/flashforge/localization/test_localization.py": "9b3f9dab376d65faf5dddd3cc7872d56707c1b86fbf08102642e687e00d63a45"
+        }
+      },
+      "guide": {
+        "status": "pass",
+        "cases": 33,
+        "assertions": 237,
+        "report_sha256": "0f7df8b398677af147cb1a4ffa7c4a494f5634e43c42ca799e4335ae26e5f242"
+      },
+      "profile": {
+        "status": "pass",
+        "cases": 166,
+        "assertions": 4027,
+        "report_sha256": "bfd55b2af44d92d874f71cec4e3100f43b08f957dbdc9da2d3a775af227f470b"
+      },
+      "obj": {
+        "status": "passed",
+        "counts_from_native_log": [
+          "PASS obj-contracts group=bounds cases=1566 assertions=4592",
+          "PASS obj-contracts group=relative-uv cases=100 assertions=1102",
+          "PASS obj-contracts group=material-colors cases=1 assertions=224"
+        ],
+        "log_sha256": "2139f560c8672552f79753a4740fe650f18a4edc8e2f2025074b7c3f7d04cece"
+      },
+      "glb": {
+        "status": "passed",
+        "counts_from_native_log": [
+          "PASS glb-repairs: 62 cases, 327 assertions"
+        ],
+        "log_sha256": "c55c27cb0f3480b94ab435712955ab49b39f34214bc47f4c48b89dfeb982a95a"
+      }
+    }
+  },
+  "limits": [
+    "This receipt measures the published 618-statement/278-arc XLSX implementation. The later binary-tempfile implementation has a separate 621-statement/280-arc local receipt.",
+    "Windows converter test binaries did not link in this run, so no Windows OBJ/GLB behavioral pass is credited.",
+    "Native converter executables cover repaired behavior and do not establish whole-source coverage."
+  ]
+}

@@ -23,6 +23,11 @@ with `%zu`. Silent changes update rollback history and the counter without
 emitting a text notification. Rejected values restore accepted history and
 place the caret after the native write. Selected clipboard text frees capacity;
 native `WriteText` handles caret positions, including platform newline behavior.
+Programmatic native writes are reconciled after `WriteText` or `AppendText`
+returns. A scoped blocker consumes intermediate child text events; the final
+accepted value, rollback history and counter are synchronized before one public
+notification. Selected paste uses this same boundary. Native keyboard edits
+continue through the real editor's text handler.
 Negative limits clamp to zero. Lowering a limit preserves visible existing text;
 the next oversized edit restores a prefix within the new limit.
 
@@ -114,7 +119,7 @@ fixture inputs, binary, profiles, screenshots, positive/negative probe logs
 and the earlier unsuccessful probe diagnostic. Archive SHA-256:
 `e1070a5b47f541118157bb3938630b0e0701e9b331222a0b41143a7cbeda2847`
 (603,181 bytes). This receipt does not claim execution of the macOS or Windows
-SDK builder. Those builds and GUI runs remain native CI obligations.
+SDK builder. Their subsequent native attempts are recorded below.
 
 The next actual native run, GitHub run 48181794495, reached source compilation
 on both macOS and Windows. Both verified the official source digest and
@@ -128,8 +133,8 @@ minimal SDK: rich text is disabled with HTML, and XRC is disabled with XML.
 caches, compiler identities and downstream configure failures in a byte-exact
 archive, with the GitHub job/artifact identities. The dependency review records
 hashes of `chkconf.h` and `options.cmake` read directly from the SHA-256-verified
-official release archive. This one-option correction still requires another
-actual native build; neither failed attempt is a production GUI test result.
+official release archive. That one-option correction required another actual native build; neither
+failed attempt is a production GUI test result.
 
 The following macOS attempt in run 48184836772 compiled and linked the core
 and base libraries, then failed the optional QA target's unconditional link
@@ -142,7 +147,10 @@ are already disabled. The native Windows attempt in the same run subsequently
 reached the identical QA/XML link failure after building core/base.
 `receipts/native-sdk-qa-20261208/` preserves both platforms' actual failed logs,
 caches and identities plus the release-file dependency review.
-The corrected configuration still requires native execution.
+Both corrected native SDK builds subsequently passed their real assertion
+probe in GitHub run 48189270926, using wxWidgets 3.2.12 with debug level 1.
+The resulting GUI failures and their distinct platform coverage are retained
+below. An SDK probe pass alone is not a GUI regression pass.
 
 ### Compiler-native coverage
 
@@ -184,11 +192,12 @@ native platform or production coverage. CTest runs them alongside the native
 fixture. See the primary [GCC GCOV JSON documentation](https://gcc.gnu.org/onlinedocs/gcc/Invoking-Gcov.html)
 and [Clang coverage documentation](https://clang.llvm.org/docs/SourceBasedCodeCoverage.html).
 
-The 14 cases cover initialization before the first setter, the existing caller
+The 15 cases cover initialization before the first setter, the existing caller
 API patterns, public event identity and propagation, setter rejection, caret
 rollback, silent history, selected paste, actual keyboard paste and typing,
 Unicode, multiline native positions, full/empty/nontext/readonly clipboard
-paths, native writes and clearing, raster-visible wrapping, click and Tab focus,
+paths, selected native-write and append rollback, final callback values,
+native writes and clearing, raster-visible wrapping, click and Tab focus,
 explicit hint newlines, reduced/zero/negative limits and owner destruction with
 queued focus work. Every wx assertion terminates the process with exit 86.
 
@@ -196,8 +205,77 @@ On GTK3 the raster check reads the actual root window through GDK. An independen
 X11 capture showed that `wxScreenDC`'s Cairo root surface retained stale pixels
 in this environment after the controls had redrawn. The fixture therefore uses
 fresh screen pixels, with the same text-row and image-change assertions.
-Windows and macOS use their native `wxScreenDC` implementation. The test never
-substitutes logical visibility or an offscreen redraw for rendered pixels.
+Windows uses its native `wxScreenDC` implementation. On macOS the fixture
+captures its own visible WindowServer window with the system `screencapture`
+tool. It retains the complete native image, checks window ownership, process
+status, stable screen/client geometry and pixel scale, then crops the exact
+client pixels without resampling. Cocoa and CoreGraphics are explicitly linked.
+Capture denial remains an explicit failure and may require OS consent; the
+fixture does not change consent settings. The test never substitutes logical
+visibility or an offscreen redraw for rendered pixels.
+
+## First actual native macOS and Windows GUI run
+
+GitHub run **48189270926**, head
+`dd37056e22c07c765f5eb0b1c90d796ebde43a0d`, passed the assertion-enabled
+wxWidgets SDK build on both platforms and executed the complete production
+source. Both native coverage collectors worked, preserving partial execution
+as `partial_or_failed_fixture`:
+
+| Native platform | Observed GUI boundary | Source coverage for this failed attempt |
+| --- | --- | --- |
+| macOS Cocoa, AppleClang 17 | 10 cases and 138 assertions before the unfocused-hint assertion failed | LLVM lines 160/191, functions 31/38, regions 90/104 and branches 37/52 |
+| Windows MSW, GCC 16.2 | 4 cases and 40 assertions before the selected-paste counter assertion failed | GCOV lines 116/167, functions 19/38 and raw branch outcomes 124/296 |
+
+The original macOS fixture assumed a button could receive focus. The pinned
+[Cocoa focus implementation](https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/osx/cocoa/window.mm)
+can reject non-text controls when full keyboard access is disabled. The
+fixture now uses a native text guard and asserts actual focus handoff before
+testing the hint. A temporary original-button diagnostic records that native
+outcome, then destroys the probe before keyboard traversal tests.
+
+The same attempt also saved a 360 by 240 `hint-empty.png` whose 86,400 pixels
+are all black, although `wxScreenDC::Blit` reported success. The exact pinned
+[screen DC implementation](https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/osx/carbon/dcscreen.cpp)
+leaves its captured image null on macOS 14.4 or later. This real invalid raster
+is retained before introducing the own-window system capture backend. All
+rendered-text, wrapping, image-change and geometry checks remain gates.
+
+On Windows the selected replacement already had the expected value `aWXYe`
+and caret position 4 when its counter failed. Its earlier callback value and
+counter were internally consistent, but the exact stale final count was not
+printed. The pinned
+[MSW native write implementation](https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/msw/textctrl.cpp)
+keeps only the first `EN_CHANGE` notification within a replacement operation.
+An intermediate notification explains why observing only that callback can
+leave the composite stale after native insertion finishes. The repair now
+synchronizes once the native operation returns, including selected-paste
+history and rejected selected-write/append caret placement. The fixture checks
+the final callback value and exactly one public and parent event.
+
+`receipts/native-first-gui-20261208/` preserves both original SDK successes,
+failed GUI transcripts, actual binaries, raw compiler profiles/exports,
+configuration logs and exact source inputs in a 93-entry hashed archive.
+Its SHA-256 is
+`85550151dc8082b7ec618a12116621aec97267c7e9646ed376b6012f42ed020c`
+(1,607,550 bytes). The provenance includes both GitHub artifact identities and
+verified ZIP hashes. Neither failed attempt grants complete native coverage,
+and neither is reused as coverage of the subsequent production change.
+
+## Native-write repair verified on GTK
+
+`receipts/native-write-gtk-20261208/` records the exact updated production
+source and fixture passing **15 cases and 212 assertions**, plus all seven
+coverage-parser tests, on real wxGTK 3.2.4 with assertions enabled. All 11 input
+hashes stayed unchanged. GCC 13.3 reports 176/179 emitted executable lines,
+39/39 functions and 152/288 raw branch outcomes. The production source SHA-256
+is `2ef588896ca24703b567f422f67f32395faae313f656ac9ff7bc03e75da92043`.
+
+The 36-entry evidence archive retains the exact inputs, native executable,
+logs, screenshots and raw profiles. Its SHA-256 is
+`cb88c003c0f5c90a87834dfd5b0380edb2a0771c414dad91ed89dba908c21d14`
+(577,208 bytes). macOS compilation and own-window capture, plus the repaired
+Windows selected-paste behavior, still require the next actual native run.
 
 ## Recorded GTK result, December 8, 2026
 

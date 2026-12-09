@@ -15,6 +15,7 @@ import gc
 import os
 from pathlib import Path
 import signal
+import struct
 import sys
 import threading
 import unittest
@@ -206,9 +207,29 @@ class RepairedLocalizationTests(legacy.LocalizationTests):
         XlsxWriter.save_workbook(fixed_book, repaired)
         baseline_book.close()
         fixed_book.close()
+
+        def local_header(path, info):
+            with path.open("rb") as stream:
+                stream.seek(info.header_offset)
+                header = list(struct.unpack("<4s5H3I2H", stream.read(30)))
+                name = stream.read(header[9])
+                extra = stream.read(header[10])
+            self.assertEqual(header[0], b"PK\x03\x04")
+            # Save time may cross a DOS two-second timestamp boundary.
+            header[4:6] = [0, 0]
+            return header, name, extra
+
         with ZipFile(original) as before, ZipFile(repaired) as after:
             self.assertEqual(before.namelist(), after.namelist())
             for name in before.namelist():
+                old_info, new_info = before.getinfo(name), after.getinfo(name)
+                for field in ("extract_version", "create_version", "create_system", "external_attr",
+                              "compress_type", "flag_bits", "extra"):
+                    self.assertEqual(getattr(new_info, field), getattr(old_info, field),
+                                     "ZIP container policy changed: " + name + " " + field)
+                if name == "xl/worksheets/sheet1.xml":
+                    self.assertEqual(local_header(repaired, new_info), local_header(original, old_info),
+                                     "Ordinary worksheet ZIP header changed")
                 if name == "xl/worksheets/sheet2.xml":
                     self.assertNotIn(b"\r", after.read(name))
                     self.assertIn(b"&#13;", after.read(name))
@@ -270,7 +291,7 @@ class RepairedLocalizationTests(legacy.LocalizationTests):
             gc.collect()
         self.assertEqual(unraisable, [])
         with ZipFile(target) as archive:
-            self.assertIn("xl/worksheets/sheet1.xml", archive.namelist())
+            self.assertNotIn("xl/worksheets/sheet1.xml", archive.namelist())
         target.unlink()
         book.close()
 

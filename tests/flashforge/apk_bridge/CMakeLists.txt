@@ -17,7 +17,8 @@ target_include_directories(flashforge_obj_contracts PRIVATE
     "${ORCA_ROOT}/src"
     "${ORCA_ROOT}/src/fast_float"
     "${ORCA_ROOT}/src/slic3r/GUI/ConvertModel")
-target_compile_definitions(flashforge_obj_contracts PRIVATE BOOST_LOG_DYN_LINK)
+# Boost's imported targets select the matching static/shared logging ABI.
+# Forcing BOOST_LOG_DYN_LINK conflicts when the package selects static archives.
 target_precompile_headers(flashforge_obj_contracts PRIVATE <memory> <cassert> <cmath> <iomanip>)
 target_link_libraries(flashforge_obj_contracts PRIVATE ${wxWidgets_LIBRARIES}
     Boost::log Boost::log_setup Boost::filesystem Boost::thread Boost::chrono Boost::atomic)

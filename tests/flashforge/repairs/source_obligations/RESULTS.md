@@ -167,3 +167,76 @@ the positive run uses lxml.
 
 The adapter is verified against openpyxl 3.1.5's internal writer interfaces.
 Its compatibility and preservation tests are part of the dependency contract.
+
+## Worksheet ZIP-format compatibility follow-up
+
+The first production adapter streamed worksheets directly to ZIP entries with
+ZIP64 forced because their final sizes were unknown. A subsequent format check
+observed extraction version 45 and local ZIP64 extra fields for small sheets,
+where the standard openpyxl writer emitted version 20 with no ZIP64 fields.
+The [primary XlsxWriter documentation](https://xlsxwriter.readthedocs.io/workbook.html#workbook-use-zip64)
+describes possible Excel repair prompts for Python ZIP64 output. This is a
+documented compatibility risk; Excel application behavior was not measured.
+
+The adapter now writes the same CR-preserving binary XML into a named temporary
+file, closes it, and uses the original `ZipFile.write` route. This restores the
+existing known-size ZIP64 selection and file-permission policy. Temporary
+directories and files close and clean up on serialization errors, and failed
+worksheet serialization does not add a partial worksheet entry to the archive.
+
+The strengthened regression compares ZIP extraction/create versions, platform,
+permissions, compression, flags and extra fields for every package member.
+For the ordinary worksheet it also compares the complete local header, file
+name, sizes, CRC and extra bytes, excluding only the native save timestamp.
+Both actual XML backends match the standard writer exactly. Restoring the
+prior forced-ZIP64 adapter fails the new container-policy assertion on both
+backends while worksheet content hashes remain identical.
+
+Fresh local runs still pass **45 cases**, now measuring **621 / 621 statements**
+and **280 / 280 branch arcs** across the thirteen source files. All four original
+defect controls remain rejected. These measurements are separate from the
+retained 618 / 278 and 587 / 272 snapshots. The new tempfile variant requires
+its own native Windows/macOS CI verification. Large-sheet behavior delegates
+to the original known-size archive writer; no multi-gigabyte execution is
+claimed here.
+
+- [Observed original/prior/fixed ZIP headers](evidence/localization_zip/comparison.json).
+- [stdlib results](evidence/localization_zip/etxml-results.json),
+  [lxml results](evidence/localization_zip/lxml-results.json), and
+  [independent review](evidence/localization_zip/source-review.json).
+- The two forced-ZIP64 control logs and compressed raw coverage JSON remain in
+  the same evidence directory; the complete execution archive includes every
+  generated workbook and exact compared writer source.
+
+## Native run 48189270926 and converter linkage correction
+
+The run tested public head `dd37056e22c07c765f5eb0b1c90d796ebde43a0d`
+through merge checkout `016281b6191d9be89ef5d904c8927386f6db0e5a`.
+Both localization XML backends passed all **45 cases**, **618 / 618 statements**
+and **278 / 278 branch arcs** on Linux, macOS and Windows. All four original
+defect controls were rejected in each run. These receipts describe the first
+export adapter, before the separate binary-tempfile compatibility follow-up.
+The profile helper passed **166 cases / 4,027 assertions** and the guide passed
+**33 cases / 237 assertions** on all three platforms.
+
+Linux and macOS also passed the native OBJ **1,667 cases / 5,918 assertions**
+and GLB **62 cases / 327 assertions**. Windows compiled the converter sources,
+then failed linking Boost.Log. No Windows converter behavioral pass is credited
+for this run. [The native component receipt](evidence/native_ci_48189270926/component-summary.json)
+retains the exact source, reports and failure hashes.
+
+Both standalone converter targets had forced `BOOST_LOG_DYN_LINK` even though
+the Windows package selected static archives. Read-only inspection of the
+official MSYS2 1.92.0-4 archive, checked against its published SHA256, confirms
+that the linked `.a` exports the static `v2s_mt_nt62` ABI; the separate `.dll.a`
+exports the requested dynamic `v2_mt_nt62` imports. Its CMake targets already
+propagate the appropriate static or dynamic definitions. The fixture targets
+now inherit those definitions without overriding them. No Windows API target
+version or production converter source was changed.
+
+Real Linux Boost.Log link-and-execution probes pass with either static or shared
+imported targets; restoring the forced dynamic macro against the static target
+fails linking as expected. [The diagnosis and probe record](evidence/native_ci_48189270926/linkage-diagnosis.json)
+binds the exact package, archive symbols, imported-target definitions, native
+failure logs and probe commands. Windows execution of the corrected fixtures
+requires the next native run.

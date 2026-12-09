@@ -33,8 +33,8 @@ gate threshold was changed to count a repair as original-code coverage.
 | --- | --- | --- |
 | OBJ vertex and UV bounds, relative texture indices, material colors | [1,667 cases and 5,918 assertions](../apk_bridge/validation-summary.json); ASan/UBSan; three original-defect controls rejected | Complete converter/parser translation units, selected contracts |
 | GLB sampler defaults, wrap values, triangle strips, texture cache identity and failed-load cleanup | [62 cases and 327 assertions](../repairs/source_obligations/evidence/native-results.json); six original-defect controls rejected | Actual GLB production units; incomplete branch coverage |
-| Localization missing cells, nonprogressing long-word wrapping and XLSX carriage-return loss | [45 tests, 618/618 statements and 278/278 arcs with both XML backends](../repairs/source_obligations/README.md), with four original-defect controls rejected | New 13-file repaired-source denominator; the retained 12-file 587/272 measurements remain separate. Native execution of the new exporter source is pending. |
-| FFTextCtrl composite layout, limits, selection capacity, rollback/caret, events and keyboard hints | [14 cases and 183 assertions](../text_controls_portable/receipts/gtk-20261208/RESULT.json); three original-defect controls rejected | Real wxGTK with active assertions, event delivery and raster captures; 164/167 lines and 38/38 functions, incomplete raw branches |
+| Localization missing cells, nonprogressing long-word wrapping and XLSX carriage-return loss | [45 tests, 621/621 statements and 280/280 arcs with both XML backends](../repairs/source_obligations/README.md), with four original-defect controls rejected | The previous streaming writer passed 618/278 on all three native platforms. This follow-up restores ordinary ZIP headers and awaits its native run. Earlier source denominators remain separate. |
+| FFTextCtrl composite layout, limits, selection capacity, rollback/caret, events and keyboard hints | [15 cases and 212 assertions](../text_controls_portable/receipts/native-write-gtk-20261208/RESULT.json) after the Windows native-write repair; three earlier original-defect controls remain retained | Real wxGTK with active assertions, event delivery and raster captures; 176/179 lines and 39/39 functions, incomplete raw branches. Fixed-source Windows/macOS execution is pending. |
 | Native profile inheritance and default lookup | [166 cases and 4,027 assertions](../repairs/profile_metadata/evidence/native-results.json); seven native controls rejected | Actual helper compiled with a complete 800-config corpus; native caller translation units also compiled |
 | Actual guide-page model and nozzle filtering | [33 cases and 237 assertions](../repairs/profile_metadata/evidence/js-results.json); two original-defect controls rejected | Actual HTML, jQuery, styles and scripts in JSDOM; not native browser layout evidence |
 | Profile checker | [24 regression tests and whole-bundle validation](profile-validation-results.json) | Native metadata semantics including exact string instantiation flags; does not establish slicing or print quality |
@@ -82,6 +82,13 @@ IDs do not disambiguate them. All 1,638 unequal comparisons retain a concrete
 different declared print option. Resource settings and compatibility lists were
 preserved during this census.
 
+The [product-decision catalog](PROFILE_DEFAULT_DECISIONS.md) reconciles all 119
+native obligations and the 54-reference census subset. It identifies every
+affected source, inherited declaration, exact field, requested preset and reason,
+and lists all eight or ten concrete products for each ambiguous set. Its source
+checks verify 45 affected/declaring files and 18 product payloads against the
+existing receipts. No profile decision was applied while writing the catalog.
+
 The earlier AD3 0.6 reference repair explicitly selects the sole existing
 compatible Standard process, which uses 0.3 mm layers. This is a recorded
 maintainer choice, not a claim that the absent 0.2 mm process was recovered.
@@ -116,8 +123,11 @@ PhysicalPrinterDialog.cpp stopped compilation. Its complete artifact is retained
 with SHA-256 `4da51a3ea1235bf40c28479abc97a26439b9b961892534e62d13909156d9e090`.
 The call now explicitly selects `std::vector<std::string>`, preserving that
 overload's optional blank entry and string conversion. No other bare-braced
-`set_values` calls remain in the C/C++ source census. The complete rebuild is
-required to validate the resulting application.
+`set_values` calls remain in the C/C++ source census. The
+[isolated complete-TU check](choice_overload/README.md) reproduces the original
+ambiguity and compiles the repaired source with the actual application flags,
+GCC 13.3 and wx 3.2.4. The real object, logs and incomplete first positive attempt
+are retained. The complete rebuild is required to validate the resulting application.
 The workflow now collects every independent Ninja target's diagnostics before
 reporting failure, to expose remaining blockers in the same run.
 
@@ -154,8 +164,43 @@ relationships and package members. The new 45-case measurements cover 618
 statements and 278 arcs, including cleanup after an actual serialization error.
 Both original exporter controls must reproduce their defect with et_xmlfile.
 Independent review repeated both backends and 124 additional text values.
-The next native run explicitly exercises both et_xmlfile and pinned lxml 6.1.1 on
-each platform. These new source and SDK corrections require that native run.
+The [completed follow-up run](https://github.com/mh0pe/Orca-Flashforge/actions/runs/48189270926)
+at `dd37056e22c07c765f5eb0b1c90d796ebde43a0d` passed all 45 tests, 618 statements,
+278 arcs and all four original-defect controls with both et_xmlfile and lxml 6.1.1
+on Linux, macOS and Windows. The assertion-enabled SDK and its real callback
+probe passed on both new native platforms. Linux passed every component; macOS
+also passed OBJ and GLB. Windows compiled both converters but failed to link
+Boost.Log: its selected static library conflicted with the fixtures' forced
+DLL-interface definition. The package's verified archive and symbol namespaces
+identify the mismatch; no Windows API-version override is required.
+
+The macOS text fixture reached ten passing cases before its hint assertion
+failed. Investigation found an unverified button-focus handoff and an entirely
+black 360 by 240 capture of a control whose explicit background is white.
+The actual PNG, raw coverage and failed fixture report remain retained.
+The fixture now verifies focus on a native text guard and uses an explicitly
+owned, visible Cocoa-window capture with stable geometry and unchanged native
+pixels. The temporary original-button diagnostic is removed before Tab tests.
+No screen-recording permission setting is changed.
+
+Windows reached four passing text cases, then exposed a stale counter after
+selected paste even though the value and caret were correct. Its native write
+can emit an early selection-deletion notification. The production wrapper now
+blocks intermediate child text events during WriteText/AppendText, reconciles
+after the native call returns, and publishes one final composite event. Paste
+uses that same boundary. Accepted edits retain native undo data; ordinary
+keyboard and undo/redo events still use the normal text handler. The 15-case
+GTK run passes final-event, accepted-history, rejected-write and caret checks.
+Independent production and Cocoa fixture reviews found no blocking issue.
+Both fixed-source native platform runs remain required.
+
+A separate packaging follow-up removes unnecessary forced ZIP64 from the XLSX
+writer. Binary temporary worksheets preserve exact CR/LF text and restore
+openpyxl's known-size ZIP selection and file permissions. Both local backend
+runs pass all 45 tests at the new 621-statement/280-arc denominator, including
+ZIP-header parity and cleanup. The previous forced-ZIP64 writer fails the new
+header oracle on both backends. This is a measured container-format repair,
+not a claim that Excel was executed or that an Excel warning was observed.
 
 CI retains
 raw GNU/LLVM profiles, compiler identities, binaries, logs and failure receipts.
@@ -190,6 +235,11 @@ rename-aware preflight, and 33 casefold peer observations require namespace
 review. The map selects zero resolutions and adds zero execution coverage.
 
 ## Remaining completion conditions
+
+The [original source-obligation register](../KNOWN_UNREACHABLE.md) also establishes
+three required original paths that cannot execute under the unchanged valid-input
+assumptions. Their production repairs are new source identities. A successful
+repair run cannot retroactively satisfy those immutable original-source paths.
 
 1. Finish and verify the repaired-source native CI and complete application build.
 2. Establish the missing original-source body/instantiation inventory and execute

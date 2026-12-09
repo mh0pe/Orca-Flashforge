@@ -33,11 +33,15 @@ rather than looping forever. Existing normal whitespace/hyphen wrapping and
 escaped-newline behavior remain covered.
 
 `convertPoToXlsx.py` and `AutoGetUnfinishedXlsx.py` now share `XlsxWriter.py`.
-It supplies openpyxl's worksheet serializer with a binary ZIP-entry stream and
+It supplies openpyxl's worksheet serializer with a binary temporary stream and
 encodes literal CR bytes as XML character references. This preserves CR, LF,
 CRLF and LFCR without requiring the optional lxml package. Cell values, types,
 formulas, drawings, relationships and other package members stay under the
 normal openpyxl writers. No completed workbook is parsed or rewritten.
+The closed temporary file goes through the original `ZipFile.write` path, so
+ordinary worksheets retain standard ZIP headers and larger sheets retain the
+existing size-based ZIP64 selection. Named temporary files preserve the prior
+permissions policy and are removed on both successful and failed writes.
 The adapter uses the internal writer interfaces of the pinned openpyxl 3.1.5
 dependency and accepts the ordinary read-write workbooks created by both
 exporters. It rejects other modes before opening the output file.
@@ -129,7 +133,7 @@ its terminal summary. To exercise the stdlib writer explicitly, set
 `xml_backend.lxml_enabled` value confirms which writer actually ran.
 
 Exporter regressions also compare unrelated ZIP member contents, ordinary
-worksheet bytes, cell types, formulas, charts, comments and hyperlinks, and
+worksheet bytes and ZIP headers, cell types, formulas, charts, comments and hyperlinks, and
 exercise cleanup after a real cell-serialization error. The source denominator
 now includes thirteen Python files. Retained twelve-file coverage snapshots
 remain separate. `probe_export_control_characters.py --source TOOLS_DIRECTORY

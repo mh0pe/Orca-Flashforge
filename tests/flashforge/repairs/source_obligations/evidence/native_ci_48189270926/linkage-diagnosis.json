@@ -1,0 +1,73 @@
+{
+  "scope": "Read-only symbol/configuration inspection of the exact official Windows package plus Linux static/shared link probes. Native Windows fixed-converter execution remains pending.",
+  "failure_run": 48189270926,
+  "published_head": "dd37056e22c07c765f5eb0b1c90d796ebde43a0d",
+  "merge_checkout": "016281b6191d9be89ef5d904c8927386f6db0e5a",
+  "package_version": "mingw-w64-ucrt-x86_64-boost 1.92.0-4",
+  "package_metadata_url": "https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-boost?repo=ucrt64",
+  "package_url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-boost-1.92.0-4-any.pkg.tar.zst",
+  "package_sha256": "2f9935335e17f9930cba7e93a8db95bf699df2dd1c250cffe6dce89c7ea70154",
+  "primary_configuration_documentation": "https://www.boost.org/latest/libs/log/doc/html/log/installation/config.html",
+  "actual_failure": {
+    "selected_library": "libboost_log-mt.a",
+    "requested_namespace": "v2_mt_nt62",
+    "requested_import_symbol": "__imp__ZN5boost3log10v2_mt_nt627trivial6logger3getEv",
+    "static_archive_namespace": "v2s_mt_nt62",
+    "shared_import_archive": "libboost_log-mt.dll.a"
+  },
+  "repair": "Remove the fixture targets' unconditional BOOST_LOG_DYN_LINK and inherit the selected Boost::log/Boost::log_setup target definitions. No WinAPI version override or production converter code change.",
+  "linux_link_probes": {
+    "shared_imported_target": "passed linking and execution",
+    "static_imported_target": "passed linking and execution",
+    "static_target_with_restored_forced_dyn_macro": "rejected at link with undefined references"
+  },
+  "archive": {
+    "name": "boost-log-abi-evidence-20261208.tar.gz",
+    "bytes": 16749071,
+    "sha256": "f256e1cf0800cf8a4017b00355726eb9b7f601001a84f09376fb8ce3f8e76a72"
+  },
+  "native_artifacts": {
+    "ubuntu": {
+      "id": 16231287284,
+      "bytes": 5086175,
+      "sha256": "6b44324fa7f8074fb11b30fa24b385aae4704e26ba1940eebe35497343799903"
+    },
+    "windows": {
+      "id": 16231032488,
+      "bytes": 3245877,
+      "sha256": "862158f67746a589ef18802a43d457c371a7518550099ca677f9ad52ec91328a"
+    },
+    "macos": {
+      "id": 16230926934,
+      "bytes": 1585336,
+      "sha256": "86ccd6d20aa4a114fda8615fcee2c6a1ba42d26e5728111b1741f73c0c484205"
+    }
+  },
+  "files": {
+    "probe-main.cpp": "773f14f1f15437a06973487aa9b17bb371da881203f53a499b34fa119618fb17",
+    "probe-CMakeLists.txt": "16608d7bd02c4d9fa5ee9187c1d7dfc284a28b02d4e5df89c93370528625b6e7",
+    "link-probe-commands.json": "23e0a884c8d3cb396599e2fb8b9cbaceb35e43a80bda805aeda941aeb1288089",
+    "observations.json": "8986e6b746ab8d242cd5009dadd3b03726f0c23475a8e326268589e93ac49b34",
+    "windows-glb-build.log.gz": "a0288d241f84cb552b60600f88f697a59e8986f8c70875ea1c52dbfc46847785",
+    "windows-obj-build.log.gz": "8f3934b8dc417766b4b02143f2c512ded07dd5a0a590ab0ae59f44600ff752b6",
+    "component-summary.json": "2d2e67a61382215961d2b0aa3425d6323b40749167f906eeedce2c98bdf41994",
+    "restored-conflict-build.log.gz": "8889bdd60586337f1105f939a0b32cb3cb936a7edb4cece916bb942e3f6cbcd8",
+    "restored-conflict-configure.log.gz": "dfc6165e19fe2ec1200a32897b4679ddf90c5c36a894b8cd2cced66e5f8ed717",
+    "static-execution.log.gz": "6833f69cacc61b8d96e3bb092004bdc9ca0a8547e97c1b4c1c30c544301ca86e",
+    "static-build.log.gz": "afc6a54bf87509c5ad0b557c772bb150641e59925620b873b829a08650d8d455",
+    "static-configure.log.gz": "50b4feae0a075b89a3603cbc9b82d68573f49af6c7ff96186971510816ae4dd8",
+    "shared-execution.log.gz": "51c1e8241aa5b8baefb996ce578c891df85a5d88f1fb2d8828a8177fed3433b3",
+    "shared-build.log.gz": "f740009fcb062f13559d9d54992e1bc90b262df1915921120197ff635f61e366",
+    "shared-configure.log.gz": "0d23e524cae41003abe432ca429036b86000c1efffecfef5da04ca1d29be62b1"
+  },
+  "raw_log_sha256": {
+    "restored-conflict-build.log": "0bb0dcacd14babc10649081f34b85f8d0b2af0efe3a875997a73978fe3de5971",
+    "restored-conflict-configure.log": "e3cc7072b9cd013ad861b006ae8d81a13402ee316ce6549893f3cafa920f2f36",
+    "static-execution.log": "f9f88525cc137680b1ea603dc05fb22a75b44bb4f14796f91a0f0bb1b92a4e64",
+    "static-build.log": "098ca5d5f755749dae5c45b229b99303ec603d116d4d1fcc498d1b2edac7fb5d",
+    "static-configure.log": "d3e102095b651afe262d897a98d4907db49089ed536fab8e57083d0d552d7db7",
+    "shared-execution.log": "607682eda2c9b2f28785768a595fb920a7b6bbce28b51755e8077fa89ac38e12",
+    "shared-build.log": "80d1eae9d0e0817dfd0f8c162caa65743cce5e82917ae51bfbfb6eb9d56044ac",
+    "shared-configure.log": "878020132509110ee6301183fdb107fc1428d2cc8ad7989f52b1933ff678175d"
+  }
+}

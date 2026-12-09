@@ -32,6 +32,7 @@ def main():
         production, root / "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp",
         source_dir / "CMakeLists.txt", source_dir / "test_fftextctrl.cpp",
         source_dir / "assertions_enabled.cmake",
+        source_dir / "capture_cocoa.hpp", source_dir / "capture_cocoa.mm",
         source_dir / "run_native.py", source_dir / "coverage_tools.py",
         source_dir / "test_coverage_tools.py", Path(__file__).resolve(),
     ]

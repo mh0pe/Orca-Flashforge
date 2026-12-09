@@ -43,6 +43,7 @@ private:
     void OnPaste(wxClipboardTextEvent& event);
     void OnHintPaint(wxPaintEvent& event);
     void ApplyValue(const wxString& value, bool notify);
+    void FinishNativeEdit();
     void NotifyTextChanged();
     void UpdatePresentation();
     void UpdateHint();

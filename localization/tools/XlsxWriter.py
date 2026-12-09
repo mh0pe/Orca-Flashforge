@@ -5,6 +5,7 @@ formulas and package members remain under openpyxl's normal writers; only the
 worksheet byte sink changes. This adapter is verified with openpyxl 3.1.5.
 """
 import datetime
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from openpyxl.drawing.spreadsheet_drawing import SpreadsheetDrawing
@@ -30,13 +31,17 @@ class _TextPreservingExcelWriter(ExcelWriter):
         worksheet._drawing.images = worksheet._images
         # A binary file-like sink makes et_xmlfile use newline='\n', avoiding
         # the native LF-to-CRLF translation of its filename/text-mode path.
-        with self._archive.open(worksheet.path[1:], "w", force_zip64=True) as stream:
-            writer = WorksheetWriter(worksheet, out=_XmlByteWriter(stream))
-            try:
-                writer.write()
-            finally:
-                writer.close()
-        worksheet._rels = writer._rels
+        with TemporaryDirectory(prefix="localization-xlsx-") as directory:
+            with NamedTemporaryFile(mode="wb", dir=directory, delete=False) as stream:
+                writer = WorksheetWriter(worksheet, out=_XmlByteWriter(stream))
+                try:
+                    writer.write()
+                finally:
+                    writer.close()
+            worksheet._rels = writer._rels
+            # Match the original writer's known-size ZIP64 selection and
+            # tempfile permissions. Small sheets retain ordinary ZIP headers.
+            self._archive.write(stream.name, worksheet.path[1:])
         self.manifest.append(worksheet)
 
 

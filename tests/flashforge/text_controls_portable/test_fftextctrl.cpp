@@ -14,6 +14,9 @@
 #include <string>
 #include <vector>
 #include "slic3r/GUI/FlashForge/FFTextCtrl.hpp"
+#ifdef __WXOSX_COCOA__
+#include "capture_cocoa.hpp"
+#endif
 
 using Slic3r::GUI::FFTextCtrl;
 
@@ -45,7 +48,9 @@ void clipboard(const wxString& text) {
 wxImage capture(wxWindow& control, const char* filename) {
     const wxSize size = control.GetClientSize();
     const wxPoint origin = control.ClientToScreen(wxPoint(0, 0));
-#ifdef __WXGTK3__
+#if defined(__WXOSX_COCOA__)
+    wxImage image = CaptureCocoaControl(control, filename, require);
+#elif defined(__WXGTK3__)
     // wxGTK3's wxScreenDC blits from a Cairo root surface which can retain
     // stale pixels after native child windows redraw. Read the real screen
     // through GDK instead. Independent X11 capture corroborates this backend.
@@ -80,7 +85,14 @@ bool differs(const wxImage& first, const wxImage& second) {
 unsigned text_row_groups(const wxImage& image) {
     unsigned groups = 0;
     bool previous = false;
-    for (int y = 0; y < image.GetHeight() - 40; ++y) {
+    int footer = 40;
+    if (image.HasOption("fftextctrl.logical_height")) {
+        const int logical_height = image.GetOptionInt("fftextctrl.logical_height");
+        require(logical_height > 0, "positive logical height for native raster");
+        footer = static_cast<int>(40.0 * image.GetHeight() / logical_height + 0.5);
+        require(footer > 0 && footer < image.GetHeight(), "native footer exclusion stays inside raster");
+    }
+    for (int y = 0; y < image.GetHeight() - footer; ++y) {
         bool ink = false;
         for (int x = 0; x < image.GetWidth(); ++x) {
             if (image.GetRed(x, y) < 220 && image.GetGreen(x, y) < 220 && image.GetBlue(x, y) < 220) ink = true;
@@ -111,7 +123,10 @@ int main(int argc, char** argv) {
                 "FFTextCtrl production regression", wxDefaultPosition, wxSize(620, 440)));
             auto* panel = new wxPanel(frame.get());
             panel->SetBackgroundColour(*wxWHITE);
-            auto* focus_guard = new wxButton(panel, wxID_ANY, "Focus guard", wxPoint(410, 20));
+            // Cocoa may reject focus on buttons when full keyboard access is
+            // disabled. A real text field is an eligible guard on every port.
+            auto* focus_guard = new wxTextCtrl(panel, wxID_ANY, "Focus guard", wxPoint(410, 20), wxSize(160, -1));
+            focus_guard->SetName("FFTextCtrl.focus_guard");
             begin("constructor_before_limit");
             auto* control = new FFTextCtrl(panel, wxString::FromUTF8("\xc3\xa9\xe4\xb8\xad"),
                 wxSize(360, 240), wxBORDER_NONE | wxTE_MULTILINE, "A wrapped hint for an empty editor.");
@@ -120,6 +135,15 @@ int main(int argc, char** argv) {
             auto* count = dynamic_cast<wxStaticText*>(wxWindow::FindWindowByName("FFTextCtrl.length", control));
             auto* hint = dynamic_cast<wxPanel*>(wxWindow::FindWindowByName("FFTextCtrl.hint", control));
             require(editor && count && hint, "actual native editor, counter and hint panel");
+            auto focus_away = [&] {
+                focus_guard->SetFocus(); pump();
+                wxWindow* actual = wxWindow::FindFocus();
+                std::printf("FOCUS_GUARD guard=%d editor=%d actual=%s\n",
+                    focus_guard->HasFocus(), editor->HasFocus(),
+                    actual ? actual->GetName().utf8_str().data() : "none");
+                require(focus_guard->HasFocus(), "native text guard actually receives focus");
+                require(!editor->HasFocus(), "editor actually loses focus before hint checks");
+            };
             require(editor->GetChildren().empty(), "native leaf has no unsupported child windows");
             require(count->GetParent() == control && hint->GetParent() != editor, "counter and hint owned outside native leaf");
             require(count->GetLabel() == "2/150", "initialized default limit and Unicode initial count");
@@ -139,8 +163,10 @@ int main(int argc, char** argv) {
             control->SetMaxLength(5);
             control->ChangeValue("");
             unsigned notifications = 0, parent_notifications = 0;
+            wxString last_notified_value;
             control->Bind(wxEVT_TEXT, [&](wxCommandEvent& event) {
                 ++notifications;
+                last_notified_value = event.GetString();
                 require(event.GetEventObject() == control && event.GetId() == control->GetId(), "public event identity");
                 require(event.GetString() == control->GetValue(), "event value already normalized");
                 require(count->GetLabel() == wxString::Format("%zu/5", control->GetValue().Length()), "counter updated before callback");
@@ -181,11 +207,46 @@ int main(int argc, char** argv) {
             control->GetSelection(&from, &to);
             require(from == 1 && to == 4 && control->GetStringSelection() == "bcd", "native selection API");
             clipboard("WXYZ");
+            const unsigned before_paste = notifications, before_parent_paste = parent_notifications;
             control->Paste();
+            std::printf("SELECTED_PASTE value=%s count=%s caret=%ld notified=%s events=%u parent_events=%u\n",
+                control->GetValue().utf8_str().data(), count->GetLabel().utf8_str().data(),
+                control->GetInsertionPoint(), last_notified_value.utf8_str().data(),
+                notifications - before_paste, parent_notifications - before_parent_paste);
             require(control->GetValue() == "aWXYe", "selected text frees capacity for paste");
             require(control->GetInsertionPoint() == 4, "native paste caret follows replacement");
             require(count->GetLabel() == "5/5", "selected replacement counter");
+            require(last_notified_value == "aWXYe", "paste callback observes final replacement, not intermediate deletion");
+            require(notifications == before_paste + 1 && parent_notifications == before_parent_paste + 1,
+                "selected paste emits one final public event and one parent event");
             require(!wxTheClipboard->IsOpened(), "clipboard ownership released");
+            control->SetValue("too long");
+            require(control->GetValue() == "aWXYe", "selected paste becomes accepted rollback history");
+            require(control->GetInsertionPoint() == 5 && count->GetLabel() == "5/5", "paste history rollback caret and counter");
+            done();
+
+            begin("selected_native_write_and_rollback");
+            control->SetValue("abcde"); control->SetSelection(1, 4);
+            const unsigned before_write = notifications, before_parent_write = parent_notifications;
+            control->WriteText("XY");
+            require(control->GetValue() == "aXYe" && count->GetLabel() == "4/5", "selected native write synchronizes final counter");
+            require(control->GetInsertionPoint() == 3, "selected native write retains native caret");
+            require(last_notified_value == "aXYe", "selected native write publishes final replacement");
+            require(notifications == before_write + 1 && parent_notifications == before_parent_write + 1,
+                "selected native write emits one final public event and one parent event");
+            control->SetSelection(1, 3);
+            const unsigned before_rejected_write = notifications;
+            control->WriteText("WXYZ");
+            require(control->GetValue() == "aXYe" && count->GetLabel() == "4/5", "oversized selected write restores whole accepted value");
+            require(control->GetInsertionPoint() == 4, "selected write rejection places caret after completed native write");
+            require(last_notified_value == "aXYe" && notifications == before_rejected_write + 1,
+                "rejected selected write publishes one restored value");
+            const unsigned before_rejected_append = notifications;
+            control->AppendText("zz");
+            require(control->GetValue() == "aXYe" && count->GetLabel() == "4/5", "oversized native append restores whole accepted value");
+            require(control->GetInsertionPoint() == 4, "append rejection places caret after completed native write");
+            require(last_notified_value == "aXYe" && notifications == before_rejected_append + 1,
+                "rejected append publishes one restored value");
             done();
 
             begin("native_keyboard_and_paste");
@@ -252,7 +313,19 @@ int main(int argc, char** argv) {
             done();
 
             begin("hint_focus_wrap_and_raster");
-            focus_guard->SetFocus(); pump();
+#ifdef __WXOSX_COCOA__
+            // Retain an actual observation of the original fixture's button
+            // assumption without making keyboard-navigation preferences a gate.
+            auto* original_button = new wxButton(panel, wxID_ANY, "Original focus probe", wxPoint(410, 70));
+            original_button->SetName("FFTextCtrl.original_button_focus_probe");
+            original_button->SetFocus(); pump();
+            wxWindow* observed_focus = wxWindow::FindFocus();
+            std::printf("COCOA_BUTTON_FOCUS shown=%d button=%d editor=%d actual=%s\n",
+                original_button->IsShownOnScreen(), original_button->HasFocus(), editor->HasFocus(),
+                observed_focus ? observed_focus->GetName().utf8_str().data() : "none");
+            original_button->Destroy(); pump();
+#endif
+            focus_away();
             control->SetTextHint(""); pump();
             require(!hint->IsShown(), "empty hint hidden");
             wxImage blank = capture(*control, "hint-empty.png");
@@ -268,7 +341,7 @@ int main(int argc, char** argv) {
             const wxPoint click = hint->ClientToScreen(wxPoint(8, 8));
             require(simulator.MouseMove(click.x, click.y) && simulator.MouseClick(), "native hint click"); pump();
             require(editor->HasFocus() && !hint->IsShown(), "hint click focuses editor and exposes input");
-            focus_guard->SetFocus(); pump();
+            focus_away();
             require(hint->IsShown(), "hint returns after empty editor loses focus");
             control->SetValue("text");
             require(!hint->IsShown(), "nonempty text hides hint");
@@ -277,7 +350,7 @@ int main(int argc, char** argv) {
             begin("keyboard_navigation_and_explicit_hint_lines");
             control->ChangeValue("");
             control->SetTextHint("First line\nSecond line");
-            focus_guard->SetFocus(); pump();
+            focus_away();
             require(text_row_groups(capture(*control, "hint-explicit-lines.png")) == 2, "explicit hint line breaks render");
             require(simulator.Char(WXK_TAB), "native tab into composite"); pump();
             require(editor->HasFocus() && !hint->IsShown(), "keyboard tab reaches editor through visible hint");

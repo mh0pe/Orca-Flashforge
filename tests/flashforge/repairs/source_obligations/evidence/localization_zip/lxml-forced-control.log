@@ -1,0 +1,14 @@
+FF_LOCALIZATION_XML_BACKEND=lxml.etree
+F
+======================================================================
+FAIL: test_xlsx_writer_preserves_types_formulas_and_unrelated_package_members (__main__.RepairedLocalizationTests.test_xlsx_writer_preserves_types_formulas_and_unrelated_package_members)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/orca-path-repairs/tests/flashforge/repairs/source_obligations/test_localization_repairs.py", line 228, in test_xlsx_writer_preserves_types_formulas_and_unrelated_package_members
+    self.assertEqual(getattr(new_info, field), getattr(old_info, field),
+AssertionError: 45 != 20 : ZIP container policy changed: xl/worksheets/sheet1.xml extract_version
+
+----------------------------------------------------------------------
+Ran 1 test in 0.016s
+
+FAILED (failures=1)

@@ -1,0 +1,22 @@
+{
+  "windows": {
+    "observed": "The selected-paste value aWXYe and caret 4 passed. Its public callback value/counter checks passed earlier, then the final counter failed. The exact stale counter string was not recorded in this attempt.",
+    "source": "https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/msw/textctrl.cpp",
+    "inference": "DoWriteText allows only the first EN_CHANGE during EM_REPLACESEL. A notification before the complete native replacement can therefore leave the composite counter and accepted history at an intermediate state. The replacement must be reconciled once native WriteText returns.",
+    "repair": "Block only child wxEVT_TEXT during native WriteText/AppendText with stack-scoped wxEventBlocker; restore handling, normalize final value/history/caret, update presentation, then publish one composite event. Paste uses that same boundary. Native keyboard edits continue through the real child OnText handler."
+  },
+  "macos": {
+    "observed": "The first 10 GUI cases passed. The fixture asked a button to take focus without checking that it did; the subsequent unfocused hint assertion failed. Its earlier raster is exactly black.",
+    "focus_source": "https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/osx/cocoa/window.mm",
+    "focus_inference": "Cocoa SetFocus checks canBecomeKeyView and can reject non-text controls when full keyboard access is disabled. This run did not log the actual focused window, so the cause remains an inference until the retained temporary-button diagnostic executes.",
+    "focus_repair": "Use a native text guard and assert actual focus ownership and editor focus loss. Log the original button focus result, destroy that temporary probe and pump events before keyboard traversal tests.",
+    "capture_source": "https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/osx/carbon/dcscreen.cpp",
+    "capture_source_observation": "The pinned Cocoa screen DC implementation leaves its image null on macOS 14.4 or later; modern SDK builds exclude the deprecated older capture branch. This explains the invalid saved black raster.",
+    "capture_repair": "Capture only the fixture-owned visible WindowServer window via system screencapture, retain the full PNG and process/geometry results, crop exact client pixels without resampling, and preserve all hint/image-change assertions. Capture denial remains a failure; no OS consent settings are modified."
+  },
+  "independent_review": {
+    "production": "APK bridge agent found no blocking issue in event duplication, empty writes, accepted-value undo history, subsequent native keyboard/Undo/Redo events or scoped exception cleanup. Exact wx3.2.12 MSW, GTK and Cocoa write paths notify synchronously before returning; the outer blocker finishes before final reconciliation. Cocoa textentry EventsSuppressor and synchronous SendTextUpdatedEventIfAllowed were inspected. Native Windows/macOS fixed-source execution remains required.",
+    "fixture": "Source-obligations agent found no blocking issue in focus guard lifecycle, own-window capture checks, screen coordinate convention, exact-pixel crop or explicit Cocoa/CoreGraphics linkage. Actual native execution remains required."
+  },
+  "limit": "Neither failed GUI attempt establishes a complete native platform pass. Native source coverage is retained only for the unchanged pre-fix source, with each compiler denominator and partial_or_failed_fixture scope intact."
+}

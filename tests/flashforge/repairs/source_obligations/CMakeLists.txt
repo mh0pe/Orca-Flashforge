@@ -21,7 +21,9 @@ add_library(glb_repair_production STATIC
 )
 target_compile_features(glb_repair_production PUBLIC cxx_std_17)
 target_include_directories(glb_repair_production PUBLIC "${CONVERSION_DIR}" "${ORCA_ROOT}/src")
-target_compile_definitions(glb_repair_production PUBLIC BOOST_LOG_DYN_LINK _GLIBCXX_ASSERTIONS)
+# Boost's imported targets select the matching static/shared logging ABI.
+# Forcing BOOST_LOG_DYN_LINK conflicts when the package selects static archives.
+target_compile_definitions(glb_repair_production PUBLIC _GLIBCXX_ASSERTIONS)
 target_precompile_headers(glb_repair_production PRIVATE <cmath> <climits> <cfloat> <memory> <cassert>)
 target_link_libraries(glb_repair_production PUBLIC Eigen3::Eigen
     Boost::log Boost::log_setup Boost::filesystem Boost::thread Boost::chrono Boost::atomic

@@ -1,0 +1,21 @@
+In file included from /content/orca-rebase-20261208/source/src/libslic3r/calib.hpp:5,
+                 from /content/orca-rebase-20261208/source/src/libslic3r/AppConfig.hpp:12,
+                 from /content/orca-rebase-20261208/source/src/libslic3r/PresetBundle.hpp:5,
+                 from /content/orca-choice-overload-20261208/repaired.cpp:20:
+/content/orca-rebase-20261208/source/src/libslic3r/GCode.hpp:558: warning: "ORCA_CHECK_GCODE_PLACEHOLDERS" redefined
+  558 | #define ORCA_CHECK_GCODE_PLACEHOLDERS 1
+      | 
+In file included from /content/orca-rebase-20261208/source/src/libslic3r/libslic3r.h:4,
+                 from /content/orca-rebase-20261208/source/src/libslic3r/Config.hpp:14,
+                 from /content/orca-rebase-20261208/source/src/slic3r/pchheader.hpp:185,
+                 from /content/orca-rebase-20261208/full-app-configure/src/slic3r/CMakeFiles/libslic3r_gui.dir/cmake_pch.hxx:5,
+                 from <command-line>:
+/content/orca-rebase-20261208/full-app-configure/src/libslic3r/libslic3r_version.h:17: note: this is the location of the previous definition
+   17 | #define ORCA_CHECK_GCODE_PLACEHOLDERS 0
+      | 
+In file included from /content/orca-rebase-20261208/source/src/slic3r/GUI/Monitor.hpp:52,
+                 from /content/orca-rebase-20261208/source/src/slic3r/GUI/MainFrame.hpp:21,
+                 from /content/orca-choice-overload-20261208/repaired.cpp:24:
+/content/orca-rebase-20261208/source/src/slic3r/GUI/SelectMachine.hpp:310: warning: extra tokens at end of #else directive [-Wendif-labels]
+  310 | #else if __APPLE__
+      | 
