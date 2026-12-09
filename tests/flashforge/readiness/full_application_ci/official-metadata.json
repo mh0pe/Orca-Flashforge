@@ -1,0 +1,155 @@
+{
+  "artifact": {
+    "created_at": "2026-12-09T02:27:59Z",
+    "digest": "sha256:46c1adeb56766e573f62c68f5b08df491eca598a7fd585873ea4ba981719419c",
+    "expired": false,
+    "expires_at": "2027-01-08T02:27:43Z",
+    "id": 16239979392,
+    "name": "flashforge-system-build-001be49796345b46d343b160727670b708b9d768",
+    "size_in_bytes": 151060279,
+    "updated_at": "2026-12-09T02:27:59Z",
+    "workflow_run": {
+      "head_branch": "fix/rebase-readiness-20261208",
+      "head_sha": "001be49796345b46d343b160727670b708b9d768",
+      "id": 48207190150
+    }
+  },
+  "workflow_run": {
+    "id": 48207190150,
+    "html_url": "https://github.com/mh0pe/Orca-Flashforge/actions/runs/48207190150",
+    "head_sha": "001be49796345b46d343b160727670b708b9d768",
+    "head_branch": "fix/rebase-readiness-20261208",
+    "name": "FlashForge complete Linux application build",
+    "path": ".github/workflows/flashforge-system-build.yml",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "run_number": 7,
+    "run_attempt": 1,
+    "created_at": "2026-12-09T01:43:07Z",
+    "run_started_at": "2026-12-09T01:43:07Z",
+    "updated_at": "2026-12-09T02:28:02Z"
+  },
+  "workflow_job": {
+    "id": 147973950724,
+    "run_id": 48207190150,
+    "html_url": "https://github.com/mh0pe/Orca-Flashforge/actions/runs/48207190150/job/147973950724",
+    "head_sha": "001be49796345b46d343b160727670b708b9d768",
+    "head_branch": "fix/rebase-readiness-20261208",
+    "name": "application",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "started_at": "2026-12-09T01:43:11Z",
+    "completed_at": "2026-12-09T02:28:01Z",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "steps": [
+      {
+        "completed_at": "2026-12-09T01:43:12Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "number": 1,
+        "started_at": "2026-12-09T01:43:11Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-09T01:43:21Z",
+        "conclusion": "success",
+        "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "number": 2,
+        "started_at": "2026-12-09T01:43:12Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-09T01:43:21Z",
+        "conclusion": "success",
+        "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+        "number": 3,
+        "started_at": "2026-12-09T01:43:21Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-09T01:44:34Z",
+        "conclusion": "success",
+        "name": "Install the complete native dependency graph",
+        "number": 4,
+        "started_at": "2026-12-09T01:43:21Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-09T01:44:38Z",
+        "conclusion": "success",
+        "name": "Configure the complete application",
+        "number": 5,
+        "started_at": "2026-12-09T01:44:34Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-09T02:27:42Z",
+        "conclusion": "success",
+        "name": "Compile and link Flash Studio",
+        "number": 6,
+        "started_at": "2026-12-09T01:44:38Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-09T02:27:43Z",
+        "conclusion": "success",
+        "name": "Verify the produced executable and dynamic dependencies",
+        "number": 7,
+        "started_at": "2026-12-09T02:27:42Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-09T02:27:43Z",
+        "conclusion": "success",
+        "name": "Record the final link command and source state",
+        "number": 8,
+        "started_at": "2026-12-09T02:27:43Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-09T02:27:43Z",
+        "conclusion": "skipped",
+        "name": "Preserve compiled inputs after an application build failure",
+        "number": 9,
+        "started_at": "2026-12-09T02:27:43Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-09T02:27:59Z",
+        "conclusion": "success",
+        "name": "Preserve application build evidence",
+        "number": 10,
+        "started_at": "2026-12-09T02:27:43Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-09T02:27:59Z",
+        "conclusion": "success",
+        "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+        "number": 19,
+        "started_at": "2026-12-09T02:27:59Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-09T02:28:00Z",
+        "conclusion": "success",
+        "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "number": 20,
+        "started_at": "2026-12-09T02:27:59Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-09T02:28:00Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "number": 21,
+        "started_at": "2026-12-09T02:28:00Z",
+        "status": "completed"
+      }
+    ]
+  }
+}

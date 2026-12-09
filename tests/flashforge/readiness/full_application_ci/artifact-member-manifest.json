@@ -1,0 +1,117 @@
+[
+  {
+    "path": "application-results/apt-install.log",
+    "bytes": 261778,
+    "sha256": "ac72d30e728fec88787593b7d149ce75497d414dede1ebf4e688d3d88a5ddfa6"
+  },
+  {
+    "path": "application-results/apt-update.log",
+    "bytes": 2365,
+    "sha256": "8a4daf09a6a8a062fea3b013f92083a30a0440a500b751c5210a7a5f8890a416"
+  },
+  {
+    "path": "application-results/build.log",
+    "bytes": 579435,
+    "sha256": "be99f21f3999caf498e04a1429e522c4e8df5aa00017b02b19c5e2e9027f5b96"
+  },
+  {
+    "path": "application-results/cmake-version.txt",
+    "bytes": 92,
+    "sha256": "246a2f1394c1f89d947b498ec32196bac864589d0a4aa532c7990a6e011e9fa8"
+  },
+  {
+    "path": "application-results/compiler-version.txt",
+    "bytes": 249,
+    "sha256": "b240ade48d7a4743cb2e7940990dd5a8dbc15120543c7eadd9541435edd2efd2"
+  },
+  {
+    "path": "application-results/configure.log",
+    "bytes": 6181,
+    "sha256": "e64be3eb8b67425aefcb1d351256cb200bb016a6830a66d33bcb1fd4e5cc822b"
+  },
+  {
+    "path": "application-results/executable-format.txt",
+    "bytes": 266,
+    "sha256": "f22ce45642c7571444f1aea395670bbd53261c6b0a94ea3211e65ba0a77901c3"
+  },
+  {
+    "path": "application-results/executable.sha256.txt",
+    "bytes": 101,
+    "sha256": "99180c6b39ce16fccf05d467bca7a49edbf88332bae174cb68ae9d6a8ae25c09"
+  },
+  {
+    "path": "application-results/link-command.txt",
+    "bytes": 6383,
+    "sha256": "6c2feebabd7757f68685367d15e05aac04b595683c7e8acf454f0eec5e5c2d18"
+  },
+  {
+    "path": "application-results/loaded-dependencies.txt",
+    "bytes": 17827,
+    "sha256": "1d71dce5c54b01a62a1245abb775aaf3c97ba014ce835a4a1d6a3292708c732e"
+  },
+  {
+    "path": "application-results/memory.txt",
+    "bytes": 207,
+    "sha256": "985ebcd6a481ff5ac312b1ae0215c36a7a9e67078ab43c55454d737e6db39bdc"
+  },
+  {
+    "path": "application-results/packages.txt",
+    "bytes": 63633,
+    "sha256": "9688ae35aa68729b8f428daa9d1f002d8c0c206e26efdb9b367d19369345237b"
+  },
+  {
+    "path": "application-results/source-after-build-status.txt",
+    "bytes": 46,
+    "sha256": "03459d9e55571ab151f7c4c3e993727c6d02c3c0c47b4048067cc44ad5c19d57"
+  },
+  {
+    "path": "application-results/source-after-build.patch",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "application-results/source-after-build.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "application-results/source-commit.txt",
+    "bytes": 41,
+    "sha256": "2e259e5493e56037e77be92ab9e92b3f8a2e62979a8b33d1b84b59f66aff6a7c"
+  },
+  {
+    "path": "application-results/source-status.txt",
+    "bytes": 24,
+    "sha256": "205e414352d76cd0808cd2f9dcae6ccb2e914dc2651e661cc02b7705b6e8e9f7"
+  },
+  {
+    "path": "application-results/storage.txt",
+    "bytes": 436,
+    "sha256": "0f8848340bfb4d586e7512d1c8bdfdfd564816e9e937b45a67d883f5248b0e7b"
+  },
+  {
+    "path": "application-results/wx-version.txt",
+    "bytes": 8,
+    "sha256": "53549579ba76ce7d6a9f4e66b168ac94087e644141b81014646454eaecc48242"
+  },
+  {
+    "path": "application-build/CMakeCache.txt",
+    "bytes": 236162,
+    "sha256": "e04d0415af4b829cdc53f203d4d48245050f5b36088ea91c0d145b6477cb1bf5"
+  },
+  {
+    "path": "application-build/compile_commands.json",
+    "bytes": 2025032,
+    "sha256": "676acceb5c0690d499da1e59bf2c64e13902e52f7e40ac3f67033a5ae019e5c7"
+  },
+  {
+    "path": "application-build/CMakeFiles/CMakeConfigureLog.yaml",
+    "bytes": 67706,
+    "sha256": "7964a10d04cd892eaafc9a08e78b42ebb43d16b0638966cc465bd613b7ea8149"
+  },
+  {
+    "path": "application-build/src/Flash Studio",
+    "bytes": 602475424,
+    "sha256": "4746a74997f25d21ea476d56e5d244135d88fdd0bed6f065ac7f526b9f369eac"
+  }
+]

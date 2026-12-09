@@ -1,0 +1,151 @@
+{
+  "schema_version": 2,
+  "scope": "repaired FFTextCtrl production source with actual native wx widgets",
+  "historical_original_source_coverage_credit": false,
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "sources_sha256": {
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293",
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": "eeed5c9222d80d300835007f39d99b00360ed9281963c8b1359ef7da561c5b2b",
+    "tests/flashforge/text_controls_portable/CMakeLists.txt": "9e22662657880d0de07efcb72304583406f3c3beecac9de2b7cefd80e4fbd268",
+    "tests/flashforge/text_controls_portable/test_fftextctrl.cpp": "3a3e7815283102c5586d53ef696f5f48a5e46b03d991bb72e7dda5bed37a225c",
+    "tests/flashforge/text_controls_portable/assertions_enabled.cmake": "2479183268bbecc043f435fe769329e88a37f594f1b1ca8136f588906b4d5ae8",
+    "tests/flashforge/text_controls_portable/capture_cocoa.hpp": "907e8344d0aee76728232bc4d3be7b91bb49994d1b0c750b68e8595987f68ab2",
+    "tests/flashforge/text_controls_portable/capture_cocoa.mm": "cc837443b11a732a9b51202efd33992eec73220d790c9d7632a8b8f7818dffd7",
+    "tests/flashforge/text_controls_portable/run_native.py": "71ae6773fcf6751381af5cf136fddd11d48a229a6a0b17a2571b5aa36ce3fa61",
+    "tests/flashforge/text_controls_portable/coverage_tools.py": "b9d6257e8aedce9ef17a1482d782f657c3f070d6d64d08348dd19913d951b33a",
+    "tests/flashforge/text_controls_portable/test_coverage_tools.py": "eb3132864975d2bbeb693aec5964aee158f127d1af13cb844836a515e9f304a7",
+    "tests/flashforge/text_controls_portable/run.py": "4639ce952a8a04bf63e89f3ef2c9476dc3a55bdd0dca1d96cd4e2d90092b0ef7"
+  },
+  "commands": [
+    {
+      "name": "configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/runner/work/Orca-Flashforge/Orca-Flashforge/tests/flashforge/text_controls_portable",
+        "-B",
+        "/home/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/text-controls",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-GNinja"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/text-controls",
+        "--config",
+        "Debug",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "loaded_dependencies",
+      "argv": [
+        "ldd",
+        "/home/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/text-controls/fftextctrl_regression"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/text-controls",
+        "-C",
+        "Debug",
+        "--output-on-failure"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "gcov-version",
+      "argv": [
+        "/usr/bin/gcov-13",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "gcov-export",
+      "argv": [
+        "/usr/bin/gcov-13",
+        "-j",
+        "-b",
+        "-c",
+        "/home/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/text-controls/CMakeFiles/fftextctrl_regression.dir/home/runner/work/Orca-Flashforge/Orca-Flashforge/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp.gcno"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "coverage_toolchain": {
+    "backend": "gcov",
+    "compiler_id": "GNU",
+    "compiler_version": "13.3.0"
+  },
+  "binary": {
+    "path": "/home/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/text-controls/fftextctrl_regression",
+    "sha256": "49b63e48ee8ee56a0b5a730745c1ec63cfc9cbcbfa057fe7f7f3b5aa1c00a8d5"
+  },
+  "native_environment": "wx=wxWidgets 3.2.4 port=wxGTK wx_debug_level=1",
+  "completed_cases": 15,
+  "assertions": 227,
+  "native_status": "passed",
+  "coverage_collection": {
+    "backend": "gcov",
+    "toolchain": {
+      "backend": "gcov",
+      "compiler_id": "GNU",
+      "compiler_version": "13.3.0"
+    },
+    "status": "collected",
+    "tools": {
+      "gcov": {
+        "path": "/usr/bin/gcov-13",
+        "version": "gcov (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+      }
+    },
+    "compiler_path": "/usr/bin/x86_64-linux-gnu-g++-13",
+    "artifact_sha256": {
+      "CMakeFiles/fftextctrl_regression.dir/home/runner/work/Orca-Flashforge/Orca-Flashforge/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp.gcda": "df035fdcade7e6c229fd47e9c99ed80164ccc0ae5813d54c3385b285f6945c71",
+      "CMakeFiles/fftextctrl_regression.dir/home/runner/work/Orca-Flashforge/Orca-Flashforge/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp.gcno": "0cceb0f5fe49205a4c698387b77e741b342b70c834757fe8b1784578a3353d27",
+      "CMakeFiles/fftextctrl_regression.dir/test_fftextctrl.cpp.gcda": "c31f376720e0581a84093dcdf8c09d50e1c3ae302222587392865187418ff1a6",
+      "CMakeFiles/fftextctrl_regression.dir/test_fftextctrl.cpp.gcno": "37b978eed8f1c8defc53e0c6f8baad06f8b1737f49a83502f6dd1f170f83de48",
+      "coverage/FFTextCtrl.cpp.gcov.json.gz": "711940dd77786efb0ec6209a22c263a6d714164ac99dcd61c2ab767928f38c0a"
+    },
+    "execution_scope": "complete_fixture"
+  },
+  "repaired_source_coverage": {
+    "backend": "gcov",
+    "export_format_version": "1",
+    "producer_version": "13.3.0",
+    "source": "/home/runner/work/Orca-Flashforge/Orca-Flashforge/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp",
+    "metrics": {
+      "line_records": {
+        "count": 187,
+        "covered": 184
+      },
+      "unique_lines": {
+        "count": 187,
+        "covered": 184
+      },
+      "functions": {
+        "count": 41,
+        "covered": 41
+      },
+      "raw_branch_outcomes": {
+        "count": 292,
+        "covered": 154
+      }
+    },
+    "metric_semantics": "GCC emitted records; unique lines merge repeated line numbers. Raw branches include compiler exception edges.",
+    "source_sha256": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293"
+  },
+  "status": "passed",
+  "sources_unchanged": true
+}

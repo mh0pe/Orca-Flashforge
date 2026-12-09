@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "artifact_directory": "/tmp/orca-ci-component-evidence/48207199690/ubuntu/localization",
+  "report_sha256": "8dc3ab1a01c6930218f0cb9560467da19ec7352cfe3d868de518aeb3a7d93d21",
+  "coverage_database_sha256": "347655db817d05d8520cc94101e716b07546e9c78c2ac5f5552cbda27b247970",
+  "coverage_version": "7.6.1",
+  "database_reanalysis_matches_all_file_lines_and_arcs": true,
+  "database_bytes_unchanged": true,
+  "source_files": 13,
+  "covered_statements": 621,
+  "statement_denominator": 621,
+  "covered_branch_arcs": 280,
+  "branch_arc_denominator": 280,
+  "control_source_copies_verified": 52,
+  "controls": [
+    {
+      "name": "restore-blank-source-defect",
+      "verified_python_files": 13,
+      "restored_file": "convertXlsxToMultiPo.py",
+      "restored_source_sha256": "bd5de6daf1cc2404e4e79593832d5acdc56719b6442737d180a2fb17e6a39306",
+      "log_sha256": "29b4d49198d69c527894ae4845b209ca1cac92db898a5799e5be0fbe74d9ee26"
+    },
+    {
+      "name": "restore-nonprogress-loop",
+      "verified_python_files": 13,
+      "restored_file": "AutoMergeXlsx.py",
+      "restored_source_sha256": "17d8f596d57080e774f2e4a792b3d87ae54810f5a41438202d78705cc4e68673",
+      "log_sha256": "955f35daa8aa3c3d3f8177d7836d1f03184c26d10029dece98bab32dcd706499"
+    },
+    {
+      "name": "restore-po-export-cr-loss",
+      "verified_python_files": 13,
+      "restored_file": "convertPoToXlsx.py",
+      "restored_source_sha256": "a872eb676fbd32f6914426cd5954542ffafbe5ecd8ed3ca363181e03bc8e9a63",
+      "log_sha256": "a7067be84b1f36af6658eccf393305e389f877e730122814d7e592ff203df656"
+    },
+    {
+      "name": "restore-unfinished-export-cr-loss",
+      "verified_python_files": 13,
+      "restored_file": "AutoGetUnfinishedXlsx.py",
+      "restored_source_sha256": "3e14a852283ae46b3089c71b8a9e65c5ce9fc1c7c71c5bef0a174d3d81b8c438",
+      "log_sha256": "d944bb61bfe92b530bf734a810ff46d8274bd5ec658f78940367963c1bf5bfb8"
+    }
+  ],
+  "historical_coverage_credited": false,
+  "verifier_sha256": "8b6a63ed53e838f05e0fb53f6ff73a5854fad9e535dbaa3b7a54c9b030b763a5"
+}

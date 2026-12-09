@@ -1,0 +1,61 @@
+{
+  "artifacts": [
+    {
+      "id": 16239242268,
+      "name": "flashforge-regressions-macos-15-7be038c5c3e92194cfcca99b9cd6c0551ed5a83e",
+      "size_in_bytes": 1806726,
+      "url": "https://api.github.com/repos/mh0pe/Orca-Flashforge/actions/artifacts/16239242268",
+      "archive_download_url": "https://api.github.com/repos/mh0pe/Orca-Flashforge/actions/artifacts/16239242268/zip",
+      "expired": false,
+      "created_at": "2026-12-09T01:48:19Z",
+      "expires_at": "2027-01-08T01:48:17Z",
+      "updated_at": "2026-12-09T01:48:19Z",
+      "digest": "sha256:d4e44224884081681cd681a315d0a352058b95fbe48ade5f07f39914cfb21a5b",
+      "workflow_run": {
+        "id": 48207199690,
+        "repository_id": 1486783439,
+        "head_repository_id": 1486783439,
+        "head_branch": "fix/rebase-readiness-20261208",
+        "head_sha": "001be49796345b46d343b160727670b708b9d768"
+      }
+    },
+    {
+      "id": 16239173466,
+      "name": "flashforge-regressions-ubuntu-24.04-7be038c5c3e92194cfcca99b9cd6c0551ed5a83e",
+      "size_in_bytes": 5219736,
+      "url": "https://api.github.com/repos/mh0pe/Orca-Flashforge/actions/artifacts/16239173466",
+      "archive_download_url": "https://api.github.com/repos/mh0pe/Orca-Flashforge/actions/artifacts/16239173466/zip",
+      "expired": false,
+      "created_at": "2026-12-09T01:45:18Z",
+      "expires_at": "2027-01-08T01:45:17Z",
+      "updated_at": "2026-12-09T01:45:18Z",
+      "digest": "sha256:963684da1528043efeb5a0b163bfd80e4631281946ca981c446392057e8fe416",
+      "workflow_run": {
+        "id": 48207199690,
+        "repository_id": 1486783439,
+        "head_repository_id": 1486783439,
+        "head_branch": "fix/rebase-readiness-20261208",
+        "head_sha": "001be49796345b46d343b160727670b708b9d768"
+      }
+    },
+    {
+      "id": 16239148176,
+      "name": "flashforge-regressions-windows-2022-7be038c5c3e92194cfcca99b9cd6c0551ed5a83e",
+      "size_in_bytes": 8087480,
+      "url": "https://api.github.com/repos/mh0pe/Orca-Flashforge/actions/artifacts/16239148176",
+      "archive_download_url": "https://api.github.com/repos/mh0pe/Orca-Flashforge/actions/artifacts/16239148176/zip",
+      "expired": false,
+      "created_at": "2026-12-09T01:54:57Z",
+      "expires_at": "2027-01-08T01:54:55Z",
+      "updated_at": "2026-12-09T01:54:57Z",
+      "digest": "sha256:6eb0be72c0c9ab9bd9a9348c511894162f86d219b6b21484491d0c542664a690",
+      "workflow_run": {
+        "id": 48207199690,
+        "repository_id": 1486783439,
+        "head_repository_id": 1486783439,
+        "head_branch": "fix/rebase-readiness-20261208",
+        "head_sha": "001be49796345b46d343b160727670b708b9d768"
+      }
+    }
+  ]
+}

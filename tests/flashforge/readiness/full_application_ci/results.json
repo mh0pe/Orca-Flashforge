@@ -1,0 +1,253 @@
+{
+  "source": {
+    "source_commit": "001be49796345b46d343b160727670b708b9d768",
+    "source_tree": "412791bbf7b8822d942bfbc317acbb665dfc1fd5",
+    "source_files": {
+      ".github/workflows/flashforge-system-build.yml": {
+        "bytes": 5735,
+        "sha256": "2de4f94f9eeccaa757c602e4312ea16401979510c46254ae162ca932e7663f00"
+      },
+      "CMakeLists.txt": {
+        "bytes": 33669,
+        "sha256": "e4e20c19c2720434460d2de11052b602fd173699b4d97c071bb67b35a6ee8508"
+      },
+      "src/CMakeLists.txt": {
+        "bytes": 12749,
+        "sha256": "cc438c0ade01ea010ed0885a3506205f13df9835277363eee6226777551583bc"
+      },
+      "src/slic3r/CMakeLists.txt": {
+        "bytes": 25181,
+        "sha256": "1dcb6a9840c78ea81d1849606747089223306252453c9ee583f0588679153846"
+      },
+      "cmake/modules/WxWebKit.cmake": {
+        "bytes": 3966,
+        "sha256": "28126af27946a97e307cabd384242ef0c8f79f592372d29339e9ff6701ae21c4"
+      },
+      "src/slic3r/GUI/Widgets/WebView.cpp": {
+        "bytes": 16138,
+        "sha256": "e451d6e9f47da4471e9666e57b0930ed6290164a3a445e1eb3b4c6cdb096acba"
+      },
+      "src/slic3r/GUI/PhysicalPrinterDialog.cpp": {
+        "bytes": 31917,
+        "sha256": "137c4f32e6724ef3805b29fba2fcd48095cca3c884464bdf5235a48732e1919e"
+      },
+      "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": {
+        "bytes": 10208,
+        "sha256": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293"
+      }
+    }
+  },
+  "ci": {
+    "repository": "mh0pe/Orca-Flashforge",
+    "run_id": 48207190150,
+    "job_id": 147973950724,
+    "run_number": 7,
+    "run_attempt": 1,
+    "url": "https://github.com/mh0pe/Orca-Flashforge/actions/runs/48207190150",
+    "status": "completed",
+    "conclusion": "success",
+    "runner_labels": [
+      "ubuntu-24.04"
+    ],
+    "compile_started_at": "2026-12-09T01:44:38Z",
+    "compile_completed_at": "2026-12-09T02:27:42Z",
+    "compile_duration_seconds": 2584,
+    "steps": [
+      {
+        "name": "Configure the complete application",
+        "conclusion": "success",
+        "started_at": "2026-12-09T01:44:34Z",
+        "completed_at": "2026-12-09T01:44:38Z"
+      },
+      {
+        "name": "Compile and link Flash Studio",
+        "conclusion": "success",
+        "started_at": "2026-12-09T01:44:38Z",
+        "completed_at": "2026-12-09T02:27:42Z"
+      },
+      {
+        "name": "Verify the produced executable and dynamic dependencies",
+        "conclusion": "success",
+        "started_at": "2026-12-09T02:27:42Z",
+        "completed_at": "2026-12-09T02:27:43Z"
+      },
+      {
+        "name": "Record the final link command and source state",
+        "conclusion": "success",
+        "started_at": "2026-12-09T02:27:43Z",
+        "completed_at": "2026-12-09T02:27:43Z"
+      },
+      {
+        "name": "Preserve compiled inputs after an application build failure",
+        "conclusion": "skipped",
+        "started_at": "2026-12-09T02:27:43Z",
+        "completed_at": "2026-12-09T02:27:43Z"
+      },
+      {
+        "name": "Preserve application build evidence",
+        "conclusion": "success",
+        "started_at": "2026-12-09T02:27:43Z",
+        "completed_at": "2026-12-09T02:27:59Z"
+      }
+    ]
+  },
+  "artifact": {
+    "id": 16239979392,
+    "name": "flashforge-system-build-001be49796345b46d343b160727670b708b9d768",
+    "bytes": 151060279,
+    "sha256": "46c1adeb56766e573f62c68f5b08df491eca598a7fd585873ea4ba981719419c",
+    "official_size_and_digest_verified": true,
+    "zip_crc_verified": true,
+    "members": 23,
+    "executable_in_git": false
+  },
+  "build": {
+    "last_step": {
+      "current": 598,
+      "total": 598,
+      "action": "Linking CXX executable \"src/Flash Studio\""
+    },
+    "ninja_failure_markers": [],
+    "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "cmake": "cmake version 3.31.10",
+    "wx": "3.2.4.0",
+    "selected_cache": {
+      "CMAKE_BUILD_TYPE": "Debug",
+      "CMAKE_CXX_COMPILER": "/usr/bin/g++-13",
+      "CMAKE_CXX_FLAGS_DEBUG": "-O0 -g1",
+      "CMAKE_C_FLAGS_DEBUG": "-O0 -g1",
+      "OSMESA_LIBRARY": "/usr/lib/x86_64-linux-gnu/libOSMesa.so",
+      "SLIC3R_BUILD_TESTS": "ON",
+      "SLIC3R_GTK": "3",
+      "SLIC3R_GUI": "ON",
+      "SLIC3R_PCH": "ON",
+      "SLIC3R_STATIC": "OFF",
+      "CMAKE_GENERATOR": "Ninja"
+    },
+    "selected_packages": {
+      "g++-13": "13.3.0-6ubuntu2~24.04.1",
+      "libboost-all-dev": "1.83.0.1ubuntu2",
+      "libeigen3-dev": "3.4.0-4build0.1",
+      "libjavascriptcoregtk-4.1-0:amd64": "2.52.6-0ubuntu0.24.04.2",
+      "libosmesa6:amd64": "25.1.7-1ubuntu2~24.04.2",
+      "libosmesa6-dev:amd64": "25.1.7-1ubuntu2~24.04.2",
+      "libwebkit2gtk-4.1-0:amd64": "2.52.6-0ubuntu0.24.04.2",
+      "libwebkit2gtk-4.1-dev": "2.52.6-0ubuntu0.24.04.2",
+      "libwxgtk-webview3.2-dev:amd64": "3.2.4+dfsg-4build1",
+      "libwxgtk3.2-dev:amd64": "3.2.4+dfsg-4build1"
+    },
+    "configured_compile_command_entries": 629,
+    "tests_executed_by_this_job": false,
+    "link_dependencies": {
+      "libOSMesa.so": true,
+      "libwebkit2gtk-4.1.so": true,
+      "libjavascriptcoregtk-4.1.so": true
+    }
+  },
+  "executable": {
+    "archive_path": "application-build/src/Flash Studio",
+    "bytes": 602475424,
+    "sha256": "4746a74997f25d21ea476d56e5d244135d88fdd0bed6f065ac7f526b9f369eac",
+    "matches_ci_digest": true,
+    "ci_regular_executable_check_succeeded": true,
+    "format": "application-build/src/Flash Studio: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=dc14b4f2a4fbc9a17f5460cb8c561ff402515315, for GNU/Linux 3.2.0, with debug_info, not stripped",
+    "elf_needed": [
+      "libstdc++.so.6",
+      "libqhullcpp.so.8.0",
+      "libqhull_r.so.8.0",
+      "libtbbmalloc.so.2",
+      "libboost_log.so.1.83.0",
+      "libboost_filesystem.so.1.83.0",
+      "libboost_locale.so.1.83.0",
+      "libboost_thread.so.1.83.0",
+      "libboost_chrono.so.1.83.0",
+      "libmpfr.so.6",
+      "libgmp.so.10",
+      "libpng16.so.16",
+      "libTKXDESTEP.so.7",
+      "libTKXCAF.so.7",
+      "libTKLCAF.so.7",
+      "libGL.so.1",
+      "libX11.so.6",
+      "libTKMesh.so.7",
+      "libTKPrim.so.7",
+      "libTKTopAlgo.so.7",
+      "libTKBRep.so.7",
+      "libTKMath.so.7",
+      "libTKernel.so.7",
+      "libtbb.so.12",
+      "libjpeg.so.8",
+      "libopencv_imgproc.so.406",
+      "libopencv_core.so.406",
+      "libnoise.so.0",
+      "libopenvdb.so.10.0",
+      "libboost_iostreams.so.1.83.0",
+      "libImath-3_1.so.29",
+      "libm.so.6",
+      "libnlopt.so.0",
+      "libGLEW.so.2.2",
+      "libwx_baseu-3.2.so.0",
+      "libwx_gtk3u_core-3.2.so.0",
+      "libwx_gtk3u_html-3.2.so.0",
+      "libwx_gtk3u_gl-3.2.so.0",
+      "libwx_gtk3u_aui-3.2.so.0",
+      "libwx_baseu_net-3.2.so.0",
+      "libwx_gtk3u_media-3.2.so.0",
+      "libwx_gtk3u_webview-3.2.so.0",
+      "libexpat.so.1",
+      "libglfw.so.3",
+      "libcurl.so.4",
+      "libcrypto.so.3",
+      "libdbus-1.so.3",
+      "libspnav.so.0",
+      "libwebkit2gtk-4.1.so.0",
+      "libgtk-3.so.0",
+      "libglib-2.0.so.0",
+      "libgobject-2.0.so.0",
+      "libgstreamer-1.0.so.0",
+      "libgstbase-1.0.so.0",
+      "libfontconfig.so.1",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux-x86-64.so.2"
+    ],
+    "readelf_returncode": 0,
+    "application_launched": false
+  },
+  "dynamic_dependencies": {
+    "basis": "Workflow-retained ldd output from the actual GitHub runner; no local ldd or application launch",
+    "resolved_named_libraries": 221,
+    "resolved_absolute_entries": {
+      "ld-linux-x86-64.so.2": "/lib64/ld-linux-x86-64.so.2"
+    },
+    "direct_elf_needed_entries": 58,
+    "nonmapping_entries": [
+      "linux-vdso.so.1 (0x00007fe97b548000)",
+      "/lib64/ld-linux-x86-64.so.2 (0x00007fe97b54a000)"
+    ],
+    "unresolved_entries": [],
+    "all_direct_elf_needed_libraries_recorded_as_resolved": true,
+    "webkit": "/lib/x86_64-linux-gnu/libwebkit2gtk-4.1.so.0",
+    "javascriptcore": "/lib/x86_64-linux-gnu/libjavascriptcoregtk-4.1.so.0"
+  },
+  "source_state": {
+    "before_status": "?? application-results/\n",
+    "after_status": "?? application-build/\n?? application-results/\n",
+    "tracked_diff_empty": true,
+    "tracked_binary_patch_empty": true,
+    "tracked_source_changes_reported": false,
+    "generated_untracked_directories": [
+      "application-build/",
+      "application-results/"
+    ]
+  },
+  "scope_limits": [
+    "Linux x86-64 Debug build against distribution dependencies only.",
+    "The workflow built the application target; SLIC3R_BUILD_TESTS=ON does not mean this job ran the test suite.",
+    "No application launch, GUI startup, WebKit page or JavaScript execution, release packaging, backend delivery or physical print is established.",
+    "No original-source runtime coverage credit is added."
+  ],
+  "inspection_notes": [
+    "The first audit counted only ldd arrow mappings and therefore rejected the resolved ld-linux interpreter. The corrected audit also accepts the recorded absolute interpreter path; the raw CI evidence is unchanged."
+  ]
+}

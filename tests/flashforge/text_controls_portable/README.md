@@ -7,6 +7,47 @@ constructor and wxMSW diagnostic receipts remain unchanged under `diagnostics/`.
 These repaired-source observations grant no retrospective coverage credit to
 the frozen original source.
 
+## Current native result
+
+The complete focused suite passes on actual Linux GTK, macOS Cocoa and Windows
+MSW in [GitHub run 48207199690](https://github.com/mh0pe/Orca-Flashforge/actions/runs/48207199690).
+The published head `001be49796345b46d343b160727670b708b9d768` and actual merge
+checkout `7be038c5c3e92194cfcca99b9cd6c0551ed5a83e` have the same Git tree,
+`412791bbf7b8822d942bfbc317acbb665dfc1fd5`. Each run independently preserves
+unchanged hashes for all 11 production, fixture and collector inputs. The native
+binary and all recorded coverage artifacts were also hash-verified.
+
+| Actual native platform | Fixture result | Compiler-native production coverage |
+| --- | --- | --- |
+| Linux wxGTK 3.2.4, GCC 13.3 | 15 cases, 227 assertions, seven parser tests pass | GCOV lines 184/187, functions 41/41, raw branch outcomes 154/292 |
+| macOS wxCocoa 3.2.12, AppleClang 17 | 15 cases, 303 assertions, seven parser tests pass | LLVM lines 209/215, functions 41/41, regions 102/108, branches 40/52 |
+| Windows wxMSW 3.2.12, GCC 16.2 | 15 cases, 228 assertions, seven parser tests pass | GCOV lines 184/187, functions 41/41, raw branch outcomes 162/308 |
+
+All three use real assertion-enabled native wxWidgets controls. The active
+event loop, checked native modifier state, bounded keyboard paste, final
+callback value and exactly one public and parent event pass on each platform.
+Native typing, Unicode and multiline selection, rollback/history, rendered hint
+wrapping, genuine hint clicks, Tab traversal and queued-owner cleanup also pass.
+The Windows run confirms that activating the GUI loop lets the existing native
+input sequence reach the control without a production or injection change.
+
+The production SHA-256 is
+`31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293`;
+the fixture SHA-256 is
+`3a3e7815283102c5586d53ef696f5f48a5e46b03d991bb72e7dda5bed37a225c`.
+`receipts/native-three-platform-20261208/` retains source-bound results, raw
+native transcripts, convenient wrapping images and original GitHub artifact
+identities. Its 137-entry archive contains the exact inputs, actual executables,
+raw profiles/exports, all raster images, SDK probe evidence and tree binding.
+Archive SHA-256:
+`d1fdee1375a55f58577d6ee22b63c9dca60ae2891df69312e6712d9d319a1e62`
+(2,296,380 bytes). Gzip and tar timestamps are fixed at zero for this archive.
+
+The per-compiler denominators remain separate, and this is not complete branch
+coverage. It establishes this repaired-source native integration suite, not a
+full application build or every application interaction. Earlier failures,
+restored-source controls and frozen-original coverage gates remain unchanged.
+
 ## Repair
 
 FFTextCtrl is now a `wxPanel` containing a native editor, a counter and a separate
@@ -378,8 +419,9 @@ The original pasted-value, count, caret and public-event checks remain.
 [`DoKey`](https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/msw/uiaction.cpp)
 uses `keybd_event` and returns true unconditionally, so its return value alone
 is not evidence that the operating system delivered input. The checked native
-held state and final paste behavior remain the meaningful gates. These changes
-are verified on GTK below; corrected Cocoa and Windows execution is pending.
+held state and final paste behavior remain the meaningful gates. At this
+receipt stage the changes were verified on GTK below, with corrected Cocoa
+and Windows execution still pending.
 
 `receipts/native-modifier-ci-20261208/` retains both actual failed native runs,
 SDK successes, exact previous source inputs, executables, raw profiles and
@@ -476,7 +518,8 @@ loop are destroyed before wxEntryCleanup. Production code, input injection,
 the pump implementation and all existing semantic and rendered-pixel gates
 remain unchanged. The corrected fixture passes actual GTK **15 cases and 227
 assertions**, plus seven parser tests, with the same production coverage.
-Its actual Windows and macOS execution remains the next validation gate.
+At this stage its actual Windows and macOS execution was the next validation
+gate. The current result above records those subsequent complete native passes.
 
 `receipts/native-loop-ci-20261208/` retains the genuine Linux/Cocoa passes,
 Windows failure, exact inputs, executables, raster images, raw profiles,
@@ -553,9 +596,9 @@ images, raw profiles and export, with a 31-entry SHA-256 manifest. Archive
 SHA-256: `ed5499cf075d24084ae0c6d213c852a5e729cc7dcb60caf9ff255f058586778d`
 (574,225 bytes). The earlier native receipt remains unchanged.
 
-Native Windows and macOS execution remains a separate validation obligation.
-This Linux run provides no evidence of either operating system, and the earlier
-Wine diagnostics are not counted as Windows operating-system coverage. This
+These historical Linux runs alone provide no Windows or macOS evidence; the
+subsequent current result above records their separate actual native execution.
+The earlier Wine diagnostics are not counted as Windows operating-system coverage. This
 focused test also does not establish a full Orca-Flashforge application build,
 native clipboard-open failure, accessibility behavior or every inherited
 `wxTextCtrl` API beyond the explicitly forwarded methods and audited callers.

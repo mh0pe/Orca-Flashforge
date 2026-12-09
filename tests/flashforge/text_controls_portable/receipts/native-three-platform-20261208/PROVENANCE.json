@@ -1,0 +1,235 @@
+{
+  "scope": "Complete focused repaired-source FFTextCtrl native regression on real Linux GTK, macOS Cocoa and Windows MSW",
+  "run_id": 48207199690,
+  "url": "https://github.com/mh0pe/Orca-Flashforge/actions/runs/48207199690",
+  "published_head": "001be49796345b46d343b160727670b708b9d768",
+  "merge_checkout": "7be038c5c3e92194cfcca99b9cd6c0551ed5a83e",
+  "exact_tree_for_both": "412791bbf7b8822d942bfbc317acbb665dfc1fd5",
+  "production_sha256": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293",
+  "fixture_sha256": "3a3e7815283102c5586d53ef696f5f48a5e46b03d991bb72e7dda5bed37a225c",
+  "historical_original_source_coverage_credit": false,
+  "archive": {
+    "file": "native-evidence.tar.gz",
+    "bytes": 2296380,
+    "sha256": "d1fdee1375a55f58577d6ee22b63c9dca60ae2891df69312e6712d9d319a1e62",
+    "git_blob": "2c680ae5a5d837f19e0da1cb208d6f36dfb670f8",
+    "manifest_entries": 137,
+    "packaging": {
+      "gzip_mtime": 0,
+      "gzip_filename": "",
+      "tar_format": "PAX",
+      "entry_mtime": 0,
+      "entry_mode": "0644",
+      "entry_order": "lexicographic",
+      "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "zlib_runtime": "1.3.2"
+    }
+  },
+  "platforms": {
+    "ubuntu": {
+      "job_id": 147973982851,
+      "artifact_id": 16239173466,
+      "zip_bytes": 5219736,
+      "zip_sha256": "963684da1528043efeb5a0b163bfd80e4631281946ca981c446392057e8fe416",
+      "native_environment": "wx=wxWidgets 3.2.4 port=wxGTK wx_debug_level=1",
+      "status": "passed",
+      "completed_cases": 15,
+      "assertions": 227,
+      "parser_tests": 7,
+      "native_sdk_status": null,
+      "binary_sha256": "49b63e48ee8ee56a0b5a730745c1ec63cfc9cbcbfa057fe7f7f3b5aa1c00a8d5",
+      "sources_sha256": {
+        "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293",
+        "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": "eeed5c9222d80d300835007f39d99b00360ed9281963c8b1359ef7da561c5b2b",
+        "tests/flashforge/text_controls_portable/CMakeLists.txt": "9e22662657880d0de07efcb72304583406f3c3beecac9de2b7cefd80e4fbd268",
+        "tests/flashforge/text_controls_portable/test_fftextctrl.cpp": "3a3e7815283102c5586d53ef696f5f48a5e46b03d991bb72e7dda5bed37a225c",
+        "tests/flashforge/text_controls_portable/assertions_enabled.cmake": "2479183268bbecc043f435fe769329e88a37f594f1b1ca8136f588906b4d5ae8",
+        "tests/flashforge/text_controls_portable/capture_cocoa.hpp": "907e8344d0aee76728232bc4d3be7b91bb49994d1b0c750b68e8595987f68ab2",
+        "tests/flashforge/text_controls_portable/capture_cocoa.mm": "cc837443b11a732a9b51202efd33992eec73220d790c9d7632a8b8f7818dffd7",
+        "tests/flashforge/text_controls_portable/run_native.py": "71ae6773fcf6751381af5cf136fddd11d48a229a6a0b17a2571b5aa36ce3fa61",
+        "tests/flashforge/text_controls_portable/coverage_tools.py": "b9d6257e8aedce9ef17a1482d782f657c3f070d6d64d08348dd19913d951b33a",
+        "tests/flashforge/text_controls_portable/test_coverage_tools.py": "eb3132864975d2bbeb693aec5964aee158f127d1af13cb844836a515e9f304a7",
+        "tests/flashforge/text_controls_portable/run.py": "4639ce952a8a04bf63e89f3ef2c9476dc3a55bdd0dca1d96cd4e2d90092b0ef7"
+      },
+      "coverage_scope": "complete_fixture",
+      "coverage": {
+        "backend": "gcov",
+        "export_format_version": "1",
+        "producer_version": "13.3.0",
+        "source": "/home/runner/work/Orca-Flashforge/Orca-Flashforge/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp",
+        "metrics": {
+          "line_records": {
+            "count": 187,
+            "covered": 184
+          },
+          "unique_lines": {
+            "count": 187,
+            "covered": 184
+          },
+          "functions": {
+            "count": 41,
+            "covered": 41
+          },
+          "raw_branch_outcomes": {
+            "count": 292,
+            "covered": 154
+          }
+        },
+        "metric_semantics": "GCC emitted records; unique lines merge repeated line numbers. Raw branches include compiler exception edges.",
+        "source_sha256": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293"
+      },
+      "native_observations": [
+        "NATIVE_EVENT_LOOP active=1",
+        "NATIVE_PASTE_KEYS modifier_down=1",
+        "NATIVE_PASTE_KEYS modifier_released=1",
+        "NATIVE_PASTE value=aWXYb count=5/5 caret=4 events=1 parent_events=1 notified=aWXYb editor_focus=1",
+        "HINT_CLICK_RESULT delivered=1 editor=1 hint_shown=0 focus=FFTextCtrl.editor",
+        "COMPLETE cases=15 assertions=227"
+      ]
+    },
+    "macos": {
+      "job_id": 147973982951,
+      "artifact_id": 16239242268,
+      "zip_bytes": 1806726,
+      "zip_sha256": "d4e44224884081681cd681a315d0a352058b95fbe48ade5f07f39914cfb21a5b",
+      "native_environment": "wx=wxWidgets 3.2.12 port=wxMac wx_debug_level=1",
+      "status": "passed",
+      "completed_cases": 15,
+      "assertions": 303,
+      "parser_tests": 7,
+      "native_sdk_status": "sdk_probe_passed",
+      "binary_sha256": "a11679258851a22268e0c5a71c0ed8710ac11ca1d6bc7726eac2d9f56abe786b",
+      "sources_sha256": {
+        "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293",
+        "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": "eeed5c9222d80d300835007f39d99b00360ed9281963c8b1359ef7da561c5b2b",
+        "tests/flashforge/text_controls_portable/CMakeLists.txt": "9e22662657880d0de07efcb72304583406f3c3beecac9de2b7cefd80e4fbd268",
+        "tests/flashforge/text_controls_portable/test_fftextctrl.cpp": "3a3e7815283102c5586d53ef696f5f48a5e46b03d991bb72e7dda5bed37a225c",
+        "tests/flashforge/text_controls_portable/assertions_enabled.cmake": "2479183268bbecc043f435fe769329e88a37f594f1b1ca8136f588906b4d5ae8",
+        "tests/flashforge/text_controls_portable/capture_cocoa.hpp": "907e8344d0aee76728232bc4d3be7b91bb49994d1b0c750b68e8595987f68ab2",
+        "tests/flashforge/text_controls_portable/capture_cocoa.mm": "cc837443b11a732a9b51202efd33992eec73220d790c9d7632a8b8f7818dffd7",
+        "tests/flashforge/text_controls_portable/run_native.py": "71ae6773fcf6751381af5cf136fddd11d48a229a6a0b17a2571b5aa36ce3fa61",
+        "tests/flashforge/text_controls_portable/coverage_tools.py": "b9d6257e8aedce9ef17a1482d782f657c3f070d6d64d08348dd19913d951b33a",
+        "tests/flashforge/text_controls_portable/test_coverage_tools.py": "eb3132864975d2bbeb693aec5964aee158f127d1af13cb844836a515e9f304a7",
+        "tests/flashforge/text_controls_portable/run.py": "4639ce952a8a04bf63e89f3ef2c9476dc3a55bdd0dca1d96cd4e2d90092b0ef7"
+      },
+      "coverage_scope": "complete_fixture",
+      "coverage": {
+        "backend": "llvm-source-coverage",
+        "export_format_version": "2.0.1",
+        "source": "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp",
+        "metrics": {
+          "branches": {
+            "count": 52,
+            "covered": 40,
+            "notcovered": 12,
+            "percent": 76.92307692307693
+          },
+          "functions": {
+            "count": 41,
+            "covered": 41,
+            "percent": 100
+          },
+          "instantiations": {
+            "count": 41,
+            "covered": 41,
+            "percent": 100
+          },
+          "lines": {
+            "count": 215,
+            "covered": 209,
+            "percent": 97.20930232558139
+          },
+          "mcdc": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0
+          },
+          "regions": {
+            "count": 108,
+            "covered": 102,
+            "notcovered": 6,
+            "percent": 94.44444444444444
+          }
+        },
+        "metric_semantics": "LLVM per-file summary, retaining native lines/functions/instantiations/regions/branches. Missing optional metrics are unavailable, not zero.",
+        "source_sha256": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293"
+      },
+      "native_observations": [
+        "NATIVE_EVENT_LOOP active=1",
+        "NATIVE_PASTE_KEYS modifier_down=1",
+        "NATIVE_PASTE_KEYS modifier_released=1",
+        "NATIVE_PASTE value=aWXYb count=5/5 caret=4 events=1 parent_events=1 notified=aWXYb editor_focus=1",
+        "HINT_CLICK_RESULT delivered=1 editor=1 hint_shown=0 focus=FFTextCtrl.editor",
+        "COMPLETE cases=15 assertions=303"
+      ]
+    },
+    "windows": {
+      "job_id": 147973982237,
+      "artifact_id": 16239148176,
+      "zip_bytes": 8087480,
+      "zip_sha256": "6eb0be72c0c9ab9bd9a9348c511894162f86d219b6b21484491d0c542664a690",
+      "native_environment": "wx=wxWidgets 3.2.12 port=wxMSW wx_debug_level=1",
+      "status": "passed",
+      "completed_cases": 15,
+      "assertions": 228,
+      "parser_tests": 7,
+      "native_sdk_status": "sdk_probe_passed",
+      "binary_sha256": "18ffe4739e2b6f8f0b79786dc7ebe7209c34c3d01d4546cf14dca0d5a95d10a5",
+      "sources_sha256": {
+        "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293",
+        "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": "eeed5c9222d80d300835007f39d99b00360ed9281963c8b1359ef7da561c5b2b",
+        "tests/flashforge/text_controls_portable/CMakeLists.txt": "9e22662657880d0de07efcb72304583406f3c3beecac9de2b7cefd80e4fbd268",
+        "tests/flashforge/text_controls_portable/test_fftextctrl.cpp": "3a3e7815283102c5586d53ef696f5f48a5e46b03d991bb72e7dda5bed37a225c",
+        "tests/flashforge/text_controls_portable/assertions_enabled.cmake": "2479183268bbecc043f435fe769329e88a37f594f1b1ca8136f588906b4d5ae8",
+        "tests/flashforge/text_controls_portable/capture_cocoa.hpp": "907e8344d0aee76728232bc4d3be7b91bb49994d1b0c750b68e8595987f68ab2",
+        "tests/flashforge/text_controls_portable/capture_cocoa.mm": "cc837443b11a732a9b51202efd33992eec73220d790c9d7632a8b8f7818dffd7",
+        "tests/flashforge/text_controls_portable/run_native.py": "71ae6773fcf6751381af5cf136fddd11d48a229a6a0b17a2571b5aa36ce3fa61",
+        "tests/flashforge/text_controls_portable/coverage_tools.py": "b9d6257e8aedce9ef17a1482d782f657c3f070d6d64d08348dd19913d951b33a",
+        "tests/flashforge/text_controls_portable/test_coverage_tools.py": "eb3132864975d2bbeb693aec5964aee158f127d1af13cb844836a515e9f304a7",
+        "tests/flashforge/text_controls_portable/run.py": "4639ce952a8a04bf63e89f3ef2c9476dc3a55bdd0dca1d96cd4e2d90092b0ef7"
+      },
+      "coverage_scope": "complete_fixture",
+      "coverage": {
+        "backend": "gcov",
+        "export_format_version": "2",
+        "producer_version": "16.2.0",
+        "source": "D:/a/Orca-Flashforge/Orca-Flashforge/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp",
+        "metrics": {
+          "line_records": {
+            "count": 187,
+            "covered": 184
+          },
+          "unique_lines": {
+            "count": 187,
+            "covered": 184
+          },
+          "functions": {
+            "count": 41,
+            "covered": 41
+          },
+          "raw_branch_outcomes": {
+            "count": 308,
+            "covered": 162
+          }
+        },
+        "metric_semantics": "GCC emitted records; unique lines merge repeated line numbers. Raw branches include compiler exception edges.",
+        "source_sha256": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293"
+      },
+      "native_observations": [
+        "NATIVE_EVENT_LOOP active=1",
+        "NATIVE_PASTE_KEYS modifier_down=1",
+        "NATIVE_PASTE_KEYS modifier_released=1",
+        "NATIVE_PASTE value=aWXYb count=5/5 caret=4 events=1 parent_events=1 notified=aWXYb editor_focus=1",
+        "HINT_CLICK_RESULT delivered=1 editor=1 hint_shown=0 focus=FFTextCtrl.editor",
+        "COMPLETE cases=15 assertions=228"
+      ]
+    }
+  },
+  "limits": [
+    "Focused native production-unit integration does not by itself establish a full application build or complete application interaction.",
+    "Compiler-native coverage denominators remain separate; no complete branch-coverage assertion.",
+    "The frozen original-source failures and all preceding native attempts remain unchanged.",
+    "Native clipboard-open failure, accessibility behavior and every inherited wxTextCtrl API beyond the explicitly forwarded methods and audited callers are not established by this suite."
+  ]
+}

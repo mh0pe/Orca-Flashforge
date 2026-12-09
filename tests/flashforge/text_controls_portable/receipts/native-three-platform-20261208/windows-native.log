@@ -1,0 +1,89 @@
+Start testing: Dec 09 01:53 Coordinated Universal Time
+----------------------------------------------------------
+1/2 Testing: fftextctrl_regression
+1/2 Test: fftextctrl_regression
+Command: "C:/hostedtoolcache/windows/Python/3.12.10/x64/python3.exe" "D:/a/Orca-Flashforge/Orca-Flashforge/tests/flashforge/text_controls_portable/run_native.py" "D:/a/Orca-Flashforge/Orca-Flashforge/regression-results/text-controls/fftextctrl_regression.exe"
+Directory: D:/a/Orca-Flashforge/Orca-Flashforge/regression-results/text-controls
+"fftextctrl_regression" start time: Dec 09 01:53 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+ENV wx=wxWidgets 3.2.12 port=wxMSW wx_debug_level=1
+NATIVE_EVENT_LOOP active=1
+CASE_BEGIN constructor_before_limit
+CASE_PASS constructor_before_limit assertions=10
+CASE_BEGIN public_caller_api_and_events
+CASE_PASS public_caller_api_and_events assertions=16
+CASE_BEGIN programmatic_rollback_and_caret
+CASE_PASS programmatic_rollback_and_caret assertions=23
+CASE_BEGIN silent_value_becomes_history
+CASE_PASS silent_value_becomes_history assertions=30
+CASE_BEGIN selected_clipboard_replacement
+SELECTED_PASTE value=aWXYe count=5/5 caret=4 notified=aWXYe events=1 parent_events=1
+CASE_PASS selected_clipboard_replacement assertions=50
+CASE_BEGIN selected_native_write_and_rollback
+CASE_PASS selected_native_write_and_rollback assertions=72
+CASE_BEGIN native_keyboard_and_paste
+NATIVE_CLICK target=FFTextCtrl.editor wanted=114,137 before=512,384 actual=114,137
+MSW_FOREGROUND before=000000000006005E after=000000000006005E frame=000000000006005E thread_focus=00000000000500BC owner=2808 self=2808
+NATIVE_PASTE_KEYS modifier_down=1
+NATIVE_PASTE_KEYS modifier_released=1
+NATIVE_PASTE value=aWXYb count=5/5 caret=4 events=1 parent_events=1 notified=aWXYb editor_focus=1
+CASE_PASS native_keyboard_and_paste assertions=125
+CASE_BEGIN unicode_setter_and_paste
+CASE_PASS unicode_setter_and_paste assertions=136
+CASE_BEGIN multiline_native_selection_positions
+CASE_PASS multiline_native_selection_positions assertions=146
+CASE_BEGIN clipboard_nontext_empty_readonly_and_full
+CASE_PASS clipboard_nontext_empty_readonly_and_full assertions=165
+CASE_BEGIN native_write_append_and_clear
+CASE_PASS native_write_append_and_clear assertions=180
+CASE_BEGIN hint_focus_wrap_and_raster
+FOCUS_GUARD guard=1 editor=0 actual=FFTextCtrl.focus_guard
+NATIVE_CLICK target=FFTextCtrl.hint wanted=114,137 before=114,137 actual=114,137
+HINT_CLICK_RESULT delivered=1 editor=1 hint_shown=0 focus=FFTextCtrl.editor
+FOCUS_GUARD guard=1 editor=0 actual=FFTextCtrl.focus_guard
+CASE_PASS hint_focus_wrap_and_raster assertions=205
+CASE_BEGIN keyboard_navigation_and_explicit_hint_lines
+FOCUS_GUARD guard=1 editor=0 actual=FFTextCtrl.focus_guard
+CASE_PASS keyboard_navigation_and_explicit_hint_lines assertions=214
+CASE_BEGIN lowered_zero_negative_limits
+CASE_PASS lowered_zero_negative_limits assertions=227
+CASE_BEGIN owner_lifetime_and_queued_focus_cleanup
+CASE_PASS owner_lifetime_and_queued_focus_cleanup assertions=228
+COMPLETE cases=15 assertions=228
+<end of output>
+Test time =   5.43 sec
+----------------------------------------------------------
+Test Passed.
+"fftextctrl_regression" end time: Dec 09 01:54 Coordinated Universal Time
+"fftextctrl_regression" time elapsed: 00:00:05
+----------------------------------------------------------
+
+2/2 Testing: fftextctrl_coverage_parser_contracts
+2/2 Test: fftextctrl_coverage_parser_contracts
+Command: "C:/hostedtoolcache/windows/Python/3.12.10/x64/python3.exe" "D:/a/Orca-Flashforge/Orca-Flashforge/tests/flashforge/text_controls_portable/test_coverage_tools.py"
+Directory: D:/a/Orca-Flashforge/Orca-Flashforge/regression-results/text-controls
+"fftextctrl_coverage_parser_contracts" start time: Dec 09 01:54 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+test_duplicate_source_is_rejected (__main__.CoverageContracts.test_duplicate_source_is_rejected) ... ok
+test_llvm_missing_optional_metrics_stay_unavailable (__main__.CoverageContracts.test_llvm_missing_optional_metrics_stay_unavailable) ... ok
+test_llvm_versions_preserve_exporter_file_denominators (__main__.CoverageContracts.test_llvm_versions_preserve_exporter_file_denominators) ... ok
+test_llvm_wrong_export_type_is_rejected (__main__.CoverageContracts.test_llvm_wrong_export_type_is_rejected) ... ok
+test_relative_windows_gcov_paths_and_repeated_lines (__main__.CoverageContracts.test_relative_windows_gcov_paths_and_repeated_lines) ... ok
+test_same_basename_elsewhere_is_rejected (__main__.CoverageContracts.test_same_basename_elsewhere_is_rejected) ... ok
+test_windows_native_separators_drive_case_and_repository_key (__main__.CoverageContracts.test_windows_native_separators_drive_case_and_repository_key) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+<end of output>
+Test time =   0.22 sec
+----------------------------------------------------------
+Test Passed.
+"fftextctrl_coverage_parser_contracts" end time: Dec 09 01:54 Coordinated Universal Time
+"fftextctrl_coverage_parser_contracts" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 09 01:54 Coordinated Universal Time

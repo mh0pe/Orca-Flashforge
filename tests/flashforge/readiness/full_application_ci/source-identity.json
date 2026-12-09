@@ -1,0 +1,38 @@
+{
+  "source_commit": "001be49796345b46d343b160727670b708b9d768",
+  "source_tree": "412791bbf7b8822d942bfbc317acbb665dfc1fd5",
+  "source_files": {
+    ".github/workflows/flashforge-system-build.yml": {
+      "bytes": 5735,
+      "sha256": "2de4f94f9eeccaa757c602e4312ea16401979510c46254ae162ca932e7663f00"
+    },
+    "CMakeLists.txt": {
+      "bytes": 33669,
+      "sha256": "e4e20c19c2720434460d2de11052b602fd173699b4d97c071bb67b35a6ee8508"
+    },
+    "src/CMakeLists.txt": {
+      "bytes": 12749,
+      "sha256": "cc438c0ade01ea010ed0885a3506205f13df9835277363eee6226777551583bc"
+    },
+    "src/slic3r/CMakeLists.txt": {
+      "bytes": 25181,
+      "sha256": "1dcb6a9840c78ea81d1849606747089223306252453c9ee583f0588679153846"
+    },
+    "cmake/modules/WxWebKit.cmake": {
+      "bytes": 3966,
+      "sha256": "28126af27946a97e307cabd384242ef0c8f79f592372d29339e9ff6701ae21c4"
+    },
+    "src/slic3r/GUI/Widgets/WebView.cpp": {
+      "bytes": 16138,
+      "sha256": "e451d6e9f47da4471e9666e57b0930ed6290164a3a445e1eb3b4c6cdb096acba"
+    },
+    "src/slic3r/GUI/PhysicalPrinterDialog.cpp": {
+      "bytes": 31917,
+      "sha256": "137c4f32e6724ef3805b29fba2fcd48095cca3c884464bdf5235a48732e1919e"
+    },
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": {
+      "bytes": 10208,
+      "sha256": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293"
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "schema_version": 2,
+  "scope": "repaired FFTextCtrl production source with actual native wx widgets",
+  "historical_original_source_coverage_credit": false,
+  "platform": "Windows-2022Server-10.0.20348-SP0",
+  "sources_sha256": {
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293",
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": "eeed5c9222d80d300835007f39d99b00360ed9281963c8b1359ef7da561c5b2b",
+    "tests/flashforge/text_controls_portable/CMakeLists.txt": "9e22662657880d0de07efcb72304583406f3c3beecac9de2b7cefd80e4fbd268",
+    "tests/flashforge/text_controls_portable/test_fftextctrl.cpp": "3a3e7815283102c5586d53ef696f5f48a5e46b03d991bb72e7dda5bed37a225c",
+    "tests/flashforge/text_controls_portable/assertions_enabled.cmake": "2479183268bbecc043f435fe769329e88a37f594f1b1ca8136f588906b4d5ae8",
+    "tests/flashforge/text_controls_portable/capture_cocoa.hpp": "907e8344d0aee76728232bc4d3be7b91bb49994d1b0c750b68e8595987f68ab2",
+    "tests/flashforge/text_controls_portable/capture_cocoa.mm": "cc837443b11a732a9b51202efd33992eec73220d790c9d7632a8b8f7818dffd7",
+    "tests/flashforge/text_controls_portable/run_native.py": "71ae6773fcf6751381af5cf136fddd11d48a229a6a0b17a2571b5aa36ce3fa61",
+    "tests/flashforge/text_controls_portable/coverage_tools.py": "b9d6257e8aedce9ef17a1482d782f657c3f070d6d64d08348dd19913d951b33a",
+    "tests/flashforge/text_controls_portable/test_coverage_tools.py": "eb3132864975d2bbeb693aec5964aee158f127d1af13cb844836a515e9f304a7",
+    "tests/flashforge/text_controls_portable/run.py": "4639ce952a8a04bf63e89f3ef2c9476dc3a55bdd0dca1d96cd4e2d90092b0ef7"
+  },
+  "commands": [
+    {
+      "name": "configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "D:\\a\\Orca-Flashforge\\Orca-Flashforge\\tests\\flashforge\\text_controls_portable",
+        "-B",
+        "D:\\a\\Orca-Flashforge\\Orca-Flashforge\\regression-results\\text-controls",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-GNinja"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "D:\\a\\Orca-Flashforge\\Orca-Flashforge\\regression-results\\text-controls",
+        "--config",
+        "Debug",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "D:\\a\\Orca-Flashforge\\Orca-Flashforge\\regression-results\\text-controls",
+        "-C",
+        "Debug",
+        "--output-on-failure"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "gcov-version",
+      "argv": [
+        "D:\\a\\_temp\\msys64\\ucrt64\\bin\\gcov.EXE",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "gcov-export",
+      "argv": [
+        "D:\\a\\_temp\\msys64\\ucrt64\\bin\\gcov.EXE",
+        "-j",
+        "-b",
+        "-c",
+        "D:\\a\\Orca-Flashforge\\Orca-Flashforge\\regression-results\\text-controls\\CMakeFiles\\fftextctrl_regression.dir\\D_\\a\\Orca-Flashforge\\Orca-Flashforge\\src\\slic3r\\GUI\\FlashForge\\FFTextCtrl.cpp.gcno"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "coverage_toolchain": {
+    "backend": "gcov",
+    "compiler_id": "GNU",
+    "compiler_version": "16.2.0"
+  },
+  "binary": {
+    "path": "D:\\a\\Orca-Flashforge\\Orca-Flashforge\\regression-results\\text-controls\\fftextctrl_regression.exe",
+    "sha256": "18ffe4739e2b6f8f0b79786dc7ebe7209c34c3d01d4546cf14dca0d5a95d10a5"
+  },
+  "native_environment": "wx=wxWidgets 3.2.12 port=wxMSW wx_debug_level=1",
+  "completed_cases": 15,
+  "assertions": 228,
+  "native_status": "passed",
+  "coverage_collection": {
+    "backend": "gcov",
+    "toolchain": {
+      "backend": "gcov",
+      "compiler_id": "GNU",
+      "compiler_version": "16.2.0"
+    },
+    "status": "collected",
+    "tools": {
+      "gcov": {
+        "path": "D:\\a\\_temp\\msys64\\ucrt64\\bin\\gcov.EXE",
+        "version": "gcov (Rev7, Built by MSYS2 project) 16.2.0\nJSON format version: 2\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+      }
+    },
+    "compiler_path": "D:\\a\\_temp\\msys64\\ucrt64\\bin\\g++.exe",
+    "artifact_sha256": {
+      "CMakeFiles/fftextctrl_regression.dir/D_/a/Orca-Flashforge/Orca-Flashforge/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp.gcda": "0d2fa1eb0e28b03df4aa4fd659fb2e39449d69da30d47f263a798564d5778ad8",
+      "CMakeFiles/fftextctrl_regression.dir/D_/a/Orca-Flashforge/Orca-Flashforge/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp.gcno": "62209352da822e6a183d22fee004428c0c5fd1b11ccf4802f6395de9d38ff7d6",
+      "CMakeFiles/fftextctrl_regression.dir/test_fftextctrl.cpp.gcda": "58660c15871bedfddc7806a72e7f3d6071e02ba2010ff307e50b2e986d7ffab8",
+      "CMakeFiles/fftextctrl_regression.dir/test_fftextctrl.cpp.gcno": "6779b25be62992fe126fc3a070f786237208659e2046ec140a6473e9396cc307",
+      "coverage/FFTextCtrl.cpp.gcov.json.gz": "90d4ce6d63a21856200bd6315e38b140e7bf943c7992a48d76beece65efde478"
+    },
+    "execution_scope": "complete_fixture"
+  },
+  "repaired_source_coverage": {
+    "backend": "gcov",
+    "export_format_version": "2",
+    "producer_version": "16.2.0",
+    "source": "D:/a/Orca-Flashforge/Orca-Flashforge/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp",
+    "metrics": {
+      "line_records": {
+        "count": 187,
+        "covered": 184
+      },
+      "unique_lines": {
+        "count": 187,
+        "covered": 184
+      },
+      "functions": {
+        "count": 41,
+        "covered": 41
+      },
+      "raw_branch_outcomes": {
+        "count": 308,
+        "covered": 162
+      }
+    },
+    "metric_semantics": "GCC emitted records; unique lines merge repeated line numbers. Raw branches include compiler exception edges.",
+    "source_sha256": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293"
+  },
+  "status": "passed",
+  "sources_unchanged": true
+}

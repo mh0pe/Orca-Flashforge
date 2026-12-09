@@ -1,0 +1,248 @@
+{
+  "published_commit": "001be49796345b46d343b160727670b708b9d768",
+  "merge_commit": "7be038c5c3e92194cfcca99b9cd6c0551ed5a83e",
+  "tree": "412791bbf7b8822d942bfbc317acbb665dfc1fd5",
+  "binding": "Both public commits have the same complete Git tree. These are selected published production and fixture blob identities, not recovered compiler-input snapshots or a complete dependency closure.",
+  "files": [
+    {
+      "path": "src/libslic3r/Format/objparser.cpp",
+      "git_blob": "21e90d6ea8bda3d0fcd534d5f7a5fc33e95132e2",
+      "mode": "100644"
+    },
+    {
+      "path": "src/libslic3r/Format/objparser.hpp",
+      "git_blob": "07bdd1e423e149526853eac44ba0b03436708ecd",
+      "mode": "100644"
+    },
+    {
+      "path": "src/libslic3r/LocalesUtils.cpp",
+      "git_blob": "5379b53e34ca3e47cf921a716aeb85be89c27389",
+      "mode": "100644"
+    },
+    {
+      "path": "src/libslic3r/LocalesUtils.hpp",
+      "git_blob": "f63c3572f75082647050bf04c093fdd4393e36ba",
+      "mode": "100644"
+    },
+    {
+      "path": "src/libslic3r/ProfileMetadata.hpp",
+      "git_blob": "9c7ab89ff567d6846dcb1ebdf16de0e0cb04cb06",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/CMLoadGlb.cpp",
+      "git_blob": "d5e698b7910c6f68b4d436661e5a71d231c8e444",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/CMLoadGlb.hpp",
+      "git_blob": "b1cf373be304ed0dd52952f3076f343d25ff5867",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/CMLoadObj.cpp",
+      "git_blob": "f1cda99b930c7931096f691d524e3cbe3ca8ed2e",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/CMLoadObj.hpp",
+      "git_blob": "bc7ca2750af562a09a97029a76957873ef85b484",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/CMSaveObj.cpp",
+      "git_blob": "ab6b4b0b546e83fe992aee18820ed5b78570055a",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/CMSaveObj.hpp",
+      "git_blob": "81890930e9a5d9996e7d9e997d3141a593fc217c",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/ConvertModel.cpp",
+      "git_blob": "121d825551a41b9915be48f48c7fb46210c5c1c6",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/ConvertModel.hpp",
+      "git_blob": "67fe0da6d9940c7347893f2f2b5ac22e06e30db2",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/ConvertModelDef.hpp",
+      "git_blob": "0f8fcd0c1acb7b45d727944ccc9a0a4a34b82a53",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/ConvertModelProc.cpp",
+      "git_blob": "1b3c1b0fa21190ddfd2234f6b0b06594b95e90d7",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/ConvertModelProc.hpp",
+      "git_blob": "3985dcc37c9969d56a28124f0ff14959e9073efb",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/ConvertModelUtils.cpp",
+      "git_blob": "fae99b9cb42c8e8460ccb0a736febf951cef2d82",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/ConvertModelUtils.hpp",
+      "git_blob": "6fef64a337d4af08e204a4b28840bd36510ed227",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/KMeansCluster.cpp",
+      "git_blob": "c950b92b728a8a6d73afe9c22f6742007c56f2b6",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/KMeansCluster.hpp",
+      "git_blob": "a9b8fdceb95f8ae0da312435b02aaef76ca68961",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/MakeOutData.cpp",
+      "git_blob": "585f56e99c49082c4728a6b80835cb3ba58ccb03",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/MakeOutData.hpp",
+      "git_blob": "9d21ca1a4398e4547b69b276906a236844494818",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/MeshSubdivide.cpp",
+      "git_blob": "9684093573637bb07418565d19ab026a1fb247fb",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/MeshSubdivide.hpp",
+      "git_blob": "9fa623800853aaddc4f32be1681431c625ed5feb",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/MeshSubdivideBase.cpp",
+      "git_blob": "c16860cb5254edbc2b305cda2a29b7102fe57bdf",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/MeshSubdivideBase.hpp",
+      "git_blob": "8dd241152248de756ef4cca91e0e33d55d34b976",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/RemoveSmallPatches.cpp",
+      "git_blob": "9f30ca76226fed5a00dc5556d199d2cba0286673",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/RemoveSmallPatches.hpp",
+      "git_blob": "6a369dec7ef6fd939e0a0c07ff0729594e497346",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/SampleColorData.cpp",
+      "git_blob": "f20eacfcf4d5b2460d59a242fd2319a63b1a86ec",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/SampleColorData.hpp",
+      "git_blob": "867c7d5287c9eb98de017a85f1676aabe741c76e",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/TextureSample.cpp",
+      "git_blob": "a849c178ca8576743466253fcaf6eb3dcee45d11",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/TextureSample.hpp",
+      "git_blob": "0df66cbb2f3d2e9b7984d18a1c1124c98d7e0a5f",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/Vertex2FaceColor.cpp",
+      "git_blob": "97874a1cf6a7c49c6908d07195af18dc79432e1f",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/Vertex2FaceColor.hpp",
+      "git_blob": "176c6a7feae8fe65aa9f2d6e7f2966e2e4b0a00e",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/tinygltf/json.hpp",
+      "git_blob": "87475ab31e74c995bfd2e4fcf1cbb4d37a164e95",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/tinygltf/stb_image.h",
+      "git_blob": "d0aaf2a7a5a9e6920d3d7b917efd34693c81fbe4",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/tinygltf/stb_image_write.h",
+      "git_blob": "151eacaacd23dcc2450373439298ec5172775bdb",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/tinygltf/tiny_gltf.cc",
+      "git_blob": "3f27915208719168406d2c2ced1f17b810664557",
+      "mode": "100644"
+    },
+    {
+      "path": "src/slic3r/GUI/ConvertModel/tinygltf/tiny_gltf.h",
+      "git_blob": "0eedd65249ed4413a2f8898387e188487d35db4c",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/flashforge/apk_bridge/CMakeLists.txt",
+      "git_blob": "862f9e021602805c5880f01b586a2b5be52619ba",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/flashforge/apk_bridge/test_obj_contracts.cpp",
+      "git_blob": "f6616506b591fd49ff01a575f2982764ccd3ad43",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/flashforge/repairs/profile_metadata/CMakeLists.txt",
+      "git_blob": "71829ddfbb03d0fbb00eeb66bc3bfad89a1f1ca3",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/flashforge/repairs/profile_metadata/package-lock.json",
+      "git_blob": "430190b6dc538aa674306704445cc1273efa785d",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/flashforge/repairs/profile_metadata/package.json",
+      "git_blob": "ba0afd8e4ef7ef62e06e52bdf90ff83ecef2de66",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/flashforge/repairs/profile_metadata/test_guide_defaults.cjs",
+      "git_blob": "4346a309a4d8fa439722a7071640545f840a7ad6",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/flashforge/repairs/profile_metadata/test_profile_metadata.cpp",
+      "git_blob": "c4136699b9a2f1f0a931179359d2fc65ae3c05e7",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/flashforge/repairs/source_obligations/CMakeLists.txt",
+      "git_blob": "581bc7edc2fbdd8ffd05ad9d4d7d0ecbd6767337",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/flashforge/repairs/source_obligations/test_glb_repairs.cpp",
+      "git_blob": "b7ce29f700e5b570496fc1400f58244aff9a139c",
+      "mode": "100644"
+    }
+  ]
+}

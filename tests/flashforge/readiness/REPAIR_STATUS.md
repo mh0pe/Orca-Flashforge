@@ -6,6 +6,17 @@ The branch contains production repairs, new regression suites, resource-referenc
 and packaging repairs, and native CI. It has not been rebased onto the pinned
 upstream target. The original-source completion gate remains false.
 
+The verified code head is `001be49796345b46d343b160727670b708b9d768`, tree
+`412791bbf7b8822d942bfbc317acbb665dfc1fd5`. The
+[native regression matrix](https://github.com/mh0pe/Orca-Flashforge/actions/runs/48207199690)
+passes on Ubuntu 24.04, macOS 15 and Windows 2022. Its actual PR merge checkout
+has the identical tree. The
+[complete Linux application build](https://github.com/mh0pe/Orca-Flashforge/actions/runs/48207190150)
+passes configuration, all compilation and the final executable link, then
+verifies the actual executable and its resolved dynamic dependencies. This evidence branch records
+outcomes and receipts without changing production, fixture or workflow inputs
+from that verified code head.
+
 ## Source identities and the completion gate
 
 | Role | Identity |
@@ -33,8 +44,8 @@ gate threshold was changed to count a repair as original-code coverage.
 | --- | --- | --- |
 | OBJ vertex and UV bounds, relative texture indices, material colors | [1,667 cases and 5,918 assertions](../apk_bridge/validation-summary.json); ASan/UBSan; three original-defect controls rejected | Complete converter/parser translation units, selected contracts |
 | GLB sampler defaults, wrap values, triangle strips, texture cache identity and failed-load cleanup | [62 cases and 327 assertions](../repairs/source_obligations/evidence/native-results.json); six original-defect controls rejected | Actual GLB production units; incomplete branch coverage |
-| Localization missing cells, nonprogressing long-word wrapping and XLSX carriage-return loss | [45 tests, 621/621 statements and 280/280 arcs with both XML backends on all three platforms](../repairs/source_obligations/evidence/native_ci_48202003750/component-summary.json), with four original-defect controls rejected in every run | Actual Linux, macOS and Windows execution of the final binary-tempfile writer, including ordinary ZIP headers. Six raw databases and 312 original-control source copies verified. Earlier source denominators remain separate. |
-| FFTextCtrl composite layout, limits, selection capacity, rollback/caret, events and keyboard hints | [15 cases and 227 assertions on GTK](../text_controls_portable/receipts/active-loop-gtk-20261208/RESULT.json) with an active fixture event loop; same production source also passed 15 cases and 302 assertions on Cocoa with the preceding fixture | Real wxGTK with active assertions, event delivery and raster captures; 184/187 lines, 41/41 functions and 154/292 raw GCC outcomes. Complete Windows/macOS execution of the active-loop fixture is pending. |
+| Localization missing cells, nonprogressing long-word wrapping and XLSX carriage-return loss | [45 tests, 621/621 statements and 280/280 arcs with both XML backends on all three platforms](../repairs/source_obligations/evidence/native_ci_48207199690/component-summary.json), with four original-defect controls rejected in every run | Actual Linux, macOS and Windows execution of the final binary-tempfile writer, including ordinary ZIP headers. Six raw databases and 312 original-control source copies verified. Earlier source denominators remain separate. |
+| FFTextCtrl composite layout, limits, selection capacity, rollback/caret, events and keyboard hints | [All 15 cases pass on all three platforms](../text_controls_portable/receipts/native-three-platform-20261208/README.md): GTK 227 assertions, Cocoa 303, MSW 228; seven parser tests pass on each | Real native controls with active assertions and GUI loop, keyboard/mouse event delivery, clipboard, caret, focus and raster captures. Compiler-specific coverage remains separate and is not complete branch coverage. |
 | Native profile inheritance and default lookup | [166 cases and 4,027 assertions](../repairs/profile_metadata/evidence/native-results.json); seven native controls rejected | Actual helper compiled with a complete 800-config corpus; native caller translation units also compiled |
 | Actual guide-page model and nozzle filtering | [33 cases and 237 assertions](../repairs/profile_metadata/evidence/js-results.json); two original-defect controls rejected | Actual HTML, jQuery, styles and scripts in JSDOM; not native browser layout evidence |
 | Profile checker | [24 regression tests and whole-bundle validation](profile-validation-results.json) | Native metadata semantics including exact string instantiation flags; does not establish slicing or print quality |
@@ -98,8 +109,9 @@ maintainer choice, not a claim that the absent 0.2 mm process was recovered.
 The repaired branch fixes standard libnoise discovery, CGAL index iteration and
 the OpenCV build graph. OpenCV now requests `core` and `imgproc`, propagates its
 include directories, and links the discovered component libraries instead of
-assuming `opencv_world` exists. The integrated Linux configuration succeeds
-and emits 626 compiler commands with the required OpenCV headers and libraries.
+assuming `opencv_world` exists. The first integrated Linux configuration
+succeeded and emitted 626 compiler commands with the required OpenCV headers
+and libraries. The later complete WebKit configuration below has 629 records.
 
 The [complete translation-unit check](../repairs/profile_metadata/evidence/production_tus/summary.json)
 compiled WebGuideDialog.cpp, PresetBundle.cpp, FFTextCtrl.cpp and ModelApiDialog.cpp
@@ -108,9 +120,8 @@ and wxFileOutputStream includes. MeshBoolean.cpp also compiled after its CGAL
 repair. LocalesUtils.cpp now directly includes `<sstream>` after libc++ exposed
 its reliance on a transitive include.
 
-These individual objects and a successful configure do not establish a linked
-or launched application. The full Linux build is being continued with its
-complete logs and source identities retained. The
+The individual-object and configure checks preceded the completed Linux build
+documented below, with complete logs and source identities retained. The
 [complete application CI workflow](https://github.com/mh0pe/Orca-Flashforge/blob/fix/rebase-readiness-20261208/.github/workflows/flashforge-system-build.yml)
 reproduces the dependency graph and checks actual linking and dynamic-library
 resolution. Its Debug build uses `-O0 -g1` and the default precompiled-header
@@ -127,7 +138,7 @@ overload's optional blank entry and string conversion. No other bare-braced
 [isolated complete-TU check](choice_overload/README.md) reproduces the original
 ambiguity and compiles the repaired source with the actual application flags,
 GCC 13.3 and wx 3.2.4. The real object, logs and incomplete first positive attempt
-are retained. The complete rebuild is required to validate the resulting application.
+are retained. The completed full build below validates the resulting application link.
 The workflow now collects every independent Ninja target's diagnostics before
 reporting failure, to expose remaining blockers in the same run.
 
@@ -141,9 +152,8 @@ an actionable error if it is missing; the workflow installs `libosmesa6-dev`.
 An [actual full-application configure control](osmesa_dependency/README.md) failed with the intended message
 before installation and succeeded after installing exactly `libosmesa6` and
 `libosmesa6-dev` version `25.1.7-1ubuntu2~24.04.2`. It resolved the real
-`/usr/lib/x86_64-linux-gnu/libOSMesa.so`. The resulting executable still requires
-a completed link and dynamic-library check; the configure control alone does
-not establish either result.
+`/usr/lib/x86_64-linux-gnu/libOSMesa.so`. This was configuration evidence; the
+completed executable link and dynamic-library check are recorded below.
 
 The [next complete build](https://github.com/mh0pe/Orca-Flashforge/actions/runs/48197433139)
 at `57f82d2cae27986e619e1264a6e7e6731ea906ae` resolved OSMesa and again compiled
@@ -165,9 +175,38 @@ fresh actual 4.1 positive passes. No historical 3.0 SDK execution is claimed.
 The [complete-source configure](webkit_link/full_application_configure/README.md)
 passes with 629 compiler commands and a final application link rule containing
 matching WebKit 4.1 and JavaScriptCore 4.1. This remains configuration evidence;
-the next complete build must establish the executable link. The workflow now
+the completed build below establishes the executable link. The workflow now
 retains the actual link rule and source state on every attempt, and available
 compiled link inputs after a build failure.
+
+### Completed Linux application build
+
+The [complete application run](https://github.com/mh0pe/Orca-Flashforge/actions/runs/48207190150)
+passes at exact published source `001be49796345b46d343b160727670b708b9d768`.
+The actual build reaches all 598 steps, including the final `Flash Studio`
+executable link. Compilation and linking take 43 minutes 4 seconds. The
+workflow's executable/dynamic-dependency check and evidence upload also pass.
+
+The [retained build receipt](full_application_ci/README.md) binds the source,
+workflow, package/toolchain inventory, compiler commands, final link rule,
+complete build log, source-state checks and produced binary. The real x86-64
+ELF executable is 602,475,424 bytes with SHA-256
+`4746a74997f25d21ea476d56e5d244135d88fdd0bed6f065ac7f526b9f369eac`.
+All 58 direct ELF dependencies resolve in the retained `ldd` report; no entry
+is missing. The loader's resolved non-arrow line is handled explicitly by the
+independent artifact audit. The link command includes OSMesa, WebKit 4.1 and
+matching JavaScriptCore 4.1, with WebKit also recorded as a direct ELF dependency.
+
+The official 23-member artifact ZIP is 151,060,279 bytes, SHA-256
+`46c1adeb56766e573f62c68f5b08df491eca598a7fd585873ea4ba981719419c`.
+Its official digest, member CRCs and streamed file hashes are verified. The
+tracked source diff and patch are empty; only `application-build/` and
+`application-results/` are untracked generated directories. This is the complete
+Linux Debug build using shared system dependencies and precompiled headers.
+It establishes compilation, executable linking and dependency resolution on
+the CI runner. Application GUI launch, release packaging, slicing quality and
+printer/backend operation remain outside this check. No Windows or macOS
+complete application build is claimed by this Linux result.
 
 ## Native CI and retained failures
 
@@ -262,7 +301,7 @@ clicking, observes the hint's real mouse-down while preserving its production
 handler, activates the editor by a native click, and checks Windows foreground
 ownership. The original values, caret, focus, event and raster checks remain.
 The updated GTK fixture passes 15 cases and 219 assertions plus seven coverage
-parser tests. Complete macOS and Windows execution of this fixture is pending.
+parser tests. At this checkpoint, complete macOS and Windows execution remained pending.
 
 CI retains raw GNU/LLVM profiles, compiler identities, binaries, logs and failure
 receipts. The next artifact upload also explicitly includes hidden Python
@@ -330,8 +369,35 @@ around window creation, all input checks and destruction, retaining the existing
 assertions. Actual GTK execution of this fixture passes 15 cases, 227 assertions
 and seven parser tests with the same production hashes and coverage counts.
 The [new GTK proof and retained native failures](../text_controls_portable/README.md)
-remain distinct. Windows and macOS must still execute the active-loop fixture,
-and the final production application still requires a completed full build.
+remain distinct from the completed follow-up below.
+
+### Completed native validation at the published code head
+
+The [final native run](https://github.com/mh0pe/Orca-Flashforge/actions/runs/48207199690)
+completed successfully on all three operating systems at published source
+`001be49796345b46d343b160727670b708b9d768`. Its actual merge checkout
+`7be038c5c3e92194cfcca99b9cd6c0551ed5a83e` has the same exact tree,
+`412791bbf7b8822d942bfbc317acbb665dfc1fd5`. The
+[component receipt](../repairs/source_obligations/evidence/native_ci_48207199690/component-summary.json)
+binds the source, fixtures, binaries, original ZIP digests and actual component
+results. Every converter, profile, guide and localization component passes.
+All six raw localization databases independently reproduce their reports, and
+all 312 original-control source copies match the recorded identities.
+
+The [three-platform GUI receipt](../text_controls_portable/receipts/native-three-platform-20261208/README.md)
+verifies all 11 input hashes, the actual binaries, raw profiles, exports and
+native screenshots. GTK passes 15 cases and 227 assertions; Cocoa passes 15 and
+303; MSW passes 15 and 228. Each platform also passes seven parser tests.
+Windows now records an active loop and actual bounded keyboard paste yielding
+`aWXYb`, counter `5/5`, caret 4, and exactly one public and parent notification.
+Real typing, Unicode/newline selection, hint wrapping/click, Tab traversal,
+rollback/history and owner cleanup pass on all three backends.
+
+GNU coverage remains 184/187 lines and 41/41 functions on GTK and MSW, with
+154/292 and 162/308 raw branch outcomes respectively. Cocoa LLVM retains
+209/215 lines, 41/41 functions, 102/108 regions and 40/52 branches. These are
+separate compiler denominators. The focused native regression is complete;
+this does not imply complete original-source coverage or an application launch.
 
 ## Inventory and merge preflight
 
@@ -368,13 +434,19 @@ three required original paths that cannot execute under the unchanged valid-inpu
 assumptions. Their production repairs are new source identities. A successful
 repair run cannot retroactively satisfy those immutable original-source paths.
 
-1. Finish and verify the repaired-source native CI and complete application build.
+The repaired-source native matrix and complete Linux application build are now
+verified. Their results do not change the original-source completion policy.
+
+1. Decide the acceptance policy for the three documented unreachable original
+   obligations. Literal 100% execution is unattainable under the unchanged-source
+   and defined-execution assumptions. This report does not change the policy.
 2. Establish the missing original-source body/instantiation inventory and execute
    the uncovered original paths on the required platforms, retaining exact source
    identities and raw branch outcomes.
 3. Resolve the remaining default-profile product choices with explicit settings
    and material intent, rather than inferring them from similar names.
-4. Once the unchanged original-source gate is met, integrate the custom source,
+4. After the original-source acceptance policy and its remaining evidence
+   requirements are explicitly resolved, integrate the custom source,
    resources and 5,869 deletion obligations against the pinned upstream target,
    resolve conflicts, and validate the resulting application.
 

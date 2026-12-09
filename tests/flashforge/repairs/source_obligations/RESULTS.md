@@ -357,3 +357,47 @@ paste left the editor unchanged and emitted no text events. The earlier
 explains why wx's boolean injection result alone cannot establish delivery.
 This receipt does not identify the remaining Windows failure's cause, claim
 full application execution, or change the original custom-source coverage gate.
+
+## All three native jobs pass: run 48207199690
+
+Public head `001be49796345b46d343b160727670b708b9d768` and native merge checkout
+`7be038c5c3e92194cfcca99b9cd6c0551ed5a83e` have the same complete Git tree,
+`412791bbf7b8822d942bfbc317acbb665dfc1fd5`. The retained Git API binding records
+both identities and the merge parents. This receipt preserves actual outputs
+from that tested tree; it makes no source, fixture or workflow changes.
+
+| Component | Ubuntu | macOS | Windows |
+| --- | ---: | ---: | ---: |
+| OBJ cases / assertions | 1,667 / 5,918 | 1,667 / 5,918 | 1,667 / 5,918 |
+| GLB cases / assertions | 62 / 327 | 62 / 327 | 62 / 327 |
+| Profile cases / assertions | 166 / 4,027 | 166 / 4,027 | 166 / 4,027 |
+| Guide cases / assertions | 33 / 237 | 33 / 237 | 33 / 237 |
+| Localization, et_xmlfile | 45 passed | 45 passed | 45 passed |
+| Localization, lxml | 45 passed | 45 passed | 45 passed |
+
+Each localization backend covered **621 / 621 statements** and **280 / 280
+branch arcs**, with no missing or excluded lines or arcs. All four original
+defect controls were rejected in each backend run. All **six retained coverage
+databases** independently reproduced the per-file and total coverage reports,
+and all **312 retained control-source copies** matched their exact source maps.
+The verification used coverage 7.6.1 and left the database bytes unchanged.
+
+The localization source/test hashes and guide HTML, CSS, JavaScript and package
+lock hashes match the published tree. The receipt also records 48 selected
+production/fixture Git blob identities, native binary hashes, raw report hashes
+and the official SHA-256 digest of each complete native artifact. The selected
+blob list is a source-tree binding, not a recovered compiler-input snapshot or
+a claim to cover every dependency.
+
+[The final component receipt](evidence/native_ci_48207199690/component-summary.json)
+retains the exact results, source bindings and artifact identities. Its adjacent
+files include compressed raw logs, reports, database bytes and all six
+read-only verification receipts. The original Ubuntu, macOS and Windows ZIPs
+are separately preserved for complete raw-artifact recovery.
+
+All three native jobs, including the separately reviewed GUI integration step,
+completed successfully. The repaired Windows fixture now establishes an active
+event loop and delivers the real keyboard paste with the expected final value,
+caret and single public/parent notifications. This native component result
+does not claim full application execution or complete original custom-source
+coverage, and it preserves the frozen historical denominators and reports.

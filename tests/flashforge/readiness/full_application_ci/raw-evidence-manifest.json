@@ -1,0 +1,6 @@
+{
+  "file": "raw-evidence.tar.gz",
+  "bytes": 464351,
+  "sha256": "a0f1eb9682105046261a640659668a8d3da8c33902e6412e08675392ead780df",
+  "contains": "All22 non-executable official artifact members, the complete workflow log ZIP, and post-download audit records. The executable remains in the complete official artifact."
+}
