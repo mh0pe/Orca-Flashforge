@@ -11,7 +11,9 @@ import java.util.concurrent.atomic.AtomicLong;
 public final class FlashforgeSdk implements AutoCloseable {
     static { System.loadLibrary("flashforge_sdk_jni"); }
     public static final int API_VERSION = 1;
-    private static final int MAX_REQUEST_CHARACTERS = 2 * 1024 * 1024;
+    // The Rust bridge enforces its 2 MiB ordinary-operation limit and the
+    // bounded 4 MiB saved-device import allowance after UTF-8 conversion.
+    private static final int MAX_REQUEST_CHARACTERS = 4 * 1024 * 1024;
     private final AtomicLong handle;
     private RuntimeException closeFailure;
 

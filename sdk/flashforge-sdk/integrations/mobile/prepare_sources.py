@@ -78,11 +78,28 @@ def apply_files(directory: Path, overlay: Path, *, dependencies=False):
         target = directory / relative
         if target.is_symlink():
             raise ValueError(f"refusing to overwrite a source symlink: {relative}")
+        if not target.resolve().is_relative_to(directory.resolve()):
+            raise ValueError("overlay target resolves outside the pinned source checkout")
+        if "original_sha256" not in entry and target.exists():
+            raise ValueError(f"new overlay file already exists: {relative}")
         if "original_sha256" in entry and (not target.is_file() or digest(target) != entry["original_sha256"]):
             raise ValueError(f"overlay base file differs from the reviewed source: {relative}")
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
-    return {"manifest_sha256": digest(manifest_path), "files": len(manifest["files"])}
+    removed = manifest.get("deleted_files", [])
+    if dependencies and removed:
+        raise ValueError("dependency overlay must not delete source files")
+    for entry in removed:
+        relative = Path(entry["path"])
+        if relative.is_absolute() or ".." in relative.parts or relative.parts[0] not in {"android", "docs"}:
+            raise ValueError("overlay removal path is outside the reviewed source areas")
+        target = directory / relative
+        if target.is_symlink() or not target.resolve().is_relative_to(directory.resolve()):
+            raise ValueError("overlay removal resolves outside the pinned source checkout")
+        if not target.is_file() or digest(target) != entry["original_sha256"]:
+            raise ValueError(f"overlay removal base differs from the reviewed source: {relative}")
+        target.unlink()
+    return {"manifest_sha256": digest(manifest_path), "files": len(manifest["files"]), "deleted_files": len(removed)}
 
 
 def apply_overlay(directory: Path, overlay: Path):

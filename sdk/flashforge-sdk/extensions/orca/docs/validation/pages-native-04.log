@@ -1,0 +1,15 @@
+test_installed_native_module_has_all_pages_bridge_methods (__main__.NativePagesTests.test_installed_native_module_has_all_pages_bridge_methods) ... ok
+test_native_business_failure_is_not_reported_as_acknowledged (__main__.NativePagesTests.test_native_business_failure_is_not_reported_as_acknowledged) ... ok
+test_native_cloud_services_use_separate_origins_and_bounded_pages (__main__.NativePagesTests.test_native_cloud_services_use_separate_origins_and_bounded_pages) ... ok
+test_native_file_and_material_workflow_preserves_wire_tool_and_slot_ids (__main__.NativePagesTests.test_native_file_and_material_workflow_preserves_wire_tool_and_slot_ids) ... ok
+test_native_mutation_cancellation_has_unknown_outcome_and_no_replay (__main__.NativePagesTests.test_native_mutation_cancellation_has_unknown_outcome_and_no_replay) ... ok
+test_native_unload_cancels_worker_without_late_callbacks_or_session_cache (__main__.NativePagesTests.test_native_unload_cancels_worker_without_late_callbacks_or_session_cache) ... ok
+test_native_video_download_cancellation_removes_partial_output (__main__.NativePagesTests.test_native_video_download_cancellation_removes_partial_output) ... ok
+test_native_video_download_has_no_account_headers_and_preserves_existing_files (__main__.NativePagesTests.test_native_video_download_has_no_account_headers_and_preserves_existing_files) ... ok
+test_real_write_audit_denial_prevents_native_download (__main__.NativePagesTests.test_real_write_audit_denial_prevents_native_download) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.535s
+
+OK
+{"schema_version": 1, "suite": "installed_native_pages_loopback", "tests_run": 9, "failures": 0, "errors": 0, "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]", "adapter_module": "/home/agent/flashforge-rebase-tooling/python/lib/python3.12/site-packages/flashforge_orca/__init__.py", "native_package": "/home/agent/flashforge-rebase-tooling/python/lib/python3.12/site-packages/flashforge_sdk_native/__init__.py", "actual_orca_loader": false, "physical_printer": false, "vendor_backend": false, "source_hashes": {"pages.py": "88babb58237b5cf6e0edb5c686b7ad50d2ba4c4d39fee19e8471fc708bda3f92", "pages_ui.py": "6d83d7c2f29bed2e846911755679d8000dfcb75422dacdf39b8d0d4abcead5e2", "fixture": "9d87898a3d05b3d2d14388329db2bb48bea23c0803b981ee52edd711de72cb17"}, "native_libraries": [{"file_name": "flashforge_sdk_native.abi3.so", "sha256": "ba015f989e2a4f4fb8caf94bec018e1f3832b4eb5fc3e6076f3fd659039b0f5e"}]}

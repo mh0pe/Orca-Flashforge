@@ -20,6 +20,7 @@ pub mod lifecycle;
 pub mod models;
 pub mod presets;
 pub mod protocol;
+pub mod saved_devices;
 pub mod telemetry;
 pub mod transport;
 

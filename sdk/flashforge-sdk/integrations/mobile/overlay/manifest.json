@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "mobile_commit": "4a0dfa370cc2fd2275e377be3f37c260a0450048",
+  "core_commit": "40c05129f566f3aef354ef4f9a6b3761fc678365",
+  "files": [
+    {
+      "path": "android/app/src/androidTest/java/app/orcaandroid/LocalExtensionHostTest.kt",
+      "sha256": "7f98e0c5bd2b2e4f6bb5e7c3d3ddb78e3d7b9b2ce8f34daf44a3a68224a27709"
+    },
+    {
+      "path": "android/app/src/main/java/app/orcaandroid/core/AppSettings.kt",
+      "original_sha256": "5c554e2e03dd023179e948dab92f1469ed22177f1fa30a1c9ef2ba31f9dcf1aa",
+      "sha256": "2f8e9e24ea9178db48d9f030146725503709a7c9367b73cd7f0b1cc1f5e5dff7"
+    },
+    {
+      "path": "android/app/src/main/java/app/orcaandroid/core/ConnectionSecrets.kt",
+      "sha256": "3d646eb76bde3abb0b4f43f56405e2ab381a33a68198b4e530a2865bddff6402"
+    },
+    {
+      "path": "android/app/src/main/java/app/orcaandroid/core/PaintLayers.kt",
+      "original_sha256": "9717a5e889671a315d34843fc4e3036d023a53e59669d638563a61f30cb0acf0",
+      "sha256": "695555824b26c71f24c47c4d0e040915fec78ad1185e71f3986e335d2de1cec4"
+    },
+    {
+      "path": "android/app/src/main/java/app/orcaandroid/net/PluginPrinterHost.kt",
+      "sha256": "a14514a3629259a9f70ca2491501c12bfa88575ac5c7a5beed0a568bbd3c7386"
+    },
+    {
+      "path": "android/app/src/main/java/app/orcaandroid/net/PrintHost.kt",
+      "original_sha256": "de50a9445e28ba26eb6d2edbf33d4da7392064658e0476e13053d11ea24fe3f9",
+      "sha256": "bc7228169ae5a3c9b4b46ff5cf2d2b493acf4ddc67aadafdbba7dd6c9910f1b8"
+    },
+    {
+      "path": "android/app/src/main/java/app/orcaandroid/plugins/PluginNative.kt",
+      "original_sha256": "37993c7dd6d867d0570fe5dbcacbd7744772487b521ab910f5fc3e1e9176b7f7",
+      "sha256": "8efc0246c267ef8a6e70ffaf25b1efde143aa491cd8d7f5d8f4bf910f9a61166"
+    },
+    {
+      "path": "android/app/src/main/java/app/orcaandroid/plugins/PluginPermissionDialog.kt",
+      "sha256": "65847ddcf37171d8ab311042af23145392bb6bae67bec98ee862c8758d098833"
+    },
+    {
+      "path": "android/app/src/main/java/app/orcaandroid/plugins/PluginPermissions.kt",
+      "sha256": "f145100183ffa4f2846edf8869c1d14b0e2d83775376807f48815150cbdb3630"
+    },
+    {
+      "path": "android/app/src/main/java/app/orcaandroid/plugins/PluginWebClient.kt",
+      "sha256": "7883f91dd6c94c0a4306433deea78ddf863105d3dd239f17fc39d8d2089d507f"
+    },
+    {
+      "path": "android/app/src/main/java/app/orcaandroid/plugins/Plugins.kt",
+      "original_sha256": "5a15b3d4208490f6851e043951d7c34f43e889d1a3c074f03e513852995116e1",
+      "sha256": "2c706a055deb9eaedcd0695e1de807ff8f78f2e2f0d0badfca1a913848de081d"
+    },
+    {
+      "path": "android/app/src/main/java/app/orcaandroid/service/PrintMonitorService.kt",
+      "original_sha256": "148f1afefe2893cac32015bea59ca37ff70b230069aceef53246d5c5dcf9caab",
+      "sha256": "74f0f941dfdafa6e1cca7050da9db0ea643cced6841d3aa99ac834119788e7fe"
+    },
+    {
+      "path": "android/app/src/main/java/app/orcaandroid/ui/AppViewModel.kt",
+      "original_sha256": "b4f9a586bbbaf7015756a3685975b81fb8549846e00ed11a907d4458d8d26dec",
+      "sha256": "a9d5c336fa498776e112b964d9d34a310e37e9d680d4cf27e35203d0f0ef304a"
+    },
+    {
+      "path": "android/app/src/main/java/app/orcaandroid/ui/DeviceController.kt",
+      "original_sha256": "da754ebfaca346e7f75b3e2dcbae9282dab2840440d661e649c8ab3234c84009",
+      "sha256": "bc8ee71701b23288e04b4818e50854a707def3d15d24cfc721fed7adf70e3d81"
+    },
+    {
+      "path": "android/app/src/main/java/app/orcaandroid/ui/MainActivity.kt",
+      "original_sha256": "2b8a4bff480e38708f4a212813617e1bf6f50a186915071658a9e4028336fbaf",
+      "sha256": "a0ea68b75046ec58d5ec804315cfb06cf400fe8c47d81f21a907832f2af478d7"
+    },
+    {
+      "path": "android/app/src/main/java/app/orcaandroid/ui/device/DeviceScreen.kt",
+      "original_sha256": "48fb2a2509f2701daf6d8dfd0c50bea0bcd46f122604c837cd367fdfec4e4445",
+      "sha256": "b995332cc806e8c944a9fcc30d262a4ce37e4b10229ac92bc5eb2dd4698848a0"
+    },
+    {
+      "path": "android/app/src/main/java/app/orcaandroid/ui/prepare/PaintDepth.kt",
+      "original_sha256": "f2dcd8cdb9eaec968ac94f5cbef285c2fa24543ae4969eb08f7eb264b9fad67c",
+      "sha256": "c4ee10679fa8ef01a55b67d860bfb3c28d14f57ba0c218fa561d2b7145a9e701"
+    },
+    {
+      "path": "android/app/src/main/java/app/orcaandroid/ui/prepare/ToolPanel.kt",
+      "original_sha256": "34968b073cf7a6ee1c5a68bbebe9f9a0b75cd6e89556d9fcad2076440ea06d92",
+      "sha256": "8c9e16c5316482949ba026d76a118b767c84476719d75f3fd56baa6edb9ae1b7"
+    },
+    {
+      "path": "android/app/src/main/java/app/orcaandroid/ui/preview/PreviewPanel.kt",
+      "original_sha256": "e63da2841459f410fdd1769db4a3573904b92dd9909528175a6750a7fe094c76",
+      "sha256": "15d818a800368d33dd03267b9cd5a5cc0e4d629d5318506a78d832b3fc8e80e8"
+    },
+    {
+      "path": "android/app/src/main/java/app/orcaandroid/ui/settings/LocalPluginsSection.kt",
+      "sha256": "f26b0f8e6b80098ed0a92eb1872345953be78cda0694fac9328d37e2a97b09cd"
+    },
+    {
+      "path": "android/app/src/main/java/app/orcaandroid/ui/settings/MoreScreen.kt",
+      "original_sha256": "78c5ad58d63e68d043e15c9f073fddf27029468e3d0475e7027139d043124098",
+      "sha256": "125f1ce86e680122b4e10e2ebc241fe0976ceddf2dc4b448bb2458f46d38a205"
+    },
+    {
+      "path": "android/app/src/main/java/app/orcaandroid/ui/settings/OrcaCloudSection.kt",
+      "original_sha256": "3555d9d1019cfce63eacd47ca0bffa6c1d6df12abaabb5f52803cd048edc4cd7",
+      "sha256": "e838f6e4a7db9235f7b0d65a6b120465d7504b1ec2869d8cb673a422dec0c8d8"
+    },
+    {
+      "path": "android/app/src/main/java/app/orcaandroid/ui/settings/PluginConfigDialog.kt",
+      "original_sha256": "d13fba800cc17910f7931cbadfc60f461a7d802b15065fa19d920791ae9f3cab",
+      "sha256": "946eadf57a1259d2a563ab11fb9a1e967307f502b91f250cc4de617ad3f37173"
+    },
+    {
+      "path": "android/app/src/main/java/app/orcaandroid/ui/settings/PluginPage.kt",
+      "original_sha256": "f67a1e81572466d0d0ebaea3509f1873a8c9ff52ebb84445c86aa395a7791022",
+      "sha256": "dce96a9041e3db624c7b6bc7cff9dad80f9acceb7fe3007ad80e7ee5588c663c"
+    },
+    {
+      "path": "android/app/src/main/res/values/strings.xml",
+      "original_sha256": "23f703bab0755e516b69efbbe494c044b3c49736f82313425b7e94b75ae0013f",
+      "sha256": "c5b2479a9c5350e127fd3c86fddd470b6a7aa24be63ce4850ea13b6514b396f2"
+    },
+    {
+      "path": "android/app/src/test/java/app/orcaandroid/core/PaintLayersTest.kt",
+      "original_sha256": "f0480d236f295117c0ef2377cab8de63e212692d12c817a76e002d510d54924d",
+      "sha256": "61b82f6658ae4ea502dfbe85e7e91054d421809758b9c71cf8b3023e48d92e95"
+    },
+    {
+      "path": "android/app/src/test/java/app/orcaandroid/net/PluginPrinterHostTest.kt",
+      "sha256": "7371ac416268c906233addd035cec59afc8307be5aae438693d5392e5cdf5a98"
+    },
+    {
+      "path": "android/core/CMakeLists.txt",
+      "original_sha256": "5181d296aa18ef2a848b92edecb745288b0a28d7e04a718315d21213451e7eb3",
+      "sha256": "d52efff6c4d551fca9683cc70f6e1cec3661965a90de6db955b3350b3fbee79d"
+    },
+    {
+      "path": "android/core/jni/OrcaPlugins.cpp",
+      "original_sha256": "d7c02ddf619e57867a72595e093ae2ff2546fa14f2405275f2744de1ee8abd8e",
+      "sha256": "ff6b07043df86ef3bae90f664a1788dd79e419814bcc3f78098ae70bb61b496c"
+    },
+    {
+      "path": "android/core/plugin/AndroidPluginManager.cpp",
+      "original_sha256": "53907d8550f2b8bbb8f3a137be7d48fb65c88c8b969cd38c61cca48e97e74345",
+      "sha256": "26cc2cfb20d403d7cfc9e97eb2e25f44a5bed62304464421833d30f2f143d13a"
+    },
+    {
+      "path": "android/core/plugin/AndroidPluginPermissions.cpp",
+      "sha256": "e0e1d51824c57e76bd2d927717c35b34388b3645ee23ff45592f924146647c94"
+    },
+    {
+      "path": "android/core/plugin/AndroidPluginRuntime.cpp",
+      "original_sha256": "b71cbebde56187488b52694aa00f54d6ed52a3ebfd6b6c35176e4a1b8e5dc30e",
+      "sha256": "4088950efdb100633ffbff77d1e7433ec27a26793534d56b9173f22649f8e9a5"
+    },
+    {
+      "path": "android/core/plugin/AndroidPluginRuntime.hpp",
+      "original_sha256": "b01aee3cf088595201e253652d592e08592c5da281082c94675892654052cff9",
+      "sha256": "722a57356f32c029d3c7312f54f9aea0616daef1e2920cab318813327fa15b95"
+    },
+    {
+      "path": "android/core/plugin/AndroidPrinterAgentHost.cpp",
+      "sha256": "385ea987f4a22c10dd79f4555461d3fe85534aab98da8907cf3958fbe4cda8b4"
+    },
+    {
+      "path": "android/core/plugin/AndroidPrinterAgentHost.hpp",
+      "sha256": "9951dc54c28eb8b3a62c4652b8b6cf596b46267f8f089f62f3e481fce2f79157"
+    },
+    {
+      "path": "android/core/plugin/AndroidWheelCompatibility.hpp",
+      "sha256": "960e4b417cc7ae1832f00e8db1760262a8c87680fc4774aaa4c9b3a342f438fb"
+    },
+    {
+      "path": "android/core/plugin/test_android_wheel_tags.cpp",
+      "sha256": "6941047c01a0f2577a5da9013628d16a13c147b98d42515fb00b868a70bc305b"
+    },
+    {
+      "path": "android/core/plugins.cmake",
+      "original_sha256": "036f1833b533fee51b1c11b6deb3aba436596a9ced38bb9baabd51ed3b7ad6a3",
+      "sha256": "d272c40fd83af4e32469742927ceeea5ec50083630a5de0406423f73997066ed"
+    },
+    {
+      "path": "android/docs/CORE_REBASE_40C051.md",
+      "sha256": "7cbf6586595fd971b29a68000b3450ecb0f4356d0632ba9b0687f3d9ef21e8d3"
+    },
+    {
+      "path": "android/patches/src-orca/0001-paint-depth-layers.patch",
+      "original_sha256": "64c4f9228ab5d379f564f9072e2d5447acb16548fd829734c0b301d4f4f2be27",
+      "sha256": "32eb294a7eda7ed12a9b4def108eaec15b26f8e60ffd27bf989e5c316d583ea1"
+    },
+    {
+      "path": "android/patches/src-orca/0006-android-wheel-tags.patch",
+      "sha256": "7946eb2fc9a5bef08ebde4cf643f706fa8db55c3acd2f021ac112216a0b95aed"
+    },
+    {
+      "path": "android/scripts/extract_plugin_audit.py",
+      "sha256": "b6b2513f9384a8ce421e978e1034ae622a3cc36116dc884c878aa38faed56794"
+    },
+    {
+      "path": "android/scripts/extract_plugin_presets.py",
+      "sha256": "9b439de5a16a112e36179efc54275d76068439244a6f012820a09c648db49d22"
+    },
+    {
+      "path": "android/scripts/stage_python.py",
+      "original_sha256": "01a420e0bad886c835157c555bb4e93f91c366a75d0bbec3047f9c8b95f3e65a",
+      "sha256": "60d0b9c0274ce92f7dc4917286ee84062acf1b9ed939cd956d2170e6e1cc8cf2"
+    },
+    {
+      "path": "android/scripts/test_extract_plugin_audit.py",
+      "sha256": "4201f5b0c3901af0040c06bac5cc37c52934cf52be19ae2b3bdb007e26463c36"
+    },
+    {
+      "path": "android/scripts/test_extract_plugin_presets.py",
+      "sha256": "a079fe382cd74808655b10b250de65e4393c0a980760886cfc97745957cbdd7d"
+    },
+    {
+      "path": "android/tests/receipts/core-40c051/audit_generated.json",
+      "sha256": "e5cd0a480ae24c5946e2990304d426ff6b733864baceffc233b821707b6806c1"
+    },
+    {
+      "path": "android/tests/receipts/core-40c051/dependency_paths.json",
+      "sha256": "29eca1f0cce7dc184bb6bf024e84f3ff93447fd9fa025eb5bc65a594d8417891"
+    },
+    {
+      "path": "android/tests/receipts/core-40c051/local_checks.json",
+      "sha256": "de28cd8f6d44ecac1e9b90ecb838379e74cfd832ca633c028f063fce79dbec4d"
+    },
+    {
+      "path": "android/tests/receipts/core-40c051/original_patch_checks.json",
+      "sha256": "f2fe18b34bc378b6f4cfcde1b516086ab3566012aadbb2807e2a160f49f47aca"
+    },
+    {
+      "path": "android/tests/receipts/core-40c051/port_files.json",
+      "sha256": "28a1080c2703dad0fb50c00b858cb95c076c067d59488649bd9adc38619d8387"
+    },
+    {
+      "path": "android/tests/receipts/core-40c051/ported_patch_checks.json",
+      "sha256": "56708990f56cf517943cd8687cb2a7be49ddcd6609177fae7b845eb4aa12bd5b"
+    },
+    {
+      "path": "android/tests/receipts/core-40c051/presets_generated.json",
+      "sha256": "7b1e53da6a1aeaeb3c769fe7fcddcfaa7ef330cf821b3598c87d91d1ca4a5a21"
+    }
+  ],
+  "deleted_files": [
+    {
+      "path": "android/core/plugin/AndroidPluginAudit.cpp",
+      "original_sha256": "209bf81d413ceb7e965155790b2f8c9c31cd025f0c50d00b55e89fc526e22f2f"
+    }
+  ]
+}

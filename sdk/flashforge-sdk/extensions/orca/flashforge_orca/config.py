@@ -20,6 +20,7 @@ DEFAULT_CONFIG = {
     "gcode_tool_count": None,
     "material_mappings": [],
     "devices": [],
+    "saved_device_metadata": [],
     "discovery": None,
 }
 
@@ -111,6 +112,22 @@ class Settings:
             endpoint(device.get("host"), str(device.get("port", "")), device.get("use_ssl", False))
             text(device.get("name", serial), "device name")
             text(device.get("model", ""), "model", empty=True)
+        saved = result["saved_device_metadata"]
+        if not isinstance(saved, list) or len(saved) > 256:
+            raise AgentError(INVALID_RESULT, "saved device metadata must be a bounded list")
+        seen = set()
+        for device in saved:
+            if not isinstance(device, dict) or set(device) != {"device_id", "name", "placement", "product_id"}:
+                raise AgentError(INVALID_RESULT, "invalid saved device metadata fields")
+            identity = text(device["device_id"], "saved device ID")
+            if identity in seen:
+                raise AgentError(INVALID_RESULT, "duplicate saved device identity")
+            seen.add(identity)
+            text(device["name"], "saved device name", empty=True)
+            if device["placement"] is not None:
+                text(device["placement"], "saved device placement", empty=True)
+            if device["product_id"] is not None:
+                integer(device["product_id"], "saved product ID", 0, 65535)
         discovery = result["discovery"]
         if discovery is not None:
             if not isinstance(discovery, dict):

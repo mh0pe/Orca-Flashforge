@@ -1,6 +1,11 @@
 name: Flashforge Rust SDK
 
 "on":
+  pull_request:
+    branches: [fix/rebase-readiness-20261208]
+    paths:
+      - sdk/flashforge-sdk/**
+      - .github/workflows/flashforge-rust-sdk.yml
   workflow_call:
   workflow_dispatch:
 
@@ -125,6 +130,10 @@ jobs:
         run: python extensions/orca/tests/native_smoke.py --output dist/orca/native-loopback.json
       - name: Exercise the installed Pages with native loopback I/O
         run: python extensions/orca/tests/pages_native_smoke.py --receipt dist/orca/pages-native-loopback.json
+      - name: Exercise installed cloud broker and fleet workflows
+        run: python extensions/orca/tests/pages_cloud_native_smoke.py --receipt dist/orca/pages-cloud-native-loopback.json
+      - name: Exercise installed saved-device import through the native binding
+        run: python extensions/orca/tests/pages_saved_native_smoke.py --receipt dist/orca/pages-saved-native-loopback.json
       - name: Build and exercise JNI on a real JVM
         run: |
           cargo +1.100.1 build --locked --release -p flashforge-sdk-jni

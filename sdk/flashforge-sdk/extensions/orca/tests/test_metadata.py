@@ -1,6 +1,7 @@
 import io
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -135,6 +136,39 @@ class MetadataTests(unittest.TestCase):
                 with self.assertRaises(metadata.MetadataError):
                     metadata.reorder_metadata(path)
             self.assertEqual(path.read_bytes(), b"concurrent user change\n")
+            self.assertFalse(list(Path(root).glob(".flashforge-metadata-*")))
+
+    def test_distinct_path_and_descriptor_change_times_preserve_both_checks(self):
+        real_fstat = metadata.os.fstat
+        with tempfile.TemporaryDirectory() as root:
+            path = self.fixture(root, HEADER + BODY + CONFIG + STATS)
+
+            def descriptor_stat(fd):
+                value = real_fstat(fd)
+                return SimpleNamespace(st_dev=value.st_dev, st_ino=value.st_ino,
+                    st_size=value.st_size, st_mtime_ns=value.st_mtime_ns,
+                    st_ctime_ns=value.st_ctime_ns + 100_000)
+
+            # Reproduce CPython's distinct Windows timestamp meanings without
+            # altering file identity, mtime, size or the actual file contents.
+            with patch.object(metadata.os, "fstat", side_effect=descriptor_stat):
+                metadata.reorder_metadata(path)
+            self.assertEqual(path.read_bytes(), HEADER + STATS + CONFIG + BODY)
+
+            path.write_bytes(HEADER + BODY + CONFIG + STATS)
+            calls = 0
+
+            def changed_descriptor_stat(fd):
+                nonlocal calls
+                value = descriptor_stat(fd)
+                calls += 1
+                value.st_ctime_ns += calls
+                return value
+
+            with patch.object(metadata.os, "fstat", side_effect=changed_descriptor_stat):
+                with self.assertRaisesRegex(metadata.MetadataError, "changed during"):
+                    metadata.reorder_metadata(path)
+            self.assertEqual(path.read_bytes(), HEADER + BODY + CONFIG + STATS)
             self.assertFalse(list(Path(root).glob(".flashforge-metadata-*")))
 
     def test_large_toolpath_retains_every_executable_byte(self):

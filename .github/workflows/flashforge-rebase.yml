@@ -43,6 +43,7 @@ jobs:
       flashforge-host-tests: true
   qualify_linux:
     needs: [sdk, linux]
+    if: always() && needs.linux.result == 'success'
     uses: ./.github/workflows/flashforge-host-tests.yml
     with:
       os: ubuntu-24.04
@@ -50,6 +51,7 @@ jobs:
       native-artifact: flashforge-native-ubuntu-24.04
   qualify_windows:
     needs: [sdk, windows]
+    if: always() && needs.windows.result == 'success'
     uses: ./.github/workflows/flashforge-host-tests.yml
     with:
       os: windows-latest
@@ -57,6 +59,7 @@ jobs:
       native-artifact: flashforge-native-windows-latest
   qualify_macos:
     needs: [sdk, macos]
+    if: always() && needs.macos.result == 'success'
     uses: ./.github/workflows/flashforge-host-tests.yml
     with:
       os: macos-15

@@ -122,6 +122,14 @@ def _identity(value):
     return (value.st_dev, value.st_ino, value.st_size, value.st_mtime_ns, value.st_ctime_ns)
 
 
+def _opened_identity(value):
+    # Windows CPython can report creation time through lstat().st_ctime_ns
+    # and metadata-change time through fstat().st_ctime_ns for the same file.
+    # Compare portable file/content identity across APIs, then retain each
+    # API's complete snapshot for its own before/after modification check.
+    return (value.st_dev, value.st_ino, value.st_size, value.st_mtime_ns)
+
+
 def _copy_range(source, target, start, end, cancelled):
     source.seek(start)
     remaining = end - start
@@ -147,7 +155,8 @@ def reorder_metadata(path, cancelled=lambda: False):
     temporary = None
     try:
         with path.open("rb") as source:
-            if _identity(os.fstat(source.fileno())) != _identity(original):
+            opened = os.fstat(source.fileno())
+            if _opened_identity(opened) != _opened_identity(original):
                 raise MetadataError("export changed before metadata preparation")
             plan = inspect_metadata(source, cancelled)
             if plan.already_positioned:
@@ -163,7 +172,7 @@ def reorder_metadata(path, cancelled=lambda: False):
                     _copy_range(source, target, start, end, cancelled)
                 target.flush()
                 os.fsync(target.fileno())
-            if (_identity(os.fstat(source.fileno())) != _identity(original)
+            if (_identity(os.fstat(source.fileno())) != _identity(opened)
                     or _identity(path.lstat()) != _identity(original)):
                 raise MetadataError("export changed during metadata preparation")
         _check_cancel(cancelled)
