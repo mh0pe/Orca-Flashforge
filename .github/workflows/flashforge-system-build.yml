@@ -67,6 +67,7 @@ jobs:
             -DOPENVDB_FIND_MODULE_PATH=/usr/lib/x86_64-linux-gnu/cmake/OpenVDB \
             -Wno-dev 2>&1 | tee application-results/configure.log
       - name: Compile and link Flash Studio
+        id: application_build
         run: |
           set -o pipefail
           # Collect failures from every independent Ninja target in one run.
@@ -84,6 +85,30 @@ jobs:
             exit 1
           fi
           git diff --exit-code > application-results/source-after-build.txt
+      - name: Record the final link command and source state
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p application-results
+          git status --porcelain > application-results/source-after-build-status.txt
+          git diff --binary > application-results/source-after-build.patch
+          if test -f application-build/build.ninja; then
+            ninja -C application-build -t commands Orca-Flashforge | tail -n 1 \
+              > application-results/link-command.txt
+          fi
+      - name: Preserve compiled inputs after an application build failure
+        if: ${{ failure() && steps.application_build.outcome == 'failure' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: flashforge-link-inputs-${{ github.sha }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            application-results/**
+            application-build/src/**/*.a
+            application-build/src/CMakeFiles/Orca-Flashforge.dir/Orca-Flashforge.cpp.o
+            application-build/build.ninja
+            application-build/CMakeFiles/rules.ninja
       - name: Preserve application build evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

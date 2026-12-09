@@ -1,6 +1,7 @@
 #include <wx/wx.h>
 #include <wx/clipbrd.h>
 #include <wx/uiaction.h>
+#include <wx/evtloop.h>
 #include <wx/weakref.h>
 #include <wx/versioninfo.h>
 #ifdef __WXGTK3__
@@ -173,6 +174,13 @@ int main(int argc, char** argv) {
             wxGetLibraryVersionInfo().GetVersionString().utf8_str().data(),
             wxPlatformInfo::Get().GetPortIdName().utf8_str().data(), wxDEBUG_LEVEL);
         {
+            // MSW Yield dispatches queued input through the active loop. A
+            // temporary unactivated loop cannot deliver those native messages.
+            wxGUIEventLoop event_loop;
+            wxEventLoopActivator activate(&event_loop);
+            const bool loop_active = wxEventLoopBase::GetActive() == &event_loop;
+            std::printf("NATIVE_EVENT_LOOP active=%d\n", loop_active);
+            require(loop_active, "native GUI event loop is active during fixture execution");
             std::unique_ptr<wxFrame> frame(new wxFrame(nullptr, wxID_ANY,
                 "FFTextCtrl production regression", wxDefaultPosition, wxSize(620, 440)));
             auto* panel = new wxPanel(frame.get());

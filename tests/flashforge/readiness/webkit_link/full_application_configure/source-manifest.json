@@ -1,0 +1,123 @@
+{
+  "source_base": "17bc6de1c7eb621c27383e53bf43d31682b6f1e7",
+  "source_overlays": {
+    "src/libslic3r/CMakeLists.txt": "f5f579ff0abb8a3209d407284a017bf5ebe14d6db2c0a6bc3dea66d3dd635a74",
+    "src/libslic3r/LocalesUtils.cpp": "5ed66994785d0b3361552dbb06ee0a349169a77f6791a7769d97d09d4e182191",
+    "src/slic3r/GUI/FlashForge/ModelApiDialog.cpp": "6e236c5c336e8c732a527a6bf793a0dc54f952eac8e130e0e4b67306d25cd8dc",
+    "src/slic3r/GUI/PhysicalPrinterDialog.cpp": "137c4f32e6724ef3805b29fba2fcd48095cca3c884464bdf5235a48732e1919e",
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293",
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": "eeed5c9222d80d300835007f39d99b00360ed9281963c8b1359ef7da561c5b2b",
+    "src/slic3r/CMakeLists.txt": "1dcb6a9840c78ea81d1849606747089223306252453c9ee583f0588679153846",
+    "cmake/modules/WxWebKit.cmake": "28126af27946a97e307cabd384242ef0c8f79f592372d29339e9ff6701ae21c4"
+  },
+  "files": [
+    {
+      "path": "webkit-full-configure.json",
+      "bytes": 2227,
+      "sha256": "193c21c6bf2a74d1084d25aecd011f7a1f12e697b37b6a3d52268ee539bd3383"
+    },
+    {
+      "path": "webkit-full-configure.log",
+      "bytes": 6093,
+      "sha256": "79c5fe718fdee540ca018db67154644d0ee231546ade4b1304f3ed809d01018a"
+    },
+    {
+      "path": "webkit-full-link-command.txt",
+      "bytes": 6276,
+      "sha256": "31783b79fb3edb03ff6b1c0814a8488dc511137330d48e7cdc5f8fecec406b9d"
+    },
+    {
+      "path": "webkit-source-transition.json",
+      "bytes": 1942,
+      "sha256": "5fd99711799a14d462795f2236ba54498e866cd5f367d538ec8df79e114539fa"
+    },
+    {
+      "path": "webkit-final-full-configure.json",
+      "bytes": 2234,
+      "sha256": "5dd8095a05c17a89ebd28557351db2034512d703e8ed6d194535103b73caf663"
+    },
+    {
+      "path": "webkit-final-full-configure.log",
+      "bytes": 6111,
+      "sha256": "c4837f9d234df87f2ae42d33308e0a0f927e87798d90d658f6843ce6bd6c824c"
+    },
+    {
+      "path": "webkit-final-full-link-command.txt",
+      "bytes": 6294,
+      "sha256": "e868ad2346bbb46cc8a667b8d1af0f68354b2926e8957bc5d4eb3e86bfb9c9aa"
+    },
+    {
+      "path": "webkit-final-source-transition.json",
+      "bytes": 2085,
+      "sha256": "0f5d1e231a276035ef4920b207d14a329d3445da9d3c55dcbae27dd35804c36d"
+    },
+    {
+      "path": "full-app-configure-webkit-final/CMakeCache.txt",
+      "bytes": 235565,
+      "sha256": "d95fb4515cf33f852eee9d4218503afa010f1002119ad55426275f013406664c"
+    },
+    {
+      "path": "full-app-configure-webkit-final/compile_commands.json",
+      "bytes": 1931861,
+      "sha256": "c2e649e5613a0ed8e3314ff9910f7cc4472aecd438c12d302a9b7c2c9110a7e7"
+    },
+    {
+      "path": "full-app-configure-webkit-final/build.ninja",
+      "bytes": 2507106,
+      "sha256": "57988903e38ef410328480871168b3adb72bf06681aa0eb4ba2e3ae494386f92"
+    },
+    {
+      "path": "full-app-configure-webkit-final/CMakeFiles/rules.ninja",
+      "bytes": 21345,
+      "sha256": "560a2a3911f119c3ff8d416a982533b7cd31403fbf0cb7729d8825a5fda6fa34"
+    },
+    {
+      "path": "full-app-configure-webkit-final/CMakeFiles/CMakeConfigureLog.yaml",
+      "bytes": 66296,
+      "sha256": "f5deefc369c68ca68c2444664eea8387f01f92f754a44c0f4342c7558082aa6c"
+    },
+    {
+      "path": "source/src/libslic3r/CMakeLists.txt",
+      "bytes": 15585,
+      "sha256": "f5f579ff0abb8a3209d407284a017bf5ebe14d6db2c0a6bc3dea66d3dd635a74"
+    },
+    {
+      "path": "source/src/libslic3r/LocalesUtils.cpp",
+      "bytes": 2279,
+      "sha256": "5ed66994785d0b3361552dbb06ee0a349169a77f6791a7769d97d09d4e182191"
+    },
+    {
+      "path": "source/src/slic3r/GUI/FlashForge/ModelApiDialog.cpp",
+      "bytes": 130632,
+      "sha256": "6e236c5c336e8c732a527a6bf793a0dc54f952eac8e130e0e4b67306d25cd8dc"
+    },
+    {
+      "path": "source/src/slic3r/GUI/PhysicalPrinterDialog.cpp",
+      "bytes": 31917,
+      "sha256": "137c4f32e6724ef3805b29fba2fcd48095cca3c884464bdf5235a48732e1919e"
+    },
+    {
+      "path": "source/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp",
+      "bytes": 10208,
+      "sha256": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293"
+    },
+    {
+      "path": "source/src/slic3r/GUI/FlashForge/FFTextCtrl.hpp",
+      "bytes": 2044,
+      "sha256": "eeed5c9222d80d300835007f39d99b00360ed9281963c8b1359ef7da561c5b2b"
+    },
+    {
+      "path": "source/src/slic3r/CMakeLists.txt",
+      "bytes": 25181,
+      "sha256": "1dcb6a9840c78ea81d1849606747089223306252453c9ee583f0588679153846"
+    },
+    {
+      "path": "source/cmake/modules/WxWebKit.cmake",
+      "bytes": 3966,
+      "sha256": "28126af27946a97e307cabd384242ef0c8f79f592372d29339e9ff6701ae21c4"
+    }
+  ],
+  "full_application_compiled_or_linked": false,
+  "application_executed": false,
+  "original_source_coverage_credited": false
+}

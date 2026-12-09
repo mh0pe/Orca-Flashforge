@@ -33,8 +33,8 @@ gate threshold was changed to count a repair as original-code coverage.
 | --- | --- | --- |
 | OBJ vertex and UV bounds, relative texture indices, material colors | [1,667 cases and 5,918 assertions](../apk_bridge/validation-summary.json); ASan/UBSan; three original-defect controls rejected | Complete converter/parser translation units, selected contracts |
 | GLB sampler defaults, wrap values, triangle strips, texture cache identity and failed-load cleanup | [62 cases and 327 assertions](../repairs/source_obligations/evidence/native-results.json); six original-defect controls rejected | Actual GLB production units; incomplete branch coverage |
-| Localization missing cells, nonprogressing long-word wrapping and XLSX carriage-return loss | [45 tests, 621/621 statements and 280/280 arcs with both XML backends on all three platforms](../repairs/source_obligations/evidence/native_ci_48193392761/component-summary.json), with four original-defect controls rejected in every run | Actual Linux, macOS and Windows execution of the final binary-tempfile writer, including ordinary ZIP headers. Earlier source denominators remain separate. |
-| FFTextCtrl composite layout, limits, selection capacity, rollback/caret, events and keyboard hints | [15 cases and 226 assertions](../text_controls_portable/README.md) after native event suppression and explicit held-modifier paste; paired restored-boundary control rejects duplicate callbacks | Real wxGTK with active assertions, event delivery and raster captures; 184/187 lines, 41/41 functions and 154/292 raw GCC outcomes. Complete Windows/macOS fixture execution is pending. |
+| Localization missing cells, nonprogressing long-word wrapping and XLSX carriage-return loss | [45 tests, 621/621 statements and 280/280 arcs with both XML backends on all three platforms](../repairs/source_obligations/evidence/native_ci_48202003750/component-summary.json), with four original-defect controls rejected in every run | Actual Linux, macOS and Windows execution of the final binary-tempfile writer, including ordinary ZIP headers. Six raw databases and 312 original-control source copies verified. Earlier source denominators remain separate. |
+| FFTextCtrl composite layout, limits, selection capacity, rollback/caret, events and keyboard hints | [15 cases and 227 assertions on GTK](../text_controls_portable/receipts/active-loop-gtk-20261208/RESULT.json) with an active fixture event loop; same production source also passed 15 cases and 302 assertions on Cocoa with the preceding fixture | Real wxGTK with active assertions, event delivery and raster captures; 184/187 lines, 41/41 functions and 154/292 raw GCC outcomes. Complete Windows/macOS execution of the active-loop fixture is pending. |
 | Native profile inheritance and default lookup | [166 cases and 4,027 assertions](../repairs/profile_metadata/evidence/native-results.json); seven native controls rejected | Actual helper compiled with a complete 800-config corpus; native caller translation units also compiled |
 | Actual guide-page model and nozzle filtering | [33 cases and 237 assertions](../repairs/profile_metadata/evidence/js-results.json); two original-defect controls rejected | Actual HTML, jQuery, styles and scripts in JSDOM; not native browser layout evidence |
 | Profile checker | [24 regression tests and whole-bundle validation](profile-validation-results.json) | Native metadata semantics including exact string instantiation flags; does not establish slicing or print quality |
@@ -144,6 +144,30 @@ before installation and succeeded after installing exactly `libosmesa6` and
 `/usr/lib/x86_64-linux-gnu/libOSMesa.so`. The resulting executable still requires
 a completed link and dynamic-library check; the configure control alone does
 not establish either result.
+
+The [next complete build](https://github.com/mh0pe/Orca-Flashforge/actions/runs/48197433139)
+at `57f82d2cae27986e619e1264a6e7e6731ea906ae` resolved OSMesa and again compiled
+all source targets. Its final link exposed three direct WebKit calls in
+WebView.cpp that were not linked explicitly outside Flatpak. The retained
+[official artifact and focused reproduction](webkit_link/README.md) establish
+the missing-DSO diagnostic. The Linux CMake helper now determines the exact
+WebKit2 ABI from the selected wx SDK's explicit libraries or shared-library
+dependencies, links that pkg-config module and its matching JavaScriptCore,
+and rejects conflicting or undetermined evidence. An opaque SDK can supply an
+explicit module without overriding contradictory SDK metadata.
+
+The focused positive links and executes a pointer-resolution probe through an
+actual static archive; the restored omission reproduces the application error.
+Mismatch, conflicting metadata and unspecified opaque-SDK controls fail as
+intended. The final helper also accepts the historical WebKit2/GTK3 module 3.0,
+whose primary headers and package definition preserve these three APIs. Its
+fresh actual 4.1 positive passes. No historical 3.0 SDK execution is claimed.
+The [complete-source configure](webkit_link/full_application_configure/README.md)
+passes with 629 compiler commands and a final application link rule containing
+matching WebKit 4.1 and JavaScriptCore 4.1. This remains configuration evidence;
+the next complete build must establish the executable link. The workflow now
+retains the actual link rule and source state on every attempt, and available
+compiled link inputs after a build failure.
 
 ## Native CI and retained failures
 
@@ -282,9 +306,32 @@ positive/restored-negative pair uses the identical final fixture and other
 inputs. The repaired source emits one public and one parent event and passes
 15 cases with 226 assertions plus seven parser tests. Restoring the prior
 boundary preserves the correct value, counter and caret but produces two events
-of each kind and fails exactly the new event-count assertion. Complete native
-macOS/Windows execution and the full application build of this final production
-source remain required.
+of each kind and fails exactly the new event-count assertion.
+
+The [native run at the repaired production source](https://github.com/mh0pe/Orca-Flashforge/actions/runs/48202003750)
+uses source `24dd0a1046083e6b5639f2970fd0473dd51f2521` and merge checkout
+`db94e52c1cc152bc21d51a827dfbc2d8d0c2ba0f`. All converter, profile, guide and
+localization components pass on all three platforms. The
+[component receipt](../repairs/source_obligations/evidence/native_ci_48202003750/component-summary.json)
+again verifies all six Python coverage databases and all 312 original-control
+source copies. Cocoa passes all 15 GUI cases, 302 assertions and seven coverage
+parser tests, including held-modifier paste, one public/parent event, hint click,
+Tab, newline, lifetime and four owned-window raster captures. Its LLVM
+denominator is 209/215 lines, 41/41 functions, 102/108 regions and 40/52 branches;
+it is separate from GNU coverage.
+
+Windows verifies foreground ownership and actual held/released key state, but
+stops at six cases and 91 assertions with no paste delivery. The
+[pinned wx source chain](../repairs/source_obligations/evidence/native_ci_48202003750/msw-event-loop-source-review.json)
+shows that the fixture had no active GUI event loop: its temporary Yield loop
+did not activate itself, and MSW keyboard dispatch returned before consuming
+the queued events. The fixture now scopes a real wxGUIEventLoop and activator
+around window creation, all input checks and destruction, retaining the existing
+assertions. Actual GTK execution of this fixture passes 15 cases, 227 assertions
+and seven parser tests with the same production hashes and coverage counts.
+The [new GTK proof and retained native failures](../text_controls_portable/README.md)
+remain distinct. Windows and macOS must still execute the active-loop fixture,
+and the final production application still requires a completed full build.
 
 ## Inventory and merge preflight
 

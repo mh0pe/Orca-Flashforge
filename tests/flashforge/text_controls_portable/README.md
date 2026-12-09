@@ -437,7 +437,56 @@ logs, screenshots and raw coverage artifacts. Archive SHA-256:
 (2,894,616 bytes). A separate 35-entry public-source review archive records the
 API's older-version availability, GTK/MSW/Cocoa notification implementations
 and native keyboard simulator/state APIs. The exact new production and fixture
-still require actual Windows and macOS runs.
+required actual Windows and macOS runs at this receipt stage.
+
+## Native Cocoa pass and active Windows message loop
+
+Run **48202003750** executes the notification guard and phased keyboard gesture
+at head `24dd0a1046083e6b5639f2970fd0473dd51f2521`, merge checkout
+`db94e52c1cc152bc21d51a827dfbc2d8d0c2ba0f`. All 11 input hashes, actual
+binaries and coverage artifacts match their recorded identities:
+
+| Native platform | Actual fixture outcome | Source coverage |
+| --- | --- | --- |
+| Linux wxGTK 3.2.4, GCC 13.3 | Pass: 15 cases, 226 assertions and seven parser tests | GCOV lines 184/187, functions 41/41, raw branch outcomes 154/292 |
+| macOS wxCocoa 3.2.12, AppleClang 17 | Pass: 15 cases, 302 assertions and seven parser tests | LLVM lines 209/215, functions 41/41, regions 102/108, branches 40/52 |
+| Windows wxMSW 3.2.12, GCC 16.2 | Fails keyboard paste after six cases and 91 assertions; seven parser tests pass | Partial GCOV lines 147/187, functions 26/41, raw branch outcomes 133/308 |
+
+The actual Cocoa run observes the native modifier held and released, then the
+correct paste value `aWXYb`, counter `5/5`, caret 4 and exactly one public and
+parent event. All four own-window captures pass their geometry and raster
+checks. The hint receives one genuine mouse-down, focuses the editor and hides;
+Tab traversal, explicit hint newlines and queued-owner cleanup also pass.
+
+Windows observes the held and released modifier and correct foreground/editor
+focus, but still has `ab`, caret 1 and zero paste events. Source review identifies
+a fixture dispatch defect. When no loop is active,
+[`wxAppConsoleBase::Yield`](https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/common/appbase.cpp)
+creates a temporary loop without activating it. The
+[MSW loop's DoYieldFor](https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/msw/evtloop.cpp)
+sees queued input and calls `wxTheApp->Dispatch`, which returns false with no
+active loop. OS key state can therefore change while the fixture never
+dispatches the queued key, character and paste messages. The fixture had called
+wxEntryStart and CallOnInit without running or activating a GUI event loop.
+
+The fixture now owns a `wxGUIEventLoop` and `wxEventLoopActivator` for the GUI
+test scope and asserts that the loop is active. Frame destruction and the
+queued-callback cleanup pump happen while it remains active; the activator and
+loop are destroyed before wxEntryCleanup. Production code, input injection,
+the pump implementation and all existing semantic and rendered-pixel gates
+remain unchanged. The corrected fixture passes actual GTK **15 cases and 227
+assertions**, plus seven parser tests, with the same production coverage.
+Its actual Windows and macOS execution remains the next validation gate.
+
+`receipts/native-loop-ci-20261208/` retains the genuine Linux/Cocoa passes,
+Windows failure, exact inputs, executables, raster images, raw profiles,
+SDK evidence and reviewed primary message-loop sources. Its 141-entry archive
+SHA-256 is `eefe7afa9b428ab6d21a09ca1beb0e3233f25d46d783f0fdd3b8ee75a3491fda`
+(2,296,064 bytes). `receipts/active-loop-gtk-20261208/` retains the corrected
+GTK fixture in a 39-entry archive with SHA-256
+`8d9789bd2b7d3b0a2302be64dfdeb399ee2d206bf1884a8b0037274dc997e3aa`
+(595,728 bytes). Neither a failed native run nor the preceding fixture's pass
+is relabeled as complete execution of the new fixture on Windows or macOS.
 
 ## Recorded GTK result, December 8, 2026
 

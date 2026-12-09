@@ -1,0 +1,531 @@
+{
+  "ci_failure": {
+    "artifact": {
+      "bytes": 135554,
+      "file": "ci-artifact.zip",
+      "sha256": "f21bb4d26baf92660b5749d13743ddcca2351867d9ef37c49fdf90511e7788e3"
+    },
+    "artifact_id": 16237232194,
+    "diagnostic": "WebView.cpp.o: undefined reference to webkit_web_view_run_javascript_finish; libwebkit2gtk-4.1.so.0: DSO missing from command line",
+    "members": {
+      "application-build/CMakeCache.txt": {
+        "bytes": 147161,
+        "sha256": "84375c7c82a15790ab936eec41cbca799212d24a0019ffbcfdf55f039e179538"
+      },
+      "application-build/CMakeFiles/CMakeConfigureLog.yaml": {
+        "bytes": 67704,
+        "sha256": "2b1ba95f2b545953ae8d5473775b5aa14fb3b66bd3f7499fad8da4626aad8461"
+      },
+      "application-build/compile_commands.json": {
+        "bytes": 1939523,
+        "sha256": "725c8690ddf18db1d7e25ed3ad13aaa4281fbbb70afb98bd16479ccd8017962b"
+      },
+      "application-results/apt-install.log": {
+        "bytes": 266186,
+        "sha256": "aafd5ee91bf0cd2ae19760eaa623d202fc0ae328b2c1a79b04750299b1cd54c6"
+      },
+      "application-results/apt-update.log": {
+        "bytes": 2533,
+        "sha256": "643d54c83971d0a61f748f38d9aac39e69b4605217705fda9f9d719bd3ca1f31"
+      },
+      "application-results/build.log": {
+        "bytes": 585286,
+        "sha256": "aca4457a965869e9ef2edaa5be1b5da562796d772d4a67545e07a748607e2cc5"
+      },
+      "application-results/cmake-version.txt": {
+        "bytes": 92,
+        "sha256": "246a2f1394c1f89d947b498ec32196bac864589d0a4aa532c7990a6e011e9fa8"
+      },
+      "application-results/compiler-version.txt": {
+        "bytes": 249,
+        "sha256": "b240ade48d7a4743cb2e7940990dd5a8dbc15120543c7eadd9541435edd2efd2"
+      },
+      "application-results/configure.log": {
+        "bytes": 6037,
+        "sha256": "4127cc0306d8975a817928173cc4a84fdded764a85a2eddb37dcf8e9d777528a"
+      },
+      "application-results/memory.txt": {
+        "bytes": 207,
+        "sha256": "988d2aad080f11dffe7d7863fe5b53a313ebb2596379b4b78798273bc26da59d"
+      },
+      "application-results/packages.txt": {
+        "bytes": 63569,
+        "sha256": "fb1ad1ebbe5664613801572733b224113d6fe02ff036bb5175e28fb8f1be2983"
+      },
+      "application-results/source-commit.txt": {
+        "bytes": 41,
+        "sha256": "ba97ed77b37b9180c260a63438f5b84d8ccadb05733d3bbda46a2832bac61689"
+      },
+      "application-results/source-status.txt": {
+        "bytes": 24,
+        "sha256": "205e414352d76cd0808cd2f9dcae6ccb2e914dc2651e661cc02b7705b6e8e9f7"
+      },
+      "application-results/storage.txt": {
+        "bytes": 490,
+        "sha256": "db211d689de4404378671e23f273362fc2a4820672d72dd28dfbd4238e95aa20"
+      },
+      "application-results/wx-version.txt": {
+        "bytes": 8,
+        "sha256": "53549579ba76ce7d6a9f4e66b168ac94087e644141b81014646454eaecc48242"
+      }
+    },
+    "osmesa_discovered_path_present_in_link_command": true,
+    "run_id": 48197433139,
+    "source_commit": "57f82d2cae27986e619e1264a6e7e6731ea906ae",
+    "source_status": "?? application-results/\n",
+    "stage": "598/598 final executable linking"
+  },
+  "isolated_proof": {
+    "binary": {
+      "bytes": 23792,
+      "sha256": "137065aabed0d62f39983438ac3b56c7d09cbbfd9de351a7f6b8775fe3140bd4"
+    },
+    "commands": [
+      {
+        "argv": [
+          "cmake",
+          "-G",
+          "Ninja",
+          "-S",
+          "/content/orca-webkit-link-20261209/source/tests/flashforge/readiness/webkit_link",
+          "-DORCA_WEBKIT_MODULE=/content/orca-webkit-link-20261209/source/cmake/modules/WxWebKit.cmake",
+          "-B",
+          "/content/orca-webkit-link-20261209/positive"
+        ],
+        "label": "positive-configure",
+        "log": "positive-configure.log",
+        "returncode": 0,
+        "seconds": 1.5834788759966614,
+        "sha256": "da65c323a10eec8d6c06dd0ac1d3bdfe6f5cccdae9c0edd3456e08aab26bf917"
+      },
+      {
+        "argv": [
+          "cmake",
+          "--build",
+          "/content/orca-webkit-link-20261209/positive",
+          "--parallel",
+          "2"
+        ],
+        "label": "positive-build",
+        "log": "positive-build.log",
+        "returncode": 0,
+        "seconds": 4.47221236700716,
+        "sha256": "f18e6ed8256cd61b21b79a5934b004f7aa26234fb606e1b1156c3790eb6748f9"
+      },
+      {
+        "argv": [
+          "/content/orca-webkit-link-20261209/positive/webkit_link_probe"
+        ],
+        "label": "positive-run",
+        "log": "positive-run.log",
+        "returncode": 0,
+        "seconds": 0.24685511000279803,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "cmake",
+          "-G",
+          "Ninja",
+          "-S",
+          "/content/orca-webkit-link-20261209/source/tests/flashforge/readiness/webkit_link",
+          "-DORCA_WEBKIT_MODULE=/content/orca-webkit-link-20261209/source/cmake/modules/WxWebKit.cmake",
+          "-B",
+          "/content/orca-webkit-link-20261209/missing-link",
+          "-DRESTORE_MISSING_DIRECT_LINK=ON"
+        ],
+        "label": "missing-link-configure",
+        "log": "missing-link-configure.log",
+        "returncode": 0,
+        "seconds": 1.6554605440032901,
+        "sha256": "0681b07404b68d8b03b0d5d7a0c3fdbd52c0ec2ba3264f892dc849b859b2e169"
+      },
+      {
+        "argv": [
+          "cmake",
+          "--build",
+          "/content/orca-webkit-link-20261209/missing-link",
+          "--parallel",
+          "2"
+        ],
+        "label": "missing-link-build",
+        "log": "missing-link-build.log",
+        "returncode": 1,
+        "seconds": 3.562019403994782,
+        "sha256": "2f6fbe55679fa71ebcdddc97928fb6e2847cc1156b8976a2da418cb4e803abe5"
+      },
+      {
+        "argv": [
+          "cmake",
+          "-G",
+          "Ninja",
+          "-S",
+          "/content/orca-webkit-link-20261209/source/tests/flashforge/readiness/webkit_link",
+          "-DORCA_WEBKIT_MODULE=/content/orca-webkit-link-20261209/source/cmake/modules/WxWebKit.cmake",
+          "-B",
+          "/content/orca-webkit-link-20261209/mismatched-override",
+          "-DSLIC3R_WEBKIT_PKG_CONFIG=webkit2gtk-4.0"
+        ],
+        "label": "mismatched-override-configure",
+        "log": "mismatched-override-configure.log",
+        "returncode": 1,
+        "seconds": 1.136849253991386,
+        "sha256": "16cfe5ec072c84f10cb56c0fa215ce73ba91f6218f19a15f8df3008063c0cabb"
+      },
+      {
+        "argv": [
+          "cmake",
+          "-G",
+          "Ninja",
+          "-S",
+          "/content/orca-webkit-link-20261209/source/tests/flashforge/readiness/webkit_link",
+          "-DORCA_WEBKIT_MODULE=/content/orca-webkit-link-20261209/source/cmake/modules/WxWebKit.cmake",
+          "-B",
+          "/content/orca-webkit-link-20261209/explicit",
+          "-DWEBKIT_METADATA_CASE=explicit"
+        ],
+        "label": "explicit-configure",
+        "log": "explicit-configure.log",
+        "returncode": 0,
+        "seconds": 1.504984383995179,
+        "sha256": "5913b8b31646a4379c7d911e48ef389fe3f52cde80cdc212ab8682e1aee58633"
+      },
+      {
+        "argv": [
+          "cmake",
+          "-G",
+          "Ninja",
+          "-S",
+          "/content/orca-webkit-link-20261209/source/tests/flashforge/readiness/webkit_link",
+          "-DORCA_WEBKIT_MODULE=/content/orca-webkit-link-20261209/source/cmake/modules/WxWebKit.cmake",
+          "-B",
+          "/content/orca-webkit-link-20261209/conflicting",
+          "-DWEBKIT_METADATA_CASE=conflicting"
+        ],
+        "label": "conflicting-configure",
+        "log": "conflicting-configure.log",
+        "returncode": 1,
+        "seconds": 1.1248810500110267,
+        "sha256": "7030f61acd3aa72b9f2963e32718bcf8aabe6d2c796a6c5008d8a3e52c16d469"
+      },
+      {
+        "argv": [
+          "cmake",
+          "-G",
+          "Ninja",
+          "-S",
+          "/content/orca-webkit-link-20261209/source/tests/flashforge/readiness/webkit_link",
+          "-DORCA_WEBKIT_MODULE=/content/orca-webkit-link-20261209/source/cmake/modules/WxWebKit.cmake",
+          "-B",
+          "/content/orca-webkit-link-20261209/opaque",
+          "-DWEBKIT_METADATA_CASE=opaque"
+        ],
+        "label": "opaque-configure",
+        "log": "opaque-configure.log",
+        "returncode": 1,
+        "seconds": 1.1369340140081476,
+        "sha256": "37a2222440c1e0f7d11428f6cc949b79e90a355552d42e0d63db180adc4fb66b"
+      },
+      {
+        "argv": [
+          "cmake",
+          "-G",
+          "Ninja",
+          "-S",
+          "/content/orca-webkit-link-20261209/source/tests/flashforge/readiness/webkit_link",
+          "-DORCA_WEBKIT_MODULE=/content/orca-webkit-link-20261209/source/cmake/modules/WxWebKit.cmake",
+          "-B",
+          "/content/orca-webkit-link-20261209/opaque-override",
+          "-DWEBKIT_METADATA_CASE=opaque",
+          "-DSLIC3R_WEBKIT_PKG_CONFIG=webkit2gtk-4.1"
+        ],
+        "label": "opaque-override-configure",
+        "log": "opaque-override-configure.log",
+        "returncode": 0,
+        "seconds": 1.5341496740002185,
+        "sha256": "7cc709f08e83913a3dd57bf8d65a6ab4889e02d8fc7e072b9246145c42cbd328"
+      },
+      {
+        "argv": [
+          "cmake",
+          "--build",
+          "/content/orca-webkit-link-20261209/opaque-override",
+          "--parallel",
+          "2"
+        ],
+        "label": "opaque-override-build",
+        "log": "opaque-override-build.log",
+        "returncode": 0,
+        "seconds": 3.4063235700014047,
+        "sha256": "f18e6ed8256cd61b21b79a5934b004f7aa26234fb606e1b1156c3790eb6748f9"
+      },
+      {
+        "argv": [
+          "/content/orca-webkit-link-20261209/opaque-override/webkit_link_probe"
+        ],
+        "label": "opaque-override-run",
+        "log": "opaque-override-run.log",
+        "returncode": 0,
+        "seconds": 0.07666164300462697,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "identities": {
+      "cmake-version": {
+        "argv": [
+          "cmake",
+          "--version"
+        ],
+        "log": "cmake-version.txt",
+        "sha256": "246a2f1394c1f89d947b498ec32196bac864589d0a4aa532c7990a6e011e9fa8"
+      },
+      "compiler-version": {
+        "argv": [
+          "c++",
+          "--version"
+        ],
+        "log": "compiler-version.txt",
+        "sha256": "88b7c4b67564a146863224148116065fee418539f0a408f3636a68f3bde51805"
+      },
+      "pkg-config-version": {
+        "argv": [
+          "pkg-config",
+          "--version"
+        ],
+        "log": "pkg-config-version.txt",
+        "sha256": "25cec9739d3218e48acc5d8c3d4333e1d624121c5b7ab3bcddc71d0fa0134b83"
+      },
+      "probe-needed": {
+        "argv": [
+          "readelf",
+          "-d",
+          "/content/orca-webkit-link-20261209/positive/webkit_link_probe"
+        ],
+        "log": "probe-needed.txt",
+        "sha256": "ea1930ce0977101da5f5af4ac13eeb9cc632e751632191671893c5f1f68512fc"
+      },
+      "probe-symbols": {
+        "argv": [
+          "nm",
+          "-D",
+          "/content/orca-webkit-link-20261209/positive/webkit_link_probe"
+        ],
+        "log": "probe-symbols.txt",
+        "sha256": "de469c9d287ccf0a9acd8a11533ffda06d1d0717c3385d19f343ecc5cc7e6559"
+      },
+      "webkit-libs": {
+        "argv": [
+          "pkg-config",
+          "--libs",
+          "webkit2gtk-4.1"
+        ],
+        "log": "webkit-libs.txt",
+        "sha256": "3dd34d0cdd4cd0aa1cd5c5d927dd084621caf0f684478403f164b6f7bf27bcf5"
+      },
+      "webkit-version": {
+        "argv": [
+          "pkg-config",
+          "--modversion",
+          "webkit2gtk-4.1"
+        ],
+        "log": "webkit-version.txt",
+        "sha256": "26019a17c7d52334787f252f9c2e5582897ec9f6234c68707b41fbfd8b04df1a"
+      },
+      "wx-version": {
+        "argv": [
+          "wx-config",
+          "--version-full"
+        ],
+        "log": "wx-version.txt",
+        "sha256": "53549579ba76ce7d6a9f4e66b168ac94087e644141b81014646454eaecc48242"
+      },
+      "wx-webview-needed": {
+        "argv": [
+          "readelf",
+          "-d",
+          "/usr/lib/x86_64-linux-gnu/libwx_gtk3u_webview-3.2.so"
+        ],
+        "log": "wx-webview-needed.txt",
+        "sha256": "cb7a2d049c32e59049266b34d46c310af76c357bcaf1ce474e503bec1206b5e9"
+      }
+    },
+    "production_manifest": {
+      "cmake/modules/WxWebKit.cmake": {
+        "bytes": 3926,
+        "sha256": "84c06b5cd5a6925fcc5565bee1295232374ecdcc6a60884a6fa9d12be769d2b9"
+      },
+      "src/slic3r/CMakeLists.txt": {
+        "bytes": 25181,
+        "sha256": "1dcb6a9840c78ea81d1849606747089223306252453c9ee583f0588679153846"
+      },
+      "src/slic3r/GUI/Widgets/WebView.cpp": {
+        "bytes": 16138,
+        "sha256": "e451d6e9f47da4471e9666e57b0930ed6290164a3a445e1eb3b4c6cdb096acba"
+      },
+      "tests/flashforge/readiness/webkit_link/CMakeLists.txt": {
+        "bytes": 1316,
+        "sha256": "316fe97c1032534923c8ef03f485d18341c9799731218dc9573bbe224dcecf70"
+      },
+      "tests/flashforge/readiness/webkit_link/probe_api.cpp": {
+        "bytes": 1414,
+        "sha256": "50cf9a1eef48b9bd20d6158188864e4547f61b5661b85a92b23f409de8db32b3"
+      },
+      "tests/flashforge/readiness/webkit_link/probe_main.cpp": {
+        "bytes": 174,
+        "sha256": "4e62f722c0a046b47cc04155912518b96b97165e5c975d424afe64e302e88532"
+      }
+    },
+    "scope": "Real GTK3 wx3.2.4/WebKit4.1 SDK configure and direct symbol link proof; no browser created or JavaScript API called. Four negative controls reject missing direct link, wrong override, conflicting known ABI metadata and unresolved opaque metadata. No full application success or source coverage credited. Static and WebKit4.0 SDK execution are not claimed.",
+    "status": "passed"
+  },
+  "limits": [
+    "This is an isolated production CMake helper and native symbol-link proof, not a successful full application link or launch.",
+    "The executable checks function-pointer resolution without constructing a browser or calling the JavaScript APIs.",
+    "GTK3 wxWidgets3.2.4 and WebKit4.1 were executed. No WebKit4.0 SDK, static wx SDK, Flatpak package, Windows or macOS build is claimed by this receipt.",
+    "Explicit and opaque SDK metadata cases validate configure decisions against the same installed dynamic4.1SDK; they do not pretend to be a separate static/custom SDK execution.",
+    "The original missing-direct-link control and ABI/metadata rejection cases add no original-source runtime coverage.",
+    "The shared source and existing application build directories were not modified by this isolated proof."
+  ],
+  "production_commit": "6eec7046f8c68867c07eb5b66be7421f16c23512",
+  "proof_archive": {
+    "bytes": 45241,
+    "file": "link-proof.tar.gz",
+    "members": {
+      "cmake-version.txt": {
+        "bytes": 92,
+        "sha256": "246a2f1394c1f89d947b498ec32196bac864589d0a4aa532c7990a6e011e9fa8"
+      },
+      "compiler-version.txt": {
+        "bytes": 246,
+        "sha256": "88b7c4b67564a146863224148116065fee418539f0a408f3636a68f3bde51805"
+      },
+      "conflicting-configure.log": {
+        "bytes": 877,
+        "sha256": "7030f61acd3aa72b9f2963e32718bcf8aabe6d2c796a6c5008d8a3e52c16d469"
+      },
+      "execution-results.json": {
+        "bytes": 9990,
+        "sha256": "fc5d98bb793b07d4c42a4f2607b7fa15c45fa9bfdf6e47aef3a3ad04925185fc"
+      },
+      "explicit-configure.log": {
+        "bytes": 1049,
+        "sha256": "5913b8b31646a4379c7d911e48ef389fe3f52cde80cdc212ab8682e1aee58633"
+      },
+      "link-rules.json": {
+        "bytes": 3997,
+        "sha256": "dc1b02d338b03ca8c266a5fe5f86278b19e64aea3f9a341492b25839d2f6846a"
+      },
+      "mismatched-override-configure.log": {
+        "bytes": 891,
+        "sha256": "16cfe5ec072c84f10cb56c0fa215ce73ba91f6218f19a15f8df3008063c0cabb"
+      },
+      "missing-link-build.log": {
+        "bytes": 1414,
+        "sha256": "2f6fbe55679fa71ebcdddc97928fb6e2847cc1156b8976a2da418cb4e803abe5"
+      },
+      "missing-link-configure.log": {
+        "bytes": 996,
+        "sha256": "0681b07404b68d8b03b0d5d7a0c3fdbd52c0ec2ba3264f892dc849b859b2e169"
+      },
+      "missing-link/CMakeCache.txt": {
+        "bytes": 99202,
+        "sha256": "54f6c58b3cd23df11c5f025d2a3c225773523a0b80394c86d07b94d1e453b9a8"
+      },
+      "missing-link/build.ninja": {
+        "bytes": 29388,
+        "sha256": "1ac81cca3379a5fc2bab54f0cd81b3ece42bd59a885932319eec658a0dee877b"
+      },
+      "opaque-configure.log": {
+        "bytes": 951,
+        "sha256": "37a2222440c1e0f7d11428f6cc949b79e90a355552d42e0d63db180adc4fb66b"
+      },
+      "opaque-override-build.log": {
+        "bytes": 242,
+        "sha256": "f18e6ed8256cd61b21b79a5934b004f7aa26234fb606e1b1156c3790eb6748f9"
+      },
+      "opaque-override-configure.log": {
+        "bytes": 943,
+        "sha256": "7cc709f08e83913a3dd57bf8d65a6ab4889e02d8fc7e072b9246145c42cbd328"
+      },
+      "opaque-override-run.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "pkg-config-version.txt": {
+        "bytes": 6,
+        "sha256": "25cec9739d3218e48acc5d8c3d4333e1d624121c5b7ab3bcddc71d0fa0134b83"
+      },
+      "positive-build.log": {
+        "bytes": 242,
+        "sha256": "f18e6ed8256cd61b21b79a5934b004f7aa26234fb606e1b1156c3790eb6748f9"
+      },
+      "positive-configure.log": {
+        "bytes": 1032,
+        "sha256": "da65c323a10eec8d6c06dd0ac1d3bdfe6f5cccdae9c0edd3456e08aab26bf917"
+      },
+      "positive-run.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "positive/CMakeCache.txt": {
+        "bytes": 188172,
+        "sha256": "340d0eb94d2c162552a97fc44cc78f0adc287eae112e8088bea21fb5f6f08f4f"
+      },
+      "positive/build.ninja": {
+        "bytes": 30120,
+        "sha256": "446d922c40ac32739da56903cdedc83b362a8381f04401e3bb18822eeb8d65a2"
+      },
+      "positive/webkit_link_probe": {
+        "bytes": 23792,
+        "sha256": "137065aabed0d62f39983438ac3b56c7d09cbbfd9de351a7f6b8775fe3140bd4"
+      },
+      "probe-needed.txt": {
+        "bytes": 1769,
+        "sha256": "ea1930ce0977101da5f5af4ac13eeb9cc632e751632191671893c5f1f68512fc"
+      },
+      "probe-symbols.txt": {
+        "bytes": 2857,
+        "sha256": "de469c9d287ccf0a9acd8a11533ffda06d1d0717c3385d19f343ecc5cc7e6559"
+      },
+      "public-source.tar.gz": {
+        "bytes": 12454,
+        "sha256": "e614514290baa8d44d7ea2e539b8d82c78c28dacae17dff536b031d2b0ba36aa"
+      },
+      "webkit-libs.txt": {
+        "bytes": 254,
+        "sha256": "3dd34d0cdd4cd0aa1cd5c5d927dd084621caf0f684478403f164b6f7bf27bcf5"
+      },
+      "webkit-version.txt": {
+        "bytes": 7,
+        "sha256": "26019a17c7d52334787f252f9c2e5582897ec9f6234c68707b41fbfd8b04df1a"
+      },
+      "wx-version.txt": {
+        "bytes": 8,
+        "sha256": "53549579ba76ce7d6a9f4e66b168ac94087e644141b81014646454eaecc48242"
+      },
+      "wx-webview-needed.txt": {
+        "bytes": 2373,
+        "sha256": "cb7a2d049c32e59049266b34d46c310af76c357bcaf1ce474e503bec1206b5e9"
+      }
+    },
+    "sha256": "ac7ad508cd61ec9bf85c278adb0f4a481531535bb29a436c42a14b18b98333b0"
+  },
+  "schema_version": 1,
+  "source_correspondence": {
+    "declarations": "The three extern C declarations are copied verbatim from the production Linux block. The probe retains references to all three plus wxWebView::IsBackendAvailable.",
+    "production_source": "src/slic3r/GUI/Widgets/WebView.cpp",
+    "production_source_sha256": "e451d6e9f47da4471e9666e57b0930ed6290164a3a445e1eb3b4c6cdb096acba",
+    "static_library_propagation": "The references are compiled into a static archive. An executable links that archive through the same plain target_link_libraries dependency form used by libslic3r_gui."
+  },
+  "status": "isolated_real_sdk_link_proof_passed",
+  "verification": {
+    "all_12_command_log_hashes_match": true,
+    "all_15_ci_members_match_extracted_bytes": true,
+    "all_source_manifest_entries_match_current_files": true,
+    "all_tool_identity_log_hashes_match": true,
+    "missing_link_control_has_original_dso_diagnostic": true,
+    "official_ci_archive_hash_and_crc_verified": true,
+    "positive_link_rule_contains_webkit_and_matching_javascriptcore": true,
+    "preserved_probe_binary_hash_matches_execution_receipt": true
+  }
+}

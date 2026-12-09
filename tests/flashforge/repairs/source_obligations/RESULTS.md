@@ -324,3 +324,36 @@ binds the exact wxWidgets 3.2.12 primary-source URLs and hashes, distinguishes
 the observed ordinary-`v` input from the inferred modifier-timing cause, and
 records the bounded native gesture and cleanup recommendation. That review
 does not claim the proposed gesture has passed a native rerun.
+
+## Native component verification after the text-input repair: run 48202003750
+
+Public head `24dd0a1046083e6b5639f2970fd0473dd51f2521`, tree
+`677a4cf4def4860b0a4583bd64b6ab8996c80064`, was tested through merge checkout
+`db94e52c1cc152bc21d51a827dfbc2d8d0c2ba0f`. The converter, profile, guide and
+localization production sources in this receipt remained unchanged. All three
+native platforms passed OBJ **1,667 / 5,918**, GLB **62 / 327**, profile metadata
+**166 / 4,027** and guide **33 / 237** cases/assertions. Both localization XML
+backends passed **45 cases**, **621 / 621 statements** and **280 / 280 branch
+arcs** on each platform. All four original-defect controls were rejected in
+every backend run.
+
+All **six retained coverage databases** re-analyzed against their exact source
+hashes with coverage 7.6.1, reproducing every file's executed/missing/excluded
+lines, executed/missing arcs and summary. All **312 retained control-source
+copies** matched the current source map with exactly the nominated original
+file restored. These are read-only artifact checks; no historical execution
+credit is inferred from the repaired-source results.
+
+[The source-bound component receipt](evidence/native_ci_48202003750/component-summary.json)
+records native binary and raw-report hashes, the three official artifact
+digests, backend identities, exact checkout and the six retention receipts.
+Compressed raw logs, reports and database bytes are retained beside it.
+
+The Ubuntu and macOS jobs completed successfully. Windows passed all components
+covered by this receipt but failed its separately owned text-control step.
+Its new native diagnostics observed Control held and then released, while the
+paste left the editor unchanged and emitted no text events. The earlier
+[pinned Windows API review](evidence/native_ci_48197440048/msw-input-source-review.json)
+explains why wx's boolean injection result alone cannot establish delivery.
+This receipt does not identify the remaining Windows failure's cause, claim
+full application execution, or change the original custom-source coverage gate.

@@ -1,0 +1,93 @@
+{
+  "corrected_helper": {
+    "bytes": 3966,
+    "sha256": "28126af27946a97e307cabd384242ef0c8f79f592372d29339e9ff6701ae21c4"
+  },
+  "correction": "Only add 3.0 to the allowance and help strings. ABI discovery, mismatched-evidence rejection, pkg-config dependency resolution, and the 4.1 selection path remain unchanged.",
+  "declaration_comparison": [
+    {
+      "function": "webkit_web_view_run_javascript",
+      "same_tokens": true,
+      "token_sha256": "cf9ecb177abdbe9b0fed93fd791be7d2ff63b9993240d76c9d35f6c2cc04208e"
+    },
+    {
+      "function": "webkit_web_view_run_javascript_finish",
+      "same_tokens": true,
+      "token_sha256": "4ece55b99fc2fdf91664373eb67c178926c57e8069b76e07be57635eda40e1d0"
+    },
+    {
+      "function": "webkit_javascript_result_unref",
+      "same_tokens": true,
+      "token_sha256": "2a92e347bd6c44633bacb87fd783099b38b7078b1754689b4aa31d03524270e4"
+    }
+  ],
+  "finding": "WebKitGTK 2.4.11 maps GTK3 to API 3.0, generates webkit2gtk-3.0.pc with matching JavaScriptCore, and exposes the same three WebKit declarations used by production. The final 4.x-only allowance unnecessarily rejected selected 3.0 SDK metadata.",
+  "limitations": [
+    "No SDK exposing webkit2gtk-3.0 was built or executed. This is primary-source API and pkg-config compatibility evidence.",
+    "Stock wxWidgets 3.0.0 has no WebKit2 discovery in configure.in; wxWidgets 3.0.5.1 explicitly selects 4.0 before WebKit1 fallback. This does not claim every stock wxWidgets 3.0 SDK uses module 3.0.",
+    "The correction preserves an SDK that already selects WebKit2/GTK3 module 3.0; it does not establish full-application compatibility with every historical wx release.",
+    "The prior 4.1 receipt and source manifest stay frozen at their original helper hash. A separate 4.1 positive receipt covers the corrected helper."
+  ],
+  "module": "webkit2gtk-3.0",
+  "original_executed_helper_sha256": "84c06b5cd5a6925fcc5565bee1295232374ecdcc6a60884a6fa9d12be769d2b9",
+  "primary_excerpts": {
+    "Source/WebKit2/UIProcess/API/gtk/WebKitJavascriptResult.h:44-45": "WEBKIT_API void\nwebkit_javascript_result_unref              (WebKitJavascriptResult *js_result);\n",
+    "Source/WebKit2/UIProcess/API/gtk/WebKitWebView.h:391-400": "WEBKIT_API void\nwebkit_web_view_run_javascript                       (WebKitWebView             *web_view,\n                                                      const gchar               *script,\n                                                      GCancellable              *cancellable,\n                                                      GAsyncReadyCallback        callback,\n                                                      gpointer                   user_data);\nWEBKIT_API WebKitJavascriptResult *\nwebkit_web_view_run_javascript_finish                (WebKitWebView             *web_view,\n                                                      GAsyncResult              *result,\n                                                      GError                   **error);\n",
+    "Source/WebKit2/webkit2gtk.pc.in:1-11": "prefix=@prefix@\nexec_prefix=@exec_prefix@\nlibdir=@libdir@\nincludedir=@includedir@\n\nName: WebKit2\nDescription: Web content engine for GTK+\nVersion: @VERSION@\nRequires: glib-2.0 gtk+-@GTK_API_VERSION@ libsoup-2.4 javascriptcoregtk-@WEBKITGTK_API_VERSION@\nLibs: -L${libdir} -lwebkit2gtk-@WEBKITGTK_API_VERSION@\nCflags: -I${includedir}/webkitgtk-@WEBKITGTK_API_VERSION@\n",
+    "Source/autotools/FindDependencies.m4:524-528": "if test \"$enable_webkit2\" = \"yes\"; then\n    if test \"$GTK_API_VERSION\" = \"2.0\"; then\n        AC_MSG_ERROR([WebKit2 requires GTK+ 3.x, use --with-gtk=3.0])\n    fi\n\n",
+    "Source/autotools/FindDependencies.m4:69-87": "\ncase \"$with_gtk\" in\n    2.0) GTK_REQUIRED_VERSION=gtk2_required_version\n        GTK_API_VERSION=2.0\n        WEBKITGTK_API_MAJOR_VERSION=1\n        WEBKITGTK_API_MINOR_VERSION=0\n        WEBKITGTK_API_VERSION=1.0\n        WEBKITGTK_PC_NAME=webkit\n        ;;\n    3.0) GTK_REQUIRED_VERSION=gtk3_required_version\n        GTK_API_VERSION=3.0\n        WEBKITGTK_API_MAJOR_VERSION=3\n        WEBKITGTK_API_MINOR_VERSION=0\n        WEBKITGTK_API_VERSION=3.0\n        WEBKITGTK_PC_NAME=webkitgtk\n        ;;\nesac\nAC_SUBST([WEBKITGTK_API_MAJOR_VERSION])\nAC_SUBST([WEBKITGTK_API_MINOR_VERSION])\n",
+    "configure.ac:54-61": "if test \"$enable_webkit2\" = \"yes\"; then\n    AC_CONFIG_FILES([\n        DerivedSources/WebKit2/webkit2gtk/webkit2/WebKitVersion.h:Source/WebKit2/UIProcess/API/gtk/WebKitVersion.h.in\n        Source/WebKit2/webkit2gtk-${WEBKITGTK_API_VERSION}.pc:Source/WebKit2/webkit2gtk.pc.in\n        Source/WebKit2/webkit2gtk-web-extension-${WEBKITGTK_API_VERSION}.pc:Source/WebKit2/webkit2gtk-web-extension.pc.in\n        ])\nfi\n\n"
+  },
+  "primary_files": {
+    "Source/WebKit2/UIProcess/API/gtk/WebKitJavascriptResult.h": {
+      "bytes": 1795,
+      "sha256": "dfb6a13a0cda08359b12602f5c6e6aa91b440d80149a37df52f92e46ff4ada74"
+    },
+    "Source/WebKit2/UIProcess/API/gtk/WebKitWebView.h": {
+      "bytes": 23647,
+      "sha256": "13e9b7c2c86ed9318670a9d24fcb9bdfd020a5c155aed7f65fa9f9e721c0c374"
+    },
+    "Source/WebKit2/webkit2gtk.pc.in": {
+      "bytes": 366,
+      "sha256": "078838b09bf406b25af46128f53c2b0d9ab86a84d3b436640fb6544a34d6ac16"
+    },
+    "Source/autotools/FindDependencies.m4": {
+      "bytes": 20754,
+      "sha256": "53e5e2bca2033813eb38da0b11d97760c9d410047352904029b19bad3725aa78"
+    },
+    "configure.ac": {
+      "bytes": 2929,
+      "sha256": "78875151e1baa88385ddb64159e16c36082906070bc0f5e86a336a349dad74d7"
+    }
+  },
+  "production_webview": {
+    "bytes": 16138,
+    "sha256": "e451d6e9f47da4471e9666e57b0930ed6290164a3a445e1eb3b4c6cdb096acba"
+  },
+  "release": {
+    "bytes": 9869100,
+    "sha256": "588aea051bfbacced27fdfe0335a957dca839ebe36aa548df39c7bbafdb65bf7",
+    "url": "https://webkitgtk.org/releases/webkitgtk-2.4.11.tar.xz",
+    "version": "WebKitGTK 2.4.11"
+  },
+  "schema_version": 1,
+  "status": "primary_source_compatibility_confirmed",
+  "wx_release_discovery": {
+    "v3.0.0": {
+      "bytes": 307610,
+      "contains_webkit2gtk": false,
+      "contains_webkit2gtk_3_0": false,
+      "contains_webkit2gtk_4_0": false,
+      "sha256": "b85c54daf09e3d0c14c236bd19f5a6f9d48e46c6f111a3d6e731b8ed6a6ddc70",
+      "url": "https://raw.githubusercontent.com/wxWidgets/wxWidgets/v3.0.0/configure.in"
+    },
+    "v3.0.5.1": {
+      "bytes": 314028,
+      "contains_webkit2gtk": true,
+      "contains_webkit2gtk_3_0": false,
+      "contains_webkit2gtk_4_0": true,
+      "sha256": "2ced75d73740330a13973d81332ab12b5ed094004202e7359bf291c896a1dc0a",
+      "url": "https://raw.githubusercontent.com/wxWidgets/wxWidgets/v3.0.5.1/configure.in"
+    }
+  }
+}

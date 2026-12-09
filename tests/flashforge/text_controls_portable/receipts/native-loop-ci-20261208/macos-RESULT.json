@@ -1,0 +1,200 @@
+{
+  "schema_version": 2,
+  "scope": "repaired FFTextCtrl production source with actual native wx widgets",
+  "historical_original_source_coverage_credit": false,
+  "platform": "macOS-15.8.2-arm64-arm-64bit",
+  "sources_sha256": {
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293",
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": "eeed5c9222d80d300835007f39d99b00360ed9281963c8b1359ef7da561c5b2b",
+    "tests/flashforge/text_controls_portable/CMakeLists.txt": "9e22662657880d0de07efcb72304583406f3c3beecac9de2b7cefd80e4fbd268",
+    "tests/flashforge/text_controls_portable/test_fftextctrl.cpp": "bedec94871e455e950e99814b4f12ef41e04fa9a09ea33d303e351281c4623bf",
+    "tests/flashforge/text_controls_portable/assertions_enabled.cmake": "2479183268bbecc043f435fe769329e88a37f594f1b1ca8136f588906b4d5ae8",
+    "tests/flashforge/text_controls_portable/capture_cocoa.hpp": "907e8344d0aee76728232bc4d3be7b91bb49994d1b0c750b68e8595987f68ab2",
+    "tests/flashforge/text_controls_portable/capture_cocoa.mm": "cc837443b11a732a9b51202efd33992eec73220d790c9d7632a8b8f7818dffd7",
+    "tests/flashforge/text_controls_portable/run_native.py": "71ae6773fcf6751381af5cf136fddd11d48a229a6a0b17a2571b5aa36ce3fa61",
+    "tests/flashforge/text_controls_portable/coverage_tools.py": "b9d6257e8aedce9ef17a1482d782f657c3f070d6d64d08348dd19913d951b33a",
+    "tests/flashforge/text_controls_portable/test_coverage_tools.py": "eb3132864975d2bbeb693aec5964aee158f127d1af13cb844836a515e9f304a7",
+    "tests/flashforge/text_controls_portable/run.py": "4639ce952a8a04bf63e89f3ef2c9476dc3a55bdd0dca1d96cd4e2d90092b0ef7"
+  },
+  "commands": [
+    {
+      "name": "configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/tests/flashforge/text_controls_portable",
+        "-B",
+        "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/text-controls",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-GNinja"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/text-controls",
+        "--config",
+        "Debug",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/text-controls",
+        "-C",
+        "Debug",
+        "--output-on-failure"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "llvm-profdata-find",
+      "argv": [
+        "/usr/bin/xcrun",
+        "--find",
+        "llvm-profdata"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "llvm-profdata-version",
+      "argv": [
+        "/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/llvm-profdata",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "llvm-cov-find",
+      "argv": [
+        "/usr/bin/xcrun",
+        "--find",
+        "llvm-cov"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "llvm-cov-version",
+      "argv": [
+        "/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/llvm-cov",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "llvm-profdata-merge",
+      "argv": [
+        "/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/llvm-profdata",
+        "merge",
+        "-sparse",
+        "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/text-controls/coverage/fftextctrl-18091-15391124567806488886_0.profraw",
+        "-o",
+        "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/text-controls/coverage/fftextctrl.profdata"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "llvm-cov-export",
+      "argv": [
+        "/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/llvm-cov",
+        "export",
+        "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/text-controls/fftextctrl_regression",
+        "-instr-profile=/Users/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/text-controls/coverage/fftextctrl.profdata",
+        "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "coverage_toolchain": {
+    "backend": "llvm-source-coverage",
+    "compiler_id": "AppleClang",
+    "compiler_version": "17.0.0.17000013"
+  },
+  "binary": {
+    "path": "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/text-controls/fftextctrl_regression",
+    "sha256": "49ee22be09027ca6952a471bf2540d4d555871c633ef4b2684fd089fe7ae9175"
+  },
+  "llvm_profile_file": "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/text-controls/coverage/fftextctrl-%p-%m.profraw",
+  "native_environment": "wx=wxWidgets 3.2.12 port=wxMac wx_debug_level=1",
+  "completed_cases": 15,
+  "assertions": 302,
+  "native_status": "passed",
+  "coverage_collection": {
+    "backend": "llvm-source-coverage",
+    "toolchain": {
+      "backend": "llvm-source-coverage",
+      "compiler_id": "AppleClang",
+      "compiler_version": "17.0.0.17000013"
+    },
+    "status": "collected",
+    "tools": {
+      "llvm-profdata": {
+        "path": "/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/llvm-profdata",
+        "version": "Apple LLVM version 17.0.0\n  Optimized build."
+      },
+      "llvm-cov": {
+        "path": "/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/llvm-cov",
+        "version": "Apple LLVM version 17.0.0\n  Optimized build."
+      }
+    },
+    "compiler_path": "/usr/bin/c++",
+    "artifact_sha256": {
+      "coverage/fftextctrl-18091-15391124567806488886_0.profraw": "7d950ba479c2237ad689f80798d1c541ccf48ad5b054e38c0c498b15918278ec",
+      "coverage/fftextctrl.profdata": "a8e96fb25cceb2be6badbc5d9e7dc0a9c2d6bcc60a13a887df1ab1c32260af9f",
+      "coverage/llvm-export.json": "fb331bc6ab2fcf7912c3c6450ebc7a596f9a390f5927d00a937b91617565fc4d"
+    },
+    "execution_scope": "complete_fixture"
+  },
+  "repaired_source_coverage": {
+    "backend": "llvm-source-coverage",
+    "export_format_version": "2.0.1",
+    "source": "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp",
+    "metrics": {
+      "branches": {
+        "count": 52,
+        "covered": 40,
+        "notcovered": 12,
+        "percent": 76.92307692307693
+      },
+      "functions": {
+        "count": 41,
+        "covered": 41,
+        "percent": 100
+      },
+      "instantiations": {
+        "count": 41,
+        "covered": 41,
+        "percent": 100
+      },
+      "lines": {
+        "count": 215,
+        "covered": 209,
+        "percent": 97.20930232558139
+      },
+      "mcdc": {
+        "count": 0,
+        "covered": 0,
+        "notcovered": 0,
+        "percent": 0
+      },
+      "regions": {
+        "count": 108,
+        "covered": 102,
+        "notcovered": 6,
+        "percent": 94.44444444444444
+      }
+    },
+    "metric_semantics": "LLVM per-file summary, retaining native lines/functions/instantiations/regions/branches. Missing optional metrics are unavailable, not zero.",
+    "source_sha256": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293"
+  },
+  "status": "passed",
+  "sources_unchanged": true
+}
