@@ -65,6 +65,28 @@ pub struct RefreshTokenRequest {
 }
 
 #[derive(Clone, Serialize, Deserialize)]
+pub struct SmsTokenRequest {
+    pub oauth_client_id: String,
+    pub user_name: String,
+    pub sms_code: String,
+    pub language: String,
+    pub user_agent: String,
+}
+
+#[derive(Clone, Serialize, Deserialize)]
+pub struct SmsCodeRequest {
+    pub phone_number: String,
+    pub language: String,
+    pub user_agent: String,
+}
+
+#[derive(Clone, Serialize, Deserialize)]
+pub struct SignOutRequest {
+    pub access_token: String,
+    pub user_agent: String,
+}
+
+#[derive(Clone, Serialize, Deserialize)]
 pub struct CreatorProfileRequest {
     pub access_token: String,
     pub user_agent: String,
@@ -185,6 +207,9 @@ macro_rules! redacted_debug {
 redacted_debug!(
     PasswordTokenRequest,
     RefreshTokenRequest,
+    SmsTokenRequest,
+    SmsCodeRequest,
+    SignOutRequest,
     CreatorProfileRequest,
     CloudSession,
     TokenSet,
@@ -223,6 +248,60 @@ pub fn build_refresh_token_request(
             query_component(&input.refresh_token)
         ),
         oauth_headers(&input.language, &input.user_agent)?,
+    )
+}
+
+/// Normal user-supplied SMS verification uses the password grant with the
+/// recovered captcha password_type. This builder sends no message itself.
+pub fn build_sms_token_request(input: &SmsTokenRequest) -> Result<CloudRequest, CodecError> {
+    nonempty(&input.oauth_client_id, "oauth_client_id")?;
+    nonempty(&input.user_name, "user_name")?;
+    nonempty(&input.sms_code, "sms_code")?;
+    plan(
+        CloudMethod::Post,
+        format!(
+            "/oauth/token?grant_type=password&scope=*&password_type=captcha&client_id={}&username={}&password={}",
+            query_component(&input.oauth_client_id),
+            query_component(&input.user_name),
+            query_component(&input.sms_code)
+        ),
+        oauth_headers(&input.language, &input.user_agent)?,
+    )
+}
+
+/// Preparing a request does not send an SMS. Hosts should execute it only for
+/// an explicit user-requested sign-in action and apply their normal rate limits.
+pub fn build_sms_code_request(input: &SmsCodeRequest) -> Result<CloudRequest, CodecError> {
+    nonempty(&input.phone_number, "phone_number")?;
+    let mut headers = oauth_headers(&input.language, &input.user_agent)?;
+    headers.insert("Content-Type".into(), "application/json".into());
+    let mut request = plan(CloudMethod::Post, "/user/sendMobileCaptcha".into(), headers)?;
+    request.body_json = Some(serde_json::json!({"mobile":input.phone_number,"node":"1"}));
+    let actual = serde_json::to_vec(&request)?.len();
+    if actual > MAX_DOCUMENT_BYTES {
+        return Err(CodecError::DocumentTooLarge {
+            actual,
+            limit: MAX_DOCUMENT_BYTES,
+        });
+    }
+    Ok(request)
+}
+
+pub fn build_sign_out_request(input: &SignOutRequest) -> Result<CloudRequest, CodecError> {
+    nonempty(&input.access_token, "access_token")?;
+    header_value(&input.access_token, "access_token")?;
+    header_value(&input.user_agent, "user_agent")?;
+    plan(
+        CloudMethod::Post,
+        "/user/signOut".into(),
+        BTreeMap::from([
+            (
+                "Authorization".into(),
+                format!("Bearer {}", input.access_token),
+            ),
+            ("Accept".into(), "application/json".into()),
+            ("User-Agent".into(), input.user_agent.clone()),
+        ]),
     )
 }
 
@@ -521,7 +600,9 @@ fn oauth_headers(language: &str, user_agent: &str) -> Result<BTreeMap<String, St
     ]))
 }
 
-pub(crate) fn session_headers(session: &CloudSession) -> Result<BTreeMap<String, String>, CodecError> {
+pub(crate) fn session_headers(
+    session: &CloudSession,
+) -> Result<BTreeMap<String, String>, CodecError> {
     nonempty(&session.client_id, "client_id")?;
     nonempty(&session.access_token, "access_token")?;
     header_value(&session.client_id, "client_id")?;
@@ -610,7 +691,7 @@ fn select_profile_string(
     Ok(empty)
 }
 
-fn success_data(document: &Value) -> Result<&Map<String, Value>, CodecError> {
+pub(crate) fn success_data(document: &Value) -> Result<&Map<String, Value>, CodecError> {
     let root = object(document, "$")?;
     let code = required(root, "code", "$")?
         .as_i64()
@@ -621,7 +702,7 @@ fn success_data(document: &Value) -> Result<&Map<String, Value>, CodecError> {
     object(required(root, "data", "$")?, "$.data")
 }
 
-fn required<'a>(
+pub(crate) fn required<'a>(
     data: &'a Map<String, Value>,
     key: &str,
     parent: &str,
@@ -630,16 +711,20 @@ fn required<'a>(
         field: format!("{parent}.{key}"),
     })
 }
-fn optional<'a>(data: &'a Map<String, Value>, key: &str) -> Option<&'a Value> {
+pub(crate) fn optional<'a>(data: &'a Map<String, Value>, key: &str) -> Option<&'a Value> {
     data.get(key).filter(|value| !value.is_null())
 }
-fn string(data: &Map<String, Value>, key: &str, parent: &str) -> Result<String, CodecError> {
+pub(crate) fn string(
+    data: &Map<String, Value>,
+    key: &str,
+    parent: &str,
+) -> Result<String, CodecError> {
     required(data, key, parent)?
         .as_str()
         .map(str::to_owned)
         .ok_or_else(|| invalid(&format!("{parent}.{key}"), "a string"))
 }
-fn nonempty_string(
+pub(crate) fn nonempty_string(
     data: &Map<String, Value>,
     key: &str,
     parent: &str,
@@ -650,7 +735,7 @@ fn nonempty_string(
     }
     Ok(value)
 }
-fn optional_string(
+pub(crate) fn optional_string(
     data: &Map<String, Value>,
     key: &str,
     parent: &str,
@@ -664,12 +749,15 @@ fn optional_string(
         })
         .transpose()
 }
-fn object<'a>(value: &'a Value, field: &str) -> Result<&'a Map<String, Value>, CodecError> {
+pub(crate) fn object<'a>(
+    value: &'a Value,
+    field: &str,
+) -> Result<&'a Map<String, Value>, CodecError> {
     value.as_object().ok_or_else(|| CodecError::ExpectedObject {
         field: field.into(),
     })
 }
-fn parse_document(input: &[u8]) -> Result<Value, CodecError> {
+pub(crate) fn parse_document(input: &[u8]) -> Result<Value, CodecError> {
     if input.len() > MAX_DOCUMENT_BYTES {
         return Err(CodecError::DocumentTooLarge {
             actual: input.len(),
@@ -678,7 +766,7 @@ fn parse_document(input: &[u8]) -> Result<Value, CodecError> {
     }
     Ok(serde_json::from_slice(input)?)
 }
-fn invalid(field: &str, expected: &'static str) -> CodecError {
+pub(crate) fn invalid(field: &str, expected: &'static str) -> CodecError {
     CodecError::InvalidField {
         field: field.into(),
         expected,

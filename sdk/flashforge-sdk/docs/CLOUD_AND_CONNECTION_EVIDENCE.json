@@ -1,0 +1,591 @@
+{
+  "schema_version": 1,
+  "analysis_kind": "offline original-byte instruction review with retained Ghidra names/decompilation",
+  "new_ghidra_execution": false,
+  "live_backend_execution": false,
+  "live_hardware_execution": false,
+  "original_binary": {
+    "name": "libFlashNetwork.dylib",
+    "sha256": "aeef420c2133bd9707eef3f3beb500b12b70e9375ed91c9277c522c960819b30",
+    "bounds_source": "Mach-O LC_FUNCTION_STARTS"
+  },
+  "functions": [
+    {
+      "entry": "0x00003480",
+      "end_exclusive": "0x00003760",
+      "byte_count": 736,
+      "sha256": "a4c3a46e956065b18377522c4914d68a355becc86a944bf87cb962b15f6dd967",
+      "name": "fnet::ConnDataProc::syncLoginInfo2Str"
+    },
+    {
+      "entry": "0x000055a0",
+      "end_exclusive": "0x00005e50",
+      "byte_count": 2224,
+      "sha256": "bf2edfc1f751617c28464b2c6a3bd59aa8d59c782ef4290ac1a57b154a49fc8d",
+      "name": "fnet::ConnDataProc::str2ReadData"
+    },
+    {
+      "entry": "0x000072e0",
+      "end_exclusive": "0x00007e90",
+      "byte_count": 2992,
+      "sha256": "b868cf2b560027c0953d61df5a5851c34d7d24958c0c621afdca723134a53b6a",
+      "name": "fnet::ConnDataProc::getSliceState"
+    },
+    {
+      "entry": "0x00007ee0",
+      "end_exclusive": "0x00008380",
+      "byte_count": 1184,
+      "sha256": "814f7b3c66ab34dadf43ab1352542b8e9d143cd2ad2f315cd88e10499a3d314c",
+      "name": "fnet::ConnDataProc::getJobInfo"
+    },
+    {
+      "entry": "0x000368a0",
+      "end_exclusive": "0x00036ce0",
+      "byte_count": 1088,
+      "sha256": "4d318c63484248ae538c030b9f2ff3a9ce5ad449bb840fc951bd2a812e2350ec",
+      "name": "fnet_notifyLanDevWanBind::$_0::operator()"
+    },
+    {
+      "entry": "0x000375c0",
+      "end_exclusive": "0x00037d90",
+      "byte_count": 2000,
+      "sha256": "5a18a61367d769ffcadf9fd4eafcfe6ac59eeec2a279836a710ef26d10c0ffea",
+      "name": "fnet_getTokenByPassword::$_0::operator()"
+    },
+    {
+      "entry": "0x00037de0",
+      "end_exclusive": "0x00038510",
+      "byte_count": 1840,
+      "sha256": "aa620b97da3c01c1630ee7135fc432fbf369bf85950c355652696acc716c2ecd",
+      "name": "fnet_refreshToken::$_0::operator()"
+    },
+    {
+      "entry": "0x00038510",
+      "end_exclusive": "0x00038b50",
+      "byte_count": 1600,
+      "sha256": "47c3278041cf7d32b42870d9bce10f8b91d1ed2655b988f6021b4a7e13126c42",
+      "name": "fnet_sendSMSCode::$_0::operator()"
+    },
+    {
+      "entry": "0x00038b50",
+      "end_exclusive": "0x00039320",
+      "byte_count": 2000,
+      "sha256": "d49c9585362520156270170968e081182d8ebbddcd7b8ed0eb1401171ad5462c",
+      "name": "fnet_getTokenBySMSCode::$_0::operator()"
+    },
+    {
+      "entry": "0x00039320",
+      "end_exclusive": "0x000398b0",
+      "byte_count": 1424,
+      "sha256": "3940e601737aca9ef1d5182a636a918e22bf303233942cc8ac94c8568763786f",
+      "name": "fnet_signOut::$_0::operator()"
+    },
+    {
+      "entry": "0x000398b0",
+      "end_exclusive": "0x00039f90",
+      "byte_count": 1760,
+      "sha256": "351f8a3e486efab98422d22b7804bbf3befb98232d83581fe5a073d7e2e9e70b",
+      "name": "fnet_getUserProfile::$_0::operator()"
+    },
+    {
+      "entry": "0x0003a6e0",
+      "end_exclusive": "0x0003ae40",
+      "byte_count": 1888,
+      "sha256": "7f02e02ddce4f5f86d5ed52851d5a65f872b1df1c421f422c5a96fe8f61d31fe",
+      "name": "fnet_bindWanDev::$_0::operator()"
+    },
+    {
+      "entry": "0x0003ae40",
+      "end_exclusive": "0x0003b530",
+      "byte_count": 1776,
+      "sha256": "ebd5ad14e551b1a7607ff4b8a084d616ed54bba59f27bc834be5360e1c9fa4e2",
+      "name": "fnet_unbindWanDev::$_0::operator()"
+    },
+    {
+      "entry": "0x0003bb50",
+      "end_exclusive": "0x0003c3d0",
+      "byte_count": 2176,
+      "sha256": "5f8bcf68b99b3c9ab5d31c62aa2f8cc400dfb4c0e76d85984af89511a0919f4f",
+      "name": "getWanDevInfosPrivate(char_const*,char_const*,long_long,long_long,std::vector<fnet_wan_dev_info,std::allocator<fnet_wan_dev_info>>&,int)::$_0::operator()"
+    },
+    {
+      "entry": "0x0003cb60",
+      "end_exclusive": "0x0003d280",
+      "byte_count": 1824,
+      "sha256": "6511edc8ad4ee2e655a525419499b33b579833ce010a7a6c6435b4868fa85f55",
+      "name": "fnet_getWanDevProductDetail::$_0::operator()"
+    },
+    {
+      "entry": "0x0003d280",
+      "end_exclusive": "0x0003d9a0",
+      "byte_count": 1824,
+      "sha256": "bafd86c63ac28d1d630220dcfe87bc2794a73279b7e31deb3f138efc2b4d7c46",
+      "name": "fnet_getWanDevGcodeList::$_0::operator()"
+    },
+    {
+      "entry": "0x0003d9a0",
+      "end_exclusive": "0x0003e0e0",
+      "byte_count": 1856,
+      "sha256": "abb3d1a62dc1afb41f2c023f5769b283e4bb43be271078fc19975d9eaaa14461",
+      "name": "fnet_getWanDevTimeLapseVideoList::$_0::operator()"
+    },
+    {
+      "entry": "0x0003e210",
+      "end_exclusive": "0x0003e8f0",
+      "byte_count": 1760,
+      "sha256": "7362401735a8eeeb3663a4af86e97d1680d04cb0289e7fac67cf0ca8b8f2394b",
+      "name": "fnet_deleteTimeLapseVideo::$_0::operator()"
+    },
+    {
+      "entry": "0x0003e8f0",
+      "end_exclusive": "0x0003efe0",
+      "byte_count": 1776,
+      "sha256": "aaca9bd23037513a40a3d26ed9af08027d7c642b166918e844244f426bec245d",
+      "name": "fnet_wanDevAddJob::$_0::operator()"
+    },
+    {
+      "entry": "0x0003f0d0",
+      "end_exclusive": "0x0003f850",
+      "byte_count": 1920,
+      "sha256": "cf7a8b29da600e446e588baae1548b910f08cf96eaabbc8321b8088c03895110",
+      "name": "fnet_wanDevAddCloundJob::$_0::operator()"
+    },
+    {
+      "entry": "0x0003f850",
+      "end_exclusive": "0x0003ff30",
+      "byte_count": 1760,
+      "sha256": "19dbdcc95f07839f5f868ecbcdfc90450ae71593c863dcb7ee30027237ef54d9",
+      "name": "fnet_bindAccountRelp::$_0::operator()"
+    },
+    {
+      "entry": "0x0004ba50",
+      "end_exclusive": "0x0004c150",
+      "byte_count": 1792,
+      "sha256": "4f4a97eb27079a6815e4d2a696d84ca9d06885ecf222f10ce24241dce66cb747",
+      "name": "fnet_cancelSliceTask::$_0::operator()"
+    },
+    {
+      "entry": "0x0004c150",
+      "end_exclusive": "0x0004c890",
+      "byte_count": 1856,
+      "sha256": "174940f73bf6f65413070b2d04deae80e96a5e16eaee30d1c029bd2d0b9d79d6",
+      "name": "fnet_retrySliceTask::$_0::operator()"
+    },
+    {
+      "entry": "0x00050e50",
+      "end_exclusive": "0x00051450",
+      "byte_count": 1536,
+      "sha256": "363453620c81e4b6c502dfef7444b90e58754e4d096a04c5df049db83aff9fa6",
+      "name": "fnet::HttpIO::getImpl"
+    },
+    {
+      "entry": "0x00051450",
+      "end_exclusive": "0x00051490",
+      "byte_count": 64,
+      "sha256": "dc2235a48a3b98f7f46a6489bb398471d15572da9dc4782ae3c3088b7627b274",
+      "name": "fnet::HttpIO::getSecure"
+    },
+    {
+      "entry": "0x00059470",
+      "end_exclusive": "0x000595c0",
+      "byte_count": 336,
+      "sha256": "17ab8074c019757991b860e418924639800418d5d7f0e2d9276715a135a467c7",
+      "name": "fnet::HttpStrProc::makeNotifyWanBind"
+    },
+    {
+      "entry": "0x00059840",
+      "end_exclusive": "0x000599d0",
+      "byte_count": 400,
+      "sha256": "32aa9dd15c1f21fe9b427593746f3217306944ff70d9e739bf992f53e096d766",
+      "name": "fnet::HttpStrProc::makeSendSMSCode"
+    },
+    {
+      "entry": "0x00059a30",
+      "end_exclusive": "0x00059cb0",
+      "byte_count": 640,
+      "sha256": "c6daf2730f756cebceb09fb98510b041829bc3bf5dad9ff88640f98ce3d3c89e",
+      "name": "fnet::HttpStrProc::makeBindWanDev"
+    },
+    {
+      "entry": "0x00059d70",
+      "end_exclusive": "0x00059ec0",
+      "byte_count": 336,
+      "sha256": "a717ed61a6764edfb799ef5513bdae28fb3a06c80ece742b3ff6483c02f4d9bd",
+      "name": "fnet::HttpStrProc::makeUnbindWanDev"
+    },
+    {
+      "entry": "0x00059ec0",
+      "end_exclusive": "0x0005a100",
+      "byte_count": 576,
+      "sha256": "abefc67395fa353b0c450c5e9ae50b33c51f860220b1c72481f3053d8bc0bb10",
+      "name": "fnet::HttpStrProc::makeDeleteTimeLapseVideo"
+    },
+    {
+      "entry": "0x0005a130",
+      "end_exclusive": "0x0005a400",
+      "byte_count": 720,
+      "sha256": "c758064e25dfa1a9bb8fa4a67cb77d047888a48d2aad47d2bb587ef665e3ce09",
+      "name": "fnet::HttpStrProc::makeGetCloundUploadInfo"
+    },
+    {
+      "entry": "0x0005a480",
+      "end_exclusive": "0x0005a7c0",
+      "byte_count": 832,
+      "sha256": "a2a0136ceab14bced926a03ef9555e13672aecab643f1cec734d2e5732e5363e",
+      "name": "fnet::HttpStrProc::makeWanDevAddJob"
+    },
+    {
+      "entry": "0x0005a880",
+      "end_exclusive": "0x0005b3b0",
+      "byte_count": 2864,
+      "sha256": "b6f31ae082c0eec565c5806f05532b67f9697433ac14ee51d77fd5d44ae5737f",
+      "name": "fnet::HttpStrProc::makeWanDevAddCloundJob"
+    },
+    {
+      "entry": "0x0005b580",
+      "end_exclusive": "0x0005b6d0",
+      "byte_count": 336,
+      "sha256": "589f177005dce45c7a406d5c284d77f1c9168e069d78be0abb9c86f4aef5d220",
+      "name": "fnet::HttpStrProc::makeBindAccountRelp"
+    },
+    {
+      "entry": "0x00066a70",
+      "end_exclusive": "0x00067a60",
+      "byte_count": 4080,
+      "sha256": "e1e0c926c2942dc9fb0fad3a9cb570f5f194523b0a6827fad5a49e24e411b515",
+      "name": "fnet::HttpStrProc::getWanDevInfos"
+    },
+    {
+      "entry": "0x00067be0",
+      "end_exclusive": "0x00067e70",
+      "byte_count": 656,
+      "sha256": "392c66c3e0a9d3482ae92717a268e29de8dec0d6d5ea6c77b2bbe9b1ec1b91ee",
+      "name": "fnet::HttpStrProc::getWanDevProduct"
+    },
+    {
+      "entry": "0x00067e70",
+      "end_exclusive": "0x00069f80",
+      "byte_count": 8464,
+      "sha256": "8a9983e6533e0b24c2fb4f78a5c7d8d30497f0ec4542851052689cc32a02a636",
+      "name": "fnet::HttpStrProc::getWanDevDetail"
+    },
+    {
+      "entry": "0x00069f80",
+      "end_exclusive": "0x0006a380",
+      "byte_count": 1024,
+      "sha256": "94cd80141d284fa7ed2b8b3c09a94da5e0a2fac7737308e0432d1f8cea77503d",
+      "name": "fnet::HttpStrProc::getWanGcodeDetail"
+    },
+    {
+      "entry": "0x0006a380",
+      "end_exclusive": "0x0006a590",
+      "byte_count": 528,
+      "sha256": "de873400850b0e7b13f6b1d3e5d9cab3aa591e902725950dceeb92a19f50c52f",
+      "name": "fnet::HttpStrProc::getWanTimeLapseVideoResolution"
+    },
+    {
+      "entry": "0x0006a630",
+      "end_exclusive": "0x0006a850",
+      "byte_count": 544,
+      "sha256": "fcde201b8f5d3aca9add70b1ca4187df7d897a125fd075d0f0fd8ab1662e3411",
+      "name": "fnet::HttpStrProc::getMessageString"
+    },
+    {
+      "entry": "0x0006f1f0",
+      "end_exclusive": "0x0006f580",
+      "byte_count": 912,
+      "sha256": "99e0f69db9a1aff1e8208495fff9af00bf449db05f8917d7e63429b496fe55f0",
+      "name": "fnet::HttpStrProc::parseToken(std::string_const&,fnet_token_data**,char**)::$_0::operator()"
+    },
+    {
+      "entry": "0x0006fef0",
+      "end_exclusive": "0x00070930",
+      "byte_count": 2624,
+      "sha256": "084b80d113206b0ccc4fb76bf1fbf89b5ce8ae61a6756e017498cadfcf2713e0",
+      "name": "fnet::HttpStrProc::parseCreatorProfile(std::string_const&,fnet_user_profile**)::$_0::operator()"
+    },
+    {
+      "entry": "0x00070970",
+      "end_exclusive": "0x00070a90",
+      "byte_count": 288,
+      "sha256": "0cb3de972287018c9650c30edc87bb59cce4ee8def20c84882d1defc13836a86",
+      "name": "const::{lambda(std::initializer_list<std::initializer_list<char_const*>>)#1}::operator()"
+    },
+    {
+      "entry": "0x00070b00",
+      "end_exclusive": "0x00070c90",
+      "byte_count": 400,
+      "sha256": "a7a6975e051c9bfe42c5884acb35ed53a993abfe7de2f96d99f98465a2e3428f",
+      "name": "const::{lambda(std::initializer_list<char_const*>)#1}::operator()"
+    },
+    {
+      "entry": "0x00070c90",
+      "end_exclusive": "0x00070d40",
+      "byte_count": 176,
+      "sha256": "0fbc6aabfa0c8f033ffaac6272572af2048b33daf1caaf0baad40208e675766e",
+      "name": "const::{lambda(boost::json::value&)#1}::operator()"
+    },
+    {
+      "entry": "0x00070e30",
+      "end_exclusive": "0x000710b0",
+      "byte_count": 640,
+      "sha256": "a5db831785807dd63d0a3952421ad1bc49a56c652f7b196e83bca7242a72701f",
+      "name": "fnet::HttpStrProc::parseBindWanDev(std::string_const&,fnet_wan_dev_bind_data**)::$_0::operator()"
+    },
+    {
+      "entry": "0x00071230",
+      "end_exclusive": "0x00071370",
+      "byte_count": 320,
+      "sha256": "495e799c1fca7c23624b799794c26b1f55563c477bb48a89332a20cce3ab43f0",
+      "name": "fnet::HttpStrProc::parseWanDevList(std::string_const&,std::vector<fnet_wan_dev_info,std::allocator<fnet_wan_dev_info>>&,bool&)::$_0::operator()"
+    },
+    {
+      "entry": "0x00071370",
+      "end_exclusive": "0x00071450",
+      "byte_count": 224,
+      "sha256": "71b20bb91ef9b370ce8049cb1446a114240937f7733b3d03edf2159b6ed82ef5",
+      "name": "fnet::HttpStrProc::parseWanDevProductDetail(std::string_const&,fnet_dev_product**,fnet_dev_detail**)::$_0::operator()"
+    },
+    {
+      "entry": "0x00072740",
+      "end_exclusive": "0x00072b60",
+      "byte_count": 1056,
+      "sha256": "b84f97d5c572020122762d1325b325f497fb9f11e2bdb32e69e75e5ff5fc6df2",
+      "name": "fnet::HttpStrProc::parseWanDevGcodeList(std::string_const&,fnet_gcode_data**,int*)::$_0::operator()"
+    },
+    {
+      "entry": "0x00072b60",
+      "end_exclusive": "0x00073110",
+      "byte_count": 1456,
+      "sha256": "eaa4c3cea449008e9a690528839301a120899e4be86956dde76347454d8111de",
+      "name": "fnet::HttpStrProc::parseWanDevTimeLapseVideoList(std::string_const&,fnet_time_lapse_video_data**,int*)::$_0::operator()"
+    },
+    {
+      "entry": "0x00074440",
+      "end_exclusive": "0x000746c0",
+      "byte_count": 640,
+      "sha256": "d03218e7815d3f1c64d83b8c81deaabd66bc762f1fb8de921acf514386580536",
+      "name": "fnet::HttpStrProc::parseCloundUploadInfo(std::string_const&,std::vector<std::string,std::allocator<std::string>>const&,fnet::clound_upload_info_t&)::$_0::operator()"
+    },
+    {
+      "entry": "0x00075440",
+      "end_exclusive": "0x00075aa0",
+      "byte_count": 1632,
+      "sha256": "1277458d7e71af32c8fb3b53152ab36f05cb3b15863be40cac26c3e83ee77aa2",
+      "name": "fnet::HttpStrProc::parseWanDevAddCloundJob(std::string_const&,fnet_add_clound_job_result**,int*)::$_0::operator()"
+    },
+    {
+      "entry": "0x00077280",
+      "end_exclusive": "0x00077400",
+      "byte_count": 384,
+      "sha256": "f7ce2282d09ae6b6234def2a47d552d46a156a4b41339e27ee1f14fcb18cbc8c",
+      "name": "fnet::HttpStrProc::parseBindAccountRelp(std::string_const&,fnet_bind_account_relp_result**)::$_0::operator()"
+    },
+    {
+      "entry": "0x0007aff0",
+      "end_exclusive": "0x0007b320",
+      "byte_count": 816,
+      "sha256": "85d60091330ad9c3a0051eb2402b80a4e501527eef09a56f805e545d9c8c495b",
+      "name": "fnet::HttpStrProc::parseMqttConfig(std::string_const&,fnet::mqtt_config_internal_t&)::$_0::operator()"
+    },
+    {
+      "entry": "0x000fb6f0",
+      "end_exclusive": "0x000fc210",
+      "byte_count": 2848,
+      "sha256": "5ae49a6def7523037e90e02beb4a5db7f5a58f513bc251501197fa074dc55d2d",
+      "name": "fnet::MqttConn::getMqttConfig"
+    },
+    {
+      "entry": "0x00119650",
+      "end_exclusive": "0x0011a330",
+      "byte_count": 3296,
+      "sha256": "13430ffb1fbe5e48c659e56b89cef4362abed6c6dfb50e50b050856a112a7969",
+      "name": "fnet::SendGcodeClound::sendGcode"
+    },
+    {
+      "entry": "0x0011ab40",
+      "end_exclusive": "0x0011af80",
+      "byte_count": 1088,
+      "sha256": "2a8c146d70e4931ab9ba50eddaae1b56283718e6845f033d30c98418a24a96ed",
+      "name": "fnet::SettingSync::getSettingList2"
+    },
+    {
+      "entry": "0x0011afb0",
+      "end_exclusive": "0x0011b050",
+      "byte_count": 160,
+      "sha256": "99075667c8cf761e9ff3766f77f649187d5790a997571f0ec895c0527aa95200",
+      "name": "fnet::(anonymous_namespace)::doGet"
+    },
+    {
+      "entry": "0x0011b050",
+      "end_exclusive": "0x0011b400",
+      "byte_count": 944,
+      "sha256": "d9106e4ddf4f055f49a44e4d6028384e5a05c5e8c8bbbbb2fe852b62fde8a933",
+      "name": "fnet::(anonymous_namespace)::makeHeaders"
+    },
+    {
+      "entry": "0x0011b420",
+      "end_exclusive": "0x0011b730",
+      "byte_count": 784,
+      "sha256": "dd59cb65447dd8c499ae3344fe6fd082eef5e525f4c3238c15eed3678ba8ee94",
+      "name": "fnet::(anonymous_namespace)::decodeSettingList"
+    },
+    {
+      "entry": "0x0011bd00",
+      "end_exclusive": "0x0011c400",
+      "byte_count": 1792,
+      "sha256": "8b87517fa120225f875a55b339d4e3eb44bd72a7feec456a5868742d6d563147",
+      "name": "fnet::SettingSync::requestSettingId"
+    },
+    {
+      "entry": "0x0011c630",
+      "end_exclusive": "0x0011cb10",
+      "byte_count": 1248,
+      "sha256": "ceebe686a59c9365ca87a1414ec2d6ae06c98b1fb3e266ed797bb8d8a5b01d4d",
+      "name": "fnet::(anonymous_namespace)::makeSettingPayload"
+    },
+    {
+      "entry": "0x0011cb10",
+      "end_exclusive": "0x0011cc30",
+      "byte_count": 288,
+      "sha256": "7a450ca89002760af59a939e98c84907d228c0b5bb7a1389e50c877b64d38757",
+      "name": "fnet::(anonymous_namespace)::doPost"
+    },
+    {
+      "entry": "0x0011cc30",
+      "end_exclusive": "0x0011cf00",
+      "byte_count": 720,
+      "sha256": "ab8130888aedf3002e44ead0b7e3a2c2d066ccd2bac0eb02fda25444d9b5fb36",
+      "name": "fnet::(anonymous_namespace)::decodeEnvelope"
+    },
+    {
+      "entry": "0x0011d170",
+      "end_exclusive": "0x0011d640",
+      "byte_count": 1232,
+      "sha256": "d6b9a89e55af01aa9178d6893c4db56142d5495f206b08515b2bddc9c97a38c8",
+      "name": "fnet::(anonymous_namespace)::applyWriteResult"
+    },
+    {
+      "entry": "0x0011d7b0",
+      "end_exclusive": "0x0011de10",
+      "byte_count": 1632,
+      "sha256": "04fff4d5f38fc2df6fe4ab4989a81e2bd4eb59b13fd3a0409ffe45d264eecd03",
+      "name": "fnet::SettingSync::putSetting"
+    },
+    {
+      "entry": "0x0011de10",
+      "end_exclusive": "0x0011e380",
+      "byte_count": 1392,
+      "sha256": "818e72951f89966412a8954839aea163001889a82deaedd648e660aaadc022d7",
+      "name": "fnet::SettingSync::deleteSetting"
+    },
+    {
+      "entry": "0x0011e600",
+      "end_exclusive": "0x0011ee00",
+      "byte_count": 2048,
+      "sha256": "586bc3dec4d4cab551274970d35490152c089958e536cb3706f174d4ea77df0a",
+      "name": "fnet::(anonymous_namespace)::decodeSetting"
+    },
+    {
+      "entry": "0x0011ee00",
+      "end_exclusive": "0x0011eed0",
+      "byte_count": 208,
+      "sha256": "39ccb23d29ba449aaeea6285be38789d74bd5de597ad066967e45d417def7962",
+      "name": "fnet::(anonymous_namespace)::getFieldBool"
+    },
+    {
+      "entry": "0x0011efe0",
+      "end_exclusive": "0x0011f130",
+      "byte_count": 336,
+      "sha256": "8979340dc6db9bc732ea2742ce0bd5dce7d84332d000145a8fa6a2b8fefb189d",
+      "name": "fnet::(anonymous_namespace)::stringMapObject"
+    },
+    {
+      "entry": "0x0011f130",
+      "end_exclusive": "0x0011f7c0",
+      "byte_count": 1680,
+      "sha256": "f1cb03fd987a40dfb8c07c9e148f8ec59778f2938683f1cf03bee4c0bc104232",
+      "name": "fnet::(anonymous_namespace)::normalizeUpdatedTime"
+    },
+    {
+      "entry": "0x0011f7c0",
+      "end_exclusive": "0x0011f830",
+      "byte_count": 112,
+      "sha256": "46f7ecaaacc2c8cfc0c97bc881d933ae319fe724c503daded6645ddc9660cc4b",
+      "name": "fnet::(anonymous_namespace)::scalarToString"
+    },
+    {
+      "entry": "0x00126e40",
+      "end_exclusive": "0x00127070",
+      "byte_count": 560,
+      "sha256": "9f71cfcc232a8d5161354cf1b17f44dc2f8165177a5fcfb7e8c22f3ebe279455",
+      "name": "fnet::(anonymous_namespace)::isPresetMetadata"
+    },
+    {
+      "entry": "0x0012ae90",
+      "end_exclusive": "0x0012b700",
+      "byte_count": 2160,
+      "sha256": "a79f27d045c8a560eb16ab61d7690348f7a4055515b4ecb2128d8f236072c200",
+      "name": "fnet::UploadFileClound::getCloundUploadInfo"
+    },
+    {
+      "entry": "0x0012b700",
+      "end_exclusive": "0x0012bac0",
+      "byte_count": 960,
+      "sha256": "e50042f7b28a1f97d7e3bae20e0c824df39e02e1e1c2bb68cb323dbcbcb19923",
+      "name": "fnet::UploadFileClound::uploadFile"
+    },
+    {
+      "entry": "0x0012bb90",
+      "end_exclusive": "0x0012c1c0",
+      "byte_count": 1584,
+      "sha256": "81fce4e0ff098df2356a28b77f8244641fa6ac817191612eb230286c3807b7e2",
+      "name": "fnet::UploadFileClound::uploadFileWithConfiguredCurl"
+    },
+    {
+      "entry": "0x0012c340",
+      "end_exclusive": "0x0012c7b0",
+      "byte_count": 1136,
+      "sha256": "bb6ccff2a09704bf29141ce57fe3fea7ef54bf575e5c889d27c8f853c4f77883",
+      "name": "fnet::UploadFileClound::getUploadDestUrl"
+    },
+    {
+      "entry": "0x0012c7e0",
+      "end_exclusive": "0x0012c9b0",
+      "byte_count": 464,
+      "sha256": "e269a04a7be432e2ffae3986ad0d63de9679ec7e658c07b85d1df8f4e01054c4",
+      "name": "fnet::UploadFileClound::urlEscape"
+    }
+  ],
+  "missing_instruction_views": [],
+  "compiler_tests": "Not claimed by this protocol evidence receipt; see separate integration results.",
+  "sources": [
+    {
+      "path": "desktop-plugin/job-contract/source/FlashNetwork.h",
+      "bytes": 41950,
+      "sha256": "f7f6cc83922956e01d58f4741c7e709b8f92d29731b6f9c67461ebd6e7a0f4ba"
+    },
+    {
+      "path": "desktop-plugin/event-cleanup/source/SingleDeviceState.cpp",
+      "bytes": 210485,
+      "sha256": "8a99236c5c8a47985c52cfce92d14b46a26c2eb7f397ed75b55f67a9ca5cd343"
+    },
+    {
+      "path": "desktop-plugin/public-contract/source/main/MultiComUtils.cpp",
+      "bytes": 9919,
+      "sha256": "7b9235905ba14dea7637a4b2c586ba5dafe8e0cf203473dd869061561c7e441e"
+    },
+    {
+      "path": "desktop-plugin/public-contract/source/main/MultiComMgr.cpp",
+      "bytes": 36182,
+      "sha256": "bfa79b112d5f0c77dc8deca5added3f2a1a7f6d4e398d22acdeb4a6b0e5e5a9f"
+    },
+    {
+      "path": "desktop-plugin/public-contract/source/main/ComWanConn.cpp",
+      "bytes": 15497,
+      "sha256": "3465e730af1f7635d45e5ca1f0f925c19696a42e0dd225efe53a9b8f1d298363"
+    }
+  ],
+  "function_count": 78,
+  "function_bytes": 105232
+}

@@ -3,6 +3,8 @@
 import orca
 
 from .agent import FlashforgeAgent
+from .pages import FlashforgePages
+from .postprocess import FlashforgeMetadata
 from .constants import AGENT_ID, VERSION
 
 __version__ = VERSION
@@ -16,3 +18,5 @@ class FlashforgeExtension(orca.base):
         # the configured operation is performed, without broad wildcard grants.
         orca.request_permissions(threading=True)
         orca.register_capability(FlashforgeAgent)
+        orca.register_capability(FlashforgePages)
+        orca.register_capability(FlashforgeMetadata)

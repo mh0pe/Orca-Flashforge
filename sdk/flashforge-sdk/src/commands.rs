@@ -230,6 +230,16 @@ pub fn encode_lan_current_job_control(
     }))
 }
 
+/// Notify an identified LAN printer after a successful authenticated cloud
+/// binding. This is the exact standalone notifyWanBind body; it does not bind
+/// an account, prove ownership, or use the general control envelope.
+pub fn encode_lan_wan_bind_notification(serial_number: &str) -> Result<Vec<u8>, CodecError> {
+    if serial_number.is_empty() {
+        return Err(invalid_request("serial_number", "must not be empty"));
+    }
+    encode_document(&json!({"serialNumber": serial_number}))
+}
+
 pub fn encode_lan_thumbnail_request(
     serial_number: &str,
     check_code: &str,

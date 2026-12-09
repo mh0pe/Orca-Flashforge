@@ -56,6 +56,8 @@ uses the `jni` crate's checked environment handling.
 | --- | --- |
 | `models` | Opaque IDs, validated units and progress, optional telemetry, unknown device states, material maps and print options |
 | `cloud` | Caller-credential request plans, token/profile/device/MQTT response contracts |
+| `cloud_services` | Binding, account relations, timelapse, file/job results, slice actions and signed object upload plans |
+| `presets` | Pinned query/push/delete dialect, metadata separation, timestamp normalization and delete correlation |
 | `connection_events` | Session synchronization, typed application events and explicitly selected subscription topics |
 | `lan` | Typed product controls, legacy/detailed file lists and opaque thumbnails |
 | `protocol` | LAN/WAN material encoders; cloud HTTP local-file/uploaded-file job bodies; scalar telemetry; connection job events and local-job acknowledgement |
@@ -90,7 +92,7 @@ Typed cloud request plans and token outcomes use that same client without
 embedding a backend hostname or vendor credentials. See [CLOUD.md](docs/CLOUD.md).
 
 `LanClient` implements the recovered `/product`, `/detail`, `/gcodeList`,
-`/gcodeThumb`, `/control`, `/printGcode`, and `/uploadGcode` routes. An upload
+`/gcodeThumb`, `/control`, `/printGcode`, `/notifyWanBind`, and `/uploadGcode` routes. An upload
 streams one `gcodeFile` multipart part, while identity, access code, file size,
 print flags and material mappings are sent as the recovered HTTP headers.
 Application error codes from upload/control/print remain errors even when HTTP
@@ -98,7 +100,10 @@ returns 200. No delete route has been invented.
 
 Generic multipart targets support host-provided authenticated object-store
 forms. `upload_cloud_pair` sends G-code before the thumbnail and preserves
-partial completion if the second request fails. Download staging is owned
+partial completion if the second request fails. The recovered normal cloud
+policy uses a separate raw PUT operation; it does not use that multipart helper.
+Signed upload/download APIs preserve queries on an explicitly selected origin
+and never inherit account headers. Download staging is owned
 across cancellation and commits to a new destination without overwriting an
 existing file. [HTTP.md](docs/HTTP.md) explains deadlines, progress and local
 filesystem commit semantics.

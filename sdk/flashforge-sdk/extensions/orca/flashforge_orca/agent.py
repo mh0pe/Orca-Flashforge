@@ -292,8 +292,11 @@ class FlashforgeAgent(orca.printer_agent.PrinterAgentBase):
                         if pending_heater != heater and observed != pending_value:
                             raise AgentError(NOT_AVAILABLE, "previous heater change has not been observed; other targets cannot yet be preserved")
                     payload = temperature_command(telemetry, heater, value)
+                    # A response can be lost after the printer accepted this
+                    # target. Preserve intent before sending until readback
+                    # confirms it; a later command must not undo it silently.
+                    work.pending_temperature = (heater, payload["parameters"][heater])
                     work.native.run("http.lan_control", dict(work.pairing(), command=payload), route="/control")
-                    work.pending_temperature = (heater, value)
                     next_poll = 0.0
                 else:
                     work.native.run("http.lan_control", dict(work.pairing(), command=command), route="/control")

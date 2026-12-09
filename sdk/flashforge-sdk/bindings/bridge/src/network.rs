@@ -41,9 +41,12 @@ const OPERATIONS: &[&str] = &[
     "http.cloud_execute",
     "http.cloud_password_token",
     "http.cloud_refresh_token",
+    "http.cloud_sms_token",
+    "http.cloud_upload_object",
     "http.upload_multipart",
     "http.upload_cloud_pair",
     "http.download_file",
+    "http.download_signed_file",
     "http.lan_product",
     "http.lan_product_typed",
     "http.lan_detail",
@@ -52,6 +55,7 @@ const OPERATIONS: &[&str] = &[
     "http.lan_upload_gcode",
     "http.lan_control",
     "http.lan_current_job_control",
+    "http.lan_notify_wan_bind",
     "http.lan_print_gcode",
     "http.lan_gcode_thumbnail",
     "http.lan_gcode_thumbnail_typed",
@@ -350,6 +354,33 @@ impl NetworkHandler {
                 )
                 .map_err(serialization)
             }
+            "http.cloud_sms_token" => {
+                let args: CloudOperation<flashforge_sdk::cloud::SmsTokenRequest> =
+                    decode_args(args)?;
+                let (client, running) = self.http_operation(&args.client_id, &args.operation_id)?;
+                serde_json::to_value(
+                    self.runtime()
+                        .block_on(client.cloud_sms_token(&args.request, &running.0.cancellation))
+                        .map_err(http_error)?,
+                )
+                .map_err(serialization)
+            }
+            "http.cloud_upload_object" => {
+                let args: CloudObjectUpload = decode_args(args)?;
+                let (client, running) = self.http_operation(&args.client_id, &args.operation_id)?;
+                serde_json::to_value(
+                    self.runtime()
+                        .block_on(client.upload_cloud_object(
+                            &args.plan,
+                            &args.path,
+                            args.expected_size,
+                            &running.0.cancellation,
+                            &running.0.monitor,
+                        ))
+                        .map_err(http_error)?,
+                )
+                .map_err(serialization)
+            }
             "http.upload_multipart" => {
                 let args: MultipartUpload = decode_args(args)?;
                 let file = args.file.build()?;
@@ -432,11 +463,27 @@ impl NetworkHandler {
                     .map_err(http_error)?;
                 Ok(json!({"bytes":receipt.bytes}))
             }
+            "http.download_signed_file" => {
+                let args: SignedDownload = decode_args(args)?;
+                let (client, running) = self.http_operation(&args.client_id, &args.operation_id)?;
+                let receipt = self
+                    .runtime()
+                    .block_on(client.download_signed_file(
+                        &args.url,
+                        &args.destination,
+                        args.max_bytes,
+                        &running.0.cancellation,
+                        &running.0.monitor,
+                    ))
+                    .map_err(http_error)?;
+                Ok(json!({"bytes":receipt.bytes}))
+            }
             "http.lan_product"
             | "http.lan_product_typed"
             | "http.lan_detail"
             | "http.lan_gcode_list"
             | "http.lan_gcode_list_typed"
+            | "http.lan_notify_wan_bind"
             | "http.lan_upload_gcode" => {
                 let args: LanRequest = decode_args(args)?;
                 if operation == "http.lan_upload_gcode" && args.upload.is_none() {
@@ -450,6 +497,11 @@ impl NetworkHandler {
                     .map_err(http_error)?;
                 self.runtime().block_on(async {
                     match operation {
+                        "http.lan_notify_wan_bind" => response_value(
+                            lan.notify_wan_bind(&running.0.cancellation)
+                                .await
+                                .map_err(http_error)?,
+                        ),
                         "http.lan_product_typed" => serde_json::to_value(
                             lan.product_typed(&running.0.cancellation)
                                 .await
@@ -1002,6 +1054,15 @@ struct Download {
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
+struct SignedDownload {
+    client_id: String,
+    operation_id: String,
+    url: String,
+    destination: PathBuf,
+    max_bytes: u64,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
 struct LanRequest {
     client_id: String,
     operation_id: String,
@@ -1015,6 +1076,15 @@ struct CloudOperation<T> {
     client_id: String,
     operation_id: String,
     request: T,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct CloudObjectUpload {
+    client_id: String,
+    operation_id: String,
+    plan: flashforge_sdk::cloud_services::ObjectUploadPlan,
+    path: PathBuf,
+    expected_size: Option<u64>,
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]

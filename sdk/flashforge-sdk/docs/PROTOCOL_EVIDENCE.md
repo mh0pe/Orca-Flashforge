@@ -319,9 +319,10 @@ The LAN detail callback at `0x6e950` selects the top-level `detail` object
 after code zero. `decode_lan_detail_response` implements this exact envelope.
 `data.detail` is not accepted as a substitute. G-code listing uses
 `gcodeListDetail` if present and otherwise `gcodeList`, as established by the
-retained callback at `0x6ea30`. The current HTTP layer may retain unmodeled
-product, thumbnail and listing response contents as JSON; the evidence here
-does not claim that their entire decoded object models are implemented.
+retained callback at `0x6ea30`. The `lan` module now provides typed product,
+legacy/detailed listing, tool metadata and canonical Base64 thumbnail decoders.
+Their original-byte provenance and capability-code distinctions are documented
+in `LAN_RESPONSE_EVIDENCE.md`.
 
 No LAN file-delete route was identified in the retained public header and
 selected function inventory. This SDK does not invent one.
@@ -463,3 +464,21 @@ acceptance, camera playback, cloud login compatibility, or print execution.
 Generic discovery retains explicit tail configuration. One named receiver
 profile now has original-code support; physical acceptance and all other
 firmware remain separate qualification gates.
+
+## Follow-up cloud, connection, and desktop-consumed contracts
+
+`CLOUD_AND_CONNECTION_EVIDENCE.md` records typed account/device/file/timelapse
+request and response contracts, object upload policy and raw PUT plans, cloud
+job results, connection session events, topic publication policy, and the pinned
+preset service dialect. `PROTOCOL_COMPLETION_MATRIX.md` separates implemented
+contracts, genuinely missing vendor-service surfaces, unresolved source
+dialects, backend qualification, and physical printer execution. Neither
+document changes historical coverage denominators or credits static evidence
+as executed firmware.
+
+`encode_lan_wan_bind_notification` emits the dedicated serialNumber-only body
+for POST `/notifyWanBind` (wrapper `0x368a0`, builder `0x59470`). The public
+`MultiComMgr::bindWanDev` calls this after authenticated cloud binding succeeds.
+It is not the general control wrapper and does not by itself establish account
+ownership or successful binding. The codec validates a nonempty caller-supplied
+serial number and performs no I/O.

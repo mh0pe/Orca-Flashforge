@@ -1,0 +1,65 @@
+EE...EE..
+======================================================================
+ERROR: test_adapter (unittest.loader._FailedTest.test_adapter)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_adapter
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/scratch/89b6c749236c/flashforge-rust-sdk/extensions/orca/tests/test_adapter.py", line 16, in <module>
+    from flashforge_orca import FlashforgeExtension
+ModuleNotFoundError: No module named 'flashforge_orca'
+
+
+======================================================================
+ERROR: test_host_contract (unittest.loader._FailedTest.test_host_contract)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_host_contract
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/scratch/89b6c749236c/flashforge-rust-sdk/extensions/orca/tests/test_host_contract.py", line 11, in <module>
+    from flashforge_orca.agent import FlashforgeAgent
+ModuleNotFoundError: No module named 'flashforge_orca'
+
+
+======================================================================
+ERROR: test_metadata (unittest.loader._FailedTest.test_metadata)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_metadata
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/scratch/89b6c749236c/flashforge-rust-sdk/extensions/orca/tests/test_metadata.py", line 11, in <module>
+    from flashforge_orca import metadata
+ModuleNotFoundError: No module named 'flashforge_orca'
+
+
+======================================================================
+ERROR: test_pages (unittest.loader._FailedTest.test_pages)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_pages
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/scratch/89b6c749236c/flashforge-rust-sdk/extensions/orca/tests/test_pages.py", line 22, in <module>
+    from flashforge_orca.constants import CANCELLED, INVALID_RESULT, NOT_AVAILABLE
+ModuleNotFoundError: No module named 'flashforge_orca'
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.022s
+
+FAILED (errors=4)

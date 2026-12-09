@@ -9,7 +9,9 @@ use flashforge_sdk::lifecycle::{
 };
 use flashforge_sdk::models::{DeviceId, JobId, MaterialMapping, PrintOptions};
 use flashforge_sdk::protocol::{self, CloudFileJob, CloudFileMetadata, CloudLocalFileJob};
-use flashforge_sdk::{cloud, commands, connection_events, discovery, lan, telemetry};
+use flashforge_sdk::{
+    cloud, cloud_services, commands, connection_events, discovery, lan, presets, telemetry,
+};
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use serde_json::{Value, json};
 use std::collections::HashMap;
@@ -44,6 +46,9 @@ const BASE_OPERATIONS: &[&str] = &[
     "codec.decode_cloud_device_entry",
     "codec.build_cloud_password_token_request",
     "codec.build_cloud_refresh_token_request",
+    "codec.build_cloud_sms_token_request",
+    "codec.build_cloud_sms_code_request",
+    "codec.build_cloud_sign_out_request",
     "codec.build_cloud_creator_profile_request",
     "codec.build_cloud_device_list_request",
     "codec.build_cloud_mqtt_config_request",
@@ -54,6 +59,30 @@ const BASE_OPERATIONS: &[&str] = &[
     "codec.decode_cloud_device_list_response",
     "codec.decode_cloud_mqtt_config_response",
     "codec.decode_cloud_device_product_detail_response",
+    "codec.build_cloud_bind_device_request",
+    "codec.build_cloud_unbind_device_request",
+    "codec.build_cloud_account_relationship_request",
+    "codec.build_cloud_time_lapse_list_request",
+    "codec.build_cloud_time_lapse_delete_request",
+    "codec.build_cloud_upload_policy_request",
+    "codec.build_cloud_local_file_job_request",
+    "codec.build_cloud_file_job_request",
+    "codec.build_cloud_cancel_slice_task_request",
+    "codec.build_cloud_retry_slice_task_request",
+    "codec.build_cloud_preset_query_request",
+    "codec.build_cloud_preset_push_request",
+    "codec.build_cloud_preset_delete_request",
+    "codec.decode_cloud_preset_query_response",
+    "codec.decode_cloud_preset_push_response",
+    "codec.decode_cloud_preset_delete_response",
+    "codec.decode_cloud_bind_device_response",
+    "codec.decode_cloud_account_relationship_response",
+    "codec.decode_cloud_service_acknowledgement",
+    "codec.decode_cloud_time_lapse_list_response",
+    "codec.decode_cloud_gcode_list_response",
+    "codec.decode_cloud_job_results",
+    "codec.decode_cloud_upload_policy_response",
+    "codec.build_cloud_object_upload_plan",
     "codec.encode_sync_login",
     "codec.build_sync_login_publication",
     "codec.connection_subscription_topics",
@@ -64,6 +93,7 @@ const BASE_OPERATIONS: &[&str] = &[
     "codec.encode_connection_command",
     "codec.encode_lan_control",
     "codec.encode_lan_current_job_control",
+    "codec.encode_lan_wan_bind_notification",
     "codec.encode_lan_print_job",
     "codec.encode_lan_thumbnail_request",
     "codec.encode_discovery_probe",
@@ -340,6 +370,15 @@ impl Bridge {
             "codec.build_cloud_refresh_token_request" => {
                 value(cloud::build_refresh_token_request(&decode_args(args)?).map_err(codec_error)?)
             }
+            "codec.build_cloud_sms_token_request" => {
+                value(cloud::build_sms_token_request(&decode_args(args)?).map_err(codec_error)?)
+            }
+            "codec.build_cloud_sms_code_request" => {
+                value(cloud::build_sms_code_request(&decode_args(args)?).map_err(codec_error)?)
+            }
+            "codec.build_cloud_sign_out_request" => {
+                value(cloud::build_sign_out_request(&decode_args(args)?).map_err(codec_error)?)
+            }
             "codec.build_cloud_creator_profile_request" => value(
                 cloud::build_creator_profile_request(&decode_args(args)?).map_err(codec_error)?,
             ),
@@ -398,6 +437,188 @@ impl Bridge {
                 value(
                     cloud::decode_device_product_detail_response(&payload_bytes(&args.payload)?)
                         .map_err(codec_error)?,
+                )
+            }
+            "codec.build_cloud_bind_device_request" => {
+                let args: CloudBindArgs = decode_args(args)?;
+                value(
+                    cloud_services::build_bind_device_request(&args.session, &args.request)
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.build_cloud_unbind_device_request" => {
+                let args: CloudDeviceArgs = decode_args(args)?;
+                value(
+                    cloud_services::build_unbind_device_request(&args.session, &args.device_id)
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.build_cloud_account_relationship_request" => {
+                let args: CloudRelationshipArgs = decode_args(args)?;
+                value(
+                    cloud_services::build_account_relationship_request(&args.session, &args.email)
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.build_cloud_time_lapse_list_request" => {
+                let args: CloudTimeLapseArgs = decode_args(args)?;
+                value(
+                    cloud_services::build_time_lapse_list_request(
+                        &args.session,
+                        &args.device_id,
+                        args.page_size,
+                    )
+                    .map_err(codec_error)?,
+                )
+            }
+            "codec.build_cloud_time_lapse_delete_request" => {
+                let args: CloudDeleteVideosArgs = decode_args(args)?;
+                value(
+                    cloud_services::build_time_lapse_delete_request(&args.session, &args.job_ids)
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.build_cloud_upload_policy_request" => {
+                let args: CloudUploadPolicyArgs = decode_args(args)?;
+                value(
+                    cloud_services::build_upload_policy_request(&args.session, &args.request)
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.decode_cloud_upload_policy_response" => {
+                let args: CloudUploadPolicyResponseArgs = decode_args(args)?;
+                value(
+                    cloud_services::decode_upload_policy_response(
+                        &payload_bytes(&args.payload)?,
+                        &args.requested_keys,
+                    )
+                    .map_err(codec_error)?,
+                )
+            }
+            "codec.build_cloud_object_upload_plan" => {
+                let args: CloudObjectPlanArgs = decode_args(args)?;
+                value(
+                    cloud_services::build_object_upload_plan(&args.policy, &args.key)
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.decode_cloud_bind_device_response" => {
+                let args: PayloadArgs = decode_args(args)?;
+                value(
+                    cloud_services::decode_bind_device_response(&payload_bytes(&args.payload)?)
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.decode_cloud_account_relationship_response" => {
+                let args: PayloadArgs = decode_args(args)?;
+                value(
+                    cloud_services::decode_account_relationship_response(&payload_bytes(
+                        &args.payload,
+                    )?)
+                    .map_err(codec_error)?,
+                )
+            }
+            "codec.decode_cloud_service_acknowledgement" => {
+                let args: PayloadArgs = decode_args(args)?;
+                value(
+                    cloud_services::decode_service_acknowledgement(&payload_bytes(&args.payload)?)
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.decode_cloud_time_lapse_list_response" => {
+                let args: PayloadArgs = decode_args(args)?;
+                value(
+                    cloud_services::decode_time_lapse_list_response(&payload_bytes(&args.payload)?)
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.decode_cloud_gcode_list_response" => {
+                let args: PayloadArgs = decode_args(args)?;
+                value(
+                    cloud_services::decode_cloud_gcode_list_response(&payload_bytes(
+                        &args.payload,
+                    )?)
+                    .map_err(codec_error)?,
+                )
+            }
+            "codec.decode_cloud_job_results" => {
+                let args: PayloadArgs = decode_args(args)?;
+                value(
+                    cloud_services::decode_cloud_job_results(&payload_bytes(&args.payload)?)
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.build_cloud_local_file_job_request" => {
+                let args: CloudJobRequestArgs<LocalJobArgs> = decode_args(args)?;
+                value(
+                    cloud_services::build_cloud_local_file_job_request(
+                        &args.session,
+                        &args.job.into(),
+                    )
+                    .map_err(codec_error)?,
+                )
+            }
+            "codec.build_cloud_file_job_request" => {
+                let args: CloudJobRequestArgs<CloudJobArgs> = decode_args(args)?;
+                value(
+                    cloud_services::build_cloud_file_job_request(&args.session, &args.job.into())
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.build_cloud_cancel_slice_task_request"
+            | "codec.build_cloud_retry_slice_task_request" => {
+                let args: CloudSliceTaskArgs = decode_args(args)?;
+                value(
+                    if operation == "codec.build_cloud_cancel_slice_task_request" {
+                        cloud_services::build_cancel_slice_task_request(
+                            &args.session,
+                            &args.task_id,
+                        )
+                    } else {
+                        cloud_services::build_retry_slice_task_request(&args.session, &args.task_id)
+                    }
+                    .map_err(codec_error)?,
+                )
+            }
+            "codec.build_cloud_preset_query_request" => value(
+                presets::build_preset_query_request(&decode_args(args)?).map_err(codec_error)?,
+            ),
+            "codec.build_cloud_preset_push_request" => {
+                let args: CloudPresetPushArgs = decode_args(args)?;
+                value(
+                    presets::build_preset_push_request(&args.session, &args.request)
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.build_cloud_preset_delete_request" => {
+                let args: CloudPresetDeleteArgs = decode_args(args)?;
+                value(
+                    presets::build_preset_delete_request(&args.session, &args.setting_id)
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.decode_cloud_preset_query_response" => {
+                let args: PayloadArgs = decode_args(args)?;
+                value(
+                    presets::decode_preset_query_response(&payload_bytes(&args.payload)?)
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.decode_cloud_preset_push_response" => {
+                let args: PayloadArgs = decode_args(args)?;
+                value(
+                    presets::decode_preset_push_response(&payload_bytes(&args.payload)?)
+                        .map_err(codec_error)?,
+                )
+            }
+            "codec.decode_cloud_preset_delete_response" => {
+                let args: CloudPresetDeleteResponseArgs = decode_args(args)?;
+                value(
+                    presets::decode_preset_delete_response(
+                        &payload_bytes(&args.payload)?,
+                        &args.expected_setting_id,
+                    )
+                    .map_err(codec_error)?,
                 )
             }
             "codec.encode_sync_login" => {
@@ -565,6 +786,13 @@ impl Bridge {
                         args.action,
                     )
                     .map_err(codec_error)?,
+                )
+            }
+            "codec.encode_lan_wan_bind_notification" => {
+                let args: SerialNumberArgs = decode_args(args)?;
+                encoded_json(
+                    commands::encode_lan_wan_bind_notification(&args.serial_number)
+                        .map_err(codec_error)?,
                 )
             }
             "codec.encode_lan_print_job" => {
@@ -841,6 +1069,84 @@ struct CloudDeviceArgs {
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
+struct CloudBindArgs {
+    session: cloud::CloudSession,
+    request: cloud_services::BindDeviceRequest,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct CloudRelationshipArgs {
+    session: cloud::CloudSession,
+    email: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct CloudTimeLapseArgs {
+    session: cloud::CloudSession,
+    device_id: DeviceId,
+    page_size: u32,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct CloudDeleteVideosArgs {
+    session: cloud::CloudSession,
+    job_ids: Vec<JobId>,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct CloudUploadPolicyArgs {
+    session: cloud::CloudSession,
+    request: cloud_services::UploadPolicyRequest,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct CloudUploadPolicyResponseArgs {
+    payload: Value,
+    requested_keys: Vec<String>,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct CloudObjectPlanArgs {
+    policy: cloud_services::UploadPolicy,
+    key: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct CloudJobRequestArgs<T> {
+    session: cloud::CloudSession,
+    job: T,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct CloudSliceTaskArgs {
+    session: cloud::CloudSession,
+    task_id: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct CloudPresetPushArgs {
+    session: cloud::CloudSession,
+    request: presets::PresetPushRequest,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct CloudPresetDeleteArgs {
+    session: cloud::CloudSession,
+    setting_id: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct CloudPresetDeleteResponseArgs {
+    payload: Value,
+    expected_setting_id: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct SerialNumberArgs {
+    serial_number: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
 struct SyncLoginArgs {
     client_id: String,
 }
@@ -949,6 +1255,17 @@ struct LocalJobArgs {
     #[serde(default)]
     material_mappings: Vec<MaterialMapping>,
 }
+impl From<LocalJobArgs> for CloudLocalFileJob {
+    fn from(v: LocalJobArgs) -> Self {
+        Self {
+            device_id: v.device_id,
+            file_name: v.file_name,
+            options: v.options,
+            gcode_tool_count: v.gcode_tool_count,
+            material_mappings: v.material_mappings,
+        }
+    }
+}
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct FileArgs {
@@ -986,6 +1303,22 @@ struct CloudJobArgs {
     gcode_tool_count: u32,
     #[serde(default)]
     material_mappings: Vec<MaterialMapping>,
+}
+impl From<CloudJobArgs> for CloudFileJob {
+    fn from(v: CloudJobArgs) -> Self {
+        Self {
+            device_ids: v.device_ids,
+            bucket: v.bucket,
+            endpoint: v.endpoint,
+            file: v.file.into(),
+            thumbnail: v.thumbnail.into(),
+            union_id: v.union_id,
+            plate_number: v.plate_number,
+            options: v.options,
+            gcode_tool_count: v.gcode_tool_count,
+            material_mappings: v.material_mappings,
+        }
+    }
 }
 
 #[cfg(test)]
@@ -1041,6 +1374,81 @@ mod tests {
         );
         assert_eq!(r["result"]["deviceID"], "device");
         assert_eq!(r["result"]["printNow"], false);
+    }
+    #[test]
+    fn cloud_plans_and_preset_results_keep_native_argument_contracts() {
+        let b = Bridge::offline();
+        let session = json!({"client_id":"fixture-client","access_token":"fixture-token","user_agent":"SDK fixture"});
+        let plans = [
+            (
+                "codec.build_cloud_preset_query_request",
+                session.clone(),
+                "get",
+                "/api/v3/model/preset-setting/user-preset/query",
+            ),
+            (
+                "codec.build_cloud_preset_delete_request",
+                json!({"session":session,"setting_id":"fixture-id"}),
+                "post",
+                "/api/v3/model/preset-setting/user-preset/delete",
+            ),
+            (
+                "codec.build_cloud_cancel_slice_task_request",
+                json!({"session":session,"task_id":"a+b"}),
+                "get",
+                "/api/v3/model/orca_job/cancel?sliceTaskId=a%2Bb",
+            ),
+            (
+                "codec.build_cloud_retry_slice_task_request",
+                json!({"session":session,"task_id":"a+b"}),
+                "post",
+                "/api/v3/model/orca_job/retry?taskId=a%2Bb",
+            ),
+            (
+                "codec.build_cloud_local_file_job_request",
+                json!({"session":session,"job":{"device_id":"fixture-device","file_name":"part.gcode","gcode_tool_count":0}}),
+                "post",
+                "/api/v2/external/truck/device/localJob",
+            ),
+        ];
+        let info = call(&b, "sdk.info", json!({}));
+        for (operation, arguments, method, route) in plans {
+            assert!(
+                info["result"]["operations"]
+                    .as_array()
+                    .unwrap()
+                    .contains(&json!(operation))
+            );
+            let result = call(&b, operation, arguments);
+            assert_eq!(result["ok"], true, "{result}");
+            assert_eq!(result["result"]["method"], method);
+            assert_eq!(result["result"]["relative_path"], route);
+            assert_eq!(result["result"]["headers"]["token"], "fixture-token");
+        }
+        let absent = call(
+            &b,
+            "codec.decode_cloud_preset_delete_response",
+            json!({"payload":{"code":120003},"expected_setting_id":"fixture-id"}),
+        );
+        assert_eq!(
+            absent["result"],
+            json!({"outcome":"already_absent","setting_id":"fixture-id"})
+        );
+        let wrong = call(
+            &b,
+            "codec.decode_cloud_preset_delete_response",
+            json!({"payload":{"code":0,"data":{"settingId":"wrong-id"}},"expected_setting_id":"fixture-id"}),
+        );
+        assert_eq!(wrong["error"]["code"], "codec_error");
+        let notification = call(
+            &b,
+            "codec.encode_lan_wan_bind_notification",
+            json!({"serial_number":"fixture-serial"}),
+        );
+        assert_eq!(
+            notification["result"],
+            json!({"serialNumber":"fixture-serial"})
+        );
     }
     #[test]
     fn state_isolated_and_transfer_is_not_execution() {

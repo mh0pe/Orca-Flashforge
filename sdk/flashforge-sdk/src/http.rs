@@ -233,6 +233,7 @@ pub enum TransferPhase {
     Preparing,
     Gcode,
     Thumbnail,
+    Upload,
     Download,
     AwaitingResponse,
     Complete,
@@ -409,6 +410,26 @@ impl HttpClient {
         Ok(url)
     }
 
+    fn signed_url(&self, reported_url: &str) -> Result<Url, HttpError> {
+        if reported_url.len() > MAX_DOCUMENT_BYTES
+            || reported_url.contains(['\r', '\n', '\0', '\\'])
+        {
+            return Err(HttpError::Configuration("invalid signed URL"));
+        }
+        let url =
+            Url::parse(reported_url).map_err(|_| HttpError::Configuration("invalid signed URL"))?;
+        if url.origin() != self.base.origin()
+            || !url.username().is_empty()
+            || url.password().is_some()
+            || url.fragment().is_some()
+        {
+            return Err(HttpError::Configuration(
+                "signed URL must use the configured origin without userinfo or fragment",
+            ));
+        }
+        Ok(url)
+    }
+
     async fn controlled<T>(
         &self,
         cancellation: &CancellationToken,
@@ -493,6 +514,17 @@ impl HttpClient {
         url.set_query(query);
         let headers = RequestHeaders(Arc::new(RwLock::new(self.headers.snapshot()?)));
         for (name, value) in &plan.headers {
+            // Normal service plans explicitly describe their JSON content type.
+            // The transport sets this header after encoding; callers cannot use
+            // the plan to override it or attach it to an empty-body request.
+            if name.eq_ignore_ascii_case("content-type") {
+                if plan.body_json.is_none() || value != "application/json" {
+                    return Err(HttpError::Header(
+                        "cloud content type must match its JSON body",
+                    ));
+                }
+                continue;
+            }
             headers.insert(name, value)?;
         }
         let method = match plan.method {
@@ -546,6 +578,15 @@ impl HttpClient {
         cancellation: &CancellationToken,
     ) -> Result<CloudTokenResponse, HttpError> {
         let plan = crate::cloud::build_refresh_token_request(input)?;
+        self.cloud_token(&plan, cancellation).await
+    }
+
+    pub async fn cloud_sms_token(
+        &self,
+        input: &crate::cloud::SmsTokenRequest,
+        cancellation: &CancellationToken,
+    ) -> Result<CloudTokenResponse, HttpError> {
+        let plan = crate::cloud::build_sms_token_request(input)?;
         self.cloud_token(&plan, cancellation).await
     }
 
@@ -648,6 +689,75 @@ impl HttpClient {
         .await
     }
 
+    /// Streams a signed object PUT on this client's configured origin. Account
+    /// headers are deliberately not inherited by an object-store request.
+    /// A successful response acknowledges the upload, not a submitted print.
+    pub async fn upload_cloud_object(
+        &self,
+        plan: &crate::cloud_services::ObjectUploadPlan,
+        path: &Path,
+        expected_size: Option<u64>,
+        cancellation: &CancellationToken,
+        monitor: &TransferMonitor,
+    ) -> Result<ObjectUploadReceipt, HttpError> {
+        monitor.update(0, None, TransferPhase::Preparing);
+        let result = self
+            .controlled(cancellation, async {
+                let url = self.signed_url(&plan.upload_url)?;
+                if !plan.headers.is_empty() {
+                    return Err(HttpError::Configuration(
+                        "the verified object upload contract has no explicit headers",
+                    ));
+                }
+                let input = tokio::fs::File::open(path).await.map_err(io_error)?;
+                let metadata = input.metadata().await.map_err(io_error)?;
+                if !metadata.is_file() {
+                    return Err(HttpError::Configuration(
+                        "upload source must be a regular file",
+                    ));
+                }
+                let length = metadata.len();
+                if expected_size.is_some_and(|size| size != length) {
+                    return Err(HttpError::FileChanged);
+                }
+                monitor.update(0, Some(length), TransferPhase::Upload);
+                let state = FileStream {
+                    input,
+                    length,
+                    consumed: 0,
+                    cancellation: cancellation.clone(),
+                    monitor: monitor.clone(),
+                    offset: 0,
+                    total: length,
+                    phase: TransferPhase::Upload,
+                };
+                let body = reqwest::Body::wrap_stream(read_file_stream(state));
+                let response = self
+                    .client
+                    .put(url)
+                    .header(reqwest::header::CONTENT_LENGTH, length.to_string())
+                    .body(body)
+                    .send()
+                    .await
+                    .map_err(network_error)?;
+                monitor.phase(TransferPhase::AwaitingResponse);
+                let response = self.response(response).await?;
+                Ok(ObjectUploadReceipt {
+                    status: response.status,
+                    bytes: length,
+                    object_key: plan.object_key.clone(),
+                    storage_url: plan.storage_url.clone(),
+                })
+            })
+            .await;
+        monitor.phase(match &result {
+            Ok(_) => TransferPhase::Complete,
+            Err(HttpError::Cancelled { .. }) => TransferPhase::Cancelled,
+            Err(_) => TransferPhase::Failed,
+        });
+        result
+    }
+
     async fn upload_part(
         &self,
         route: &str,
@@ -693,37 +803,7 @@ impl HttpClient {
                     total,
                     phase: segment.phase,
                 };
-                let stream = stream::try_unfold(state, |mut state| async move {
-                    if state.cancellation.is_cancelled() {
-                        return Err(io::Error::new(io::ErrorKind::Interrupted, "cancelled"));
-                    }
-                    if state.consumed == state.length {
-                        if state.input.metadata().await?.len() != state.length {
-                            return Err(io::Error::new(
-                                io::ErrorKind::InvalidData,
-                                "file size changed",
-                            ));
-                        }
-                        return Ok(None);
-                    }
-                    let capacity = (state.length - state.consumed).min(CHUNK_BYTES as u64) as usize;
-                    let mut chunk = vec![0; capacity];
-                    let read = state.input.read(&mut chunk).await?;
-                    if read == 0 {
-                        return Err(io::Error::new(
-                            io::ErrorKind::UnexpectedEof,
-                            "file shortened",
-                        ));
-                    }
-                    chunk.truncate(read);
-                    state.consumed += read as u64;
-                    state.monitor.update(
-                        state.offset + state.consumed,
-                        Some(state.total),
-                        state.phase,
-                    );
-                    Ok(Some((Bytes::from(chunk), state)))
-                });
+                let stream = read_file_stream(state);
                 let part = Part::stream_with_length(reqwest::Body::wrap_stream(stream), length)
                     .file_name(file.file_name.clone())
                     .mime_str("application/octet-stream")
@@ -757,14 +837,41 @@ impl HttpClient {
         cancellation: &CancellationToken,
         monitor: &TransferMonitor,
     ) -> Result<DownloadReceipt, HttpError> {
-        monitor.update(0, None, TransferPhase::Preparing);
-        if max_bytes == 0 {
-            return Err(HttpError::Configuration("download limit must be positive"));
-        }
         let request = self
             .client
             .get(self.url(route)?)
             .headers(self.headers.snapshot()?);
+        self.download_request(request, destination, max_bytes, cancellation, monitor)
+            .await
+    }
+
+    /// Streams a signed URL on this client's configured origin without inheriting
+    /// account headers. The query is kept for signatures; redirects are disabled.
+    pub async fn download_signed_file(
+        &self,
+        url: &str,
+        destination: &Path,
+        max_bytes: u64,
+        cancellation: &CancellationToken,
+        monitor: &TransferMonitor,
+    ) -> Result<DownloadReceipt, HttpError> {
+        let request = self.client.get(self.signed_url(url)?);
+        self.download_request(request, destination, max_bytes, cancellation, monitor)
+            .await
+    }
+
+    async fn download_request(
+        &self,
+        request: reqwest::RequestBuilder,
+        destination: &Path,
+        max_bytes: u64,
+        cancellation: &CancellationToken,
+        monitor: &TransferMonitor,
+    ) -> Result<DownloadReceipt, HttpError> {
+        monitor.update(0, None, TransferPhase::Preparing);
+        if max_bytes == 0 {
+            return Err(HttpError::Configuration("download limit must be positive"));
+        }
         let result = self
             .controlled(cancellation, async {
                 let response = request.send().await.map_err(network_error)?;
@@ -945,6 +1052,20 @@ impl LanClient {
     ) -> Result<crate::lan::LanGcodeList, HttpError> {
         let response = self.gcode_list(cancellation).await?;
         Ok(crate::lan::decode_gcode_list_response(&response.body)?)
+    }
+
+    /// Explicit normal notification after a cloud bind has been acknowledged.
+    /// This is not an authentication or ownership check and performs no bind.
+    pub async fn notify_wan_bind(
+        &self,
+        cancellation: &CancellationToken,
+    ) -> Result<HttpResponse, HttpError> {
+        let body = crate::commands::encode_lan_wan_bind_notification(&self.serial_number)?;
+        lan_general_response(
+            self.client
+                .post_encoded_json("/notifyWanBind", body, cancellation)
+                .await?,
+        )
     }
 
     /// Controls the device's current LAN job. The observed LAN contract uses an
@@ -1161,6 +1282,22 @@ pub struct CloudTokenResponse {
     pub outcome: crate::cloud::TokenOutcome,
 }
 
+#[derive(Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct ObjectUploadReceipt {
+    pub status: u16,
+    pub bytes: u64,
+    pub object_key: String,
+    pub storage_url: String,
+}
+impl fmt::Debug for ObjectUploadReceipt {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("ObjectUploadReceipt")
+            .field("status", &self.status)
+            .field("bytes", &self.bytes)
+            .finish_non_exhaustive()
+    }
+}
+
 fn lan_general_response(response: HttpResponse) -> Result<HttpResponse, HttpError> {
     let body = response.json()?;
     let code = body
@@ -1198,6 +1335,42 @@ struct FileStream {
     offset: u64,
     total: u64,
     phase: TransferPhase,
+}
+
+fn read_file_stream(
+    state: FileStream,
+) -> impl futures_util::Stream<Item = io::Result<Bytes>> + Send {
+    stream::try_unfold(state, |mut state| async move {
+        if state.cancellation.is_cancelled() {
+            return Err(io::Error::new(io::ErrorKind::Interrupted, "cancelled"));
+        }
+        if state.consumed == state.length {
+            if state.input.metadata().await?.len() != state.length {
+                return Err(io::Error::new(
+                    io::ErrorKind::InvalidData,
+                    "file size changed",
+                ));
+            }
+            return Ok(None);
+        }
+        let capacity = (state.length - state.consumed).min(CHUNK_BYTES as u64) as usize;
+        let mut chunk = vec![0; capacity];
+        let read = state.input.read(&mut chunk).await?;
+        if read == 0 {
+            return Err(io::Error::new(
+                io::ErrorKind::UnexpectedEof,
+                "file shortened",
+            ));
+        }
+        chunk.truncate(read);
+        state.consumed += read as u64;
+        state.monitor.update(
+            state.offset + state.consumed,
+            Some(state.total),
+            state.phase,
+        );
+        Ok(Some((Bytes::from(chunk), state)))
+    })
 }
 // Windows requires the file handle to close before the staging file is removed.
 // A failed create_new never constructs this owner, so another file is not deleted.

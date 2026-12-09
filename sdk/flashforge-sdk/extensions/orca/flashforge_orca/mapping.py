@@ -88,6 +88,9 @@ def camera_mode(telemetry):
 
 def temperature_command(telemetry, heater, value):
     value = finite_number(value, "temperature", 0, 500)
+    if value != int(value):
+        raise AgentError(INVALID_RESULT, "host heater targets must use whole degrees to match the scalar wire value")
+    value = int(value)
     snapshot = telemetry.get("snapshot", {})
     keys = {
         "platform": "bed_target_temperature", "right_nozzle": "right_target_temperature",

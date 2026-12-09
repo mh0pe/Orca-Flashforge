@@ -173,6 +173,78 @@ fn assert_no_connection(listener: &TcpListener) {
     }
 }
 
+#[test]
+fn object_upload_and_wan_notification_execute_only_explicit_native_operations() {
+    let bridge = bridge();
+    let (listener, base) = listener();
+    let server = thread::spawn(move || {
+        let mut stream = accept(&listener);
+        let request = read_request(&mut stream);
+        assert_eq!(
+            request.line,
+            "PUT /object?signature=fixture%2Bvalue HTTP/1.1"
+        );
+        assert_eq!(request.body, json!({"fixture":"raw object bytes"}));
+        stream
+            .write_all(b"HTTP/1.1 204 No Content\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
+            .unwrap();
+        let mut stream = accept(&listener);
+        let request = read_request(&mut stream);
+        assert_eq!(request.line, "POST /notifyWanBind HTTP/1.1");
+        assert_eq!(request.body, json!({"serialNumber":"fixture-serial"}));
+        let body = br#"{"code":0}"#;
+        write!(
+            stream,
+            "HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+            body.len()
+        )
+        .unwrap();
+        stream.write_all(body).unwrap();
+        listener
+    });
+    let path = std::env::temp_dir().join(format!(
+        "flashforge-bridge-object-{}.gcode",
+        std::process::id()
+    ));
+    struct RemoveOnDrop(std::path::PathBuf);
+    impl Drop for RemoveOnDrop {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_file(&self.0);
+        }
+    }
+    let mut file = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(&path)
+        .unwrap();
+    let _cleanup = RemoveOnDrop(path.clone());
+    let bytes = br#"{"fixture":"raw object bytes"}"#;
+    file.write_all(bytes).unwrap();
+    drop(file);
+    open_http(&bridge, "fixture", &base);
+    create_operation(&bridge, "object");
+    let receipt = success(call(
+        &bridge,
+        "http.cloud_upload_object",
+        json!({
+            "client_id":"fixture","operation_id":"object","path":path,"expected_size":bytes.len(),
+            "plan":{"method":"put","object_key":"fixture.gcode","upload_url":format!("{base}/object?signature=fixture%2Bvalue"),"storage_url":"https://storage.example.invalid/bucket/fixture.gcode","headers":{}}
+        }),
+    ));
+    assert_eq!(receipt["status"], 204);
+    assert_eq!(receipt["bytes"], bytes.len());
+    let operation = success(call(&bridge, "operation.status", json!({"id":"object"})));
+    assert_eq!(operation["transfer"]["phase"], "complete");
+    create_operation(&bridge, "notify");
+    success(call(
+        &bridge,
+        "http.lan_notify_wan_bind",
+        json!({"client_id":"fixture","operation_id":"notify","serial_number":"fixture-serial","check_code":"fixture-check"}),
+    ));
+    assert_no_connection(&server.join().unwrap());
+    bridge.close().unwrap();
+}
+
 fn spawn_post(
     bridge: Arc<Bridge>,
     operation_id: &'static str,

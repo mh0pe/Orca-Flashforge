@@ -257,6 +257,285 @@ fn cloud_request_headers_do_not_modify_later_requests_or_escape_the_origin() {
 }
 
 #[test]
+fn signed_download_preserves_the_query_and_excludes_account_headers() {
+    let dir = TempDir::new();
+    let destination = dir.0.join("video.bin");
+    let (listener, base) = listener();
+    let server = thread::spawn(move || {
+        let mut stream = accept(&listener);
+        let request = read_request(&mut stream);
+        assert_eq!(
+            request.line,
+            "GET /video.bin?key=a%2Bb&signature=fixture HTTP/1.1"
+        );
+        assert!(!request.headers.contains_key("authorization"));
+        assert!(!request.headers.contains_key("token"));
+        assert!(!request.headers.contains_key("clientid"));
+        respond(&mut stream, 200, b"fixture video");
+    });
+    let headers = RequestHeaders::bearer("fixture-account").unwrap();
+    headers.insert("token", "fixture-account").unwrap();
+    headers.insert("clientId", "fixture-client").unwrap();
+    let client = HttpClient::new(&base, options(), headers).unwrap();
+    let runtime = runtime();
+    let cancel = CancellationToken::new();
+    let monitor = TransferMonitor::default();
+    for url in [
+        "https://other.example.invalid/video",
+        "http://user:secret@127.0.0.1/video",
+        &format!("{base}/video#fragment"),
+    ] {
+        assert!(matches!(
+            runtime.block_on(client.download_signed_file(
+                url,
+                &destination,
+                1024,
+                &cancel,
+                &monitor
+            )),
+            Err(HttpError::Configuration(_))
+        ));
+    }
+    assert!(!destination.exists());
+    let receipt = runtime
+        .block_on(client.download_signed_file(
+            &format!("{base}/video.bin?key=a%2Bb&signature=fixture"),
+            &destination,
+            1024,
+            &cancel,
+            &monitor,
+        ))
+        .unwrap();
+    assert_eq!(receipt.bytes, 13);
+    assert_eq!(std::fs::read(&destination).unwrap(), b"fixture video");
+    assert_eq!(monitor.snapshot().phase, TransferPhase::Complete);
+    server.join().unwrap();
+}
+
+#[test]
+fn verified_cloud_json_plans_execute_without_allowing_content_type_overrides() {
+    use flashforge_sdk::{cloud, cloud_services};
+    let (listener, base) = listener();
+    let server = thread::spawn(move || {
+        for (method, path, expected) in [
+            (
+                "POST",
+                "/api/v2/external/shop-center/apps/user_relation",
+                json!({"email":"fixture@example.invalid"}),
+            ),
+            (
+                "DELETE",
+                "/api/v2/external/truck/device/delete",
+                json!({"id":"fixture-device"}),
+            ),
+        ] {
+            let mut stream = accept(&listener);
+            let request = read_request(&mut stream);
+            assert_eq!(request.line, format!("{method} {path} HTTP/1.1"));
+            assert_eq!(request.headers["content-type"], "application/json");
+            assert_eq!(request.headers["token"], "fixture-token");
+            assert_eq!(
+                serde_json::from_slice::<Value>(&request.body).unwrap(),
+                expected
+            );
+            respond(&mut stream, 200, br#"{"code":0}"#);
+        }
+    });
+    let client = client(&base);
+    let runtime = runtime();
+    let cancel = CancellationToken::new();
+    let session = cloud::CloudSession {
+        client_id: "fixture-client".into(),
+        access_token: "fixture-token".into(),
+        user_agent: "SDK fixture".into(),
+    };
+    let plan =
+        cloud_services::build_account_relationship_request(&session, "fixture@example.invalid")
+            .unwrap();
+    for (body, content_type) in [(None, "application/json"), (Some(json!({})), "text/plain")] {
+        let mut invalid = plan.clone();
+        invalid
+            .headers
+            .retain(|name, _| !name.eq_ignore_ascii_case("content-type"));
+        invalid
+            .headers
+            .insert("cOnTeNt-TyPe".into(), content_type.into());
+        invalid.body_json = body;
+        assert!(matches!(
+            runtime.block_on(client.execute_cloud_request(&invalid, &cancel)),
+            Err(HttpError::Header(_))
+        ));
+    }
+    runtime
+        .block_on(client.execute_cloud_request(&plan, &cancel))
+        .unwrap();
+    let plan = cloud_services::build_unbind_device_request(
+        &session,
+        &flashforge_sdk::models::DeviceId::new("fixture-device").unwrap(),
+    )
+    .unwrap();
+    runtime
+        .block_on(client.execute_cloud_request(&plan, &cancel))
+        .unwrap();
+    server.join().unwrap();
+}
+
+#[test]
+fn signed_object_upload_is_raw_put_and_never_inherits_account_headers() {
+    use flashforge_sdk::cloud_services::{ObjectUploadMethod, ObjectUploadPlan};
+    let directory = TempDir::new();
+    let path = directory.0.join("fixture.gcode");
+    let content = b"G1 X1.0 Y2.0\n".repeat(12000);
+    std::fs::write(&path, &content).unwrap();
+    let (listener, base) = listener();
+    let expected = content.clone();
+    let server = thread::spawn(move || {
+        let mut stream = accept(&listener);
+        let request = read_request(&mut stream);
+        assert_eq!(
+            request.line,
+            "PUT /objects/fixture?signature=a%2Fb%2Bc HTTP/1.1"
+        );
+        assert_eq!(request.body, expected);
+        assert!(!request.headers.contains_key("authorization"));
+        assert!(!request.headers.contains_key("token"));
+        assert!(!request.headers.contains_key("content-type"));
+        assert_eq!(
+            request.headers["content-length"],
+            expected.len().to_string()
+        );
+        respond(&mut stream, 204, b"");
+    });
+    let credentials = RequestHeaders::bearer("synthetic-account-token").unwrap();
+    credentials
+        .insert("token", "synthetic-device-token")
+        .unwrap();
+    let client = HttpClient::new(&base, options(), credentials).unwrap();
+    let plan = ObjectUploadPlan {
+        method: ObjectUploadMethod::Put,
+        object_key: "opaque-key".into(),
+        upload_url: format!("{base}/objects/fixture?signature=a%2Fb%2Bc"),
+        storage_url: "https://storage.invalid/opaque-key".into(),
+        headers: BTreeMap::new(),
+    };
+    let monitor = TransferMonitor::default();
+    let receipt = runtime()
+        .block_on(client.upload_cloud_object(
+            &plan,
+            &path,
+            Some(content.len() as u64),
+            &CancellationToken::new(),
+            &monitor,
+        ))
+        .unwrap();
+    assert_eq!(receipt.status, 204);
+    assert_eq!(receipt.bytes, content.len() as u64);
+    assert_eq!(receipt.storage_url, plan.storage_url);
+    assert!(!format!("{receipt:?}").contains("opaque-key"));
+    assert_eq!(monitor.snapshot().phase, TransferPhase::Complete);
+    assert_eq!(monitor.snapshot().processed_bytes, content.len() as u64);
+    server.join().unwrap();
+}
+
+#[test]
+fn signed_object_upload_rejects_origin_headers_size_and_precancellation_before_send() {
+    use flashforge_sdk::cloud_services::{ObjectUploadMethod, ObjectUploadPlan};
+    let directory = TempDir::new();
+    let path = directory.0.join("fixture.bin");
+    std::fs::write(&path, b"fixture").unwrap();
+    let (listener, base) = listener();
+    listener.set_nonblocking(true).unwrap();
+    let client = client(&base);
+    let plan = ObjectUploadPlan {
+        method: ObjectUploadMethod::Put,
+        object_key: "fixture".into(),
+        upload_url: format!("{base}/object"),
+        storage_url: "https://storage.invalid/fixture".into(),
+        headers: BTreeMap::new(),
+    };
+    let cancel = CancellationToken::new();
+    let monitor = TransferMonitor::default();
+    let runtime = runtime();
+    let mut foreign = plan.clone();
+    foreign.upload_url = "https://example.invalid/object".into();
+    assert!(matches!(
+        runtime.block_on(client.upload_cloud_object(&foreign, &path, None, &cancel, &monitor)),
+        Err(HttpError::Configuration(_))
+    ));
+    let mut with_headers = plan.clone();
+    with_headers
+        .headers
+        .insert("Authorization".into(), "synthetic".into());
+    assert!(matches!(
+        runtime.block_on(client.upload_cloud_object(&with_headers, &path, None, &cancel, &monitor)),
+        Err(HttpError::Configuration(_))
+    ));
+    assert!(matches!(
+        runtime.block_on(client.upload_cloud_object(&plan, &path, Some(1), &cancel, &monitor)),
+        Err(HttpError::FileChanged)
+    ));
+    cancel.cancel();
+    assert!(matches!(
+        runtime.block_on(client.upload_cloud_object(&plan, &path, None, &cancel, &monitor)),
+        Err(HttpError::Cancelled {
+            delivery: DeliveryCertainty::NotSent
+        })
+    ));
+    assert_eq!(monitor.snapshot().phase, TransferPhase::Cancelled);
+    assert!(
+        matches!(listener.accept(), Err(error) if error.kind() == std::io::ErrorKind::WouldBlock)
+    );
+}
+
+#[test]
+fn signed_object_upload_cancellation_after_transmission_retains_unknown_outcome() {
+    use flashforge_sdk::cloud_services::{ObjectUploadMethod, ObjectUploadPlan};
+    let directory = TempDir::new();
+    let path = directory.0.join("fixture.bin");
+    std::fs::write(&path, b"fixture").unwrap();
+    let (listener, base) = listener();
+    let (received, receive) = mpsc::sync_channel(1);
+    let (release, released) = mpsc::sync_channel(1);
+    let server = thread::spawn(move || {
+        let mut stream = accept(&listener);
+        assert_eq!(read_request(&mut stream).body, b"fixture");
+        stream
+            .write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 10\r\nConnection: close\r\n\r\n{")
+            .unwrap();
+        stream.flush().unwrap();
+        received.send(()).unwrap();
+        released.recv_timeout(Duration::from_secs(3)).unwrap();
+    });
+    let client = client(&base);
+    let plan = ObjectUploadPlan {
+        method: ObjectUploadMethod::Put,
+        object_key: "fixture".into(),
+        upload_url: format!("{base}/object"),
+        storage_url: "https://storage.invalid/fixture".into(),
+        headers: BTreeMap::new(),
+    };
+    let cancellation = CancellationToken::new();
+    let cancel = cancellation.clone();
+    let cancelling = thread::spawn(move || {
+        receive.recv_timeout(Duration::from_secs(3)).unwrap();
+        cancel.cancel();
+    });
+    let monitor = TransferMonitor::default();
+    let result =
+        runtime().block_on(client.upload_cloud_object(&plan, &path, None, &cancellation, &monitor));
+    assert!(matches!(
+        result,
+        Err(HttpError::Cancelled {
+            delivery: DeliveryCertainty::Unknown
+        })
+    ));
+    assert_eq!(monitor.snapshot().phase, TransferPhase::Cancelled);
+    release.send(()).unwrap();
+    cancelling.join().unwrap();
+    server.join().unwrap();
+}
+
+#[test]
 fn headers_are_scoped_rotatable_and_redacted() {
     let (listener, base) = listener();
     let server = thread::spawn(move || {

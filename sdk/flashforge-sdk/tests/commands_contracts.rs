@@ -293,3 +293,11 @@ fn mappings_and_document_size_are_bounded() {
         Err(CodecError::DocumentTooLarge { .. })
     ));
 }
+
+#[test]
+fn wan_bind_notification_has_its_own_serial_only_body() {
+    let encoded = encode_lan_wan_bind_notification("SYNTHETIC-SN").unwrap();
+    let value: serde_json::Value = serde_json::from_slice(&encoded).unwrap();
+    assert_eq!(value, serde_json::json!({"serialNumber":"SYNTHETIC-SN"}));
+    assert!(encode_lan_wan_bind_notification("").is_err());
+}

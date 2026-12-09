@@ -54,3 +54,11 @@ shapes, not account records. The broker host uses `.invalid`; every
 credential-like value explicitly starts with `SYNTHETIC`. No real username,
 password, application secret, token or live topic assignment appears here.
 Their sources are indexed in `docs/CLOUD_AND_CONNECTION_EVIDENCE.md`.
+
+Additional cloud service fixtures are synthetic, not backend captures:
+
+- `cloud_time_lapse.json`: optional resolution/thumbnail behavior from callbacks `0x72b60` and `0x6a380`.
+- `cloud_upload_policy.json`: code/data/keyMap/bucket/endpoint from callback `0x74440`; every URL and signature is synthetic.
+- `cloud_presets.json`: query settings and scalar/configuration mapping from `0x11b420`, `0x11e600`, `0x11efe0`; no user presets are included.
+
+Their provenance and dialect limits are in `docs/CLOUD_AND_CONNECTION_EVIDENCE.md`. Adding a fixture records a synthetic test case, not live service or printer acceptance.

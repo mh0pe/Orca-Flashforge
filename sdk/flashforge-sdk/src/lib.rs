@@ -11,12 +11,14 @@
 #![forbid(unsafe_code)]
 
 pub mod cloud;
+pub mod cloud_services;
 pub mod commands;
 pub mod connection_events;
 pub mod discovery;
 pub mod lan;
 pub mod lifecycle;
 pub mod models;
+pub mod presets;
 pub mod protocol;
 pub mod telemetry;
 pub mod transport;

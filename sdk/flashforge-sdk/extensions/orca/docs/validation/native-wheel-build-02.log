@@ -1,0 +1,7 @@
+🐍 Found CPython 3.12 at /home/agent/flashforge-rebase-tooling/python/bin/python
+🔗 Found pyo3 bindings with abi3-py3.12 support
+   Compiling flashforge-sdk v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk)
+   Compiling flashforge-sdk-bridge v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk/bindings/bridge)
+   Compiling flashforge-sdk-python v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk/bindings/python)
+    Finished `release` profile [optimized] target(s) in 39.68s
+📦 Built wheel for abi3 Python ≥ 3.12 to /home/agent/flashforge-rebase-tooling/orca-dist/flashforge_sdk_native-0.1.0-cp312-abi3-manylinux_2_34_x86_64.whl

@@ -291,3 +291,38 @@ fn cloud_service_decoders_enforce_code_type_envelopes_and_document_limit() {
         ));
     }
 }
+
+#[test]
+fn sms_and_signout_use_their_exact_normal_account_contracts() {
+    let token = build_sms_token_request(&SmsTokenRequest {
+        oauth_client_id: "synthetic-app".into(),
+        user_name: "+1 555".into(),
+        sms_code: "001234".into(),
+        language: "en".into(),
+        user_agent: "offline/1".into(),
+    })
+    .unwrap();
+    assert_eq!(
+        token.relative_path,
+        "/oauth/token?grant_type=password&scope=*&password_type=captcha&client_id=synthetic-app&username=%2B1%20555&password=001234"
+    );
+    assert_eq!(token.body_json, None);
+    let sms = build_sms_code_request(&SmsCodeRequest {
+        phone_number: "+1 555".into(),
+        language: "en".into(),
+        user_agent: "offline/1".into(),
+    })
+    .unwrap();
+    assert_eq!(sms.relative_path, "/user/sendMobileCaptcha");
+    assert_eq!(sms.body_json, Some(json!({"mobile":"+1 555","node":"1"})));
+    let signout = build_sign_out_request(&SignOutRequest {
+        access_token: "synthetic-token".into(),
+        user_agent: "offline/1".into(),
+    })
+    .unwrap();
+    assert_eq!(signout.method, CloudMethod::Post);
+    assert_eq!(signout.relative_path, "/user/signOut");
+    assert_eq!(signout.body_json, None);
+    assert_eq!(signout.headers["Authorization"], "Bearer synthetic-token");
+    assert!(!format!("{signout:?}").contains("synthetic-token"));
+}

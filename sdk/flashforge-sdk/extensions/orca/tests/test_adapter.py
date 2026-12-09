@@ -47,7 +47,9 @@ class TranslationTests(unittest.TestCase):
         HOST.capabilities.clear()
         FlashforgeExtension().register_capabilities()
         self.assertEqual(HOST.permissions, [{"threading": True}])
-        self.assertEqual(HOST.capabilities, [FlashforgeAgent])
+        from flashforge_orca.pages import FlashforgePages
+        from flashforge_orca.postprocess import FlashforgeMetadata
+        self.assertEqual(HOST.capabilities, [FlashforgeAgent, FlashforgePages, FlashforgeMetadata])
 
     def test_remaining_seconds_are_not_reduced_by_elapsed_time(self):
         message = telemetry_message(TELEMETRY)
@@ -77,6 +79,10 @@ class TranslationTests(unittest.TestCase):
         state["nozzles"].update(declared_count=2, target_temperatures=[205, 210])
         with self.assertRaises(AgentError):
             temperature_command(state, "right_nozzle", 220)
+
+    def test_fractional_host_heater_target_is_not_silently_rounded(self):
+        with self.assertRaises(AgentError):
+            temperature_command(TELEMETRY, "right_nozzle", 220.5)
 
     def test_arbitrary_gcode_is_refused(self):
         with self.assertRaises(AgentError) as error:
@@ -221,6 +227,16 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(self.agent.command_set_bed("fixture-serial", 70, False, 2, True), SUCCESS)
         wait_until(lambda: self.agent.diagnostics()["last_error"] is not None)
         self.assertEqual(self.agent.diagnostics()["last_error"]["code"], NOT_AVAILABLE)
+        self.assertEqual(self.owner.operations().count("http.lan_control"), 1)
+
+    def test_lost_heater_acknowledgement_keeps_intent_until_target_readback(self):
+        self.owner.apply_temperature = False
+        self.owner.temperature_error = True
+        self.connect()
+        self.assertEqual(self.agent.command_set_nozzle("fixture-serial", 220, 1, True), SUCCESS)
+        self.assertEqual(self.agent.command_set_bed("fixture-serial", 70, False, 2, True), SUCCESS)
+        wait_until(lambda: self.agent.diagnostics()["last_error"] is not None
+                   and self.agent.diagnostics()["last_error"]["code"] == NOT_AVAILABLE)
         self.assertEqual(self.owner.operations().count("http.lan_control"), 1)
 
     def test_actual_host_access_probe_needs_no_gcode_tool_count_or_dummy_upload(self):

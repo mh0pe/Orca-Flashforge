@@ -1,6 +1,11 @@
 # Native Python and Android bindings
 
-The Python extension and JNI library execute the same Rust SDK through `flashforge-sdk-bridge`. They contain native ownership and language conversion code; protocol codecs, HTTP, MQTT, discovery, and job interpretation remain in Rust. This is a host integration boundary for a desktop or mobile application. It is not an implementation of an OrcaSlicer plugin ABI.
+The Python extension and JNI library execute the same Rust SDK through `flashforge-sdk-bridge`. They contain native ownership and language conversion code; protocol codecs, HTTP, MQTT, discovery, and job interpretation remain in Rust. The separate package under `extensions/orca` implements the pinned OrcaSlicer Python printer-agent and Pages contracts over this native boundary.
+
+The additional typed cloud/account/storage/preset operations and their exact
+arguments are documented in [CLOUD.md](CLOUD.md). `sdk.info` returns the actual
+operation inventory for the installed module. Native ABI compatibility does
+not imply that an older installed SDK contains newly added operations.
 
 ## Packages and platform scope
 

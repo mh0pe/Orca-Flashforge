@@ -4,7 +4,42 @@ Executed December 8, 2026, America/Los_Angeles. This report covers the Rust SDK
 and its native interfaces. Original desktop-source/firmware coverage and the
 separate rebase acceptance ledger are unchanged.
 
-## Final local Rust results
+## Current extension/rebase continuation
+
+The expanded local Rust core passed **181 tests** and the shared native bridge
+passed **23 tests**, for **204 total** across the full and focused continuation runs. This includes typed LAN/cloud responses,
+password/refresh/SMS and account request plans, device binding, files/timelapse,
+object policies and raw PUT, presets, connection events, firmware-pinned
+discovery and QoS 1/2 publication correlation. New object-upload tests execute
+real loopback requests, verify account-header isolation and preserve unknown
+delivery after in-flight cancellation. Bridge loopback also checks an explicit
+WAN-bind notification and an empty HTTP 204 object response.
+
+A final fresh local repeat was interrupted while compiling the unchanged
+`rustls` dependency with rustc SIGKILL, before any tests ran. Its failed receipt
+and log are retained as `expanded-rebase-sdk-local*`; it is not counted as a
+passing full rerun. The unchanged optimized native wheel subsequently passed
+the installed adapter and Pages loopback suites. CI remains the fresh complete
+source and platform gate.
+
+The previous published checkpoint `982970a7d065dbab01f98f4b02a99b7e59d1a88c`
+passed all four contract/MSRV jobs, all three installed wheel/JVM jobs and the
+Android arm64 link/AAR job in
+[Actions run 48257793234](https://github.com/mh0pe/Orca-Flashforge/actions/runs/48257793234).
+Its formatting job failed. The continuation source is formatted, and its
+updated exact-commit CI run remains the authoritative next platform result.
+That earlier checkpoint does not qualify later code merely because it is on
+the same branch.
+
+The v2.5.3 rebase workflow additionally builds the actual desktop host on Linux,
+Windows and macOS with an opt-in installed-extension C++ fixture, then runs the
+host's full applicable Release suite. Its native jobs build self-contained
+extension wheels and execute adapter loopback fixtures. A separate Android
+x86_64 emulator job executes DEX through ART with CheckJNI. Definitions and
+local Java compilation do not count as successful host or emulator execution;
+retain the resulting exact-commit receipts and logs.
+
+## Prior 136-test SDK baseline
 
 | Check | Executed result |
 | --- | --- |

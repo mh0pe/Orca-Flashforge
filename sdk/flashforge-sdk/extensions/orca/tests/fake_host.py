@@ -23,6 +23,15 @@ class Base:
         return self.config
 
 
+class PagesBase(Base):
+    def __init__(self):
+        super().__init__()
+        self.posted_messages = []
+
+    def post_message(self, value):
+        self.posted_messages.append(copy.deepcopy(value))
+
+
 @dataclass
 class AgentInfo:
     id: str
@@ -39,6 +48,15 @@ HOST.printer_agent = types.SimpleNamespace(
     PrinterAgentBase=Base, AgentInfo=AgentInfo,
     CameraStreamMode=types.SimpleNamespace(None_="none", HTTP="http", HTTPS="https", RTSP="rtsp"),
     FilamentSyncMode=types.SimpleNamespace(None_="none", Pull="pull", Subscription="subscription"),
+)
+HOST.pages = types.SimpleNamespace(PagesPluginCapabilityBase=PagesBase)
+HOST.slicing = types.SimpleNamespace(SlicingPipelineCapabilityBase=Base,
+                                    Step=types.SimpleNamespace(psGCodePostProcess="post_process"))
+HOST.PluginResult = types.SimpleNamespace(RecoverableError="recoverable_error")
+HOST.ExecutionResult = types.SimpleNamespace(
+    success=lambda message, data="": types.SimpleNamespace(status="success", message=message, data=data),
+    skipped=lambda message: types.SimpleNamespace(status="skipped", message=message),
+    failure=lambda status, message: types.SimpleNamespace(status=status, message=message),
 )
 HOST.host = types.SimpleNamespace(plugin=types.SimpleNamespace(storage=lambda: HOST.storage))
 
@@ -68,6 +86,7 @@ class NativeOwner:
         self.upload_started = threading.Event()
         self.start_error = False
         self.apply_temperature = True
+        self.temperature_error = False
         self.discovery_devices = []
         self.lock = threading.Lock()
 
@@ -137,6 +156,8 @@ class FakeNative:
                 self.owner.telemetry["snapshot"].update(right_target_temperature=targets["right_nozzle"],
                                                         bed_target_temperature=targets["platform"])
                 self.owner.telemetry["nozzles"]["target_temperatures"] = targets["nozzles"]
+            if operation == "http.lan_control" and args["command"]["kind"] == "temperature" and self.owner.temperature_error:
+                raise NativeFailure("http_error")
             if operation == "discovery.discover":
                 return {"devices": copy.deepcopy(self.owner.discovery_devices)}
             return {"status": 200, "body": {"code": 0}}

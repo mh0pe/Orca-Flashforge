@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "suite": "android_art_harness_local_compile",
+  "status": "passed",
+  "java_release": 8,
+  "class_major_version": 52,
+  "jdk_package_sha256": "510696f7da795e08b48432268173b060a49a6a3b05430690e776b5f3ddecac5e",
+  "sources": {
+    "bindings/android/src/main/java/io/github/mh0pe/flashforge/FlashforgeSdk.java": "edf0a640c4fb6318def6d8887135089d428811813a2d33a065c70884759c662e",
+    "bindings/android/tests/io/github/mh0pe/flashforge/NativeSmoke.java": "0b94ed21c72fd1efa3bdee64919ad97a5078a1d6be90e6925a50ccb4cc9ee465",
+    "bindings/android/tests/io/github/mh0pe/flashforge/NativeNetworkSmoke.java": "8f3185acde87f770de25d29b3a76b099dd605bc81791f2efcaf798d56c3561ff",
+    "bindings/android/tests/io/github/mh0pe/flashforge/AndroidRuntimeSmoke.java": "62ae36f7e7ca09d0085bf3d32d70600df379bd642f76d3b682309187ac64a78e"
+  },
+  "runner_syntax": true,
+  "architecture_rejection": true,
+  "dex_compiled": false,
+  "actual_android_runtime": false,
+  "apk_installed": false,
+  "physical_printer": false,
+  "vendor_backend": false
+}
