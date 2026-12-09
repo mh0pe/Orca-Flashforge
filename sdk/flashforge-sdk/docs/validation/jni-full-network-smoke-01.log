@@ -1,0 +1,7 @@
+$ python bindings/android/tests/run_jvm_network_smoke.py --library /home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/libflashforge_sdk_jni.so --javac /tmp/firmware-ghidra-tools-89b6/installed/jdk-25.0.5.1+2/bin/javac --java /tmp/firmware-ghidra-tools-89b6/installed/jdk-25.0.5.1+2/bin/java
+
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+{"status": "passed", "backend": "jni-native", "response_records": 16, "loopback_http_requests": 4, "concurrent_cancellation": true, "jni_checks": true, "library": "/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/libflashforge_sdk_jni.so", "sha256": "78503b4db2cf6fae641dc6fa5bf6d8ad7d7dcb2109112bdbbd1c3b054897eefd"}

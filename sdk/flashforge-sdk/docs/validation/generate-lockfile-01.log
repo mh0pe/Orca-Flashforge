@@ -1,0 +1,4 @@
+$ cargo +1.100.1 generate-lockfile
+
+    Updating crates.io index
+     Locking 13 packages to highest Rust 1.85 compatible versions

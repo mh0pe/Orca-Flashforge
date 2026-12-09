@@ -1,0 +1,3 @@
+$ /home/agent/flashforge-native-python-89b6c749236c/bin/python bindings/python/tests/network_smoke.py
+
+{"status": "passed", "backend": "python-native", "response_records": 12, "loopback_http_requests": 4, "concurrent_cancel_seconds": 0.0104, "gil_released_during_io": true}

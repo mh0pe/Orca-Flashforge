@@ -1,0 +1,30 @@
+$ cargo +1.100.1 build --locked -p flashforge-sdk-jni --no-default-features
+
+ Downloading crates ...
+  Downloaded walkdir v2.5.1
+  Downloaded jni v0.22.4
+  Downloaded jni-sys-macros v0.4.1
+  Downloaded rustc_version v0.4.1
+  Downloaded combine v4.6.10
+  Downloaded jni-sys v0.4.1
+  Downloaded same-file v1.0.6
+  Downloaded semver v1.0.28
+  Downloaded simdutf8 v0.1.5
+  Downloaded jni-macros v0.22.4
+  Downloaded syn v2.0.119
+  Downloaded simd_cesu8 v1.2.1
+   Compiling semver v1.0.28
+   Compiling syn v2.0.119
+   Compiling same-file v1.0.6
+   Compiling simdutf8 v0.1.5
+   Compiling bytes v1.12.2
+   Compiling cfg-if v1.0.5
+   Compiling log v0.4.35
+   Compiling flashforge-sdk v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk)
+   Compiling walkdir v2.5.1
+   Compiling simd_cesu8 v1.2.1
+error: could not compile `semver` (lib)
+
+Caused by:
+  process didn't exit successfully: `/home/agent/flashforge-rust-tooling-89b6c749236c/rustup/toolchains/1.100.1-x86_64-unknown-linux-gnu/bin/rustc --crate-name semver --edition=2021 /home/agent/flashforge-rust-tooling-89b6c749236c/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/semver-1.0.28/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no --cfg 'feature="default"' --cfg 'feature="std"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("default", "serde", "std"))' -C metadata=f4e2a850a8de287e -C extra-filename=-e3a7ed1b24cb6423 --out-dir /home/agent/flashforge-rust-tooling-89b6c749236c/binding-target/debug/build/semver/e3a7ed1b24cb6423/out -C strip=debuginfo --cap-lints allow --force-warn=unused_crate_dependencies` (signal: 9, SIGKILL: kill)
+warning: build failed, waiting for other jobs to finish...

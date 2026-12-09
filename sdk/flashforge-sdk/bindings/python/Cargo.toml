@@ -1,0 +1,20 @@
+[package]
+name = "flashforge-sdk-python"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "CPython stable-ABI native Flashforge SDK extension"
+license = "AGPL-3.0-only"
+publish = false
+
+[lib]
+name = "flashforge_sdk_native"
+crate-type = ["cdylib"]
+
+[features]
+default = ["network"]
+network = ["flashforge-sdk-bridge/network"]
+
+[dependencies]
+flashforge-sdk-bridge = { path = "../bridge" }
+pyo3 = { version = "0.30.1", features = ["abi3-py312"] }

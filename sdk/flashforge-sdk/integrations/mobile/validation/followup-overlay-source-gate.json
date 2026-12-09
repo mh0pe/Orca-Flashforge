@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "failed",
+  "mobile_commit": "4a0dfa370cc2fd2275e377be3f37c260a0450048",
+  "core_commit": "40c05129f566f3aef354ef4f9a6b3761fc678365",
+  "manifest_sha256": "59cd95ed3552593c14e620577d029acbca83230e5c424f1f2f6fddd366d47447",
+  "mode": "isolated target files from pinned git objects",
+  "application_compiled": false,
+  "android_runtime_executed": false,
+  "core_patches": [
+    {
+      "name": "0001-paint-depth-layers.patch",
+      "sha256": "32eb294a7eda7ed12a9b4def108eaec15b26f8e60ffd27bf989e5c316d583ea1",
+      "check_exit_code": 0,
+      "apply_exit_code": 0
+    },
+    {
+      "name": "0002-height-band-fine-edges.patch",
+      "sha256": "f77c6cd0c41cc8c10800ece91f5684d02f89c1abc65a202238b752fa7e0baac7",
+      "check_exit_code": 0,
+      "apply_exit_code": 0
+    },
+    {
+      "name": "0003-height-band-edge-leaves.patch",
+      "sha256": "5b89dbac39473adc138fc6e6267273c10601a075c827452c2518b76145e70c99",
+      "check_exit_code": 0,
+      "apply_exit_code": 0
+    },
+    {
+      "name": "0004-openvdb-no-initialize.patch",
+      "sha256": "8341172276c3d1fb711b0294e40fd2476783a3a34f0ca2313831bbedfbd9c4d3",
+      "check_exit_code": 0,
+      "apply_exit_code": 0
+    },
+    {
+      "name": "0005-step-no-xcaf-presentation.patch",
+      "sha256": "d0e46c9adb953b8fd7361e3661b0922174ccdf048d7ffc799bb527a45e48dd7f",
+      "check_exit_code": 0,
+      "apply_exit_code": 0
+    }
+  ],
+  "executed_checks": [],
+  "work_directory": "/tmp/ff-mobile-followup-_gyh2g6v",
+  "dependency_overlay": {
+    "manifest_sha256": "db89907d65e2714d009bd7f454f89c147a8079884167909487607caa75573887",
+    "files": 1,
+    "deleted_files": 0
+  },
+  "overlay": {
+    "manifest_sha256": "59cd95ed3552593c14e620577d029acbca83230e5c424f1f2f6fddd366d47447",
+    "files": 56,
+    "deleted_files": 1
+  },
+  "error": "command failed git: error: src/slic3r/plugin/PluginFsUtils.cpp: No such file or directory\n",
+  "log_sha256": "1abe0f1950d06332fc04fcf92864bf0b85cabf76a25f931a86c12f3beba62a2e"
+}

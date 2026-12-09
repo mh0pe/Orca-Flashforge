@@ -1,0 +1,16 @@
+{
+  "name": "linux-release",
+  "attempt": 1,
+  "command": [
+    "cargo",
+    "+1.100.1",
+    "build",
+    "--locked",
+    "--release",
+    "--lib"
+  ],
+  "started_at_utc": "2026-12-09T05:39:25.623450+00:00",
+  "elapsed_seconds": 4.833,
+  "exit_code": 0,
+  "log": "docs/validation/linux-release-01.log"
+}

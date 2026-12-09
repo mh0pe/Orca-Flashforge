@@ -1,0 +1,20 @@
+{
+  "name": "jni-release-smoke",
+  "attempt": 1,
+  "command": [
+    "python",
+    "bindings/android/tests/run_jvm_smoke.py",
+    "--library",
+    "/home/agent/flashforge-rust-tooling-89b6c749236c/target/release/libflashforge_sdk_jni.so",
+    "--javac",
+    "/tmp/flashforge-native-jdk-89b6c749236c/zulu21.54.201-ca-jdk21.0.13.1-linux_x64/bin/javac",
+    "--java",
+    "/tmp/flashforge-native-jdk-89b6c749236c/zulu21.54.201-ca-jdk21.0.13.1-linux_x64/bin/java",
+    "--expect-network"
+  ],
+  "started_at_utc": "2026-12-09T06:44:33.824510+00:00",
+  "result": "passed",
+  "log": "docs/validation/jni-release-smoke-01.log",
+  "exit_code": 0,
+  "elapsed_seconds": 1.194
+}

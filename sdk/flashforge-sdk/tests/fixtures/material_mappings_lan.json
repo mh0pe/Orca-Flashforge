@@ -1,0 +1,4 @@
+[
+  {"toolId": 0, "slotId": 3, "materialName": "PLA", "toolMaterialColor": "#FF0000", "slotMaterialColor": "#0000FF"},
+  {"toolId": 1, "slotId": 7, "materialName": "PETG", "toolMaterialColor": "#00FF00", "slotMaterialColor": "#FFFF00"}
+]

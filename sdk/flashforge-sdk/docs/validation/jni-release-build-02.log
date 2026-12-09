@@ -1,0 +1,4 @@
+$ /home/agent/flashforge-rust-tooling-89b6c749236c/cargo/bin/cargo build --release --locked -p flashforge-sdk-jni
+
+   Compiling flashforge-sdk-jni v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk/bindings/android)
+    Finished `release` profile [optimized] target(s) in 1.23s

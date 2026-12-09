@@ -1,0 +1,8 @@
+$ /home/agent/flashforge-native-python-89b6c749236c/bin/python -m pip install --no-deps --force-reinstall /home/agent/flashforge-native-python-89b6c749236c/dist/flashforge_sdk_native-0.1.0-cp312-abi3-manylinux_2_34_x86_64.whl
+
+Processing /home/agent/flashforge-native-python-89b6c749236c/dist/flashforge_sdk_native-0.1.0-cp312-abi3-manylinux_2_34_x86_64.whl
+Installing collected packages: flashforge-sdk-native
+Successfully installed flashforge-sdk-native-0.1.0
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: /home/agent/flashforge-native-python-89b6c749236c/bin/python -m pip install --upgrade pip

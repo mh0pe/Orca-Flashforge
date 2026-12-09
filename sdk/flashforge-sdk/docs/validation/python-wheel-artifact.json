@@ -1,0 +1,14 @@
+{
+  "path": "/home/agent/flashforge-native-python-89b6c749236c/dist/flashforge_sdk_native-0.1.0-cp312-abi3-manylinux_2_34_x86_64.whl",
+  "name": "flashforge_sdk_native-0.1.0-cp312-abi3-manylinux_2_34_x86_64.whl",
+  "bytes": 3013510,
+  "sha256": "0798a605396fc500b1bedd964d779b62e794eec0061a1aa9ab657ccd5072b0a2",
+  "platform_tag": "cp312-abi3-manylinux_2_34_x86_64",
+  "license_member": "flashforge_sdk_native-0.1.0.dist-info/licenses/LICENSE.txt",
+  "license_matches_root": true,
+  "native_module": "flashforge_sdk_native/flashforge_sdk_native.abi3.so",
+  "native_module_sha256": "52cc5ef24ffc6b2554e132081f64710b27854fd1df0bd33ae535a3a507c1e1ae",
+  "installed_module_matches_wheel": true,
+  "operation_count": 56,
+  "zip_crc": "passed"
+}

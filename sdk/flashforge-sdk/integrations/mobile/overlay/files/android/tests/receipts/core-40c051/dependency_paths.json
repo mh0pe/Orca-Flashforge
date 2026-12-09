@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "selected_orca_revision": "40c05129f566f3aef354ef4f9a6b3761fc678365",
+  "mobile_base_revision": "4a0dfa370cc2fd2275e377be3f37c260a0450048",
+  "recipe_includes": [
+    {
+      "path": "deps/ZLIB/ZLIB.cmake",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps/PNG/PNG.cmake",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps/EXPAT/EXPAT.cmake",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps/JPEG/JPEG.cmake",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps/Boost/Boost.cmake",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps/Cereal/Cereal.cmake",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps/Qhull/Qhull.cmake",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps/TBB/TBB.cmake",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps/Blosc/Blosc.cmake",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps/OpenEXR/OpenEXR.cmake",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps/OpenVDB/OpenVDB.cmake",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps/Eigen/Eigen.cmake",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps/CGAL/CGAL.cmake",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps/NLopt/NLopt.cmake",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps/libnoise/libnoise.cmake",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps/Draco/Draco.cmake",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps/Assimp/Assimp.cmake",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps/OCCT/OCCT.cmake",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps/SLVS/SLVS.cmake",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps/OpenCV/OpenCV.cmake",
+      "present_at_pinned_revision": true
+    }
+  ],
+  "vendored_targets": [
+    {
+      "path": "deps_src/agg/CMakeLists.txt",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps_src/ankerl/CMakeLists.txt",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps_src/earcut/CMakeLists.txt",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps_src/fast_float/CMakeLists.txt",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps_src/nanosvg/CMakeLists.txt",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps_src/nlohmann/CMakeLists.txt",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps_src/stb_dxt/CMakeLists.txt",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps_src/Shiny/CMakeLists.txt",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps_src/admesh/CMakeLists.txt",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps_src/clipper2/CMakeLists.txt",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps_src/glu-libtess/CMakeLists.txt",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps_src/libigl/CMakeLists.txt",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps_src/libnest2d/CMakeLists.txt",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps_src/mcut/CMakeLists.txt",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps_src/miniz/CMakeLists.txt",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps_src/qhull/CMakeLists.txt",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps_src/qoi/CMakeLists.txt",
+      "present_at_pinned_revision": true
+    },
+    {
+      "path": "deps_src/semver/CMakeLists.txt",
+      "present_at_pinned_revision": true
+    }
+  ],
+  "files": [
+    {
+      "path": "android/deps/CMakeLists.txt",
+      "bytes": 8484,
+      "sha256": "f70c54d6235e96d4ca7a680cecea0d3a10cd27d05a4b2527adc06e336550f4b0"
+    },
+    {
+      "path": "android/core/CMakeLists.txt",
+      "bytes": 7320,
+      "sha256": "f568b2aaed990b3007d076904820d786820a861d2a0e54377e2b21e3a172157a"
+    },
+    {
+      "path": "android/android-toolchain.cmake",
+      "bytes": 688,
+      "sha256": "1dede36a98c594a309bb0dde38dd31c2c290e66f2771db93374a186c2118fbc9"
+    }
+  ],
+  "validation": "Read-only pinned Git tree audit. No CMake configure or dependency compilation executed locally.",
+  "corrections": [
+    "Remove discontinued Freetype recipe/target; OCCT8 has USE_FREETYPE=OFF.",
+    "Remove core Freetype lookup and obsolete fontconfig stand-in.",
+    "Remove deleted deps_src/expat subdirectory.",
+    "Require pinned EXPAT>=2.10.0 through the installed package."
+  ],
+  "upstream_selected_versions": {
+    "Boost": "1.84.0",
+    "Eigen": "5.0.1",
+    "CGAL": "6.2.1",
+    "OCCT": "8.0.1",
+    "EXPAT": "2.10.0",
+    "OpenCV": "4.14.0",
+    "PNG": "1.6.59",
+    "JPEG": "3.2.0"
+  },
+  "limits": [
+    "Other recipe argument compatibility requires the CI dependency configure/build.",
+    "No changes to upstream source/dependency hashes or download URLs."
+  ]
+}

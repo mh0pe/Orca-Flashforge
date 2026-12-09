@@ -1,0 +1,82 @@
+$ cargo +1.85.0 test --locked --all-targets
+
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling thiserror v2.0.21
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling syn v3.0.10
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_derive v1.0.230
+   Compiling flashforge-sdk v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.04s
+     Running unittests src/lib.rs (/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/deps/flashforge_sdk-171637fbe63595df)
+
+running 32 tests
+test lifecycle::tests::acknowledgements_and_admission_do_not_fabricate_execution ... ok
+test lifecycle::tests::callbacks_require_both_session_and_job_correlation ... ok
+test lifecycle::tests::inconsistent_completion_is_transactional ... ok
+test lifecycle::tests::local_stop_retains_unknown_remote_outcome_until_observed ... ok
+test lifecycle::tests::identity_exists_before_immediate_connection_callbacks ... ok
+test lifecycle::tests::late_acknowledgement_preserves_observed_execution ... ok
+test lifecycle::tests::generation_exhaustion_never_reuses_an_identity ... ok
+test lifecycle::tests::old_session_callbacks_cannot_change_replacement_session ... ok
+test lifecycle::tests::remote_cancellation_requires_remote_evidence ... ok
+test lifecycle::tests::remote_identifier_conflict_does_not_partially_mutate_state ... ok
+test lifecycle::tests::reordered_progress_cannot_erase_a_known_total_or_regress_bytes ... ok
+test lifecycle::tests::stopping_quiescence_and_close_are_distinct ... ok
+test lifecycle::tests::terminal_execution_cannot_regress_or_silently_change_outcome ... ok
+test lifecycle::tests::upload_completion_is_not_submission_or_printing ... ok
+test models::tests::future_device_status_is_preserved ... ok
+test lifecycle::tests::transfer_counts_and_deserialization_are_validated ... ok
+test lifecycle::tests::transport_failure_does_not_claim_remote_job_failure ... ok
+test models::tests::default_print_options_do_not_start_a_job ... ok
+test models::tests::absent_telemetry_and_reported_zero_remain_distinct ... ok
+test models::tests::deserialization_cannot_bypass_numeric_invariants ... ok
+test models::tests::minutes_do_not_fabricate_a_reported_seconds_measurement ... ok
+test models::tests::progress_fraction_and_percentage_are_explicit ... ok
+test models::tests::opaque_identifiers_preserve_wire_values ... ok
+test transport::tests::broadcast_reuses_payload_and_preserves_topic_positions ... ok
+test transport::tests::cancellation_before_dispatch_sends_nothing ... ok
+test transport::tests::cancellation_during_acceptance_retains_the_accepted_receipt ... ok
+test transport::tests::equal_counts_pair_by_position ... ok
+test transport::tests::many_payloads_to_one_topic_is_not_supported ... ok
+test transport::tests::cancellation_error_stops_even_under_continue_policy ... ok
+test transport::tests::partial_failure_does_not_masquerade_as_success ... ok
+test transport::tests::stop_policy_preserves_unattempted_suffix_and_does_not_retry ... ok
+test transport::tests::publication_topics_reject_filters_and_validate_byte_length ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/protocol_contracts.rs (/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/deps/protocol_contracts-271e234c89c603cd)
+
+running 21 tests
+test cloud_job_requires_a_target ... ok
+test all_false_print_options_are_real_booleans ... ok
+test bad_known_telemetry_fields_fail_instead_of_becoming_zero ... ok
+test connection_status_requires_the_proven_envelope ... ok
+test encoded_numeric_ranges_match_the_public_protocol_widths ... ok
+test http_acknowledgement_uses_capitalized_job_id_and_does_not_imply_execution ... ok
+test cumulative_seconds_availability_is_transport_specific_and_never_derived ... ok
+test empty_mapping_array_does_not_invent_material_assignments ... ok
+test job_percentage_is_an_integer_percentage_and_event_ids_are_required ... ok
+test material_dialects_match_independent_fixtures_and_do_not_swap_colors ... ok
+test missing_and_null_telemetry_remain_distinct_from_reported_zero ... ok
+test remote_failure_is_preserved_without_requiring_success_fields ... ok
+test local_file_cloud_request_matches_recovered_contract ... ok
+test nonempty_mapping_count_must_match_declared_tool_count ... ok
+test job_event_percentage_and_error_absence_do_not_default_to_zero_or_empty ... ok
+test transport_specific_keys_are_not_guessed_aliases ... ok
+test uploaded_file_cloud_request_preserves_distinct_leveling_key_and_metadata ... ok
+test strings_are_owned_and_json_escaped_without_normalization ... ok
+test three_device_dialects_normalize_to_the_same_selected_quantities ... ok
+test unknown_status_is_retained_and_empty_telemetry_job_means_no_active_job ... ok
+test invalid_json_shapes_trailing_data_and_oversized_documents_are_rejected ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+

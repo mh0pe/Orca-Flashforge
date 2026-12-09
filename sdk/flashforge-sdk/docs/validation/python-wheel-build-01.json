@@ -1,0 +1,8 @@
+{
+  "name": "python-wheel-build",
+  "attempt": 1,
+  "command": ["maturin", "build", "--release", "--locked", "--manifest-path", "bindings/python/Cargo.toml"],
+  "result": "interrupted",
+  "reason": "Executor reset discarded tmpfs toolchains and the target directory during release compilation. No completed wheel or exit status was observed.",
+  "passed": false
+}

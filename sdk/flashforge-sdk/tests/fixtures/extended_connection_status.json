@@ -1,0 +1,17 @@
+{
+  "payload": {
+    "data": {
+      "name": "Synthetic connection printer",
+      "nozzleCount": 1, "nozzleCnt": 99,
+      "nozzleTemps": [201.125], "nozzleTargetTemps": [205],
+      "camera": 1, "hasMs": false, "hasLeftFilement": true, "hasLeftFilament": false,
+      "hlsStream": "https://camera.invalid/raw.m3u8#synthetic",
+      "liveFormat": "future-format",
+      "currentSpeed": 80.25, "entiretySpeed": 125,
+      "coolingFan": 50, "coolingLeftFan": 0, "chamberFan": 25,
+      "internal": "close", "external": "open", "clearFan": "close", "door": "open", "light": "close",
+      "matlStationInfo": {"slotCnt": 0, "slotInfos": []},
+      "indepMatlInfo": null
+    }
+  }
+}

@@ -1,0 +1,4 @@
+$ cargo +1.100.1 build --locked -p flashforge-sdk-jni --no-default-features
+
+   Compiling flashforge-sdk-jni v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk/bindings/android)
+    Finished `dev` profile [unoptimized] target(s) in 0.44s

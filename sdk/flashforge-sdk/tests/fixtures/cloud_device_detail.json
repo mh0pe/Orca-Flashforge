@@ -1,0 +1,21 @@
+{
+  "deviceID": "fixture-device",
+  "jobID": "fixture-job",
+  "printerName": "Synthetic Printer",
+  "firmwareVersion": "fixture-1",
+  "status": "printing",
+  "progress": 0.25,
+  "duration": 90.5,
+  "estimateTime": 300.0,
+  "remainMemory": 1.75,
+  "cumulativePrintTime": 12.5,
+  "cumulativeFilament": 1200.25,
+  "rightTemperature": 205.5,
+  "rightTargetTemperature": 210.0,
+  "leftTemperature": 25.0,
+  "leftTargetTemperature": 0.0,
+  "platformCurTemperature": 59.5,
+  "platformTargetTemperature": 60.0,
+  "chamberTemperature": 30.0,
+  "chamberTargetTemperature": 35.0
+}
