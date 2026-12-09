@@ -1,0 +1,26 @@
+{
+  "cmake/modules/WxWebKit.cmake": {
+    "bytes": 3926,
+    "sha256": "84c06b5cd5a6925fcc5565bee1295232374ecdcc6a60884a6fa9d12be769d2b9"
+  },
+  "src/slic3r/CMakeLists.txt": {
+    "bytes": 25181,
+    "sha256": "1dcb6a9840c78ea81d1849606747089223306252453c9ee583f0588679153846"
+  },
+  "src/slic3r/GUI/Widgets/WebView.cpp": {
+    "bytes": 16138,
+    "sha256": "e451d6e9f47da4471e9666e57b0930ed6290164a3a445e1eb3b4c6cdb096acba"
+  },
+  "tests/flashforge/readiness/webkit_link/CMakeLists.txt": {
+    "bytes": 1316,
+    "sha256": "316fe97c1032534923c8ef03f485d18341c9799731218dc9573bbe224dcecf70"
+  },
+  "tests/flashforge/readiness/webkit_link/probe_api.cpp": {
+    "bytes": 1414,
+    "sha256": "50cf9a1eef48b9bd20d6158188864e4547f61b5661b85a92b23f409de8db32b3"
+  },
+  "tests/flashforge/readiness/webkit_link/probe_main.cpp": {
+    "bytes": 174,
+    "sha256": "4e62f722c0a046b47cc04155912518b96b97165e5c975d424afe64e302e88532"
+  }
+}

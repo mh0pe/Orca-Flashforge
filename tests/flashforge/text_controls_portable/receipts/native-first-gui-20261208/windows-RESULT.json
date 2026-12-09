@@ -1,0 +1,139 @@
+{
+  "schema_version": 2,
+  "scope": "repaired FFTextCtrl production source with actual native wx widgets",
+  "historical_original_source_coverage_credit": false,
+  "platform": "Windows-2022Server-10.0.20348-SP0",
+  "sources_sha256": {
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": "869c414dddf0ddcd0a06c531a196e1e79003a25efcf1641b4c4bec080b673e24",
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": "933a1e9cd8aa1eeb841ad2362ba9d044ba2fb1d29d7c1a4165a48daed6ade084",
+    "tests/flashforge/text_controls_portable/CMakeLists.txt": "3331e9e14f840890c88b6791a6dd82cc5979276bfffc313648c7a940a37befd7",
+    "tests/flashforge/text_controls_portable/test_fftextctrl.cpp": "8cea00c0b06fce729cfecd4e84e47c850285eb7faa40874e6710c64aa2ce4f80",
+    "tests/flashforge/text_controls_portable/assertions_enabled.cmake": "2479183268bbecc043f435fe769329e88a37f594f1b1ca8136f588906b4d5ae8",
+    "tests/flashforge/text_controls_portable/run_native.py": "71ae6773fcf6751381af5cf136fddd11d48a229a6a0b17a2571b5aa36ce3fa61",
+    "tests/flashforge/text_controls_portable/coverage_tools.py": "b9d6257e8aedce9ef17a1482d782f657c3f070d6d64d08348dd19913d951b33a",
+    "tests/flashforge/text_controls_portable/test_coverage_tools.py": "eb3132864975d2bbeb693aec5964aee158f127d1af13cb844836a515e9f304a7",
+    "tests/flashforge/text_controls_portable/run.py": "2b19817785ce01345e4520e0df9e1c7ca2e44fd12bb376eb423a072615438201"
+  },
+  "commands": [
+    {
+      "name": "configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "D:\\a\\Orca-Flashforge\\Orca-Flashforge\\tests\\flashforge\\text_controls_portable",
+        "-B",
+        "D:\\a\\Orca-Flashforge\\Orca-Flashforge\\regression-results\\text-controls",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-GNinja"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "D:\\a\\Orca-Flashforge\\Orca-Flashforge\\regression-results\\text-controls",
+        "--config",
+        "Debug",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "D:\\a\\Orca-Flashforge\\Orca-Flashforge\\regression-results\\text-controls",
+        "-C",
+        "Debug",
+        "--output-on-failure"
+      ],
+      "exit_code": 8
+    },
+    {
+      "name": "gcov-version",
+      "argv": [
+        "D:\\a\\_temp\\msys64\\ucrt64\\bin\\gcov.EXE",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "gcov-export",
+      "argv": [
+        "D:\\a\\_temp\\msys64\\ucrt64\\bin\\gcov.EXE",
+        "-j",
+        "-b",
+        "-c",
+        "D:\\a\\Orca-Flashforge\\Orca-Flashforge\\regression-results\\text-controls\\CMakeFiles\\fftextctrl_regression.dir\\D_\\a\\Orca-Flashforge\\Orca-Flashforge\\src\\slic3r\\GUI\\FlashForge\\FFTextCtrl.cpp.gcno"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "coverage_toolchain": {
+    "backend": "gcov",
+    "compiler_id": "GNU",
+    "compiler_version": "16.2.0"
+  },
+  "binary": {
+    "path": "D:\\a\\Orca-Flashforge\\Orca-Flashforge\\regression-results\\text-controls\\fftextctrl_regression.exe",
+    "sha256": "71306e1db5c19d4f0426b697bedfa5508885f2a01321416b22c23ebe6c683f4d"
+  },
+  "native_environment": "wx=wxWidgets 3.2.12 port=wxMSW wx_debug_level=1",
+  "native_status": "failed",
+  "coverage_collection": {
+    "backend": "gcov",
+    "toolchain": {
+      "backend": "gcov",
+      "compiler_id": "GNU",
+      "compiler_version": "16.2.0"
+    },
+    "status": "collected",
+    "tools": {
+      "gcov": {
+        "path": "D:\\a\\_temp\\msys64\\ucrt64\\bin\\gcov.EXE",
+        "version": "gcov (Rev7, Built by MSYS2 project) 16.2.0\nJSON format version: 2\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+      }
+    },
+    "compiler_path": "D:\\a\\_temp\\msys64\\ucrt64\\bin\\g++.exe",
+    "artifact_sha256": {
+      "CMakeFiles/fftextctrl_regression.dir/D_/a/Orca-Flashforge/Orca-Flashforge/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp.gcda": "9a21141319b1298c84b9f95d7bd6f09c62f9f90aadff9e1ae7c92883864c85fa",
+      "CMakeFiles/fftextctrl_regression.dir/D_/a/Orca-Flashforge/Orca-Flashforge/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp.gcno": "2b3b58becd7094e6ac81e4e39cb6a957cdb56e5da1441105044d15455e6f6366",
+      "CMakeFiles/fftextctrl_regression.dir/test_fftextctrl.cpp.gcda": "4070c410fbac89dc905b39dec5c24fc8630850fc5a2b4ffbcf0d51c31b56cfcf",
+      "CMakeFiles/fftextctrl_regression.dir/test_fftextctrl.cpp.gcno": "c814c1d97398eead62db3e8a9d69f60682a065fc25232034d6c7877c20b4e0dd",
+      "coverage/FFTextCtrl.cpp.gcov.json.gz": "9ebb60d5b851f6e4df0a33bd27c4cb12013856a297368f3320f5fa466d600467"
+    },
+    "execution_scope": "partial_or_failed_fixture"
+  },
+  "repaired_source_coverage": {
+    "backend": "gcov",
+    "export_format_version": "2",
+    "producer_version": "16.2.0",
+    "source": "D:/a/Orca-Flashforge/Orca-Flashforge/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp",
+    "metrics": {
+      "line_records": {
+        "count": 167,
+        "covered": 116
+      },
+      "unique_lines": {
+        "count": 167,
+        "covered": 116
+      },
+      "functions": {
+        "count": 38,
+        "covered": 19
+      },
+      "raw_branch_outcomes": {
+        "count": 296,
+        "covered": 124
+      }
+    },
+    "metric_semantics": "GCC emitted records; unique lines merge repeated line numbers. Raw branches include compiler exception edges.",
+    "source_sha256": "869c414dddf0ddcd0a06c531a196e1e79003a25efcf1641b4c4bec080b673e24"
+  },
+  "status": "native_failed",
+  "sources_unchanged": true
+}

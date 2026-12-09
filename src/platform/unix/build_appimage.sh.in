@@ -11,8 +11,8 @@ if [ -f /.dockerenv ] ; then # Only run if inside of a Docker Container
 sed '0,/AI\x02/{s|AI\x02|\x00\x00\x00|}' -i  ../appimagetool.AppImage
 fi
 
-sed -i -e 's#/usr#././#g' bin/@SLIC3R_APP_CMD@
-mv @SLIC3R_APP_CMD@ AppRun
+sed -i -e 's#/usr#././#g' "bin/@SLIC3R_APP_CMD@"
+mv "@SLIC3R_APP_CMD@" AppRun
 chmod +x AppRun
 
 cp resources/images/@SLIC3R_APP_KEY@_192px.png @SLIC3R_APP_KEY@.png

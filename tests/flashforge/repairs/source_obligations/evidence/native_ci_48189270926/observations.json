@@ -1,0 +1,118 @@
+{
+  "package": "/content/orca-path-repairs-4442750/boost-abi-20261208/mingw-w64-ucrt-x86_64-boost-1.92.0-4-any.pkg.tar.zst",
+  "package_url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-boost-1.92.0-4-any.pkg.tar.zst",
+  "package_sha256": "2f9935335e17f9930cba7e93a8db95bf699df2dd1c250cffe6dce89c7ea70154",
+  "files": {
+    "libboost_log-mt.a": {
+      "sha256": "edb0b11edd8d1dae0deff16c3e2738c0d7e0313c51c81c2c31fff08fff452ea9",
+      "logger_symbols": [
+        "00000000000002a0 T _ZN5boost3log11v2s_mt_nt627trivial6logger3getEv"
+      ]
+    },
+    "libboost_log-mt.dll.a": {
+      "sha256": "8df7be8dee9bd8b8045a1cf96644a3b4d4cbde0714c1e69f75e38fb6d9744264",
+      "logger_symbols": [
+        "0000000000000000 I __imp__ZN5boost3log10v2_mt_nt627trivial6logger3getEv",
+        "0000000000000000 T _ZN5boost3log10v2_mt_nt627trivial6logger3getEv"
+      ]
+    },
+    "ucrt64/lib/cmake/boost_log-1.92.0-shared/boost_log-config-version.cmake": {
+      "sha256": "1dc57a7fd360f1b29310eee440897a45ac7d2bf2d6e2a8f608428e26b7532b80",
+      "configuration": [
+        "# Do not return shared libraries when Boost_USE_STATIC_LIBS is ON",
+        "if(NOT PACKAGE_VERSION_UNSUITABLE AND Boost_USE_STATIC_LIBS)"
+      ]
+    },
+    "ucrt64/lib/cmake/boost_log-1.92.0-shared/boost_log-config.cmake": {
+      "sha256": "00ab24928d23c9bd80e56494705686a5fd63f23419007c84aa0fd3e5e5bc321f",
+      "configuration": []
+    },
+    "ucrt64/lib/cmake/boost_log-1.92.0-shared/boost_log-targets-release.cmake": {
+      "sha256": "bf7fb461008bb481f19c3905c457eb5781f846cf8f9b584ede6f2a7a373f438a",
+      "configuration": [
+        "  IMPORTED_IMPLIB_RELEASE \"${_IMPORT_PREFIX}/lib/libboost_log-mt.dll.a\"",
+        "  IMPORTED_LOCATION_RELEASE \"${_IMPORT_PREFIX}/bin/libboost_log-mt.dll\""
+      ]
+    },
+    "ucrt64/lib/cmake/boost_log-1.92.0-shared/boost_log-targets.cmake": {
+      "sha256": "5ccd337e358ed57c33c0f2850de99fa6e06bcee53fbfa77a727eed6ea4b53b4a",
+      "configuration": [
+        "add_library(Boost::log SHARED IMPORTED)",
+        "  INTERFACE_COMPILE_DEFINITIONS \"BOOST_LOG_NO_LIB;BOOST_LOG_DYN_LINK\""
+      ]
+    },
+    "ucrt64/lib/cmake/boost_log-1.92.0-static/boost_log-config-version.cmake": {
+      "sha256": "75a5808b4c10788a507e7cb75b5c61be58456855c9cedabec52abc9e3c6aae33",
+      "configuration": [
+        "# Do not return static libraries when Boost_USE_STATIC_LIBS is OFF",
+        "if(NOT PACKAGE_VERSION_UNSUITABLE AND DEFINED Boost_USE_STATIC_LIBS AND NOT Boost_USE_STATIC_LIBS)"
+      ]
+    },
+    "ucrt64/lib/cmake/boost_log-1.92.0-static/boost_log-config.cmake": {
+      "sha256": "00ab24928d23c9bd80e56494705686a5fd63f23419007c84aa0fd3e5e5bc321f",
+      "configuration": []
+    },
+    "ucrt64/lib/cmake/boost_log-1.92.0-static/boost_log-targets-release.cmake": {
+      "sha256": "5f637eedfff16bac271266c3db52dd63d12c03fc0f063ebdd650264c58fd0b72",
+      "configuration": [
+        "  IMPORTED_LOCATION_RELEASE \"${_IMPORT_PREFIX}/lib/libboost_log-mt.a\""
+      ]
+    },
+    "ucrt64/lib/cmake/boost_log-1.92.0-static/boost_log-targets.cmake": {
+      "sha256": "8211375d33dbc0203896d2cee22284c39d891e0e972e4cd60efea5232210595c",
+      "configuration": [
+        "add_library(Boost::log STATIC IMPORTED)",
+        "  INTERFACE_COMPILE_DEFINITIONS \"BOOST_LOG_NO_LIB;BOOST_LOG_STATIC_LINK\""
+      ]
+    },
+    "ucrt64/lib/cmake/boost_log_setup-1.92.0-shared/boost_log_setup-config-version.cmake": {
+      "sha256": "1dc57a7fd360f1b29310eee440897a45ac7d2bf2d6e2a8f608428e26b7532b80",
+      "configuration": [
+        "# Do not return shared libraries when Boost_USE_STATIC_LIBS is ON",
+        "if(NOT PACKAGE_VERSION_UNSUITABLE AND Boost_USE_STATIC_LIBS)"
+      ]
+    },
+    "ucrt64/lib/cmake/boost_log_setup-1.92.0-shared/boost_log_setup-config.cmake": {
+      "sha256": "844bcd85c0e87f3b9eaf01d3694eb6a8e14420e7261560f7fb04aa21ad225d64",
+      "configuration": []
+    },
+    "ucrt64/lib/cmake/boost_log_setup-1.92.0-shared/boost_log_setup-targets-release.cmake": {
+      "sha256": "abcada7d39def845f120dead88bc0fe760c19526d4928becae121e014396584e",
+      "configuration": [
+        "  IMPORTED_IMPLIB_RELEASE \"${_IMPORT_PREFIX}/lib/libboost_log_setup-mt.dll.a\"",
+        "  IMPORTED_LOCATION_RELEASE \"${_IMPORT_PREFIX}/bin/libboost_log_setup-mt.dll\""
+      ]
+    },
+    "ucrt64/lib/cmake/boost_log_setup-1.92.0-shared/boost_log_setup-targets.cmake": {
+      "sha256": "806dd6b6b39a160953775a5c0f430a478054ba8a16517b7ed5a3907bc5d4c12a",
+      "configuration": [
+        "add_library(Boost::log_setup SHARED IMPORTED)",
+        "  INTERFACE_COMPILE_DEFINITIONS \"BOOST_LOG_NO_LIB;BOOST_LOG_DYN_LINK\""
+      ]
+    },
+    "ucrt64/lib/cmake/boost_log_setup-1.92.0-static/boost_log_setup-config-version.cmake": {
+      "sha256": "75a5808b4c10788a507e7cb75b5c61be58456855c9cedabec52abc9e3c6aae33",
+      "configuration": [
+        "# Do not return static libraries when Boost_USE_STATIC_LIBS is OFF",
+        "if(NOT PACKAGE_VERSION_UNSUITABLE AND DEFINED Boost_USE_STATIC_LIBS AND NOT Boost_USE_STATIC_LIBS)"
+      ]
+    },
+    "ucrt64/lib/cmake/boost_log_setup-1.92.0-static/boost_log_setup-config.cmake": {
+      "sha256": "844bcd85c0e87f3b9eaf01d3694eb6a8e14420e7261560f7fb04aa21ad225d64",
+      "configuration": []
+    },
+    "ucrt64/lib/cmake/boost_log_setup-1.92.0-static/boost_log_setup-targets-release.cmake": {
+      "sha256": "1adddfbef1636661d37f1eec43db8c3559b2f9702f42c919b81ae0dbd3213dd6",
+      "configuration": [
+        "  IMPORTED_LOCATION_RELEASE \"${_IMPORT_PREFIX}/lib/libboost_log_setup-mt.a\""
+      ]
+    },
+    "ucrt64/lib/cmake/boost_log_setup-1.92.0-static/boost_log_setup-targets.cmake": {
+      "sha256": "56c4b43c5df13a5d4725b4b3653c4c93527aaed955fb9e793553a38d36c505aa",
+      "configuration": [
+        "add_library(Boost::log_setup STATIC IMPORTED)",
+        "  INTERFACE_COMPILE_DEFINITIONS \"BOOST_LOG_NO_LIB;BOOST_LOG_STATIC_LINK\""
+      ]
+    }
+  }
+}

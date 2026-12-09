@@ -1,0 +1,173 @@
+{
+  "compile_commands": {
+    "byte_identity_verified": true,
+    "bytes": 1810555,
+    "current_run": 6,
+    "earlier_run": 3,
+    "entries": 629,
+    "sha256": "1c46e72dc527472298b783ce2760906f0ca2192cf8489890540308dac1270b6e"
+  },
+  "execution": {
+    "base_source_commit": "17bc6de1c7eb621c27383e53bf43d31682b6f1e7",
+    "build_directory": "/content/orca-rebase-20261208/full-app-configure",
+    "build_pid": 331664,
+    "build_run": 6,
+    "own_session": "orca-build-readonly-diagnosis-20261208",
+    "runtime": "runtimes/flashstudio-harnesses-20261207",
+    "session_closed": true,
+    "source_overlay_manifest": "raw observation dependency_snapshot ACTIVE_RECEIPT"
+  },
+  "finding": "Each configure refreshes the generated build-time header; the header invalidates both main precompiled headers and their dependent object edges.",
+  "generated_header": {
+    "build_time_macro": "20261209-002536",
+    "bytes": 595,
+    "mtime_ns": 1796775936583282585,
+    "mtime_utc": "2026-12-09T00:25:36.583282+00:00",
+    "path": "src/libslic3r/libslic3r_version.h",
+    "sha256": "a8911fd0c23a89c7aa6ce3baaa2e6ede3b3fc66d4e8f55c6e8bd820c628228bd"
+  },
+  "header_dependencies": {
+    "direct_recorded_outputs": 32,
+    "example_targets": [
+      "src/libslic3r/CMakeFiles/libslic3r_cgal.dir/IntersectionPoints.cpp.o",
+      "src/libslic3r/CMakeFiles/libslic3r_cgal.dir/CutSurface.cpp.o",
+      "src/libslic3r/CMakeFiles/libslic3r_cgal.dir/MeshBoolean.cpp.o",
+      "src/libslic3r/CMakeFiles/libslic3r_cgal.dir/Triangulation.cpp.o",
+      "src/libnest2d/CMakeFiles/libnest2d.dir/src/libnest2d.cpp.o",
+      "src/CMakeFiles/Orca-Flashforge.dir/Orca-Flashforge.cpp.o",
+      "src/libslic3r/CMakeFiles/libslic3r.dir/pchheader.cpp.o",
+      "src/libslic3r/CMakeFiles/libslic3r.dir/cmake_pch.hxx.gch",
+      "src/slic3r/CMakeFiles/libslic3r_gui.dir/cmake_pch.hxx.gch",
+      "src/libslic3r/CMakeFiles/libslic3r.dir/PresetBundle.cpp.o",
+      "src/libslic3r/CMakeFiles/libslic3r.dir/AppConfig.cpp.o",
+      "src/slic3r/CMakeFiles/libslic3r_gui.dir/GUI/Widgets/FFPopupWindow.cpp.o",
+      "src/slic3r/CMakeFiles/libslic3r_gui.dir/GUI/Widgets/ProgressDialog.cpp.o",
+      "src/slic3r/CMakeFiles/libslic3r_gui.dir/GUI/Widgets/SideMenuPopup.cpp.o"
+    ],
+    "version_paths": [
+      "/content/orca-rebase-20261208/full-app-configure/src/libslic3r/libslic3r_version.h"
+    ]
+  },
+  "last_observed_progress": "[38/540] Building CXX object src/libslic3r/CMakeFiles/libslic3r.dir/ExtrusionSimulator.cpp.o",
+  "limits": [
+    "The540 scheduled targets include unfinished work as well as invalidated prior outputs. This is not a claim that540 completed targets were all redundantly rebuilt.",
+    "The32 direct header consumers are from a snapshot of307 recorded dependency outputs, not a whole-application coverage denominator.",
+    "Process and mutable Ninja log observations are point-in-time snapshots while the existing build continued.",
+    "Only read-only Python/file reads and a process listing were used in the separate monitor kernel. No Ninja/CMake invocation, process signal, source/build write, or timestamp/flag adjustment was made.",
+    "This report makes no proposal to change build-time semantics and credits no successful link, application launch or runtime source coverage."
+  ],
+  "ninja_deps_snapshot": {
+    "outputs": 307,
+    "partial_tail": false,
+    "paths": 10425,
+    "version": 4
+  },
+  "pch_object_edges": {
+    "src/libslic3r/CMakeFiles/libslic3r.dir/cmake_pch.hxx.gch": 191,
+    "src/slic3r/CMakeFiles/libslic3r_gui.dir/cmake_pch.hxx.gch": 332
+  },
+  "raw_observations": {
+    "bytes": 4056,
+    "file": "raw-monitor-observations.json.gz",
+    "sha256": "fe1c4b6735a7b9ab5abcfb2bd07cc716041a3de3b332d0a7a1488d64a3e486de",
+    "uncompressed_bytes": 14953,
+    "uncompressed_sha256": "3693ad22dc65818029c860d5fdd085954abe691a40f8355b3b8359ec151a0941"
+  },
+  "same_command_hash_before_after_header_refresh": {
+    "src/libnest2d/CMakeFiles/libnest2d.dir/src/libnest2d.cpp.o": [
+      {
+        "command_hash": "dac2b515b5855118",
+        "end_ms": "302706",
+        "mtime_ns": "1796770772950506886",
+        "output": "src/libnest2d/CMakeFiles/libnest2d.dir/src/libnest2d.cpp.o",
+        "start_ms": "260440"
+      },
+      {
+        "command_hash": "dac2b515b5855118",
+        "end_ms": "317388",
+        "mtime_ns": "1796776384411941518",
+        "output": "src/libnest2d/CMakeFiles/libnest2d.dir/src/libnest2d.cpp.o",
+        "start_ms": "276897"
+      }
+    ],
+    "src/libslic3r/CMakeFiles/libslic3r.dir/cmake_pch.hxx.gch": [
+      {
+        "command_hash": "6fafe29859c92c63",
+        "end_ms": "384605",
+        "mtime_ns": "1796770854630378415",
+        "output": "src/libslic3r/CMakeFiles/libslic3r.dir/cmake_pch.hxx.gch",
+        "start_ms": "302706"
+      },
+      {
+        "command_hash": "6fafe29859c92c63",
+        "end_ms": "409224",
+        "mtime_ns": "1796776471563407135",
+        "output": "src/libslic3r/CMakeFiles/libslic3r.dir/cmake_pch.hxx.gch",
+        "start_ms": "317389"
+      }
+    ],
+    "src/libslic3r/CMakeFiles/libslic3r_cgal.dir/IntersectionPoints.cpp.o": [
+      {
+        "command_hash": "5ccc62989dea9f56",
+        "end_ms": "20739",
+        "mtime_ns": "1796770491082892243",
+        "output": "src/libslic3r/CMakeFiles/libslic3r_cgal.dir/IntersectionPoints.cpp.o",
+        "start_ms": "68"
+      },
+      {
+        "command_hash": "5ccc62989dea9f56",
+        "end_ms": "25545",
+        "mtime_ns": "1796776092603236121",
+        "output": "src/libslic3r/CMakeFiles/libslic3r_cgal.dir/IntersectionPoints.cpp.o",
+        "start_ms": "217"
+      }
+    ],
+    "src/slic3r/CMakeFiles/libslic3r_gui.dir/cmake_pch.hxx.gch": [
+      {
+        "command_hash": "3a25762e68dee23e",
+        "end_ms": "439517",
+        "mtime_ns": "1796770909636352801",
+        "output": "src/slic3r/CMakeFiles/libslic3r_gui.dir/cmake_pch.hxx.gch",
+        "start_ms": "328006"
+      },
+      {
+        "command_hash": "3a25762e68dee23e",
+        "end_ms": "425862",
+        "mtime_ns": "1796776492516682893",
+        "output": "src/slic3r/CMakeFiles/libslic3r_gui.dir/cmake_pch.hxx.gch",
+        "start_ms": "337638"
+      }
+    ]
+  },
+  "scheduling_observation": {
+    "interpretation": "Both build workers were active on the two available CPUs; no competing compiler or memory pressure was visible in this snapshot.",
+    "logical_cpus": 2,
+    "memory_available_kb": 9130508,
+    "observed_compiler_cpu_percent": [
+      92.9,
+      92.6
+    ],
+    "owned_active_compilers": 2,
+    "swap_total_kb": 0
+  },
+  "schema_version": 1,
+  "source": {
+    "excerpt": "source-cmake-excerpt.txt",
+    "excerpt_lines": [
+      1,
+      13
+    ],
+    "excerpt_sha256": "d85180f8ede6ce51154ae140dde4d903a2841836dba693d08c66725816bbfba5",
+    "path": "src/libslic3r/CMakeLists.txt",
+    "sha256": "f5f579ff0abb8a3209d407284a017bf5ebe14d6db2c0a6bc3dea66d3dd635a74"
+  },
+  "status": "read_only_diagnosis_complete",
+  "verification": {
+    "all_four_rebuilt_example_targets_keep_command_hash": true,
+    "compressed_observations_round_trip_exactly": true,
+    "generated_header_content_sha256_matches_recorded_file": true,
+    "generated_header_mtime_between_old_and_rebuilt_output_mtimes": true,
+    "preserved_run3_commands_match_current_sha256": true,
+    "recorded_source_hash_matches_local_public_source": true
+  }
+}

@@ -1,0 +1,17 @@
+Name                                          Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------------------------------------
+localization/tools/AutoConvertToXlsx.py          14      0      4      0   100%
+localization/tools/AutoGetUnfinishedXlsx.py      42      0     12      0   100%
+localization/tools/AutoMergeDestPo.py            73      0     30      0   100%
+localization/tools/AutoMergeXlsx.py             109      0     56      0   100%
+localization/tools/PoRW.py                      106      0     74      0   100%
+localization/tools/XlsxWriter.py                 29      0      6      0   100%
+localization/tools/convertPoToXlsx.py            38      0     10      0   100%
+localization/tools/convertXlsxToMultiPo.py       33      0     12      0   100%
+localization/tools/convertXlsxToPo.py            35      0     12      0   100%
+localization/tools/diffByMsgId.py                30      0     12      0   100%
+localization/tools/extractMsgId.py               22      0      8      0   100%
+localization/tools/getUnfinishedMsg.py           31      0     14      0   100%
+localization/tools/removeFuzzyMsgStr.py          56      0     28      0   100%
+-----------------------------------------------------------------------------------------
+TOTAL                                           618      0    278      0   100%

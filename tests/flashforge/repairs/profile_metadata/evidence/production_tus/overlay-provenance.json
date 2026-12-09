@@ -1,0 +1,30 @@
+{
+  "src/libslic3r/ProfileMetadata.hpp": {
+    "source_commit": "96b9a74887a238497e48a9c83e53911378c28004",
+    "sha256": "b6542b56eab9a111c50ba9606df41d31000839efc0ce5c017a0d42ecedb1b442"
+  },
+  "src/libslic3r/PresetBundle.cpp": {
+    "source_commit": "96b9a74887a238497e48a9c83e53911378c28004",
+    "sha256": "3a3f10591df3a357f799f54cb00b2e4f40fbef6720cc3cfe04eade69fd3b8aef"
+  },
+  "src/slic3r/GUI/WebGuideDialog.cpp": {
+    "source_commit": "96b9a74887a238497e48a9c83e53911378c28004",
+    "sha256": "6c09a1ef7cd372f6ba982c332b486ec5ae3c254d77f28292efcde36daa20cf3a"
+  },
+  "src/slic3r/GUI/WebGuideDialog.hpp": {
+    "source_commit": "96b9a74887a238497e48a9c83e53911378c28004",
+    "sha256": "bf9f997922141f9294b348a9360cc921a15bcfebab9ab0d64b70efe06f7ea1d8"
+  },
+  "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": {
+    "source_commit": "e8311ef1b1a96803d42a6963829d58475b2dcbe0",
+    "sha256": "869c414dddf0ddcd0a06c531a196e1e79003a25efcf1641b4c4bec080b673e24"
+  },
+  "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": {
+    "source_commit": "e8311ef1b1a96803d42a6963829d58475b2dcbe0",
+    "sha256": "933a1e9cd8aa1eeb841ad2362ba9d044ba2fb1d29d7c1a4165a48daed6ade084"
+  },
+  "src/slic3r/GUI/FlashForge/ModelApiDialog.hpp": {
+    "source_commit": "e8311ef1b1a96803d42a6963829d58475b2dcbe0",
+    "sha256": "6f955b4a796a8cfcbb9856fad864f93caf9a44cd9ed21b508f835f6f012c0d47"
+  }
+}

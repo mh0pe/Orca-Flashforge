@@ -1,0 +1,125 @@
+{
+  "archive": {
+    "bytes": 20491,
+    "file": "compatibility-positive.tar.gz",
+    "members": {
+      "WxWebKit.cmake": {
+        "bytes": 3966,
+        "sha256": "28126af27946a97e307cabd384242ef0c8f79f592372d29339e9ff6701ae21c4"
+      },
+      "build.log": {
+        "bytes": 242,
+        "sha256": "f18e6ed8256cd61b21b79a5934b004f7aa26234fb606e1b1156c3790eb6748f9"
+      },
+      "configure.log": {
+        "bytes": 1041,
+        "sha256": "4ad0877a8e9211ce1cb2b34f4944cfa20d6c7f66912b0a0ddfe9b03d65aa3e5b"
+      },
+      "link-rule.txt": {
+        "bytes": 2140,
+        "sha256": "f1ff55abdebe19f8de554507cd5c7f85da061689b8cda86bb7ec2978f252adbf"
+      },
+      "positive/CMakeCache.txt": {
+        "bytes": 188212,
+        "sha256": "c27614ce280679eab308ac61b5d53808e3fdb086d0935eba6e440090db054d5d"
+      },
+      "positive/build.ninja": {
+        "bytes": 30141,
+        "sha256": "1707c042e5e25c9296ee2ab3919b291b9930a604868cda3614509a4c500b6a54"
+      },
+      "positive/webkit_link_probe": {
+        "bytes": 23792,
+        "sha256": "137065aabed0d62f39983438ac3b56c7d09cbbfd9de351a7f6b8775fe3140bd4"
+      },
+      "results.json": {
+        "bytes": 2282,
+        "sha256": "37a7cf4c61e700475fb5d7724d9163adda52b3579eab45259d71e9393678c8b3"
+      },
+      "run.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "sha256": "91696d6b1a170b63790e0a681f711a34f02798227989de68c693cbce63f9de91"
+  },
+  "execution": {
+    "binary_sha256": "137065aabed0d62f39983438ac3b56c7d09cbbfd9de351a7f6b8775fe3140bd4",
+    "commands": [
+      {
+        "argv": [
+          "cmake",
+          "-G",
+          "Ninja",
+          "-S",
+          "/content/orca-webkit-link-20261209/source/tests/flashforge/readiness/webkit_link",
+          "-B",
+          "/content/orca-webkit-compatibility-20261209/positive",
+          "-DORCA_WEBKIT_MODULE=/content/orca-webkit-compatibility-20261209/WxWebKit.cmake"
+        ],
+        "label": "configure",
+        "log": "configure.log",
+        "returncode": 0,
+        "seconds": 2.2536780279915547,
+        "sha256": "4ad0877a8e9211ce1cb2b34f4944cfa20d6c7f66912b0a0ddfe9b03d65aa3e5b"
+      },
+      {
+        "argv": [
+          "cmake",
+          "--build",
+          "/content/orca-webkit-compatibility-20261209/positive",
+          "--parallel",
+          "2"
+        ],
+        "label": "build",
+        "log": "build.log",
+        "returncode": 0,
+        "seconds": 4.019715406000614,
+        "sha256": "f18e6ed8256cd61b21b79a5934b004f7aa26234fb606e1b1156c3790eb6748f9"
+      },
+      {
+        "argv": [
+          "/content/orca-webkit-compatibility-20261209/positive/webkit_link_probe"
+        ],
+        "label": "run",
+        "log": "run.log",
+        "returncode": 0,
+        "seconds": 0.0583328789944062,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "fixture_identity": {
+      "CMakeLists.txt": {
+        "bytes": 1316,
+        "sha256": "316fe97c1032534923c8ef03f485d18341c9799731218dc9573bbe224dcecf70"
+      },
+      "probe_api.cpp": {
+        "bytes": 1414,
+        "sha256": "50cf9a1eef48b9bd20d6158188864e4547f61b5661b85a92b23f409de8db32b3"
+      },
+      "probe_main.cpp": {
+        "bytes": 174,
+        "sha256": "4e62f722c0a046b47cc04155912518b96b97165e5c975d424afe64e302e88532"
+      }
+    },
+    "helper_bytes": 3966,
+    "helper_sha256": "28126af27946a97e307cabd384242ef0c8f79f592372d29339e9ff6701ae21c4",
+    "scope": "Actual WebKit 4.1 positive configure, static-library link, and pointer-only run with the corrected helper. No SDK exposing webkit2gtk-3.0 was executed; no JavaScript invocation or full application success is claimed.",
+    "sdk": {
+      "cmake": "cmake version 3.31.10",
+      "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "webkit": "2.52.6",
+      "wx": "3.2.4.0"
+    },
+    "status": "passed"
+  },
+  "schema_version": 1,
+  "status": "passed",
+  "verification": {
+    "all_command_log_hashes_verified": true,
+    "binary_hash_verified": true,
+    "exact_corrected_helper_verified": true,
+    "original_four_evidence_files_byte_identical": true,
+    "three_recorded_commands_returned_zero": true,
+    "unchanged_fixture_bytes_verified": true
+  }
+}

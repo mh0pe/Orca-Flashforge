@@ -1,0 +1,47 @@
+{
+  "production_source_sha256": "869c414dddf0ddcd0a06c531a196e1e79003a25efcf1641b4c4bec080b673e24",
+  "controls": [
+    {
+      "name": "format_type",
+      "change": {
+        "from": "wxString::Format(\"%zu/%d\", GetValue().Length(), m_max_length)",
+        "to": "wxString::Format(\"%d/%d\", GetValue().Length(), m_max_length)",
+        "occurrences": 1
+      },
+      "expected_failure": "WX_ASSERT",
+      "observed_expected_failure": true,
+      "runner_exit": 8,
+      "source_sha256": "9327b1568ee52772b586b5ff7a4bcb6afd0b506624d129c38058d3aec2e44e8a",
+      "result_file": "/content/orca-fftextctrl-20261208/build-mutant-format_type/RESULT.json",
+      "log_tail": "Start testing: Dec 08 22:17 UTC\n----------------------------------------------------------\n1/1 Testing: fftextctrl_regression\n1/1 Test: fftextctrl_regression\nCommand: \"/usr/local/bin/python\" \"/content/orca-fftextctrl-20261208/source-mutant-format_type/tests/flashforge/text_controls_portable/run_native.py\" \"/content/orca-fftextctrl-20261208/build-mutant-format_type/fftextctrl_regression\"\nDirectory: /content/orca-fftextctrl-20261208/build-mutant-format_type\n\"fftextctrl_regression\" start time: Dec 08 22:17 UTC\nOutput:\n----------------------------------------------------------\nENV wx=wxWidgets 3.2.4 port=wxGTK wx_debug_level=1\nCASE_BEGIN constructor_before_limit\nWX_ASSERT /usr/include/wx-3.2/wx/strvararg.h:484 wxArgNormalizer (argtype & (wxFormatStringSpecifier<T>::value)) == argtype format specifier doesn't match argument type\n<end of output>\nTest time =   0.39 sec\n----------------------------------------------------------\nTest Failed.\n\"fftextctrl_regression\" end time: Dec 08 22:17 UTC\n\"fftextctrl_regression\" time elapsed: 00:00:00\n----------------------------------------------------------\n\nEnd testing: Dec 08 22:17 UTC\n"
+    },
+    {
+      "name": "selected_capacity",
+      "change": {
+        "from": "const size_t retained = GetValue().Length() - GetStringSelection().Length();",
+        "to": "const size_t retained = GetValue().Length();",
+        "occurrences": 1
+      },
+      "expected_failure": "selected text frees capacity for paste",
+      "observed_expected_failure": true,
+      "runner_exit": 8,
+      "source_sha256": "3f06dfd9910486efdb40b496abf662166db06e4b309191bb569cae9b66ef04d6",
+      "result_file": "/content/orca-fftextctrl-20261208/build-mutant-selected_capacity/RESULT.json",
+      "log_tail": "-----------------------\n1/1 Testing: fftextctrl_regression\n1/1 Test: fftextctrl_regression\nCommand: \"/usr/local/bin/python\" \"/content/orca-fftextctrl-20261208/source-mutant-selected_capacity/tests/flashforge/text_controls_portable/run_native.py\" \"/content/orca-fftextctrl-20261208/build-mutant-selected_capacity/fftextctrl_regression\"\nDirectory: /content/orca-fftextctrl-20261208/build-mutant-selected_capacity\n\"fftextctrl_regression\" start time: Dec 08 22:17 UTC\nOutput:\n----------------------------------------------------------\nENV wx=wxWidgets 3.2.4 port=wxGTK wx_debug_level=1\nCASE_BEGIN constructor_before_limit\nCASE_PASS constructor_before_limit assertions=9\nCASE_BEGIN public_caller_api_and_events\nCASE_PASS public_caller_api_and_events assertions=15\nCASE_BEGIN programmatic_rollback_and_caret\nCASE_PASS programmatic_rollback_and_caret assertions=22\nCASE_BEGIN silent_value_becomes_history\nCASE_PASS silent_value_becomes_history assertions=29\nCASE_BEGIN selected_clipboard_replacement\nFAIL selected_clipboard_replacement: selected text frees capacity for paste completed_cases=4 assertions=35\n<end of output>\nTest time =   0.40 sec\n----------------------------------------------------------\nTest Failed.\n\"fftextctrl_regression\" end time: Dec 08 22:17 UTC\n\"fftextctrl_regression\" time elapsed: 00:00:00\n----------------------------------------------------------\n\nEnd testing: Dec 08 22:17 UTC\n"
+    },
+    {
+      "name": "rollback_caret",
+      "change": {
+        "from": "m_editor->SetInsertionPointEnd();",
+        "to": "m_editor->SetInsertionPoint(0);",
+        "occurrences": 1
+      },
+      "expected_failure": "rollback caret at end after SetValue returns",
+      "observed_expected_failure": true,
+      "runner_exit": 8,
+      "source_sha256": "9e75c06db7d645b1867446481b32644112edd8556ec5d5adc179729cf7611f0c",
+      "result_file": "/content/orca-fftextctrl-20261208/build-mutant-rollback_caret/RESULT.json",
+      "log_tail": "Start testing: Dec 08 22:17 UTC\n----------------------------------------------------------\n1/1 Testing: fftextctrl_regression\n1/1 Test: fftextctrl_regression\nCommand: \"/usr/local/bin/python\" \"/content/orca-fftextctrl-20261208/source-mutant-rollback_caret/tests/flashforge/text_controls_portable/run_native.py\" \"/content/orca-fftextctrl-20261208/build-mutant-rollback_caret/fftextctrl_regression\"\nDirectory: /content/orca-fftextctrl-20261208/build-mutant-rollback_caret\n\"fftextctrl_regression\" start time: Dec 08 22:17 UTC\nOutput:\n----------------------------------------------------------\nENV wx=wxWidgets 3.2.4 port=wxGTK wx_debug_level=1\nCASE_BEGIN constructor_before_limit\nCASE_PASS constructor_before_limit assertions=9\nCASE_BEGIN public_caller_api_and_events\nCASE_PASS public_caller_api_and_events assertions=15\nCASE_BEGIN programmatic_rollback_and_caret\nFAIL programmatic_rollback_and_caret: rollback caret at end after SetValue returns completed_cases=2 assertions=19\n<end of output>\nTest time =   0.40 sec\n----------------------------------------------------------\nTest Failed.\n\"fftextctrl_regression\" end time: Dec 08 22:17 UTC\n\"fftextctrl_regression\" time elapsed: 00:00:00\n----------------------------------------------------------\n\nEnd testing: Dec 08 22:17 UTC\n"
+    }
+  ]
+}

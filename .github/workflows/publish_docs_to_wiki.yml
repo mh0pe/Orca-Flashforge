@@ -23,15 +23,16 @@ env:
 
 jobs:
   publish_docs_to_wiki:
-    if: ${{ !env.ACT }} # Skip if using `act`
     name: Publish docs to Wiki
     runs-on: ubuntu-latest
     steps:  
       - name: Checkout repository
+        if: ${{ !env.ACT }} # Skip if using `act`; env is available at step scope.
         uses: actions/checkout@v4
 
       # 1. Clone the current wiki master branch to a folder named `tmp_wiki`
       - name: Pull content from wiki
+        if: ${{ !env.ACT }}
         run: |
           git config --global user.name "$USER_NAME"
           git config --global user.email "$USER_NAME"@users.noreply.github.com
@@ -39,6 +40,7 @@ jobs:
       # 4. Synchronize differences between `doc` & `tmp_wiki`
       # 5. Push new Wiki content
       - name: Push main repo content to wiki
+        if: ${{ !env.ACT }}
         run: |
           rsync -av --delete doc/ tmp_wiki/ --exclude .git
           cd tmp_wiki

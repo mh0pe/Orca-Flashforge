@@ -1,0 +1,250 @@
+{
+  "scope": "Both native SDK builds configured successfully, then failed the wxHTML help dependency guard before native SDK probe or production GUI execution",
+  "repository": "mh0pe/Orca-Flashforge",
+  "run_id": 48181794495,
+  "head_sha": "7824949f9a6744f8a258a33b3c34827c62fb1833",
+  "checkout_merge_sha": "bb086c7213322dde094621a61980a3698abd8438",
+  "platforms": {
+    "macos": {
+      "job_id": 147889366350,
+      "artifact_id": 16227177118,
+      "artifact_zip_sha256": "7a7db2b04e3b74b443d8acb86d2a51a8b4b451d09dbd86295f38901a13f41724",
+      "sdk_result": {
+        "schema_version": 1,
+        "status": "failed",
+        "platform": "macOS-15.8.2-arm64-arm-64bit",
+        "source": {
+          "version": "3.2.12",
+          "url": "https://github.com/wxWidgets/wxWidgets/releases/download/v3.2.12/wxWidgets-3.2.12.tar.bz2",
+          "sha256": "a62719bb5e1dcc41c1a6fc1eecd499c7ee8521f70402c7b1bb3342a1e16344e0",
+          "digest_provenance": "https://api.github.com/repos/wxWidgets/wxWidgets/releases/tags/v3.2.12",
+          "official_asset_id": 625289824,
+          "observed_sha256": "a62719bb5e1dcc41c1a6fc1eecd499c7ee8521f70402c7b1bb3342a1e16344e0"
+        },
+        "toolkit": "osx_cocoa",
+        "debug_level": 1,
+        "prefix": "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/wx-sdk/install",
+        "jobs": 3,
+        "builder_sha256": "f819793b069c90c870759b6f89e723b040ece03f7300586372aebb43ea36e58b",
+        "commands": [
+          {
+            "name": "configure",
+            "argv": [
+              "cmake",
+              "-S",
+              "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/wx-sdk/source/wxWidgets-3.2.12",
+              "-B",
+              "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/wx-sdk/build",
+              "-DCMAKE_INSTALL_PREFIX=/Users/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/wx-sdk/install",
+              "-G",
+              "Ninja",
+              "-DCMAKE_BUILD_TYPE=Release",
+              "-DCMAKE_CXX_STANDARD=17",
+              "-DwxBUILD_SHARED=ON",
+              "-DwxBUILD_MONOLITHIC=OFF",
+              "-DwxBUILD_DEBUG_LEVEL=1",
+              "-DwxBUILD_INSTALL=ON",
+              "-DwxBUILD_PRECOMP=ON",
+              "-DwxBUILD_LOCALES=OFF",
+              "-DwxBUILD_SAMPLES=OFF",
+              "-DwxBUILD_TESTS=OFF",
+              "-DwxBUILD_DEMOS=OFF",
+              "-DwxBUILD_BENCHMARKS=OFF",
+              "-DwxBUILD_TOOLKIT=osx_cocoa",
+              "-DwxBUILD_WIN32_MSVC_NAMING=OFF",
+              "-DwxBUILD_INSTALL_PLATFORM_SUBDIR=OFF",
+              "-DwxBUILD_INSTALL_USE_SYMLINK=OFF",
+              "-DwxBUILD_USE_STATIC_RUNTIME=OFF",
+              "-DwxUSE_CLIPBOARD=ON",
+              "-DwxUSE_UIACTIONSIMULATOR=ON",
+              "-DwxUSE_IMAGE=ON",
+              "-DwxUSE_AUI=OFF",
+              "-DwxUSE_PROPGRID=OFF",
+              "-DwxUSE_RIBBON=OFF",
+              "-DwxUSE_STC=OFF",
+              "-DwxUSE_RICHTEXT=OFF",
+              "-DwxUSE_WEBVIEW=OFF",
+              "-DwxUSE_WEBREQUEST=OFF",
+              "-DwxUSE_MEDIACTRL=OFF",
+              "-DwxUSE_OPENGL=OFF",
+              "-DwxUSE_HTML=OFF",
+              "-DwxUSE_XRC=OFF",
+              "-DwxUSE_XML=OFF",
+              "-DwxUSE_REGEX=builtin",
+              "-DwxUSE_ZLIB=builtin",
+              "-DwxUSE_LIBJPEG=builtin",
+              "-DwxUSE_LIBPNG=builtin",
+              "-DwxUSE_LIBTIFF=builtin"
+            ],
+            "exit_code": 0
+          },
+          {
+            "name": "compiler-c",
+            "argv": [
+              "/usr/bin/cc",
+              "--version"
+            ],
+            "exit_code": 0
+          },
+          {
+            "name": "compiler-cxx",
+            "argv": [
+              "/usr/bin/c++",
+              "--version"
+            ],
+            "exit_code": 0
+          },
+          {
+            "name": "build",
+            "argv": [
+              "cmake",
+              "--build",
+              "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/wx-sdk/build",
+              "--parallel",
+              "3"
+            ],
+            "exit_code": 1
+          }
+        ],
+        "native_application_regression_passed": false,
+        "compilers": {
+          "C": {
+            "path": "/usr/bin/cc",
+            "version": "Apple clang version 17.0.0 (clang-1700.0.13.5)\nTarget: arm64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin"
+          },
+          "CXX": {
+            "path": "/usr/bin/c++",
+            "version": "Apple clang version 17.0.0 (clang-1700.0.13.5)\nTarget: arm64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin"
+          }
+        },
+        "error": "build failed with exit 1; see build.log",
+        "elapsed_seconds": 33.195
+      }
+    },
+    "windows": {
+      "job_id": 147889365709,
+      "artifact_id": 16227192217,
+      "artifact_zip_sha256": "222377943f3769de5b9297c8dc250c6d99400b61ab7b95afb55ad6f8f8c129ac",
+      "sdk_result": {
+        "schema_version": 1,
+        "status": "failed",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "source": {
+          "version": "3.2.12",
+          "url": "https://github.com/wxWidgets/wxWidgets/releases/download/v3.2.12/wxWidgets-3.2.12.tar.bz2",
+          "sha256": "a62719bb5e1dcc41c1a6fc1eecd499c7ee8521f70402c7b1bb3342a1e16344e0",
+          "digest_provenance": "https://api.github.com/repos/wxWidgets/wxWidgets/releases/tags/v3.2.12",
+          "official_asset_id": 625289824,
+          "observed_sha256": "a62719bb5e1dcc41c1a6fc1eecd499c7ee8521f70402c7b1bb3342a1e16344e0"
+        },
+        "toolkit": "msw",
+        "debug_level": 1,
+        "prefix": "D:\\a\\Orca-Flashforge\\Orca-Flashforge\\regression-results\\wx-sdk\\install",
+        "jobs": 3,
+        "builder_sha256": "f819793b069c90c870759b6f89e723b040ece03f7300586372aebb43ea36e58b",
+        "commands": [
+          {
+            "name": "configure",
+            "argv": [
+              "cmake",
+              "-S",
+              "D:\\a\\Orca-Flashforge\\Orca-Flashforge\\regression-results\\wx-sdk\\source\\wxWidgets-3.2.12",
+              "-B",
+              "D:\\a\\Orca-Flashforge\\Orca-Flashforge\\regression-results\\wx-sdk\\build",
+              "-DCMAKE_INSTALL_PREFIX=D:/a/Orca-Flashforge/Orca-Flashforge/regression-results/wx-sdk/install",
+              "-DCMAKE_C_COMPILER=gcc",
+              "-DCMAKE_CXX_COMPILER=g++",
+              "-G",
+              "Ninja",
+              "-DCMAKE_BUILD_TYPE=Release",
+              "-DCMAKE_CXX_STANDARD=17",
+              "-DwxBUILD_SHARED=ON",
+              "-DwxBUILD_MONOLITHIC=OFF",
+              "-DwxBUILD_DEBUG_LEVEL=1",
+              "-DwxBUILD_INSTALL=ON",
+              "-DwxBUILD_PRECOMP=ON",
+              "-DwxBUILD_LOCALES=OFF",
+              "-DwxBUILD_SAMPLES=OFF",
+              "-DwxBUILD_TESTS=OFF",
+              "-DwxBUILD_DEMOS=OFF",
+              "-DwxBUILD_BENCHMARKS=OFF",
+              "-DwxBUILD_TOOLKIT=msw",
+              "-DwxBUILD_WIN32_MSVC_NAMING=OFF",
+              "-DwxBUILD_INSTALL_PLATFORM_SUBDIR=OFF",
+              "-DwxBUILD_INSTALL_USE_SYMLINK=OFF",
+              "-DwxBUILD_USE_STATIC_RUNTIME=OFF",
+              "-DwxUSE_CLIPBOARD=ON",
+              "-DwxUSE_UIACTIONSIMULATOR=ON",
+              "-DwxUSE_IMAGE=ON",
+              "-DwxUSE_AUI=OFF",
+              "-DwxUSE_PROPGRID=OFF",
+              "-DwxUSE_RIBBON=OFF",
+              "-DwxUSE_STC=OFF",
+              "-DwxUSE_RICHTEXT=OFF",
+              "-DwxUSE_WEBVIEW=OFF",
+              "-DwxUSE_WEBREQUEST=OFF",
+              "-DwxUSE_MEDIACTRL=OFF",
+              "-DwxUSE_OPENGL=OFF",
+              "-DwxUSE_HTML=OFF",
+              "-DwxUSE_XRC=OFF",
+              "-DwxUSE_XML=OFF",
+              "-DwxUSE_REGEX=builtin",
+              "-DwxUSE_ZLIB=builtin",
+              "-DwxUSE_LIBJPEG=builtin",
+              "-DwxUSE_LIBPNG=builtin",
+              "-DwxUSE_LIBTIFF=builtin"
+            ],
+            "exit_code": 0
+          },
+          {
+            "name": "compiler-c",
+            "argv": [
+              "D:/a/_temp/msys64/ucrt64/bin/gcc.exe",
+              "--version"
+            ],
+            "exit_code": 0
+          },
+          {
+            "name": "compiler-cxx",
+            "argv": [
+              "D:/a/_temp/msys64/ucrt64/bin/g++.exe",
+              "--version"
+            ],
+            "exit_code": 0
+          },
+          {
+            "name": "build",
+            "argv": [
+              "cmake",
+              "--build",
+              "D:\\a\\Orca-Flashforge\\Orca-Flashforge\\regression-results\\wx-sdk\\build",
+              "--parallel",
+              "3"
+            ],
+            "exit_code": 1
+          }
+        ],
+        "native_application_regression_passed": false,
+        "compilers": {
+          "C": {
+            "path": "D:/a/_temp/msys64/ucrt64/bin/gcc.exe",
+            "version": "gcc.exe (Rev7, Built by MSYS2 project) 16.2.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+          },
+          "CXX": {
+            "path": "D:/a/_temp/msys64/ucrt64/bin/g++.exe",
+            "version": "g++.exe (Rev7, Built by MSYS2 project) 16.2.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+          }
+        },
+        "error": "build failed with exit 1; see build.log",
+        "elapsed_seconds": 28.515
+      }
+    }
+  },
+  "retained_archive": {
+    "file": "native-sdk-failures.tar.gz",
+    "size": 37267,
+    "sha256": "82253165c863aeefe0f74c1af050e6b74e0be560960224c4d99acda30f17be3f",
+    "entries": 16
+  },
+  "fix": "Add wxUSE_WXHTML_HELP=OFF to the private SDK builder options. Native verification after the change is pending."
+}

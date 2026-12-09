@@ -1,0 +1,84 @@
+{
+  "scope": "Read-only primary-source diagnosis supporting a bounded native fixture follow-up; no production or fixture edits were made by this reviewer.",
+  "wx_version": "3.2.12",
+  "reviewer": "independent collaborating agent /root/orca_unreachable_repairs",
+  "source_files": [
+    {
+      "name": "uiaction.h",
+      "source_url": "https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/include/wx/uiaction.h",
+      "sha256": "7b2a56790505619ae63054f586f5370ac12ac13f7417ffce2a3099b46dfca9c3",
+      "bytes": 3177
+    },
+    {
+      "name": "uiactioncmn.cpp",
+      "source_url": "https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/common/uiactioncmn.cpp",
+      "sha256": "fab87e186064e07e17f9b9bf5429eeac98721da6ed5c5af78062f8febf2232f3",
+      "bytes": 6673
+    },
+    {
+      "name": "uiaction_osx.cpp",
+      "source_url": "https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/osx/uiaction_osx.cpp",
+      "sha256": "49a774a9210e03a3cba76fce71f5a9c58e73e51c6e794681e77dab68affd8947",
+      "bytes": 8449
+    },
+    {
+      "name": "hid.cpp",
+      "source_url": "https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/osx/core/hid.cpp",
+      "sha256": "5a9074fa08266e8964dad171b8f4c23251a75cf8ed657a5d3fb2bbb277cc3d06",
+      "bytes": 23233
+    },
+    {
+      "name": "app.cpp",
+      "source_url": "https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/osx/carbon/app.cpp",
+      "sha256": "20908536534118cf0d9401c54680add0aa4620960bb0b1ca7491446e08f11321",
+      "bytes": 27019
+    }
+  ],
+  "observations": [
+    {
+      "source": "uiaction.h",
+      "finding": "Inline KeyDown/KeyUp forward to common Key with the corresponding down/up boolean."
+    },
+    {
+      "source": "uiactioncmn.cpp",
+      "finding": "Key posts modifier changes through SimulateModifiers separately from the requested key. Char calls down/up immediately without pumping and returns true without checking those results."
+    },
+    {
+      "source": "uiaction_osx.cpp",
+      "finding": "DoKey ignores its modifiers argument, creates a keyboard event with a null event source, posts it at kCGHIDEventTap and does not explicitly set per-event modifier flags."
+    },
+    {
+      "source": "app.cpp",
+      "finding": "The mapping sends WXK_CONTROL to kVK_Command on macOS; WXK_RAW_CONTROL maps to the physical Control key."
+    },
+    {
+      "source": "hid.cpp",
+      "finding": "wxGetKeyState queries CGEventSourceKeyState with kCGEventSourceStateCombinedSessionState."
+    }
+  ],
+  "native_failed_observation": {
+    "run": 48197440048,
+    "merge_checkout": "f71c28246389c4b6cc54d89907fcbf3b4246747f",
+    "log_sha256": "412cc290819ef0deef6587bc1eb248cb84bb4db750f02c68aa65b0fa07a65cfc",
+    "lines": [
+      "NATIVE_CLICK target=FFTextCtrl.editor wanted=129,128 before=10,10 actual=129,128",
+      "NATIVE_PASTE value=avb count=3/5 caret=2 events=1 editor_focus=1",
+      "FAIL native_keyboard_and_paste: actual keyboard paste bounded completed_cases=6 assertions=85"
+    ]
+  },
+  "inference": "The observed ordinary v establishes keyboard delivery without Command effect. Separate modifier posting with no intervening native-state observation can explain this, but source inspection alone does not establish timing as the exclusive cause.",
+  "recommended_bounded_fixture_sequence": [
+    "Require Command initially up; post explicit WXK_CONTROL down without a modifiers argument.",
+    "Pump the native loop and assert wxGetKeyState(WXK_CONTROL) before creating V events.",
+    "Post explicit V down/up and pump while Command remains held.",
+    "Release Command, pump, and verify that native Command state is up.",
+    "Retain the original native paste value/caret assertions as the decisive behavioral result."
+  ],
+  "cleanup_contract": "On every exception path, attempt release of V if its down was attempted and Command if its down was attempted. Cleanup during unwinding must not throw. Normal completion verifies actual release.",
+  "limits": [
+    "No staged modifier gesture was executed on macOS as part of this read-only review.",
+    "The source does not guarantee that waiting makes the V event inherit Command flags; a native rerun must establish the outcome.",
+    "Do not substitute direct application handlers or credit original-source coverage."
+  ],
+  "primary_api_reference": "https://developer.apple.com/documentation/coregraphics/cgevent/init(keyboardeventsource:virtualkey:keydown:)?language=objc"
+}

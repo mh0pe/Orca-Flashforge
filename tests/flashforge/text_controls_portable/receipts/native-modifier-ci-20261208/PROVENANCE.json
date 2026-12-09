@@ -1,0 +1,135 @@
+{
+  "run_id": 48197440048,
+  "url": "https://github.com/mh0pe/Orca-Flashforge/actions/runs/48197440048",
+  "published_head": "57f82d2cae27986e619e1264a6e7e6731ea906ae",
+  "merge_checkout": "f71c28246389c4b6cc54d89907fcbf3b4246747f",
+  "archived_inputs_local_commit": "66524fdc24ca4d78aef90902d61a677cf9a8e178",
+  "archive": {
+    "file": "native-evidence.tar.gz",
+    "bytes": 1630130,
+    "sha256": "1558c186aec7ad0460045a70a944b0f38f294eda13505fbd411328812562e456",
+    "manifest_entries": 93
+  },
+  "platforms": {
+    "macos": {
+      "job_id": 147940794059,
+      "artifact_id": 16234378126,
+      "zip_bytes": 1734355,
+      "zip_sha256": "39dbe251131f1e7a1ed3060b2a3bc2a6f321d3f8ddb6bfb4c41c6c2ea0be88af",
+      "native_status": "failed",
+      "result_status": "native_failed",
+      "native_environment": "wx=wxWidgets 3.2.12 port=wxMac wx_debug_level=1",
+      "sources_sha256": {
+        "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": "2ef588896ca24703b567f422f67f32395faae313f656ac9ff7bc03e75da92043",
+        "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": "eeed5c9222d80d300835007f39d99b00360ed9281963c8b1359ef7da561c5b2b",
+        "tests/flashforge/text_controls_portable/CMakeLists.txt": "9e22662657880d0de07efcb72304583406f3c3beecac9de2b7cefd80e4fbd268",
+        "tests/flashforge/text_controls_portable/test_fftextctrl.cpp": "8564b4a239bc285f904c88d7564396ee88763aefab64445dd3302847d9709418",
+        "tests/flashforge/text_controls_portable/assertions_enabled.cmake": "2479183268bbecc043f435fe769329e88a37f594f1b1ca8136f588906b4d5ae8",
+        "tests/flashforge/text_controls_portable/capture_cocoa.hpp": "907e8344d0aee76728232bc4d3be7b91bb49994d1b0c750b68e8595987f68ab2",
+        "tests/flashforge/text_controls_portable/capture_cocoa.mm": "cc837443b11a732a9b51202efd33992eec73220d790c9d7632a8b8f7818dffd7",
+        "tests/flashforge/text_controls_portable/run_native.py": "71ae6773fcf6751381af5cf136fddd11d48a229a6a0b17a2571b5aa36ce3fa61",
+        "tests/flashforge/text_controls_portable/coverage_tools.py": "b9d6257e8aedce9ef17a1482d782f657c3f070d6d64d08348dd19913d951b33a",
+        "tests/flashforge/text_controls_portable/test_coverage_tools.py": "eb3132864975d2bbeb693aec5964aee158f127d1af13cb844836a515e9f304a7",
+        "tests/flashforge/text_controls_portable/run.py": "4639ce952a8a04bf63e89f3ef2c9476dc3a55bdd0dca1d96cd4e2d90092b0ef7"
+      },
+      "coverage_scope": "partial_or_failed_fixture",
+      "coverage": {
+        "backend": "llvm-source-coverage",
+        "export_format_version": "2.0.1",
+        "source": "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp",
+        "metrics": {
+          "branches": {
+            "count": 52,
+            "covered": 31,
+            "notcovered": 21,
+            "percent": 59.61538461538461
+          },
+          "functions": {
+            "count": 39,
+            "covered": 25,
+            "percent": 64.1025641025641
+          },
+          "instantiations": {
+            "count": 39,
+            "covered": 25,
+            "percent": 64.1025641025641
+          },
+          "lines": {
+            "count": 206,
+            "covered": 161,
+            "percent": 78.15533980582524
+          },
+          "mcdc": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0
+          },
+          "regions": {
+            "count": 105,
+            "covered": 81,
+            "notcovered": 24,
+            "percent": 77.14285714285715
+          }
+        },
+        "metric_semantics": "LLVM per-file summary, retaining native lines/functions/instantiations/regions/branches. Missing optional metrics are unavailable, not zero.",
+        "source_sha256": "2ef588896ca24703b567f422f67f32395faae313f656ac9ff7bc03e75da92043"
+      },
+      "sdk_status": "sdk_probe_passed"
+    },
+    "windows": {
+      "job_id": 147940794462,
+      "artifact_id": 16233839086,
+      "zip_bytes": 8059617,
+      "zip_sha256": "18d989904361010b9d1416839e051dc28e494bffc6b7fd6a0c8d71db4f6cfda2",
+      "native_status": "failed",
+      "result_status": "native_failed",
+      "native_environment": "wx=wxWidgets 3.2.12 port=wxMSW wx_debug_level=1",
+      "sources_sha256": {
+        "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": "2ef588896ca24703b567f422f67f32395faae313f656ac9ff7bc03e75da92043",
+        "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": "eeed5c9222d80d300835007f39d99b00360ed9281963c8b1359ef7da561c5b2b",
+        "tests/flashforge/text_controls_portable/CMakeLists.txt": "9e22662657880d0de07efcb72304583406f3c3beecac9de2b7cefd80e4fbd268",
+        "tests/flashforge/text_controls_portable/test_fftextctrl.cpp": "8564b4a239bc285f904c88d7564396ee88763aefab64445dd3302847d9709418",
+        "tests/flashforge/text_controls_portable/assertions_enabled.cmake": "2479183268bbecc043f435fe769329e88a37f594f1b1ca8136f588906b4d5ae8",
+        "tests/flashforge/text_controls_portable/capture_cocoa.hpp": "907e8344d0aee76728232bc4d3be7b91bb49994d1b0c750b68e8595987f68ab2",
+        "tests/flashforge/text_controls_portable/capture_cocoa.mm": "cc837443b11a732a9b51202efd33992eec73220d790c9d7632a8b8f7818dffd7",
+        "tests/flashforge/text_controls_portable/run_native.py": "71ae6773fcf6751381af5cf136fddd11d48a229a6a0b17a2571b5aa36ce3fa61",
+        "tests/flashforge/text_controls_portable/coverage_tools.py": "b9d6257e8aedce9ef17a1482d782f657c3f070d6d64d08348dd19913d951b33a",
+        "tests/flashforge/text_controls_portable/test_coverage_tools.py": "eb3132864975d2bbeb693aec5964aee158f127d1af13cb844836a515e9f304a7",
+        "tests/flashforge/text_controls_portable/run.py": "4639ce952a8a04bf63e89f3ef2c9476dc3a55bdd0dca1d96cd4e2d90092b0ef7"
+      },
+      "coverage_scope": "partial_or_failed_fixture",
+      "coverage": {
+        "backend": "gcov",
+        "export_format_version": "2",
+        "producer_version": "16.2.0",
+        "source": "D:/a/Orca-Flashforge/Orca-Flashforge/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp",
+        "metrics": {
+          "line_records": {
+            "count": 179,
+            "covered": 139
+          },
+          "unique_lines": {
+            "count": 179,
+            "covered": 139
+          },
+          "functions": {
+            "count": 39,
+            "covered": 24
+          },
+          "raw_branch_outcomes": {
+            "count": 304,
+            "covered": 131
+          }
+        },
+        "metric_semantics": "GCC emitted records; unique lines merge repeated line numbers. Raw branches include compiler exception edges.",
+        "source_sha256": "2ef588896ca24703b567f422f67f32395faae313f656ac9ff7bc03e75da92043"
+      },
+      "sdk_status": "sdk_probe_passed"
+    }
+  },
+  "macos_observation": "Actual pointer reaches target and real V reaches focused native editor, producing avb/counter3/5/caret2/event1 instead of bounded paste. Combined wx simulator modifier gesture did not deliver the intended paste.",
+  "windows_observation": "Actual pointer, editor focus and foreground HWND/PID are correct before the gesture. Value remains ab/counter2/5/caret1/events0. Foreground mismatch does not explain this attempt; the native paste was not observed.",
+  "followup": "Fixture separates native modifier down, checked held state, V down/up and checked release, with cleanup on failure. Actual corrected Mac/Windows result remains unexecuted.",
+  "historical_original_source_coverage_credit": false
+}

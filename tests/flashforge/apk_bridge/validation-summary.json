@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "suite": "apk_bridge_obj_contracts",
+  "status": "passed",
+  "source_scope": "four complete public-source translation units with three behavior repairs",
+  "baseline_ref": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "source_sha256": {
+    "src/slic3r/GUI/ConvertModel/CMLoadObj.cpp": "8a877c2a17ecf0daa7f393287b4f2085813132522dfffedc887a82ca8a1ff32a",
+    "src/slic3r/GUI/ConvertModel/CMSaveObj.cpp": "5bb357eb6741332cb9ae9d44b517e47ef34ad485253e59abe40266e2c7527262",
+    "src/libslic3r/Format/objparser.cpp": "89bfc36a7a37135c744c56527f12879fc9363e0dd11632e6b549b65619f14924",
+    "src/libslic3r/LocalesUtils.cpp": "b1487e525617bcf8d2c104a0442a7dbf50cfda6927a10b9a328e7fd3c7aeb23d"
+  },
+  "test_sha256": {
+    "tests/flashforge/apk_bridge/test_obj_contracts.cpp": "433b2746a8123ab2f6182d4916332f8e6e081b985b1be32d625ced24fe3cdaa7",
+    "tests/flashforge/apk_bridge/run.py": "711baf5a45084783957bf327e02f4a0b76154149912af3ec2593798abb84f642"
+  },
+  "cases": 1667,
+  "assertions": 5918,
+  "regression_controls": [
+    {
+      "group": "bounds",
+      "expected_failure": "OBJ out-of-range vertex accepted",
+      "rejected": true
+    },
+    {
+      "group": "relative-uv",
+      "expected_failure": "OBJ relative UV addresses different texels",
+      "rejected": true
+    },
+    {
+      "group": "material-colors",
+      "expected_failure": "distinct colors collapsed to duplicate material names",
+      "rejected": true
+    }
+  ],
+  "coverage": {
+    "src/slic3r/GUI/ConvertModel/CMLoadObj.cpp": {
+      "lines": 178,
+      "covered_lines": 105,
+      "branches": 416,
+      "covered_branches": 107,
+      "functions": 8,
+      "covered_functions": 7
+    },
+    "src/slic3r/GUI/ConvertModel/CMSaveObj.cpp": {
+      "lines": 92,
+      "covered_lines": 70,
+      "branches": 206,
+      "covered_branches": 73,
+      "functions": 7,
+      "covered_functions": 7
+    },
+    "src/libslic3r/Format/objparser.cpp": {
+      "lines": 761,
+      "covered_lines": 242,
+      "branches": 1504,
+      "covered_branches": 241,
+      "functions": 28,
+      "covered_functions": 5
+    },
+    "src/libslic3r/LocalesUtils.cpp": {
+      "lines": 27,
+      "covered_lines": 14,
+      "branches": 16,
+      "covered_branches": 2,
+      "functions": 5,
+      "covered_functions": 3
+    }
+  },
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "wx_version": "3.2.4",
+  "sanitizers": true,
+  "source_unchanged_during_run": true,
+  "original_apk_executed": false,
+  "original_native_baseline_coverage_credit": false,
+  "eligible_for_rebase": false,
+  "limits": [
+    "No APK, extracted private code, networking service, or printer is used.",
+    "These are repaired-source regressions, not additions to the unchanged-source historical aggregate.",
+    "Linux native wx file/image APIs and the original OBJ/MTL parsers execute; no GUI interaction is claimed.",
+    "Unentered methods, exception paths, other files and native Windows/macOS remain uncovered."
+  ],
+  "evidence_archive": {
+    "name": "orca-apk-bridge-evidence-20261208.tar.gz",
+    "bytes": 5534019,
+    "sha256": "8076ac82e293ba009770eb20a3f18c0871c3db6868788e2377e975548e0d462c",
+    "failed_first_attempt_retained": true
+  },
+  "compiler_input_closure": {
+    "public_inputs": 13,
+    "system_inputs": 985,
+    "public_compiler_inputs": [
+      {
+        "path": "src/boost/nowide/convert.hpp",
+        "bytes": 5251,
+        "sha256": "337954039d8742e58a2287fecd13aec69d8e1f6920044126e0a7cb4d49cfa2fe"
+      },
+      {
+        "path": "src/boost/nowide/cstdio.hpp",
+        "bytes": 2482,
+        "sha256": "b98366e3b2aa7ad9fa76d1d614e4ea1ad826c2473627409de218f192052b7f5e"
+      },
+      {
+        "path": "src/boost/nowide/stackstring.hpp",
+        "bytes": 3968,
+        "sha256": "1b5f2ac866212dc95b076266211e20b37e317e9d86dad0b668d04bd3dbc47e4f"
+      },
+      {
+        "path": "src/fast_float/fast_float.h",
+        "bytes": 93820,
+        "sha256": "24280241d934a8b0b5c50be25669c00ac1b4051182cfe4eac63d5d7d33187b71"
+      },
+      {
+        "path": "src/libslic3r/Format/objparser.cpp",
+        "bytes": 26979,
+        "sha256": "89bfc36a7a37135c744c56527f12879fc9363e0dd11632e6b549b65619f14924"
+      },
+      {
+        "path": "src/libslic3r/Format/objparser.hpp",
+        "bytes": 3411,
+        "sha256": "105448c76aac6abf717b4bbefea43c75038b9ab3067adeb41a459956efcdc641"
+      },
+      {
+        "path": "src/libslic3r/LocalesUtils.cpp",
+        "bytes": 2260,
+        "sha256": "b1487e525617bcf8d2c104a0442a7dbf50cfda6927a10b9a328e7fd3c7aeb23d"
+      },
+      {
+        "path": "src/libslic3r/LocalesUtils.hpp",
+        "bytes": 1273,
+        "sha256": "105d026963a90a97bad64744e846bb9e4e3b09e996eb9c2b7963edd57d77e687"
+      },
+      {
+        "path": "src/slic3r/GUI/ConvertModel/CMLoadObj.cpp",
+        "bytes": 10357,
+        "sha256": "8a877c2a17ecf0daa7f393287b4f2085813132522dfffedc887a82ca8a1ff32a"
+      },
+      {
+        "path": "src/slic3r/GUI/ConvertModel/CMLoadObj.hpp",
+        "bytes": 1580,
+        "sha256": "9c1975006c588e50416c45315fa1ce73b54ba630d270b38c0d3482b44f6731ad"
+      },
+      {
+        "path": "src/slic3r/GUI/ConvertModel/CMSaveObj.cpp",
+        "bytes": 4353,
+        "sha256": "5bb357eb6741332cb9ae9d44b517e47ef34ad485253e59abe40266e2c7527262"
+      },
+      {
+        "path": "src/slic3r/GUI/ConvertModel/CMSaveObj.hpp",
+        "bytes": 782,
+        "sha256": "f5a7af1b0504d36c0bd30f48beaef806192ac962e8d38baee0c896b4e0b74927"
+      },
+      {
+        "path": "src/slic3r/GUI/ConvertModel/ConvertModelDef.hpp",
+        "bytes": 2988,
+        "sha256": "523e68500e223a6d74c96a913fee502814447b32e24be2f243458ef045ce6898"
+      }
+    ],
+    "positive_profiles_match": true,
+    "source_hashes_match": true,
+    "fixture_hashes_match": true
+  },
+  "cmake_ctest": {
+    "platform": "linux",
+    "compiler": "GNU13.3.0",
+    "wx_version": "3.2.4",
+    "boost_version": "1.83.0",
+    "groups_passed": 3,
+    "groups_total": 3,
+    "macos_executed": false,
+    "windows_executed": false,
+    "cmake_sha256": "f650ca049adbb7efd1f64ce2e6b3f74aaf64247a67def6b9759fae342ca06c2d",
+    "archive": {
+      "name": "orca-apk-bridge-cmake-evidence-20261208.tar.gz",
+      "bytes": 865017,
+      "sha256": "a2b4b098a9a9e0001da7d374db42bc11fd0fb976215b8b39cbb52e7b0bb9ffdd"
+    }
+  }
+}

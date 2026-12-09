@@ -1,0 +1,14 @@
+{
+  "scope": "Failed first actual native macOS CI build; no GUI cases executed",
+  "repository": "mh0pe/Orca-Flashforge",
+  "run_id": 48177788669,
+  "job_id": 147872359624,
+  "artifact_id": 16225781380,
+  "artifact_zip_sha256": "60086b467263933b9c6eca30d4c2a4dc4a30b1c5eb619109ed3e8793cae1b7eb",
+  "files_sha256": {
+    "configure.log": "a7aadb874222448ab865e316dd23123666fd907e136a7370c84148df11edb96a",
+    "build.log": "20a280cbd595b570a68ee1239902dad4055b1d128ed76891b70635575b38018d",
+    "RESULT.json": "e3a92ba6036da241503bc445d4c9633bfe7a3c90862fcef3e9bf107ff084cf90",
+    "CMakeCache.txt": "7befba5a04d6854e5f8a1fbdb98f320475e6169fe7914d80952377926dacd769"
+  }
+}

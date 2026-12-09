@@ -1,6 +1,7 @@
 #include <cassert>
 
 #include "PresetBundle.hpp"
+#include "ProfileMetadata.hpp"
 #include "PrintConfig.hpp"
 #include "libslic3r.h"
 #include "Utils.hpp"
@@ -1567,9 +1568,19 @@ void PresetBundle::load_installed_filaments(AppConfig &config)
                 }
                 for (auto default_filament: printer_model->default_materials)
                 {
-                    Preset* filament = filaments.find_preset(default_filament, false, true);
-                    if (filament && filament->is_system)
+                    ProfileMetadata::DefaultIssue issue;
+                    Preset *filament = ProfileMetadata::resolve_default(default_filament,
+                        [&](const std::string &name) { return filaments.find_preset(name, false, true); },
+                        [](const Preset &candidate) { return candidate.is_system; },
+                        [&](const Preset &candidate) {
+                            return is_compatible_with_printer(PresetWithVendorProfile(candidate, candidate.vendor),
+                                                              PresetWithVendorProfile(printer, printer.vendor));
+                        }, issue);
+                    if (filament != nullptr)
                         compatible_filaments.insert(filament);
+                    else
+                        BOOST_LOG_TRIVIAL(warning) << __FUNCTION__ << ": default material " << default_filament
+                                                  << " for " << printer.name << ": " << ProfileMetadata::default_issue_text(issue);
                 }
                 //const PresetWithVendorProfile printer_with_vendor_profile = printers.get_preset_with_vendor_profile(printer);
                 //for (const Preset &filament : filaments)
@@ -1711,12 +1722,28 @@ void PresetBundle::load_selections(AppConfig &config, const PresetPreferences& p
     //BBS: set default print/filament profiles to BBL's default setting
     if (preferred_printer)
     {
+        auto valid_default = [&](PresetCollection &collection, const std::string &name) {
+            ProfileMetadata::DefaultIssue issue;
+            Preset *preset = ProfileMetadata::resolve_default(name,
+                [&](const std::string &candidate) { return collection.find_preset(candidate, false, true); },
+                [](const Preset &candidate) { return candidate.is_system; },
+                [&](const Preset &candidate) {
+                    return is_compatible_with_printer(PresetWithVendorProfile(candidate, candidate.vendor),
+                                                      PresetWithVendorProfile(*preferred_printer, preferred_printer->vendor));
+                }, issue);
+            if (preset == nullptr)
+                BOOST_LOG_TRIVIAL(warning) << __FUNCTION__ << ": default profile " << name << " for " << preferred_printer->name
+                                          << ": " << ProfileMetadata::default_issue_text(issue);
+            return preset != nullptr;
+        };
         const std::string& prefered_print_profile = preferred_printer->config.opt_string("default_print_profile");
-        if ((!initial_print_profile_name.compare("Default Setting")) && (prefered_print_profile.size() > 0))
+        if ((!initial_print_profile_name.compare("Default Setting")) && (prefered_print_profile.size() > 0) &&
+            valid_default(prints, prefered_print_profile))
             initial_print_profile_name = prefered_print_profile;
 
         const std::vector<std::string>& prefered_filament_profiles = preferred_printer->config.option<ConfigOptionStrings>("default_filament_profile")->values;
-        if ((!initial_filament_profile_name.compare("Default Filament")) && (prefered_filament_profiles.size() > 0))
+        if ((!initial_filament_profile_name.compare("Default Filament")) && (prefered_filament_profiles.size() > 0) &&
+            valid_default(filaments, prefered_filament_profiles[0]))
             initial_filament_profile_name = prefered_filament_profiles[0];
     }
 

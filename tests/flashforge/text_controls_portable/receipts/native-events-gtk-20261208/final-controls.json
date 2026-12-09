@@ -1,0 +1,58 @@
+{
+  "order": [
+    "037",
+    "038"
+  ],
+  "variants": {
+    "037": "final scoped native suppression",
+    "038": "final restored prior native boundary"
+  },
+  "runs": [
+    {
+      "index": "037",
+      "exit_code": 0,
+      "status": "passed",
+      "sources_unchanged": true,
+      "production_sha256": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293",
+      "fixture_sha256": "bedec94871e455e950e99814b4f12ef41e04fa9a09ea33d303e351281c4623bf",
+      "completed_cases": 15,
+      "assertions": 226,
+      "failure": null,
+      "native_observations": [
+        "NATIVE_CLICK target=FFTextCtrl.editor wanted=358,326 before=640,512 actual=358,326",
+        "NATIVE_PASTE_KEYS modifier_down=1",
+        "NATIVE_PASTE_KEYS modifier_released=1",
+        "NATIVE_PASTE value=aWXYb count=5/5 caret=4 events=1 parent_events=1 notified=aWXYb editor_focus=1",
+        "NATIVE_CLICK target=FFTextCtrl.hint wanted=358,326 before=358,326 actual=358,326",
+        "HINT_CLICK_RESULT delivered=1 editor=1 hint_shown=0 focus=FFTextCtrl.editor",
+        "COMPLETE cases=15 assertions=226"
+      ]
+    },
+    {
+      "index": "038",
+      "exit_code": 8,
+      "status": "native_failed",
+      "sources_unchanged": true,
+      "production_sha256": "2ef588896ca24703b567f422f67f32395faae313f656ac9ff7bc03e75da92043",
+      "fixture_sha256": "bedec94871e455e950e99814b4f12ef41e04fa9a09ea33d303e351281c4623bf",
+      "completed_cases": null,
+      "assertions": null,
+      "failure": {
+        "message": "native_keyboard_and_paste: native keyboard paste emits one final public event and one parent event",
+        "completed_cases": 6,
+        "assertions": 99
+      },
+      "native_observations": [
+        "NATIVE_CLICK target=FFTextCtrl.editor wanted=358,326 before=640,512 actual=358,326",
+        "NATIVE_PASTE_KEYS modifier_down=1",
+        "NATIVE_PASTE_KEYS modifier_released=1",
+        "NATIVE_PASTE value=aWXYb count=5/5 caret=4 events=2 parent_events=2 notified=aWXYb editor_focus=1"
+      ]
+    }
+  ],
+  "positive_inputs_unchanged_after_controls": true,
+  "same_fixture_for_all_runs": true,
+  "expected_outcomes": true,
+  "negative_failed_at_exact_event_count": true,
+  "all_other_source_inputs_identical": true
+}

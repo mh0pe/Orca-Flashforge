@@ -1,0 +1,383 @@
+[
+  {
+    "scriptId": "912",
+    "url": "orca-profile-defaults/resources/web/guide/22/22.js",
+    "functions": [
+      {
+        "functionName": "",
+        "ranges": [
+          {
+            "startOffset": 0,
+            "endOffset": 12929,
+            "count": 33
+          }
+        ],
+        "isBlockCoverage": true
+      },
+      {
+        "functionName": "OnInit",
+        "ranges": [
+          {
+            "startOffset": 204,
+            "endOffset": 304,
+            "count": 0
+          }
+        ],
+        "isBlockCoverage": false
+      },
+      {
+        "functionName": "RequestProfile",
+        "ranges": [
+          {
+            "startOffset": 306,
+            "endOffset": 493,
+            "count": 0
+          }
+        ],
+        "isBlockCoverage": false
+      },
+      {
+        "functionName": "HandleStudio",
+        "ranges": [
+          {
+            "startOffset": 710,
+            "endOffset": 884,
+            "count": 33
+          }
+        ],
+        "isBlockCoverage": true
+      },
+      {
+        "functionName": "GetFilamentShortname",
+        "ranges": [
+          {
+            "startOffset": 886,
+            "endOffset": 986,
+            "count": 204
+          }
+        ],
+        "isBlockCoverage": true
+      },
+      {
+        "functionName": "SortUI",
+        "ranges": [
+          {
+            "startOffset": 989,
+            "endOffset": 6575,
+            "count": 33
+          },
+          {
+            "startOffset": 1108,
+            "endOffset": 1223,
+            "count": 66
+          },
+          {
+            "startOffset": 1196,
+            "endOffset": 1220,
+            "count": 33
+          },
+          {
+            "startOffset": 2403,
+            "endOffset": 5334,
+            "count": 204
+          },
+          {
+            "startOffset": 3095,
+            "endOffset": 3132,
+            "count": 190
+          },
+          {
+            "startOffset": 3132,
+            "endOffset": 3613,
+            "count": 14
+          },
+          {
+            "startOffset": 3559,
+            "endOffset": 3598,
+            "count": 7
+          },
+          {
+            "startOffset": 3631,
+            "endOffset": 5331,
+            "count": 197
+          },
+          {
+            "startOffset": 3734,
+            "endOffset": 3899,
+            "count": 33
+          },
+          {
+            "startOffset": 4012,
+            "endOffset": 4189,
+            "count": 44
+          },
+          {
+            "startOffset": 4350,
+            "endOffset": 4611,
+            "count": 66
+          },
+          {
+            "startOffset": 4611,
+            "endOffset": 4900,
+            "count": 131
+          },
+          {
+            "startOffset": 4735,
+            "endOffset": 4750,
+            "count": 0
+          },
+          {
+            "startOffset": 4781,
+            "endOffset": 4833,
+            "count": 0
+          },
+          {
+            "startOffset": 4931,
+            "endOffset": 5179,
+            "count": 0
+          },
+          {
+            "startOffset": 5430,
+            "endOffset": 5630,
+            "count": 165
+          },
+          {
+            "startOffset": 5520,
+            "endOffset": 5627,
+            "count": 33
+          },
+          {
+            "startOffset": 5667,
+            "endOffset": 5731,
+            "count": 0
+          },
+          {
+            "startOffset": 5888,
+            "endOffset": 6098,
+            "count": 264
+          },
+          {
+            "startOffset": 5982,
+            "endOffset": 6095,
+            "count": 0
+          },
+          {
+            "startOffset": 6137,
+            "endOffset": 6201,
+            "count": 44
+          },
+          {
+            "startOffset": 6510,
+            "endOffset": 6573,
+            "count": 0
+          }
+        ],
+        "isBlockCoverage": true
+      },
+      {
+        "functionName": "ChooseAllMachine",
+        "ranges": [
+          {
+            "startOffset": 6578,
+            "endOffset": 6738,
+            "count": 0
+          }
+        ],
+        "isBlockCoverage": false
+      },
+      {
+        "functionName": "MachineClick",
+        "ranges": [
+          {
+            "startOffset": 6740,
+            "endOffset": 7045,
+            "count": 0
+          }
+        ],
+        "isBlockCoverage": false
+      },
+      {
+        "functionName": "ChooseAllFilament",
+        "ranges": [
+          {
+            "startOffset": 7047,
+            "endOffset": 7210,
+            "count": 0
+          }
+        ],
+        "isBlockCoverage": false
+      },
+      {
+        "functionName": "FilaClick",
+        "ranges": [
+          {
+            "startOffset": 7212,
+            "endOffset": 7519,
+            "count": 0
+          }
+        ],
+        "isBlockCoverage": false
+      },
+      {
+        "functionName": "ChooseAllVendor",
+        "ranges": [
+          {
+            "startOffset": 7521,
+            "endOffset": 7678,
+            "count": 0
+          }
+        ],
+        "isBlockCoverage": false
+      },
+      {
+        "functionName": "VendorClick",
+        "ranges": [
+          {
+            "startOffset": 7680,
+            "endOffset": 7980,
+            "count": 0
+          }
+        ],
+        "isBlockCoverage": false
+      },
+      {
+        "functionName": "SortFilament",
+        "ranges": [
+          {
+            "startOffset": 7984,
+            "endOffset": 9814,
+            "count": 0
+          }
+        ],
+        "isBlockCoverage": false
+      },
+      {
+        "functionName": "ChooseDefaultFilament",
+        "ranges": [
+          {
+            "startOffset": 9816,
+            "endOffset": 11228,
+            "count": 66
+          },
+          {
+            "startOffset": 10208,
+            "endOffset": 10432,
+            "count": 132
+          },
+          {
+            "startOffset": 10372,
+            "endOffset": 10429,
+            "count": 66
+          },
+          {
+            "startOffset": 10656,
+            "endOffset": 11208,
+            "count": 132
+          },
+          {
+            "startOffset": 11004,
+            "endOffset": 11149,
+            "count": 472
+          },
+          {
+            "startOffset": 11061,
+            "endOffset": 11104,
+            "count": 392
+          },
+          {
+            "startOffset": 11109,
+            "endOffset": 11145,
+            "count": 52
+          },
+          {
+            "startOffset": 11175,
+            "endOffset": 11205,
+            "count": 52
+          }
+        ],
+        "isBlockCoverage": true
+      },
+      {
+        "functionName": "SelectAllFilament",
+        "ranges": [
+          {
+            "startOffset": 11230,
+            "endOffset": 11404,
+            "count": 33
+          },
+          {
+            "startOffset": 11285,
+            "endOffset": 11340,
+            "count": 0
+          }
+        ],
+        "isBlockCoverage": true
+      },
+      {
+        "functionName": "ShowNotice",
+        "ranges": [
+          {
+            "startOffset": 11406,
+            "endOffset": 11578,
+            "count": 99
+          },
+          {
+            "startOffset": 11452,
+            "endOffset": 11510,
+            "count": 66
+          },
+          {
+            "startOffset": 11510,
+            "endOffset": 11576,
+            "count": 33
+          }
+        ],
+        "isBlockCoverage": true
+      },
+      {
+        "functionName": "ResponseFilamentResult",
+        "ranges": [
+          {
+            "startOffset": 11581,
+            "endOffset": 12266,
+            "count": 0
+          }
+        ],
+        "isBlockCoverage": false
+      },
+      {
+        "functionName": "ReturnPreviewPage",
+        "ranges": [
+          {
+            "startOffset": 12269,
+            "endOffset": 12456,
+            "count": 0
+          }
+        ],
+        "isBlockCoverage": false
+      },
+      {
+        "functionName": "GotoNetPluginPage",
+        "ranges": [
+          {
+            "startOffset": 12459,
+            "endOffset": 12585,
+            "count": 0
+          }
+        ],
+        "isBlockCoverage": false
+      },
+      {
+        "functionName": "FinishGuide",
+        "ranges": [
+          {
+            "startOffset": 12587,
+            "endOffset": 12923,
+            "count": 0
+          }
+        ],
+        "isBlockCoverage": false
+      }
+    ]
+  }
+]

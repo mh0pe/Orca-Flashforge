@@ -1,0 +1,41 @@
+{
+  "source_url": "https://github.com/wxWidgets/wxWidgets/releases/download/v3.2.12/wxWidgets-3.2.12.tar.bz2",
+  "archive_sha256": "a62719bb5e1dcc41c1a6fc1eecd499c7ee8521f70402c7b1bb3342a1e16344e0",
+  "qa": {
+    "source": "build/cmake/lib/qa/CMakeLists.txt",
+    "sha256": "756babebb4be7d085f94f917d4af21f02189a11f6153da9c958bf244dd3c3c3c"
+  },
+  "xml_library_consumers": {
+    "build/cmake/lib/xrc/CMakeLists.txt": {
+      "sha256": "8a39ee6322fd1e0c6c4ad0c0c94c4c035c200963422c60bc5234716926a1bcfd",
+      "conditions_and_links": [
+        "if(NOT wxUSE_XRC)",
+        "    return()",
+        "if(wxUSE_XML)",
+        "    wx_lib_link_libraries(wxxrc PRIVATE wxxml)",
+        "if(wxUSE_HTML)"
+      ]
+    },
+    "build/cmake/lib/richtext/CMakeLists.txt": {
+      "sha256": "4bb8997173e8c22fa7e0032a29baae5c9cbf304cdd65b812b8b3c74a5c6c9579",
+      "conditions_and_links": [
+        "if(NOT wxUSE_RICHTEXT)",
+        "    return()",
+        "wx_lib_link_libraries(wxrichtext PRIVATE wxhtml wxxml)"
+      ]
+    },
+    "build/cmake/lib/xml/CMakeLists.txt": {
+      "sha256": "5310b71db6a94dbe9171d7995c5186ed47c02601b166516c93500e32d5a04480",
+      "conditions_and_links": [
+        "if(NOT wxUSE_XML)",
+        "    return()",
+        "wx_add_library(wxxml IS_BASE ${XML_FILES})",
+        "wx_lib_link_libraries(wxxml PRIVATE ${EXPAT_LIBRARIES})",
+        "wx_lib_include_directories(wxxml ${EXPAT_INCLUDE_DIRS})"
+      ]
+    }
+  },
+  "native_build_after_fix_executed": false,
+  "resolution": "Disable the unused wxUSE_DEBUGREPORT option, which returns before creating wxQA; keep wxBUILD_DEBUG_LEVEL=1 and the native assertion probe unchanged.",
+  "other_consumers": "The release CMake files identify XRC and rich text as the other XML-library consumers; both are already disabled."
+}

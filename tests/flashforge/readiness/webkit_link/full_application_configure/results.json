@@ -1,0 +1,48 @@
+{
+  "returncode": 0,
+  "seconds": 3.8091006129980087,
+  "argv": [
+    "cmake",
+    "-S",
+    "/content/orca-rebase-20261208/source",
+    "-B",
+    "/content/orca-rebase-20261208/full-app-configure-webkit-final",
+    "-G",
+    "Ninja",
+    "-DCMAKE_BUILD_TYPE=Debug",
+    "-DCMAKE_CXX_FLAGS_DEBUG=-O0 -g1",
+    "-DCMAKE_C_FLAGS_DEBUG=-O0 -g1",
+    "-DSLIC3R_STATIC=OFF",
+    "-DSLIC3R_GTK=3",
+    "-DSLIC3R_PCH=ON",
+    "-DSLIC3R_BUILD_TESTS=ON",
+    "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+    "-DOPENVDB_FIND_MODULE_PATH=/usr/lib/x86_64-linux-gnu/cmake/OpenVDB",
+    "-Wno-dev"
+  ],
+  "source_base": "17bc6de1c7eb621c27383e53bf43d31682b6f1e7",
+  "source_overlay_sha256": {
+    "src/libslic3r/CMakeLists.txt": "f5f579ff0abb8a3209d407284a017bf5ebe14d6db2c0a6bc3dea66d3dd635a74",
+    "src/libslic3r/LocalesUtils.cpp": "5ed66994785d0b3361552dbb06ee0a349169a77f6791a7769d97d09d4e182191",
+    "src/slic3r/GUI/FlashForge/ModelApiDialog.cpp": "6e236c5c336e8c732a527a6bf793a0dc54f952eac8e130e0e4b67306d25cd8dc",
+    "src/slic3r/GUI/PhysicalPrinterDialog.cpp": "137c4f32e6724ef3805b29fba2fcd48095cca3c884464bdf5235a48732e1919e",
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293",
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": "eeed5c9222d80d300835007f39d99b00360ed9281963c8b1359ef7da561c5b2b",
+    "src/slic3r/CMakeLists.txt": "1dcb6a9840c78ea81d1849606747089223306252453c9ee583f0588679153846",
+    "cmake/modules/WxWebKit.cmake": "28126af27946a97e307cabd384242ef0c8f79f592372d29339e9ff6701ae21c4"
+  },
+  "source_unchanged_after_configure": true,
+  "log_sha256": "c4837f9d234df87f2ae42d33308e0a0f927e87798d90d658f6843ce6bd6c824c",
+  "full_application_compiled_or_linked": false,
+  "application_executed": false,
+  "original_source_coverage_credited": false,
+  "link_command_sha256": "e868ad2346bbb46cc8a667b8d1af0f68354b2926e8957bc5d4eb3e86bfb9c9aa",
+  "link_contains_webkit_4_1": true,
+  "link_contains_javascriptcore_4_1": true,
+  "compiler_commands": 629,
+  "compile_commands_sha256": "c2e649e5613a0ed8e3314ff9910f7cc4472aecd438c12d302a9b7c2c9110a7e7",
+  "selected_webkit_status": [
+    "-- Direct WebKit dependency for libslic3r_gui: webkit2gtk-4.1"
+  ],
+  "passed": true
+}

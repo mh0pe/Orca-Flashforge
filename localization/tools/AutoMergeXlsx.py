@@ -47,14 +47,16 @@ def _appendMsgStrLines(lines, msgStr, splitBySpace):
                 lines.append("\"" + msgStr + "\"\n")
             break
         if splitBySpace:
-            for i in range(maxLineLen, -1, -1):
-                if i == 0:
-                    lines.append("\"" + msgStr + "\"\n")
-                    break
-                elif msgStr[i].isspace() or msgStr[i] == '-':
+            for i in range(maxLineLen, 0, -1):
+                if msgStr[i].isspace() or msgStr[i] == '-':
                     lines.append("\"" + msgStr[:i + 1] + "\"\n")
                     msgStr = msgStr[i + 1:]
                     break
+            else:
+                # A long unbroken word is valid PO text. Emit it once instead
+                # of retrying the same unchanged input indefinitely.
+                lines.append("\"" + msgStr + "\"\n")
+                break
         else:
             lines.append("\"" + msgStr[:maxLineLen] + "\"\n")
             msgStr = msgStr[maxLineLen:]

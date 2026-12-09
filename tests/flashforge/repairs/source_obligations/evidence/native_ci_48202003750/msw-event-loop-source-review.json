@@ -1,0 +1,134 @@
+{
+  "scope": "Read-only independent source review of the Windows fixture message-dispatch failure and the narrow active-loop follow-up. No fixture, production or environment edits were made by this reviewer.",
+  "wx_version": "3.2.12",
+  "reviewer": "independent collaborating agent /root/orca_unreachable_repairs",
+  "source_files": [
+    {
+      "path": "src/common/appbase.cpp",
+      "source_url": "https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/common/appbase.cpp",
+      "sha256": "f421c017a11823326402ed646c58f4fe61acef9ff018ebe312a8bcf608354686",
+      "bytes": 40978
+    },
+    {
+      "path": "src/common/evtloopcmn.cpp",
+      "source_url": "https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/common/evtloopcmn.cpp",
+      "sha256": "bdabb1825717176051be919608e92a7d0fa9579e0f3434748fb9ab8c10ae646a",
+      "bytes": 13753
+    },
+    {
+      "path": "src/msw/evtloop.cpp",
+      "source_url": "https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/msw/evtloop.cpp",
+      "sha256": "a54a4a6cce5bb107cce3cf32bab4c889a4751250f7d6e426d6cfcfb63450e1c2",
+      "bytes": 13017
+    },
+    {
+      "path": "src/msw/app.cpp",
+      "source_url": "https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/msw/app.cpp",
+      "sha256": "0a3cde8f60f678542d4037ea444e7410307d49f7d1ef03f573fed8ea486fbb18",
+      "bytes": 32079
+    },
+    {
+      "path": "include/wx/evtloop.h",
+      "source_url": "https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/include/wx/evtloop.h",
+      "sha256": "4afc33d59aa1651d9f6b67bbb837c0ee22c1211a2dd45c70e196361b5af46dfa",
+      "bytes": 15407
+    },
+    {
+      "path": "include/wx/msw/evtloop.h",
+      "source_url": "https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/include/wx/msw/evtloop.h",
+      "sha256": "5787b97a19a9dbffe6a49b170113db8d63b4af16643606af0e10d97c89fe535c",
+      "bytes": 2471
+    },
+    {
+      "path": "include/wx/msw/app.h",
+      "source_url": "https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/include/wx/msw/app.h",
+      "sha256": "7b4b4d2d7fe3d273f97f95d57b721d9d0d27bd821c721c9c9694d1ca596b393d",
+      "bytes": 5059
+    },
+    {
+      "path": "src/msw/window.cpp",
+      "source_url": "https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/msw/window.cpp",
+      "sha256": "90f9c3f56b3dba011e5479bcab7ae6692b0083dbe115115c90fc0409d08ef7f1",
+      "bytes": 259763
+    }
+  ],
+  "native_failed_observation": {
+    "run": 48202003750,
+    "job": 147956412603,
+    "published_head": "24dd0a1046083e6b5639f2970fd0473dd51f2521",
+    "merge_checkout": "db94e52c1cc152bc21d51a827dfbc2d8d0c2ba0f",
+    "fixture_sha256": "bedec94871e455e950e99814b4f12ef41e04fa9a09ea33d303e351281c4623bf",
+    "log_sha256": "cacbc278766c8add89814dc88f8baf974cdb80d8b250d195fa51375b76c1f2c3",
+    "lines": [
+      "NATIVE_CLICK target=FFTextCtrl.editor wanted=140,163 before=512,384 actual=140,163",
+      "MSW_FOREGROUND before=0000000000030230 after=0000000000030230 frame=0000000000030230 thread_focus=00000000000500AA owner=3376 self=3376",
+      "NATIVE_PASTE_KEYS modifier_down=1",
+      "NATIVE_PASTE_KEYS modifier_released=1",
+      "NATIVE_PASTE value=ab count=2/5 caret=1 events=0 parent_events=0 notified=ab editor_focus=1",
+      "FAIL native_keyboard_and_paste: actual keyboard paste bounded completed_cases=6 assertions=91"
+    ]
+  },
+  "source_chain": [
+    {
+      "source": "src/common/appbase.cpp",
+      "routine": "wxAppConsoleBase::Yield",
+      "finding": "Without an active loop, Yield creates a temporary main loop and calls its Yield method without activating it.",
+      "excerpt": "wxScopedPtr<wxEventLoopBase> tmpLoop(CreateMainLoop());\nreturn tmpLoop->Yield(onlyIfNeeded);"
+    },
+    {
+      "source": "src/common/evtloopcmn.cpp",
+      "routine": "wxEventLoopBase constructors, Yield, YieldFor and Run",
+      "finding": "Constructors leave the active-loop pointer unchanged. YieldFor dispatches through DoYieldFor without activating the loop. Run normally establishes a wxEventLoopActivator."
+    },
+    {
+      "source": "src/msw/app.cpp",
+      "routine": "wxGUIAppTraits::CreateEventLoop",
+      "finding": "Returns a newly constructed wxEventLoop without activating it."
+    },
+    {
+      "source": "include/wx/msw/evtloop.h",
+      "routine": "wxGUIEventLoop constructor",
+      "finding": "The constructor body is empty and introduces no separate activation."
+    },
+    {
+      "source": "src/msw/evtloop.cpp",
+      "routine": "wxGUIEventLoop::DoYieldFor",
+      "finding": "Recognizes keyboard, character and paste messages as user input. Its normal processing branch calls wxTheApp->Dispatch and breaks when that returns false.",
+      "excerpt": "if ( !wxTheApp->Dispatch() )\n    break;"
+    },
+    {
+      "source": "src/common/appbase.cpp",
+      "routine": "wxAppConsoleBase::Dispatch",
+      "finding": "Dispatch queries the active loop and returns false when it is absent. The MSW application class does not override this method.",
+      "excerpt": "return loop && loop->Dispatch();"
+    },
+    {
+      "source": "src/msw/evtloop.cpp",
+      "routine": "wxGUIEventLoop::ProcessMessage / PreProcessMessage",
+      "finding": "After a real Dispatch, the GUI loop performs native control preprocessing and then TranslateMessage/DispatchMessage when the message is not consumed. Text controls may preserve their own Ctrl-C/V/X handling before parent accelerators."
+    },
+    {
+      "source": "src/msw/window.cpp",
+      "routine": "wxMSWKeyboard::WXToVK / wxGetKeyState",
+      "finding": "V maps through VkKeyScan to its Windows virtual key. wxGetKeyState observes GetAsyncKeyState, which can reflect injected Control down/up independently of whether the fixture consumes its queued messages."
+    }
+  ],
+  "diagnosis": {
+    "demonstrated_fixture_omission": "The tested main initializes wx and directly runs fixture cases. It neither runs nor explicitly activates an event loop.",
+    "source_consequence": "When the active loop is null, the pinned Windows Yield path cannot dispatch queued user input through wxTheApp->Dispatch. The source path accounts for observed native key state without corresponding text events.",
+    "runtime_limit": "The failed native run did not log the active-loop pointer. The diagnosis binds the fixture omission to the exact pinned source path; the corrected Windows execution remains the behavioral validation gate."
+  },
+  "reviewed_followup": {
+    "fixture_sha256": "3a3e7815283102c5586d53ef696f5f48a5e46b03d991bb72e7dda5bed37a225c",
+    "change": "Include wx/evtloop.h, construct a wxGUIEventLoop and wxEventLoopActivator in the existing inner GUI scope before the frame, and assert/log the active-loop identity.",
+    "lifetime_review": "Reverse destruction disposes the frame before the activator and loop. Existing queued-child cleanup runs while the loop remains active. Both loop objects leave scope before wxEntryCleanup, including exception unwinding.",
+    "preserved_contracts": "The existing input injector, held/released key checks, pump and all value/caret/notification/raster/focus/lifetime gates are unchanged.",
+    "review_outcome": "No blocking issue found in the actual narrow fixture diff.",
+    "native_followup_executed_by_this_review": false
+  },
+  "limits": [
+    "A source review does not substitute for the corrected Windows native execution.",
+    "No SendInput replacement, direct application-handler call, desktop change or security-policy change is introduced.",
+    "This review adds no production coverage credit and does not change frozen original-source evidence."
+  ]
+}

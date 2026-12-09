@@ -1,0 +1,33 @@
+{
+  "source_url": "https://github.com/wxWidgets/wxWidgets/releases/download/v3.2.12/wxWidgets-3.2.12.tar.bz2",
+  "archive_sha256": "a62719bb5e1dcc41c1a6fc1eecd499c7ee8521f70402c7b1bb3342a1e16344e0",
+  "files": {
+    "include/wx/chkconf.h": {
+      "sha256": "1c68e8d7c3ae1e4556838bf5e50c0e5fa8d1a96157ea86634ad605ef54cd4f91"
+    },
+    "build/cmake/options.cmake": {
+      "sha256": "5cdd66a23dd23c4659e0293cc0307577c7416feeb887ba60752d5bc3fb24c0bb"
+    }
+  },
+  "reviewed_dependencies": [
+    {
+      "disabled": "wxUSE_HTML",
+      "dependent": "wxUSE_WXHTML_HELP",
+      "action": "Explicitly disable wxUSE_WXHTML_HELP; keep general HELP enabled",
+      "source_line": 1938
+    },
+    {
+      "disabled": "wxUSE_HTML",
+      "dependent": "wxUSE_RICHTEXT",
+      "action": "Already disabled",
+      "source_line": 2410
+    },
+    {
+      "disabled": "wxUSE_XML",
+      "dependent": "wxUSE_XRC",
+      "action": "Already disabled",
+      "source_line": 2241
+    }
+  ],
+  "native_build_after_fix_executed": false
+}

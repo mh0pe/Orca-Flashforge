@@ -156,7 +156,7 @@ function SortUI()
 				
 				for( let b=0;b<nNozzle;b++ )
 				{
-					let nowModel= OneName+"++"+NozzleArray[b];
+					let nowModel= '['+OneName+"++"+NozzleArray[b]+']';
 					if(fModel.indexOf(nowModel)>=0)
 					{
 						bFind=true;
@@ -474,7 +474,7 @@ function ChooseDefaultFilament()
 		let OneFF=OneNode.getElementsByTagName("input")[0];
 		$(OneFF).prop("checked",false);
 		
-	    let filamentList=GetFilamentShortname(OneFF.getAttribute("filalist")); 
+	    let filamentList=OneFF.getAttribute("filalist");
 		//alert(filamentList);
 		let filamentArray=filamentList.split(';')
 		

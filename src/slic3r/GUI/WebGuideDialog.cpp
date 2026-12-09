@@ -899,90 +899,10 @@ bool GuideFrame::run()
         return false;
 }
 
-int GuideFrame::GetFilamentInfo( std::string VendorDirectory, json & pFilaList, std::string filepath, std::string &sVendor, std::string &sType)
-{
-    //GetStardardFilePath(filepath);
-    BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << " GetFilamentInfo:VendorDirectory - " << VendorDirectory << ", Filepath - "<<filepath;
-
-    try {
-        std::string contents;
-        LoadFile(filepath, contents);
-        BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << ": Json Contents: " << contents;
-        json jLocal = json::parse(contents);
-
-        if (sVendor == "") {
-            if (jLocal.contains("filament_vendor"))
-                sVendor = jLocal["filament_vendor"][0];
-            else {
-                BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << filepath << " - Not Contains filament_vendor";
-            }
-        }
-
-        if (sType == "") {
-            if (jLocal.contains("filament_type"))
-                sType = jLocal["filament_type"][0];
-            else {
-                BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << filepath << " - Not Contains filament_type";
-            }
-        }
-
-        if (sVendor == "" || sType == "")
-        {
-            if (jLocal.contains("inherits")) {
-                std::string FName = jLocal["inherits"];
-
-                if (!pFilaList.contains(FName)) { 
-                    BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << "pFilaList - Not Contains inherits filaments: " << FName;
-                    return -1; 
-                }
-
-                std::string FPath = pFilaList[FName]["sub_path"];
-                BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << " Before Format Inherits Path: VendorDirectory - " << VendorDirectory << ", sub_path - " << FPath;
-                wxString strNewFile = wxString::Format("%s%c%s", wxString(VendorDirectory.c_str(), wxConvUTF8), boost::filesystem::path::preferred_separator, FPath);
-                boost::filesystem::path inherits_path(w2s(strNewFile));
-                if (!boost::filesystem::exists(inherits_path))
-                    inherits_path = (boost::filesystem::path(m_OrcaFilaLibPath) / boost::filesystem::path(FPath)).make_preferred();
-
-                //boost::filesystem::path nf(strNewFile.c_str());
-                if (boost::filesystem::exists(inherits_path))
-                    return GetFilamentInfo(VendorDirectory,pFilaList, inherits_path.string(), sVendor, sType);
-                else {
-                    BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << " inherits File Not Exist: " << inherits_path;
-                    return -1;
-                }
-            } else {
-                BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << filepath << " - Not Contains inherits";
-                if (sType == "") {
-                    BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << "sType is Empty";
-                    return -1;
-                }
-                else
-                    sVendor = "Generic";
-                    return 0;
-            }
-        }
-        else
-            return 0;
-    }
-    catch(nlohmann::detail::parse_error &err) {
-        BOOST_LOG_TRIVIAL(error) << __FUNCTION__<< ": parse "<<filepath <<" got a nlohmann::detail::parse_error, reason = " << err.what();
-        return -1;
-    }
-    catch (std::exception &e)
-    {
-        // wxLogMessage("GUIDE: load_profile_error  %s ", e.what());
-        // wxMessageBox(e.what(), "", MB_OK);
-        BOOST_LOG_TRIVIAL(error) << __FUNCTION__<< ": parse " << filepath <<" got exception: "<<e.what();
-        return -1;
-    }
-
-    return 0;
-}
-
-
 int GuideFrame::LoadProfile()
 {
     try {
+        m_OrcaFilamentProfiles.clear();
         m_ProfileJson             = json::parse("{}");
         m_ProfileJson["model"]    = json::array();
         m_ProfileJson["machine"]  = json::object();
@@ -1009,10 +929,8 @@ int GuideFrame::LoadProfile()
         auto filament_library_name = boost::filesystem::path(PresetBundle::ORCA_FILAMENT_LIBRARY).replace_extension(".json");
         if (boost::filesystem::exists(vendor_dir / filament_library_name)) {
             LoadProfileFamily(PresetBundle::ORCA_FILAMENT_LIBRARY, (vendor_dir / filament_library_name).string());
-            m_OrcaFilaLibPath = (vendor_dir / PresetBundle::ORCA_FILAMENT_LIBRARY).string();
         } else {
             LoadProfileFamily(PresetBundle::ORCA_FILAMENT_LIBRARY, (rsrc_vendor_dir / filament_library_name).string());
-            m_OrcaFilaLibPath = (rsrc_vendor_dir / PresetBundle::ORCA_FILAMENT_LIBRARY).string();
         }
         loaded_vendors.insert(PresetBundle::ORCA_FILAMENT_LIBRARY);
 
@@ -1047,8 +965,81 @@ int GuideFrame::LoadProfile()
                 loaded_vendors.insert(w2s(strVendor));
             }
         }
+        // Resolve compatibility only after all vendors' printers are available.
+        // Otherwise a valid cross-vendor list can appear empty and become global.
+        auto &guide_filaments = m_ProfileJson["filament"];
+        for (auto it = guide_filaments.begin(); it != guide_filaments.end();) {
+            json &filament = it.value();
+            const std::string condition = filament.value("compatible_printers_condition", std::string());
+            if (filament["compatible_printers"].empty() && !condition.empty()) {
+                PresetBundle &bundle = *wxGetApp().preset_bundle;
+                const Preset *loaded = bundle.filaments.find_preset(it.key(), false, true);
+                if (loaded != nullptr) {
+                    for (auto machine = m_ProfileJson["machine"].begin(); machine != m_ProfileJson["machine"].end(); ++machine) {
+                        const Preset *printer = bundle.printers.find_preset(machine.key(), false, true);
+                        if (printer != nullptr && is_compatible_with_printer(PresetWithVendorProfile(*loaded, loaded->vendor),
+                                                                            PresetWithVendorProfile(*printer, printer->vendor)))
+                            filament["compatible_printers"].push_back(machine.key());
+                    }
+                }
+                if (filament["compatible_printers"].empty()) {
+                    BOOST_LOG_TRIVIAL(warning) << __FUNCTION__ << ": cannot resolve conditional filament for the guide: " << it.key();
+                    it = guide_filaments.erase(it);
+                    continue;
+                }
+            }
+            auto models = ProfileMetadata::model_list(filament, m_ProfileJson["machine"]);
+            if (!models) {
+                BOOST_LOG_TRIVIAL(warning) << __FUNCTION__ << ": skipping guide filament " << it.key() << ": " << models.error;
+                it = guide_filaments.erase(it);
+                continue;
+            }
+            filament["models"] = std::move(models.value);
+            ++it;
+        }
 
-
+        // Model defaults are exact preset names in PresetBundle. Do not expose
+        // templates or short-name guesses as automatic selections in the guide.
+        for (auto &model : m_ProfileJson["model"]) {
+            const std::string model_name = model.at("model").get<std::string>();
+            const std::string vendor_name = model.at("vendor").get<std::string>();
+            std::vector<std::string> defaults;
+            const std::string configured_defaults = model.at("materials").get<std::string>();
+            std::string valid_defaults;
+            if (!unescape_strings_cstyle(configured_defaults, defaults))
+                BOOST_LOG_TRIVIAL(warning) << __FUNCTION__ << ": invalid default_materials for " << model_name;
+            else for (const std::string &name : defaults) {
+                if (name.empty())
+                    continue;
+                ProfileMetadata::DefaultIssue issue;
+                const json *resolved = ProfileMetadata::resolve_default(name,
+                    [&](const std::string &candidate) -> const json * {
+                        auto found = guide_filaments.find(candidate);
+                        return found == guide_filaments.end() ? nullptr : &found.value();
+                    },
+                    [](const json &candidate) { return ProfileMetadata::is_instantiated(candidate); },
+                    [&](const json &candidate) {
+                        const std::string models = candidate.at("models").get<std::string>();
+                        for (const auto &machine : m_ProfileJson["machine"]) {
+                            if (machine.at("vendor") != vendor_name || machine.at("model") != model_name)
+                                continue;
+                            const std::string key = "[" + model_name + "++" + machine.at("nozzle").get<std::string>() + "]";
+                            if (models.empty() || models.find(key) != std::string::npos)
+                                return true;
+                        }
+                        return false;
+                    }, issue);
+                if (resolved == nullptr) {
+                    BOOST_LOG_TRIVIAL(warning) << __FUNCTION__ << ": default_materials " << name << " for " << model_name
+                                              << ": " << ProfileMetadata::default_issue_text(issue);
+                    continue;
+                }
+                if (!valid_defaults.empty())
+                    valid_defaults += ';';
+                valid_defaults += name;
+            }
+            model["materials"] = std::move(valid_defaults);
+        }
 
         const auto enabled_filaments = wxGetApp().app_config->has_section(AppConfig::SECTION_FILAMENTS) ? wxGetApp().app_config->get_section(AppConfig::SECTION_FILAMENTS) : std::map<std::string, std::string>();
         m_appconfig_new.set_vendors(*wxGetApp().app_config);
@@ -1202,108 +1193,80 @@ int GuideFrame::LoadProfileFamily(std::string strVendor, std::string strFilePath
             m_ProfileJson["model"].push_back(OneModel);
         }
 
-        // BBS:Machine
-        json pmachine = jLocal["machine_list"];
-        nsize         = pmachine.size();
-        BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << boost::format(",  got %1% machines") % nsize;
-        for (int n = 0; n < nsize; n++) {
-            json OneMachine = pmachine.at(n);
-
-            std::string s1 = OneMachine["name"];
-            std::string s2 = OneMachine["sub_path"];
-
-            // wxString ModelFilePath = wxString::Format("%s\\%s\\%s", strFolder, strVendor, s2);
-            boost::filesystem::path sub_path = boost::filesystem::absolute(vendor_dir / s2).make_preferred();
-            std::string             sub_file = sub_path.string();
-            LoadFile(sub_file, contents);
-            json pm = json::parse(contents);
-
-            std::string strInstant = pm["instantiation"];
-            if (strInstant.compare("true") == 0) {
-                OneMachine["model"] = pm["printer_model"];
-                OneMachine["nozzle"] = pm["nozzle_diameter"][0];
-
-                m_ProfileJson["machine"][s1]=OneMachine;
+        // Read each family once and index it by the name used by PresetBundle,
+        // not the manifest's display label. Parents may follow their children.
+        auto read_profiles = [&](const char *list_key, ProfileMetadata::Documents &profiles,
+                                 std::map<std::string, json> &entries) {
+            for (const auto &manifest : jLocal.value(list_key, json::array())) {
+                const std::string sub_path = manifest.at("sub_path").get<std::string>();
+                const std::string sub_file = boost::filesystem::absolute(vendor_dir / sub_path).make_preferred().string();
+                std::string profile_contents;
+                if (!LoadFile(sub_file, profile_contents))
+                    throw std::runtime_error("Cannot read profile: " + sub_file);
+                json profile = json::parse(profile_contents);
+                const std::string name = ProfileMetadata::add_profile(profiles, std::move(profile));
+                json entry = manifest;
+                if (entry.at("name") != name)
+                    BOOST_LOG_TRIVIAL(warning) << __FUNCTION__ << ": manifest label differs from runtime profile name: " << sub_file;
+                entry["name"] = name;
+                entries.emplace(name, std::move(entry));
             }
-        }
+        };
 
-        // BBS:Filament
-        json pFilament = jLocal["filament_list"];
-        json tFilaList = m_OrcaFilaList;
-        nsize          = pFilament.size();
-
-        for (int n = 0; n < nsize; n++) {
-            json OneFF = pFilament.at(n);
-
-            std::string s1    = OneFF["name"];
-            std::string s2    = OneFF["sub_path"];
-
-            tFilaList[s1] = OneFF;
-            BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << "Vendor: " << strVendor <<", tFilaList Add: " << s1;
-        }
-
-        int nFalse  = 0;
-        int nModel  = 0;
-        int nFinish = 0;
-        BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << boost::format(",  got %1% filaments") % nsize;
-        for (int n = 0; n < nsize; n++) {
-            json OneFF = pFilament.at(n);
-
-            std::string s1 = OneFF["name"];
-            std::string s2 = OneFF["sub_path"];
-
-            if (!m_ProfileJson["filament"].contains(s1)) {
-                // wxString ModelFilePath = wxString::Format("%s\\%s\\%s", strFolder, strVendor, s2);
-                boost::filesystem::path sub_path = boost::filesystem::absolute(vendor_dir / s2).make_preferred();
-                std::string             sub_file = sub_path.string();
-                LoadFile(sub_file, contents);
-                json pm = json::parse(contents);
-                
-                std::string strInstant = pm["instantiation"];
-                BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << "Load Filament:" << s1 << ",Path:" << sub_file << ",instantiation?" << strInstant;
-
-                if (strInstant == "true") {
-                    std::string sV;
-                    std::string sT;
-
-                    int nRet = GetFilamentInfo(vendor_dir.string(),tFilaList, sub_file, sV, sT);
-                    if (nRet != 0) { 
-                        BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << "Load Filament:" << s1 << ",GetFilamentInfo Failed, Vendor:" << sV << ",Type:"<< sT;
-                        continue; 
-                    }
-
-                    OneFF["vendor"] = sV;
-                    OneFF["type"]   = sT;
-
-                    OneFF["models"]   = "";
-
-                    json pPrinters = pm["compatible_printers"];
-                    int nPrinter   = pPrinters.size();
-                    std::string ModelList = "";
-                    for (int i = 0; i < nPrinter; i++)
-                    {
-                        std::string sP = pPrinters.at(i);
-                        if (m_ProfileJson["machine"].contains(sP))
-                        {
-                            std::string mModel = m_ProfileJson["machine"][sP]["model"];
-                            std::string mNozzle = m_ProfileJson["machine"][sP]["nozzle"];
-                            std::string NewModel = mModel + "++" + mNozzle;
-
-                            ModelList = (boost::format("%1%[%2%]") % ModelList % NewModel).str();
-                        }
-                    }
-
-                    OneFF["models"]    = ModelList;
-                    OneFF["selected"] = 0;
-
-                    m_ProfileJson["filament"][s1] = OneFF;
-                } else
-                    continue;
-
+        ProfileMetadata::Documents machine_profiles;
+        std::map<std::string, json> machine_entries;
+        read_profiles("machine_list", machine_profiles, machine_entries);
+        for (const auto &item : machine_profiles) {
+            if (!ProfileMetadata::is_instantiated(item.second))
+                continue;
+            auto resolved = ProfileMetadata::resolve(item.first, machine_profiles);
+            if (!resolved) {
+                BOOST_LOG_TRIVIAL(error) << __FUNCTION__ << ": " << item.first << ": " << resolved.error;
+                continue;
             }
+            json machine = machine_entries.at(item.first);
+            machine["vendor"] = strVendor;
+            machine["model"] = resolved.value.at("printer_model");
+            machine["nozzle"] = resolved.value.at("nozzle_diameter").at(0);
+            m_ProfileJson["machine"][item.first] = std::move(machine);
         }
-        if(strVendor == PresetBundle::ORCA_FILAMENT_LIBRARY)
-            m_OrcaFilaList = tFilaList;
+
+        ProfileMetadata::Documents filament_profiles;
+        std::map<std::string, json> filament_entries;
+        read_profiles("filament_list", filament_profiles, filament_entries);
+        for (const auto &item : filament_profiles) {
+            if (!ProfileMetadata::is_instantiated(item.second) || m_ProfileJson["filament"].contains(item.first))
+                continue;
+            auto resolved = ProfileMetadata::resolve(item.first, filament_profiles, m_OrcaFilamentProfiles);
+            if (!resolved) {
+                BOOST_LOG_TRIVIAL(error) << __FUNCTION__ << ": " << item.first << ": " << resolved.error;
+                continue;
+            }
+            const json &profile = resolved.value;
+            auto first_string = [&](const char *key) -> std::string {
+                auto value = profile.find(key);
+                if (value == profile.end() || (value->is_array() && value->empty()))
+                    return {};
+                return value->at(0).get<std::string>();
+            };
+            std::string type = first_string("filament_type");
+            if (type.empty()) {
+                BOOST_LOG_TRIVIAL(error) << __FUNCTION__ << ": missing filament_type: " << item.first;
+                continue;
+            }
+            std::string vendor = first_string("filament_vendor");
+            json filament = filament_entries.at(item.first);
+            filament["instantiation"] = "true";
+            filament["vendor"] = vendor.empty() ? "Generic" : vendor;
+            filament["type"] = type;
+            filament["compatible_printers"] = profile.value("compatible_printers", json::array());
+            filament["compatible_printers_condition"] = profile.value("compatible_printers_condition", std::string());
+            filament["models"] = "";
+            filament["selected"] = 0;
+            m_ProfileJson["filament"][item.first] = std::move(filament);
+        }
+        if (strVendor == PresetBundle::ORCA_FILAMENT_LIBRARY)
+            m_OrcaFilamentProfiles = std::move(filament_profiles);
 
         // process
         json pProcess = jLocal["process_list"];

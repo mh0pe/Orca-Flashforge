@@ -1,0 +1,8 @@
+Internal ctest changing into directory: /content/orca-path-repairs-4442750/cmake-configure
+Test project /content/orca-path-repairs-4442750/cmake-configure
+    Start 1: glb_repair_regressions
+1/1 Test #1: glb_repair_regressions ...........   Passed    0.09 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.10 sec

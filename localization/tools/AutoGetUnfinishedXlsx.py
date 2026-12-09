@@ -3,6 +3,7 @@ import traceback
 import openpyxl
 import polib
 from openpyxl.styles import Alignment
+from XlsxWriter import save_workbook
 
 def _getUnfinishedXlsx(poFileFath, xlsxFilePath):
     workbook = openpyxl.Workbook()
@@ -33,7 +34,7 @@ def _getUnfinishedXlsx(poFileFath, xlsxFilePath):
         for col in range(1, 5):
             worksheet.cell(row=row, column=col).alignment = alignment
 
-    workbook.save(xlsxFilePath)
+    save_workbook(workbook, xlsxFilePath)
 
 if __name__ == '__main__':
     try:

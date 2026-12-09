@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "source_kind": "repaired_production",
+  "historical_base": "4b84d2ceaae6958d71c82ad85572c92e63fdf8d3",
+  "checkout_commit": "d9e69302079fd7347936574948ba9a152036ad25",
+  "source_sha256": {
+    "removeFuzzyMsgStr.py": "06a094eac85ed629fe5a5fa98823dfa416c8faeaea5a68b02320e6422ab09001",
+    "getUnfinishedMsg.py": "15653564786c2c31bb6fe86987a4c53cbc33da6dde11e1441bdeb151f681d992",
+    "extractMsgId.py": "557dfdfd2c760001f3a07e48e92238e3d1a7b743ae867d9fec26da2c4216bec0",
+    "diffByMsgId.py": "624c1b406534eba2fdc5cdd3c26c22ec0de654051f5e0b07427a96c494a3e6e9",
+    "convertXlsxToPo.py": "b9cfa085f4c1884f592266747a90eb0805ca53fc213d3f0e8b358c927f014c6f",
+    "convertXlsxToMultiPo.py": "5f8e2fabc00480431138d07de0764e2793493f594bb1daa61ac3047eaf7b5373",
+    "convertPoToXlsx.py": "a872eb676fbd32f6914426cd5954542ffafbe5ecd8ed3ca363181e03bc8e9a63",
+    "PoRW.py": "8773325666020dd79939df4d4799367a0c5894114eaa411fd49970bc2bb45e96",
+    "AutoMergeXlsx.py": "498c54a9f5fe256a243b0f5e13a7ba3dc0ebac72a0a0bb027494d894150e0aa0",
+    "AutoMergeDestPo.py": "93c1857f149f9c0c8c94f06fcd06a4fa35cbede39e8340331e3024136a19bf95",
+    "AutoGetUnfinishedXlsx.py": "3e14a852283ae46b3089c71b8a9e65c5ce9fc1c7c71c5bef0a174d3d81b8c438",
+    "AutoConvertToXlsx.py": "343ba57342475598e2805d918340a03530cea557f1231a515bc9b72ed60b9e40"
+  },
+  "test_sha256": {
+    "tests/flashforge/repairs/source_obligations/run_localization.py": "f5529cec7fbeb21aac290856740e894b6f22fe15d23e8e9abdf45c4e10f82d31",
+    "tests/flashforge/repairs/source_obligations/test_localization_repairs.py": "56cfffa790c4a587bfa28daf550d62786d4bee875c853a815483f571ee029e1f",
+    "tests/flashforge/localization/test_localization.py": "9b3f9dab376d65faf5dddd3cc7872d56707c1b86fbf08102642e687e00d63a45"
+  },
+  "versions": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "coverage": "7.6.1",
+    "openpyxl": "3.1.5",
+    "polib": "1.2.0",
+    "et_xmlfile": "2.0.0"
+  },
+  "xml_backend": {
+    "lxml_enabled": false,
+    "xmlfile_module": "et_xmlfile.xmlfile",
+    "defusedxml_enabled": false,
+    "OPENPYXL_LXML": "False"
+  },
+  "cases": 39,
+  "failures": [],
+  "errors": [],
+  "coverage": {
+    "covered_lines": 587,
+    "num_statements": 587,
+    "percent_covered": 100.0,
+    "percent_covered_display": "100",
+    "missing_lines": 0,
+    "excluded_lines": 0,
+    "num_branches": 272,
+    "num_partial_branches": 0,
+    "covered_branches": 272,
+    "missing_branches": 0
+  },
+  "files": {
+    "localization/tools/AutoConvertToXlsx.py": {
+      "summary": {
+        "covered_lines": 14,
+        "num_statements": 14,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "num_branches": 4,
+        "num_partial_branches": 0,
+        "covered_branches": 4,
+        "missing_branches": 0
+      },
+      "missing_lines": [],
+      "missing_branches": [],
+      "excluded_lines": []
+    },
+    "localization/tools/AutoGetUnfinishedXlsx.py": {
+      "summary": {
+        "covered_lines": 41,
+        "num_statements": 41,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "num_branches": 12,
+        "num_partial_branches": 0,
+        "covered_branches": 12,
+        "missing_branches": 0
+      },
+      "missing_lines": [],
+      "missing_branches": [],
+      "excluded_lines": []
+    },
+    "localization/tools/AutoMergeDestPo.py": {
+      "summary": {
+        "covered_lines": 73,
+        "num_statements": 73,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "num_branches": 30,
+        "num_partial_branches": 0,
+        "covered_branches": 30,
+        "missing_branches": 0
+      },
+      "missing_lines": [],
+      "missing_branches": [],
+      "excluded_lines": []
+    },
+    "localization/tools/AutoMergeXlsx.py": {
+      "summary": {
+        "covered_lines": 109,
+        "num_statements": 109,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "num_branches": 56,
+        "num_partial_branches": 0,
+        "covered_branches": 56,
+        "missing_branches": 0
+      },
+      "missing_lines": [],
+      "missing_branches": [],
+      "excluded_lines": []
+    },
+    "localization/tools/PoRW.py": {
+      "summary": {
+        "covered_lines": 106,
+        "num_statements": 106,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "num_branches": 74,
+        "num_partial_branches": 0,
+        "covered_branches": 74,
+        "missing_branches": 0
+      },
+      "missing_lines": [],
+      "missing_branches": [],
+      "excluded_lines": []
+    },
+    "localization/tools/convertPoToXlsx.py": {
+      "summary": {
+        "covered_lines": 37,
+        "num_statements": 37,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "num_branches": 10,
+        "num_partial_branches": 0,
+        "covered_branches": 10,
+        "missing_branches": 0
+      },
+      "missing_lines": [],
+      "missing_branches": [],
+      "excluded_lines": []
+    },
+    "localization/tools/convertXlsxToMultiPo.py": {
+      "summary": {
+        "covered_lines": 33,
+        "num_statements": 33,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "num_branches": 12,
+        "num_partial_branches": 0,
+        "covered_branches": 12,
+        "missing_branches": 0
+      },
+      "missing_lines": [],
+      "missing_branches": [],
+      "excluded_lines": []
+    },
+    "localization/tools/convertXlsxToPo.py": {
+      "summary": {
+        "covered_lines": 35,
+        "num_statements": 35,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "num_branches": 12,
+        "num_partial_branches": 0,
+        "covered_branches": 12,
+        "missing_branches": 0
+      },
+      "missing_lines": [],
+      "missing_branches": [],
+      "excluded_lines": []
+    },
+    "localization/tools/diffByMsgId.py": {
+      "summary": {
+        "covered_lines": 30,
+        "num_statements": 30,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "num_branches": 12,
+        "num_partial_branches": 0,
+        "covered_branches": 12,
+        "missing_branches": 0
+      },
+      "missing_lines": [],
+      "missing_branches": [],
+      "excluded_lines": []
+    },
+    "localization/tools/extractMsgId.py": {
+      "summary": {
+        "covered_lines": 22,
+        "num_statements": 22,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "num_branches": 8,
+        "num_partial_branches": 0,
+        "covered_branches": 8,
+        "missing_branches": 0
+      },
+      "missing_lines": [],
+      "missing_branches": [],
+      "excluded_lines": []
+    },
+    "localization/tools/getUnfinishedMsg.py": {
+      "summary": {
+        "covered_lines": 31,
+        "num_statements": 31,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "num_branches": 14,
+        "num_partial_branches": 0,
+        "covered_branches": 14,
+        "missing_branches": 0
+      },
+      "missing_lines": [],
+      "missing_branches": [],
+      "excluded_lines": []
+    },
+    "localization/tools/removeFuzzyMsgStr.py": {
+      "summary": {
+        "covered_lines": 56,
+        "num_statements": 56,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "num_branches": 28,
+        "num_partial_branches": 0,
+        "covered_branches": 28,
+        "missing_branches": 0
+      },
+      "missing_lines": [],
+      "missing_branches": [],
+      "excluded_lines": []
+    }
+  },
+  "controls": [
+    {
+      "name": "restore-blank-source-defect",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-W",
+        "ignore::ResourceWarning",
+        "/tmp/orca-path-repairs/tests/flashforge/repairs/source_obligations/test_localization_repairs.py",
+        "RepairedLocalizationTests.test_multi_language_blank_source_is_skipped_before_decoding"
+      ],
+      "returncode": 1,
+      "expected_failure": "AttributeError",
+      "rejected": true,
+      "source_sha256": "bd5de6daf1cc2404e4e79593832d5acdc56719b6442737d180a2fb17e6a39306",
+      "log_sha256": "6c6e7bd465b7adb14a018fdb463c50d8c1a43ee4af7df0763070bafd6d0702da"
+    },
+    {
+      "name": "restore-nonprogress-loop",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-W",
+        "ignore::ResourceWarning",
+        "/tmp/orca-path-repairs/tests/flashforge/repairs/source_obligations/test_localization_repairs.py",
+        "RepairedLocalizationTests.test_long_word_uses_one_continuation_line"
+      ],
+      "returncode": 1,
+      "expected_failure": "DeadlineExceeded",
+      "rejected": true,
+      "source_sha256": "17d8f596d57080e774f2e4a792b3d87ae54810f5a41438202d78705cc4e68673",
+      "log_sha256": "205941debd8433018a1afaf132f7f2dcde45911ec8b8d1f239646348a5e71a57"
+    }
+  ],
+  "historical_coverage_credited": false,
+  "whole_custom_source_coverage_complete": false,
+  "eligible_for_rebase": false,
+  "limitations": [
+    "This is a new measurement of repaired source, not coverage earned by the frozen original source.",
+    "The retained characterization suite still records unrelated original localization defects.",
+    "Only the two repaired behavioral expectations are superseded in the new derived suite.",
+    "Fixture worksheet XML encodes CR as a character reference with either openpyxl writer; the exact production escaping expectation is unchanged.",
+    "Opening the fixture directory as a file must raise the native precise error: PermissionError/EACCES on Windows, IsADirectoryError/EISDIR on POSIX; destination bytes remain unchanged.",
+    "ResourceWarning diagnostics from historical unclosed streams are not application stderr failures; mutation subprocesses explicitly retain Python's usual ignore policy for that warning category."
+  ],
+  "artifact_sha256": {
+    ".coverage": "42a768b0d169dba2894ae0476cf523fa9e33beb3bfa5227669d06d5aa66a8953",
+    "coverage.json": "59df199faf4295e08ef8ede8e8e1e33c4bd6b1ba797feb3a96cdc46e20f0379f",
+    "coverage.txt": "07fc57533a50b30b45e24eae4228ef842bce814f17d891b26ee3315b0d90e445",
+    "tests.log": "34c5197afab18a88939da3ffaadba7ab68186d9dd08a0b5dbd4bac7050f5575a"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "cmake",
+    "--build",
+    "/content/orca-rebase-20261208/full-app-configure",
+    "--parallel",
+    "1",
+    "--target",
+    "src/libslic3r/CMakeFiles/libslic3r_cgal.dir/MeshBoolean.cpp.o"
+  ],
+  "returncode": 0,
+  "timed_out": false,
+  "seconds": 200.57,
+  "source_sha256": "28fe5eddd4739d084bba5a4d4b4c232ccb9257a6aff00d83d64adcfaef19cd17",
+  "log_sha256": "487a930e02d855d67f21082412db7a6c86349f50e1a5144a12000b6c0176db38"
+}

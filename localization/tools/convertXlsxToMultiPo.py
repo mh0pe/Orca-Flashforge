@@ -14,10 +14,11 @@ def _getSrcMsgid(fromStr):
 def _convertXlsxToPo(worksheet, srcCol, dstCol, poFilePath):
     po = polib.POFile()
     for row in range(2, worksheet.max_row + 1):
-        msgid = _getSrcMsgid(worksheet.cell(row=row, column=srcCol).value)
-        msgstr = worksheet.cell(row=row, column=dstCol).value
-        if msgid is None:
+        source = worksheet.cell(row=row, column=srcCol).value
+        if source is None:
             continue
+        msgid = _getSrcMsgid(source)
+        msgstr = worksheet.cell(row=row, column=dstCol).value
         if msgstr is None:
             msgstr = ""
         po.append(polib.POEntry(msgid=str(msgid), msgstr=str(msgstr)))

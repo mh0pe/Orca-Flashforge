@@ -1,0 +1,57 @@
+In file included from /content/orca-path-repairs-4442750/production-tu-check/source/src/libslic3r/calib.hpp:5,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/libslic3r/AppConfig.hpp:12,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/libslic3r/PresetBundle.hpp:5,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/GUI_App.hpp:10,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/FlashForge/ModelApiDialog.cpp:3:
+/content/orca-path-repairs-4442750/production-tu-check/source/src/libslic3r/GCode.hpp:558: warning: "ORCA_CHECK_GCODE_PLACEHOLDERS" redefined
+  558 | #define ORCA_CHECK_GCODE_PLACEHOLDERS 1
+      | 
+In file included from /content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/GUI_Utils.hpp:24,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/FlashForge/ModelApiDialog.hpp:8,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/FlashForge/ModelApiDialog.cpp:1:
+/content/orca-path-repairs-4442750/production-tu-check/run-1/generated/src/platform/../libslic3r/libslic3r_version.h:17: note: this is the location of the previous definition
+   17 | #define ORCA_CHECK_GCODE_PLACEHOLDERS 0
+      | 
+/content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/FlashForge/ModelApiDialog.cpp: In member function ‘bool Slic3r::GUI::ImageUploadPanel::compressImage(const wxString&, wxString&)’:
+/content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/FlashForge/ModelApiDialog.cpp:506:5: error: ‘wxFileOutputStream’ was not declared in this scope; did you mean ‘wxFilterOutputStream’?
+  506 |     wxFileOutputStream output(outpath);
+      |     ^~~~~~~~~~~~~~~~~~
+      |     wxFilterOutputStream
+/content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/FlashForge/ModelApiDialog.cpp:507:10: error: ‘output’ was not declared in this scope; did you mean ‘boost::iostreams::output’?
+  507 |     if (!output.IsOk()) {
+      |          ^~~~~~
+      |          boost::iostreams::output
+In file included from /usr/include/boost/iostreams/close.hpp:17,
+                 from /usr/include/boost/iostreams/device/mapped_file.hpp:20,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/GCodeViewer.hpp:11,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/GLCanvas3D.hpp:17,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/PartPlate.hpp:19,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/Plater.hpp:21,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/FlashForge/ModelApiDialog.cpp:5:
+/usr/include/boost/iostreams/categories.hpp:28:8: note: ‘boost::iostreams::output’ declared here
+   28 | struct output : virtual any_tag { };
+      |        ^~~~~~
+/content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/FlashForge/ModelApiDialog.cpp:510:27: error: ‘output’ was not declared in this scope; did you mean ‘boost::iostreams::output’?
+  510 |     return image.SaveFile(output, wxBITMAP_TYPE_PNG);
+      |                           ^~~~~~
+      |                           boost::iostreams::output
+/usr/include/boost/iostreams/categories.hpp:28:8: note: ‘boost::iostreams::output’ declared here
+   28 | struct output : virtual any_tag { };
+      |        ^~~~~~
+/content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/FlashForge/ModelApiDialog.cpp: In static member function ‘static void Slic3r::GUI::ModelApiDialog::updateCustomModelDir()’:
+/content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/FlashForge/ModelApiDialog.cpp:792:5: error: ‘wxDir’ was not declared in this scope; did you mean ‘wxDIR’?
+  792 |     wxDir    dir(dir_path);
+      |     ^~~~~
+      |     wxDIR
+/content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/FlashForge/ModelApiDialog.cpp:793:10: error: ‘dir’ was not declared in this scope; did you mean ‘div’?
+  793 |     if (!dir.IsOpened()) {
+      |          ^~~
+      |          div
+/content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/FlashForge/ModelApiDialog.cpp:807:21: error: ‘dir’ was not declared in this scope; did you mean ‘div’?
+  807 |     bool     cont = dir.GetFirst(&filename, wxEmptyString, wxDIR_FILES);
+      |                     ^~~
+      |                     div
+/content/orca-path-repairs-4442750/production-tu-check/source/src/slic3r/GUI/FlashForge/ModelApiDialog.cpp:807:60: error: ‘wxDIR_FILES’ was not declared in this scope; did you mean ‘wxID_FILE9’?
+  807 |     bool     cont = dir.GetFirst(&filename, wxEmptyString, wxDIR_FILES);
+      |                                                            ^~~~~~~~~~~
+      |                                                            wxID_FILE9

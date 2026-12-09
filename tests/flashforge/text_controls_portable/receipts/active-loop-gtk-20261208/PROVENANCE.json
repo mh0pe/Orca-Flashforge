@@ -1,0 +1,19 @@
+{
+  "scope": "Actual GTK execution of fixture active-loop correction, unchanged production source",
+  "positive_source_directory": "/content/orca-fftextctrl-20261208/source-039",
+  "positive_build_directory": "/content/orca-fftextctrl-20261208/build-039",
+  "archive": {
+    "file": "native-evidence.tar.gz",
+    "bytes": 595728,
+    "sha256": "8d9789bd2b7d3b0a2302be64dfdeb399ee2d206bf1884a8b0037274dc997e3aa",
+    "manifest_entries": 39
+  },
+  "production_sha256": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293",
+  "fixture_sha256": "3a3e7815283102c5586d53ef696f5f48a5e46b03d991bb72e7dda5bed37a225c",
+  "completed_cases": 15,
+  "assertions": 227,
+  "parser_tests": 7,
+  "sources_unchanged": true,
+  "historical_original_source_coverage_credit": false,
+  "native_windows_status": "Actual corrected-fixture Windows execution remains required. Original Windows failure and genuine Mac/Linux passes are preserved separately in native-loop-ci-20261208."
+}

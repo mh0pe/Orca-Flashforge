@@ -1,0 +1,9 @@
+[ 14%] Building CXX object CMakeFiles/glb_repair_production.dir/cmake_pch.hxx.gch
+[ 42%] Building CXX object CMakeFiles/glb_repair_production.dir/content/orca-path-repairs-4442750/source/src/slic3r/GUI/ConvertModel/ConvertModelUtils.cpp.o
+[ 42%] Building CXX object CMakeFiles/glb_repair_production.dir/content/orca-path-repairs-4442750/source/src/slic3r/GUI/ConvertModel/CMLoadGlb.cpp.o
+[ 57%] Building CXX object CMakeFiles/glb_repair_production.dir/content/orca-path-repairs-4442750/source/src/slic3r/GUI/ConvertModel/tinygltf/tiny_gltf.cc.o
+[ 71%] Linking CXX static library libglb_repair_production.a
+[ 71%] Built target glb_repair_production
+[ 85%] Building CXX object CMakeFiles/glb_repair_regressions.dir/test_glb_repairs.cpp.o
+[100%] Linking CXX executable glb_repair_regressions
+[100%] Built target glb_repair_regressions

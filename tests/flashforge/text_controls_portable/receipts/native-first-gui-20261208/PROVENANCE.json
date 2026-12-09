@@ -1,0 +1,116 @@
+{
+  "github_repository": "mh0pe/Orca-Flashforge",
+  "github_run_id": 48189270926,
+  "head_sha": "dd37056e22c07c765f5eb0b1c90d796ebde43a0d",
+  "status": "native_sdk_passed_gui_failed",
+  "historical_original_source_coverage_credit": false,
+  "platforms": {
+    "macos": {
+      "github_job_id": 147912500133,
+      "github_artifact_id": 16230926934,
+      "artifact_zip_sha256": "86ccd6d20aa4a114fda8615fcee2c6a1ba42d26e5728111b1741f73c0c484205",
+      "artifact_zip_size": 1585336,
+      "sdk_status": "sdk_probe_passed",
+      "native_probe_stdout": "WX_SDK_PROBE header_version=3.2.12 wx_debug_level=1 assertions=1",
+      "native_status": "failed",
+      "failure": "hint_focus_wrap_and_raster: unfocused empty control shows real hint",
+      "completed_cases": 10,
+      "assertions_before_failure": 138,
+      "coverage_status": "collected",
+      "coverage_scope": "partial_or_failed_fixture",
+      "production_source_sha256": "869c414dddf0ddcd0a06c531a196e1e79003a25efcf1641b4c4bec080b673e24",
+      "native_binary_sha256": "7b5c759efd7efddd785aa26fac9896431a341d6666966757b8793fb36227c126",
+      "coverage_metrics": {
+        "branches": {
+          "count": 52,
+          "covered": 37,
+          "notcovered": 15,
+          "percent": 71.15384615384616
+        },
+        "functions": {
+          "count": 38,
+          "covered": 31,
+          "percent": 81.57894736842105
+        },
+        "instantiations": {
+          "count": 38,
+          "covered": 31,
+          "percent": 81.57894736842105
+        },
+        "lines": {
+          "count": 191,
+          "covered": 160,
+          "percent": 83.7696335078534
+        },
+        "mcdc": {
+          "count": 0,
+          "covered": 0,
+          "notcovered": 0,
+          "percent": 0
+        },
+        "regions": {
+          "count": 104,
+          "covered": 90,
+          "notcovered": 14,
+          "percent": 86.53846153846155
+        }
+      },
+      "invalid_native_raster": {
+        "file": "macos/text-controls/hint-empty.png",
+        "sha256": "4c7934d899458a3cff846dc67039b6e4f44faa21fe7cda862381d9a85f753f7b",
+        "dimensions": [
+          360,
+          240
+        ],
+        "pixels": 86400,
+        "unique_rgb_colors": 1,
+        "sole_rgb": [
+          0,
+          0,
+          0
+        ],
+        "observation": "wxScreenDC Blit and PNG save reported success, but every native pixel is black despite the actual control background and counter."
+      }
+    },
+    "windows": {
+      "github_job_id": 147912499656,
+      "github_artifact_id": 16231032488,
+      "artifact_zip_sha256": "862158f67746a589ef18802a43d457c371a7518550099ca677f9ad52ec91328a",
+      "artifact_zip_size": 3245877,
+      "sdk_status": "sdk_probe_passed",
+      "native_probe_stdout": "WX_SDK_PROBE header_version=3.2.12 wx_debug_level=1 assertions=1",
+      "native_status": "failed",
+      "failure": "selected_clipboard_replacement: selected replacement counter",
+      "completed_cases": 4,
+      "assertions_before_failure": 40,
+      "coverage_status": "collected",
+      "coverage_scope": "partial_or_failed_fixture",
+      "production_source_sha256": "869c414dddf0ddcd0a06c531a196e1e79003a25efcf1641b4c4bec080b673e24",
+      "native_binary_sha256": "71306e1db5c19d4f0426b697bedfa5508885f2a01321416b22c23ebe6c683f4d",
+      "coverage_metrics": {
+        "line_records": {
+          "count": 167,
+          "covered": 116
+        },
+        "unique_lines": {
+          "count": 167,
+          "covered": 116
+        },
+        "functions": {
+          "count": 38,
+          "covered": 19
+        },
+        "raw_branch_outcomes": {
+          "count": 296,
+          "covered": 124
+        }
+      }
+    }
+  },
+  "evidence_archive": {
+    "file": "native-first-gui-evidence.tar.gz",
+    "size": 1607550,
+    "sha256": "85550151dc8082b7ec618a12116621aec97267c7e9646ed376b6012f42ed020c",
+    "hashed_entries": 93
+  }
+}

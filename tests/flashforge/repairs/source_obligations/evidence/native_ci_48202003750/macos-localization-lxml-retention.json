@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "artifact_directory": "/tmp/orca-native-ci48202003750/macos/localization-lxml",
+  "report_sha256": "ed9f60800f1d82e9243d42c8a6d4befcdc47b1e5b225427bc79f7a1a2f351e37",
+  "coverage_database_sha256": "9cdd5d376b382a838e9cc54b73b0fcc3f7533ba8a6b1006af13dc8c7bb386938",
+  "coverage_version": "7.6.1",
+  "database_reanalysis_matches_all_file_lines_and_arcs": true,
+  "database_bytes_unchanged": true,
+  "source_files": 13,
+  "covered_statements": 621,
+  "statement_denominator": 621,
+  "covered_branch_arcs": 280,
+  "branch_arc_denominator": 280,
+  "control_source_copies_verified": 52,
+  "controls": [
+    {
+      "name": "restore-blank-source-defect",
+      "verified_python_files": 13,
+      "restored_file": "convertXlsxToMultiPo.py",
+      "restored_source_sha256": "bd5de6daf1cc2404e4e79593832d5acdc56719b6442737d180a2fb17e6a39306",
+      "log_sha256": "8332c62cc19cac8ab016ddce90bf445325a329c4fee589a527723914909e4196"
+    },
+    {
+      "name": "restore-nonprogress-loop",
+      "verified_python_files": 13,
+      "restored_file": "AutoMergeXlsx.py",
+      "restored_source_sha256": "17d8f596d57080e774f2e4a792b3d87ae54810f5a41438202d78705cc4e68673",
+      "log_sha256": "3b79ac7b2481d616abac36ddd398d4862fc8290c636d21ecbf1227226a0d450f"
+    },
+    {
+      "name": "restore-po-export-cr-loss",
+      "verified_python_files": 13,
+      "restored_file": "convertPoToXlsx.py",
+      "restored_source_sha256": "a872eb676fbd32f6914426cd5954542ffafbe5ecd8ed3ca363181e03bc8e9a63",
+      "log_sha256": "09cf2f574205ddffd707b26cf36562c1d9bd8bb53eff1d6a589f399c7d9e1382"
+    },
+    {
+      "name": "restore-unfinished-export-cr-loss",
+      "verified_python_files": 13,
+      "restored_file": "AutoGetUnfinishedXlsx.py",
+      "restored_source_sha256": "3e14a852283ae46b3089c71b8a9e65c5ce9fc1c7c71c5bef0a174d3d81b8c438",
+      "log_sha256": "b852bfdb3251cdb56070c0edda96e3a0d3f6edcd18fb4bba19e102ab84d365d7"
+    }
+  ],
+  "historical_coverage_credited": false,
+  "verifier_sha256": "8b6a63ed53e838f05e0fb53f6ff73a5854fad9e535dbaa3b7a54c9b030b763a5"
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "scope": "repaired FFTextCtrl production source with actual native wx widgets",
+  "historical_original_source_coverage_credit": false,
+  "platform": "macOS-15.8.2-arm64-arm-64bit",
+  "sources_sha256": {
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": "869c414dddf0ddcd0a06c531a196e1e79003a25efcf1641b4c4bec080b673e24",
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": "933a1e9cd8aa1eeb841ad2362ba9d044ba2fb1d29d7c1a4165a48daed6ade084",
+    "tests/flashforge/text_controls_portable/CMakeLists.txt": "33e19b034f39ea38801d2cf6cb9794ff9a4008d9688c0fd5396330791af59e39",
+    "tests/flashforge/text_controls_portable/test_fftextctrl.cpp": "8cea00c0b06fce729cfecd4e84e47c850285eb7faa40874e6710c64aa2ce4f80",
+    "tests/flashforge/text_controls_portable/run_native.py": "71ae6773fcf6751381af5cf136fddd11d48a229a6a0b17a2571b5aa36ce3fa61",
+    "tests/flashforge/text_controls_portable/run.py": "104fc1fda2ce14a87660b0f1a8f17a8a7bcb2adaff91e37b76951ad8fbd567d6"
+  },
+  "commands": [
+    {
+      "name": "configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/tests/flashforge/text_controls_portable",
+        "-B",
+        "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/text-controls",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-GNinja"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/text-controls",
+        "--config",
+        "Debug",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "status": "build_failed",
+  "sources_unchanged": true
+}

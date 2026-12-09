@@ -1,0 +1,69 @@
+{
+  "scope": "Local transport reproduction; not a native Windows execution",
+  "windows_report_sha256": "e95285bf1f87a9ebc067176e32f361ba104e17f1c07b647977b7fea49185b39a",
+  "windows_checkout_commit": "bb086c7213322dde094621a61980a3698abd8438",
+  "windows_xml_backend": {
+    "lxml_enabled": false,
+    "xmlfile_module": "et_xmlfile.xmlfile",
+    "defusedxml_enabled": false,
+    "OPENPYXL_LXML": null
+  },
+  "windows_versions": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "coverage": "7.6.1",
+    "openpyxl": "3.1.5",
+    "polib": "1.2.0",
+    "et_xmlfile": "2.0.0"
+  },
+  "fixture_sha256": "fc748ec5a0ccb47a4048aba01432ddc03712a651ef8ce5fb647caef34e435504",
+  "observed_expected": [
+    "\r",
+    "\r\n",
+    "\n\r",
+    "before\rmiddle\r\nafter\t\\\""
+  ],
+  "observed_actual": [
+    "\r",
+    "\r\r\n",
+    "\r\n\r",
+    "before\rmiddle\r\r\nafter\t\\\""
+  ],
+  "results": [
+    {
+      "transport_newline": "\n",
+      "raw_xml": "<ns0:worksheet xmlns:ns0=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><ns0:sheetData><ns0:row r=\"1\"><ns0:c r=\"A1\" t=\"inlineStr\"><ns0:is><ns0:t>\r</ns0:t></ns0:is></ns0:c></ns0:row><ns0:row r=\"2\"><ns0:c r=\"A2\" t=\"inlineStr\"><ns0:is><ns0:t>\r\n</ns0:t></ns0:is></ns0:c></ns0:row><ns0:row r=\"3\"><ns0:c r=\"A3\" t=\"inlineStr\"><ns0:is><ns0:t>\n\r</ns0:t></ns0:is></ns0:c></ns0:row><ns0:row r=\"4\"><ns0:c r=\"A4\" t=\"inlineStr\"><ns0:is><ns0:t>before\rmiddle\r\nafter\t\\\"</ns0:t></ns0:is></ns0:c></ns0:row></ns0:sheetData></ns0:worksheet>",
+      "old_fixture_actual": [
+        "\r",
+        "\r\n",
+        "\n\r",
+        "before\rmiddle\r\nafter\t\\\""
+      ],
+      "old_result_matches_windows_artifact": false,
+      "restored_actual": [
+        "\r",
+        "\r\n",
+        "\n\r",
+        "before\rmiddle\r\nafter\t\\\""
+      ],
+      "restored_matches_intended_input": true
+    },
+    {
+      "transport_newline": "\r\n",
+      "raw_xml": "<ns0:worksheet xmlns:ns0=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><ns0:sheetData><ns0:row r=\"1\"><ns0:c r=\"A1\" t=\"inlineStr\"><ns0:is><ns0:t>\r</ns0:t></ns0:is></ns0:c></ns0:row><ns0:row r=\"2\"><ns0:c r=\"A2\" t=\"inlineStr\"><ns0:is><ns0:t>\r\r\n</ns0:t></ns0:is></ns0:c></ns0:row><ns0:row r=\"3\"><ns0:c r=\"A3\" t=\"inlineStr\"><ns0:is><ns0:t>\r\n\r</ns0:t></ns0:is></ns0:c></ns0:row><ns0:row r=\"4\"><ns0:c r=\"A4\" t=\"inlineStr\"><ns0:is><ns0:t>before\rmiddle\r\r\nafter\t\\\"</ns0:t></ns0:is></ns0:c></ns0:row></ns0:sheetData></ns0:worksheet>",
+      "old_fixture_actual": [
+        "\r",
+        "\r\r\n",
+        "\r\n\r",
+        "before\rmiddle\r\r\nafter\t\\\""
+      ],
+      "old_result_matches_windows_artifact": true,
+      "restored_actual": [
+        "\r",
+        "\r\n",
+        "\n\r",
+        "before\rmiddle\r\nafter\t\\\""
+      ],
+      "restored_matches_intended_input": true
+    }
+  ]
+}

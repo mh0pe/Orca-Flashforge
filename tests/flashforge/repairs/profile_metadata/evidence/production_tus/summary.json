@@ -1,0 +1,101 @@
+{
+  "schema": "orca.complete-production-tu-summary.v1",
+  "status": "pass",
+  "accepted": [
+    {
+      "target": "src/slic3r/GUI/WebGuideDialog.cpp",
+      "source_sha256": "6c09a1ef7cd372f6ba982c332b486ec5ae3c254d77f28292efcde36daa20cf3a",
+      "object_sha256": "7e96a48c1a9943abb02582d61d1f1e2542f2cbf51e4ca2f48d666c0ae3385c4b",
+      "elapsed_seconds": 129.951,
+      "source_unchanged": true,
+      "run": "run-1",
+      "project_or_generated_dependencies": 318
+    },
+    {
+      "target": "src/libslic3r/PresetBundle.cpp",
+      "source_sha256": "3a3f10591df3a357f799f54cb00b2e4f40fbef6720cc3cfe04eade69fd3b8aef",
+      "object_sha256": "e61be2a903796a4bd7526b7b35659b9c53dc8ac205283391a5c3403b11376fc1",
+      "elapsed_seconds": 92.833,
+      "source_unchanged": true,
+      "run": "run-1",
+      "project_or_generated_dependencies": 133
+    },
+    {
+      "target": "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp",
+      "source_sha256": "869c414dddf0ddcd0a06c531a196e1e79003a25efcf1641b4c4bec080b673e24",
+      "object_sha256": "6d9e8151891090b6b3c3bb08f5f18f869810b5ed2cdb9f2bbaad06eb67854f76",
+      "elapsed_seconds": 6.177,
+      "source_unchanged": true,
+      "run": "run-1",
+      "project_or_generated_dependencies": 2
+    },
+    {
+      "target": "src/slic3r/GUI/FlashForge/ModelApiDialog.cpp",
+      "source_sha256": "6e236c5c336e8c732a527a6bf793a0dc54f952eac8e130e0e4b67306d25cd8dc",
+      "object_sha256": "dbcf29e988072e812a080a8078df4fb50d340ec6d9eae54ce0b44176b1eb2f13",
+      "elapsed_seconds": 64.663,
+      "source_unchanged": true,
+      "run": "run-2-caller",
+      "project_or_generated_dependencies": 268
+    }
+  ],
+  "retained_failed_run": "run-1/ModelApiDialog.cpp.result.json",
+  "failure": "Missing direct wxFileOutputStream and wxDir declarations",
+  "repair_commit": "b746b14283651b9d31bbbe13a659c90965ccab94",
+  "source_overlays": {
+    "src/libslic3r/ProfileMetadata.hpp": {
+      "source_commit": "96b9a74887a238497e48a9c83e53911378c28004",
+      "sha256": "b6542b56eab9a111c50ba9606df41d31000839efc0ce5c017a0d42ecedb1b442"
+    },
+    "src/libslic3r/PresetBundle.cpp": {
+      "source_commit": "96b9a74887a238497e48a9c83e53911378c28004",
+      "sha256": "3a3f10591df3a357f799f54cb00b2e4f40fbef6720cc3cfe04eade69fd3b8aef"
+    },
+    "src/slic3r/GUI/WebGuideDialog.cpp": {
+      "source_commit": "96b9a74887a238497e48a9c83e53911378c28004",
+      "sha256": "6c09a1ef7cd372f6ba982c332b486ec5ae3c254d77f28292efcde36daa20cf3a"
+    },
+    "src/slic3r/GUI/WebGuideDialog.hpp": {
+      "source_commit": "96b9a74887a238497e48a9c83e53911378c28004",
+      "sha256": "bf9f997922141f9294b348a9360cc921a15bcfebab9ab0d64b70efe06f7ea1d8"
+    },
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": {
+      "source_commit": "e8311ef1b1a96803d42a6963829d58475b2dcbe0",
+      "sha256": "869c414dddf0ddcd0a06c531a196e1e79003a25efcf1641b4c4bec080b673e24"
+    },
+    "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": {
+      "source_commit": "e8311ef1b1a96803d42a6963829d58475b2dcbe0",
+      "sha256": "933a1e9cd8aa1eeb841ad2362ba9d044ba2fb1d29d7c1a4165a48daed6ade084"
+    },
+    "src/slic3r/GUI/FlashForge/ModelApiDialog.hpp": {
+      "source_commit": "e8311ef1b1a96803d42a6963829d58475b2dcbe0",
+      "sha256": "6f955b4a796a8cfcbb9856fad864f93caf9a44cd9ed21b508f835f6f012c0d47"
+    }
+  },
+  "caller_fix": {
+    "repository": "https://github.com/mh0pe/Orca-Flashforge",
+    "source_commit": "b746b14283651b9d31bbbe13a659c90965ccab94",
+    "base_commit": "4b84d2ceaae6958d71c82ad85572c92e63fdf8d3",
+    "path": "src/slic3r/GUI/FlashForge/ModelApiDialog.cpp",
+    "sha256": "6e236c5c336e8c732a527a6bf793a0dc54f952eac8e130e0e4b67306d25cd8dc",
+    "base_blob_sha1": "69318d988df60e5730219937d74cc1244b3df5d4"
+  },
+  "environment": {
+    "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "wx_config": "3.2.4",
+    "uname": "Linux 6.6.159+ x86_64",
+    "compile_only": true
+  },
+  "parent_source_dependencies": 0,
+  "parent_mutations": false,
+  "added_semantic_compiler_flags": [],
+  "dependency_tracking_flags": [
+    "-MMD",
+    "-MF <owned path>"
+  ],
+  "limitations": [
+    "Complete objects compiled without linking or running the application",
+    "Native Linux only",
+    "MMD records project/generated dependencies, not standard system headers"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "ci": {
+    "artifact": {
+      "bytes": 135268,
+      "file": "ci-artifact.zip",
+      "official_sha256_matches": true,
+      "sha256": "65dfb3a87c7568dfb6b748a78cc41324fc2fa49b9231e0d96edf9db4469907ee"
+    },
+    "artifact_members": {
+      "application-build/CMakeCache.txt": {
+        "bytes": 147076,
+        "sha256": "58fa9562a0314e188d4744566b597b98f962b6372f1c6f752f985860c6beee87"
+      },
+      "application-build/CMakeFiles/CMakeConfigureLog.yaml": {
+        "bytes": 67704,
+        "sha256": "e61e0a5140b66c63f9f3dbe4a4ca784aed2364d1ca1428509f2bbc682f7bfbc8"
+      },
+      "application-build/compile_commands.json": {
+        "bytes": 1939523,
+        "sha256": "d96130c51e6a884c98835a06fd1fa22011d7cf21384a94f42744cf84197532f2"
+      },
+      "application-results/apt-install.log": {
+        "bytes": 265363,
+        "sha256": "d6cd4bc1bb5156d30fcd81e94c783af23bbdada4bbe304940e8089b3fc5eefee"
+      },
+      "application-results/apt-update.log": {
+        "bytes": 2441,
+        "sha256": "41292973eb3990bd0abe766ef5d86e5921144148467d3e6af96dbbf7f91c469d"
+      },
+      "application-results/build.log": {
+        "bytes": 585077,
+        "sha256": "6eadbec93eb6a2718a8c0f47979435f269524361259c54a5c1cdc7143197b0f0"
+      },
+      "application-results/cmake-version.txt": {
+        "bytes": 92,
+        "sha256": "246a2f1394c1f89d947b498ec32196bac864589d0a4aa532c7990a6e011e9fa8"
+      },
+      "application-results/compiler-version.txt": {
+        "bytes": 249,
+        "sha256": "b240ade48d7a4743cb2e7940990dd5a8dbc15120543c7eadd9541435edd2efd2"
+      },
+      "application-results/configure.log": {
+        "bytes": 6037,
+        "sha256": "78da7a125e6a77f4b33a803cc4f8988e0013647b7bae5f1604d35aaa7f1ccae2"
+      },
+      "application-results/memory.txt": {
+        "bytes": 207,
+        "sha256": "c050825f2db420f07f2029ed988fae49e9b15e5e623c6858e1e86c750645bfdf"
+      },
+      "application-results/packages.txt": {
+        "bytes": 63483,
+        "sha256": "2f27b85d3113343d6acf29751dcc3901ab2fabd0ae6f48ab384fb3d2ed6bac31"
+      },
+      "application-results/source-commit.txt": {
+        "bytes": 41,
+        "sha256": "867aa80f059c6a5d04fc14f88a23df0180d440a973dd9575ccfe1d82cc495c78"
+      },
+      "application-results/source-status.txt": {
+        "bytes": 24,
+        "sha256": "205e414352d76cd0808cd2f9dcae6ccb2e914dc2651e661cc02b7705b6e8e9f7"
+      },
+      "application-results/storage.txt": {
+        "bytes": 490,
+        "sha256": "db211d689de4404378671e23f273362fc2a4820672d72dd28dfbd4238e95aa20"
+      },
+      "application-results/wx-version.txt": {
+        "bytes": 8,
+        "sha256": "53549579ba76ce7d6a9f4e66b168ac94087e644141b81014646454eaecc48242"
+      }
+    },
+    "cmake": "cmake version 3.31.10",
+    "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "diagnostic": "/usr/bin/ld: cannot find -lOSMesa: No such file or directory",
+    "executable_link_succeeded": false,
+    "failed_targets": [
+      "FAILED: [code=1] src/Flash Studio "
+    ],
+    "last_build_step": {
+      "action": "Linking CXX executable \"src/Flash Studio\"",
+      "current": 598,
+      "total": 598
+    },
+    "result": "Source compilation reached final executable linking; link failed.",
+    "run_id": 48189261903,
+    "selected_cmake_cache": {
+      "CMAKE_BUILD_TYPE:STRING": "Debug",
+      "CMAKE_CXX_COMPILER:FILEPATH": "/usr/bin/g++-13",
+      "CMAKE_GENERATOR:INTERNAL": "Ninja",
+      "SLIC3R_GUI:BOOL": "ON",
+      "SLIC3R_STATIC:BOOL": "OFF"
+    },
+    "source_commit": "dd37056e22c07c765f5eb0b1c90d796ebde43a0d",
+    "source_status": "?? application-results/\n",
+    "tracked_source_changes_reported": false,
+    "wx": "3.2.4.0"
+  },
+  "configure_control": {
+    "archive": {
+      "bytes": 35555,
+      "file": "configure-control.tar.gz",
+      "sha256": "e16d0b123e10c6cc932a4c103647b20102e7421e5b75abc1a36526f4e2a03d2d"
+    },
+    "execution_receipt": "configure-control.tar.gz/osmesa-configure-check.json",
+    "installation": {
+      "argv": [
+        "apt-get",
+        "install",
+        "-y",
+        "--no-install-recommends",
+        "libosmesa6-dev"
+      ],
+      "log": "osmesa-install.log",
+      "returncode": 0,
+      "seconds": 17.660539595002774,
+      "sha256": "703a64cf36ba790bae8f2aba7230b18e295028844e6c9d65e369a3c126a9dde3"
+    },
+    "members": {
+      "osmesa-configure-check.json": {
+        "bytes": 1737,
+        "sha256": "5ee0b4bbd5da56f9e4da2b6d3121601fb5b96d29c5cffa84e37f13b28e3a661d"
+      },
+      "osmesa-found-configure.log": {
+        "bytes": 2963,
+        "sha256": "4f6c9c25c074d67bb619cacb32f912aacccfff8e50b6adfeb0538cabe9ce7682"
+      },
+      "osmesa-install.log": {
+        "bytes": 3114,
+        "sha256": "703a64cf36ba790bae8f2aba7230b18e295028844e6c9d65e369a3c126a9dde3"
+      },
+      "osmesa-missing-configure.log": {
+        "bytes": 2873,
+        "sha256": "dc16c0d18e94910832708b1fafa9beeba8fa901445b40c0af06226f8633d6f26"
+      },
+      "osmesa-packages-after.tsv": {
+        "bytes": 66511,
+        "sha256": "ef28c2dfd4e6778cd4312717ec0051645b6dc5f636cee3960da42ed5252d4dfc"
+      },
+      "osmesa-packages-before.tsv": {
+        "bytes": 66417,
+        "sha256": "9ae358b2e80be8eaf691fbf3958fae59f1bb6229f0d59de4b552fa1e780cfcd1"
+      },
+      "source-after/src/slic3r/CMakeLists.txt": {
+        "bytes": 25320,
+        "sha256": "2ca81930f1a1fcc06ad4669bbefb542285efee527e18886990afc17fbda89cfd"
+      },
+      "source-before/src/slic3r/CMakeLists.txt": {
+        "bytes": 25063,
+        "sha256": "7d3ebd7e286ffd626c020606979666c709f09707c8dd44b9ba3a6f9894befb5f"
+      }
+    },
+    "negative": {
+      "argv": [
+        "cmake",
+        "-S",
+        "/content/orca-rebase-20261208/source",
+        "-B",
+        "/content/orca-rebase-20261208/full-app-configure",
+        "-Wno-dev"
+      ],
+      "expected_dependency_failure": true,
+      "log": "osmesa-missing-configure.log",
+      "returncode": 1,
+      "seconds": 2.078431741989334,
+      "sha256": "dc16c0d18e94910832708b1fafa9beeba8fa901445b40c0af06226f8633d6f26"
+    },
+    "package_delta": {
+      "added": {
+        "libosmesa6": {
+          "status": "installed",
+          "version": "25.1.7-1ubuntu2~24.04.2"
+        },
+        "libosmesa6-dev": {
+          "status": "installed",
+          "version": "25.1.7-1ubuntu2~24.04.2"
+        }
+      },
+      "changed": {},
+      "removed": {}
+    },
+    "positive": {
+      "argv": [
+        "cmake",
+        "-S",
+        "/content/orca-rebase-20261208/source",
+        "-B",
+        "/content/orca-rebase-20261208/full-app-configure",
+        "-Wno-dev"
+      ],
+      "log": "osmesa-found-configure.log",
+      "returncode": 0,
+      "seconds": 1.67080703600368,
+      "sha256": "4f6c9c25c074d67bb619cacb32f912aacccfff8e50b6adfeb0538cabe9ce7682"
+    },
+    "resolved_library": {
+      "bytes": 15565176,
+      "identity_source": "execution receipt; library binary is not included",
+      "path": "/usr/lib/x86_64-linux-gnu/libOSMesa.so",
+      "sha256": "40e28f0f15c4cd13ad3c353509eb2fad79d8041528c59dc56d6e68fae8d1677a"
+    },
+    "source_after": {
+      "bytes": 25320,
+      "sha256": "2ca81930f1a1fcc06ad4669bbefb542285efee527e18886990afc17fbda89cfd"
+    },
+    "source_after_commit": "3a91f470f3b895024f5b7e7d2c24344ab034e3ba",
+    "source_before": {
+      "bytes": 25063,
+      "sha256": "7d3ebd7e286ffd626c020606979666c709f09707c8dd44b9ba3a6f9894befb5f"
+    },
+    "source_path": "src/slic3r/CMakeLists.txt"
+  },
+  "limits": [
+    "The CI compile/link failure and Colab configure controls are separate executions and environments.",
+    "The successful positive control establishes configuration and generation after adding the missing development dependency. It is not a successful executable link or application launch.",
+    "No build command exit code is inferred from the archive; the retained build log records failed target code 1 and linker failure.",
+    "No original-source runtime coverage or percentage is credited.",
+    "No physical printing, live backend, or APK-private material is exercised or included.",
+    "The Colab source binding here is the exact CMake file and its repair commit, not an assertion that the entire shared working tree equalled that commit."
+  ],
+  "schema_version": 1,
+  "scope": "Completed native source-compilation run with failed final executable link, followed by real missing/present OSMesa configure checks in a separate existing Colab build tree.",
+  "status": "evidence_verified; application_link_not_yet_successful",
+  "verification": {
+    "all_15_ci_archive_members_match_extracted_files": true,
+    "all_control_log_hashes_match_execution_receipt": true,
+    "ci_archive_crc_verified": true,
+    "complete_package_snapshots_independently_compared": true,
+    "compressed_control_members_round_trip_exactly": true,
+    "official_ci_archive_sha256_verified": true,
+    "production_cmake_matches_recorded_hash_and_git_commit": true
+  }
+}

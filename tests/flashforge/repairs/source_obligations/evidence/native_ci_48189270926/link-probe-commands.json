@@ -1,0 +1,93 @@
+[
+  {
+    "name": "shared",
+    "phase": "configure",
+    "command": [
+      "cmake",
+      "-S",
+      "/content/orca-path-repairs-4442750/boost-abi-20261208/link-probe",
+      "-B",
+      "/content/orca-path-repairs-4442750/boost-abi-20261208/probe-shared",
+      "-DBoost_USE_STATIC_LIBS=OFF",
+      "-DFORCE_WRONG_DYN_LINK=OFF"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "shared",
+    "phase": "build",
+    "command": [
+      "cmake",
+      "--build",
+      "/content/orca-path-repairs-4442750/boost-abi-20261208/probe-shared",
+      "--parallel",
+      "1",
+      "--verbose"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "shared",
+    "phase": "execute",
+    "returncode": 0
+  },
+  {
+    "name": "static",
+    "phase": "configure",
+    "command": [
+      "cmake",
+      "-S",
+      "/content/orca-path-repairs-4442750/boost-abi-20261208/link-probe",
+      "-B",
+      "/content/orca-path-repairs-4442750/boost-abi-20261208/probe-static",
+      "-DBoost_USE_STATIC_LIBS=ON",
+      "-DFORCE_WRONG_DYN_LINK=OFF"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "static",
+    "phase": "build",
+    "command": [
+      "cmake",
+      "--build",
+      "/content/orca-path-repairs-4442750/boost-abi-20261208/probe-static",
+      "--parallel",
+      "1",
+      "--verbose"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "static",
+    "phase": "execute",
+    "returncode": 0
+  },
+  {
+    "name": "restored-conflict",
+    "phase": "configure",
+    "command": [
+      "cmake",
+      "-S",
+      "/content/orca-path-repairs-4442750/boost-abi-20261208/link-probe",
+      "-B",
+      "/content/orca-path-repairs-4442750/boost-abi-20261208/probe-restored-conflict",
+      "-DBoost_USE_STATIC_LIBS=ON",
+      "-DFORCE_WRONG_DYN_LINK=ON"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "restored-conflict",
+    "phase": "build",
+    "command": [
+      "cmake",
+      "--build",
+      "/content/orca-path-repairs-4442750/boost-abi-20261208/probe-restored-conflict",
+      "--parallel",
+      "1",
+      "--verbose"
+    ],
+    "returncode": 2
+  }
+]

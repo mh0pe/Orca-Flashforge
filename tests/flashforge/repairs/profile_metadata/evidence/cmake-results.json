@@ -1,0 +1,33 @@
+{
+  "schema": "orca.profile-metadata-cmake-check.v1",
+  "status": "pass",
+  "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "cmake": "cmake version 3.31.10",
+  "cases": 166,
+  "assertions": 4027,
+  "source_snapshot_sha256": "2a2c21a2aa6ea18d12e9d54c648a8b24da540f28067993fd58df5995dcbe81e4",
+  "binary_sha256": "3477d3decf294fd8dc09ac10d6f05d7e6c87fa35e532f6748117817b58bf460c",
+  "commands": [
+    [
+      "cmake",
+      "-S",
+      "/content/orca-path-repairs-4442750/source/tests/flashforge/repairs/profile_metadata",
+      "-B",
+      "/content/orca-path-repairs-4442750/profile-cmake",
+      "-DCMAKE_BUILD_TYPE=Release"
+    ],
+    [
+      "cmake",
+      "--build",
+      "/content/orca-path-repairs-4442750/profile-cmake",
+      "--parallel",
+      "2"
+    ],
+    [
+      "ctest",
+      "--test-dir",
+      "/content/orca-path-repairs-4442750/profile-cmake",
+      "--output-on-failure"
+    ]
+  ]
+}

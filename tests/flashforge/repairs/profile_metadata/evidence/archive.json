@@ -1,0 +1,13 @@
+{
+  "schema": "orca.profile-repair-evidence-archive.v1",
+  "filename": "profile-integration-repair-evidence-20261208.tar.gz",
+  "size_bytes": 28020581,
+  "sha256": "8a5a6eae2466724ee9e3ca94351bad89d13722b2aee89b4bc9919a00468a3254",
+  "contents": [
+    "Accepted final run2 and retained pre-review run1 binaries, source controls, raw gcov/V8 profiles, command logs and assertion reports",
+    "Standalone CMake build and CTest evidence",
+    "Public-source provenance, initial/final snapshots and exact installed JSDOM dependency archive",
+    "Repaired production source, regression fixtures and committed reports",
+    "Native corpus remeasurement at resource repair commit972c35754f693e00f4277327499d9137d739f5c9"
+  ]
+}

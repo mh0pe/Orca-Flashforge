@@ -1,0 +1,2334 @@
+{
+  "assertions": 4027,
+  "cases": 166,
+  "corpus": {
+    "defaults_requiring_native_condition_evaluation": [],
+    "files": [
+      "resources/profiles/OrcaFilamentLibrary.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/base/fdm_filament_common.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/base/fdm_filament_abs.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/base/fdm_filament_asa.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/base/fdm_filament_bvoh.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/base/fdm_filament_eva.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/base/fdm_filament_hips.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/base/fdm_filament_pa.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/base/fdm_filament_pc.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/base/fdm_filament_pctg.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/base/fdm_filament_pe.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/base/fdm_filament_pet.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/base/fdm_filament_pha.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/base/fdm_filament_pla.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/base/fdm_filament_pp.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/base/fdm_filament_ppa.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/base/fdm_filament_pps.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/base/fdm_filament_pva.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/base/fdm_filament_sbs.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/base/fdm_filament_tpu.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic ABS @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic ASA @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic BVOH @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic EVA @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic HIPS @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic PA @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic PA-CF @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic PC @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic PCTG @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic PE @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic PE-CF @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic PETG @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic PETG HF @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic PETG-CF @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic PHA @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic PLA @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic PLA High Speed @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic PLA Matte @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic PLA-CF @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/base/fdm_filament_pla_silk.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic PP @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic PP-CF @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic PP-GF @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic PPA-CF @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic PPA-GF @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic PVA @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic SBS @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic TPU @System.json",
+      "resources/profiles/OrcaFilamentLibrary/filament/Generic PLA Silk @System.json",
+      "resources/profiles/Custom.json",
+      "resources/profiles/Custom/machine/fdm_machine_common.json",
+      "resources/profiles/Custom/machine/fdm_klipper_common.json",
+      "resources/profiles/Custom/machine/fdm_rrf_common.json",
+      "resources/profiles/Custom/machine/fdm_toolchanger_common.json",
+      "resources/profiles/Custom/machine/MyKlipper 0.4 nozzle.json",
+      "resources/profiles/Custom/machine/MyKlipper 0.2 nozzle.json",
+      "resources/profiles/Custom/machine/MyKlipper 0.6 nozzle.json",
+      "resources/profiles/Custom/machine/MyKlipper 0.8 nozzle.json",
+      "resources/profiles/Custom/machine/MyMarlin 0.4 nozzle.json",
+      "resources/profiles/Custom/machine/MyRRF 0.4 nozzle.json",
+      "resources/profiles/Custom/machine/MyToolChanger 0.4 nozzle.json",
+      "resources/profiles/Custom/machine/MyToolChanger 0.2 nozzle.json",
+      "resources/profiles/Custom/machine/MyToolChanger 0.6 nozzle.json",
+      "resources/profiles/Custom/machine/MyToolChanger 0.8 nozzle.json",
+      "resources/profiles/Custom/filament/Generic PLA @MyToolChanger.json",
+      "resources/profiles/Custom/filament/Generic PLA-CF @MyToolChanger.json",
+      "resources/profiles/Custom/filament/Generic PETG @MyToolChanger.json",
+      "resources/profiles/Custom/filament/Generic ABS @MyToolChanger.json",
+      "resources/profiles/Custom/filament/Generic TPU @MyToolChanger.json",
+      "resources/profiles/Custom/filament/Generic ASA @MyToolChanger.json",
+      "resources/profiles/Custom/filament/Generic PC @MyToolChanger.json",
+      "resources/profiles/Custom/filament/Generic PVA @MyToolChanger.json",
+      "resources/profiles/Custom/filament/Generic PA @MyToolChanger.json",
+      "resources/profiles/Custom/filament/Generic PA-CF @MyToolChanger.json",
+      "resources/profiles/Custom/process/fdm_process_common.json",
+      "resources/profiles/Custom/process/fdm_process_klipper_common.json",
+      "resources/profiles/Custom/process/fdm_process_rrf_common.json",
+      "resources/profiles/Custom/process/fdm_process_marlin_common.json",
+      "resources/profiles/Custom/process/fdm_process_mytoolchanger_common.json",
+      "resources/profiles/Custom/process/0.08mm Extra Fine @MyKlipper.json",
+      "resources/profiles/Custom/process/0.12mm Fine @MyKlipper.json",
+      "resources/profiles/Custom/process/0.15mm Optimal @MyKlipper.json",
+      "resources/profiles/Custom/process/0.16mm Optimal @MyKlipper.json",
+      "resources/profiles/Custom/process/0.20mm Standard @MyKlipper.json",
+      "resources/profiles/Custom/process/0.24mm Draft @MyKlipper.json",
+      "resources/profiles/Custom/process/0.28mm Extra Draft @MyKlipper.json",
+      "resources/profiles/Custom/process/0.32mm Extra Draft @MyKlipper.json",
+      "resources/profiles/Custom/process/0.40mm Extra Draft @MyKlipper.json",
+      "resources/profiles/Custom/process/0.56mm Extra Draft @MyKlipper.json",
+      "resources/profiles/Custom/process/0.08mm Extra Fine @MyRRF.json",
+      "resources/profiles/Custom/process/0.12mm Fine @MyRRF.json",
+      "resources/profiles/Custom/process/0.15mm Optimal @MyRRF.json",
+      "resources/profiles/Custom/process/0.20mm Standard @MyRRF.json",
+      "resources/profiles/Custom/process/0.24mm Draft @MyRRF.json",
+      "resources/profiles/Custom/process/0.28mm Extra Draft @MyRRF.json",
+      "resources/profiles/Custom/process/0.08mm Extra Fine @MyMarlin.json",
+      "resources/profiles/Custom/process/0.12mm Fine @MyMarlin.json",
+      "resources/profiles/Custom/process/0.15mm Optimal @MyMarlin.json",
+      "resources/profiles/Custom/process/0.20mm Standard @MyMarlin.json",
+      "resources/profiles/Custom/process/0.24mm Draft @MyMarlin.json",
+      "resources/profiles/Custom/process/0.28mm Extra Draft @MyMarlin.json",
+      "resources/profiles/Custom/process/0.08mm Extra Fine @MyToolChanger.json",
+      "resources/profiles/Custom/process/0.12mm Fine @MyToolChanger.json",
+      "resources/profiles/Custom/process/0.15mm Optimal @MyToolChanger.json",
+      "resources/profiles/Custom/process/0.16mm Optimal @MyToolChanger.json",
+      "resources/profiles/Custom/process/0.20mm Standard @MyToolChanger.json",
+      "resources/profiles/Custom/process/0.24mm Draft @MyToolChanger.json",
+      "resources/profiles/Custom/process/0.28mm Extra Draft @MyToolChanger.json",
+      "resources/profiles/Custom/process/0.32mm Extra Draft @MyToolChanger.json",
+      "resources/profiles/Custom/process/0.40mm Extra Draft @MyToolChanger.json",
+      "resources/profiles/Custom/process/0.56mm Extra Draft @MyToolChanger.json",
+      "resources/profiles/Flashforge.json",
+      "resources/profiles/Flashforge/machine/fdm_machine_common.json",
+      "resources/profiles/Flashforge/machine/fdm_flashforge_common.json",
+      "resources/profiles/Flashforge/machine/fdm_adventurer5m_common.json",
+      "resources/profiles/Flashforge/machine/Flashforge Adventurer 5M 0.25 Nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Adventurer 5M 0.4 Nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Adventurer 5M 0.6 Nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Adventurer 5M 0.8 Nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Adventurer 5M Pro 0.25 Nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Adventurer 5M Pro 0.4 Nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Adventurer 5M Pro 0.6 Nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Adventurer 5M Pro 0.8 Nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Adventurer A5 0.4 nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Adventurer A5 0.6 nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Adventurer A5 0.8 nozzle.json",
+      "resources/profiles/Flashforge/machine/fdm_adventurer3_common.json",
+      "resources/profiles/Flashforge/machine/Flashforge Adventurer 3 Series 0.4 nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Adventurer 3 Series 0.6 nozzle.json",
+      "resources/profiles/Flashforge/machine/fdm_guider3_common.json",
+      "resources/profiles/Flashforge/machine/Flashforge Guider 3 Ultra 0.4 Nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Guider 3 Ultra 0.6 Nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Guider 3 Ultra 0.8 Nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Guider 2s 0.4 nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge AD5X 0.4 nozzle.json",
+      "resources/profiles/Flashforge/machine/FlashForge AD5X 0.25 nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge AD5X 0.6 nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge AD5X 0.8 nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Guider4 Pro 0.4 nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Guider4 Pro 0.4 HF nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Guider4 Pro 0.6 nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Guider4 Pro 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Guider4 Pro 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Guider4 Pro 0.25 nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Guider4 0.4 nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Guider4 0.4 HF nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Guider4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Guider4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Guider4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/machine/Flashforge Guider4 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/fdm_filament_common.json",
+      "resources/profiles/Flashforge/filament/fdm_filament_abs.json",
+      "resources/profiles/Flashforge/filament/fdm_filament_pet.json",
+      "resources/profiles/Flashforge/filament/fdm_filament_pla.json",
+      "resources/profiles/Flashforge/filament/fdm_filament_asa.json",
+      "resources/profiles/Flashforge/filament/fdm_filament_tpu.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic ABS.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS @FF AD5M 0.25 Nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic PETG.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG @FF AD5M 0.25 Nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic PLA.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA @FF AD5M 0.25 Nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic PLA-CF10.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic PLA-Silk.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA-SILK @FF AD5M 0.25 Nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic HS PLA.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA @FF AD5M 0.25 Nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic ASA.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA @FF AD5M 0.25 Nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic PETG-CF10.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic TPU.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA.json",
+      "resources/profiles/Flashforge/filament/Polymaker Generic S1.json",
+      "resources/profiles/Flashforge/filament/Polymaker Generic CoPA.json",
+      "resources/profiles/Flashforge/filament/FusRock Generic S-PAHT.json",
+      "resources/profiles/Flashforge/filament/FusRock Generic S-PAHT @G3U 0.6 Nozzle.json",
+      "resources/profiles/Flashforge/filament/FusRock Generic S-Multi.json",
+      "resources/profiles/Flashforge/filament/FusRock Generic S-Multi @G3U 0.6 Nozzle.json",
+      "resources/profiles/Flashforge/filament/FusRock Generic NexPA-CF25.json",
+      "resources/profiles/Flashforge/filament/FusRock Generic PAHT-CF.json",
+      "resources/profiles/Flashforge/filament/FusRock Generic PAHT-GF.json",
+      "resources/profiles/Flashforge/filament/FusRock Generic PAHT-CF @G3U 0.6 Nozzle.json",
+      "resources/profiles/Flashforge/filament/FusRock Generic PET-CF.json",
+      "resources/profiles/Flashforge/filament/FusRock Generic PET-GF.json",
+      "resources/profiles/Flashforge/filament/FusRock Generic PET-CF @G3U 0.6 Nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic ABS @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic ABS @G3U 0.6 Nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic ASA @G3U 0.6 Nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic ASA @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic PLA @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic PLA @G3U 0.6 Nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic PLA @G3U 0.8 Nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic PLA-CF @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic PLA-CF @G3U 0.6 Nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic PLA-CF @G3U 0.8 Nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic PETG @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic PETG @G3U 0.6 Nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic PETG @G3U 0.8 Nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic PETG-CF @G3U 0.6 Nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic PETG-CF @G3U 0.8 Nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic PETG-CF @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic HIPS.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic HIPS @G3U 0.6 Nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge Generic PVA.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PETG.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Basic.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Pro.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Transparent.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG-CF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Basic.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Color Change.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Luminous.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Matte.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Metal.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Pro.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Silk.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA-CF.json",
+      "resources/profiles/Flashforge/filament/Flashforge TPU 95A.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS Basic @FF AD5M 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS Basic.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA Basic @FF AD5M 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA Basic.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PETG @FF AD5M 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Basic @FF AD5M 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Pro @FF AD5M 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Transparent @FF AD5M 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Basic @FF AD5M 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Color Change @FF AD5M 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy @FF AD5M 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Luminous @FF AD5M 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Matte @FF AD5M 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Metal @FF AD5M 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Pro @FF AD5M 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Silk @FF AD5M 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle @FF AD5M 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA LW @FF AD5M.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS Basic @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA Basic @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PETG @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA+ @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Basic @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Pro @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Transparent @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Basic @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Color Change @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA LITE @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Luminous @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Matte @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Metal @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Pro @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Silk @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge R PLA @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Generic PETG @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Generic PLA @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS Basic @FF Adventurer A5.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA Basic @FF Adventurer A5.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PETG @FF Adventurer A5.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA @FF Adventurer A5.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA+ @FF Adventurer A5.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Pro @FF Adventurer A5.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Transparent @@FF Adventurer A5.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG-CF @FF Adventurer A5.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Basic @FF Adventurer A5.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Color Change @FF Adventurer A5.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy @FF Adventurer A5.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA LITE @FF Adventurer A5.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Luminous @FF Adventurer A5.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Matte @FF Adventurer A5.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Metal @FF Adventurer A5.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Pro @FF Adventurer A5.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Silk @FF Adventurer A5.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle @FF Adventurer A5.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA-CF @FF Adventurer A5.json",
+      "resources/profiles/Flashforge/filament/Flashforge R PLA @FF Adventurer A5.json",
+      "resources/profiles/Flashforge/filament/Flashforge TPU 95A @FF Adventurer A5.json",
+      "resources/profiles/Flashforge/filament/Kexcelled TPU 64D @FF Adventurer A5.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA-CF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PA6-CF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PA12-CF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PA66-CF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PET-CF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PPA-CF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PPA-GF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PPS-CF.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS Basic @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA Basic @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge HIPS @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PETG @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Basic @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Pro @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Transparent @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG-CF @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Basic @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Color Change @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Luminous @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Matte @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Metal @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Pro @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Silk  @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA-CF @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge PVA @G3U.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS Basic @FF AD5X.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA Basic @FF AD5X.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PETG @FF AD5X.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA @FF AD5X.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Pro @FF AD5X.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Transparent @FF AD5X.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG-CF @FF AD5X.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Basic @FF AD5X.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Color Change @FF AD5X.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy @FF AD5X.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Luminous @FF AD5X.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Matte @FF AD5X.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Metal @FF AD5X.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Pro @FF AD5X.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Silk @FF AD5X.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle @FF AD5X.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA-CF @FF AD5X.json",
+      "resources/profiles/Flashforge/filament/Flashforge TPU 95A @FF AD5X.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS Basic @FF AD5X 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA Basic @FF AD5X 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PETG @FF AD5X 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA @FF AD5X 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Pro @FF AD5X 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Transparent @FF AD5X 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Basic @FF AD5X 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Color Change @FF AD5X 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy @FF AD5X 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Luminous @FF AD5X 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Matte @FF AD5X 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Metal @FF AD5X 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Pro @FF AD5X 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Silk @FF AD5X 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle @FF AD5X 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS Basic @FF AD5X 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA Basic @FF AD5X 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PETG @FF AD5X 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA @FF AD5X 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Pro @FF AD5X 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Transparent @FF AD5X 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG-CF @FF AD5X 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Basic @FF AD5X 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Color Change @FF AD5X 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy @FF AD5X 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Luminous @FF AD5X 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Matte @FF AD5X 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Metal @FF AD5X 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Pro @FF AD5X 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Silk @FF AD5X 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle @FF AD5X 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA-CF @FF AD5X 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge TPU 95A @FF AD5X 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS Basic @FF AD5X 0.8 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA Basic @FF AD5X 0.8 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PETG @FF AD5X 0.8 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA @FF AD5X 0.8 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Pro @FF AD5X 0.8 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Transparent @FF AD5X 0.8 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG-CF @FF AD5X 0.8 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Basic @FF AD5X 0.8 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Color Change @FF AD5X 0.8 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy @FF AD5X 0.8 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Luminous @FF AD5X 0.8 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Matte @FF AD5X 0.8 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Metal @FF AD5X 0.8 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Pro @FF AD5X 0.8 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Silk @FF AD5X 0.8 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle @FF AD5X 0.8 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA-CF @FF AD5X 0.8 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge TPU 95A @FF AD5X 0.8 nozzle.json",
+      "resources/profiles/Flashforge/filament/Generic TPU 85A @FF AD5X.json",
+      "resources/profiles/Flashforge/filament/Generic TPU 85A @FF AD5X 0.8 nozzle.json",
+      "resources/profiles/Flashforge/filament/Generic TPU 85A @FF AD5X 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA LW @FF AD5X.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA LW @FF AD5X 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS Basic @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS-CF @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA Basic @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA-CF @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge HIPS @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PETG @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge PA @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge PA-CF @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge PAHT-CF @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Pro @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Transparent @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG-CF @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Basic @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Color Change @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Luminous @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Matte @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Metal @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Pro @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Silk @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA-CF @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge PPS @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge PPS-CF @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge TPU 95A @FF G4P.json",
+      "resources/profiles/Flashforge/filament/FusRock PAHT-CF @FF G4P.json",
+      "resources/profiles/Flashforge/filament/FusRock PET-CF @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Generic PET @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA+ @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Lite @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge R PLA @FF G4P.json",
+      "resources/profiles/Flashforge/filament/kexcelled TPU 64D @FF G4P.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS Basic @FF G4P HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA Basic @FF G4P HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge HIPS @FF G4P HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PETG @FF G4P HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA @FF G4P HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PA @FF G4P HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Pro @FF G4P HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Transparent @FF G4P HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Basic @FF G4P HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Color Change @FF G4P HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy @FF G4P HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Luminous @FF G4P HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Matte @FF G4P HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Metal @FF G4P HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Pro @FF G4P HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Silk @FF G4P HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle @FF G4P HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA+ @FF G4P HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Lite @FF G4P HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge R PLA @FF G4P HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS Basic @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS-CF @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA Basic @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HIPS @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PETG @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA Burnt Ti@FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/FlashForge PC @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Pro @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Transparent @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG-CF @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Basic @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Color Change @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Matte @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Metal @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Pro @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Silk @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA-CF @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/FlashForge PPS @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/FlashForge PPS-CF @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge TPU 65D @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge TPU 95A @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/FusRock PAHT @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/FusRock PAHT-CF @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/FusRock PET-CF @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Generic PET @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Polymaker CoPA @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA+ @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Lite @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge R PLA @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Kexcelled TPU 64D @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS Basic @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA Basic @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HIPS @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PETG @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA Burnt Ti @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PA @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/FlashForge PC @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Pro @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Transparent @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Basic @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Color Change @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Luminous @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Matte @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Metal @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Pro @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Silk @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/FlashForge PPS @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge TPU 65D @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge TPU 95A @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/FusRock PAHT @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Generic PET @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Polymaker CoPA @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA+ @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Lite @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge R PLA @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Kexcelled TPU 64D @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS Basic @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA Basic @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HIPS @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PETG @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA Burnt Ti@FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/FlashForge PC @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Pro @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Transparent @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Basic @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Color Change @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Luminous @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Matte @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Metal @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Pro @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Silk @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/FlashForge PPS @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge TPU 65D @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge TPU 95A @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/FusRock PAHT @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Generic PET @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Polymaker CoPA @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA+ @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Buint Ti @FF G4P 0.8 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Lite @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge R PLA @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Kexcelled TPU 64D @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS Basic @FF G4P 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA Basic @FF G4P 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PETG @FF G4P 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Pro @FF G4P 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Transparent @FF G4P 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA @FF G4P 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Basic @FF G4P 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Color Change @FF G4P 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy @FF G4P 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Luminous @FF G4P 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Matte @FF G4P 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Metal @FF G4P 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Pro @FF G4P 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Silk @FF G4P 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle @FF G4P 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA+ @FF G4P 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Lite @FF G4P 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge R PLA @FF G4P 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS Basic @FF G4 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA Basic @FF G4 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PETG @FF G4 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Pro @FF G4 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Transparent @FF G4 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA @FF G4 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Basic @FF G4 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Color Change @FF G4 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy @FF G4 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Luminous @FF G4 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Matte @FF G4 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Metal @FF G4 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Pro @FF G4 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Silk @FF G4 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle @FF G4 0.25 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS Basic @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS-CF @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA Basic @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA-CF @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge HIPS @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PETG @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge PA @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge PA-CF @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge PAHT-CF @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Pro @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Transparent @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG-CF @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Basic @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Color Change @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Luminous @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Matte @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Metal @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Pro @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Silk @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA-CF @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge PPS @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge PPS-CF @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge TPU 95A @FF G4.json",
+      "resources/profiles/Flashforge/filament/FusRock PAHT-CF @FF G4.json",
+      "resources/profiles/Flashforge/filament/FusRock PET-CF @FF G4.json",
+      "resources/profiles/Flashforge/filament/Generic PET @FF G4.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS Basic @FF G4 HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA Basic @FF G4 HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge HIPS @FF G4 HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PETG @FF G4 HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA @FF G4 HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PA @FF G4 HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Pro @FF G4 HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Transparent @FF G4 HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Basic @FF G4 HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Color Change @FF G4 HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy @FF G4 HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Luminous @FF G4 HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Matte @FF G4 HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Metal @FF G4 HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Pro @FF G4 HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Silk @FF G4 HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle @FF G4 HF.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS Basic @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS-CF @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA Basic @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HIPS @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PETG @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA Burnt Ti@FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/FlashForge PC @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Pro @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Transparent @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG-CF @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Basic @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Color Change @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Matte @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Metal @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Pro @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Silk @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA-CF @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/FlashForge PPS @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/FlashForge PPS-CF @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge TPU 65D @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge TPU 95A @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/FusRock PAHT @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/FusRock PAHT-CF @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/FusRock PET-CF @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Generic PET @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Polymaker CoPA @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS Basic @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA Basic @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HIPS @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PETG @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA Burnt Ti @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PA @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/FlashForge PC @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Pro @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Transparent @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Basic @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Color Change @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Luminous @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Matte @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Metal @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Pro @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Silk @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Sparkle @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/FlashForge PPS @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge TPU 65D @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge TPU 95A @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/FusRock PAHT @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Generic PET @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Polymaker CoPA @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ABS Basic @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge ASA Basic @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HIPS @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PETG @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge HS PLA Burnt Ti@FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/FlashForge PC @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Pro @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PETG Transparent @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Basic @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Color Change @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Galaxy @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Luminous @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Matte @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Metal @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Pro @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge PLA Silk @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/FlashForge PPS @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge TPU 65D @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Flashforge TPU 95A @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/FusRock PAHT @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Generic PET @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/filament/Polymaker CoPA @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/process/fdm_process_common.json",
+      "resources/profiles/Flashforge/process/fdm_process_flashforge_common.json",
+      "resources/profiles/Flashforge/process/fdm_process_flashforge_0.20.json",
+      "resources/profiles/Flashforge/process/fdm_process_flashforge_0.30.json",
+      "resources/profiles/Flashforge/process/fdm_process_flashforge_0.40.json",
+      "resources/profiles/Flashforge/process/0.20mm Standard @Flashforge AD5M 0.4 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.30mm Standard @Flashforge AD5M 0.6 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.20mm Standard @Flashforge AD5M Pro 0.4 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.30mm Standard @Flashforge AD5M Pro 0.6 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.12mm Standard @Flashforge AD5M 0.25 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.12mm Standard @Flashforge AD5M Pro 0.25 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.40mm Standard @Flashforge AD5M 0.8 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.40mm Standard @Flashforge AD5M Pro 0.8 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.10mm Standard @Flashforge AD5M 0.25 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.10mm Standard @Flashforge AD5M Pro 0.25 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.06mm Standard @Flashforge AD5M 0.25 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.06mm Standard @Flashforge AD5M Pro 0.25 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.08mm Standard @Flashforge AD5M 0.25 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.08mm Standard @Flashforge AD5M Pro 0.25 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.12mm Fine @Flashforge AD5M 0.4 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.12mm Fine @Flashforge AD5M Pro 0.4 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.14mm Standard @Flashforge AD5M 0.25 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.14mm Standard @Flashforge AD5M Pro 0.25 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.18mm Fine @Flashforge AD5M 0.6 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.18mm Fine @Flashforge AD5M Pro 0.6 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.24mm Draft @Flashforge AD5M 0.4 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.24mm Draft @Flashforge AD5M Pro 0.4 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.24mm Fine @Flashforge AD5M 0.8 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.24mm Fine @Flashforge AD5M Pro 0.8 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.42mm Draft @Flashforge AD5M 0.6 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.42mm Draft @Flashforge AD5M Pro 0.6 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.56mm Draft @Flashforge AD5M 0.8 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.56mm Draft @Flashforge AD5M Pro 0.8 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.06mm Standard @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/process/0.08mm Standard @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/process/0.10mm Standard @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/process/0.12mm Fine @FF Adventurer A5 0.4 nozzle.json",
+      "resources/profiles/Flashforge/process/0.12mm Standard @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/process/0.14mm Standard @FF Adventurer A5 0.25 nozzle.json",
+      "resources/profiles/Flashforge/process/0.18mm Fine @FF Adventurer A5 0.6 nozzle.json",
+      "resources/profiles/Flashforge/process/0.20mm Standard @FF Adventurer A5 0.4 nozzle.json",
+      "resources/profiles/Flashforge/process/0.24mm Draft @FF Adventurer A5 0.4 nozzle.json",
+      "resources/profiles/Flashforge/process/0.24mm Fine @FF Adventurer A5 0.8 nozzle.json",
+      "resources/profiles/Flashforge/process/0.30mm Standard @FF Adventurer A5 0.6 nozzle.json",
+      "resources/profiles/Flashforge/process/0.40mm Standard @FF Adventurer A5 0.8 nozzle.json",
+      "resources/profiles/Flashforge/process/0.42mm Draft @FF Adventurer A5 0.6 nozzle.json",
+      "resources/profiles/Flashforge/process/0.56mm Draft @FF Adventurer A5 0.8 nozzle.json",
+      "resources/profiles/Flashforge/process/0.20mm Standard @Flashforge AD3 0.4 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.30mm Fast @Flashforge AD3 0.4 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.30mm Standard @Flashforge AD3 0.6 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.20mm Standard @Flashforge G3U 0.4 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.30mm Standard @Flashforge G3U 0.6 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.40mm Standard @Flashforge G3U 0.8 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.12mm Fine @Flashforge G3U 0.4 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.18mm Standard @Flashforge G3U 0.6 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.24mm Draft @Flashforge G3U 0.4 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.42mm Standard @Flashforge G3U 0.6 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.30mm Draft @Flashforge Guider 2s 0.4 nozzle.json",
+      "resources/profiles/Flashforge/process/0.20mm Standard @Flashforge Guider 2s 0.4 nozzle.json",
+      "resources/profiles/Flashforge/process/0.16mm Optimal @Flashforge Guider 2s 0.4 nozzle.json",
+      "resources/profiles/Flashforge/process/0.12mm Detail @Flashforge Guider 2s 0.4 nozzle.json",
+      "resources/profiles/Flashforge/process/0.20mm Standard for engineering plastic @Flashforge G3U 0.4 Nozzle.json",
+      "resources/profiles/Flashforge/process/0.16mm Standard @FF AD5X.json",
+      "resources/profiles/Flashforge/process/0.20mm Standard @FF AD5X.json",
+      "resources/profiles/Flashforge/process/0.24mm Draft @FF AD5X.json",
+      "resources/profiles/Flashforge/process/0.10mm Standard @FF AD5X 0.25 nozzle.json",
+      "resources/profiles/Flashforge/process/0.12mm Standard @FF AD5X 0.25 nozzle.json",
+      "resources/profiles/Flashforge/process/0.14mm Standard @FF AD5X 0.25 nozzle.json",
+      "resources/profiles/Flashforge/process/0.18mm Fine @FF AD5X 0.6 nozzle.json",
+      "resources/profiles/Flashforge/process/0.30mm Standard @FF AD5X 0.6 nozzle.json",
+      "resources/profiles/Flashforge/process/0.42mm Draft @FF AD5X 0.6 nozzle.json",
+      "resources/profiles/Flashforge/process/0.24mm Fine @FF AD5X 0.8 nozzle.json",
+      "resources/profiles/Flashforge/process/0.40mm Standard @FF AD5X 0.8 nozzle.json",
+      "resources/profiles/Flashforge/process/0.56mm Draft @FF AD5X 0.8 nozzle.json",
+      "resources/profiles/Flashforge/process/0.16mm Standard @FF G4P.json",
+      "resources/profiles/Flashforge/process/0.20mm Standard @FF G4P.json",
+      "resources/profiles/Flashforge/process/0.24mm Standard @FF G4P.json",
+      "resources/profiles/Flashforge/process/0.20mm Standard @FF G4P PLA600.json",
+      "resources/profiles/Flashforge/process/0.16mm Standard @FF G4P HF.json",
+      "resources/profiles/Flashforge/process/0.20mm Standard @FF G4P HF for PLA 600.json",
+      "resources/profiles/Flashforge/process/0.20mm Standard @FF G4P HF.json",
+      "resources/profiles/Flashforge/process/0.24mm Standard @FF G4P HF.json",
+      "resources/profiles/Flashforge/process/0.25mm Standard @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/process/0.30mm Standard @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/process/0.36mm Standard @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/process/0.42mm Standard @FF G4P 0.6 nozzle.json",
+      "resources/profiles/Flashforge/process/0.25mm Standard @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/process/0.3mm Standard @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/process/0.36mm Standard @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/process/0.42mm Standard @FF G4P 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/process/0.32mm Standard @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/process/0.40mm Standard @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/process/0.48mm Standard @FF G4P 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/process/0.10mm Standard @FF G4P 0.25 nozzle.json",
+      "resources/profiles/Flashforge/process/0.12mm Standard @FF G4P 0.25 nozzle.json",
+      "resources/profiles/Flashforge/process/0.14mm Standard @FF G4P 0.25 nozzle.json",
+      "resources/profiles/Flashforge/process/0.10mm Standard @FF G4 0.25 nozzle.json",
+      "resources/profiles/Flashforge/process/0.12mm Standard @FF G4 0.25 nozzle.json",
+      "resources/profiles/Flashforge/process/0.14mm Standard @FF G4 0.25 nozzle.json",
+      "resources/profiles/Flashforge/process/0.16mm Standard @FF G4.json",
+      "resources/profiles/Flashforge/process/0.20mm Standard @FF G4.json",
+      "resources/profiles/Flashforge/process/0.24mm Standard @FF G4.json",
+      "resources/profiles/Flashforge/process/0.16mm Standard @FF G4 HF.json",
+      "resources/profiles/Flashforge/process/0.20mm Standard @FF G4 HF.json",
+      "resources/profiles/Flashforge/process/0.20mm Standard @FF G4 PLA600.json",
+      "resources/profiles/Flashforge/process/0.24mm Standard @FF G4 HF.json",
+      "resources/profiles/Flashforge/process/0.25mm Standard @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/process/0.30mm Standard @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/process/0.36mm Standard @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/process/0.42mm Standard @FF G4 0.6 nozzle.json",
+      "resources/profiles/Flashforge/process/0.25mm Standard @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/process/0.3mm Standard @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/process/0.36mm Standard @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/process/0.42mm Standard @FF G4 0.6 HF nozzle.json",
+      "resources/profiles/Flashforge/process/0.32mm Standard @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/process/0.40mm Standard @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Flashforge/process/0.48mm Standard @FF G4 0.8 HF nozzle.json",
+      "resources/profiles/Custom/machine/MyKlipper.json",
+      "resources/profiles/Custom/machine/MyMarlin.json",
+      "resources/profiles/Custom/machine/MyRRF.json",
+      "resources/profiles/Custom/machine/MyToolChanger.json",
+      "resources/profiles/Flashforge/machine/Flashforge Adventurer 5M.json",
+      "resources/profiles/Flashforge/machine/Flashforge Adventurer 5M Pro.json",
+      "resources/profiles/Flashforge/machine/Flashforge Adventurer A5.json",
+      "resources/profiles/Flashforge/machine/Flashforge AD5X.json",
+      "resources/profiles/Flashforge/machine/Flashforge Adventurer 3 Series.json",
+      "resources/profiles/Flashforge/machine/Flashforge Guider 3 Ultra.json",
+      "resources/profiles/Flashforge/machine/Flashforge Guider 2s.json",
+      "resources/profiles/Flashforge/machine/Flashforge Guider4 Pro.json",
+      "resources/profiles/Flashforge/machine/Flashforge Guider4.json"
+    ],
+    "inherited_guide_filaments": [
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M Pro 0.4 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.6 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.8 Nozzle",
+          "Flashforge Guider 2s 0.4 nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M Pro++0.4][Flashforge Adventurer 5M Pro++0.6][Flashforge Adventurer 5M Pro++0.8][Flashforge Guider 2s++0.4]",
+        "name": "Flashforge ABS Basic",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.25 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.25 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.25][Flashforge Adventurer 5M Pro++0.25]",
+        "name": "Flashforge ABS Basic @FF AD5M 0.25 nozzle",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8]",
+        "name": "Flashforge ABS Basic @G3U",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M Pro 0.4 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.6 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.8 Nozzle",
+          "Flashforge Guider 2s 0.4 nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M Pro++0.4][Flashforge Adventurer 5M Pro++0.6][Flashforge Adventurer 5M Pro++0.8][Flashforge Guider 2s++0.4]",
+        "name": "Flashforge ASA Basic",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.25 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.25 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.25][Flashforge Adventurer 5M Pro++0.25]",
+        "name": "Flashforge ASA Basic @FF AD5M 0.25 nozzle",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8]",
+        "name": "Flashforge ASA Basic @G3U",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle",
+          "Flashforge Guider 2s 0.4 nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8][Flashforge Guider 2s++0.4]",
+        "name": "Flashforge ASA-CF",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8]",
+        "name": "Flashforge HIPS @G3U",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.4 Nozzle",
+          "Flashforge Adventurer 5M 0.6 Nozzle",
+          "Flashforge Adventurer 5M 0.8 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.4 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.6 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.8 Nozzle",
+          "Flashforge Guider 2s 0.4 nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.4][Flashforge Adventurer 5M++0.6][Flashforge Adventurer 5M++0.8][Flashforge Adventurer 5M Pro++0.4][Flashforge Adventurer 5M Pro++0.6][Flashforge Adventurer 5M Pro++0.8][Flashforge Guider 2s++0.4]",
+        "name": "Flashforge HS PETG",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.25 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.25 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.25][Flashforge Adventurer 5M Pro++0.25]",
+        "name": "Flashforge HS PETG @FF AD5M 0.25 nozzle",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8]",
+        "name": "Flashforge HS PETG @G3U",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.4 Nozzle",
+          "Flashforge Adventurer 5M 0.6 Nozzle",
+          "Flashforge Adventurer 5M 0.8 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.4 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.6 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.4][Flashforge Adventurer 5M++0.6][Flashforge Adventurer 5M++0.8][Flashforge Adventurer 5M Pro++0.4][Flashforge Adventurer 5M Pro++0.6][Flashforge Adventurer 5M Pro++0.8]",
+        "name": "Flashforge HS PLA",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8]",
+        "name": "Flashforge HS PLA @G3U",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle",
+          "Flashforge Guider 2s 0.4 nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8][Flashforge Guider 2s++0.4]",
+        "name": "Flashforge PA12-CF",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle",
+          "Flashforge Guider 2s 0.4 nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8][Flashforge Guider 2s++0.4]",
+        "name": "Flashforge PA6-CF",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle",
+          "Flashforge Guider 2s 0.4 nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8][Flashforge Guider 2s++0.4]",
+        "name": "Flashforge PA66-CF",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle",
+          "Flashforge Guider 2s 0.4 nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8][Flashforge Guider 2s++0.4]",
+        "name": "Flashforge PET-CF",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.4 Nozzle",
+          "Flashforge Adventurer 5M 0.6 Nozzle",
+          "Flashforge Adventurer 5M 0.8 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.4 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.6 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.8 Nozzle",
+          "Flashforge Guider 2s 0.4 nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.4][Flashforge Adventurer 5M++0.6][Flashforge Adventurer 5M++0.8][Flashforge Adventurer 5M Pro++0.4][Flashforge Adventurer 5M Pro++0.6][Flashforge Adventurer 5M Pro++0.8][Flashforge Guider 2s++0.4]",
+        "name": "Flashforge PETG Basic",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.25 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.25 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.25][Flashforge Adventurer 5M Pro++0.25]",
+        "name": "Flashforge PETG Basic @FF AD5M 0.25 nozzle",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.4 Nozzle",
+          "Flashforge Adventurer 5M 0.6 Nozzle",
+          "Flashforge Adventurer 5M 0.8 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.4 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.6 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.8 Nozzle",
+          "Flashforge Guider 2s 0.4 nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.4][Flashforge Adventurer 5M++0.6][Flashforge Adventurer 5M++0.8][Flashforge Adventurer 5M Pro++0.4][Flashforge Adventurer 5M Pro++0.6][Flashforge Adventurer 5M Pro++0.8][Flashforge Guider 2s++0.4]",
+        "name": "Flashforge PETG Pro",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.25 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.25 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.25][Flashforge Adventurer 5M Pro++0.25]",
+        "name": "Flashforge PETG Pro @FF AD5M 0.25 nozzle",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8]",
+        "name": "Flashforge PETG Pro @G3U",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.4 Nozzle",
+          "Flashforge Adventurer 5M 0.6 Nozzle",
+          "Flashforge Adventurer 5M 0.8 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.4 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.6 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.8 Nozzle",
+          "Flashforge Guider 2s 0.4 nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.4][Flashforge Adventurer 5M++0.6][Flashforge Adventurer 5M++0.8][Flashforge Adventurer 5M Pro++0.4][Flashforge Adventurer 5M Pro++0.6][Flashforge Adventurer 5M Pro++0.8][Flashforge Guider 2s++0.4]",
+        "name": "Flashforge PETG Transparent",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.25 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.25 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.25][Flashforge Adventurer 5M Pro++0.25]",
+        "name": "Flashforge PETG Transparent @FF AD5M 0.25 nozzle",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8]",
+        "name": "Flashforge PETG Transparent @G3U",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.4 Nozzle",
+          "Flashforge Adventurer 5M 0.6 Nozzle",
+          "Flashforge Adventurer 5M 0.8 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.4 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.6 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.4][Flashforge Adventurer 5M++0.6][Flashforge Adventurer 5M++0.8][Flashforge Adventurer 5M Pro++0.4][Flashforge Adventurer 5M Pro++0.6][Flashforge Adventurer 5M Pro++0.8]",
+        "name": "Flashforge PETG-CF",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8]",
+        "name": "Flashforge PETG-CF @G3U",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.4 Nozzle",
+          "Flashforge Adventurer 5M 0.6 Nozzle",
+          "Flashforge Adventurer 5M 0.8 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.4 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.6 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.4][Flashforge Adventurer 5M++0.6][Flashforge Adventurer 5M++0.8][Flashforge Adventurer 5M Pro++0.4][Flashforge Adventurer 5M Pro++0.6][Flashforge Adventurer 5M Pro++0.8]",
+        "name": "Flashforge PLA Basic",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.25 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.25 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.25][Flashforge Adventurer 5M Pro++0.25]",
+        "name": "Flashforge PLA Basic @FF AD5M 0.25 nozzle",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8]",
+        "name": "Flashforge PLA Basic @G3U",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.4 Nozzle",
+          "Flashforge Adventurer 5M 0.6 Nozzle",
+          "Flashforge Adventurer 5M 0.8 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.4 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.6 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.4][Flashforge Adventurer 5M++0.6][Flashforge Adventurer 5M++0.8][Flashforge Adventurer 5M Pro++0.4][Flashforge Adventurer 5M Pro++0.6][Flashforge Adventurer 5M Pro++0.8]",
+        "name": "Flashforge PLA Color Change",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.25 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.25 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.25][Flashforge Adventurer 5M Pro++0.25]",
+        "name": "Flashforge PLA Color Change @FF AD5M 0.25 nozzle",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8]",
+        "name": "Flashforge PLA Color Change @G3U",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.4 Nozzle",
+          "Flashforge Adventurer 5M 0.6 Nozzle",
+          "Flashforge Adventurer 5M 0.8 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.4 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.6 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.4][Flashforge Adventurer 5M++0.6][Flashforge Adventurer 5M++0.8][Flashforge Adventurer 5M Pro++0.4][Flashforge Adventurer 5M Pro++0.6][Flashforge Adventurer 5M Pro++0.8]",
+        "name": "Flashforge PLA Galaxy",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.25 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.25 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.25][Flashforge Adventurer 5M Pro++0.25]",
+        "name": "Flashforge PLA Galaxy @FF AD5M 0.25 nozzle",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8]",
+        "name": "Flashforge PLA Galaxy @G3U",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.4 Nozzle",
+          "Flashforge Adventurer 5M 0.6 Nozzle",
+          "Flashforge Adventurer 5M 0.8 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.4 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.6 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.4][Flashforge Adventurer 5M++0.6][Flashforge Adventurer 5M++0.8][Flashforge Adventurer 5M Pro++0.4][Flashforge Adventurer 5M Pro++0.6][Flashforge Adventurer 5M Pro++0.8]",
+        "name": "Flashforge PLA Luminous",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.25 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.25 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.25][Flashforge Adventurer 5M Pro++0.25]",
+        "name": "Flashforge PLA Luminous @FF AD5M 0.25 nozzle",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8]",
+        "name": "Flashforge PLA Luminous @G3U",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.4 Nozzle",
+          "Flashforge Adventurer 5M 0.6 Nozzle",
+          "Flashforge Adventurer 5M 0.8 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.4 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.6 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.4][Flashforge Adventurer 5M++0.6][Flashforge Adventurer 5M++0.8][Flashforge Adventurer 5M Pro++0.4][Flashforge Adventurer 5M Pro++0.6][Flashforge Adventurer 5M Pro++0.8]",
+        "name": "Flashforge PLA Matte",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.25 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.25 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.25][Flashforge Adventurer 5M Pro++0.25]",
+        "name": "Flashforge PLA Matte @FF AD5M 0.25 nozzle",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8]",
+        "name": "Flashforge PLA Matte @G3U",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.4 Nozzle",
+          "Flashforge Adventurer 5M 0.6 Nozzle",
+          "Flashforge Adventurer 5M 0.8 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.4 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.6 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.4][Flashforge Adventurer 5M++0.6][Flashforge Adventurer 5M++0.8][Flashforge Adventurer 5M Pro++0.4][Flashforge Adventurer 5M Pro++0.6][Flashforge Adventurer 5M Pro++0.8]",
+        "name": "Flashforge PLA Metal",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.25 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.25 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.25][Flashforge Adventurer 5M Pro++0.25]",
+        "name": "Flashforge PLA Metal @FF AD5M 0.25 nozzle",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8]",
+        "name": "Flashforge PLA Metal @G3U",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.4 Nozzle",
+          "Flashforge Adventurer 5M 0.6 Nozzle",
+          "Flashforge Adventurer 5M 0.8 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.4 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.6 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.4][Flashforge Adventurer 5M++0.6][Flashforge Adventurer 5M++0.8][Flashforge Adventurer 5M Pro++0.4][Flashforge Adventurer 5M Pro++0.6][Flashforge Adventurer 5M Pro++0.8]",
+        "name": "Flashforge PLA Pro",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.25 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.25 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.25][Flashforge Adventurer 5M Pro++0.25]",
+        "name": "Flashforge PLA Pro @FF AD5M 0.25 nozzle",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8]",
+        "name": "Flashforge PLA Pro @G3U",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.4 Nozzle",
+          "Flashforge Adventurer 5M 0.6 Nozzle",
+          "Flashforge Adventurer 5M 0.8 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.4 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.6 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.4][Flashforge Adventurer 5M++0.6][Flashforge Adventurer 5M++0.8][Flashforge Adventurer 5M Pro++0.4][Flashforge Adventurer 5M Pro++0.6][Flashforge Adventurer 5M Pro++0.8]",
+        "name": "Flashforge PLA Silk",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.25 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.25 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.25][Flashforge Adventurer 5M Pro++0.25]",
+        "name": "Flashforge PLA Silk @FF AD5M 0.25 nozzle",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8]",
+        "name": "Flashforge PLA Silk @G3U",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.4 Nozzle",
+          "Flashforge Adventurer 5M 0.6 Nozzle",
+          "Flashforge Adventurer 5M 0.8 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.4 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.6 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.4][Flashforge Adventurer 5M++0.6][Flashforge Adventurer 5M++0.8][Flashforge Adventurer 5M Pro++0.4][Flashforge Adventurer 5M Pro++0.6][Flashforge Adventurer 5M Pro++0.8]",
+        "name": "Flashforge PLA Sparkle",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.25 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.25 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.25][Flashforge Adventurer 5M Pro++0.25]",
+        "name": "Flashforge PLA Sparkle @FF AD5M 0.25 nozzle",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8]",
+        "name": "Flashforge PLA Sparkle @G3U",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.4 Nozzle",
+          "Flashforge Adventurer 5M 0.6 Nozzle",
+          "Flashforge Adventurer 5M 0.8 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.4 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.6 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.4][Flashforge Adventurer 5M++0.6][Flashforge Adventurer 5M++0.8][Flashforge Adventurer 5M Pro++0.4][Flashforge Adventurer 5M Pro++0.6][Flashforge Adventurer 5M Pro++0.8]",
+        "name": "Flashforge PLA-CF",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8]",
+        "name": "Flashforge PLA-CF @G3U",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle",
+          "Flashforge Guider 2s 0.4 nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8][Flashforge Guider 2s++0.4]",
+        "name": "Flashforge PPA-CF",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle",
+          "Flashforge Guider 2s 0.4 nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8][Flashforge Guider 2s++0.4]",
+        "name": "Flashforge PPA-GF",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle",
+          "Flashforge Guider 2s 0.4 nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8][Flashforge Guider 2s++0.4]",
+        "name": "Flashforge PPS-CF",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Guider 3 Ultra 0.4 Nozzle",
+          "Flashforge Guider 3 Ultra 0.6 Nozzle",
+          "Flashforge Guider 3 Ultra 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Guider 3 Ultra++0.4][Flashforge Guider 3 Ultra++0.6][Flashforge Guider 3 Ultra++0.8]",
+        "name": "Flashforge PVA @G3U",
+        "vendor": "Flashforge"
+      },
+      {
+        "compatible_printers": [
+          "Flashforge Adventurer 5M 0.4 Nozzle",
+          "Flashforge Adventurer 5M 0.6 Nozzle",
+          "Flashforge Adventurer 5M 0.8 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.4 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.6 Nozzle",
+          "Flashforge Adventurer 5M Pro 0.8 Nozzle"
+        ],
+        "models": "[Flashforge Adventurer 5M++0.4][Flashforge Adventurer 5M++0.6][Flashforge Adventurer 5M++0.8][Flashforge Adventurer 5M Pro++0.4][Flashforge Adventurer 5M Pro++0.6][Flashforge Adventurer 5M Pro++0.8]",
+        "name": "Flashforge TPU 95A",
+        "vendor": "Flashforge"
+      }
+    ],
+    "resolved_profiles": 800,
+    "unresolved_defaults": [
+      {
+        "field": "default_print_profile",
+        "name": "0.20mm Standard @MyKlipper",
+        "owner": "MyKlipper 0.2 nozzle",
+        "reason": "incompatible with printer",
+        "vendor": "Custom"
+      },
+      {
+        "field": "default_print_profile",
+        "name": "0.20mm Standard @MyToolChanger",
+        "owner": "MyToolChanger 0.2 nozzle",
+        "reason": "incompatible with printer",
+        "vendor": "Custom"
+      },
+      {
+        "field": "default_print_profile",
+        "name": "0.12mm Standard @Flashforge AD5M 0.25 Nozzle",
+        "owner": "Flashforge AD5X 0.25 nozzle",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge AD5X 0.25 nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_print_profile",
+        "name": "0.20mm Standard @Flashforge AD5M Pro 0.4 Nozzle",
+        "owner": "Flashforge AD5X 0.4 nozzle",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge AD5X 0.4 nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_print_profile",
+        "name": "0.30mm Standard @Flashforge AD5M Pro 0.6 Nozzle",
+        "owner": "Flashforge AD5X 0.6 nozzle",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge AD5X 0.6 nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_print_profile",
+        "name": "0.40mm Standard @Flashforge AD5M Pro 0.8 Nozzle",
+        "owner": "Flashforge AD5X 0.8 nozzle",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge AD5X 0.8 nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_print_profile",
+        "name": "0.20mm Standard @Flashforge AD3 0.6 Nozzle",
+        "owner": "Flashforge Adventurer 3 Series 0.6 Nozzle",
+        "reason": "missing or non-instantiated preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge Adventurer 5M 0.25 Nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge Adventurer 5M 0.4 Nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge Adventurer 5M 0.6 Nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge Adventurer 5M 0.8 Nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge Adventurer 5M Pro 0.25 Nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge Adventurer 5M Pro 0.4 Nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge Adventurer 5M Pro 0.6 Nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge Adventurer 5M Pro 0.8 Nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_print_profile",
+        "name": "0.12mm Standard @Flashforge AD5M Pro 0.25 Nozzle",
+        "owner": "Flashforge Adventurer A5 0.25 nozzle",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge Adventurer A5 0.25 nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_print_profile",
+        "name": "0.20mm Standard @Flashforge AD5M Pro 0.4 Nozzle",
+        "owner": "Flashforge Adventurer A5 0.4 nozzle",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge Adventurer A5 0.4 nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_print_profile",
+        "name": "0.30mm Standard @Flashforge AD5M Pro 0.6 Nozzle",
+        "owner": "Flashforge Adventurer A5 0.6 nozzle",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge Adventurer A5 0.6 nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_print_profile",
+        "name": "0.40mm Standard @Flashforge AD5M Pro 0.8 Nozzle",
+        "owner": "Flashforge Adventurer A5 0.8 nozzle",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge Adventurer A5 0.8 nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_print_profile",
+        "name": "0.20mm Standard @Flashforge Guider 2s 0.4 nozzle",
+        "owner": "Flashforge Guider 2s 0.4 nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge Guider 2s 0.4 nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA @G3U",
+        "owner": "Flashforge Guider 3 Ultra 0.4 Nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA @G3U 0.6 Nozzle",
+        "owner": "Flashforge Guider 3 Ultra 0.6 Nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA @G3U 0.8 Nozzle",
+        "owner": "Flashforge Guider 3 Ultra 0.8 Nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_print_profile",
+        "name": "0.12mm Standard @Flashforge AD5M Pro 0.25 Nozzle",
+        "owner": "Flashforge Guider4 0.25 nozzle",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge Guider4 0.25 nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_print_profile",
+        "name": "0.20mm Standard @Flashforge G3U 0.4 Nozzle",
+        "owner": "Flashforge Guider4 0.4 HF nozzle",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA @G3U",
+        "owner": "Flashforge Guider4 0.4 HF nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_print_profile",
+        "name": "0.20mm Standard @Flashforge AD5M Pro 0.4 Nozzle",
+        "owner": "Flashforge Guider4 0.4 nozzle",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge Guider4 0.4 nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_print_profile",
+        "name": "0.30mm Standard @Flashforge G3U 0.6 Nozzle",
+        "owner": "Flashforge Guider4 0.6 HF nozzle",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA @G3U 0.6 Nozzle",
+        "owner": "Flashforge Guider4 0.6 HF nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_print_profile",
+        "name": "0.30mm Standard @Flashforge G3U 0.6 Nozzle",
+        "owner": "Flashforge Guider4 0.6 nozzle",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA @G3U 0.6 Nozzle",
+        "owner": "Flashforge Guider4 0.6 nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_print_profile",
+        "name": "0.30mm Standard @Flashforge G3U 0.6 Nozzle",
+        "owner": "Flashforge Guider4 0.8 HF nozzle",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA @G3U 0.6 Nozzle",
+        "owner": "Flashforge Guider4 0.8 HF nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_print_profile",
+        "name": "0.12mm Standard @Flashforge AD5M Pro 0.25 Nozzle",
+        "owner": "Flashforge Guider4 Pro 0.25 nozzle",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge Guider4 Pro 0.25 nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_print_profile",
+        "name": "0.20mm Standard @Flashforge G3U 0.4 Nozzle",
+        "owner": "Flashforge Guider4 Pro 0.4 HF nozzle",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA @G3U",
+        "owner": "Flashforge Guider4 Pro 0.4 HF nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_print_profile",
+        "name": "0.20mm Standard @Flashforge AD5M Pro 0.4 Nozzle",
+        "owner": "Flashforge Guider4 Pro 0.4 nozzle",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge Guider4 Pro 0.4 nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_print_profile",
+        "name": "0.30mm Standard @Flashforge G3U 0.6 Nozzle",
+        "owner": "Flashforge Guider4 Pro 0.6 HF nozzle",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA @G3U 0.6 Nozzle",
+        "owner": "Flashforge Guider4 Pro 0.6 HF nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_print_profile",
+        "name": "0.30mm Standard @Flashforge G3U 0.6 Nozzle",
+        "owner": "Flashforge Guider4 Pro 0.6 nozzle",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA @G3U 0.6 Nozzle",
+        "owner": "Flashforge Guider4 Pro 0.6 nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_print_profile",
+        "name": "0.30mm Standard @Flashforge G3U 0.6 Nozzle",
+        "owner": "Flashforge Guider4 Pro 0.8 HF nozzle",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_filament_profile",
+        "name": "Flashforge Generic PLA @G3U 0.6 Nozzle",
+        "owner": "Flashforge Guider4 Pro 0.8 HF nozzle",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic ABS",
+        "owner": "Flashforge Adventurer 5M",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PETG",
+        "owner": "Flashforge Adventurer 5M",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge Adventurer 5M",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic ABS",
+        "owner": "Flashforge Adventurer 5M Pro",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PETG",
+        "owner": "Flashforge Adventurer 5M Pro",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge Adventurer 5M Pro",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic ABS",
+        "owner": "Flashforge Adventurer A5",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PETG",
+        "owner": "Flashforge Adventurer A5",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge Adventurer A5",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic ABS",
+        "owner": "Flashforge AD5X",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PETG",
+        "owner": "Flashforge AD5X",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PLA",
+        "owner": "Flashforge AD5X",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge ABS",
+        "owner": "Flashforge Adventurer 3 Series",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PVA",
+        "owner": "Flashforge Guider 3 Ultra",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic HIPS",
+        "owner": "Flashforge Guider 3 Ultra",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PETG-CF @G3U",
+        "owner": "Flashforge Guider 3 Ultra",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PETG @G3U",
+        "owner": "Flashforge Guider 3 Ultra",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PLA-CF @G3U",
+        "owner": "Flashforge Guider 3 Ultra",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PLA @G3U",
+        "owner": "Flashforge Guider 3 Ultra",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic ASA @G3U",
+        "owner": "Flashforge Guider 3 Ultra",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic ABS @G3U",
+        "owner": "Flashforge Guider 3 Ultra",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PVA",
+        "owner": "Flashforge Guider 2s",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic HIPS",
+        "owner": "Flashforge Guider 2s",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PETG-CF @G3U",
+        "owner": "Flashforge Guider 2s",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PETG @G3U",
+        "owner": "Flashforge Guider 2s",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PLA-CF @G3U",
+        "owner": "Flashforge Guider 2s",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PLA @G3U",
+        "owner": "Flashforge Guider 2s",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic ASA @G3U",
+        "owner": "Flashforge Guider 2s",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic ABS @G3U",
+        "owner": "Flashforge Guider 2s",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "FusRock Generic NexPA-CF25",
+        "owner": "Flashforge Guider 2s",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "FusRock Generic S-Multi",
+        "owner": "Flashforge Guider 2s",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "FusRock Generic S-PAHT",
+        "owner": "Flashforge Guider 2s",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Polymaker Generic CoPA",
+        "owner": "Flashforge Guider 2s",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Polymaker Generic S1",
+        "owner": "Flashforge Guider 2s",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PVA",
+        "owner": "Flashforge Guider4 Pro",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic HIPS",
+        "owner": "Flashforge Guider4 Pro",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PETG-CF @G3U",
+        "owner": "Flashforge Guider4 Pro",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PETG @G3U",
+        "owner": "Flashforge Guider4 Pro",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PLA-CF @G3U",
+        "owner": "Flashforge Guider4 Pro",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PLA @G3U",
+        "owner": "Flashforge Guider4 Pro",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic ASA @G3U",
+        "owner": "Flashforge Guider4 Pro",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic ABS @G3U",
+        "owner": "Flashforge Guider4 Pro",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "FusRock Generic PET-CF",
+        "owner": "Flashforge Guider4 Pro",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "FusRock Generic PAHT-CF",
+        "owner": "Flashforge Guider4 Pro",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "FusRock Generic NexPA-CF25",
+        "owner": "Flashforge Guider4 Pro",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "FusRock Generic S-Multi",
+        "owner": "Flashforge Guider4 Pro",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "FusRock Generic S-PAHT",
+        "owner": "Flashforge Guider4 Pro",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Polymaker Generic CoPA",
+        "owner": "Flashforge Guider4 Pro",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Polymaker Generic S1",
+        "owner": "Flashforge Guider4 Pro",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PVA",
+        "owner": "Flashforge Guider4",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic HIPS",
+        "owner": "Flashforge Guider4",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PETG-CF @G3U",
+        "owner": "Flashforge Guider4",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PETG @G3U",
+        "owner": "Flashforge Guider4",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PLA-CF @G3U",
+        "owner": "Flashforge Guider4",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic PLA @G3U",
+        "owner": "Flashforge Guider4",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic ASA @G3U",
+        "owner": "Flashforge Guider4",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Flashforge Generic ABS @G3U",
+        "owner": "Flashforge Guider4",
+        "reason": "not an instantiated system preset",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "FusRock Generic PET-CF",
+        "owner": "Flashforge Guider4",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "FusRock Generic PAHT-CF",
+        "owner": "Flashforge Guider4",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "FusRock Generic NexPA-CF25",
+        "owner": "Flashforge Guider4",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "FusRock Generic S-Multi",
+        "owner": "Flashforge Guider4",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "FusRock Generic S-PAHT",
+        "owner": "Flashforge Guider4",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Polymaker Generic CoPA",
+        "owner": "Flashforge Guider4",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      },
+      {
+        "field": "default_materials",
+        "name": "Polymaker Generic S1",
+        "owner": "Flashforge Guider4",
+        "reason": "incompatible with printer",
+        "vendor": "Flashforge"
+      }
+    ],
+    "valid_exact_defaults": 81
+  },
+  "production_scope": "ProfileMetadata.hpp direct behavior; full GuideFrame and PresetBundle not linked",
+  "schema": "orca.profile-metadata-regression.v1",
+  "status": "pass"
+}

@@ -71,15 +71,15 @@
             "sub_path": "process/0.28mm Extra Draft @MyKlipper.json"
         },
         {
-            "name": "0.32mm Extra Draft @MyKlipper",
+            "name": "0.32mm Standard @MyKlipper",
             "sub_path": "process/0.32mm Extra Draft @MyKlipper.json"
         },
         {
-            "name": "0.40mm Extra Draft @MyKlipper",
+            "name": "0.40mm Standard @MyKlipper",
             "sub_path": "process/0.40mm Extra Draft @MyKlipper.json"
         },
         {
-            "name": "0.56mm Extra Draft @MyKlipper",
+            "name": "0.56mm Standard @MyKlipper",
             "sub_path": "process/0.56mm Extra Draft @MyKlipper.json"
         },
         {
@@ -159,15 +159,15 @@
             "sub_path": "process/0.28mm Extra Draft @MyToolChanger.json"
         },
         {
-            "name": "0.32mm Extra Draft @MyToolChanger",
+            "name": "0.32mm Standard @MyToolChanger",
             "sub_path": "process/0.32mm Extra Draft @MyToolChanger.json"
         },
         {
-            "name": "0.40mm Extra Draft @MyToolChanger",
+            "name": "0.40mm Standard @MyToolChanger",
             "sub_path": "process/0.40mm Extra Draft @MyToolChanger.json"
         },
         {
-            "name": "0.56mm Extra Draft @MyToolChanger",
+            "name": "0.56mm Standard @MyToolChanger",
             "sub_path": "process/0.56mm Extra Draft @MyToolChanger.json"
         }
     ],

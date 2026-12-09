@@ -1,0 +1,97 @@
+{
+  "schema": "orca.profile-reference-repairs.v1",
+  "original_commit": "c45cc8216c184574c36873314ae7caea67c7a1ad",
+  "named_reference_regressions_rejected_original": 16,
+  "named_reference_regressions_fixed": 16,
+  "files_in_each_bundle": 888,
+  "surviving_custom_paths_inspected": 747,
+  "dormant_profiles_retained": 40,
+  "original_structural_errors": 91,
+  "remaining_structural_errors": 75,
+  "remaining_issue_codes": {
+    "incompatible-default": 22,
+    "invalid-dormant-chain": 1,
+    "missing-default_filament_profile": 32,
+    "missing-default_print_profile": 1,
+    "model-default-incompatible": 19,
+    "default-material-is-template": 45,
+    "guide-compatibility-is-inherited": 61
+  },
+  "all_integration_obligations_closed": false,
+  "ad3_default_choice": {
+    "old": "0.20mm Standard @Flashforge AD3 0.6 Nozzle",
+    "new": "0.30mm Standard @Flashforge AD3 0.6 Nozzle",
+    "new_layer_height_mm": "0.3",
+    "underlying_process_unchanged": true,
+    "reason": "Explicit maintainer choice of the sole existing manifest-listed compatible standard process, not recovered original author intent."
+  },
+  "fixed_witnesses": [
+    {
+      "code": "duplicate-manifest-entry",
+      "path": "resources/profiles/Flashforge.json"
+    },
+    {
+      "code": "manifest-name-mismatch",
+      "path": "resources/profiles/Custom/process/0.32mm Extra Draft @MyKlipper.json"
+    },
+    {
+      "code": "manifest-name-mismatch",
+      "path": "resources/profiles/Custom/process/0.32mm Extra Draft @MyToolChanger.json"
+    },
+    {
+      "code": "manifest-name-mismatch",
+      "path": "resources/profiles/Custom/process/0.40mm Extra Draft @MyKlipper.json"
+    },
+    {
+      "code": "manifest-name-mismatch",
+      "path": "resources/profiles/Custom/process/0.40mm Extra Draft @MyToolChanger.json"
+    },
+    {
+      "code": "manifest-name-mismatch",
+      "path": "resources/profiles/Custom/process/0.56mm Extra Draft @MyKlipper.json"
+    },
+    {
+      "code": "manifest-name-mismatch",
+      "path": "resources/profiles/Custom/process/0.56mm Extra Draft @MyToolChanger.json"
+    },
+    {
+      "code": "manifest-name-mismatch",
+      "path": "resources/profiles/Flashforge/machine/FlashForge AD5X 0.25 nozzle.json"
+    },
+    {
+      "code": "manifest-name-mismatch",
+      "path": "resources/profiles/Flashforge/machine/fdm_adventurer3_common.json"
+    },
+    {
+      "code": "missing-bed_model",
+      "path": "resources/profiles/Flashforge/machine/Flashforge Adventurer 3 Series.json"
+    },
+    {
+      "code": "missing-bed_model",
+      "path": "resources/profiles/Flashforge/machine/Flashforge Guider 3 Ultra.json"
+    },
+    {
+      "code": "missing-default_print_profile",
+      "path": "resources/profiles/Flashforge/machine/Flashforge Adventurer 3 Series 0.6 nozzle.json"
+    },
+    {
+      "code": "missing-hotend_model",
+      "path": "resources/profiles/Flashforge/machine/Flashforge AD5X.json"
+    },
+    {
+      "code": "missing-hotend_model",
+      "path": "resources/profiles/Flashforge/machine/Flashforge Adventurer 5M Pro.json"
+    },
+    {
+      "code": "missing-hotend_model",
+      "path": "resources/profiles/Flashforge/machine/Flashforge Adventurer 5M.json"
+    },
+    {
+      "code": "missing-hotend_model",
+      "path": "resources/profiles/Flashforge/machine/Flashforge Adventurer A5.json"
+    }
+  ],
+  "adversarial_unit_tests": 25,
+  "custom_scope_remaining_structural_errors": 72,
+  "upstream_context_remaining_structural_errors": 3
+}

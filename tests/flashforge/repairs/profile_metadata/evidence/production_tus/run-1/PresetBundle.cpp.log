@@ -1,0 +1,14 @@
+In file included from /content/orca-path-repairs-4442750/production-tu-check/source/src/libslic3r/calib.hpp:5,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/libslic3r/AppConfig.hpp:12,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/libslic3r/PresetBundle.hpp:5,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/libslic3r/PresetBundle.cpp:3:
+/content/orca-path-repairs-4442750/production-tu-check/source/src/libslic3r/GCode.hpp:558: warning: "ORCA_CHECK_GCODE_PLACEHOLDERS" redefined
+  558 | #define ORCA_CHECK_GCODE_PLACEHOLDERS 1
+      | 
+In file included from /content/orca-path-repairs-4442750/production-tu-check/source/src/libslic3r/libslic3r.h:4,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/libslic3r/PrintConfig.hpp:19,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/libslic3r/Preset.hpp:14,
+                 from /content/orca-path-repairs-4442750/production-tu-check/source/src/libslic3r/PresetBundle.hpp:4:
+/content/orca-path-repairs-4442750/production-tu-check/run-1/generated/src/libslic3r/libslic3r_version.h:17: note: this is the location of the previous definition
+   17 | #define ORCA_CHECK_GCODE_PLACEHOLDERS 0
+      | 

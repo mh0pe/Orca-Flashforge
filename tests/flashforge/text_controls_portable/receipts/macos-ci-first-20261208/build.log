@@ -1,0 +1,9 @@
+[1/3] Building CXX object CMakeFiles/fftextctrl_regression.dir/Users/runner/work/Orca-Flashforge/Orca-Flashforge/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp.o
+[2/3] Building CXX object CMakeFiles/fftextctrl_regression.dir/test_fftextctrl.cpp.o
+FAILED: [code=1] CMakeFiles/fftextctrl_regression.dir/test_fftextctrl.cpp.o 
+/usr/bin/c++ -DWXUSINGDLL -D_FILE_OFFSET_BITS=64 -D__WXMAC__ -D__WXOSX_COCOA__ -D__WXOSX__ -DwxDEBUG_LEVEL=0 -I/Users/runner/work/Orca-Flashforge/Orca-Flashforge/src -isystem /opt/homebrew/lib/wx/include/osx_cocoa-unicode-3.3 -isystem /opt/homebrew/include/wx-3.3 -g -std=gnu++17 -arch arm64 -MD -MT CMakeFiles/fftextctrl_regression.dir/test_fftextctrl.cpp.o -MF CMakeFiles/fftextctrl_regression.dir/test_fftextctrl.cpp.o.d -o CMakeFiles/fftextctrl_regression.dir/test_fftextctrl.cpp.o -c /Users/runner/work/Orca-Flashforge/Orca-Flashforge/tests/flashforge/text_controls_portable/test_fftextctrl.cpp
+/Users/runner/work/Orca-Flashforge/Orca-Flashforge/tests/flashforge/text_controls_portable/test_fftextctrl.cpp:104:17: error: use of undeclared identifier 'wxTheAssertHandler'
+  104 |         require(wxTheAssertHandler == assertion_handler, "wx assertions active");
+      |                 ^
+1 error generated.
+ninja: build stopped: subcommand failed.

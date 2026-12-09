@@ -1,0 +1,188 @@
+{
+  "run_id": 48202003750,
+  "url": "https://github.com/mh0pe/Orca-Flashforge/actions/runs/48202003750",
+  "published_head": "24dd0a1046083e6b5639f2970fd0473dd51f2521",
+  "merge_checkout": "db94e52c1cc152bc21d51a827dfbc2d8d0c2ba0f",
+  "archived_inputs_local_commit": "293e3cc5e8bcf847edfe05f8dc102396c79ab7bc",
+  "historical_original_source_coverage_credit": false,
+  "archive": {
+    "file": "native-evidence.tar.gz",
+    "bytes": 2296064,
+    "sha256": "eefe7afa9b428ab6d21a09ca1beb0e3233f25d46d783f0fdd3b8ee75a3491fda",
+    "manifest_entries": 141
+  },
+  "platforms": {
+    "ubuntu": {
+      "job_id": 147956412130,
+      "artifact_id": 16235408270,
+      "zip_bytes": 5213694,
+      "zip_sha256": "100c9ea94b9c1901d049b51990b0cfa658c980a24fdb7e6f877bfd6ec83cf732",
+      "native_environment": "wx=wxWidgets 3.2.4 port=wxGTK wx_debug_level=1",
+      "status": "passed",
+      "cases": 15,
+      "assertions": 226,
+      "binary_sha256": "60233487d7e4748c952dd8328525e48a136a79c59b8d2d908d9c29d08214a4e0",
+      "sources_sha256": {
+        "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293",
+        "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": "eeed5c9222d80d300835007f39d99b00360ed9281963c8b1359ef7da561c5b2b",
+        "tests/flashforge/text_controls_portable/CMakeLists.txt": "9e22662657880d0de07efcb72304583406f3c3beecac9de2b7cefd80e4fbd268",
+        "tests/flashforge/text_controls_portable/test_fftextctrl.cpp": "bedec94871e455e950e99814b4f12ef41e04fa9a09ea33d303e351281c4623bf",
+        "tests/flashforge/text_controls_portable/assertions_enabled.cmake": "2479183268bbecc043f435fe769329e88a37f594f1b1ca8136f588906b4d5ae8",
+        "tests/flashforge/text_controls_portable/capture_cocoa.hpp": "907e8344d0aee76728232bc4d3be7b91bb49994d1b0c750b68e8595987f68ab2",
+        "tests/flashforge/text_controls_portable/capture_cocoa.mm": "cc837443b11a732a9b51202efd33992eec73220d790c9d7632a8b8f7818dffd7",
+        "tests/flashforge/text_controls_portable/run_native.py": "71ae6773fcf6751381af5cf136fddd11d48a229a6a0b17a2571b5aa36ce3fa61",
+        "tests/flashforge/text_controls_portable/coverage_tools.py": "b9d6257e8aedce9ef17a1482d782f657c3f070d6d64d08348dd19913d951b33a",
+        "tests/flashforge/text_controls_portable/test_coverage_tools.py": "eb3132864975d2bbeb693aec5964aee158f127d1af13cb844836a515e9f304a7",
+        "tests/flashforge/text_controls_portable/run.py": "4639ce952a8a04bf63e89f3ef2c9476dc3a55bdd0dca1d96cd4e2d90092b0ef7"
+      },
+      "coverage_scope": "complete_fixture",
+      "coverage": {
+        "backend": "gcov",
+        "export_format_version": "1",
+        "producer_version": "13.3.0",
+        "source": "/home/runner/work/Orca-Flashforge/Orca-Flashforge/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp",
+        "metrics": {
+          "line_records": {
+            "count": 187,
+            "covered": 184
+          },
+          "unique_lines": {
+            "count": 187,
+            "covered": 184
+          },
+          "functions": {
+            "count": 41,
+            "covered": 41
+          },
+          "raw_branch_outcomes": {
+            "count": 292,
+            "covered": 154
+          }
+        },
+        "metric_semantics": "GCC emitted records; unique lines merge repeated line numbers. Raw branches include compiler exception edges.",
+        "source_sha256": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293"
+      }
+    },
+    "macos": {
+      "job_id": 147956412518,
+      "artifact_id": 16235758161,
+      "zip_bytes": 1805990,
+      "zip_sha256": "39e8ad0122c8fd14013a7b718ae6840030cdc9583ad6deb6e5afa6f4d994d5f4",
+      "native_environment": "wx=wxWidgets 3.2.12 port=wxMac wx_debug_level=1",
+      "status": "passed",
+      "cases": 15,
+      "assertions": 302,
+      "binary_sha256": "49ee22be09027ca6952a471bf2540d4d555871c633ef4b2684fd089fe7ae9175",
+      "sources_sha256": {
+        "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293",
+        "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": "eeed5c9222d80d300835007f39d99b00360ed9281963c8b1359ef7da561c5b2b",
+        "tests/flashforge/text_controls_portable/CMakeLists.txt": "9e22662657880d0de07efcb72304583406f3c3beecac9de2b7cefd80e4fbd268",
+        "tests/flashforge/text_controls_portable/test_fftextctrl.cpp": "bedec94871e455e950e99814b4f12ef41e04fa9a09ea33d303e351281c4623bf",
+        "tests/flashforge/text_controls_portable/assertions_enabled.cmake": "2479183268bbecc043f435fe769329e88a37f594f1b1ca8136f588906b4d5ae8",
+        "tests/flashforge/text_controls_portable/capture_cocoa.hpp": "907e8344d0aee76728232bc4d3be7b91bb49994d1b0c750b68e8595987f68ab2",
+        "tests/flashforge/text_controls_portable/capture_cocoa.mm": "cc837443b11a732a9b51202efd33992eec73220d790c9d7632a8b8f7818dffd7",
+        "tests/flashforge/text_controls_portable/run_native.py": "71ae6773fcf6751381af5cf136fddd11d48a229a6a0b17a2571b5aa36ce3fa61",
+        "tests/flashforge/text_controls_portable/coverage_tools.py": "b9d6257e8aedce9ef17a1482d782f657c3f070d6d64d08348dd19913d951b33a",
+        "tests/flashforge/text_controls_portable/test_coverage_tools.py": "eb3132864975d2bbeb693aec5964aee158f127d1af13cb844836a515e9f304a7",
+        "tests/flashforge/text_controls_portable/run.py": "4639ce952a8a04bf63e89f3ef2c9476dc3a55bdd0dca1d96cd4e2d90092b0ef7"
+      },
+      "coverage_scope": "complete_fixture",
+      "coverage": {
+        "backend": "llvm-source-coverage",
+        "export_format_version": "2.0.1",
+        "source": "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp",
+        "metrics": {
+          "branches": {
+            "count": 52,
+            "covered": 40,
+            "notcovered": 12,
+            "percent": 76.92307692307693
+          },
+          "functions": {
+            "count": 41,
+            "covered": 41,
+            "percent": 100
+          },
+          "instantiations": {
+            "count": 41,
+            "covered": 41,
+            "percent": 100
+          },
+          "lines": {
+            "count": 215,
+            "covered": 209,
+            "percent": 97.20930232558139
+          },
+          "mcdc": {
+            "count": 0,
+            "covered": 0,
+            "notcovered": 0,
+            "percent": 0
+          },
+          "regions": {
+            "count": 108,
+            "covered": 102,
+            "notcovered": 6,
+            "percent": 94.44444444444444
+          }
+        },
+        "metric_semantics": "LLVM per-file summary, retaining native lines/functions/instantiations/regions/branches. Missing optional metrics are unavailable, not zero.",
+        "source_sha256": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293"
+      }
+    },
+    "windows": {
+      "job_id": 147956412603,
+      "artifact_id": 16235259998,
+      "zip_bytes": 8064409,
+      "zip_sha256": "334764e3fec81421530d1361566d78f7b521a92ae2152e5401c25037c1fd5a7a",
+      "native_environment": "wx=wxWidgets 3.2.12 port=wxMSW wx_debug_level=1",
+      "status": "native_failed",
+      "cases": null,
+      "assertions": null,
+      "binary_sha256": "61da617d68caf67dfd2b9d4a79c490a80c62da0f7c8f0bfa68538b2ad1cc172f",
+      "sources_sha256": {
+        "src/slic3r/GUI/FlashForge/FFTextCtrl.cpp": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293",
+        "src/slic3r/GUI/FlashForge/FFTextCtrl.hpp": "eeed5c9222d80d300835007f39d99b00360ed9281963c8b1359ef7da561c5b2b",
+        "tests/flashforge/text_controls_portable/CMakeLists.txt": "9e22662657880d0de07efcb72304583406f3c3beecac9de2b7cefd80e4fbd268",
+        "tests/flashforge/text_controls_portable/test_fftextctrl.cpp": "bedec94871e455e950e99814b4f12ef41e04fa9a09ea33d303e351281c4623bf",
+        "tests/flashforge/text_controls_portable/assertions_enabled.cmake": "2479183268bbecc043f435fe769329e88a37f594f1b1ca8136f588906b4d5ae8",
+        "tests/flashforge/text_controls_portable/capture_cocoa.hpp": "907e8344d0aee76728232bc4d3be7b91bb49994d1b0c750b68e8595987f68ab2",
+        "tests/flashforge/text_controls_portable/capture_cocoa.mm": "cc837443b11a732a9b51202efd33992eec73220d790c9d7632a8b8f7818dffd7",
+        "tests/flashforge/text_controls_portable/run_native.py": "71ae6773fcf6751381af5cf136fddd11d48a229a6a0b17a2571b5aa36ce3fa61",
+        "tests/flashforge/text_controls_portable/coverage_tools.py": "b9d6257e8aedce9ef17a1482d782f657c3f070d6d64d08348dd19913d951b33a",
+        "tests/flashforge/text_controls_portable/test_coverage_tools.py": "eb3132864975d2bbeb693aec5964aee158f127d1af13cb844836a515e9f304a7",
+        "tests/flashforge/text_controls_portable/run.py": "4639ce952a8a04bf63e89f3ef2c9476dc3a55bdd0dca1d96cd4e2d90092b0ef7"
+      },
+      "coverage_scope": "partial_or_failed_fixture",
+      "coverage": {
+        "backend": "gcov",
+        "export_format_version": "2",
+        "producer_version": "16.2.0",
+        "source": "D:/a/Orca-Flashforge/Orca-Flashforge/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp",
+        "metrics": {
+          "line_records": {
+            "count": 187,
+            "covered": 147
+          },
+          "unique_lines": {
+            "count": 187,
+            "covered": 147
+          },
+          "functions": {
+            "count": 41,
+            "covered": 26
+          },
+          "raw_branch_outcomes": {
+            "count": 308,
+            "covered": 133
+          }
+        },
+        "metric_semantics": "GCC emitted records; unique lines merge repeated line numbers. Raw branches include compiler exception edges.",
+        "source_sha256": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293"
+      }
+    }
+  },
+  "native_windows_observation": "Modifier held and released checks pass; foreground HWND/PID and editor focus match; zero public/parent paste events and unchanged ab value. Fails after6 cases/91 assertions.",
+  "source_diagnosis": "wxAppConsoleBase::Yield creates an unactivated temporary loop when no loop is active. MSW DoYieldFor calls wxTheApp->Dispatch, which returns false with no active loop, so queued native input is not dispatched. Fixture main called wxEntryStart/CallOnInit without running or activating a GUI loop.",
+  "followup": "Own wxGUIEventLoop plus wxEventLoopActivator for GUI fixture scope, ending before wxEntryCleanup. Keep original injection, pump and all state/event/raster gates. Actual new Windows fixture execution remains required."
+}

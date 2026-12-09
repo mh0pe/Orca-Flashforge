@@ -100,7 +100,7 @@ struct ObjData {
 	// x, y, z, color_x,color_y,color_z,color_w
 	std::vector<float>				coordinates;
     bool                            has_vertex_color{false};
-	// u, v, w
+	// u, v (the parser stores two components per texture coordinate)
 	std::vector<float>				textureCoordinates;
 	// x, y, z
 	std::vector<float>				normals;

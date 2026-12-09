@@ -1,0 +1,36 @@
+{
+  "schema": "orca.profile-source-review.v1",
+  "reviewer": "orca_apk_bridge",
+  "review_type": "independent static source and contract review",
+  "execution_reviewed": false,
+  "findings": [
+    {
+      "id": "empty-parent",
+      "finding": "Explicit inherits empty string must fail like PresetBundle instead of ending traversal successfully.",
+      "resolution": "Reject explicit empty parent names. Native regression and isolated accept-empty-parent control cover the behavior."
+    },
+    {
+      "id": "variant-prefix",
+      "finding": "Initial SortUI used an unbracketed model++variant token, allowing standard 0.4 to include 0.4HF.",
+      "resolution": "Match the complete bracketed token. Six normal/HF DOM cases and isolated substring mutation cover 0.4, 0.6 and 0.8."
+    }
+  ],
+  "other_reviewed_contracts": [
+    "Vendor-local parent lookup before global library fallback",
+    "Sticky library scope after fallback",
+    "Explicit empty child arrays override inherited arrays",
+    "Runtime JSON name indexing",
+    "Exact instantiated default identity",
+    "Native compatibility callback for default validation",
+    "Delayed model-list construction across vendor load order"
+  ],
+  "no_other_blocking_issue_reported": true,
+  "final_source_sha256": {
+    "src/libslic3r/ProfileMetadata.hpp": "b6542b56eab9a111c50ba9606df41d31000839efc0ce5c017a0d42ecedb1b442",
+    "src/libslic3r/PresetBundle.cpp": "3a3f10591df3a357f799f54cb00b2e4f40fbef6720cc3cfe04eade69fd3b8aef",
+    "src/slic3r/GUI/WebGuideDialog.cpp": "6c09a1ef7cd372f6ba982c332b486ec5ae3c254d77f28292efcde36daa20cf3a",
+    "src/slic3r/GUI/WebGuideDialog.hpp": "bf9f997922141f9294b348a9360cc921a15bcfebab9ab0d64b70efe06f7ea1d8",
+    "resources/web/guide/22/22.js": "1b04cd57ef7162f3daa6c32f1dd516f42a506cfeac9cd340dc9a4727cde6f2e8"
+  },
+  "post_fix_confirmation": "Reviewer confirmed both fixes and their new behavioral oracles, with no remaining blocking issue in the reviewed changes."
+}

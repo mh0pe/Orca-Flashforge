@@ -1,0 +1,57 @@
+{
+  "scope": "Actual wxGTK regression and restored-production control, separate from new native Windows/macOS validation",
+  "historical_original_source_coverage_credit": false,
+  "platform": "Linux wxGTK 3.2.4 assertions enabled",
+  "runtime": "runtimes/flashstudio-harnesses-20261207",
+  "positive_source_directory": "/content/orca-fftextctrl-20261208/source-037",
+  "positive_build_directory": "/content/orca-fftextctrl-20261208/build-037",
+  "negative_source_directory": "/content/orca-fftextctrl-20261208/source-038",
+  "negative_build_directory": "/content/orca-fftextctrl-20261208/build-038",
+  "archive": {
+    "file": "native-evidence.tar.gz",
+    "bytes": 2894616,
+    "sha256": "b260ccc301945b46560b3aa77045aed27385932834a6fb216570ffc09120f245",
+    "manifest_entries": 177
+  },
+  "source_review_archive": {
+    "file": "wx-source-review.tar.gz",
+    "bytes": 205925,
+    "sha256": "990680057160bff9aacf52ec03e17ad33f7637b16d445b08152d11b54129c2af",
+    "manifest_entries": 35
+  },
+  "positive_summary": {
+    "cases": 15,
+    "assertions": 226,
+    "parser_tests": 7,
+    "production_sha256": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293",
+    "fixture_sha256": "bedec94871e455e950e99814b4f12ef41e04fa9a09ea33d303e351281c4623bf",
+    "coverage": {
+      "backend": "gcov",
+      "export_format_version": "1",
+      "producer_version": "13.3.0",
+      "source": "/content/orca-fftextctrl-20261208/source-037/src/slic3r/GUI/FlashForge/FFTextCtrl.cpp",
+      "metrics": {
+        "line_records": {
+          "count": 187,
+          "covered": 184
+        },
+        "unique_lines": {
+          "count": 187,
+          "covered": 184
+        },
+        "functions": {
+          "count": 41,
+          "covered": 41
+        },
+        "raw_branch_outcomes": {
+          "count": 292,
+          "covered": 154
+        }
+      },
+      "metric_semantics": "GCC emitted records; unique lines merge repeated line numbers. Raw branches include compiler exception edges.",
+      "source_sha256": "31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293"
+    }
+  },
+  "negative_control": "Restore exact prior production CPP 2ef588896ca24703b567f422f67f32395faae313f656ac9ff7bc03e75da92043; all other 10 input hashes identical. It fails only at exact one-event predicate after correct value/counter/caret and two public plus two parent callbacks.",
+  "native_platform_status": "Current new production and phased native modifier fixture have not yet executed on Windows or macOS."
+}

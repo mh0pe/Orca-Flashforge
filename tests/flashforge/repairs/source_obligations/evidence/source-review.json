@@ -1,0 +1,16 @@
+{
+  "reviewer_task": "/root/orca_apk_bridge",
+  "method": "independent source and fixture review",
+  "date": "2026-12-08",
+  "scope": [
+    "CMLoadGlb sampler/default/bounds",
+    "explicit triangle-strip winding oracle",
+    "shared-image sampler identity",
+    "failed-scene loader reuse"
+  ],
+  "blocking_findings": [],
+  "source_sha256": "58fc6dd2572778b573b3483eecbb695b169fe9a61e7547ab72178d7828a887b0",
+  "fixture_sha256": "290e8e3a4676d4fa749836b23149b442cdf005d8dad4a2be5bd1d1cd106c68b5",
+  "execution_reviewed": false,
+  "note": "The peer reviewed implementation and fixture logic; execution evidence is separate."
+}

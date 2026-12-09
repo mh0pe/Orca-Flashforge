@@ -28,6 +28,7 @@
 
 #include "GUI_App.hpp"
 #include "libslic3r/PresetBundle.hpp"
+#include "libslic3r/ProfileMetadata.hpp"
 #include "slic3r/Utils/PresetUpdater.hpp"
 
 #include <nlohmann/json.hpp>
@@ -76,7 +77,6 @@ public:
     int LoadProfile();
     int LoadProfileFamily(std::string strVendor, std::string strFilePath);
     int SaveProfile();
-    int GetFilamentInfo( std::string VendorDirectory,json & pFilaList, std::string filepath, std::string &sVendor, std::string &sType);
 
 
     bool apply_config(AppConfig *app_config, PresetBundle *preset_bundle, const PresetUpdater *updater, bool& apply_keeped_changes);
@@ -115,8 +115,7 @@ private:
     bool InstallNetplugin;
     bool network_plugin_ready {false};
 
-    json m_OrcaFilaList;
-    std::string m_OrcaFilaLibPath;
+    ProfileMetadata::Documents m_OrcaFilamentProfiles;
 
 #if wxUSE_WEBVIEW_IE
     wxMenuItem *m_script_object_el;

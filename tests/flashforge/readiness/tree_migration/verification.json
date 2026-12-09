@@ -1,0 +1,23 @@
+{
+  "schema": "orca.tree-migration-verification.v1",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/flashforge/readiness/tree_migration",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "test_methods": 14,
+  "stdout": "test_casefold_peer_does_not_replace_exact_path_classification (test_map_trees.ClassificationContracts.test_casefold_peer_does_not_replace_exact_path_classification) ... ok\ntest_directory_replacement_and_file_ancestor_are_explicit (test_map_trees.ClassificationContracts.test_directory_replacement_and_file_ancestor_are_explicit) ... ok\ntest_duplicate_object_correspondences_do_not_prove_renames (test_map_trees.ClassificationContracts.test_duplicate_object_correspondences_do_not_prove_renames) ... ok\ntest_exhaustive_valid_identity_triplets_have_one_expected_relation (test_map_trees.ClassificationContracts.test_exhaustive_valid_identity_triplets_have_one_expected_relation) ... ok\ntest_nul_parser_preserves_tabs_newlines_and_nonascii_paths (test_map_trees.ClassificationContracts.test_nul_parser_preserves_tabs_newlines_and_nonascii_paths) ... ok\ntest_same_object_with_executable_mode_difference_is_not_equal (test_map_trees.ClassificationContracts.test_same_object_with_executable_mode_difference_is_not_equal) ... ok\ntest_single_exact_correspondence_still_does_not_prove_lineage (test_map_trees.ClassificationContracts.test_single_exact_correspondence_still_does_not_prove_lineage) ... ok\ntest_symlink_and_gitlink_entries_remain_distinct (test_map_trees.ClassificationContracts.test_symlink_and_gitlink_entries_remain_distinct) ... ok\ntest_unchanged_base_fork_entries_are_not_custom_obligations (test_map_trees.ClassificationContracts.test_unchanged_base_fork_entries_are_not_custom_obligations) ... ok\ntest_all_deletions_and_survivors_have_exact_partitions (test_map_trees.PinnedCorpusContracts.test_all_deletions_and_survivors_have_exact_partitions) ... ok\ntest_no_refs_index_coverage_or_resolutions_change (test_map_trees.PinnedCorpusContracts.test_no_refs_index_coverage_or_resolutions_change) ... ok\ntest_preflight_scope_join_preserves_outside_rename_context (test_map_trees.PinnedCorpusContracts.test_preflight_scope_join_preserves_outside_rename_context) ... ok\ntest_scope_matches_independent_git_no_rename_delta (test_map_trees.PinnedCorpusContracts.test_scope_matches_independent_git_no_rename_delta) ... ok\ntest_tampered_scope_and_preflight_pins_are_rejected (test_map_trees.PinnedCorpusContracts.test_tampered_scope_and_preflight_pins_are_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 1.233s\n\nOK\n",
+  "source_sha256": {
+    "map_trees.py": "11c10377452cdf7095e081638bb5c37dc1f43ae09485437b618053bdfe7b8185",
+    "test_map_trees.py": "e6bd2ab3072ee614c53ec43cec609991716707522cd56c7ea73c62b41f1e8a2f"
+  },
+  "native_execution_coverage_added": 0,
+  "rebase_performed": false
+}

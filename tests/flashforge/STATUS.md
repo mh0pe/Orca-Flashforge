@@ -1,9 +1,13 @@
 # Coverage status before rebase
 
 **The original FlashForge fork remains below the required coverage target. No
-rebase has been performed.** Production is unchanged at
+rebase has been performed.** The frozen assessment below measures production at
 `c45cc8216c184574c36873314ae7caea67c7a1ad`; the existing upstream target remains
 `cb660ecfa5cd3913dcda7a73f892801bf3359d31`.
+
+The repair branch now changes production code. Its new tests and build results
+are documented in [the December 8 repair continuation](readiness/REPAIR_STATUS.md).
+They do not alter this frozen original-source assessment or satisfy its gate.
 
 The December 7, 2026 public-reference continuation used all **33 acquired model
 and project references** in two additional Linux native suites through Better

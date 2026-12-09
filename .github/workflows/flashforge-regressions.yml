@@ -1,0 +1,212 @@
+name: FlashForge repaired-source regressions
+
+on:
+  pull_request:
+    paths:
+      - src/**
+      - localization/tools/**
+      - resources/profiles/**
+      - resources/web/guide/**
+      - CMakeLists.txt
+      - cmake/**
+      - build_release_macos.sh
+      - scripts/orca_extra_profile_check.py
+      - tests/flashforge/**
+      - .github/workflows/flashforge-regressions.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flashforge-regressions-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  native:
+    name: Native ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: '1'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            shell: bash
+          - os: macos-15
+            shell: bash
+          - os: windows-2022
+            shell: msys2 {0}
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - name: Preserve exact Git blob bytes for paired source checks
+        shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Install Linux native dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwxgtk3.2-dev libgtk-3-dev pkg-config libeigen3-dev libboost-log-dev libboost-filesystem-dev libboost-thread-dev libboost-chrono-dev libboost-atomic-dev ninja-build xvfb xauth openbox
+      - name: Install macOS native dependencies
+        if: runner.os == 'macOS'
+        run: |
+          brew install eigen@3 boost ninja
+          printf 'Eigen3_DIR=%s/share/eigen3/cmake\n' "$(brew --prefix eigen@3)" >> "$GITHUB_ENV"
+      - name: Install Windows native dependencies
+        if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c # v2
+        with:
+          msystem: UCRT64
+          update: true
+          path-type: inherit
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-boost
+      - name: Install the supported Eigen 3 headers on Windows
+        if: runner.os == 'Windows'
+        env:
+          CC: gcc
+          CXX: g++
+        run: |
+          set -o pipefail
+          mkdir -p regression-results
+          eigen_work="$(cygpath -u "$RUNNER_TEMP")/flashforge-eigen-3.4.1"
+          mkdir -p "$eigen_work"
+          curl --fail --location --retry 3 https://gitlab.com/libeigen/eigen/-/archive/3.4.1/eigen-3.4.1.tar.gz -o "$eigen_work/source.tar.gz"
+          printf 'b93c667d1b69265cdb4d9f30ec21f8facbbe8b307cf34c0b9942834c6d4fdbe2  %s\n' "$eigen_work/source.tar.gz" | sha256sum --check
+          tar -xzf "$eigen_work/source.tar.gz" -C "$eigen_work"
+          cmake -S "$eigen_work/eigen-3.4.1" -B "$eigen_work/build" -G Ninja -DBUILD_TESTING=OFF -DEIGEN_BUILD_TESTING=OFF -DEIGEN_BUILD_DOC=OFF -DEIGEN_BUILD_BLAS=OFF -DEIGEN_BUILD_LAPACK=OFF -DEIGEN_BUILD_DEMOS=OFF -DCMAKE_INSTALL_PREFIX="$(cygpath -m "$eigen_work/install")" 2>&1 | tee regression-results/eigen-configure.log
+          cmake --install "$eigen_work/build" > regression-results/eigen-install.log
+          test -f "$eigen_work/install/share/eigen3/cmake/Eigen3Config.cmake"
+          printf 'Eigen3_DIR=%s/share/eigen3/cmake\n' "$(cygpath -m "$eigen_work/install")" >> "$GITHUB_ENV"
+      - name: Build and verify an assertion-enabled native wx SDK
+        if: runner.os == 'Windows' || runner.os == 'macOS'
+        run: python tests/flashforge/text_controls_portable/build_wx_sdk.py --work-dir regression-results/wx-sdk --jobs 3 --github-env
+      - name: Record source and native toolchain
+        run: |
+          mkdir -p regression-results
+          git rev-parse HEAD > regression-results/source-commit.txt
+          cmake --version > regression-results/cmake-version.txt
+          wx-config --version-full > regression-results/wx-version.txt
+          python --version > regression-results/python-version.txt
+          node --version > regression-results/node-version.txt
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            gcc --version > regression-results/compiler-version.txt
+            pacman -Q > regression-results/packages.txt
+            export CC=gcc CXX=g++
+            printf 'CC=gcc\nCXX=g++\n' >> "$GITHUB_ENV"
+          elif [ "${{ runner.os }}" = "macOS" ]; then
+            clang++ --version > regression-results/compiler-version.txt
+            brew list --versions > regression-results/packages.txt
+          else
+            g++ --version > regression-results/compiler-version.txt
+            dpkg-query -W > regression-results/packages.txt
+          fi
+      - name: Build and run actual OBJ production units
+        run: |
+          set -o pipefail
+          cmake -S tests/flashforge/apk_bridge -B regression-results/obj -G Ninja -DCMAKE_BUILD_TYPE=Debug 2>&1 | tee regression-results/obj-configure.log
+          cmake --build regression-results/obj --parallel 2 2>&1 | tee regression-results/obj-build.log
+          ctest --test-dir regression-results/obj --output-on-failure 2>&1 | tee regression-results/obj-ctest.log
+      - name: Build and run actual GLB production units
+        if: ${{ !cancelled() }}
+        run: |
+          set -o pipefail
+          cmake -S tests/flashforge/repairs/source_obligations -B regression-results/glb -G Ninja -DCMAKE_BUILD_TYPE=Debug 2>&1 | tee regression-results/glb-configure.log
+          cmake --build regression-results/glb --parallel 2 2>&1 | tee regression-results/glb-build.log
+          ctest --test-dir regression-results/glb --output-on-failure 2>&1 | tee regression-results/glb-ctest.log
+      - name: Run native text-control integration
+        if: ${{ !cancelled() }}
+        run: python tests/flashforge/text_controls_portable/run.py --build-dir regression-results/text-controls --cmake-arg=-GNinja
+      - name: Run native setup metadata and default-selection contracts
+        if: ${{ !cancelled() }}
+        run: |
+          set -o pipefail
+          cmake -S tests/flashforge/repairs/profile_metadata -B regression-results/profile-metadata -G Ninja -DCMAKE_BUILD_TYPE=Debug 2>&1 | tee regression-results/profile-configure.log
+          cmake --build regression-results/profile-metadata --parallel 2 2>&1 | tee regression-results/profile-build.log
+          ctest --test-dir regression-results/profile-metadata --output-on-failure 2>&1 | tee regression-results/profile-ctest.log
+      - name: Run actual guide page default and nozzle-filter regressions
+        if: ${{ !cancelled() }}
+        run: |
+          cp tests/flashforge/repairs/profile_metadata/package*.json regression-results/
+          npm ci --prefix regression-results --ignore-scripts --no-audit --no-fund
+          node tests/flashforge/repairs/profile_metadata/test_guide_defaults.cjs "$PWD" "$PWD/regression-results" "$PWD/regression-results/guide-defaults"
+      - name: Validate profile inheritance and source-inventory logic
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pip install -r tests/flashforge/readiness/requirements.txt -r tests/flashforge/localization/requirements.txt
+          python tests/flashforge/readiness/test_profile_inheritance.py
+          python tests/flashforge/readiness/test_inventory.py
+          python scripts/orca_extra_profile_check.py --check-materials
+          python tests/flashforge/profile_contracts/test_audit.py
+          python -m unittest discover -s tests/flashforge/profile_contracts/default_pointers -p 'test_*.py' -v
+          python tests/flashforge/text_controls_portable/test_coverage_tools.py
+      - name: Fetch exact original-source controls
+        if: ${{ !cancelled() }}
+        run: git fetch --depth=1 origin 4b84d2ceaae6958d71c82ad85572c92e63fdf8d3 c45cc8216c184574c36873314ae7caea67c7a1ad
+      - name: Run localization regressions and original-defect controls
+        if: ${{ !cancelled() }}
+        env:
+          OPENPYXL_LXML: 'False'
+        run: |
+          python tests/flashforge/repairs/source_obligations/run_localization.py --build-dir regression-results/localization
+      - name: Verify localization with the alternate XML writer
+        if: ${{ !cancelled() }}
+        env:
+          OPENPYXL_LXML: 'True'
+        run: |
+          python -m pip install lxml==6.1.1
+          python -c 'import openpyxl; assert openpyxl.LXML, "The requested lxml backend is unavailable"'
+          python tests/flashforge/repairs/source_obligations/run_localization.py --build-dir regression-results/localization-lxml
+      - name: Verify paired original and repaired profile references
+        if: ${{ !cancelled() }}
+        run: python tests/flashforge/profile_contracts/verify_repairs.py --output regression-results/profile-references
+      - name: Verify packaging fragments and isolated original controls
+        if: ${{ !cancelled() && runner.os == 'Linux' }}
+        run: python tests/flashforge/profile_contracts/verify_packaging.py --output regression-results/packaging --negative-controls
+      - name: Retain native results even after a failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: flashforge-regressions-${{ matrix.os }}-${{ github.sha }}
+          retention-days: 30
+          if-no-files-found: warn
+          include-hidden-files: true
+          path: |
+            regression-results/**/flashforge_obj_contracts
+            regression-results/**/flashforge_obj_contracts.exe
+            regression-results/**/glb_repair_regressions
+            regression-results/**/glb_repair_regressions.exe
+            regression-results/**/fftextctrl_regression
+            regression-results/**/fftextctrl_regression.exe
+            regression-results/**/test_profile_metadata
+            regression-results/**/test_profile_metadata.exe
+            regression-results/**/*.log
+            regression-results/**/*.json
+            regression-results/**/*.txt
+            regression-results/**/*.png
+            regression-results/**/*.gcno
+            regression-results/**/*.gcda
+            regression-results/**/*.gcov.json.gz
+            regression-results/**/*.profraw
+            regression-results/**/*.profdata
+            regression-results/**/.coverage
+            regression-results/**/controls/**/source/*.py
+            regression-results/**/CMakeConfigureLog.yaml
+            !regression-results/node_modules/**
+            !regression-results/wx-sdk/source/**
+            !regression-results/wx-sdk/build/**
+            !regression-results/wx-sdk/install/**
