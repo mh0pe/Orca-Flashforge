@@ -17,7 +17,7 @@ cmake -G Ninja -S "$RUNNER_TEMP/orcastudio/android/deps" \
 cmake --build "$HOME/build/orca-android/deps" --target deps -- -j4
 ```
 
-Use the receipt's `deps_cache_key` as the exact cache key. It includes the target core's dependency and CMake-module tree objects, every Android dependency recipe, the Android toolchain content and NDK version. Cache `$HOME/build/orca-android/deps/OrcaSlicer_dep`. The installed prefix is its `usr/local` child. This dependency job does not need the pending source overlay because the Android patches affect application/core source, not dependency recipes.
+Use the receipt's `deps_cache_key` as the exact cache key. Preparation first verifies and applies `dependency_overlay/manifest.json`, including required recipe changes for the new core. Only then does it hash the target core's dependency and CMake-module tree objects, every resulting Android dependency recipe, the Android toolchain content and NDK version. Cache `$HOME/build/orca-android/deps/OrcaSlicer_dep`. The installed prefix is its `usr/local` child. This job does not need the full host overlay, but it must use the same verified dependency overlay as the later application build.
 
 The upstream workflow assigns 240 minutes to a cold dependency build and 340 minutes to its complete APK job. Its source comment estimates approximately 20 minutes for a native core rebuild after dependencies are available. Those are upstream planning values, not measured timings for this rebase. Preserve dependency logs and the preparation receipt on failure.
 

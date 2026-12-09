@@ -6,6 +6,7 @@ name: Flashforge mobile dependency preparation
     paths:
       - .github/workflows/flashforge-mobile-deps.yml
       - sdk/flashforge-sdk/integrations/mobile/prepare_sources.py
+      - sdk/flashforge-sdk/integrations/mobile/dependency_overlay/**
   workflow_dispatch:
 
 permissions:

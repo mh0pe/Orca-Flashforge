@@ -60,7 +60,7 @@ def cache_identity(directory: Path):
     return "ff-orcastudio-deps-ndk" + NDK_VERSION + "-" + key[:20], inputs
 
 
-def apply_overlay(directory: Path, overlay: Path):
+def apply_files(directory: Path, overlay: Path, *, dependencies=False):
     manifest_path = overlay / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if manifest.get("mobile_commit") != MOBILE_COMMIT or manifest.get("core_commit") != CORE_COMMIT:
@@ -69,22 +69,32 @@ def apply_overlay(directory: Path, overlay: Path):
         relative = Path(entry["path"])
         if relative.is_absolute() or ".." in relative.parts or relative.parts[0] not in {"android", "docs"}:
             raise ValueError("overlay path is outside the reviewed mobile source areas")
+        if dependencies and not (relative.as_posix().startswith("android/deps/")
+                                 or relative.as_posix() == "android/android-toolchain.cmake"):
+            raise ValueError("dependency overlay contains a non-dependency source file")
         source = overlay / "files" / relative
         if source.is_symlink() or not source.is_file() or digest(source) != entry["sha256"]:
             raise ValueError(f"overlay source hash does not match: {relative}")
         target = directory / relative
         if target.is_symlink():
             raise ValueError(f"refusing to overwrite a source symlink: {relative}")
+        if "original_sha256" in entry and (not target.is_file() or digest(target) != entry["original_sha256"]):
+            raise ValueError(f"overlay base file differs from the reviewed source: {relative}")
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
+    return {"manifest_sha256": digest(manifest_path), "files": len(manifest["files"])}
+
+
+def apply_overlay(directory: Path, overlay: Path):
+    result = apply_files(directory, overlay)
     # Core source remains an exact upstream checkout; every necessary change is
     # an explicit patch, as required by the mobile project's contribution rules.
     patches = sorted((directory / "android/patches/src-orca").glob("*.patch"))
     for patch in patches:
         git("apply", "--check", patch, cwd=directory / "src-orca")
         git("apply", patch, cwd=directory / "src-orca")
-    return {"manifest_sha256": digest(manifest_path), "files": len(manifest["files"]),
-            "core_patches": [{"name": path.name, "sha256": digest(path)} for path in patches]}
+    result["core_patches"] = [{"name": path.name, "sha256": digest(path)} for path in patches]
+    return result
 
 
 def main(args):
@@ -99,6 +109,7 @@ def main(args):
         if len(original) < 3 or original[2] != ORIGINAL_CORE_COMMIT:
             raise ValueError("mobile upstream core gitlink differs from the reviewed baseline")
         checkout(directory / "src-orca", "https://github.com/OrcaSlicer/OrcaSlicer.git", CORE_COMMIT)
+        receipt["dependency_overlay"] = apply_files(directory, args.dependencies.resolve(), dependencies=True)
         key, inputs = cache_identity(directory)
         receipt.update(directory=str(directory), deps_cache_key=key, deps_cache_inputs=inputs,
                        prepare_only=args.prepare_only)
@@ -122,4 +133,5 @@ if __name__ == "__main__":
     parser.add_argument("--receipt", type=Path, required=True)
     parser.add_argument("--prepare-only", action="store_true")
     parser.add_argument("--overlay", type=Path, default=HERE / "overlay")
+    parser.add_argument("--dependencies", type=Path, default=HERE / "dependency_overlay")
     raise SystemExit(main(parser.parse_args()))
