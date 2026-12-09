@@ -12,6 +12,24 @@
 namespace Slic3r { namespace GUI {
 
 namespace {
+class TextChangedEventsGuard
+{
+public:
+    explicit TextChangedEventsGuard(wxTextCtrl& editor) : m_editor(editor)
+    {
+        m_editor.ForwardEnableTextChangedEvents(false);
+    }
+    ~TextChangedEventsGuard()
+    {
+        m_editor.ForwardEnableTextChangedEvents(true);
+    }
+    TextChangedEventsGuard(const TextChangedEventsGuard&) = delete;
+    TextChangedEventsGuard& operator=(const TextChangedEventsGuard&) = delete;
+
+private:
+    wxTextCtrl& m_editor;
+};
+
 class HintPanel : public wxPanel
 {
 public:
@@ -112,6 +130,9 @@ void FFTextCtrl::WriteText(const wxString& text)
         // wxMSW can notify after deleting the selection but before inserting
         // its replacement. Reconcile once the whole native operation returns.
         wxEventBlocker blocker(m_editor, wxEVT_TEXT);
+        // Block native changes too: GTK can defer them until the keypress ends,
+        // after a wx-only event blocker has already left this scope.
+        TextChangedEventsGuard native_events(*m_editor);
         m_editor->WriteText(text);
     }
     FinishNativeEdit();
@@ -121,6 +142,7 @@ void FFTextCtrl::AppendText(const wxString& text)
 {
     {
         wxEventBlocker blocker(m_editor, wxEVT_TEXT);
+        TextChangedEventsGuard native_events(*m_editor);
         m_editor->AppendText(text);
     }
     FinishNativeEdit();

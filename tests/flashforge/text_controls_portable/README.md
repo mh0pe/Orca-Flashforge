@@ -26,7 +26,9 @@ native `WriteText` handles caret positions, including platform newline behavior.
 Programmatic native writes are reconciled after `WriteText` or `AppendText`
 returns. A scoped blocker consumes intermediate child text events; the final
 accepted value, rollback history and counter are synchronized before one public
-notification. Selected paste uses this same boundary. Native keyboard edits
+notification. A second balanced guard suppresses native text-change delivery
+while the write is active, including GTK's deferred keypress notification.
+Selected paste uses this same boundary. Native keyboard edits
 continue through the real editor's text handler.
 Negative limits clamp to zero. Lowering a limit preserves visible existing text;
 the next oversized edit restores a prefix within the new limit.
@@ -338,8 +340,104 @@ branch outcomes. `receipts/native-input-gtk-20261208/` retains the final run and
 the preceding mouse-only diagnostic run, each with its own exact inputs and
 binary. The 72-entry archive SHA-256 is
 `f0afceebf3301345bc712011d50e9b96fc84cf32fb54d22ee259404f35542aaf`
-(1,163,638 bytes). The new Cocoa and Windows preconditions still require actual
-native execution; these GTK passes do not establish their outcome.
+(1,163,638 bytes). At this receipt stage the new Cocoa and Windows preconditions
+required actual native execution; these GTK passes did not establish their outcome.
+
+## Native modifier observations and checked keyboard gesture
+
+Run **48197440048**, head `57f82d2cae27986e619e1264a6e7e6731ea906ae`
+and merge checkout `f71c28246389c4b6cc54d89907fcbf3b4246747f`, executed
+the preceding mouse and foreground preconditions. Both native SDKs passed
+with wxWidgets 3.2.12 assertions enabled. The complete production source
+compiled on both platforms. Each fixture passed six cases, then failed the
+unchanged keyboard-paste value assertion:
+
+| Native platform | Actual keyboard-paste observation | Partial source coverage |
+| --- | --- | --- |
+| macOS Cocoa, AppleClang 17 | Pointer reaches the editor; `v` is inserted, producing `avb`, count `3/5`, caret 2 and one event | LLVM lines 161/206, functions 25/39, regions 81/105, branches 31/52 |
+| Windows MSW, GCC 16.2 | Pointer, editor focus and foreground process match; value remains `ab`, count `2/5`, caret 1 and zero events | GCOV lines 139/179, functions 24/39, raw branch outcomes 131/304 |
+
+The actual Windows foreground HWND already matched before the click, so a
+foreground mismatch does not explain this attempt. The macOS observation
+establishes native key delivery to the editor, but the combined simulator
+gesture did not carry out the intended Command+V paste. Neither attempt reached
+the later raster cases, and neither provides coverage of the following repair.
+
+The pinned [common simulator](https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/common/uiactioncmn.cpp)
+posts modifier and character events back to back. Its `Char` return value does
+not report underlying key-operation failures. The
+[Cocoa implementation](https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/osx/uiaction_osx.cpp)
+ignores the key method's modifier argument and does not explicitly set Command
+flags on the character event. The fixture now sends modifier down, pumps the
+native event loop, and requires the actual held state before V down/up. It
+checks V release, the still-held modifier, and final modifier release. A
+nonthrowing cleanup guard attempts any unconfirmed key releases on failure.
+The original pasted-value, count, caret and public-event checks remain.
+
+`WXK_CONTROL` means Command on Cocoa and Control on other ports. Windows
+[`DoKey`](https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/msw/uiaction.cpp)
+uses `keybd_event` and returns true unconditionally, so its return value alone
+is not evidence that the operating system delivered input. The checked native
+held state and final paste behavior remain the meaningful gates. These changes
+are verified on GTK below; corrected Cocoa and Windows execution is pending.
+
+`receipts/native-modifier-ci-20261208/` retains both actual failed native runs,
+SDK successes, exact previous source inputs, executables, raw profiles and
+exports in a 93-entry archive. Its SHA-256 is
+`1558c186aec7ad0460045a70a944b0f38f294eda13505fbd411328812562e456`
+(1,630,130 bytes). Both original GitHub artifact ZIP digests were verified.
+
+## Native change suppression verified with a restored-source control
+
+The post-write reconciliation repair introduced a duplicate GTK keyboard-paste
+notification relative to the earlier repaired composite. During an active
+keypress the [GTK text-change callback](https://github.com/wxWidgets/wxWidgets/blob/v3.2.4/src/gtk/textentry.cpp)
+can mark a notification pending instead of dispatching a wx event immediately.
+The wx event blocker therefore cannot consume it while the native write runs.
+The manual final notification is followed by a second notification from GTK's
+keypress completion callback.
+
+The production boundary now also uses the public
+[`ForwardEnableTextChangedEvents`](https://github.com/wxWidgets/wxWidgets/blob/v3.0.0/include/wx/textentry.h)
+API, which was already available in wxWidgets 3.0.0 and 3.0.5.1. A noncopyable
+scoped guard disables native text-change delivery before each native write and
+restores it while the existing wx event blocker is still alive. Both guards
+have ended before normalization and the public callback. The common nesting
+counter preserves balanced suppression; GTK blocks its buffer callback before
+it can set the pending flag. The existing wx blocker remains for explicit and
+port-specific notifications. Native value, selection, caret and undo operations
+are unchanged. This does not raise the production API baseline to wxWidgets 3.2.
+
+The final fixture checks exactly one public event and one parent event for the
+real keyboard-paste gesture, together with the accepted value, counter, caret
+and last callback value. Genuine wxGTK 3.2.4 executions give this paired result:
+
+| Production input with the same final fixture | Actual result |
+| --- | --- |
+| Scoped native suppression, source 037 | 15 cases, 226 assertions and seven parser tests pass; one public and one parent paste event |
+| Exact previous production CPP restored, source 038 | Fails the one-event predicate after six completed cases and 99 assertions; two public and two parent events, with value `aWXYb`, count `5/5` and caret 4 still correct |
+
+All other ten input hashes are identical across the pair, and the positive
+inputs are rechecked unchanged after the negative control. Earlier diagnostic
+runs 034, 035 and 036 also reproduce two, one and two callbacks respectively;
+they remain separate from the final fixture's result.
+
+The final production SHA-256 is
+`31acf5c7762074f500cb1496af9999b3f2cacf09f43cb7919b6a677d3e098293`.
+GCC 13.3 reports **184/187 executable lines, 41/41 functions and 154/292 raw
+branch outcomes** for that actual passing source. These raw branch counts are
+not combined with the earlier LLVM denominator. The result retains the native
+typing, rollback/history, selected write/append, focus, rendered hint and owner
+lifetime checks after notification delivery is restored.
+
+`receipts/native-events-gtk-20261208/` contains the final result and control
+summaries. Its 177-entry archive preserves all five complete inputs, binaries,
+logs, screenshots and raw coverage artifacts. Archive SHA-256:
+`b260ccc301945b46560b3aa77045aed27385932834a6fb216570ffc09120f245`
+(2,894,616 bytes). A separate 35-entry public-source review archive records the
+API's older-version availability, GTK/MSW/Cocoa notification implementations
+and native keyboard simulator/state APIs. The exact new production and fixture
+still require actual Windows and macOS runs.
 
 ## Recorded GTK result, December 8, 2026
 

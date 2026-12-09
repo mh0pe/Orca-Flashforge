@@ -56,6 +56,44 @@ void native_click(wxUIActionSimulator& simulator, wxWindow& target, const wxPoin
     require(actual == point, "native pointer reaches the target before mouse down");
     require(simulator.MouseClick(), "native mouse click"); pump();
 }
+void native_paste_keys(wxUIActionSimulator& simulator) {
+    require(!wxGetKeyState(WXK_CONTROL), "native paste modifier is initially released");
+    struct ReleaseKeys {
+        wxUIActionSimulator& simulator;
+        bool modifier_attempted{false};
+        bool key_attempted{false};
+        ~ReleaseKeys() noexcept {
+            if (key_attempted) {
+                try { simulator.KeyUp('V'); }
+                catch (...) { std::fputs("NATIVE_PASTE_KEYS V cleanup raised an exception\n", stderr); }
+            }
+            if (modifier_attempted) {
+                try { simulator.KeyUp(WXK_CONTROL); }
+                catch (...) { std::fputs("NATIVE_PASTE_KEYS modifier cleanup raised an exception\n", stderr); }
+            }
+        }
+    } cleanup{simulator};
+    // wx maps WXK_CONTROL to Command on Cocoa and Control on other ports.
+    // Let the native modifier state settle before constructing the V events.
+    cleanup.modifier_attempted = true;
+    require(simulator.KeyDown(WXK_CONTROL), "native paste modifier down injected"); pump();
+    const bool modifier_down = wxGetKeyState(WXK_CONTROL);
+    std::printf("NATIVE_PASTE_KEYS modifier_down=%d\n", modifier_down);
+    require(modifier_down, "native paste modifier is held before the V key");
+    cleanup.key_attempted = true;
+    require(simulator.KeyDown('V'), "native paste V key down injected");
+    require(simulator.KeyUp('V'), "native paste V key up injected");
+    pump();
+    require(!wxGetKeyState(static_cast<wxKeyCode>('V')), "native paste V key is released after its key events");
+    cleanup.key_attempted = false;
+    require(wxGetKeyState(WXK_CONTROL), "native paste modifier stays held through the key events");
+    require(simulator.KeyUp(WXK_CONTROL), "native paste modifier up injected");
+    pump();
+    const bool modifier_up = !wxGetKeyState(WXK_CONTROL);
+    std::printf("NATIVE_PASTE_KEYS modifier_released=%d\n", modifier_up);
+    require(modifier_up, "native paste modifier is released after the gesture");
+    cleanup.modifier_attempted = false;
+}
 void clipboard(const wxString& text) {
     require(wxTheClipboard->Open(), "native clipboard open");
     require(wxTheClipboard->SetData(new wxTextDataObject(text)), "native text ownership");
@@ -291,13 +329,18 @@ int main(int argc, char** argv) {
             control->SetInsertionPoint(1);
             clipboard("WXYZ");
             const unsigned before_native_paste = notifications;
-            require(simulator.Char('V', wxMOD_CMD), "native paste accelerator injected");
-            pump();
-            std::printf("NATIVE_PASTE value=%s count=%s caret=%ld events=%u editor_focus=%d\n",
+            const unsigned before_native_parent_paste = parent_notifications;
+            native_paste_keys(simulator);
+            std::printf("NATIVE_PASTE value=%s count=%s caret=%ld events=%u parent_events=%u notified=%s editor_focus=%d\n",
                 control->GetValue().utf8_str().data(), count->GetLabel().utf8_str().data(),
-                control->GetInsertionPoint(), notifications - before_native_paste, editor->HasFocus());
+                control->GetInsertionPoint(), notifications - before_native_paste,
+                parent_notifications - before_native_parent_paste,
+                last_notified_value.utf8_str().data(), editor->HasFocus());
             require(control->GetValue() == "aWXYb", "actual keyboard paste bounded");
             require(control->GetInsertionPoint() == 4, "actual keyboard paste caret");
+            require(last_notified_value == "aWXYb", "native keyboard paste callback observes the final accepted value");
+            require(notifications == before_native_paste + 1 && parent_notifications == before_native_parent_paste + 1,
+                "native keyboard paste emits one final public event and one parent event");
             control->SetValue(""); control->SetFocus(); pump();
             require(simulator.Text("ab"), "actual native typing injected"); pump();
             require(control->GetValue() == "ab" && count->GetLabel() == "2/5", "native typing updates history and counter");

@@ -284,3 +284,43 @@ The overall workflow still failed the separately owned FFTextCtrl integration
 step on macOS and Windows. This receipt does not claim complete application
 execution, full custom-source coverage or final rebase eligibility. It preserves
 the earlier 618 / 278 and 587 / 272 measurements as separate historical evidence.
+
+## Exact-source verification with retained databases: run 48197440048
+
+Public head `57f82d2cae27986e619e1264a6e7e6731ea906ae`, tree
+`2056fee42a1e3316a1717d99bd90dba8edcaff33`, was tested through merge checkout
+`f71c28246389c4b6cc54d89907fcbf3b4246747f`. The production components in this
+receipt were unchanged. All three native platforms again passed OBJ
+**1,667 / 5,918**, GLB **62 / 327**, profile metadata **166 / 4,027** and guide
+**33 / 237** cases/assertions. Each localization backend passed **45 cases**,
+**621 / 621 statements** and **280 / 280 branch arcs**, rejecting all four
+original-defect controls.
+
+The revised artifact allowance retained all **six Python coverage databases**
+and **312 Python control-source copies**, alongside the reports and logs.
+Read-only verification checked every database against its recorded SHA256,
+then re-analyzed it using pinned coverage 7.6.1 and the exact production source
+hashes. The resulting executed/missing lines, executed/missing branch arcs,
+excluded lines and totals match every exported report. The original database
+bytes remained unchanged. Coverage's parser handles multiline-statement arc
+normalization, so the verifier does not confuse raw physical arcs with exported
+logical arcs.
+
+For each backend, all 52 copied control files match the repaired source map
+with exactly the nominated file restored from the immutable original commit.
+The corresponding original-control logs also match their recorded hashes.
+These checks validate retained evidence; they do not rerun the production tests
+or add coverage credit to the original source.
+
+[The component and retention receipt](evidence/native_ci_48197440048/component-summary.json)
+includes per-platform hashes and counts. The directory retains compressed
+database bytes, raw reports/logs, six verification receipts and the
+reproducible read-only verifier. Complete native artifacts contain the verified
+control-source copies. Temporary workbook cleanup remains unchanged.
+
+The workflow still failed the separately owned text-control step on macOS and
+Windows. A [read-only Cocoa modifier review](evidence/native_ci_48197440048/cocoa-modifier-source-review.json)
+binds the exact wxWidgets 3.2.12 primary-source URLs and hashes, distinguishes
+the observed ordinary-`v` input from the inferred modifier-timing cause, and
+records the bounded native gesture and cleanup recommendation. That review
+does not claim the proposed gesture has passed a native rerun.

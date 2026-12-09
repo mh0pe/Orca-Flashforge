@@ -34,7 +34,7 @@ gate threshold was changed to count a repair as original-code coverage.
 | OBJ vertex and UV bounds, relative texture indices, material colors | [1,667 cases and 5,918 assertions](../apk_bridge/validation-summary.json); ASan/UBSan; three original-defect controls rejected | Complete converter/parser translation units, selected contracts |
 | GLB sampler defaults, wrap values, triangle strips, texture cache identity and failed-load cleanup | [62 cases and 327 assertions](../repairs/source_obligations/evidence/native-results.json); six original-defect controls rejected | Actual GLB production units; incomplete branch coverage |
 | Localization missing cells, nonprogressing long-word wrapping and XLSX carriage-return loss | [45 tests, 621/621 statements and 280/280 arcs with both XML backends on all three platforms](../repairs/source_obligations/evidence/native_ci_48193392761/component-summary.json), with four original-defect controls rejected in every run | Actual Linux, macOS and Windows execution of the final binary-tempfile writer, including ordinary ZIP headers. Earlier source denominators remain separate. |
-| FFTextCtrl composite layout, limits, selection capacity, rollback/caret, events and keyboard hints | [15 cases and 219 assertions](../text_controls_portable/receipts/native-input-gtk-20261208/RESULT.json) after the native pointer and foreground fixture correction; three earlier original-defect controls remain retained | Real wxGTK with active assertions, event delivery and raster captures; 176/179 lines and 39/39 functions, incomplete raw branches. Complete Windows/macOS fixture execution is pending. |
+| FFTextCtrl composite layout, limits, selection capacity, rollback/caret, events and keyboard hints | [15 cases and 226 assertions](../text_controls_portable/README.md) after native event suppression and explicit held-modifier paste; paired restored-boundary control rejects duplicate callbacks | Real wxGTK with active assertions, event delivery and raster captures; 184/187 lines, 41/41 functions and 154/292 raw GCC outcomes. Complete Windows/macOS fixture execution is pending. |
 | Native profile inheritance and default lookup | [166 cases and 4,027 assertions](../repairs/profile_metadata/evidence/native-results.json); seven native controls rejected | Actual helper compiled with a complete 800-config corpus; native caller translation units also compiled |
 | Actual guide-page model and nozzle filtering | [33 cases and 237 assertions](../repairs/profile_metadata/evidence/js-results.json); two original-defect controls rejected | Actual HTML, jQuery, styles and scripts in JSDOM; not native browser layout evidence |
 | Profile checker | [24 regression tests and whole-bundle validation](profile-validation-results.json) | Native metadata semantics including exact string instantiation flags; does not establish slicing or print quality |
@@ -245,6 +245,46 @@ receipts. The next artifact upload also explicitly includes hidden Python
 `.coverage` databases and original-control source copies; the preceding native
 artifacts retained their exported JSON and hashes but omitted these files.
 No failed platform is described as passing until the replacement run finishes.
+
+The [following native run](https://github.com/mh0pe/Orca-Flashforge/actions/runs/48197440048)
+at `57f82d2cae27986e619e1264a6e7e6731ea906ae` again passed all converter, profile,
+guide and localization components on all three platforms. The
+[retention receipt](../repairs/source_obligations/evidence/native_ci_48197440048/component-summary.json)
+verifies all six retained Python coverage databases against their reports,
+reproduces every per-file statement and arc result, and verifies all 312
+original-control source copies against the recorded repaired and original blobs.
+These databases add no credit to the frozen original-source assessment.
+
+The same run proved native pointer movement on Cocoa, and the Windows fixture
+proved that its foreground window and process matched the test. Complete GUI
+execution still failed: Cocoa's combined paste call inserted an ordinary `v`,
+while Windows recorded no paste event. The
+[pinned Cocoa source review](../repairs/source_obligations/evidence/native_ci_48197440048/cocoa-modifier-source-review.json)
+shows that wx posts modifiers separately, without explicitly attaching them to
+the Cocoa character event. The
+[Windows review](../repairs/source_obligations/evidence/native_ci_48197440048/msw-input-source-review.json)
+shows that its legacy keyboard API has no return value and wx reports success
+unconditionally. These facts identify insufficient fixture preconditions; they
+do not establish the precise cause of both native failures.
+
+The fixture now holds the actual native modifier, pumps events, verifies that
+it is down, posts and checks the V key sequence, then verifies both keys are
+released. Best-effort cleanup remains armed through the release checks. The
+original paste value, counter, caret, callback and history assertions remain.
+
+This investigation also exposed a production regression in the earlier native
+write repair: GTK deferred one changed signal until after the wx event blocker
+ended, producing a second public callback for one keyboard paste. The production
+wrapper now also scopes native text-change suppression through the public API
+available since wx 3.0. Native delivery restores while the existing wx blocker
+remains active; final normalization runs after both guards end. An actual GTK
+positive/restored-negative pair uses the identical final fixture and other
+inputs. The repaired source emits one public and one parent event and passes
+15 cases with 226 assertions plus seven parser tests. Restoring the prior
+boundary preserves the correct value, counter and caret but produces two events
+of each kind and fails exactly the new event-count assertion. Complete native
+macOS/Windows execution and the full application build of this final production
+source remain required.
 
 ## Inventory and merge preflight
 

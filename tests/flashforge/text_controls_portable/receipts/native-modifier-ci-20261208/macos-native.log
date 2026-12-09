@@ -1,0 +1,63 @@
+Start testing: Dec 09 00:39 UTC
+----------------------------------------------------------
+1/2 Testing: fftextctrl_regression
+1/2 Test: fftextctrl_regression
+Command: "/Users/runner/hostedtoolcache/Python/3.12.10/arm64/bin/python3.12" "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/tests/flashforge/text_controls_portable/run_native.py" "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/text-controls/fftextctrl_regression"
+Directory: /Users/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/text-controls
+"fftextctrl_regression" start time: Dec 09 00:39 UTC
+Output:
+----------------------------------------------------------
+ENV wx=wxWidgets 3.2.12 port=wxMac wx_debug_level=1
+CASE_BEGIN constructor_before_limit
+CASE_PASS constructor_before_limit assertions=9
+CASE_BEGIN public_caller_api_and_events
+CASE_PASS public_caller_api_and_events assertions=15
+CASE_BEGIN programmatic_rollback_and_caret
+CASE_PASS programmatic_rollback_and_caret assertions=22
+CASE_BEGIN silent_value_becomes_history
+CASE_PASS silent_value_becomes_history assertions=29
+CASE_BEGIN selected_clipboard_replacement
+SELECTED_PASTE value=aWXYe count=5/5 caret=4 notified=aWXYe events=1 parent_events=1
+CASE_PASS selected_clipboard_replacement assertions=49
+CASE_BEGIN selected_native_write_and_rollback
+CASE_PASS selected_native_write_and_rollback assertions=71
+CASE_BEGIN native_keyboard_and_paste
+NATIVE_CLICK target=FFTextCtrl.editor wanted=129,128 before=10,10 actual=129,128
+NATIVE_PASTE value=avb count=3/5 caret=2 events=1 editor_focus=1
+FAIL native_keyboard_and_paste: actual keyboard paste bounded completed_cases=6 assertions=85
+<end of output>
+Test time =   4.99 sec
+----------------------------------------------------------
+Test Failed.
+"fftextctrl_regression" end time: Dec 09 00:39 UTC
+"fftextctrl_regression" time elapsed: 00:00:04
+----------------------------------------------------------
+
+2/2 Testing: fftextctrl_coverage_parser_contracts
+2/2 Test: fftextctrl_coverage_parser_contracts
+Command: "/Users/runner/hostedtoolcache/Python/3.12.10/arm64/bin/python3.12" "/Users/runner/work/Orca-Flashforge/Orca-Flashforge/tests/flashforge/text_controls_portable/test_coverage_tools.py"
+Directory: /Users/runner/work/Orca-Flashforge/Orca-Flashforge/regression-results/text-controls
+"fftextctrl_coverage_parser_contracts" start time: Dec 09 00:39 UTC
+Output:
+----------------------------------------------------------
+test_duplicate_source_is_rejected (__main__.CoverageContracts.test_duplicate_source_is_rejected) ... ok
+test_llvm_missing_optional_metrics_stay_unavailable (__main__.CoverageContracts.test_llvm_missing_optional_metrics_stay_unavailable) ... ok
+test_llvm_versions_preserve_exporter_file_denominators (__main__.CoverageContracts.test_llvm_versions_preserve_exporter_file_denominators) ... ok
+test_llvm_wrong_export_type_is_rejected (__main__.CoverageContracts.test_llvm_wrong_export_type_is_rejected) ... ok
+test_relative_windows_gcov_paths_and_repeated_lines (__main__.CoverageContracts.test_relative_windows_gcov_paths_and_repeated_lines) ... ok
+test_same_basename_elsewhere_is_rejected (__main__.CoverageContracts.test_same_basename_elsewhere_is_rejected) ... ok
+test_windows_native_separators_drive_case_and_repository_key (__main__.CoverageContracts.test_windows_native_separators_drive_case_and_repository_key) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK
+<end of output>
+Test time =   0.16 sec
+----------------------------------------------------------
+Test Passed.
+"fftextctrl_coverage_parser_contracts" end time: Dec 09 00:39 UTC
+"fftextctrl_coverage_parser_contracts" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 09 00:39 UTC

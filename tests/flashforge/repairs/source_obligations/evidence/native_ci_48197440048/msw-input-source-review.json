@@ -1,0 +1,116 @@
+{
+  "scope": "Read-only review of pinned Windows native input and key-state contracts. No production, fixture, SDK or environment changes were made by this reviewer.",
+  "wx_version": "3.2.12",
+  "reviewer": "independent collaborating agent /root/orca_unreachable_repairs",
+  "source_files": [
+    {
+      "name": "uiaction.cpp",
+      "path": "src/msw/uiaction.cpp",
+      "source_url": "https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/msw/uiaction.cpp",
+      "sha256": "c6281243bb56a21023f96e6d4db651d666575f1f3f57636f33e98e17b5b8a440",
+      "bytes": 3864
+    },
+    {
+      "name": "window.cpp",
+      "path": "src/msw/window.cpp",
+      "source_url": "https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/msw/window.cpp",
+      "sha256": "90f9c3f56b3dba011e5479bcab7ae6692b0083dbe115115c90fc0409d08ef7f1",
+      "bytes": 259763
+    },
+    {
+      "name": "utils.h",
+      "path": "include/wx/utils.h",
+      "source_url": "https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/include/wx/utils.h",
+      "sha256": "8a797c532cb5fe14100e525df82bbaa2dad843796a126a27f7d370044c3626fe",
+      "bytes": 31179
+    },
+    {
+      "name": "uiactioncmn.cpp",
+      "path": "src/common/uiactioncmn.cpp",
+      "source_url": "https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/src/common/uiactioncmn.cpp",
+      "sha256": "fab87e186064e07e17f9b9bf5429eeac98721da6ed5c5af78062f8febf2232f3",
+      "bytes": 6673
+    },
+    {
+      "name": "uiaction.h",
+      "path": "include/wx/uiaction.h",
+      "source_url": "https://github.com/wxWidgets/wxWidgets/blob/v3.2.12/include/wx/uiaction.h",
+      "sha256": "7b2a56790505619ae63054f586f5370ac12ac13f7417ffce2a3099b46dfca9c3",
+      "bytes": 3177
+    }
+  ],
+  "observations": [
+    {
+      "source": "uiactioncmn.cpp",
+      "routine": "wxUIActionSimulator::Key / SimulateModifiers / Char",
+      "finding": "Modifier transitions are posted separately. Key returns only the requested key DoKey result; SimulateModifiers ignores its DoKey results. Char ignores both Key results and unconditionally returns true."
+    },
+    {
+      "source": "uiaction.cpp",
+      "routine": "wxUIActionSimulatorMSWImpl::DoKey",
+      "finding": "The modifiers parameter is unused. WXToVK maps the requested key; KEYEVENTF_EXTENDEDKEY and KEYEVENTF_KEYUP are set as applicable. The implementation calls void keybd_event and unconditionally returns true. It does not call SendInput or obtain an accepted-event count.",
+      "excerpt": "keybd_event(vkkeycode, 0, flags, 0);\nreturn true;"
+    },
+    {
+      "source": "window.cpp",
+      "routine": "wxMSWKeyboard::WXToVK",
+      "finding": "The special-key table maps WXK_CONTROL to VK_CONTROL. Character mapping uses the low byte of VkKeyScan, with the original key value as fallback."
+    },
+    {
+      "source": "window.cpp",
+      "routine": "wxGetKeyState / wxIsKeyDown",
+      "finding": "For ordinary keys, including Control and V, wxGetKeyState maps to a Windows virtual key and tests the high-order bit of GetAsyncKeyState. It does not use the input-thread GetKeyState snapshot for these keys. The GetKeyState branch is only for NumLock, CapsLock and ScrollLock.",
+      "excerpt": "return (GetAsyncKeyState(vk) & (1<<15)) != 0;"
+    },
+    {
+      "source": "utils.h",
+      "routine": "wxGetKeyState declaration",
+      "finding": "The parameter type is wxKeyCode, so a character literal requires an explicit cast in standard C++. Simulator KeyDown/KeyUp instead accept int.",
+      "excerpt": "WXDLLIMPEXP_CORE bool wxGetKeyState(wxKeyCode key);"
+    }
+  ],
+  "native_failed_observation": {
+    "run": 48197440048,
+    "job": 147940794462,
+    "merge_checkout": "f71c28246389c4b6cc54d89907fcbf3b4246747f",
+    "log_sha256": "51775bd4dd0cdd15937f7b36f25462c2534d87346c3747d09203b52cce5e85e9",
+    "lines": [
+      "NATIVE_CLICK target=FFTextCtrl.editor wanted=140,163 before=512,384 actual=140,163",
+      "MSW_FOREGROUND before=00000000000201EA after=00000000000201EA frame=00000000000201EA thread_focus=00000000000300D6 owner=8932 self=8932",
+      "NATIVE_PASTE value=ab count=2/5 caret=1 events=0 editor_focus=1",
+      "FAIL native_keyboard_and_paste: actual keyboard paste bounded completed_cases=6 assertions=83"
+    ]
+  },
+  "fixture_review": {
+    "path": "tests/flashforge/text_controls_portable/test_fftextctrl.cpp",
+    "sha256": "bedec94871e455e950e99814b4f12ef41e04fa9a09ea33d303e351281c4623bf",
+    "findings": [
+      "Explicit Control down, native pump and observed held state use the correct current-state query on Windows.",
+      "The positive held-state assertion fails if Control was not observed down. KeyDown/KeyUp booleans alone cannot detect Windows injection failure in this wx version.",
+      "V and Control cleanup guards remain armed through actual release checks. Cleanup attempts both releases independently while suppressing cleanup exceptions.",
+      "The reviewed final fixture includes static_cast<wxKeyCode> for the V-state query, resolving the intermediate enum-conversion defect.",
+      "Final native paste value, caret, public-event and parent-event assertions remain required. No direct handler substitutes were added."
+    ]
+  },
+  "primary_api_contracts": [
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-keybd_event",
+      "finding": "keybd_event returns no value. Microsoft documents SendInput as its successor."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getasynckeystate",
+      "finding": "The high bit reports current down state. Zero also occurs on failure, so a false wxGetKeyState result alone does not distinguish release from unavailable state. The unreliable recently-pressed low bit is not used by wx here."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-sendinput",
+      "finding": "SendInput returns the number of events inserted, but wx3.2.12 MSW DoKey does not use it. Neither its return value nor GetLastError identifies UIPI as the failure cause."
+    }
+  ],
+  "limits": [
+    "This review does not determine why the recorded Windows Char gesture produced no application text event.",
+    "The explicit held-modifier fixture was not executed on Windows as part of this source review. Its native rerun remains necessary.",
+    "Observed Control state is not a substitute for evidence that V reached the editor or that paste behavior is correct.",
+    "No speculative desktop, integrity, security, input API or application changes are proposed by this receipt.",
+    "This is source-contract evidence, not additional production execution or coverage credit."
+  ]
+}
