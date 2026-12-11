@@ -9,6 +9,7 @@
 
 #include "PluginHooks.hpp"
 #include "PluginLoader.hpp"
+#include "PluginResolver.hpp"
 #include "PythonInterpreter.hpp"
 #include "PythonPluginBridge.hpp"
 #include "pluginTypes/script/ScriptPluginCapability.hpp"
@@ -218,6 +219,8 @@ std::optional<PluginCapabilityRef> PluginManager::resolve_capability_ref(const s
     const std::string identity = descriptor.is_cloud_plugin() ? descriptor.name : descriptor.plugin_key;
     return PluginCapabilityRef{identity, capability_name, descriptor.cloud_uuid()};
 }
+
+std::string create_full_ref(const PluginCapabilityRef& ref) { return ref.name + ';' + ref.uuid + ';' + ref.capability_name; }
 
 bool PluginManager::get_install_state(const std::string& plugin_key, PluginInstallState& install_state)
 {

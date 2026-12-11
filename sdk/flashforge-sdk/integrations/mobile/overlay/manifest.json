@@ -163,7 +163,7 @@
     {
       "path": "android/core/plugin/AndroidPluginManager.cpp",
       "original_sha256": "53907d8550f2b8bbb8f3a137be7d48fb65c88c8b969cd38c61cca48e97e74345",
-      "sha256": "26cc2cfb20d403d7cfc9e97eb2e25f44a5bed62304464421833d30f2f143d13a"
+      "sha256": "809064b6fdc1921c0abb3a86b35c7eea4e8ce7b84a3371ed01c9b731503c2d15"
     },
     {
       "path": "android/core/plugin/AndroidPluginPermissions.cpp",
