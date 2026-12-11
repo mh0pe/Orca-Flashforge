@@ -1102,6 +1102,7 @@ function(orcaslicer_copy_dlls target config postfix output_dlls)
     file(COPY ${TOP_LEVEL_PROJECT_DIR}/deps/GMP/gmp/lib/win-${_arch}/libgmp-10.dll
             ${TOP_LEVEL_PROJECT_DIR}/deps/MPFR/mpfr/lib/win-${_arch}/libmpfr-4.dll
             ${TOP_LEVEL_PROJECT_DIR}/deps/WebView2/lib/win-${_arch}/WebView2Loader.dll
+            "${CMAKE_PREFIX_PATH}/libpython/python3.dll"
         DESTINATION ${_out_dir})
 
     # Stage the OCCT toolkits libslic3r links (published as OCCT_LIBS), not whatever the
@@ -1140,6 +1141,7 @@ function(orcaslicer_copy_dlls target config postfix output_dlls)
         ${_out_dir}/libgmp-10.dll
         ${_out_dir}/libmpfr-4.dll
         ${_out_dir}/WebView2Loader.dll
+        "${_out_dir}/python3.dll"
 
         ${_out_dir}/avformat-61.dll
         ${_out_dir}/avcodec-61.dll

@@ -93,6 +93,7 @@ if (WIN32)
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_PREFIX_PATH}/libpython" "$<TARGET_FILE_DIR:${_TEST_NAME}_tests>/python"
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
             "${CMAKE_PREFIX_PATH}/libpython/python${_bundled_python_abi}.dll"
+            "${CMAKE_PREFIX_PATH}/libpython/python3.dll"
             "${CMAKE_PREFIX_PATH}/libpython/vcruntime140.dll"
             "${CMAKE_PREFIX_PATH}/libpython/vcruntime140_1.dll"
             "$<TARGET_FILE_DIR:${_TEST_NAME}_tests>"
