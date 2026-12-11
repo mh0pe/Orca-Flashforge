@@ -202,6 +202,11 @@
       "sha256": "b6b2513f9384a8ce421e978e1034ae622a3cc36116dc884c878aa38faed56794"
     },
     {
+      "path": "android/scripts/extract_plugin_config.py",
+      "original_sha256": "e29bca431cb6e8618c76122590a8b0bd31094bddd8d45f36e0ec16bc07a6a755",
+      "sha256": "4355aee4c5cf160a97009821c937f44e079919070fd6b0d6c34e231cdec53314"
+    },
+    {
       "path": "android/scripts/extract_plugin_presets.py",
       "sha256": "9b439de5a16a112e36179efc54275d76068439244a6f012820a09c648db49d22"
     },

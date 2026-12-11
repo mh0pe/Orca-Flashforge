@@ -3,6 +3,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/catch_message.hpp>
 #include <boost/filesystem.hpp>
+#include <boost/system/error_code.hpp>
 #include <slic3r/Utils/IPrinterAgent.hpp>
 #include <slic3r/Utils/NetworkAgentFactory.hpp>
 #include <slic3r/plugin/PluginAuditManager.hpp>
@@ -24,6 +25,7 @@
 #include <deque>
 #include <string>
 #include <thread>
+#include <vector>
 
 namespace py = pybind11;
 using namespace Slic3r;
@@ -35,6 +37,7 @@ struct FlashforgeHostScope {
     ~FlashforgeHostScope()
     {
         PluginManager::instance().shutdown();
+        PluginAuditManager::set_permission_prompt_for_testing(nullptr);
         PluginAuditManager::set_permission_message_prompt_for_testing(nullptr);
     }
 };
@@ -193,7 +196,7 @@ TEST_CASE("Flashforge wheel loads through the actual Orca printer-agent host", "
         REQUIRE(agent->connect_printer(connection) == 0);
         REQUIRE(callbacks.receive());
         CHECK(callbacks.message["print"]["nozzle_temper"] == 210);
-        CHECK(callbacks.message["print"]["mc_print_percent"] == 50);
+        CHECK(callbacks.message["print"]["mc_percent"] == 50);
         CHECK(peer.saw_detail());
         CHECK(agent->disconnect_printer() == 0);
     }
@@ -214,8 +217,23 @@ TEST_CASE("Flashforge wheel loads through the actual Orca printer-agent host", "
     const std::string original = "; HEADER_BLOCK_START\n; HEADER_BLOCK_END\n\n; EXECUTABLE_BLOCK_START\nG1 X1\n; EXECUTABLE_BLOCK_END\n; CONFIG_BLOCK_START\n; fixture = true\n; CONFIG_BLOCK_END\n; filament used [mm] = 1\n";
     { boost::nowide::ofstream stream(export_path.string(), std::ios::binary); stream << original; REQUIRE(stream.good()); }
     PluginPermissions files;
+    files.fs_read = {export_path.string()};
     files.fs_readwrite = {(scope.data.dir / "*").string()};
     REQUIRE(PluginAuditManager::instance().request_permissions(descriptor.plugin_key, files));
+    // The headless fixture answers only the prompts from the atomic rewrite.
+    // fdopen has no path target. The temporary file gets a one-time create grant.
+    PluginAuditManager::set_permission_prompt_for_testing(
+        [root = boost::filesystem::canonical(export_path.parent_path())](
+            const std::string& event, const std::vector<std::string>& targets) {
+            if (event == "open")
+                return targets.empty();
+            if (event != "tempfile.mkstemp" || targets.size() != 1)
+                return false;
+            const boost::filesystem::path path(targets.front());
+            boost::system::error_code ec;
+            const auto parent = boost::filesystem::canonical(path.parent_path(), ec);
+            return !ec && parent == root && path.filename().string().rfind(".flashforge-metadata-", 0) == 0;
+        });
     DynamicPrintConfig config;
     config.set_key_value("printer_agent", new ConfigOptionString("io.github.mh0pe.flashforge"));
     SlicingPipelineContext context;
@@ -230,6 +248,7 @@ TEST_CASE("Flashforge wheel loads through the actual Orca printer-agent host", "
     CHECK(exported.find("; filament used [mm] = 1") < exported.find("; EXECUTABLE_BLOCK_START"));
     CHECK(exported.find("G1 X1\n") != std::string::npos);
     CHECK(postprocess->execute(context).status == PluginResult::Success);
+    PluginAuditManager::set_permission_prompt_for_testing(nullptr);
 
     {
         PythonGILState gil;

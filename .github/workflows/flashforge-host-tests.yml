@@ -54,7 +54,12 @@ jobs:
         shell: bash
         env:
           FLASHFORGE_TEST_DIR: ${{ inputs.test-dir }}
-        run: python sdk/flashforge-sdk/extensions/orca/integration/run_host_tests.py --test-dir "$FLASHFORGE_TEST_DIR" --wheels flashforge-native --output flashforge-host-qualification.json
+        run: |
+          host_bash="$BASH"
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            host_bash="$(cygpath -am "$host_bash")"
+          fi
+          python sdk/flashforge-sdk/extensions/orca/integration/run_host_tests.py --bash "$host_bash" --test-dir "$FLASHFORGE_TEST_DIR" --wheels flashforge-native --output flashforge-host-qualification.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
