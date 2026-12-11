@@ -70,7 +70,16 @@ jobs:
         shell: bash
         run: |
           cd "$RUNNER_TEMP/orcastudio/android"
-          ./gradlew --console=plain :app:compileDebugKotlin :app:testDebugUnitTest 2>&1 | tee "$GITHUB_WORKSPACE/mobile-kotlin-tests.log"
+          kotlin_tasks=(:app:compileDebugKotlin :app:testDebugUnitTest)
+          kotlin_log="$GITHUB_WORKSPACE/mobile-kotlin-tests.log"
+          if ./gradlew --console=plain "${kotlin_tasks[@]}" 2>&1 | tee "$kotlin_log"; then
+            exit 0
+          fi
+          if ! grep -Fq "could not resolve plugin artifact 'org.jetbrains.kotlin.plugin.compose:" "$kotlin_log"; then
+            exit 1
+          fi
+          ./gradlew --console=plain --refresh-dependencies --stacktrace "${kotlin_tasks[@]}" 2>&1 |
+            tee "$GITHUB_WORKSPACE/mobile-kotlin-tests-retry.log"
       - uses: actions/cache/restore@v6
         id: deps
         with:
