@@ -194,6 +194,10 @@
       "sha256": "7946eb2fc9a5bef08ebde4cf643f706fa8db55c3acd2f021ac112216a0b95aed"
     },
     {
+      "path": "android/patches/src-orca/0007-headless-plugin-text.patch",
+      "sha256": "8c611f633031375c9e3561b94970c9a437735df9811c08ec71a153f3fe39dd53"
+    },
+    {
       "path": "android/scripts/extract_plugin_audit.py",
       "sha256": "b6b2513f9384a8ce421e978e1034ae622a3cc36116dc884c878aa38faed56794"
     },
