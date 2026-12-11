@@ -154,7 +154,13 @@ jobs:
           if-no-files-found: error
 
   runtime:
-    name: Actual mobile host with ARM64 translation
+    name: Actual mobile host with ARM64 translation (API ${{ matrix.api }})
+    # API 30 traps on CPython _Py_HashDouble under libndk_translation.
+    # Keep its result independent and run the same APK on a newer bridge.
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 35]
     needs: apk
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -175,16 +181,16 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
         with:
-          api-level: 30
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           force-avd-creation: true
           disable-animations: true
           emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -memory 4096
-          script: python sdk/flashforge-sdk/integrations/mobile/run_host_runtime.py --apk mobile-apks/debug/app-debug.apk --test-apk mobile-apks/androidTest/debug/app-debug-androidTest.apk --sdk-root "$ANDROID_HOME" --output mobile-host-runtime.json
+          script: python sdk/flashforge-sdk/integrations/mobile/run_host_runtime.py --expected-api ${{ matrix.api }} --apk mobile-apks/debug/app-debug.apk --test-apk mobile-apks/androidTest/debug/app-debug-androidTest.apk --sdk-root "$ANDROID_HOME" --output mobile-host-runtime.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: flashforge-mobile-host-runtime-${{ github.sha }}
+          name: flashforge-mobile-host-runtime-${{ github.sha }}-api${{ matrix.api }}
           path: mobile-host-runtime*
           if-no-files-found: error

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Exercise the actual arm64 mobile APK on an isolated API30 translation AVD.
+"""Exercise the actual arm64 mobile APK on an isolated API30 or API35 translation AVD.
 
 This uses Android's documented ARM64 native bridge in an x86_64 Google APIs
-Android11 image. It does not use physical hardware or a vendor backend.
+image. It does not use physical hardware or a vendor backend.
 """
 from __future__ import annotations
 import argparse
@@ -26,7 +26,9 @@ def sha(path):
 
 def main(args):
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    receipt = {"schema_version": 1, "status": "failed", "runtime": "Android11 ARM64 native-bridge translation",
+    expected_api = getattr(args, "expected_api", 30)
+    android = {30: "Android11", 35: "Android15"}[expected_api]
+    receipt = {"schema_version": 1, "status": "failed", "runtime": f"{android} ARM64 native-bridge translation", "expected_api": expected_api,
                "physical_device_used": False, "physical_printer_tested": False,
                "fixture_class": TEST_CLASS, "started_at_utc": datetime.now(timezone.utc).isoformat()}
     installed = []
@@ -50,8 +52,8 @@ def main(args):
         properties = {key: command([*adb, "shell", "getprop", key]).stdout.strip() for key in keys}
         receipt.update(serial=serial, properties=properties)
         abis = properties["ro.product.cpu.abilist"].split(",")
-        if properties["ro.kernel.qemu"] != "1" or properties["ro.build.version.sdk"] != "30":
-            raise ValueError("this qualification requires the isolated Android11/API30 emulator")
+        if properties["ro.kernel.qemu"] != "1" or properties["ro.build.version.sdk"] != str(expected_api):
+            raise ValueError(f"this qualification requires the isolated {android}/API{expected_api} emulator")
         if not {"x86_64", "arm64-v8a"} <= set(abis) or properties["ro.dalvik.vm.native.bridge"] in {"", "0", "false"}:
             raise ValueError("the emulator does not report Android's ARM64 translation support")
         tools = sorted((sdk / "build-tools").glob("*/aapt2"), key=lambda p: tuple(map(int, re.findall(r"\d+", p.parent.name))))
@@ -112,6 +114,7 @@ def main(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--expected-api", type=int, choices=(30, 35), default=30)
     parser.add_argument("--apk", type=Path, required=True)
     parser.add_argument("--test-apk", type=Path, required=True)
     parser.add_argument("--sdk-root", type=Path, default=Path(os.environ.get("ANDROID_HOME", os.environ.get("ANDROID_SDK_ROOT", ""))))
