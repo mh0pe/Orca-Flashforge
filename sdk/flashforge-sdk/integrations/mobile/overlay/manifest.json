@@ -146,6 +146,11 @@
       "sha256": "7d66c7cee8bde00d20637e5864367da143e3641973421a43c2c93c8f5803ca93"
     },
     {
+      "path": "android/core/jni/OrcaProject.cpp",
+      "original_sha256": "20754eaca50d5e00c24a3235f6aead010cdffbef2a391e09ca7ba3d98dacd071",
+      "sha256": "b61f9309f813043f1313534efcb5bf9339b0b59cf3d93388df60b6a7e092e4c8"
+    },
+    {
       "path": "android/core/jni/OrcaScene.cpp",
       "original_sha256": "a62b55ffb3dcea7dbe0b31c52022231e2935a54490ac7db640c44335257c4b0b",
       "sha256": "de9a1f04084f1ed5a76a3296290b2002f475edaadca431c3c75f57da92e860e7"
