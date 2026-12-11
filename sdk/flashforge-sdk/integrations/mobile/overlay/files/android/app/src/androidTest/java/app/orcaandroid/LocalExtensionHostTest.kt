@@ -33,7 +33,13 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class LocalExtensionHostTest {
     @Test fun localWheelPermissionsTelemetryAndCancellation() = runBlocking {
-        assertTrue("This fixture requires an emulator", Build.FINGERPRINT.contains("generic") || Build.MODEL.contains("Emulator"))
+        // The API 35 Google APIs image uses emu64xa instead of "generic".
+        // The runner separately verifies QEMU, ABI, native bridge and emulator serial.
+        val api35Avd = Build.VERSION.SDK_INT == 35 &&
+            Build.FINGERPRINT.startsWith("google/sdk_gphone64_x86_64/emu64xa:15/") &&
+            Build.DEVICE == "emu64xa" && Build.PRODUCT == "sdk_gphone64_x86_64"
+        assertTrue("This fixture requires an emulator",
+            Build.FINGERPRINT.contains("generic") || Build.MODEL.contains("Emulator") || api35Avd)
         val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as OrcaApp
         val data = File(app.cacheDir, "extension-host-${System.nanoTime()}").apply { mkdirs() }
         app.container.resources.prepare()

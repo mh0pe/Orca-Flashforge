@@ -10,7 +10,7 @@
     },
     {
       "path": "android/app/src/androidTest/java/app/orcaandroid/LocalExtensionHostTest.kt",
-      "sha256": "7f98e0c5bd2b2e4f6bb5e7c3d3ddb78e3d7b9b2ce8f34daf44a3a68224a27709"
+      "sha256": "dc2f0635e4711a7a343369cbf4273261fc7e9772adea31745ac3b75ef5cad28c"
     },
     {
       "path": "android/app/src/main/java/app/orcaandroid/core/AppSettings.kt",
