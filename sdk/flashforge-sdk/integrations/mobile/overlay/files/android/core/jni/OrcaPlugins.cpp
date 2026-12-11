@@ -11,7 +11,7 @@
 #include <libslic3r/PrintConfig.hpp>
 #include "AndroidPluginRuntime.hpp"
 #include "AndroidPrinterAgentHost.hpp"
-#include "PluginAuditManager.hpp"
+#include <slic3r/plugin/PluginAuditManager.hpp>
 #include "OrcaEngine.hpp"
 
 using json = nlohmann::json;

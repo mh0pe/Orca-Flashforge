@@ -138,7 +138,12 @@
     {
       "path": "android/core/jni/OrcaPlugins.cpp",
       "original_sha256": "d7c02ddf619e57867a72595e093ae2ff2546fa14f2405275f2744de1ee8abd8e",
-      "sha256": "ff6b07043df86ef3bae90f664a1788dd79e419814bcc3f78098ae70bb61b496c"
+      "sha256": "b132e59b261f7489edaa67912f4fd1904f9026043adf0c7b82c93f44b8260b3f"
+    },
+    {
+      "path": "android/core/jni/OptionToggles.hpp",
+      "original_sha256": "2b9b68a6645a62d156cda1a1190f636abf2b45013e1d15fe805cd7a0a44f3695",
+      "sha256": "9d5f21c357ad52c934cd61ee03b3e19c872e5db3ed124bef3a438103fe71f6ff"
     },
     {
       "path": "android/core/jni/OrcaExtras.cpp",
@@ -211,6 +216,11 @@
     {
       "path": "android/patches/src-orca/0007-headless-plugin-text.patch",
       "sha256": "8c611f633031375c9e3561b94970c9a437735df9811c08ec71a153f3fe39dd53"
+    },
+    {
+      "path": "android/scripts/extract_option_toggles.py",
+      "original_sha256": "b97d679c0c37f31a969b0d3d9d6d5a6d2e21f2c010096545e80dea0fe4a1c8b6",
+      "sha256": "b9d41437cc9318b6f4c68c43d9143eae66efaaf7ecf848fded39c3e5189050db"
     },
     {
       "path": "android/scripts/extract_plugin_audit.py",
