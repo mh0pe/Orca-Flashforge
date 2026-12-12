@@ -387,9 +387,11 @@ json call(const std::string& operation, const json& args)
         PrintParams params{};
         params.dev_id = session->connection.dev_id;
         params.filename = string_field(args, "filename");
-        params.dst_file = string_field(args, "remote_name");
-        params.project_name = params.dst_file;
-        params.task_name = params.dst_file;
+        // Upload reads dst_file first. Keep it bound to the same local file
+        // as the read grant, and send the remote name only as job metadata.
+        params.dst_file = params.filename;
+        params.project_name = string_field(args, "remote_name");
+        params.task_name = params.project_name;
         params.plate_index = args.value("plate_index", 1);
         params.dev_ip = session->connection.host;
         if (!session->connection.port.empty()) params.dev_ip += ":" + session->connection.port;
