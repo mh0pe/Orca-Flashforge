@@ -28,7 +28,7 @@
     },
     {
       "path": "android/app/src/main/java/app/orcaandroid/net/PluginPrinterHost.kt",
-      "sha256": "a14514a3629259a9f70ca2491501c12bfa88575ac5c7a5beed0a568bbd3c7386"
+      "sha256": "69ca47aecc0bca31c777d79cfa483462a9b7e099003cd705d49df934539aa998"
     },
     {
       "path": "android/app/src/main/java/app/orcaandroid/net/PrintHost.kt",
@@ -133,7 +133,7 @@
     },
     {
       "path": "android/app/src/test/java/app/orcaandroid/net/PluginPrinterHostTest.kt",
-      "sha256": "7371ac416268c906233addd035cec59afc8307be5aae438693d5392e5cdf5a98"
+      "sha256": "6faaa6c519168ec9127b157cfd69d83b0fb10bdf3635152caf1d63b7503a036d"
     },
     {
       "path": "android/core/CMakeLists.txt",

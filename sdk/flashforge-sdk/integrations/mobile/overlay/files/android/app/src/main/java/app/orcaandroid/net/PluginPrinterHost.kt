@@ -105,8 +105,10 @@ internal fun decodeAgentStatus(response: JSONObject): PrinterStatus {
         "STOPPED" -> PrinterStatus.State.STOPPED
         else -> PrinterStatus.State.OFFLINE
     }
+    // The Orca extension reports mc_percent. Only fall back for older agents when it is absent.
+    val percent = if (print.has("mc_percent")) number("mc_percent") else number("mc_print_percent")
     return PrinterStatus(state,
-        progress = number("mc_print_percent")?.takeIf { it in 0.0..100.0 }?.div(100)?.toFloat(),
+        progress = percent?.takeIf { it in 0.0..100.0 }?.div(100)?.toFloat(),
         file = print.optString("subtask_name").takeIf { it.isNotBlank() },
         remainingSeconds = number("mc_remaining_time")?.takeIf { it in 0.0..(Long.MAX_VALUE / 60.0) }?.times(60)?.toLong(),
         nozzleTemp = number("nozzle_temper")?.toFloat(), bedTemp = number("bed_temper")?.toFloat(),

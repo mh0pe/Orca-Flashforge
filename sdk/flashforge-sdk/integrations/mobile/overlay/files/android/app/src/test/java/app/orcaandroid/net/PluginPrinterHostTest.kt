@@ -11,6 +11,14 @@ class PluginPrinterHostTest {
         assertEquals(PrinterStatus.State.OFFLINE, status.state)
         assertNull(status.progress)
     }
+    @Test fun nativeProgressTakesPrecedenceAndInvalidValuesStayUnknown() {
+        fun status(percent: Any) = decodeAgentStatus(JSONObject().put("connected", true).put("message",
+            JSONObject().put("print", JSONObject().put("mc_percent", percent).put("mc_print_percent", 20))))
+        assertEquals(0.5f, status(50).progress!!, 0.001f)
+        assertEquals(0f, status(0).progress!!, 0.001f)
+        assertEquals(1f, status(100).progress!!, 0.001f)
+        for (value in listOf(-1, 101, "50", JSONObject.NULL)) assertNull(status(value).progress)
+    }
     @Test fun reportedHostUnitsRemainExplicit() {
         val response = JSONObject("""{"connected":true,"message":{"print":{"gcode_state":"RUNNING","mc_print_percent":12.5,"mc_remaining_time":2.5,"nozzle_temper":201.5,"bed_target_temper":60,"layer_num":3,"total_layer_num":12,"subtask_name":"試験😀.gcode"}}}""")
         val status = decodeAgentStatus(response)
