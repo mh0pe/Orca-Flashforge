@@ -2,6 +2,7 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include "libslic3r/Model.hpp"
+#include "libslic3r/Format/AssimpImport.hpp"
 #include "libslic3r/TexturePainting.hpp"
 #include "texture_import_cgal.hpp"
 
@@ -78,4 +79,36 @@ TEST_CASE("An OBJ preserves both MTL colors through filament matching", "[Textur
 TEST_CASE("An OBJ resolves its MTL and external JPEG through filament matching", "[TextureImport][OBJ][Regression]")
 {
     check_texture_import("two_color_sphere/test_two_color_sphere_textured.obj");
+}
+
+TEST_CASE("An Assimp import does not reuse cached colors from an earlier output", "[TextureImport][Assimp][Regression]")
+{
+    Slic3r::TexturedMesh mesh;
+    std::string error;
+    const std::string filename = std::string(TEST_DATA_DIR) + "/texture_import/two_color_png.glb";
+    REQUIRE(Slic3r::load_assimp_textured_model(filename, mesh, &error));
+    REQUIRE_FALSE(mesh.indices.empty());
+
+    // Other importer paths populate these caches. Reusing the same output for
+    // an ordinary textured GLB must not select the earlier face-color path or
+    // retain vertex colors that no longer correspond to the loaded vertices.
+    mesh.precomputed_face_colors = {{0, 255, 0}};
+    mesh.precomputed_vertex_colors = {{0.f, 1.f, 0.f, 1.f}};
+
+    SECTION("a successful reload owns only the newly loaded output")
+    {
+        REQUIRE(Slic3r::load_assimp_textured_model(filename, mesh, &error));
+        REQUIRE_FALSE(mesh.indices.empty());
+        REQUIRE_FALSE(mesh.textures.empty());
+    }
+    SECTION("a failed read leaves an empty output")
+    {
+        REQUIRE_FALSE(Slic3r::load_assimp_textured_model(filename + ".missing", mesh, &error));
+        REQUIRE(mesh.vertices.empty());
+        REQUIRE(mesh.indices.empty());
+        REQUIRE(mesh.textures.empty());
+        REQUIRE_FALSE(error.empty());
+    }
+    REQUIRE(mesh.precomputed_face_colors.empty());
+    REQUIRE(mesh.precomputed_vertex_colors.empty());
 }

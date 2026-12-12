@@ -1,0 +1,163 @@
+diff --git a/src/libslic3r/MultiMaterialSegmentation.cpp b/src/libslic3r/MultiMaterialSegmentation.cpp
+--- a/src/libslic3r/MultiMaterialSegmentation.cpp
++++ b/src/libslic3r/MultiMaterialSegmentation.cpp
+@@ -1261,6 +1261,11 @@
+         max_top_layers    = std::max(max_top_layers, color_penetration_layers(config.top_color_penetration_layers, config.top_shell_layers));
+         max_bottom_layers = std::max(max_bottom_layers, color_penetration_layers(config.bottom_color_penetration_layers, config.bottom_shell_layers));
+     }
++    // An explicit mobile paint depth also works where the inherited shell/paint depths are zero.
++    if (print_object.config().mmu_top_paint_layers.value != 0)
++        max_top_layers = std::max(max_top_layers, 1);
++    if (print_object.config().mmu_bottom_paint_layers.value != 0)
++        max_bottom_layers = std::max(max_bottom_layers, 1);
+ 
+     // Project upwards pointing painted triangles over top surfaces,
+     // project downards pointing painted triangles over bottom surfaces.
+@@ -1411,6 +1416,11 @@
+         int     top_penetration_layers    { 0 };
+         // Maximum number of bottom layers for a queried color.
+         int     bottom_penetration_layers { 0 };
++        // Physical shells bound the mobile override's taper; inherited Orca depth keeps its own taper.
++        int     top_shell_layers          { 0 };
++        int     bottom_shell_layers       { 0 };
++        int     top_taper_layers          { 0 };
++        int     bottom_taper_layers       { 0 };
+         //BBS: spacing according to width and layer height
+         float   extrusion_spacing{ 0.f };
+     };
+@@ -1427,6 +1437,8 @@
+                 out.extrusion_width     = std::max<float>(out.extrusion_width, outer_wall_line_width);
+                 out.top_penetration_layers    = std::max(out.top_penetration_layers, color_penetration_layers(config.top_color_penetration_layers, config.top_shell_layers));
+                 out.bottom_penetration_layers = std::max(out.bottom_penetration_layers, color_penetration_layers(config.bottom_color_penetration_layers, config.bottom_shell_layers));
++                out.top_shell_layers = std::max(out.top_shell_layers, config.top_shell_layers.value);
++                out.bottom_shell_layers = std::max(out.bottom_shell_layers, config.bottom_shell_layers.value);
+                 out.small_region_threshold = config.gap_infill_speed.get_at(print_object.print()->get_extruder_id(config.outer_wall_filament_id - 1)) > 0 ?
+                                              // Gap fill enabled. Enable a single line of 1/2 extrusion width.
+                                              0.5f * outer_wall_line_width :
+@@ -1437,24 +1449,35 @@
+                 ++ out.num_regions;
+             }
+         assert(out.num_regions > 0);
++        const auto paint_depth = [num_layers = layers.size()](int setting, int inherited) {
++            return setting == 0 ? inherited : setting < 0 ? int(num_layers) : setting;
++        };
++        const int top_override = print_object.config().mmu_top_paint_layers.value;
++        const int bottom_override = print_object.config().mmu_bottom_paint_layers.value;
++        out.top_penetration_layers = paint_depth(top_override, out.top_penetration_layers);
++        out.bottom_penetration_layers = paint_depth(bottom_override, out.bottom_penetration_layers);
++        out.top_taper_layers = top_override == 0 ? out.top_penetration_layers : std::max(out.top_shell_layers, 1);
++        out.bottom_taper_layers = bottom_override == 0 ? out.bottom_penetration_layers : std::max(out.bottom_shell_layers, 1);
+         out.extrusion_width = scaled<float>(out.extrusion_width);
+         out.extrusion_spacing = scaled<float>(out.extrusion_spacing);
+         return out;
+     };
+ 
+     // Projects a painted top or bottom face `ex` of layer `layer_idx` onto the shell layers below or above it (in
+-    // `shell_layers`, nearest first), one more perimeter in on each, stopping at the first layer where nothing is left.
++    // `shell_layers`, nearest first), one more perimeter in up to `taper_layers`, then with constant inset.
++    // Stops at the first layer where nothing is left. An inactive mobile override keeps Orca's full taper.
+     // Only the slices within the deepest offset of `ex` (three times that with the miter joins) decide the result, so the
+     // work is done per tile of `ex`'s ExPolygons on the slices cut to the tile's box grown by that much: the same result, but
+     // each Clipper call stays the size of a tile rather than of a layer cut through a fine relief, and the tiles run in
+     // parallel.
+     const auto project_to_shells = [&input_expolygons](const ExPolygons &ex, size_t layer_idx, const std::vector<size_t> &shell_layers,
+-                                                       const LayerColorStat &stat, ShellProjections &dst) {
++                                                       const LayerColorStat &stat, int taper_layers, ShellProjections &dst) {
+         std::vector<float> offsets(shell_layers.size());
+         float              offset = 0.f;
+         for (size_t i = 0; i < shell_layers.size(); ++i) {
+             //BBS: offset width should be 2*spacing to avoid too narrow area which has overlap of wall line
+-            offset -= (stat.extrusion_spacing + stat.extrusion_width);
++            if (i < size_t(taper_layers))
++                offset -= (stat.extrusion_spacing + stat.extrusion_width);
+             offsets[i] = offset;
+         }
+         if (offsets.empty())
+@@ -1503,9 +1526,9 @@
+                         if (! top_ex.empty()) {
+                             append(triangles_by_color_top[color_idx][layer_idx], top_ex);
+                             std::vector<size_t> shell_layers;
+-                            for (int last_idx = int(layer_idx) - 1; last_idx > std::max(int(layer_idx - stat.top_penetration_layers), int(0)); --last_idx)
++                            for (int last_idx = int(layer_idx) - 1; last_idx > std::max(int(layer_idx) - stat.top_penetration_layers, int(0)); --last_idx)
+                                 shell_layers.emplace_back(size_t(last_idx));
+-                            project_to_shells(top_ex, layer_idx, shell_layers, stat, shell_triangles_by_color_top[color_idx][layer_idx]);
++                            project_to_shells(top_ex, layer_idx, shell_layers, stat, stat.top_taper_layers, shell_triangles_by_color_top[color_idx][layer_idx]);
+                         }
+                     }
+                 if (std::vector<Polygons> &bottom = bottom_raw[color_idx]; ! bottom.empty() && ! bottom[layer_idx].empty())
+@@ -1517,7 +1540,7 @@
+                             std::vector<size_t> shell_layers;
+                             for (size_t last_idx = layer_idx + 1; last_idx < std::min(layer_idx + stat.bottom_penetration_layers, num_layers); ++last_idx)
+                                 shell_layers.emplace_back(last_idx);
+-                            project_to_shells(bottom_ex, layer_idx, shell_layers, stat, shell_triangles_by_color_bottom[color_idx][layer_idx]);
++                            project_to_shells(bottom_ex, layer_idx, shell_layers, stat, stat.bottom_taper_layers, shell_triangles_by_color_bottom[color_idx][layer_idx]);
+                         }
+                     }
+             });
+diff --git a/src/libslic3r/Preset.cpp b/src/libslic3r/Preset.cpp
+--- a/src/libslic3r/Preset.cpp
++++ b/src/libslic3r/Preset.cpp
+@@ -1489,6 +1489,8 @@
+     "hole_to_polyhole_max_edges",
+     "mmu_segmented_region_max_width",
+     "mmu_segmented_region_interlocking_depth",
++    "mmu_top_paint_layers",
++    "mmu_bottom_paint_layers",
+     "small_area_infill_flow_compensation",
+     "small_area_infill_flow_compensation_model",
+     "enable_wrapping_detection",
+diff --git a/src/libslic3r/PrintConfig.cpp b/src/libslic3r/PrintConfig.cpp
+--- a/src/libslic3r/PrintConfig.cpp
++++ b/src/libslic3r/PrintConfig.cpp
+@@ -5118,6 +5118,27 @@
+     def->category = L("Advanced");
+     def->mode     = comAdvanced;
+     def->set_default_value(new ConfigOptionFloat(0.));
++
++    def           = this->add("mmu_top_paint_layers", coInt);
++    def->label    = L("Paint depth below top surfaces");
++    def->tooltip  = L("How many layers deep the colour painted on top-facing surfaces goes. 0 follows the top paint penetration setting (or top shell layers when that is 0), "
++                      "-1 goes all the way through the part. The colour tapers inwards over the first top shell layers "
++                      "and keeps that inset below them.");
++    def->sidetext = L("layers");
++    def->min      = -1;
++    def->category = L("Advanced");
++    def->mode     = comAdvanced;
++    def->set_default_value(new ConfigOptionInt(0));
++
++    def           = this->add("mmu_bottom_paint_layers", coInt);
++    def->label    = L("Paint depth above bottom surfaces");
++    def->tooltip  = L("How many layers deep the colour painted on bottom-facing surfaces goes. 0 follows the bottom paint penetration setting (or bottom shell layers when that is 0), "
++                      "-1 goes all the way through the part.");
++    def->sidetext = L("layers");
++    def->min      = -1;
++    def->category = L("Advanced");
++    def->mode     = comAdvanced;
++    def->set_default_value(new ConfigOptionInt(0));
+ 
+     def           = this->add("interlocking_beam", coBool);
+     def->label    = L("Use beam interlocking");
+diff --git a/src/libslic3r/PrintConfig.hpp b/src/libslic3r/PrintConfig.hpp
+--- a/src/libslic3r/PrintConfig.hpp
++++ b/src/libslic3r/PrintConfig.hpp
+@@ -1304,6 +1304,8 @@
+     ((ConfigOptionFloat,               layer_height))
+     ((ConfigOptionFloat,               mmu_segmented_region_max_width))
+     ((ConfigOptionFloat,               mmu_segmented_region_interlocking_depth))
++    ((ConfigOptionInt,                 mmu_top_paint_layers))
++    ((ConfigOptionInt,                 mmu_bottom_paint_layers))
+     ((ConfigOptionFloat,               raft_contact_distance))
+     ((ConfigOptionFloat,               raft_expansion))
+     ((ConfigOptionPercent,             raft_first_layer_density))
+diff --git a/src/libslic3r/PrintObject.cpp b/src/libslic3r/PrintObject.cpp
+--- a/src/libslic3r/PrintObject.cpp
++++ b/src/libslic3r/PrintObject.cpp
+@@ -1538,6 +1538,8 @@
+                opt_key == "layer_height"
+             || opt_key == "mmu_segmented_region_max_width"
+             || opt_key == "mmu_segmented_region_interlocking_depth"
++            || opt_key == "mmu_top_paint_layers"
++            || opt_key == "mmu_bottom_paint_layers"
+             || opt_key == "raft_layers"
+             || opt_key == "raft_contact_distance"
+             || opt_key == "slice_closing_radius"

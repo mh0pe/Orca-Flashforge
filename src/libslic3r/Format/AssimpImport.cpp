@@ -44,6 +44,8 @@ void clear_textured_mesh(TexturedMesh& out)
     out.material_ids.clear();
     out.material_texture_map.clear();
     out.material_colors.clear();
+    out.precomputed_face_colors.clear();
+    out.precomputed_vertex_colors.clear();
 }
 
 void set_error_message(std::string* error_message, const std::string& message)

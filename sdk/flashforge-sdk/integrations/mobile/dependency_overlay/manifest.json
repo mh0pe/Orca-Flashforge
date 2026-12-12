@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "mobile_commit": "4a0dfa370cc2fd2275e377be3f37c260a0450048",
+  "core_commit": "40c05129f566f3aef354ef4f9a6b3761fc678365",
+  "files": [
+    {
+      "path": "android/deps/CMakeLists.txt",
+      "sha256": "f70c54d6235e96d4ca7a680cecea0d3a10cd27d05a4b2527adc06e336550f4b0",
+      "original_sha256": "37c4215883586525e8782fd4c543f61ac042649d5516b3c9695bd28b1698a09c"
+    }
+  ]
+}

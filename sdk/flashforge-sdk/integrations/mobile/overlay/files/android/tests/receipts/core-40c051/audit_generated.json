@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "upstream_revision": "40c05129f566f3aef354ef4f9a6b3761fc678365",
+  "source_sha256": "7e4ac2961cefaf5733e0391532a07fe9ad27303847c0345d801d9462281716b3",
+  "header_sha256": "2e3c75b30f6779cb7d9aeee2e09ded0c3a3e5bd98e58af3ef40580211f1d5fa1",
+  "output_sha256": "ac2a55633c3479fe0fc7a806d4d6e467dace19972c0ca80284a64e696876b75b",
+  "source_bytes": 103698,
+  "output_bytes": 89629,
+  "replacements": [
+    {
+      "label": "Android runtime include",
+      "source_byte_offset": 0,
+      "removed_bytes": 34,
+      "removed_sha256": "e7e037319d0e327d6a4e7f9e155d06e857aedc5552f6b2df00dff6c2fb36a82f",
+      "replacement_bytes": 91,
+      "replacement_sha256": "94a4bab11669b98a8395a771e89ac74ed6854dcaabd644524885a19fe2df754c"
+    },
+    {
+      "label": "GUI include: #include <slic3r/GUI/BindDialog.hpp>",
+      "source_byte_offset": 765,
+      "removed_bytes": 37,
+      "removed_sha256": "5a03bf40d34cbb3bec99dd20bc549a38e0517429b5da8bb755a6076c8a6f3a49",
+      "replacement_bytes": 0,
+      "replacement_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "GUI include: #include <slic3r/GUI/GUI_App.hpp>",
+      "source_byte_offset": 802,
+      "removed_bytes": 34,
+      "removed_sha256": "266c42b29e4e75702104a9c8e304d6d010c65a5337afd1bf5296fae5449e63fa",
+      "replacement_bytes": 0,
+      "replacement_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "GUI include: #include <slic3r/GUI/MsgDialog.hpp>",
+      "source_byte_offset": 836,
+      "removed_bytes": 36,
+      "removed_sha256": "e58335919e95b59275b33c4ecd98426b9044d0a9e347b105402810d3f556f60f",
+      "replacement_bytes": 0,
+      "replacement_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "GUI include: #include <wx/app.h>",
+      "source_byte_offset": 1063,
+      "removed_bytes": 20,
+      "removed_sha256": "6b247658bb56983da890cdda2021061b83d3294d7beada4b966f978f87746dfd",
+      "replacement_bytes": 0,
+      "replacement_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "GUI include: #include <wx/colour.h>",
+      "source_byte_offset": 1083,
+      "removed_bytes": 23,
+      "removed_sha256": "a9b1bbb8955d1a8de868a5418cb19fff1cf76f23011b90da75b0177e00794826",
+      "replacement_bytes": 0,
+      "replacement_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "GUI include: #include <wx/event.h>",
+      "source_byte_offset": 1106,
+      "removed_bytes": 22,
+      "removed_sha256": "32417118496a3e90d5e9bbcf091b27172000f2622112f53bd621c5a429815c6c",
+      "replacement_bytes": 0,
+      "replacement_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "GUI include: #include <wx/dcclient.h>",
+      "source_byte_offset": 1128,
+      "removed_bytes": 25,
+      "removed_sha256": "1f91b629ea0be97d02269d65b67f6ca0fbf295650ffbf04387ee68f819ebf14e",
+      "replacement_bytes": 0,
+      "replacement_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "GUI include: #include <wx/gdicmn.h>",
+      "source_byte_offset": 1153,
+      "removed_bytes": 23,
+      "removed_sha256": "eb53a6ec686391c3e90ae8186a2e7e0869039f33da28468722c1514121cf4424",
+      "replacement_bytes": 0,
+      "replacement_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "GUI include: #include <wx/html/htmlwin.h>",
+      "source_byte_offset": 1176,
+      "removed_bytes": 29,
+      "removed_sha256": "68e33ee002b8403e519483468680aa0c5f8949c2c72486c6ecaea612e7a867bf",
+      "replacement_bytes": 0,
+      "replacement_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "GUI include: #include <wx/msgdlg.h>",
+      "source_byte_offset": 1205,
+      "removed_bytes": 23,
+      "removed_sha256": "2cf3e3512fe2df6abe36fdef9efaefeaec3787c7c03e8a2e219a6842fef80b70",
+      "replacement_bytes": 0,
+      "replacement_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "GUI include: #include <wx/settings.h>",
+      "source_byte_offset": 1228,
+      "removed_bytes": 25,
+      "removed_sha256": "682c76a0169fc4bee0bbb0674dac90a5e45ae88e64610494d39b4261ad265f72",
+      "replacement_bytes": 0,
+      "replacement_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "GUI include: #include <wx/sizer.h>",
+      "source_byte_offset": 1253,
+      "removed_bytes": 22,
+      "removed_sha256": "2fe478b9795590faa8dc753751582e07c7d83d1110449878bfe79f518d21517c",
+      "replacement_bytes": 0,
+      "replacement_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "GUI include: #include <wx/string.h>",
+      "source_byte_offset": 1275,
+      "removed_bytes": 23,
+      "removed_sha256": "f81bc13da55c0afa665859572f850862ee7dea29d9d11ef53b974ddeb0627620",
+      "replacement_bytes": 0,
+      "replacement_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "GUI include: #include <wx/thread.h>",
+      "source_byte_offset": 1298,
+      "removed_bytes": 23,
+      "removed_sha256": "954f6001051022b00b580903a2e692ba0d8983224d01bbe89129f45a6346619e",
+      "replacement_bytes": 0,
+      "replacement_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "GUI include: #include \"slic3r/GUI/I18N.hpp\"",
+      "source_byte_offset": 1321,
+      "removed_bytes": 31,
+      "removed_sha256": "c597c2a181d94d63e45f5e08e0ed501713ddc2fb7f94c4e00e9e8b95769547b9",
+      "replacement_bytes": 0,
+      "replacement_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "wx permission dialog presentation",
+      "source_byte_offset": 15819,
+      "removed_bytes": 4279,
+      "removed_sha256": "481a82a0ae2247b78dcee9839b4ee87f8beb6b93b2ed4ab83d0d76c3d55c737d",
+      "replacement_bytes": 0,
+      "replacement_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "wx permission dialog preferences",
+      "source_byte_offset": 38763,
+      "removed_bytes": 1138,
+      "removed_sha256": "d52cd08f88f7723788dc5409df412a39a090ea645ff9479ce0e5d90a90541d95",
+      "replacement_bytes": 0,
+      "replacement_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "permission change UI notification",
+      "source_byte_offset": 41541,
+      "removed_bytes": 393,
+      "removed_sha256": "8b06ab2913f5469156c52f273fb36fed2021d8dd61795abe4bd19f47beb845c8",
+      "replacement_bytes": 130,
+      "replacement_sha256": "2584cb80aeff2d81435d9de158ea83b7d0f7eb8c8f7f76bf42cb5a4352c3cd9f"
+    },
+    {
+      "label": "permission message presentation",
+      "source_byte_offset": 65415,
+      "removed_bytes": 9102,
+      "removed_sha256": "9f5c65b740794808446831702140964b04837970a0c15da6e2fc138f52680971",
+      "replacement_bytes": 2624,
+      "replacement_sha256": "1c566939b0ec60f2178d3c186a42aec1c4c5867da25590b03abe3305af7acd75"
+    },
+    {
+      "label": "remove native testing prompt storage",
+      "source_byte_offset": 75432,
+      "removed_bytes": 169,
+      "removed_sha256": "3541c095e529c54da95122a944753167f3d0ddbb1e6d1e39991724ceafbcd78c",
+      "replacement_bytes": 0,
+      "replacement_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "audited-event UI dispatch",
+      "source_byte_offset": 78409,
+      "removed_bytes": 978,
+      "removed_sha256": "8e2caddabcd12f7ed9a771ab22233dcd755ca416b69da9b6bb285fe6d229ed45",
+      "replacement_bytes": 931,
+      "replacement_sha256": "635ef69ef2aafac8ed0bc9d7834e88b68a7e84b74d2101e8844bf3e40f9d04ff"
+    },
+    {
+      "label": "declared-permission UI dispatch",
+      "source_byte_offset": 90723,
+      "removed_bytes": 1948,
+      "removed_sha256": "7d4f184e21923c46ef6ab24654f3bb50dd7c847937e9cf7c864d63817bf0d53c",
+      "replacement_bytes": 530,
+      "replacement_sha256": "e6e252e4d4195595a6548bdc702cd60003ee6a8dd96c4e608a9ee4989ee34dde"
+    },
+    {
+      "label": "disable native testing prompt setters",
+      "source_byte_offset": 98336,
+      "removed_bytes": 353,
+      "removed_sha256": "557dc9f633c69ddc262d9fe54cfb08ba1b87d16dbb8926e53d6e4759af747f38",
+      "replacement_bytes": 415,
+      "replacement_sha256": "e210d32edf30f4388dc65d22b085c2665e4081dbc210f308f698937699892958"
+    }
+  ],
+  "retained_segments": [
+    {
+      "source_byte_offset": 34,
+      "output_byte_offset": 91,
+      "bytes": 731,
+      "sha256": "b886abb1a51af04a5123bed137b1cf1a1613cc161206451dcbb7ca72d4067bf0"
+    },
+    {
+      "source_byte_offset": 872,
+      "output_byte_offset": 822,
+      "bytes": 191,
+      "sha256": "7f3b4fba3dacfd211a2a675846894d65f79c03c2c350662fb08022b0fc258f40"
+    },
+    {
+      "source_byte_offset": 1352,
+      "output_byte_offset": 1013,
+      "bytes": 14467,
+      "sha256": "8b80a2c9bc59f910634b0ba5db023b9f86667c7baeebaa63a083bd9beb11ce4b"
+    },
+    {
+      "source_byte_offset": 20098,
+      "output_byte_offset": 15480,
+      "bytes": 18665,
+      "sha256": "1c75212ead9161774b8615326fa2799cde8c625e6a5d5d2070ebc13afb3b9e6e"
+    },
+    {
+      "source_byte_offset": 39901,
+      "output_byte_offset": 34145,
+      "bytes": 1640,
+      "sha256": "bdda1743f90ef3f60b59073d1e65f866a64ec682864e09de79267a477a50fdaa"
+    },
+    {
+      "source_byte_offset": 41934,
+      "output_byte_offset": 35915,
+      "bytes": 23481,
+      "sha256": "712bdaf9ea3abfa44988be507ff48b8ae7e4719a58b4b0631e60adc0120faf63"
+    },
+    {
+      "source_byte_offset": 74517,
+      "output_byte_offset": 62020,
+      "bytes": 915,
+      "sha256": "2269c1bd668626a16f6ff20a17e2345a9258971055c924deb07a043f449aeadb"
+    },
+    {
+      "source_byte_offset": 75601,
+      "output_byte_offset": 62935,
+      "bytes": 2808,
+      "sha256": "d4777acfbeb10e496122e1ae984bcc870fb5988c4ff6c2c539147bfa06b28d32"
+    },
+    {
+      "source_byte_offset": 79387,
+      "output_byte_offset": 66674,
+      "bytes": 11336,
+      "sha256": "c68c0a1b2d80c27e709a112ba72ace3f253003fa5a5497557a8153916a20c97e"
+    },
+    {
+      "source_byte_offset": 92671,
+      "output_byte_offset": 78540,
+      "bytes": 5665,
+      "sha256": "b7142d1fc8317719e54d1f974d2e840ea0ee8e27c03ccfdc1980de2d0893bb92"
+    },
+    {
+      "source_byte_offset": 98689,
+      "output_byte_offset": 84620,
+      "bytes": 5009,
+      "sha256": "f799f1ca29209588ba40866f5a4a5c0f21fce32a3c26206e188ca22dacf9dcb6"
+    }
+  ],
+  "validation": "deterministic source transformation only; no compiler or runtime claim"
+}

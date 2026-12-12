@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "android/scripts/extract_plugin_audit.py",
+      "bytes": 11980,
+      "sha256": "b6b2513f9384a8ce421e978e1034ae622a3cc36116dc884c878aa38faed56794"
+    },
+    {
+      "path": "android/scripts/test_extract_plugin_audit.py",
+      "bytes": 3088,
+      "sha256": "4201f5b0c3901af0040c06bac5cc37c52934cf52be19ae2b3bdb007e26463c36"
+    },
+    {
+      "path": "android/scripts/extract_plugin_presets.py",
+      "bytes": 8109,
+      "sha256": "9b439de5a16a112e36179efc54275d76068439244a6f012820a09c648db49d22"
+    },
+    {
+      "path": "android/scripts/test_extract_plugin_presets.py",
+      "bytes": 1901,
+      "sha256": "a079fe382cd74808655b10b250de65e4393c0a980760886cfc97745957cbdd7d"
+    },
+    {
+      "path": "android/core/plugins.cmake",
+      "bytes": 5561,
+      "sha256": "7910fdc0b739dcf125e1757a8cc0c9b3cb885ac605f6d3eb42b85c29ddc065ee"
+    },
+    {
+      "path": "android/patches/src-orca/0001-paint-depth-layers.patch",
+      "bytes": 10676,
+      "sha256": "32eb294a7eda7ed12a9b4def108eaec15b26f8e60ffd27bf989e5c316d583ea1"
+    },
+    {
+      "path": "android/docs/CORE_REBASE_40C051.md",
+      "bytes": 6731,
+      "sha256": "7cbf6586595fd971b29a68000b3450ecb0f4356d0632ba9b0687f3d9ef21e8d3"
+    }
+  ]
+}

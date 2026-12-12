@@ -1,0 +1,24 @@
+{
+  "change": "Make JVM smoke-test JSON streams explicitly UTF-8 on both Java output and Python decode boundaries",
+  "trigger": {
+    "run_id": 48246643115,
+    "job_id": 148106664270,
+    "failure": "Unicode deviceID assertion in Windows JNI smoke after successful native DLL build"
+  },
+  "changed_files": {
+    "bindings/android/tests/run_jvm_smoke.py": "fc0a74a901b117cf35fd01c5b0f9dde369755249b95be92c29a8ab4918e80cd4",
+    "bindings/android/tests/io/github/mh0pe/flashforge/NativeSmoke.java": "0b94ed21c72fd1efa3bdee64919ad97a5078a1d6be90e6925a50ccb4cc9ee465",
+    "bindings/android/tests/io/github/mh0pe/flashforge/NativeNetworkSmoke.java": "8f3185acde87f770de25d29b3a76b099dd605bc81791f2efcaf798d56c3561ff"
+  },
+  "network_runner_already_explicit_utf8": true,
+  "unicode_assertions_unchanged": true,
+  "production_source_hashes_unchanged": true,
+  "native_library_rebuilt": false,
+  "native_library_sha256": "495c074839e773c92c30c0c9aeeeb35c0d3378dee701f37d14031ef5bbba6d52",
+  "local_receipts": [
+    "docs/validation/jni-utf8-smoke-01.json",
+    "docs/validation/jni-utf8-network-smoke-01.json",
+    "docs/validation/jni-utf8-runner-syntax-01.json"
+  ],
+  "windows_rerun_pending": true
+}

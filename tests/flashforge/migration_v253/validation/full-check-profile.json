@@ -1,0 +1,19 @@
+{
+  "schema": "orca.v253-profile-wrapper-validation.v1",
+  "command": [
+    "bash",
+    "scripts/check_profile.sh",
+    "--base",
+    "40c05129f566f3aef354ef4f9a6b3761fc678365",
+    "--work-dir",
+    "/home/agent/orca-v253-profile-check-complete-89b6c749236c",
+    "--validator",
+    "/home/agent/orca-v253-profile-check-89b6c749236c/validator/OrcaSlicer_profile_validator"
+  ],
+  "started_utc": "2026-12-09T07:45:23.116901+00:00",
+  "exit_code": 0,
+  "log": "full-check-profile.log",
+  "log_sha256": "93301388e30f6505977deb747fb3b7232e0b1c2e94f36f53361af217dcd71e17",
+  "validator_sha256": "f632ffb9e434d78f7eb27ae54a0f11c912b8d4af9c332b8e191999366208cc3f",
+  "validator_origin": "official nightly binary downloaded by pinned upstream check_profile.sh; not the rebuilt migration application"
+}

@@ -1,0 +1,196 @@
+{
+  "recorded_at_utc": "2026-12-09T05:38:59.830217+00:00",
+  "host": "x86_64-unknown-linux-gnu",
+  "stable_rust": "1.100.1",
+  "msrv_rust": "1.85.0",
+  "android_target": "aarch64-linux-android",
+  "commands": [
+    {
+      "name": "generate-lockfile",
+      "attempt": 1,
+      "command": [
+        "cargo",
+        "+1.100.1",
+        "generate-lockfile"
+      ],
+      "started_at_utc": "2026-12-09T05:37:10.608297+00:00",
+      "elapsed_seconds": 5.866,
+      "exit_code": 0,
+      "log": "docs/validation/generate-lockfile-01.log"
+    },
+    {
+      "name": "fmt",
+      "attempt": 1,
+      "command": [
+        "cargo",
+        "+1.100.1",
+        "fmt",
+        "--all"
+      ],
+      "started_at_utc": "2026-12-09T05:37:19.212288+00:00",
+      "elapsed_seconds": 0.089,
+      "exit_code": 0,
+      "log": "docs/validation/fmt-01.log"
+    },
+    {
+      "name": "stable-test",
+      "attempt": 1,
+      "command": [
+        "cargo",
+        "+1.100.1",
+        "test",
+        "--locked",
+        "--all-targets"
+      ],
+      "started_at_utc": "2026-12-09T05:37:21.085632+00:00",
+      "elapsed_seconds": 9.283,
+      "exit_code": 0,
+      "log": "docs/validation/stable-test-01.log"
+    },
+    {
+      "name": "stable-clippy",
+      "attempt": 1,
+      "command": [
+        "cargo",
+        "+1.100.1",
+        "clippy",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "started_at_utc": "2026-12-09T05:37:46.240062+00:00",
+      "elapsed_seconds": 2.605,
+      "exit_code": 0,
+      "log": "docs/validation/stable-clippy-01.log"
+    },
+    {
+      "name": "msrv-test",
+      "attempt": 1,
+      "command": [
+        "cargo",
+        "+1.85.0",
+        "test",
+        "--locked",
+        "--all-targets"
+      ],
+      "started_at_utc": "2026-12-09T05:38:07.155466+00:00",
+      "elapsed_seconds": 6.104,
+      "exit_code": 0,
+      "log": "docs/validation/msrv-test-01.log"
+    },
+    {
+      "name": "android-check",
+      "attempt": 1,
+      "command": [
+        "cargo",
+        "+1.100.1",
+        "check",
+        "--locked",
+        "--target",
+        "aarch64-linux-android",
+        "--lib"
+      ],
+      "started_at_utc": "2026-12-09T05:38:16.267306+00:00",
+      "elapsed_seconds": 4.944,
+      "exit_code": 0,
+      "log": "docs/validation/android-check-01.log"
+    }
+  ],
+  "test_counts": {
+    "stable-test": {
+      "test_binaries_passed": [
+        32,
+        21
+      ],
+      "total_passed": 53
+    },
+    "msrv-test": {
+      "test_binaries_passed": [
+        32,
+        21
+      ],
+      "total_passed": 53
+    }
+  },
+  "input_snapshot_after_validation": [
+    {
+      "path": "Cargo.toml",
+      "sha256": "59c3c5a6e9efbe2ec63982b755e87e1a1f6eb6ca24c21b7a3f87c703f87bcc39"
+    },
+    {
+      "path": "Cargo.lock",
+      "sha256": "969aa9938f5092ac32087dd99ede14e63a96d02be5871548bb9ee4cfffbc3c76"
+    },
+    {
+      "path": "src/lib.rs",
+      "sha256": "601cb093aadf883c98d3344ad796105a3d6dd159f087d0a90a61807b3bcc15e0"
+    },
+    {
+      "path": "src/lifecycle.rs",
+      "sha256": "cfa46389b1b345280989aeccce7ff6a68967d2ee985aa9de57711a34892bf9ee"
+    },
+    {
+      "path": "src/models.rs",
+      "sha256": "3737b02bb4c261176905cf42632f72b414fc048ac5985cd532a6756393066873"
+    },
+    {
+      "path": "src/protocol.rs",
+      "sha256": "10acc7b4910586ee8d3c229a5c3672d44e214fb9900fb6f2613d2336e2cb3aad"
+    },
+    {
+      "path": "src/transport.rs",
+      "sha256": "1542073b0c20f43e575097dff05670423bb4585ea9e07810c3e179787680757c"
+    },
+    {
+      "path": "tests/fixtures/README.md",
+      "sha256": "277fabbbb2c1b4eae0d936cdb7039a84928e7387401f2a59d67c742d304a9451"
+    },
+    {
+      "path": "tests/fixtures/cloud_device_detail.json",
+      "sha256": "e283a03041ef12d1276fc554f3c24fcbe3a7ab5e7a71ccb59f5c56767eb5733d"
+    },
+    {
+      "path": "tests/fixtures/cloud_file_job.json",
+      "sha256": "c86c7fe5379428a15aea671ab6b54ba5eff5f80092d037956ebba44dfd59d859"
+    },
+    {
+      "path": "tests/fixtures/cloud_local_file_job.json",
+      "sha256": "ee6c76481b1f04cf0f4ca355d0569f04c90911ec6f43e76c6dbfec01d5522320"
+    },
+    {
+      "path": "tests/fixtures/connection_status_event.json",
+      "sha256": "8d0b93f8fb108c15c9289063b0bd7e688259855535c8135f437d69938e8b0ad3"
+    },
+    {
+      "path": "tests/fixtures/job_event.json",
+      "sha256": "daa53d78b11e30a0dcea02160eee4d0efe2b625228d4793735e745c3d6cc6050"
+    },
+    {
+      "path": "tests/fixtures/lan_device_detail.json",
+      "sha256": "57cfa8355bda2934662045630cb095d965bf57bc35b672d2d8375828769321eb"
+    },
+    {
+      "path": "tests/fixtures/local_job_response.json",
+      "sha256": "d73ed1863ec2524b5932bca8c03327e6f56a8b81b83e0fe6130df0f4108ea85b"
+    },
+    {
+      "path": "tests/fixtures/material_mappings_lan.json",
+      "sha256": "b1ebe2f2a3486ce6347c4eecc2a755d9daa3fd94bf4572c03a815c571a91d894"
+    },
+    {
+      "path": "tests/fixtures/material_mappings_wan.json",
+      "sha256": "06945454c420918e69bb6050f69249a68ab0f9a3f690524609a4d3dbd5dddef5"
+    },
+    {
+      "path": "tests/protocol_contracts.rs",
+      "sha256": "2d9e52eed4927ae1c8787cfa6331df8c6e3c3f0dff90a506ce7ff04247c982e8"
+    }
+  ],
+  "limits": [
+    "Android result is cargo check --lib, not linked Android binary or runtime execution.",
+    "No example target was present in the initial all-target test runs. Root will validate its later example separately.",
+    "No live network or printer operation was performed by these test commands."
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "mobile_commit": "4a0dfa370cc2fd2275e377be3f37c260a0450048",
+  "upstream_commit": "40c05129f566f3aef354ef4f9a6b3761fc678365",
+  "isolated_directory": "/tmp/orca-android-patch-review-89b6c749236c",
+  "actual_source_worktrees_modified": false,
+  "native_compilation_performed": false,
+  "patches": [
+    {
+      "name": "0001-paint-depth-layers.patch",
+      "sha256": "64c4f9228ab5d379f564f9072e2d5447acb16548fd829734c0b301d4f4f2be27",
+      "check_exit_code": 1,
+      "check_stdout": "",
+      "check_stderr": "Checking patch src/libslic3r/MultiMaterialSegmentation.cpp...\nerror: while searching for:\n        max_top_layers    = std::max(max_top_layers, config.top_shell_layers.value);\n        max_bottom_layers = std::max(max_bottom_layers, config.bottom_shell_layers.value);\n    }\n\n    // Project upwards pointing painted triangles over top surfaces,\n    // project downards pointing painted triangles over bottom surfaces.\n\nerror: patch failed: src/libslic3r/MultiMaterialSegmentation.cpp:1254\nerror: src/libslic3r/MultiMaterialSegmentation.cpp: patch does not apply\nChecking patch src/libslic3r/Preset.cpp...\nHunk #1 succeeded at 1489 (offset 43 lines).\nChecking patch src/libslic3r/PrintConfig.cpp...\nHunk #1 succeeded at 5119 (offset 294 lines).\nChecking patch src/libslic3r/PrintConfig.hpp...\nHunk #1 succeeded at 1304 (offset 112 lines).\nChecking patch src/libslic3r/PrintObject.cpp...\nHunk #1 succeeded at 1538 (offset 225 lines).\n",
+      "applied_to_isolated_copy": false
+    },
+    {
+      "name": "0002-height-band-fine-edges.patch",
+      "sha256": "f77c6cd0c41cc8c10800ece91f5684d02f89c1abc65a202238b752fa7e0baac7",
+      "check_exit_code": 0,
+      "check_stdout": "",
+      "check_stderr": "Checking patch src/libslic3r/TriangleSelector.cpp...\n",
+      "applied_to_isolated_copy": true,
+      "apply_exit_code": 0,
+      "apply_stderr": ""
+    },
+    {
+      "name": "0003-height-band-edge-leaves.patch",
+      "sha256": "5b89dbac39473adc138fc6e6267273c10601a075c827452c2518b76145e70c99",
+      "check_exit_code": 0,
+      "check_stdout": "",
+      "check_stderr": "Checking patch src/libslic3r/TriangleSelector.cpp...\nChecking patch src/libslic3r/TriangleSelector.hpp...\n",
+      "applied_to_isolated_copy": true,
+      "apply_exit_code": 0,
+      "apply_stderr": ""
+    },
+    {
+      "name": "0004-openvdb-no-initialize.patch",
+      "sha256": "8341172276c3d1fb711b0294e40fd2476783a3a34f0ca2313831bbedfbd9c4d3",
+      "check_exit_code": 0,
+      "check_stdout": "",
+      "check_stderr": "Checking patch src/libslic3r/OpenVDBUtils.cpp...\n",
+      "applied_to_isolated_copy": true,
+      "apply_exit_code": 0,
+      "apply_stderr": ""
+    },
+    {
+      "name": "0005-step-no-xcaf-presentation.patch",
+      "sha256": "d0e46c9adb953b8fd7361e3661b0922174ccdf048d7ffc799bb527a45e48dd7f",
+      "check_exit_code": 0,
+      "check_stdout": "",
+      "check_stderr": "Checking patch src/libslic3r/Format/STEP.cpp...\nHunk #1 succeeded at 46 (offset 1 line).\nHunk #2 succeeded at 463 (offset 10 lines).\nHunk #3 succeeded at 472 (offset 10 lines).\nChecking patch src/libslic3r/Format/STEP.hpp...\n",
+      "applied_to_isolated_copy": true,
+      "apply_exit_code": 0,
+      "apply_stderr": ""
+    }
+  ],
+  "files": [
+    {
+      "path": "src/libslic3r/Format/STEP.cpp",
+      "bytes": 30870,
+      "baseline_sha256": "038746fcaef81c33e7c9ee348b9c9646d1296416666861d4097759f7b9560571",
+      "after_sequential_apply_sha256": "1a3bdf3a0d73851ed902cc81ff9f00d3511375a3af2bead59572fe6d05cd68f0"
+    },
+    {
+      "path": "src/libslic3r/Format/STEP.hpp",
+      "bytes": 4450,
+      "baseline_sha256": "53da7ae4063d234a0a11b3b5f6c9a7e64bcf2b5608347e4093820a460851c158",
+      "after_sequential_apply_sha256": "abfbd9cb0e6a73f6cfda1ef098531e086ae16602524939c28307df49ce8a7ac6"
+    },
+    {
+      "path": "src/libslic3r/MultiMaterialSegmentation.cpp",
+      "bytes": 141649,
+      "baseline_sha256": "fd94352d50b17a1877be14ba986f5302aabd5e8b0a128ceaaeac16df7722508c",
+      "after_sequential_apply_sha256": "fd94352d50b17a1877be14ba986f5302aabd5e8b0a128ceaaeac16df7722508c"
+    },
+    {
+      "path": "src/libslic3r/OpenVDBUtils.cpp",
+      "bytes": 5227,
+      "baseline_sha256": "bb824551c31aaf82578640dac635dd366c8bd3f96c549b3cbfc1ce53b7548a63",
+      "after_sequential_apply_sha256": "2a2235042d256bb8d9101d3fa62fe2c5a77065edda7fdc240f8fd60be93a2344"
+    },
+    {
+      "path": "src/libslic3r/Preset.cpp",
+      "bytes": 241896,
+      "baseline_sha256": "4de7b4aacd90882670541c12e2f28f3de05bf203a18272f13cefaef9d9e681c1",
+      "after_sequential_apply_sha256": "4de7b4aacd90882670541c12e2f28f3de05bf203a18272f13cefaef9d9e681c1"
+    },
+    {
+      "path": "src/libslic3r/PrintConfig.cpp",
+      "bytes": 727916,
+      "baseline_sha256": "5ee1a747ed1643f3030213d9250cfb339a35a2620067f05b19eaa179c6bbde67",
+      "after_sequential_apply_sha256": "5ee1a747ed1643f3030213d9250cfb339a35a2620067f05b19eaa179c6bbde67"
+    },
+    {
+      "path": "src/libslic3r/PrintConfig.hpp",
+      "bytes": 131704,
+      "baseline_sha256": "1ece9e11282ffa32bc8568b81bdcb56882b24851dbdd746052ced74a42531c7f",
+      "after_sequential_apply_sha256": "1ece9e11282ffa32bc8568b81bdcb56882b24851dbdd746052ced74a42531c7f"
+    },
+    {
+      "path": "src/libslic3r/PrintObject.cpp",
+      "bytes": 328653,
+      "baseline_sha256": "127291415fc295dea75ed040bedf94b3bee0132d3993a335c4fe24a32d5aefef",
+      "after_sequential_apply_sha256": "127291415fc295dea75ed040bedf94b3bee0132d3993a335c4fe24a32d5aefef"
+    },
+    {
+      "path": "src/libslic3r/TriangleSelector.cpp",
+      "bytes": 117440,
+      "baseline_sha256": "11f33a0defac0f246ed8d2671821f583ffe5b5be103b7fe8695b623d8d3489ea",
+      "after_sequential_apply_sha256": "cccf7e53fc6d30f37b090bd425318ab1a9d14859df2a372c4659291daca346e5"
+    },
+    {
+      "path": "src/libslic3r/TriangleSelector.hpp",
+      "bytes": 30444,
+      "baseline_sha256": "ee57d56cd8a5c1324393aa412ac054507e669aa0172e438c69af96bc74ef8c56",
+      "after_sequential_apply_sha256": "4d2025422a743e18cee632b24ff37ec335defc666fbe999ddf32c32e685d2225"
+    }
+  ]
+}

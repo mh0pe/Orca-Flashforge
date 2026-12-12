@@ -1,0 +1,84 @@
+name: Flashforge mobile dependency preparation
+
+"on":
+  push:
+    branches: [feat/orca-v253-flashforge-extension-20261208]
+    paths:
+      - .github/workflows/flashforge-mobile-deps.yml
+      - sdk/flashforge-sdk/integrations/mobile/prepare_sources.py
+      - sdk/flashforge-sdk/integrations/mobile/dependency_overlay/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flashforge-mobile-deps-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  dependencies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 280
+    env:
+      NDK_VERSION: 28.2.13676358
+      BUILD_ROOT: /mnt/flashforge-orca-mobile
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: sdk/flashforge-sdk/integrations/mobile
+      - name: Prepare the pinned mobile and slicing-core sources
+        id: prepare
+        shell: bash
+        run: |
+          python sdk/flashforge-sdk/integrations/mobile/prepare_sources.py --directory "$RUNNER_TEMP/orcastudio" --prepare-only --receipt mobile-preparation.json
+          python -c 'import json,os; key=json.load(open("mobile-preparation.json"))["deps_cache_key"]; open(os.environ["GITHUB_OUTPUT"],"a").write("key="+key+"\n")'
+      - name: Install native build tools and create the isolated build root
+        shell: bash
+        run: |
+          sudo mkdir -p "$BUILD_ROOT"
+          sudo chown "$USER" "$BUILD_ROOT"
+          mkdir -p "$HOME/build"
+          ln -s "$BUILD_ROOT" "$HOME/build/orca-android"
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends ninja-build autoconf automake libtool m4 pkg-config perl python3
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install the pinned Android NDK
+        shell: bash
+        run: |
+          SDK_MANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDK_MANAGER" --licenses >/dev/null || true
+          "$SDK_MANAGER" --install "ndk;$NDK_VERSION"
+          mkdir -p "$HOME/Android/Sdk/ndk"
+          ln -s "$ANDROID_HOME/ndk/$NDK_VERSION" "$HOME/Android/Sdk/ndk/$NDK_VERSION"
+      - uses: actions/cache/restore@v6
+        id: deps
+        with:
+          path: ${{ env.BUILD_ROOT }}/deps/OrcaSlicer_dep
+          key: ${{ steps.prepare.outputs.key }}
+      - name: Build the Android dependencies
+        if: steps.deps.outputs.cache-hit != 'true'
+        timeout-minutes: 240
+        shell: bash
+        run: |
+          set -euo pipefail
+          cmake -G Ninja -S "$RUNNER_TEMP/orcastudio/android/deps" -B "$BUILD_ROOT/deps" -DCMAKE_TOOLCHAIN_FILE="$RUNNER_TEMP/orcastudio/android/android-toolchain.cmake" -DCMAKE_BUILD_TYPE=Release 2>&1 | tee mobile-deps-configure.log
+          cmake --build "$BUILD_ROOT/deps" --target deps -- -j4 2>&1 | tee mobile-deps-build.log
+          test -f "$BUILD_ROOT/deps/OrcaSlicer_dep/usr/local/lib/libopenvdb.a"
+      - uses: actions/cache/save@v6
+        if: steps.deps.outputs.cache-hit != 'true'
+        with:
+          path: ${{ env.BUILD_ROOT }}/deps/OrcaSlicer_dep
+          key: ${{ steps.prepare.outputs.key }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: flashforge-mobile-preparation
+          path: |
+            mobile-preparation.json
+            mobile-deps-*.log
+          if-no-files-found: error

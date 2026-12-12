@@ -1,0 +1,27 @@
+{
+  "pid": "0102",
+  "detail": {
+    "pid": "bad-inner-pid-is-not-the-contract",
+    "measure": "220*220*250",
+    "mac": "02:00:00:00:00:01",
+    "ipAddress": "192.0.2.12",
+    "location": "Synthetic test room",
+    "fileName": "synthetic-current-job.gcode",
+    "thumbnailPath": "https://thumbnail.invalid/synthetic.png",
+    "printLayer": 0,
+    "targetLayer": 240,
+    "fillingAmount": 12.5,
+    "zAxisCompensation": -0.15,
+    "rightFilamentType": "SYNTHETIC-PLA",
+    "LeftFilamentType": "SYNTHETIC-PETG",
+    "leftFilamentType": "unused-connection-alias",
+    "estimateLengthRight": 1234.5,
+    "estimateLengthLeft": 0,
+    "modelWeight": 3.25,
+    "estimatedRightWeight": 999,
+    "estimatedLeftWeight": 999,
+    "delayClose": "future-state",
+    "delayTime": 1.5,
+    "tvoc": -1
+  }
+}

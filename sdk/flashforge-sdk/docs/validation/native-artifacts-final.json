@@ -1,0 +1,94 @@
+{
+  "validated_at_utc": "2026-12-09T06:45:08.656034+00:00",
+  "source_set_sha256": "8434bca86d58c1b427f6c6c0cd05a50a725b3bc54320dc238aea2e5734862c88",
+  "source_input_count": 29,
+  "source_inputs_unchanged_during_final_builds": true,
+  "source_before": "docs/validation/native-final-source-before.json",
+  "source_after": "docs/validation/native-final-source-after.json",
+  "toolchain": {
+    "rust": "1.100.1",
+    "python": "3.12.16",
+    "implementation": "CPython",
+    "maturin": "1.16.0",
+    "java": "Azul OpenJDK21.0.13.1"
+  },
+  "artifacts": [
+    {
+      "path": "/home/agent/flashforge-native-python-89b6c749236c/dist/flashforge_sdk_native-0.1.0-cp312-abi3-manylinux_2_34_x86_64.whl",
+      "name": "flashforge_sdk_native-0.1.0-cp312-abi3-manylinux_2_34_x86_64.whl",
+      "bytes": 3013510,
+      "sha256": "0798a605396fc500b1bedd964d779b62e794eec0061a1aa9ab657ccd5072b0a2",
+      "platform_tag": "cp312-abi3-manylinux_2_34_x86_64",
+      "license_member": "flashforge_sdk_native-0.1.0.dist-info/licenses/LICENSE.txt",
+      "license_matches_root": true,
+      "native_module": "flashforge_sdk_native/flashforge_sdk_native.abi3.so",
+      "native_module_sha256": "52cc5ef24ffc6b2554e132081f64710b27854fd1df0bd33ae535a3a507c1e1ae",
+      "installed_module_matches_wheel": true,
+      "operation_count": 56,
+      "zip_crc": "passed"
+    },
+    {
+      "path": "/home/agent/flashforge-rust-tooling-89b6c749236c/target/release/libflashforge_sdk_jni.so",
+      "name": "libflashforge_sdk_jni.so",
+      "bytes": 8328408,
+      "sha256": "495c074839e773c92c30c0c9aeeeb35c0d3378dee701f37d14031ef5bbba6d52",
+      "target": "x86_64-unknown-linux-gnu",
+      "elf_type": "ET_DYN",
+      "elf_machine": "EM_X86_64",
+      "java_wrapper_sha256": "edf0a640c4fb6318def6d8887135089d428811813a2d33a065c70884759c662e"
+    }
+  ],
+  "validations": [
+    {
+      "receipt": "docs/validation/python-wheel-build-03.json",
+      "receipt_sha256": "0c3a14dfb8eb3773887594656f5852fafd5c72fb830c5895c4966d4b6e632497",
+      "log_sha256": "d1e0efcaa40369a8b5c9ebb884a3f0bfb2cb484442112a850940d290199a6a7d"
+    },
+    {
+      "receipt": "docs/validation/python-wheel-install-02.json",
+      "receipt_sha256": "4dce05e8205aeee8f9cf648f64c24b59ec327c099106be3abcc015f96e4e290d",
+      "log_sha256": "d38b8afe0a1fb5c958e179f024b005b2e12e0a76125644a66229b9d615f61eb6"
+    },
+    {
+      "receipt": "docs/validation/python-installed-wheel-smoke-02.json",
+      "receipt_sha256": "82dfe9945362050ef2bc5696b62d49a1f53c723360ac2ebe47c95174185169f3",
+      "log_sha256": "2f9d9947123b2235b37ee3a0ad8dc259418bbe0badcb8cc36b4f1e31f0691031"
+    },
+    {
+      "receipt": "docs/validation/python-installed-wheel-network-smoke-02.json",
+      "receipt_sha256": "a5338c2d302bbcc6847c68eadac293ec7de4c3a578c0c080b00e8340c0b4a528",
+      "log_sha256": "ec0bbb4a3c8d12c8acf9b71b9e2f6a2088ba742e1ea1e0465d4b78382b6e1587"
+    },
+    {
+      "receipt": "docs/validation/jni-release-build-02.json",
+      "receipt_sha256": "f6c44fb60ab32e9aed6b74b3cbab8af9696f9a818d42bc727d9ebff5a78deaef",
+      "log_sha256": "352609ab55fea3691f043e5b22920e1e58dccb82acf37e8d338fb1f651341f3c"
+    },
+    {
+      "receipt": "docs/validation/jni-release-smoke-01.json",
+      "receipt_sha256": "a45815735e1de5173fba1bb3349cc917be8cb76bb9127b9c69afea3878cfd2ac",
+      "log_sha256": "20961e2c6957e2e4c6f91abf72d3234dbbd9b181dda663af71e61a8f0ef5b883"
+    },
+    {
+      "receipt": "docs/validation/jni-release-network-smoke-01.json",
+      "receipt_sha256": "2ef3d5ba13199a0e7cd1c7b95d50f36c0aa5b75fdb39f1c410d1b37f99d7c621",
+      "log_sha256": "ca0f827aa89cd742cd9642673c2f69382a62ec79e5ef936d85ae98ee475241e5"
+    },
+    {
+      "receipt": "docs/validation/android-elf-validator-tests-01.json",
+      "receipt_sha256": "0be9cd7323550500320b2072cefaa19b4f59b7bcd8475f4c1fad2c9a7956d71a",
+      "log_sha256": "9be2dc92294cffe35fb06c761715e0987c46b615d479282a92cdda39d7472310"
+    }
+  ],
+  "qualification": {
+    "python_installed_wheel_abi_lifecycle_cases": 9,
+    "python_native_network_response_records": 12,
+    "jni_abi_lifecycle_response_records": 45,
+    "jni_parallel_requests": 32,
+    "jni_native_network_response_records": 16,
+    "elf_validator_regression_cases": 8,
+    "live_printer_or_backend_contacted": false,
+    "android_link_or_aar_local_validation": false,
+    "android_runtime_executed": false
+  }
+}

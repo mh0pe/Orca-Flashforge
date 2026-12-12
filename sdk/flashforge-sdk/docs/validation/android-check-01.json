@@ -1,0 +1,17 @@
+{
+  "name": "android-check",
+  "attempt": 1,
+  "command": [
+    "cargo",
+    "+1.100.1",
+    "check",
+    "--locked",
+    "--target",
+    "aarch64-linux-android",
+    "--lib"
+  ],
+  "started_at_utc": "2026-12-09T05:38:16.267306+00:00",
+  "elapsed_seconds": 4.944,
+  "exit_code": 0,
+  "log": "docs/validation/android-check-01.log"
+}

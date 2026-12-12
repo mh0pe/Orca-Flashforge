@@ -1,0 +1,18 @@
+{
+  "name": "python-wheel-install",
+  "attempt": 2,
+  "command": [
+    "/home/agent/flashforge-native-python-89b6c749236c/bin/python",
+    "-m",
+    "pip",
+    "install",
+    "--no-deps",
+    "--force-reinstall",
+    "/home/agent/flashforge-native-python-89b6c749236c/dist/flashforge_sdk_native-0.1.0-cp312-abi3-manylinux_2_34_x86_64.whl"
+  ],
+  "started_at_utc": "2026-12-09T06:44:12.285985+00:00",
+  "result": "passed",
+  "log": "docs/validation/python-wheel-install-02.log",
+  "exit_code": 0,
+  "elapsed_seconds": 0.526
+}

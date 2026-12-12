@@ -1,0 +1,7 @@
+$ python bindings/android/tests/run_jvm_network_smoke.py --library /home/agent/flashforge-rust-tooling-89b6c749236c/target/release/libflashforge_sdk_jni.so --javac /tmp/flashforge-native-jdk-89b6c749236c/zulu21.54.201-ca-jdk21.0.13.1-linux_x64/bin/javac --java /tmp/flashforge-native-jdk-89b6c749236c/zulu21.54.201-ca-jdk21.0.13.1-linux_x64/bin/java
+
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+{"status": "passed", "backend": "jni-native", "response_records": 16, "loopback_http_requests": 4, "concurrent_cancellation": true, "jni_checks": true, "library": "/home/agent/flashforge-rust-tooling-89b6c749236c/target/release/libflashforge_sdk_jni.so", "sha256": "495c074839e773c92c30c0c9aeeeb35c0d3378dee701f37d14031ef5bbba6d52"}

@@ -1,0 +1,225 @@
+{
+  "schema": "flashforge.discovery-receiver-static-evidence.v1",
+  "input": {
+    "name": "firmwareExe",
+    "bytes": 17077872,
+    "sha256": "43fd21cd0a7566e7580b42ddb0024bc9d92f4fed2d32fb93f4c2b3cdd6c8c81d",
+    "project": "retained Creator 5 Pro firmware artifact"
+  },
+  "method": "Original ELF PT_LOAD address mapping, .eh_frame bounds, .pdr start cross-check, ELF PLT relocation re-derivation, complete fixed-width Capstone disassembly, manual normal-path data-flow review. No target execution.",
+  "tools": {
+    "capstone": "5.0.6",
+    "pyelftools": "0.32"
+  },
+  "normal_contract": {
+    "configured_multicast": "225.0.0.9:19000",
+    "configured_broadcast_port": 48899,
+    "receiver_start": "008d4cb0",
+    "receiver_bytes": 1004,
+    "recvfrom_call": "008d4d68",
+    "sendto_call": "008d5054",
+    "response_bytes": 280,
+    "destination": "sockaddr returned by recvfrom, including source IP and source port",
+    "probe_payload": "only a string argument to a fixed-format logger; not parsed and no decision depends on its contents",
+    "logger_format_va": "00eacf48",
+    "logger_format_sha256": "a76a876cf6bfe150c474683e361c9423b05462d17789e21752ece97be3acca44",
+    "logger_return": "unused by receiver",
+    "probe_tail_policy": "zero is a canonical SDK selection for this exact receiver, not a recovered protocol field value",
+    "scope": "normal eight-byte desktop-format probe to the configured receiver in this exact original firmware artifact; no assertion about other firmware or physical execution"
+  },
+  "target_executions": 0,
+  "live_network_requests": 0,
+  "historical_coverage_denominators_changed": false,
+  "functions": [
+    {
+      "name": "caller_constructs_discovery",
+      "name_is_analysis_label": true,
+      "start": "00a57858",
+      "end_exclusive": "00a57be8",
+      "bytes": 912,
+      "file_offset": 6649944,
+      "sha256": "3dd3d0c5b93338d98fce09114ccc825ea8b07dc4792b7249cba2084917b8daa9",
+      "fde_file_offset": 14878424,
+      "fde_bytes": 52,
+      "fde_sha256": "e4e884c6aeb1cf73d6c3a4dcccd61557e3cc3ddf253cf8666849c0e37599ba84",
+      "pdr_entries": [
+        {
+          "file_offset": 16707560,
+          "sha256": "3ce21437e6f2097b1e65014052e8dac188b57da7fe0efe4e792fa8f67abe04d0"
+        }
+      ]
+    },
+    {
+      "name": "multicast_constructor",
+      "name_is_analysis_label": true,
+      "start": "008d2e40",
+      "end_exclusive": "008d336c",
+      "bytes": 1324,
+      "file_offset": 5058112,
+      "sha256": "a25a20661c1a0c3a041993ace3f938f85bcdcb7766dc8cb505ce5755fa251a1f",
+      "fde_file_offset": 14643412,
+      "fde_bytes": 48,
+      "fde_sha256": "e97c38d6a772abbf66b5c8157bc7f1ff65a540b6f29d9a2f12210ff13c37b66e",
+      "pdr_entries": [
+        {
+          "file_offset": 16516680,
+          "sha256": "68309a8b061fb045e5fef81ba749a67a29bcd3adec01d13c647e5bafcecf4e51"
+        }
+      ]
+    },
+    {
+      "name": "start_multicast",
+      "name_is_analysis_label": true,
+      "start": "008d3a84",
+      "end_exclusive": "008d3edc",
+      "bytes": 1112,
+      "file_offset": 5061252,
+      "sha256": "e033f8bb115e7c3b8e592390c702ff147d364306cf3ce5721b385608f649a8a2",
+      "fde_file_offset": 14643920,
+      "fde_bytes": 40,
+      "fde_sha256": "75601439b208a9c913d4198b16d880451d98e5e488beee2771a1380168ca19f9",
+      "pdr_entries": [
+        {
+          "file_offset": 16517064,
+          "sha256": "96856006f739775db88cfdf9ba1813303ff15f7f1249c6a736504f762b706214"
+        },
+        {
+          "file_offset": 16517320,
+          "sha256": "96856006f739775db88cfdf9ba1813303ff15f7f1249c6a736504f762b706214"
+        }
+      ]
+    },
+    {
+      "name": "create_multicast_socket",
+      "name_is_analysis_label": true,
+      "start": "008d408c",
+      "end_exclusive": "008d4474",
+      "bytes": 1000,
+      "file_offset": 5062796,
+      "sha256": "88b6cb763e72ca06754c0ff282abd9bc3464de646e87447d93353a4511c54232",
+      "fde_file_offset": 14644000,
+      "fde_bytes": 48,
+      "fde_sha256": "0179a6331b9036cbda702baf01234f92453eb02b4936e9a7fa2abbbfed4e14f4",
+      "pdr_entries": [
+        {
+          "file_offset": 16517128,
+          "sha256": "4a012682258aea15863bba922c06f3e98c6a5107d0d5388379f68a799c39ab20"
+        },
+        {
+          "file_offset": 16517384,
+          "sha256": "4a012682258aea15863bba922c06f3e98c6a5107d0d5388379f68a799c39ab20"
+        }
+      ]
+    },
+    {
+      "name": "create_broadcast_socket",
+      "name_is_analysis_label": true,
+      "start": "008d4474",
+      "end_exclusive": "008d46c4",
+      "bytes": 592,
+      "file_offset": 5063796,
+      "sha256": "56ffc41516f597696f28f4df0891b12779b678e675894f3d75e8e14ad79566a0",
+      "fde_file_offset": 14644048,
+      "fde_bytes": 48,
+      "fde_sha256": "a7f4c9a0fdb0a48323eee59012914c76a07fced43a68110da9e2931dfac6300e",
+      "pdr_entries": [
+        {
+          "file_offset": 16517160,
+          "sha256": "76f7efa562cad9b0029a7c35be104fccfb0dc037d7c55f84303934a6ec3806f8"
+        },
+        {
+          "file_offset": 16517416,
+          "sha256": "76f7efa562cad9b0029a7c35be104fccfb0dc037d7c55f84303934a6ec3806f8"
+        }
+      ]
+    },
+    {
+      "name": "join_multicast_group",
+      "name_is_analysis_label": true,
+      "start": "008d4794",
+      "end_exclusive": "008d4908",
+      "bytes": 372,
+      "file_offset": 5064596,
+      "sha256": "8bbd833362cceda75673f0117b276f79c938d10207eec40db6be8640e95ed64c",
+      "fde_file_offset": 14644136,
+      "fde_bytes": 44,
+      "fde_sha256": "ad696ea966ea0d3361b5efa6049eb03f6905c49142b2e61a4fa9f32a1c508de1",
+      "pdr_entries": [
+        {
+          "file_offset": 16517224,
+          "sha256": "11bf48730ce63554bf43424f831596b68bfc9f1608fc5a164a17baa726d43d05"
+        },
+        {
+          "file_offset": 16517480,
+          "sha256": "11bf48730ce63554bf43424f831596b68bfc9f1608fc5a164a17baa726d43d05"
+        }
+      ]
+    },
+    {
+      "name": "read_local_socket_ip",
+      "name_is_analysis_label": true,
+      "start": "008d4c30",
+      "end_exclusive": "008d4cb0",
+      "bytes": 128,
+      "file_offset": 5065776,
+      "sha256": "ca330fb947850068f2fa131d7d086e95456c26d4927d47a35410e15ce507f4ff",
+      "fde_file_offset": 14644380,
+      "fde_bytes": 40,
+      "fde_sha256": "e0938f5db5070c35a9db836d12a442a38a93337d61d6f8178e4a51bbd2e229d2",
+      "pdr_entries": []
+    },
+    {
+      "name": "read_datagram_and_reply",
+      "name_is_analysis_label": true,
+      "start": "008d4cb0",
+      "end_exclusive": "008d509c",
+      "bytes": 1004,
+      "file_offset": 5065904,
+      "sha256": "d7c100c79defc5ef218687d4d060d58392b5f7a29a831c410a6967ee13f48a7b",
+      "fde_file_offset": 14644420,
+      "fde_bytes": 48,
+      "fde_sha256": "3237da17ddb71b3df38d64679e6f0249205138df6c204b013b49214454532cc7",
+      "pdr_entries": []
+    },
+    {
+      "name": "multicast_thread",
+      "name_is_analysis_label": true,
+      "start": "008d509c",
+      "end_exclusive": "008d592c",
+      "bytes": 2192,
+      "file_offset": 5066908,
+      "sha256": "91e3634dd16596d4ca5b14f09b6ed275a8c97e9e6ff44717198e2ae3a20850eb",
+      "fde_file_offset": 14644468,
+      "fde_bytes": 32,
+      "fde_sha256": "e64debfcfa68024dfecba55afd64d86cddfc4e820fff239353c5f1c41f77d5a5",
+      "pdr_entries": []
+    },
+    {
+      "name": "formatted_logger",
+      "name_is_analysis_label": true,
+      "start": "00627fc4",
+      "end_exclusive": "00628148",
+      "bytes": 388,
+      "file_offset": 2260932,
+      "sha256": "219f961ee4ea281f828de9b15495875890a8fcc84c3d07b28cf882b421b312f5",
+      "fde_file_offset": 14299688,
+      "fde_bytes": 40,
+      "fde_sha256": "323ce44e6d07bb0029d6689d9a5e1e0e04067a0d48353200fff0e37cf3bf858f",
+      "pdr_entries": [
+        {
+          "file_offset": 16232968,
+          "sha256": "57a243a520bc4ef43c4981eaa2b43d79585f96f295a5745d011f8d6cf8746b3f"
+        }
+      ]
+    }
+  ],
+  "archive": {
+    "filename": "Flashforge-Discovery-Receiver-Evidence-20261208.zip",
+    "bytes": 36196,
+    "sha256": "e30264660c0ff27d0a8072746afd239b8b3d9242055eeda8c4bdeb777fea3714",
+    "members": 24,
+    "file_id": "file_000000001e3481f589c6be495e367af5",
+    "library_file_id": "libfile_fde3_f-f503f0abd9f88191946971d1ab0031c2_c44702440d7481919f3597ef8fe106b6",
+    "current_version_number": 0
+  }
+}

@@ -1,0 +1,30 @@
+name: Flashforge rebase dependency preparation
+
+"on":
+  push:
+    branches: [feat/orca-v253-flashforge-extension-20261208]
+    paths: [.github/workflows/flashforge-warm-deps.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    uses: ./.github/workflows/build_check_cache.yml
+    with:
+      os: ubuntu-24.04
+      build-deps-only: true
+  windows:
+    uses: ./.github/workflows/build_check_cache.yml
+    with:
+      os: windows-latest
+      arch: x64
+      compiler: clang
+      build-deps-only: true
+  macos:
+    uses: ./.github/workflows/build_check_cache.yml
+    with:
+      os: macos-15
+      arch: arm64
+      build-deps-only: true

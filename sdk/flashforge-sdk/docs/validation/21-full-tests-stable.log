@@ -1,0 +1,409 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded futures-sink v0.3.34
+  Downloaded fixedbitset v0.5.9
+  Downloaded openssl-probe v0.2.2
+  Downloaded itoa v1.0.19
+  Downloaded try-lock v0.2.5
+  Downloaded cfg-if v1.0.5
+  Downloaded http-body-util v0.1.5
+  Downloaded atomic-waker v1.1.2
+  Downloaded tokio-macros v2.7.2
+  Downloaded futures-io v0.3.34
+  Downloaded potential_utf v0.1.6
+  Downloaded subtle v2.6.1
+  Downloaded sync_wrapper v1.0.3
+  Downloaded futures-task v0.3.34
+  Downloaded percent-encoding v2.3.2
+  Downloaded futures-core v0.3.34
+  Downloaded http-body v1.1.0
+  Downloaded time-core v0.1.7
+  Downloaded tower-service v0.3.3
+  Downloaded num-conv v0.1.0
+  Downloaded powerfmt v0.2.1
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded futures-macro v0.3.34
+  Downloaded hyper-rustls v0.27.10
+  Downloaded idna_adapter v1.2.1
+  Downloaded lock_api v0.4.14
+  Downloaded thiserror v2.0.21
+  Downloaded tower-layer v0.3.3
+  Downloaded form_urlencoded v1.2.3
+  Downloaded deranged v0.5.9
+  Downloaded quote v1.0.47
+  Downloaded thiserror-impl v2.0.21
+  Downloaded shlex v2.0.1
+  Downloaded scopeguard v1.2.0
+  Downloaded tinystr v0.8.5
+  Downloaded displaydoc v0.2.7
+  Downloaded mime_guess v2.0.5
+  Downloaded tokio-rustls v0.26.6
+  Downloaded mime v0.3.18
+  Downloaded pem v3.0.6
+  Downloaded slab v0.4.12
+  Downloaded rustls-native-certs v0.8.5
+  Downloaded rustls-pemfile v2.2.0
+  Downloaded synstructure v0.14.0
+  Downloaded once_cell v1.21.4
+  Downloaded smallvec v1.16.6
+  Downloaded httparse v1.10.1
+  Downloaded ipnet v2.12.3
+  Downloaded litemap v0.8.3
+  Downloaded spin v0.9.9
+  Downloaded find-msvc-tools v0.1.17
+  Downloaded tokio-stream v0.1.19
+  Downloaded log v0.4.35
+  Downloaded pin-project-lite v0.2.19
+  Downloaded futures-channel v0.3.34
+  Downloaded icu_properties v2.1.2
+  Downloaded icu_provider v2.1.1
+  Downloaded rustls-pki-types v1.16.0
+  Downloaded rustls-platform-verifier v0.7.1
+  Downloaded serde_core v1.0.230
+  Downloaded serde_derive v1.0.230
+  Downloaded getrandom v0.2.17
+  Downloaded proc-macro2 v1.0.107
+  Downloaded untrusted v0.9.0
+  Downloaded bitflags v2.13.2
+  Downloaded icu_normalizer v2.1.1
+  Downloaded rcgen v0.13.2
+  Downloaded icu_locale_core v2.1.1
+  Downloaded socket2 v0.6.5
+  Downloaded tracing-core v0.1.36
+  Downloaded bytes v1.12.2
+  Downloaded flume v0.11.1
+  Downloaded base64 v0.23.1
+  Downloaded serde v1.0.230
+  Downloaded base64 v0.22.1
+  Downloaded icu_normalizer_data v2.1.1
+  Downloaded rumqttc v0.25.1
+  Downloaded rustls-webpki v0.103.17
+  Downloaded icu_collections v2.1.1
+  Downloaded mio v1.2.5
+  Downloaded tower v0.5.3
+  Downloaded http v1.6.0
+  Downloaded memchr v2.8.4
+  Downloaded want v0.3.2
+  Downloaded webpki-roots v0.26.11
+  Downloaded utf8_iter v1.1.0
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded hyper-util v0.1.21
+  Downloaded idna v1.1.0
+  Downloaded tokio-util v0.7.20
+  Downloaded tower-http v0.6.11
+  Downloaded utf_types v1.0.0
+  Downloaded yoke-derive v0.8.4
+  Downloaded zeroize v1.9.2
+  Downloaded cc v1.13.0
+  Downloaded hyper v1.13.1
+  Downloaded icu_properties_data v2.1.2
+  Downloaded reqwest v0.13.5
+  Downloaded yasna v0.5.2
+  Downloaded yoke v0.8.4
+  Downloaded unicode-ident v1.0.27
+  Downloaded writeable v0.6.4
+  Downloaded futures-util v0.3.34
+  Downloaded rustls-webpki v0.102.8
+  Downloaded serde_json v1.0.157
+  Downloaded url v2.5.9
+  Downloaded zerotrie v0.2.5
+  Downloaded time v0.3.45
+  Downloaded zerofrom v0.1.8
+  Downloaded syn v3.0.10
+  Downloaded zerovec-derive v0.11.7
+  Downloaded zmij v1.0.23
+  Downloaded rustls v0.23.48
+  Downloaded zerovec v0.11.9
+  Downloaded tracing v0.1.44
+  Downloaded webpki-roots v1.0.12
+  Downloaded libc v0.2.191
+  Downloaded tokio v1.54.1
+  Downloaded ring v0.17.14
+  Downloaded unicase v2.10.0
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling syn v3.0.10
+   Compiling libc v0.2.191
+   Compiling synstructure v0.14.0
+   Compiling zerofrom-derive v0.1.8
+   Compiling zerofrom v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling stable_deref_trait v1.2.1
+   Compiling yoke v0.8.4
+   Compiling zeroize v1.9.2
+   Compiling find-msvc-tools v0.1.17
+   Compiling bytes v1.12.2
+   Compiling shlex v2.0.1
+   Compiling pin-project-lite v0.2.19
+   Compiling futures-core v0.3.34
+   Compiling cc v1.13.0
+   Compiling rustls-pki-types v1.16.0
+   Compiling zerovec-derive v0.11.7
+   Compiling zerovec v0.11.9
+   Compiling ring v0.17.14
+   Compiling displaydoc v0.2.7
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling tokio-macros v2.7.2
+   Compiling cfg-if v1.0.5
+   Compiling getrandom v0.2.17
+   Compiling tokio v1.54.1
+   Compiling untrusted v0.9.0
+   Compiling tinystr v0.8.5
+   Compiling itoa v1.0.19
+   Compiling once_cell v1.21.4
+   Compiling futures-sink v0.3.34
+   Compiling smallvec v1.16.6
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling icu_locale_core v2.1.1
+   Compiling zerotrie v0.2.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_properties_data v2.1.2
+   Compiling icu_normalizer_data v2.1.1
+   Compiling icu_collections v2.1.1
+   Compiling icu_provider v2.1.1
+   Compiling http v1.6.0
+   Compiling futures-macro v0.3.34
+   Compiling futures-task v0.3.34
+   Compiling rustls v0.23.48
+   Compiling slab v0.4.12
+   Compiling futures-util v0.3.34
+   Compiling http-body v1.1.0
+   Compiling rustls-webpki v0.103.17
+   Compiling subtle v2.6.1
+   Compiling httparse v1.10.1
+   Compiling percent-encoding v2.3.2
+   Compiling icu_normalizer v2.1.1
+   Compiling icu_properties v2.1.2
+   Compiling try-lock v0.2.5
+   Compiling serde_core v1.0.230
+   Compiling tower-service v0.3.3
+   Compiling utf_types v1.0.0
+   Compiling utf8_iter v1.1.0
+   Compiling want v0.3.2
+   Compiling idna_adapter v1.2.1
+   Compiling tracing-core v0.1.36
+   Compiling zmij v1.0.23
+   Compiling atomic-waker v1.1.2
+   Compiling unicase v2.10.0
+   Compiling scopeguard v1.2.0
+   Compiling openssl-probe v0.2.2
+   Compiling rustls-native-certs v0.8.5
+   Compiling lock_api v0.4.14
+   Compiling mime_guess v2.0.5
+   Compiling hyper v1.13.1
+   Compiling tracing v0.1.44
+   Compiling idna v1.1.0
+   Compiling tokio-rustls v0.26.6
+   Compiling form_urlencoded v1.2.3
+   Compiling futures-channel v0.3.34
+   Compiling sync_wrapper v1.0.3
+   Compiling tower-layer v0.3.3
+   Compiling thiserror v2.0.21
+   Compiling ipnet v2.12.3
+   Compiling log v0.4.35
+   Compiling serde_json v1.0.157
+   Compiling base64 v0.23.1
+   Compiling serde v1.0.230
+   Compiling powerfmt v0.2.1
+   Compiling deranged v0.5.9
+   Compiling hyper-util v0.1.21
+   Compiling tower v0.5.3
+   Compiling url v2.5.9
+   Compiling spin v0.9.9
+   Compiling tokio-util v0.7.20
+   Compiling serde_derive v1.0.230
+   Compiling thiserror-impl v2.0.21
+   Compiling time-core v0.1.7
+   Compiling mime v0.3.18
+   Compiling num-conv v0.1.0
+   Compiling bitflags v2.13.2
+   Compiling memchr v2.8.4
+   Compiling tower-http v0.6.11
+   Compiling time v0.3.45
+   Compiling flume v0.11.1
+   Compiling hyper-rustls v0.27.10
+   Compiling rustls-platform-verifier v0.7.1
+   Compiling http-body-util v0.1.5
+   Compiling rustls-webpki v0.102.8
+   Compiling tokio-stream v0.1.19
+   Compiling rustls-pemfile v2.2.0
+   Compiling webpki-roots v1.0.12
+   Compiling fixedbitset v0.5.9
+   Compiling base64 v0.22.1
+   Compiling pem v3.0.6
+   Compiling rumqttc v0.25.1
+   Compiling webpki-roots v0.26.11
+   Compiling reqwest v0.13.5
+   Compiling yasna v0.5.2
+   Compiling rcgen v0.13.2
+   Compiling flashforge-sdk v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk)
+    Finished `test` profile [unoptimized] target(s) in 1m 16s
+     Running unittests src/lib.rs (/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/build/flashforge-sdk/14cda5c3c83cf048/out/flashforge_sdk-14cda5c3c83cf048)
+
+running 37 tests
+test lifecycle::tests::identity_exists_before_immediate_connection_callbacks ... ok
+test lifecycle::tests::generation_exhaustion_never_reuses_an_identity ... ok
+test lifecycle::tests::inconsistent_completion_is_transactional ... ok
+test lifecycle::tests::acknowledgements_and_admission_do_not_fabricate_execution ... ok
+test lifecycle::tests::local_stop_retains_unknown_remote_outcome_until_observed ... ok
+test lifecycle::tests::old_session_callbacks_cannot_change_replacement_session ... ok
+test lifecycle::tests::callbacks_require_both_session_and_job_correlation ... ok
+test lifecycle::tests::late_acknowledgement_preserves_observed_execution ... ok
+test lifecycle::tests::remote_cancellation_requires_remote_evidence ... ok
+test lifecycle::tests::remote_identifier_conflict_does_not_partially_mutate_state ... ok
+test lifecycle::tests::reordered_progress_cannot_erase_a_known_total_or_regress_bytes ... ok
+test lifecycle::tests::stopping_quiescence_and_close_are_distinct ... ok
+test lifecycle::tests::terminal_execution_cannot_regress_or_silently_change_outcome ... ok
+test lifecycle::tests::transport_failure_does_not_claim_remote_job_failure ... ok
+test lifecycle::tests::transfer_counts_and_deserialization_are_validated ... ok
+test lifecycle::tests::upload_completion_is_not_submission_or_printing ... ok
+test models::tests::default_print_options_do_not_start_a_job ... ok
+test models::tests::absent_telemetry_and_reported_zero_remain_distinct ... ok
+test models::tests::minutes_do_not_fabricate_a_reported_seconds_measurement ... ok
+test models::tests::deserialization_cannot_bypass_numeric_invariants ... ok
+test models::tests::future_device_status_is_preserved ... ok
+test models::tests::opaque_identifiers_preserve_wire_values ... ok
+test models::tests::progress_fraction_and_percentage_are_explicit ... ok
+test mqtt::tests::credentials_and_config_debug_do_not_expose_secrets ... ok
+test mqtt::tests::duplicate_initial_filters_cannot_restore_conflicting_qos ... ok
+test mqtt::tests::queue_and_timeout_bounds_prevent_unbounded_configuration ... ok
+test mqtt::tests::malformed_tls_roots_are_rejected_before_starting_a_worker ... ok
+test mqtt::tests::subscription_filters_are_distinct_from_publication_topics ... ok
+test transport::tests::broadcast_reuses_payload_and_preserves_topic_positions ... ok
+test transport::tests::cancellation_before_dispatch_sends_nothing ... ok
+test transport::tests::cancellation_during_acceptance_retains_the_accepted_receipt ... ok
+test transport::tests::cancellation_error_stops_even_under_continue_policy ... ok
+test transport::tests::equal_counts_pair_by_position ... ok
+test transport::tests::many_payloads_to_one_topic_is_not_supported ... ok
+test transport::tests::partial_failure_does_not_masquerade_as_success ... ok
+test transport::tests::stop_policy_preserves_unattempted_suffix_and_does_not_retry ... ok
+test transport::tests::publication_topics_reject_filters_and_validate_byte_length ... ok
+
+test result: ok. 37 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/commands_contracts.rs (/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/build/flashforge-sdk/bed4597fc3a9298b/out/commands_contracts-bed4597fc3a9298b)
+
+running 11 tests
+test cloud_connection_job_pairs_serial_numbers_with_each_job_id ... ok
+test all_recovered_control_commands_match_independent_contract_fixture ... ok
+test command_values_reject_nonfinite_and_unrepresentable_numbers ... ok
+test control_job_id_is_uppercase_id_while_create_job_uses_mixed_case ... ok
+test lan_control_nests_command_under_payload_with_explicit_pairing_values ... ok
+test lan_print_body_has_verified_local_job_fields_only ... ok
+test scalar_temperature_rounding_is_distinct_from_nozzle_array_values ... ok
+test local_connection_job_keeps_case_and_wan_color_correspondence ... ok
+test unknown_actions_and_empty_required_job_ids_fail_at_dto_boundary ... ok
+test thumbnail_body_preserves_filename_and_exact_field_names ... ok
+test mappings_and_document_size_are_bounded ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/discovery_contracts.rs (/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/build/flashforge-sdk/04e4949278676ff1/out/discovery_contracts-04e4949278676ff1)
+
+running 11 tests
+test bounded_strings_and_required_identity_follow_documented_sdk_policy ... ok
+test every_truncated_prefix_and_oversize_frame_fails_without_partial_data ... ok
+test extended_binding_type_requires_its_own_marker_and_full_length ... ok
+test device_dto_roundtrip_preserves_absent_extension ... ok
+test legacy_fixture_reads_network_order_fields_and_sender_identity ... ok
+test probe_encodes_reply_endpoint_and_caller_supplied_tail_exactly ... ok
+test socket_tests::invalid_configuration_fails_before_network_use ... ok
+test unknown_mode_and_binding_codes_are_retained ... ok
+test socket_tests::loopback_discovery_verifies_probe_deduplication_and_datagram_bound ... ok
+test socket_tests::timeout_is_bounded_and_precancelled_attempts_return_immediately ... ok
+test socket_tests::cancellation_stops_waiting_without_waiting_for_the_scan_deadline ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/http_loopback.rs (/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/build/flashforge-sdk/8acc6ec050402734/out/http_loopback-8acc6ec050402734)
+
+running 16 tests
+test cloud_pair_preserves_first_failure_and_skips_thumbnail ... ok
+test cloud_pair_retains_partial_completion_if_thumbnail_cannot_be_sent ... ok
+test headers_are_scoped_rotatable_and_redacted ... ok
+test bounds_cover_declared_and_chunked_response_bodies ... ok
+test lan_control_rejects_an_application_error_inside_http_success ... ok
+test downloads_commit_without_overwrite_and_remove_staging_files ... ok
+test cloud_pair_is_ordered_and_has_cumulative_progress ... ok
+test plaintext_and_header_injection_require_valid_configuration ... ok
+test interrupted_download_cleans_up_its_partial_file ... ok
+test redirect_is_returned_without_forwarding_credentials ... ok
+test lan_detail_uses_exact_general_body_and_top_level_detail ... ok
+test lan_upload_uses_one_file_part_and_verified_headers ... ok
+test https_trusts_only_the_configured_ca_and_matching_hostname ... ok
+test cancellation_distinguishes_before_send_from_in_flight ... ok
+test total_deadline_bounds_a_stalled_response ... ok
+test cancelled_download_cleans_up_its_partial_file ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+
+     Running tests/mqtt_loopback.rs (/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/build/flashforge-sdk/f5996b9361d3c344/out/mqtt_loopback-f5996b9361d3c344)
+
+running 11 tests
+test rejected_credentials_are_terminal_and_not_blindly_retried ... ok
+test full_event_queue_is_an_explicit_terminal_outcome ... ok
+test stalled_handshake_can_be_cancelled_and_joined ... ok
+test cancellation_before_admission_sends_no_publish ... ok
+test tls_rejects_untrusted_server_certificates ... ok
+test dropping_event_consumer_stops_and_joins_the_worker ... ok
+test tls_rejects_a_trusted_certificate_for_the_wrong_hostname ... ok
+test connect_auth_subscribe_receive_publish_and_clean_join ... ok
+test tls_accepts_the_injected_ca_and_verified_hostname ... ok
+test dynamic_subscription_and_unsubscription_are_encoded ... ok
+test reconnect_restores_subscriptions_without_replaying_jobs ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests/protocol_contracts.rs (/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/build/flashforge-sdk/b2352f548f19256e/out/protocol_contracts-b2352f548f19256e)
+
+running 21 tests
+test cloud_job_requires_a_target ... ok
+test bad_known_telemetry_fields_fail_instead_of_becoming_zero ... ok
+test all_false_print_options_are_real_booleans ... ok
+test cumulative_seconds_availability_is_transport_specific_and_never_derived ... ok
+test connection_status_requires_the_proven_envelope ... ok
+test empty_mapping_array_does_not_invent_material_assignments ... ok
+test http_acknowledgement_uses_capitalized_job_id_and_does_not_imply_execution ... ok
+test encoded_numeric_ranges_match_the_public_protocol_widths ... ok
+test material_dialects_match_independent_fixtures_and_do_not_swap_colors ... ok
+test missing_and_null_telemetry_remain_distinct_from_reported_zero ... ok
+test local_file_cloud_request_matches_recovered_contract ... ok
+test strings_are_owned_and_json_escaped_without_normalization ... ok
+test nonempty_mapping_count_must_match_declared_tool_count ... ok
+test job_percentage_is_an_integer_percentage_and_event_ids_are_required ... ok
+test three_device_dialects_normalize_to_the_same_selected_quantities ... ok
+test job_event_percentage_and_error_absence_do_not_default_to_zero_or_empty ... ok
+test unknown_status_is_retained_and_empty_telemetry_job_means_no_active_job ... ok
+test transport_specific_keys_are_not_guessed_aliases ... ok
+test uploaded_file_cloud_request_preserves_distinct_leveling_key_and_metadata ... ok
+test remote_failure_is_preserved_without_requiring_success_fields ... ok
+test invalid_json_shapes_trailing_data_and_oversized_documents_are_rejected ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/telemetry_contracts.rs (/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/build/flashforge-sdk/7002bea35d28c574/out/telemetry_contracts-7002bea35d28c574)
+
+running 11 tests
+test connection_format_hint_falls_back_to_payload_only_when_inner_key_is_absent ... ok
+test camera_metadata_is_retained_without_rewriting_url_or_format ... ok
+test extended_connection_decoder_requires_the_proven_envelope ... ok
+test connection_fields_use_the_observed_spelling_and_not_lan_aliases ... ok
+test bad_known_fields_and_conflicting_array_counts_fail ... ok
+test dto_roundtrip_keeps_unknown_capabilities_and_reported_zero ... ok
+test nested_field_errors_point_to_the_slot ... ok
+test missing_zero_null_and_empty_remain_distinct ... ok
+test lan_extended_telemetry_preserves_reported_units_and_unknown_states ... ok
+test lan_response_requires_success_and_top_level_detail ... ok
+test partial_arrays_do_not_invent_a_count_or_missing_temperatures ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/offline_job.rs (/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/build/flashforge-sdk/5dd5aaf1bf0dd639/out/offline_job-5dd5aaf1bf0dd639)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

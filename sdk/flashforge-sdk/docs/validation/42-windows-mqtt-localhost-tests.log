@@ -1,0 +1,33 @@
+   Compiling syn v3.0.10
+   Compiling tokio-macros v2.7.2
+   Compiling tokio v1.54.1
+   Compiling once_cell v1.21.4
+   Compiling rustls v0.23.48
+   Compiling thiserror-impl v2.0.21
+   Compiling futures-util v0.3.34
+   Compiling thiserror v2.0.21
+   Compiling tokio-rustls v0.26.6
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling serde_derive v1.0.230
+   Compiling rumqttc v0.25.1
+   Compiling serde v1.0.230
+   Compiling flashforge-sdk v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk)
+    Finished `test` profile [unoptimized] target(s) in 22.49s
+     Running tests/mqtt_loopback.rs (/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/build/flashforge-sdk/9ab885dcd99a2974/out/mqtt_loopback-9ab885dcd99a2974)
+
+running 11 tests
+test full_event_queue_is_an_explicit_terminal_outcome ... ok
+test rejected_credentials_are_terminal_and_not_blindly_retried ... ok
+test stalled_handshake_can_be_cancelled_and_joined ... ok
+test dropping_event_consumer_stops_and_joins_the_worker ... ok
+test cancellation_before_admission_sends_no_publish ... ok
+test tls_rejects_a_trusted_certificate_for_the_wrong_hostname ... ok
+test tls_rejects_untrusted_server_certificates ... ok
+test connect_auth_subscribe_receive_publish_and_clean_join ... ok
+test tls_accepts_the_injected_ca_and_verified_hostname ... ok
+test dynamic_subscription_and_unsubscription_are_encoded ... ok
+test reconnect_restores_subscriptions_without_replaying_jobs ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+

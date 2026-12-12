@@ -1,0 +1,17 @@
+{
+  "name": "jni-offline-build",
+  "attempt": 3,
+  "command": [
+    "cargo",
+    "+1.100.1",
+    "build",
+    "--locked",
+    "-p",
+    "flashforge-sdk-jni",
+    "--no-default-features"
+  ],
+  "started_at_utc": "2026-12-09T06:20:54.221965+00:00",
+  "elapsed_seconds": 0.468,
+  "exit_code": 0,
+  "log": "docs/validation/jni-offline-build-03.log"
+}

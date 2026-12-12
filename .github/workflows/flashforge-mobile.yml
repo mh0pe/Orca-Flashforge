@@ -1,0 +1,196 @@
+name: Flashforge mobile host build
+
+"on":
+  push:
+    branches: [feat/orca-v253-flashforge-extension-20261208]
+    paths:
+      - sdk/flashforge-sdk/**
+      - .github/workflows/flashforge-mobile.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: flashforge-mobile-host-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      NDK_VERSION: 28.2.13676358
+      BUILD_ROOT: /mnt/flashforge-orca-mobile
+      CARGO_BUILD_JOBS: 2
+      CMAKE_BUILD_PARALLEL_LEVEL: 2
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: sdk
+      - name: Prepare the exact mobile host, core and reviewed patches
+        id: prepare
+        shell: bash
+        run: |
+          python sdk/flashforge-sdk/integrations/mobile/prepare_sources.py --directory "$RUNNER_TEMP/orcastudio" --receipt mobile-preparation.json
+          python -c 'import json,os; key=json.load(open("mobile-preparation.json"))["deps_cache_key"]; open(os.environ["GITHUB_OUTPUT"],"a").write("key="+key+"\n")'
+      - name: Install host build tools and prepare the isolated build root
+        shell: bash
+        run: |
+          sudo mkdir -p "$BUILD_ROOT"
+          sudo chown "$USER" "$BUILD_ROOT"
+          mkdir -p "$HOME/build"
+          ln -s "$BUILD_ROOT" "$HOME/build/orca-android"
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends ninja-build autoconf automake libtool m4 pkg-config perl python3 ccache
+          echo "ORCA_BUILD_ROOT=$HOME/build/orca-android" >> "$GITHUB_ENV"
+          echo "CCACHE_DIR=$BUILD_ROOT/ccache" >> "$GITHUB_ENV"
+          echo "CCACHE_MAXSIZE=1500M" >> "$GITHUB_ENV"
+          echo "CCACHE_BASEDIR=$RUNNER_TEMP/orcastudio" >> "$GITHUB_ENV"
+          echo "CCACHE_COMPILERCHECK=string:$NDK_VERSION" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install pinned Rust and Android toolchains
+        shell: bash
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --target aarch64-linux-android
+          rustup default 1.100.1
+          SDK_MANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDK_MANAGER" --licenses >/dev/null || true
+          "$SDK_MANAGER" --install "ndk;$NDK_VERSION"
+          mkdir -p "$HOME/Android/Sdk/ndk"
+          ln -s "$ANDROID_HOME/ndk/$NDK_VERSION" "$HOME/Android/Sdk/ndk/$NDK_VERSION"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+      - name: Compile Kotlin and run the actual JVM unit tests
+        id: unit
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/orcastudio/android"
+          kotlin_tasks=(:app:compileDebugKotlin :app:testDebugUnitTest)
+          kotlin_log="$GITHUB_WORKSPACE/mobile-kotlin-tests.log"
+          if ./gradlew --console=plain "${kotlin_tasks[@]}" 2>&1 | tee "$kotlin_log"; then
+            exit 0
+          fi
+          if ! grep -Fq "could not resolve plugin artifact 'org.jetbrains.kotlin.plugin.compose:" "$kotlin_log"; then
+            exit 1
+          fi
+          ./gradlew --console=plain --refresh-dependencies --stacktrace "${kotlin_tasks[@]}" 2>&1 |
+            tee "$GITHUB_WORKSPACE/mobile-kotlin-tests-retry.log"
+      - uses: actions/cache/restore@v6
+        id: deps
+        with:
+          path: ${{ env.BUILD_ROOT }}/deps/OrcaSlicer_dep
+          key: ${{ steps.prepare.outputs.key }}
+      - name: Await the already running dependency preparation
+        if: steps.deps.outputs.cache-hit != 'true'
+        timeout-minutes: 180
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run watch 48261158758 --repo "$GITHUB_REPOSITORY" --interval 30 --exit-status
+      - uses: actions/cache/restore@v6
+        if: steps.deps.outputs.cache-hit != 'true'
+        id: prepared_deps
+        with:
+          path: ${{ env.BUILD_ROOT }}/deps/OrcaSlicer_dep
+          key: ${{ steps.prepare.outputs.key }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v6
+        with:
+          path: ${{ env.BUILD_ROOT }}/ccache
+          key: flashforge-mobile-ccache-${{ github.sha }}
+          restore-keys: flashforge-mobile-ccache-
+      - name: Stage the Android Python runtime and the shared extension
+        shell: bash
+        run: |
+          python "$RUNNER_TEMP/orcastudio/android/scripts/stage_python.py" "$ORCA_BUILD_ROOT" 2>&1 | tee mobile-python-stage.log
+          python sdk/flashforge-sdk/integrations/mobile/build_extension.py --build-root "$ORCA_BUILD_ROOT" --ndk "$ANDROID_NDK_HOME" --output "$RUNNER_TEMP/mobile-dist"
+      - name: Compile the native core and build the review APK
+        id: build
+        shell: bash
+        run: |
+          bash "$RUNNER_TEMP/orcastudio/android/scripts/build.sh" debug 2>&1 | tee mobile-build.log
+          cd "$RUNNER_TEMP/orcastudio/android"
+          ./gradlew --console=plain :app:assembleDebugAndroidTest 2>&1 | tee "$GITHUB_WORKSPACE/mobile-instrumentation-build.log"
+      - uses: actions/cache/save@v6
+        if: always() && steps.build.outcome != 'skipped'
+        with:
+          path: ${{ env.BUILD_ROOT }}/ccache
+          key: flashforge-mobile-ccache-${{ github.sha }}
+      - name: Verify the APK contents and retain the exact qualification result
+        if: always()
+        shell: bash
+        env:
+          BUILD_RESULT: ${{ steps.build.outcome }}
+          UNIT_RESULT: ${{ steps.unit.outcome }}
+        run: |
+          python sdk/flashforge-sdk/integrations/mobile/qualification.py --preparation mobile-preparation.json --native-receipt "$RUNNER_TEMP/mobile-dist/android-extension-build.json" --apk-directory "$BUILD_ROOT/gradle/app/outputs/apk/debug" --test-reports "$BUILD_ROOT/gradle/app/test-results/testDebugUnitTest" --build-result "$BUILD_RESULT" --unit-tests-result "$UNIT_RESULT" --commit "$GITHUB_SHA" --output mobile-host-qualification.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.build.outcome == 'success'
+        with:
+          name: flashforge-mobile-apks-${{ github.sha }}
+          compression-level: 0
+          path: |
+            ${{ env.BUILD_ROOT }}/gradle/app/outputs/apk/debug/*.apk
+            ${{ env.BUILD_ROOT }}/gradle/app/outputs/apk/androidTest/debug/*.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: flashforge-mobile-review-${{ github.sha }}
+          compression-level: 0
+          path: |
+            mobile-*.json
+            mobile-*.log
+            ${{ runner.temp }}/mobile-dist/*
+            ${{ env.BUILD_ROOT }}/gradle/app/outputs/apk/debug/*.apk
+            ${{ env.BUILD_ROOT }}/gradle/app/outputs/apk/androidTest/debug/*.apk
+            ${{ env.BUILD_ROOT }}/gradle/app/test-results/testDebugUnitTest/*.xml
+            ${{ env.BUILD_ROOT }}/gradle/app/reports/tests/testDebugUnitTest/**
+          if-no-files-found: error
+
+  runtime:
+    name: Actual mobile host with ARM64 translation (API ${{ matrix.api }})
+    # API 30 traps on CPython _Py_HashDouble under libndk_translation.
+    # Keep its result independent and run the same APK on a newer bridge.
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 35]
+    needs: apk
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: sdk/flashforge-sdk/integrations/mobile
+      - uses: actions/download-artifact@v8
+        with:
+          name: flashforge-mobile-apks-${{ github.sha }}
+          path: mobile-apks
+      - name: Enable KVM for the isolated Android emulator
+        shell: bash
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          force-avd-creation: true
+          disable-animations: true
+          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -memory 4096
+          script: python sdk/flashforge-sdk/integrations/mobile/run_host_runtime.py --expected-api ${{ matrix.api }} --apk mobile-apks/debug/app-debug.apk --test-apk mobile-apks/androidTest/debug/app-debug-androidTest.apk --sdk-root "$ANDROID_HOME" --output mobile-host-runtime.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: flashforge-mobile-host-runtime-${{ github.sha }}-api${{ matrix.api }}
+          path: mobile-host-runtime*
+          if-no-files-found: error

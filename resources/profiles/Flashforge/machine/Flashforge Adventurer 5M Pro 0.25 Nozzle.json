@@ -24,5 +24,6 @@
 	"z_hop": [
 		"0.3"
 	],
-	"nozzle_type": "stainless_steel"
+	"nozzle_type": "stainless_steel",
+	"default_filament_profile": ["Generic PLA @FF AD5M 0.25 Nozzle"]
 }

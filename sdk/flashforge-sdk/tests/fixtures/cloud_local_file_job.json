@@ -1,0 +1,15 @@
+{
+  "deviceID": "fixture-device",
+  "fileName": "fixture plate.3mf",
+  "printNow": true,
+  "leveling": true,
+  "flowCalibration": false,
+  "firstLayerInspection": true,
+  "timeLapseVideo": false,
+  "useMs": true,
+  "tCount": 2,
+  "ms": [
+    {"tNum": 0, "slot": 3, "mt": "PLA", "sRgb": "#FF0000", "tRgb": "#0000FF"},
+    {"tNum": 1, "slot": 7, "mt": "PETG", "sRgb": "#00FF00", "tRgb": "#FFFF00"}
+  ]
+}

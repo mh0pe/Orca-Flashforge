@@ -1,0 +1,13 @@
+{
+  "name": "android-elf-validator-tests",
+  "attempt": 1,
+  "command": [
+    "python",
+    "bindings/android/tests/test_elf_validation.py"
+  ],
+  "started_at_utc": "2026-12-09T06:42:21.468012+00:00",
+  "result": "passed",
+  "log": "docs/validation/android-elf-validator-tests-01.log",
+  "exit_code": 0,
+  "elapsed_seconds": 0.052
+}

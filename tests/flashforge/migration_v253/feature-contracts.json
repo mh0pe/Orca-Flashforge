@@ -1,0 +1,839 @@
+{
+  "bitmap_lifetime": {
+    "decision": "The fork changed deletion to clear on a global cache. Keep target ownership pending a concrete lifetime regression instead of replaying a potential leak.",
+    "destination": "upstream ObjectDataViewModel.cpp",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "open",
+    "original_execution_credit": false,
+    "original_path_obligations": 1,
+    "remaining_qualification": [
+      "Qualify model construction/destruction and shared bitmap ownership"
+    ],
+    "title": "Object-tree bitmap-cache lifetime",
+    "upstream_evidence_paths": [
+      "src/slic3r/GUI/ObjectDataViewModel.cpp"
+    ],
+    "upstream_source_identities": {
+      "src/slic3r/GUI/ObjectDataViewModel.cpp": {
+        "blob": "6694c2744843f87ad8747b39b4e23fc0604da2f4",
+        "kind": "blob",
+        "mode": "100644"
+      }
+    }
+  },
+  "build_release": {
+    "decision": "Build a Release host and distributable bindings through the target toolchain. Keep every original build/dependency obligation visible.",
+    "destination": "upstream build with SDK and extension packaging jobs",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "partial",
+    "original_execution_credit": false,
+    "original_path_obligations": 32,
+    "remaining_qualification": [
+      "Release build and native tests on Linux, macOS and Windows",
+      "Installable package smoke tests and SDK artifact verification"
+    ],
+    "title": "Build, packaging and CI",
+    "upstream_evidence_paths": [
+      "CMakeLists.txt",
+      "src/slic3r/CMakeLists.txt"
+    ],
+    "upstream_source_identities": {
+      "CMakeLists.txt": {
+        "blob": "b55408d2116d62c48c0fece6c3482427ac69b0df",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "src/slic3r/CMakeLists.txt": {
+        "blob": "9194682bc1d83a976f48ac5a731003e3ce7d97f3",
+        "kind": "blob",
+        "mode": "100644"
+      }
+    }
+  },
+  "camera": {
+    "decision": "Camera URL reporting is distinct from playback, start/stop and fullscreen behavior.",
+    "destination": "sdk/flashforge-sdk/extensions/orca printer-agent camera capability and Pages",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "partial",
+    "original_execution_credit": false,
+    "original_path_obligations": 27,
+    "remaining_qualification": [
+      "Qualify supported stream playback and camera lifecycle in the actual host"
+    ],
+    "title": "Camera stream reporting and playback",
+    "upstream_evidence_paths": [],
+    "upstream_source_identities": {}
+  },
+  "cloud_account": {
+    "decision": "Pages provides configured-provider password login/manual refresh, profile, account relationship and explicit binding/unbinding through Rust. Secrets stay in session memory; local sign-out does not claim remote token revocation.",
+    "destination": "sdk/flashforge-sdk/extensions/orca Pages and shared SDK account service",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "partial",
+    "original_execution_credit": false,
+    "original_path_obligations": 51,
+    "remaining_qualification": [
+      "Actual embedded account UI and persistent credential-store integration",
+      "Vendor binding/session, remote sign-out, SMS and history qualification"
+    ],
+    "title": "Account login, refresh, binding and history",
+    "upstream_evidence_paths": [],
+    "upstream_source_identities": {}
+  },
+  "cloud_transport": {
+    "decision": "Use injected endpoints and credentials in Rust services; host account/device views are a separate capability.",
+    "destination": "sdk/flashforge-sdk/src",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "partial",
+    "original_execution_credit": false,
+    "original_path_obligations": 19,
+    "remaining_qualification": [
+      "Complete account, device-session and event integration across desktop and mobile hosts"
+    ],
+    "title": "WAN connections and cloud device sessions",
+    "upstream_evidence_paths": [],
+    "upstream_source_identities": {}
+  },
+  "comments_formatting": {
+    "decision": "Retain target formatting/comments. Historical producer compatibility is tracked separately in legacy_gcode.",
+    "destination": "unchanged upstream implementation",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "policy_selected",
+    "original_execution_credit": false,
+    "original_path_obligations": 4,
+    "remaining_qualification": [
+      "Full source/build context remains part of the native release gate"
+    ],
+    "title": "Comments, formatting and version labels",
+    "upstream_evidence_paths": [],
+    "upstream_source_identities": {}
+  },
+  "cut_placeholders": {
+    "decision": "The target supplies retraction_distance_when_cut and long_retraction_when_cut for supported extruder paths. Retain upstream handling.",
+    "destination": "upstream GCode placeholder setup",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "upstream_present",
+    "original_execution_credit": false,
+    "original_path_obligations": 2,
+    "remaining_qualification": [
+      "Release build and native tests on Linux, macOS and Windows",
+      "Single- and multiple-extruder placeholder qualification"
+    ],
+    "title": "Retraction and cutting placeholders",
+    "upstream_evidence_paths": [
+      "src/libslic3r/GCode.cpp"
+    ],
+    "upstream_source_identities": {
+      "src/libslic3r/GCode.cpp": {
+        "blob": "f819b13e440014ec50409488dde7c90448c9f4b9",
+        "kind": "blob",
+        "mode": "100644"
+      }
+    }
+  },
+  "device_selection": {
+    "decision": "Configured LAN selection and discovery are implemented. Rich fleet filtering, model picker and device error dialogs remain explicit UI work.",
+    "destination": "sdk/flashforge-sdk/extensions/orca Pages and printer-agent discovery",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "partial",
+    "original_execution_credit": false,
+    "original_path_obligations": 85,
+    "remaining_qualification": [
+      "Fleet filtering, model presentation and error UI contracts"
+    ],
+    "title": "Device list, filter, setup and error presentation",
+    "upstream_evidence_paths": [],
+    "upstream_source_identities": {}
+  },
+  "device_telemetry": {
+    "decision": "Preserve unknown and absent values, exact units and selected-device correlation. Map only qualified fields to the inherited host schema.",
+    "destination": "sdk/flashforge-sdk/src/models.rs and sdk/flashforge-sdk/extensions/orca/flashforge_orca/mapping.py",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "partial",
+    "original_execution_credit": false,
+    "original_path_obligations": 23,
+    "remaining_qualification": [
+      "Exercise the installed stable-host capability with recorded fixture results",
+      "Remaining error, capabilities and multi-nozzle field mappings"
+    ],
+    "title": "Device identity, optional telemetry and status",
+    "upstream_evidence_paths": [],
+    "upstream_source_identities": {}
+  },
+  "diagnostics": {
+    "decision": "Keep redacted SDK diagnostics and upstream logging. Fork Windows minidump production is a native host obligation, not a Python Pages feature.",
+    "destination": "upstream diagnostics plus sdk/flashforge-sdk/extensions/orca diagnostics",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "partial",
+    "original_execution_credit": false,
+    "original_path_obligations": 8,
+    "remaining_qualification": [
+      "Diagnostic bundle contract and Windows crash-reporting comparison"
+    ],
+    "title": "Log export and native crash reporting",
+    "upstream_evidence_paths": [
+      "src/dev-utils/BaseException.cpp"
+    ],
+    "upstream_source_identities": {
+      "src/dev-utils/BaseException.cpp": {
+        "blob": "ac2e37d1ff8b71d3f69fb3e907c4b801c5dac1af",
+        "kind": "blob",
+        "mode": "100644"
+      }
+    }
+  },
+  "downloads": {
+    "decision": "Use bounded downloads with cancellation and temporary-file cleanup. Legacy downloader UI and model handoff need separate qualification.",
+    "destination": "sdk/flashforge-sdk/extensions/orca Pages and SDK download service",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "partial",
+    "original_execution_credit": false,
+    "original_path_obligations": 6,
+    "remaining_qualification": [
+      "Model import handoff, completed-file naming and cancellation UI"
+    ],
+    "title": "Model and support-file downloads",
+    "upstream_evidence_paths": [],
+    "upstream_source_identities": {}
+  },
+  "flashforge_profiles": {
+    "decision": "Adopt the current vendor bundle and explicit default repairs. Deleted old leaves remain name/tuning compatibility obligations, not instructions to delete the new bundle.",
+    "destination": "resources/profiles/Flashforge and versioned overlay",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "partial",
+    "original_execution_credit": false,
+    "original_path_obligations": 818,
+    "remaining_qualification": [
+      "Old-preset identity and normalized-setting migration beyond the 119 defaults",
+      "Physical qualification of changed tuning"
+    ],
+    "title": "Flashforge preset identities, tuning and compatibility",
+    "upstream_evidence_paths": [
+      "resources/profiles/Flashforge.json"
+    ],
+    "upstream_source_identities": {
+      "resources/profiles/Flashforge.json": {
+        "blob": "cdcbe867c8273892fe5998e20d352e4490f15063",
+        "kind": "blob",
+        "mode": "100644"
+      }
+    }
+  },
+  "fleet_jobs": {
+    "decision": "Single-device support does not discharge fleet scheduling, partial failure, per-device progress or independent cancellation.",
+    "destination": "sdk/flashforge-sdk/extensions/orca Pages and shared SDK job orchestration",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "open",
+    "original_execution_credit": false,
+    "original_path_obligations": 13,
+    "remaining_qualification": [
+      "Implement bounded fleet admission and per-device outcomes",
+      "Qualify partial failure and cancellation without automatic job replay"
+    ],
+    "title": "Multi-device and multi-plate job fanout",
+    "upstream_evidence_paths": [],
+    "upstream_source_identities": {}
+  },
+  "gcode_metadata": {
+    "decision": "The pinned original producer contract is implemented by a selected-agent stable slicing hook: relocate comment-only statistics/configuration to the header with bounded streaming, atomic replacement, idempotence and unchanged executable bytes. Eight focused file regressions establish the new implementation contract.",
+    "destination": "sdk/flashforge-sdk/extensions/orca/flashforge_orca/metadata.py and postprocess.py",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "implemented",
+    "original_execution_credit": false,
+    "original_path_obligations": 2,
+    "remaining_qualification": [
+      "Execute the selected-agent slicing hook inside full stable Release hosts on Linux, macOS and Windows",
+      "Qualify applicable firmware/header consumers against the emitted metadata; original execution coverage remains separate"
+    ],
+    "title": "Filament-statistics placement in exported G-code",
+    "upstream_evidence_paths": [],
+    "upstream_source_identities": {}
+  },
+  "heater_controls": {
+    "decision": "Use axis/home commands and complete heater-target snapshots. Pages adds enabled lights/filters, reported clear fan and complete print adjustments; a lost acknowledgement retains its pending target to prevent stale cross-field restoration.",
+    "destination": "sdk/flashforge-sdk/extensions/orca/flashforge_orca/mapping.py and Pages",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "partial",
+    "original_execution_credit": false,
+    "original_path_obligations": 6,
+    "remaining_qualification": [
+      "Actual-host and physical fresh-target sequencing",
+      "Standalone extrusion/calibration and model-specific capability qualification"
+    ],
+    "title": "Temperature, axis and extended device controls",
+    "upstream_evidence_paths": [],
+    "upstream_source_identities": {}
+  },
+  "host_identity": {
+    "decision": "Keep upstream application identity and package registrations. Identify Flashforge support through the extension manifest; do not replay fork renames or upstream entry-point deletions.",
+    "destination": "upstream OrcaSlicer host",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "policy_selected",
+    "original_execution_credit": false,
+    "original_path_obligations": 182,
+    "remaining_qualification": [
+      "Packaged host launch and extension discovery on all desktop platforms"
+    ],
+    "title": "Application identity, icons and OS registration",
+    "upstream_evidence_paths": [
+      "src/OrcaSlicer.cpp",
+      "src/OrcaSlicer.hpp"
+    ],
+    "upstream_source_identities": {
+      "src/OrcaSlicer.cpp": {
+        "blob": "93c2562b3e8d0fec5adb1b39e9509c0f774e3d39",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "src/OrcaSlicer.hpp": {
+        "blob": "48609f112e996ceb2809b9fea4e63acfcdedd07d",
+        "kind": "blob",
+        "mode": "100644"
+      }
+    }
+  },
+  "host_shell": {
+    "decision": "Keep the stable host shell. Move custom device workflows to named extension capabilities instead of replacing MainFrame or core tabs.",
+    "destination": "upstream GUI plus extension Pages",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "partial",
+    "original_execution_credit": false,
+    "original_path_obligations": 32,
+    "remaining_qualification": [
+      "Implement and qualify remaining custom Pages, menus and navigation"
+    ],
+    "title": "Desktop tabs, menus and branded controls",
+    "upstream_evidence_paths": [
+      "src/slic3r/GUI/MainFrame.cpp"
+    ],
+    "upstream_source_identities": {
+      "src/slic3r/GUI/MainFrame.cpp": {
+        "blob": "7208bc673933b93658ce59269f0a5b052ac199f1",
+        "kind": "blob",
+        "mode": "100644"
+      }
+    }
+  },
+  "import_dependencies": {
+    "decision": "Do not copy the five exact third-party payloads into the extension. Preserve their original provenance exclusion and separately qualify the replacement importer.",
+    "destination": "upstream Assimp and image dependencies",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "policy_selected",
+    "original_execution_credit": false,
+    "original_path_obligations": 5,
+    "remaining_qualification": [
+      "Importer and packaging qualification"
+    ],
+    "title": "Vendored TinyGLTF payloads",
+    "upstream_evidence_paths": [
+      "src/libslic3r/Format/AssimpImport.cpp"
+    ],
+    "upstream_source_identities": {
+      "src/libslic3r/Format/AssimpImport.cpp": {
+        "blob": "0ab728f30558bfe4ec180da6cdd441fc9792a981",
+        "kind": "blob",
+        "mode": "100644"
+      }
+    }
+  },
+  "lan_transport": {
+    "decision": "Use Rust bounded HTTP/UDP transports, correlated lifecycle and the installed printer agent. Transport admission is not execution proof.",
+    "destination": "sdk/flashforge-sdk/src and sdk/flashforge-sdk/extensions/orca",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "partial",
+    "original_execution_credit": false,
+    "original_path_obligations": 29,
+    "remaining_qualification": [
+      "Exercise the installed stable-host capability with recorded fixture results",
+      "Model and firmware qualification with authorized devices"
+    ],
+    "title": "LAN transport, discovery and cancellation",
+    "upstream_evidence_paths": [],
+    "upstream_source_identities": {}
+  },
+  "legacy_gcode": {
+    "decision": "Recognize both historical producer headers while retaining existing Orca and unrelated-producer behavior. Add configuration and preview regressions.",
+    "destination": "src/libslic3r/Config.cpp and GCode/GCodeProcessor.cpp",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "implemented",
+    "original_execution_credit": false,
+    "original_path_obligations": 3,
+    "remaining_qualification": [
+      "Release build and native tests on Linux, macOS and Windows"
+    ],
+    "title": "Historical Orca-Flashforge and Flash Studio G-code",
+    "upstream_evidence_paths": [
+      "src/libslic3r/Config.cpp",
+      "src/libslic3r/GCode/GCodeProcessor.cpp"
+    ],
+    "upstream_source_identities": {
+      "src/libslic3r/Config.cpp": {
+        "blob": "895d63faad84434c53a2646fef4c57c741e7c832",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "src/libslic3r/GCode/GCodeProcessor.cpp": {
+        "blob": "decc444376fd679faf13d975e0a95e08a83b8dd9",
+        "kind": "blob",
+        "mode": "100644"
+      }
+    }
+  },
+  "localization": {
+    "decision": "Keep target languages. Port extension strings to its catalog; do not replay language removals or obsolete spreadsheet tools into the host.",
+    "destination": "upstream localization plus extension catalog",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "partial",
+    "original_execution_credit": false,
+    "original_path_obligations": 75,
+    "remaining_qualification": [
+      "Complete extension translations and locale UI checks"
+    ],
+    "title": "Translation payloads and authoring tools",
+    "upstream_evidence_paths": [],
+    "upstream_source_identities": {}
+  },
+  "material_station": {
+    "decision": "Pages implements reported-slot and independent-material editors, configure/load/unload and exact reported file-tool-to-slot mapping through typed Rust commands. Model-qualified nozzle indexing and live synchronization remain separate obligations.",
+    "destination": "sdk/flashforge-sdk/extensions/orca Pages and SDK material commands",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "partial",
+    "original_execution_credit": false,
+    "original_path_obligations": 39,
+    "remaining_qualification": [
+      "Actual embedded-page and physical station transitions, live synchronization and model-qualified multi-nozzle mapping"
+    ],
+    "title": "Material station, slots and tool mapping",
+    "upstream_evidence_paths": [],
+    "upstream_source_identities": {}
+  },
+  "mesh_backend": {
+    "decision": "Select the current geometry backend; preserve the original verified-reuse integration obligation and repaired compile-case evidence.",
+    "destination": "upstream libslic3r/MeshBoolean.cpp",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "upstream_present",
+    "original_execution_credit": false,
+    "original_path_obligations": 1,
+    "remaining_qualification": [
+      "Release build and native tests on Linux, macOS and Windows"
+    ],
+    "title": "Mesh boolean compilation and geometry",
+    "upstream_evidence_paths": [
+      "src/libslic3r/MeshBoolean.cpp"
+    ],
+    "upstream_source_identities": {
+      "src/libslic3r/MeshBoolean.cpp": {
+        "blob": "0752d65e95efb5fc2c6e38744040ee7cac720be6",
+        "kind": "blob",
+        "mode": "100644"
+      }
+    }
+  },
+  "mesh_selection": {
+    "decision": "The stable get_mesh_errors_info overload rejects a negative object index before accessing model objects. Retain that guard.",
+    "destination": "upstream GUI_ObjectList.cpp",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "upstream_present",
+    "original_execution_credit": false,
+    "original_path_obligations": 1,
+    "remaining_qualification": [
+      "Release build and native tests on Linux, macOS and Windows",
+      "GUI selection regression qualification"
+    ],
+    "title": "Invalid mesh selection guard",
+    "upstream_evidence_paths": [
+      "src/slic3r/GUI/GUI_ObjectList.cpp"
+    ],
+    "upstream_source_identities": {
+      "src/slic3r/GUI/GUI_ObjectList.cpp": {
+        "blob": "42b53d6212dcc5f776fb1b408c549a6f5a57108a",
+        "kind": "blob",
+        "mode": "100644"
+      }
+    }
+  },
+  "model_import": {
+    "decision": "Select the maintained upstream textured importer. Feature presence and five upstream regression cases do not establish parity with the repaired converter corpus.",
+    "destination": "upstream AssimpImport, TexturePainting and TextureToColor",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "upstream_present",
+    "original_execution_credit": false,
+    "original_path_obligations": 38,
+    "remaining_qualification": [
+      "Release build and native tests on Linux, macOS and Windows",
+      "Replay applicable repaired GLB/OBJ and color-clustering fixtures through the new importer"
+    ],
+    "title": "Textured OBJ, GLB and color-to-filament import",
+    "upstream_evidence_paths": [
+      "src/libslic3r/Format/AssimpImport.cpp",
+      "src/libslic3r/TexturePainting.cpp",
+      "tests/libslic3r/test_texture_import.cpp",
+      "tests/libslic3r/test_obj.cpp"
+    ],
+    "upstream_source_identities": {
+      "src/libslic3r/Format/AssimpImport.cpp": {
+        "blob": "0ab728f30558bfe4ec180da6cdd441fc9792a981",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "src/libslic3r/TexturePainting.cpp": {
+        "blob": "2f217b1aa2be8acfb67957a30b94b010b3ceee35",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "tests/libslic3r/test_obj.cpp": {
+        "blob": "f4df8b132b16304f49614f4c10ee8d1d1b9194d9",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "tests/libslic3r/test_texture_import.cpp": {
+        "blob": "952d29f527325802e14e4bc8a70e6c2c35867f56",
+        "kind": "blob",
+        "mode": "100644"
+      }
+    }
+  },
+  "model_services": {
+    "decision": "These vendor workflows are independent of slicing and device transport. No guessed endpoint or inherited vendor credential is installed.",
+    "destination": "sdk/flashforge-sdk/extensions/orca optional Pages provider",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "open",
+    "original_execution_credit": false,
+    "original_path_obligations": 73,
+    "remaining_qualification": [
+      "Recover and implement explicit provider contracts",
+      "Qualify generation, download, share and recommendation UI"
+    ],
+    "title": "Model generation, sharing and recommendation",
+    "upstream_evidence_paths": [],
+    "upstream_source_identities": {}
+  },
+  "native_notifications": {
+    "decision": "Keep upstream notification facilities. The removed network-install notice is not an instruction to suppress host errors.",
+    "destination": "upstream notifications plus extension status events",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "partial",
+    "original_execution_credit": false,
+    "original_path_obligations": 7,
+    "remaining_qualification": [
+      "Error and cancellation presentation in actual host jobs"
+    ],
+    "title": "Notifications, failures and support links",
+    "upstream_evidence_paths": [],
+    "upstream_source_identities": {}
+  },
+  "native_widgets": {
+    "decision": "Do not port the entire vendor widget library into the core. Required workflows need explicit components and host behavior qualification.",
+    "destination": "upstream widgets and extension Pages components",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "open",
+    "original_execution_credit": false,
+    "original_path_obligations": 323,
+    "remaining_qualification": [
+      "Pages component behavior, keyboard access, focus, resizing and localization"
+    ],
+    "title": "Vendor widgets and dialog presentation",
+    "upstream_evidence_paths": [],
+    "upstream_source_identities": {}
+  },
+  "object_exclusion": {
+    "decision": "Use existing Klipper EXCLUDE_OBJECT_DEFINE/START/END behavior and profile flavor without a Flashforge-is-Bambu workaround.",
+    "destination": "upstream GCode object labels and Flashforge profiles",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "upstream_present",
+    "original_execution_credit": false,
+    "original_path_obligations": 4,
+    "remaining_qualification": [
+      "Release build and native tests on Linux, macOS and Windows",
+      "Profile-based object-exclusion output fixtures"
+    ],
+    "title": "Klipper object exclusion",
+    "upstream_evidence_paths": [
+      "src/libslic3r/GCode.cpp"
+    ],
+    "upstream_source_identities": {
+      "src/libslic3r/GCode.cpp": {
+        "blob": "f819b13e440014ec50409488dde7c90448c9f4b9",
+        "kind": "blob",
+        "mode": "100644"
+      }
+    }
+  },
+  "other_profiles": {
+    "decision": "Retain the full stable distribution instead of replaying removal of unrelated printers/materials. Every original deletion remains in the ledger.",
+    "destination": "resources/profiles",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "policy_selected",
+    "original_execution_credit": false,
+    "original_path_obligations": 5740,
+    "remaining_qualification": [
+      "Keep native profile-validation receipts for the packaged target"
+    ],
+    "title": "General upstream printer and filament distribution",
+    "upstream_evidence_paths": [
+      "resources/profiles/Custom.json",
+      "resources/profiles/OrcaFilamentLibrary.json"
+    ],
+    "upstream_source_identities": {
+      "resources/profiles/Custom.json": {
+        "blob": "1e987cee527264d2115b36cb80b1736cc78d3a1e",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "resources/profiles/OrcaFilamentLibrary.json": {
+        "blob": "bb430e55d4910a4b2e8439238a8d3576bfe5e610",
+        "kind": "blob",
+        "mode": "100644"
+      }
+    }
+  },
+  "plate_render": {
+    "decision": "Keep target bed rendering and track gridline/visual differences as presentation decisions rather than slicing changes.",
+    "destination": "upstream 3DBed and PartPlate",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "upstream_selected",
+    "original_execution_credit": false,
+    "original_path_obligations": 2,
+    "remaining_qualification": [
+      "Visual regression review of target bed presentation"
+    ],
+    "title": "Plate grid and bed presentation",
+    "upstream_evidence_paths": [
+      "src/slic3r/GUI/3DBed.cpp",
+      "src/slic3r/GUI/PartPlate.cpp"
+    ],
+    "upstream_source_identities": {
+      "src/slic3r/GUI/3DBed.cpp": {
+        "blob": "d7fd871f27b98c7d8d2db639239e24baf147769a",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "src/slic3r/GUI/PartPlate.cpp": {
+        "blob": "6eb6469847e3d022628f392391311280a1d1fedd",
+        "kind": "blob",
+        "mode": "100644"
+      }
+    }
+  },
+  "pressure_equalizer": {
+    "decision": "Do not remove the upstream debug invariant solely because the fork commented it out. Retain the original input/regression obligation.",
+    "destination": "upstream GCode/PressureEqualizer.cpp",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "open",
+    "original_execution_credit": false,
+    "original_path_obligations": 1,
+    "remaining_qualification": [
+      "Determine triggering valid input and qualify current behavior"
+    ],
+    "title": "Pressure equalizer assertion behavior",
+    "upstream_evidence_paths": [
+      "src/libslic3r/GCode/PressureEqualizer.cpp"
+    ],
+    "upstream_source_identities": {
+      "src/libslic3r/GCode/PressureEqualizer.cpp": {
+        "blob": "3c2bf67663cc4a66efea7e936956838a96a5d69a",
+        "kind": "blob",
+        "mode": "100644"
+      }
+    }
+  },
+  "preview_volume": {
+    "decision": "Derive preview volume from emitted E. The writer already applies filament_flow_ratio; replaying the fork multiplier would apply it twice. Add a physical-volume regression for three ratios.",
+    "destination": "upstream GCode writer and processor",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "upstream_selected",
+    "original_execution_credit": false,
+    "original_path_obligations": 4,
+    "remaining_qualification": [
+      "Release build and native tests on Linux, macOS and Windows"
+    ],
+    "title": "Preview volume and filament flow",
+    "upstream_evidence_paths": [
+      "src/libslic3r/GCode.cpp",
+      "src/libslic3r/GCode/GCodeProcessor.cpp"
+    ],
+    "upstream_source_identities": {
+      "src/libslic3r/GCode.cpp": {
+        "blob": "f819b13e440014ec50409488dde7c90448c9f4b9",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "src/libslic3r/GCode/GCodeProcessor.cpp": {
+        "blob": "decc444376fd679faf13d975e0a95e08a83b8dd9",
+        "kind": "blob",
+        "mode": "100644"
+      }
+    }
+  },
+  "print_transfer": {
+    "decision": "Use selected-plate G-code preparation, bounded upload, explicit start and cancellation outcomes through Rust. Acknowledgement stays distinct from observed execution.",
+    "destination": "sdk/flashforge-sdk/extensions/orca/flashforge_orca/agent.py",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "partial",
+    "original_execution_credit": false,
+    "original_path_obligations": 13,
+    "remaining_qualification": [
+      "Exercise the installed stable-host capability with recorded fixture results",
+      "Actual host verification, send-dialog and remote-file workflows"
+    ],
+    "title": "Single-device upload and print admission",
+    "upstream_evidence_paths": [],
+    "upstream_source_identities": {}
+  },
+  "profile_updates": {
+    "decision": "Use stable bundle versions. Do not replace the global host update URL with the historical vendor endpoint.",
+    "destination": "upstream PresetUpdater plus explicit extension profile provider",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "partial",
+    "original_execution_credit": false,
+    "original_path_obligations": 3,
+    "remaining_qualification": [
+      "Explicit provider contract, provenance, version and rollback qualification"
+    ],
+    "title": "Profile update provider and versioning",
+    "upstream_evidence_paths": [
+      "src/slic3r/Utils/PresetUpdater.cpp"
+    ],
+    "upstream_source_identities": {
+      "src/slic3r/Utils/PresetUpdater.cpp": {
+        "blob": "a8146eccdab167347ca9060882706e8c010c75e0",
+        "kind": "blob",
+        "mode": "100644"
+      }
+    }
+  },
+  "provider_dispatch": {
+    "decision": "Use the stable printer-agent host contract for connect, telemetry and jobs. Do not emulate a Flashforge device by setting the Bambu printer flag.",
+    "destination": "sdk/flashforge-sdk/extensions/orca",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "partial",
+    "original_execution_credit": false,
+    "original_path_obligations": 14,
+    "remaining_qualification": [
+      "Exercise the installed stable-host capability with recorded fixture results",
+      "Complete generic provider and preset binding, including real UI selection"
+    ],
+    "title": "Printer-agent and preset dispatch",
+    "upstream_evidence_paths": [
+      "src/slic3r/Utils/NetworkAgent.hpp",
+      "src/libslic3r/PresetBundle.cpp"
+    ],
+    "upstream_source_identities": {
+      "src/libslic3r/PresetBundle.cpp": {
+        "blob": "c8e7ecca0cb07c4b0c8a56827fc22ae512d34f37",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "src/slic3r/Utils/NetworkAgent.hpp": {
+        "blob": "7a141fa0d4c5190085fa8e4bfb97b33faef40b9b",
+        "kind": "blob",
+        "mode": "100644"
+      }
+    }
+  },
+  "remote_files": {
+    "decision": "Pages implements typed file listing, thumbnail selection, metadata and existing-file printing with fresh ready state and exact tool/slot mappings. No LAN deletion route is established or exposed.",
+    "destination": "sdk/flashforge-sdk/extensions/orca Pages and SDK file service",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "partial",
+    "original_execution_credit": false,
+    "original_path_obligations": 9,
+    "remaining_qualification": [
+      "Execute the file browser in the actual embedded host and qualify physical printing; independently recover any LAN deletion contract"
+    ],
+    "title": "Printer-local file browsing and printing",
+    "upstream_evidence_paths": [],
+    "upstream_source_identities": {}
+  },
+  "saved_devices": {
+    "decision": "Use host-owned extension configuration. Retain an explicit import obligation for historical AppConfig local_machines data.",
+    "destination": "sdk/flashforge-sdk/extensions/orca/flashforge_orca/config.py",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "partial",
+    "original_execution_credit": false,
+    "original_path_obligations": 12,
+    "remaining_qualification": [
+      "Implement opt-in, idempotent import of old device metadata without copying session credentials"
+    ],
+    "title": "Saved device name, location, model and selection",
+    "upstream_evidence_paths": [],
+    "upstream_source_identities": {}
+  },
+  "support_simplification": {
+    "decision": "The stable target already invokes support-path simplification with cancellation. Replaying the old preprocessor toggle is unnecessary.",
+    "destination": "upstream PrintObject::simplify_extrusion_path",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "upstream_present",
+    "original_execution_credit": false,
+    "original_path_obligations": 2,
+    "remaining_qualification": [
+      "Release build and native tests on Linux, macOS and Windows"
+    ],
+    "title": "Support extrusion simplification",
+    "upstream_evidence_paths": [
+      "src/libslic3r/PrintObject.cpp",
+      "tests/fff_print/test_support_material.cpp"
+    ],
+    "upstream_source_identities": {
+      "src/libslic3r/PrintObject.cpp": {
+        "blob": "2d6d200ef191abea584de0f9990b8aefc2cf9ddf",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "tests/fff_print/test_support_material.cpp": {
+        "blob": "e665edd833cb87a401a93ff1e6e0dc915cbe3169",
+        "kind": "blob",
+        "mode": "100644"
+      }
+    }
+  },
+  "svg_assets": {
+    "decision": "The fork added a local style-class parser to NanoSVG. Qualify or normalize retained artwork through the existing parser instead of copying that ad-hoc implementation.",
+    "destination": "extension assets with explicit presentation attributes",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "open",
+    "original_execution_credit": false,
+    "original_path_obligations": 285,
+    "remaining_qualification": [
+      "Inventory retained artwork and qualify equivalent rendered colors"
+    ],
+    "title": "SVG style classes in extension artwork",
+    "upstream_evidence_paths": [
+      "deps_src/nanosvg/nanosvg.h"
+    ],
+    "upstream_source_identities": {
+      "deps_src/nanosvg/nanosvg.h": {
+        "blob": "b3aa8b78585c3151a0dc5b95d6316169d5d59926",
+        "kind": "blob",
+        "mode": "100644"
+      }
+    }
+  },
+  "timelapse": {
+    "decision": "Pages implements bounded list, selected-video download and deletion with typed Rust service plans. Downloads preserve signed queries on a separate credential-free origin context, audit the destination and retain atomic cleanup/no-overwrite semantics.",
+    "destination": "sdk/flashforge-sdk/extensions/orca Pages and SDK media service",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "partial",
+    "original_execution_credit": false,
+    "original_path_obligations": 25,
+    "remaining_qualification": [
+      "Actual embedded-page and storage-service qualification; playback and retention UI remain open"
+    ],
+    "title": "Timelapse library, download and deletion",
+    "upstream_evidence_paths": [],
+    "upstream_source_identities": {}
+  },
+  "web_bridge": {
+    "decision": "Registered Flashforge Devices Pages implements allowlisted typed messages, a bounded queue/worker, increasing request IDs, cancellation epochs, joined shutdown and explicit origin/file audits. Remote strings are text nodes and signed URLs are withheld from public results.",
+    "destination": "sdk/flashforge-sdk/extensions/orca Pages capability",
+    "full_feature_parity_claimed": false,
+    "implementation_state": "partial",
+    "original_execution_credit": false,
+    "original_path_obligations": 83,
+    "remaining_qualification": [
+      "Execute the actual embedded web view and permission UI on supported host platforms; remaining vendor screens retain separate contracts"
+    ],
+    "title": "Embedded web messages and guide pages",
+    "upstream_evidence_paths": [],
+    "upstream_source_identities": {}
+  }
+}

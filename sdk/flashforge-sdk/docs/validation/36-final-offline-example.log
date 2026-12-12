@@ -1,0 +1,30 @@
+   Compiling syn v3.0.10
+   Compiling libc v0.2.191
+   Compiling getrandom v0.2.17
+   Compiling serde_derive v1.0.230
+   Compiling thiserror-impl v2.0.21
+   Compiling rustls-pki-types v1.16.0
+   Compiling ring v0.17.14
+   Compiling thiserror v2.0.21
+   Compiling serde v1.0.230
+   Compiling rcgen v0.13.2
+   Compiling flashforge-sdk v0.1.0 (/workspace/scratch/89b6c749236c/flashforge-rust-sdk)
+    Finished `dev` profile [unoptimized] target(s) in 9.34s
+     Running `/home/agent/flashforge-rust-tooling-89b6c749236c/target/debug/examples/offline_job`
+Cloud HTTP JSON, prepared offline: {"deviceID":"fixture-printer-1","fileName":"fixture.gcode","firstLayerInspection":false,"flowCalibration":false,"leveling":false,"ms":[],"printNow":false,"tCount":1,"timeLapseVideo":false,"useMs":false}
+Final observed job state: {
+  "generation": 1,
+  "job_id": "fixture-local-operation-1",
+  "transfer": null,
+  "transfer_completed": false,
+  "locally_accepted": false,
+  "remote_acknowledged": true,
+  "remote_job_id": "fixture-remote-job-1",
+  "admitted": false,
+  "execution": "unknown",
+  "cancellation_requested": true,
+  "local_cancellation_confirmed": true,
+  "remote_cancellation_confirmed": false,
+  "transport_failure": null
+}
+Late event from the old session was ignored.

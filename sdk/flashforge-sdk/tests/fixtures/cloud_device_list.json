@@ -1,0 +1,24 @@
+{
+  "code": 0,
+  "data": {
+    "next": true,
+    "detail": [
+      {
+        "deviceID": "synthetic-device-A",
+        "name": "Synthetic printer",
+        "model": "Synthetic reported model",
+        "image": "https://images.invalid/synthetic.png",
+        "status": "future-connectivity-state",
+        "location": "",
+        "sn": "SYNTHETIC-SN-001",
+        "gTopic": "synthetic/device/A",
+        "upgradingInfo": {
+          "status": "future-upgrade-state",
+          "title": "Synthetic update title",
+          "content": "",
+          "tips": null
+        }
+      }
+    ]
+  }
+}

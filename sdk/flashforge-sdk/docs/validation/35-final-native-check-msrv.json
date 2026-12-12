@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/home/agent/flashforge-rust-tooling-89b6c749236c/cargo/bin/cargo",
+    "+1.85.0",
+    "check",
+    "--locked",
+    "--workspace",
+    "--all-features"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 2.807
+}
